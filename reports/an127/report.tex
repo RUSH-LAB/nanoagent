@@ -1,0 +1,257 @@
+% The final report. From the repo's top:
+%   uv run --with matplotlib reports/an127/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   cd reports/an127 && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\input{numbers.tex}
+\newcommand{\h}[1]{\texttt{#1}}
+
+\title{Fewer Turns, Fewer Tokens: Telling Codex to Read Everything at Once}
+\author{Aneesha Nayak (NetID: an127) \and Omar Dajani (NetID: od20)\\[2pt] COMP 480/580, Fall 2026}
+\date{}
+
+\begin{document}
+\sloppy
+\maketitle
+\noindent\textbf{Code.} Our harness \h{codex-few-calls}, its comparison and this report's folder:
+\href{https://github.com/RUSH-LAB/nanoagent/pull/57}{RUSH-LAB/nanoagent pull request \#57}. Our tasks:
+Aneesha's (an127) \href{https://github.com/RUSH-LAB/nanoagent/pull/48}{pull request \#48} and
+Omar's (od20) \href{https://github.com/RUSH-LAB/nanoagent/pull/52}{pull request \#52}. All three are against the
+\href{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark}{\h{student-benchmark}} branch, from our forks.
+
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+We ran the reference harnesses \h{codex} and \h{pi} on our ten tasks (each member's five, ten use cases each) on two
+models through OpenRouter, the benchmark's default \h{deepseek/deepseek-v4.1-flash-1017} and \h{qwen/qwen3-coder-next} (served by Parasail), with
+\begin{center}\small
+\h{./run.sh sweep 'tasks=[...our ten tasks...]' 'harnesses=[codex,pi]' 'models=[...both models...]'}
+\end{center}
+and, for the comparison of section 8, three repeats of \h{codex} and our \h{codex-few-calls} on the first model
+(\h{'harnesses=[codex,codex-few-calls]' repeats=3}); our harness appears in the tables for the first model only. Each table has one row per model and harness: the mean over its runs of cached, input and output
+tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error.
+These \TotalRuns{} runs cost \$\TotalCost{} in all.
+
+\input{task0.tex}
+
+\paragraph{What Task 0 shows.} On DeepSeek both reference harnesses do our tasks well: \h{codex} got
+\CodexDeepseekVFourOneFlashOneZeroOneSevenRight{} of \CodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} runs right and \h{pi}
+\PiDeepseekVFourOneFlashOneZeroOneSevenRight{} of \PiDeepseekVFourOneFlashOneZeroOneSevenRuns{}; \PiDeepseekVFourOneFlashOneZeroOneSevenErrors{}
+of \h{pi}'s runs ended in an error (time-outs). Qwen3 Coder Next is far weaker here, and mostly for a reason outside the
+model: its only OpenRouter provider, Parasail, rate-limited us. \CodexQwenThreeCoderNextErrors{} of \h{codex}'s
+\CodexQwenThreeCoderNextRuns{} runs on it ended in an error (\CodexQwenThreeCoderNextRateLimited{} of them HTTP 429), and
+\PiQwenThreeCoderNextErrors{} of \h{pi}'s (\PiQwenThreeCoderNextRateLimited{} of them 429). As the benchmark's rules say, these count as
+failures, listed under each table. Of the runs that did finish, Qwen got \CodexQwenThreeCoderNextRightOfFinished\% right with
+\h{codex} and \PiQwenThreeCoderNextRightOfFinished\% with \h{pi}; its wrong answers were most often on the Markdown auditor, with both
+harnesses. Plain Codex on DeepSeek is also by far the largest consumer
+of input tokens among the DeepSeek rows, which is what our idea targets.
+
+\section*{1. Task Selection}
+Our tasks come from our course project, ASTRA, a code-explanation tutor that finds similar Python examples with
+MinHash and locality-sensitive hashing (LSH) and puts the best ones in the prompt. Each task is one step of that
+pipeline, written as a real request with the files a person would really have. Aneesha's five:
+\h{mbpp-concept-tagger} tags MBPP solutions with programming concepts by a fixed syntactic rubric;
+\h{prompt-context-packer} picks the retrieved examples with the largest total similarity that fit a prompt's token
+budget and writes the prompt; \h{retrieval-metrics-auditor} computes a top-5 retrieval run's recall, precision, MRR,
+hit and empty rates and latency percentiles; \h{llm-trace-auditor} audits an LLM application's run trace (latency,
+calls, failures, tokens, cost, critical path); and \h{harness-run-comparison}, new this round in place of our dropped
+\h{mbpp-verified-solver}, compares agent harnesses from real benchmark run exports. Omar's five cover the dedup side:
+\h{lsh-ast-canonicalizer} renames a file's own names scope by scope so copied code compares equal;
+\h{lsh-ast-shingler} computes a file's AST $k$-shingles; \h{lsh-minhash-signer} computes a MinHash signature under a
+fixed hashing scheme; \h{lsh-band-matcher} finds LSH banding candidates from signatures; and
+\h{lsh-markdown-auditor} checks every Python block of a Markdown document for syntax errors.
+
+All ten are the kind of job our hypothesis is about: the agent has to read a skill and some input files, then compute
+an exact answer with code. How many turns it takes depends on how it explores, not on the answer, so the ten
+tasks let us see where reading everything at once saves turns and where there is nothing to save. They differ in
+the files (one JSON file, several exports in folders, a folder of Python files, a Markdown document), in how much
+the agent must read before it can write a script, and in how many turns a plain agent takes: on the course's
+Codex runs, from about 4 to more than 20 tool calls per case.
+
+\section*{2. Task Validation}
+Every verifier computes the expected answer with code from the case's own starting files and compares it with the
+agent's final answer block (and, for the packer and Omar's file tasks, the files it saved). No verifier calls a
+model. Each task shares one solver among its ten verifiers, written from the skill's rules:
+\begin{itemize}\itemsep0pt
+\item \h{mbpp-concept-tagger}: walks each file's Python AST and applies the rubric (a comprehension is not a loop;
+\h{self.f()} is not recursion; an \h{if} inside a comprehension is not a conditional).
+\item \h{prompt-context-packer}: renders the prompt template and finds the best selection by exhaustive search over
+every subset, so a greedy answer fails; it re-reads the saved prompt file and recounts its tokens.
+\item \h{retrieval-metrics-auditor}: recomputes the nine metrics from the per-query output, nearest-rank
+percentiles, rates averaged over evaluated queries only, precision always over 5.
+\item \h{llm-trace-auditor}: rebuilds the run tree from the export; cost is computed exactly with fractions and
+rounded half up.
+\item \h{harness-run-comparison}: takes each case's last attempt, leaves cases without a verdict out of every mean,
+pools runs by harness and computes the change against the baseline with exact fractions.
+\item Omar's tasks: a scope-aware renamer, an AST shingler, a MinHash signer with the stated hash scheme, an LSH band
+matcher and a fence-and-\h{ast.parse} checker, each comparing the agent's lines or files exactly.
+\end{itemize}
+Each verifier accepts every answer its skill allows and rejects a run with any one value changed. For every case of
+Aneesha's five tasks we checked both by building a right run from \h{EXPECTED} and the same run with one digit changed;
+the benchmark's \h{./run.sh check}, which runs the same test but accepts exactly five cases, passed on the new task's
+first five. Omar checked his 25 new cases with a Codex pilot,
+in which all of them were right (pull request \#52). We piloted every task with Codex; the one failure it showed
+in the provided cases, \h{llm-trace-auditor} case 002, was a real gap: the exact cost there is \$0.0007185, a half at
+the seventh decimal, which the skill did not say how to round and the verifier rounded down. We made the skill say
+a half rounds up and the verifier compute exactly; the pilot then passed it.
+
+\emph{Prompts.} Aneesha wrote her new use cases and verifiers with a coding agent (Claude), following the benchmark's
+\h{/write-task} checklist. Her instructions to it were: ``add five use cases 006 to 010 to each of my four kept tasks,
+each a natural message with real or realistic files, each differing in substance from 001 to 005 and turning on a
+rule of the skill that is easy to overlook; compute every expected answer with the task's shared solver from the
+case's files; and write a fifth task in place of the dropped solver, from data we really have, whose answer code
+computes without running agent code.'' Every new prompt is in the task's \h{use-cases/} folder, and our pull request
+lists what each new case tests.
+
+\section*{3. Our Idea and Hypothesis}
+Every time Codex asks the model something, it sends the whole chat again: the instructions, the list of tools, the
+task's guide and everything it has read so far. So each extra step costs more tokens than the last. We first planned
+to remove repeated tool output with MinHash, as in our earlier milestone, but when we looked at every Codex run at the
+benchmark's current version, the course's baseline runs and ours (\RedundancyRuns{} runs, \RedundancyResults{} tool
+results), only \RedundancyDedupShare\% of tool output repeated
+earlier output closely enough for MinHash deduplication to remove it, and \RedundancyLineShare\% of it was repeated
+lines. The agents almost never repeated the same output; they did take many small steps, like opening files one at a
+time. So we told Codex to look at everything at once, the guide and all the input files in one command, and then
+solve the task with one script.
+
+\textbf{Hypothesis.} On the same model and cases, \h{codex-few-calls} uses fewer model calls and fewer input tokens per
+run than \h{codex}, finishes faster, and gets the same number of runs right. The mechanism is that input tokens grow
+with the number of calls, since each call re-sends the conversation; so the saving should be largest on tasks where
+plain Codex takes the most turns, and close to zero where it already finishes in a few. We test this by running
+plain Codex and our version on all ten tasks, with the same model, three times each.
+
+\section*{4. Dataset Design and Variation}
+The ten tasks give 100 use cases, each run three times per harness. The hypothesis is about how a harness spends
+tokens inside a run, and every run measures that directly (its calls and tokens), so 300 runs per harness are enough
+to see an effect per task and overall. The tasks vary in the dimension the idea depends on, the number of turns a
+plain agent needs, from a few (the auditors read one file) to many (the canonicalizer edits a file scope by scope),
+and also in input size and form, in answer form (lines in the reply, or files saved) and in difficulty. If the idea
+only worked by accident on one task, the per-task results would show it.
+
+To make sure we measure the harness and nothing else, both harnesses run on the same benchmark version, the same
+tasks at the same code hash, the same model and provider, the same sandbox and limits, and the provided prompts,
+expected answers and verifiers unmodified: the only difference is our added system-prompt text. Correctness comes
+from the verifiers, so a run that saves tokens by skipping work fails and shows up in the right-run counts.
+
+\section*{5. Baseline and Fair Comparisons}
+Our baseline is the benchmark's reference Codex harness (\h{codex}, Codex CLI 0.167.0,
+\href{https://github.com/openai/codex}{github.com/openai/codex}), run by the course benchmark
+(\href{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark}{RUSH-LAB/nanoagent, branch student-benchmark}).
+Both harnesses use \h{deepseek/deepseek-v4.1-flash-1017} through the same OpenRouter provider, with the benchmark's
+settings for that model, on the same 100 cases, three runs each. Over all ten tasks, \h{codex} got
+\CmpAllBaseRight{} of \CmpAllRuns{} runs right with \CmpAllBaseInput{} input tokens and \CmpAllBaseCalls{} model calls per
+run; \h{codex-few-calls} got \CmpAllOursRight{} of \CmpAllRuns{} right with \CmpAllOursInput{} input tokens
+(\CmpAllInputChange\%) and \CmpAllOursCalls{} calls per run. Task 0's tables give the reference harnesses on the second
+model, compared only within each model.
+
+\section*{6. Harness Modifications}
+We improved a provided harness, the benchmark's ``variant'' way: one folder,
+\h{harnesses/codex-few-calls/}, whose \h{harness.yaml} names \h{base: codex} and adds a system prompt, appended by the
+benchmark after its own system prompt:
+\begin{quote}\small
+Work in as few turns as you can, because every turn re-sends the whole conversation. In your first command, print
+the skill's SKILL.md, list the working directory, and show the first lines of each input file, all at once. Then
+write one script that reads the files and computes the complete answer, run it, and check its output once. Do not
+read files one at a time, and do not re-read anything you have already seen. Then give your final reply.
+\end{quote}
+Nothing else changes: no tools are added (so Codex pays no tool-search turn for them), and the model, sandbox, skill
+and limits are those of \h{codex}. The variant runs under its own name and version, so its runs never mix with the
+baseline's. We checked in the transcripts that the text reaches the model's system prompt and that Codex follows it: its
+first command printed the skill, the folder listing and the input files together.
+
+\section*{7. Evaluation Metrics}
+Our primary metrics are (1) \textbf{input tokens per run}, the cost the idea targets, cached tokens included;
+(2) \textbf{model calls per run}, the mechanism; and (3) \textbf{runs right}, so a saving that costs correctness
+shows up. We also report latency and dollar cost, because cached input is cheaper: saving cached tokens saves less
+money than tokens. Each case ran three times per harness. For stability we compare the two harnesses repeat by
+repeat: the per-task tables of section 8 say in how many of the three repeats our harness used fewer input tokens.
+Other sources of variation are the model's sampling, which we average over three repeats, and the provider's prompt
+cache, which we report as the cached share. We read every metric per task, not only pooled, so a gain on one task
+cannot hide a loss on another.
+
+\section*{8. Experimental Results}
+All numbers are for \h{deepseek/deepseek-v4.1-flash-1017}, \h{codex} against \h{codex-few-calls}, three runs per case.
+Over all ten tasks our harness changed input tokens per run by \CmpAllInputChange\% (\CmpAllBaseInput{} to
+\CmpAllOursInput{}), model calls from \CmpAllBaseCalls{} to \CmpAllOursCalls{}, latency by \CmpAllSecondsChange\%
+and cost by \CmpAllCostChange\%, and got \CmpAllOursRight{} runs right against \CmpAllBaseRight{}.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\paragraph{prompt-context-packer.} The clearest win. Plain Codex took \CmpPromptContextPackerBaseCalls{} model calls per
+run, with several reading steps before its first script; ours took \CmpPromptContextPackerOursCalls{},
+and input tokens changed by \CmpPromptContextPackerInputChange\% (\CmpPromptContextPackerBaseInput{} to
+\CmpPromptContextPackerOursInput{}), lower in \CmpPromptContextPackerLowerInRepeats{} of
+\CmpPromptContextPackerRepeats{} repeats, with \CmpPromptContextPackerOursRight{} of \CmpPromptContextPackerRuns{} runs
+right against \CmpPromptContextPackerBaseRight{}. This is the task where Codex explored most, as the hypothesis predicts.
+
+\paragraph{harness-run-comparison.} Several export files in folders: Codex took more reading steps before its
+first script (\CmpHarnessRunComparisonBaseCalls{} calls); ours read them together (\CmpHarnessRunComparisonOursCalls{}), and input
+changed by \CmpHarnessRunComparisonInputChange\%, lower in \CmpHarnessRunComparisonLowerInRepeats{} of
+\CmpHarnessRunComparisonRepeats{} repeats, with \CmpHarnessRunComparisonOursRight{} against
+\CmpHarnessRunComparisonBaseRight{} runs right.
+
+\paragraph{retrieval-metrics-auditor.} One input file: little to save. Calls went from
+\CmpRetrievalMetricsAuditorBaseCalls{} to \CmpRetrievalMetricsAuditorOursCalls{} and input by
+\CmpRetrievalMetricsAuditorInputChange\%; runs right \CmpRetrievalMetricsAuditorOursRight{} against
+\CmpRetrievalMetricsAuditorBaseRight{} (our one miss ended without an answer block).
+
+\paragraph{mbpp-concept-tagger.} Here our harness did read the skill and all files in one command, but it did not
+save turns: it spent them elsewhere (\CmpMbppConceptTaggerBaseCalls{} and \CmpMbppConceptTaggerOursCalls{} calls per run).
+In the runs we read, its script written to \h{/tmp} failed in the sandbox, so it wrote it again in the workspace and
+then removed it, or it ran an extra check. With the longer system prompt and a larger first output, input changed by
+\CmpMbppConceptTaggerInputChange\%. Runs right: \CmpMbppConceptTaggerOursRight{} against \CmpMbppConceptTaggerBaseRight{}.
+
+\paragraph{llm-trace-auditor.} A one-file task where Codex already needs few turns (\CmpLlmTraceAuditorBaseCalls{}).
+Ours read everything first but then, in the runs we read, ran an extra check of its result, taking \CmpLlmTraceAuditorOursCalls{} calls, and
+input changed by \CmpLlmTraceAuditorInputChange\%. Runs right \CmpLlmTraceAuditorOursRight{} against \CmpLlmTraceAuditorBaseRight{}; our
+miss wrote a latency as \h{4704.0} instead of \h{4704}.
+
+\paragraph{lsh-ast-canonicalizer.} The task where plain Codex works hardest, renaming a file scope by scope:
+\CmpLshAstCanonicalizerBaseCalls{} model calls per run, and the most input tokens of any task (\CmpLshAstCanonicalizerBaseInput{}).
+Ours took \CmpLshAstCanonicalizerOursCalls{} calls, and input changed by \CmpLshAstCanonicalizerInputChange\% to
+\CmpLshAstCanonicalizerOursInput{}, lower in \CmpLshAstCanonicalizerLowerInRepeats{} of \CmpLshAstCanonicalizerRepeats{} repeats; time
+changed by \CmpLshAstCanonicalizerSecondsChange\% and cost by \CmpLshAstCanonicalizerCostChange\%. It was also right more often,
+\CmpLshAstCanonicalizerOursRight{} of \CmpLshAstCanonicalizerRuns{} against \CmpLshAstCanonicalizerBaseRight{}. This is the strongest
+support for the hypothesis: the more turns a task invites, the more reading it all at once saves.
+
+\paragraph{lsh-ast-shingler.} Calls fell from \CmpLshAstShinglerBaseCalls{} to \CmpLshAstShinglerOursCalls{} and input by
+\CmpLshAstShinglerInputChange\%, lower in \CmpLshAstShinglerLowerInRepeats{} of \CmpLshAstShinglerRepeats{} repeats, with
+\CmpLshAstShinglerOursRight{} of \CmpLshAstShinglerRuns{} right for both harnesses.
+
+\paragraph{lsh-markdown-auditor.} Calls fell from \CmpLshMarkdownAuditorBaseCalls{} to \CmpLshMarkdownAuditorOursCalls{} and input
+by \CmpLshMarkdownAuditorInputChange\% (lower in \CmpLshMarkdownAuditorLowerInRepeats{} of \CmpLshMarkdownAuditorRepeats{} repeats),
+cost by \CmpLshMarkdownAuditorCostChange\%; both got \CmpLshMarkdownAuditorOursRight{} of \CmpLshMarkdownAuditorRuns{} right.
+
+\paragraph{lsh-minhash-signer.} A smaller task (\CmpLshMinhashSignerBaseCalls{} calls for plain Codex) with a smaller saving:
+\CmpLshMinhashSignerOursCalls{} calls and \CmpLshMinhashSignerInputChange\% input, lower in \CmpLshMinhashSignerLowerInRepeats{} of
+\CmpLshMinhashSignerRepeats{} repeats, all \CmpLshMinhashSignerOursRight{} runs right for both.
+
+\paragraph{lsh-band-matcher.} Ours made fewer calls (\CmpLshBandMatcherBaseCalls{} to \CmpLshBandMatcherOursCalls{}), but input barely
+changed (\CmpLshBandMatcherInputChange\%, lower in \CmpLshBandMatcherLowerInRepeats{} of \CmpLshBandMatcherRepeats{} repeats) and cost
+rose by \CmpLshBandMatcherCostChange\%: its first command printed the skill and the start of every input file at once, so each
+remaining call carried more, and a smaller share of the input was cached (\CmpLshBandMatcherOursCachedShare\% against \CmpLshBandMatcherBaseCachedShare\%).
+Both got \CmpLshBandMatcherOursRight{} of \CmpLshBandMatcherRuns{} right. Fewer calls only save tokens when the calls removed
+were carrying the conversation, not when the reading moves into fewer, larger ones.
+
+\section*{9. Conclusion}
+Telling Codex to read the skill and every input file in one command, then solve the task with one script, changed input tokens
+per run by \CmpAllInputChange\% over our ten tasks on DeepSeek (\CmpAllBaseInput{} to \CmpAllOursInput{}), model calls from
+\CmpAllBaseCalls{} to \CmpAllOursCalls{}, latency by \CmpAllSecondsChange\% and cost by \CmpAllCostChange\%, with the same number of runs
+right (\CmpAllOursRight{} and \CmpAllBaseRight{} of \CmpAllRuns{}). The evidence supports the mechanism and not only the total: the
+saving was largest where plain Codex took the most turns (the canonicalizer, the packer, the shingler), smaller on tasks
+it already finished in about five calls, and negative on two of those (the concept tagger and the trace auditor), where
+the longer prompt and a larger first output cost more than the turns saved; on \CmpTasksLowerEveryRepeat{} of the ten tasks ours
+used fewer input tokens in every one of the three repeats. Our first idea, removing repeated tool output with MinHash,
+would have removed only \RedundancyDedupShare\% of tool output on this benchmark, which is why we tested turn count instead.
+The cost saving is smaller than the token saving because most input is served from the provider's cache. These results are
+for one model; on the second model the provider's rate limits kept us from a fair comparison, which a future run with
+slower pacing could add.
+
+\end{document}
