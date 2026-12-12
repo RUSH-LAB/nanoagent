@@ -1,8 +1,0 @@
-{
-  "prompt": "Playtesters keep tapping the wrong cat on the night level, they say the clue is too vague. The right answer is cat_night.png and the other one is cat_firefly.png. Can you write a new clue that only fits cat_night?",
-  "verifier": "verifiers/verifier_002.py",
-  "files": {
-    "cat_night.png": "use-cases/files/002/cat_night.png",
-    "cat_firefly.png": "use-cases/files/002/cat_firefly.png"
-  }
-}
