@@ -1,0 +1,8 @@
+{
+  "prompt": "Booking for Luis Ortega, one of our field techs on the AT&T fiber contract. He needs Dallas to Atlanta on {{+13d>work|%A, %B %-d}}, and the AT&T project manager sponsoring the work has approved the trip. Luis picked American 1402 at 9:00, landing 12:05. Fare search attached. What should we book so AT&T reimburses it?",
+  "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/001/fare_search.csv"
+  }
+}

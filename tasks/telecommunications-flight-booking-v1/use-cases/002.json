@@ -1,0 +1,8 @@
+{
+  "prompt": "Our installer Megan Cho has the AT&T switch upgrade in Dallas on {{+16d>work|%B %-d}}, approved by AT&T's sponsoring manager. She'd like Alaska 652 out of Seattle at 7:00, getting in at 12:50. The fare search is attached. Which flight do we book?",
+  "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/002/fare_search.csv"
+  }
+}

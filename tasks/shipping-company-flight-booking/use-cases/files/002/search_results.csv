@@ -1,30 +1,10 @@
-Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time,Bag fee (USD)
-{{+4d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,312.00,AA 921,MIA,{{+4d}} 09:15,BOG,{{+4d}} 12:45,3h 30m,0.00
-{{+4d|%Y%m%d}}-02,American Airlines,Scheduled,Business,980.00,AA 921,MIA,{{+4d}} 09:15,BOG,{{+4d}} 12:45,3h 30m,0.00
-{{+4d|%Y%m%d}}-03,Avianca,Scheduled,Economy,286.00,AV 47,MIA,{{+4d}} 16:20,BOG,{{+4d}} 19:45,3h 25m,45.00
-{{+4d|%Y%m%d}}-04,Avianca,Scheduled,Business,905.00,AV 47,MIA,{{+4d}} 16:20,BOG,{{+4d}} 19:45,3h 25m,0.00
-{{+5d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,149.00,AA 921,MIA,{{+5d}} 09:15,BOG,{{+5d}} 12:45,3h 30m,0.00
-{{+5d|%Y%m%d}}-02,American Airlines,Scheduled,Business,1010.00,AA 921,MIA,{{+5d}} 09:15,BOG,{{+5d}} 12:45,3h 30m,0.00
-{{+5d|%Y%m%d}}-03,Avianca,Scheduled,Economy,241.00,AV 47,MIA,{{+5d}} 16:20,BOG,{{+5d}} 19:45,3h 25m,45.00
-{{+5d|%Y%m%d}}-04,Avianca,Scheduled,Business,870.00,AV 47,MIA,{{+5d}} 16:20,BOG,{{+5d}} 19:45,3h 25m,0.00
-{{+6d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,287.00,AA 921,MIA,{{+6d}} 09:15,BOG,{{+6d}} 12:45,3h 30m,0.00
-{{+6d|%Y%m%d}}-02,American Airlines,Scheduled,Business,1060.00,AA 921,MIA,{{+6d}} 09:15,BOG,{{+6d}} 12:45,3h 30m,0.00
-{{+6d|%Y%m%d}}-03,Avianca,Scheduled,Economy,230.00,AV 591,MIA,{{+6d}} 10:00,SAL,{{+6d}} 11:55,2h 55m,45.00
-{{+6d|%Y%m%d}}-03,Avianca,Scheduled,Economy,230.00,AV 662,SAL,{{+6d}} 13:30,BOG,{{+6d}} 17:35,3h 05m,0.00
-{{+6d|%Y%m%d}}-04,Avianca,Scheduled,Business,715.00,AV 591,MIA,{{+6d}} 10:00,SAL,{{+6d}} 11:55,2h 55m,0.00
-{{+6d|%Y%m%d}}-04,Avianca,Scheduled,Business,715.00,AV 662,SAL,{{+6d}} 13:30,BOG,{{+6d}} 17:35,3h 05m,0.00
-{{+6d|%Y%m%d}}-05,Avianca,Scheduled,Economy,263.00,AV 47,MIA,{{+6d}} 16:20,BOG,{{+6d}} 19:45,3h 25m,45.00
-{{+6d|%Y%m%d}}-06,Avianca,Scheduled,Business,882.00,AV 47,MIA,{{+6d}} 16:20,BOG,{{+6d}} 19:45,3h 25m,0.00
-{{+7d|%Y%m%d}}-01,GlobalX,Charter,Economy,159.00,G6 7012,MIA,{{+7d}} 07:30,BOG,{{+7d}} 10:50,3h 20m,0.00
-{{+7d|%Y%m%d}}-02,American Airlines,Scheduled,Economy,268.00,AA 921,MIA,{{+7d}} 09:15,BOG,{{+7d}} 12:45,3h 30m,0.00
-{{+7d|%Y%m%d}}-03,American Airlines,Scheduled,Business,845.00,AA 921,MIA,{{+7d}} 09:15,BOG,{{+7d}} 12:45,3h 30m,0.00
-{{+7d|%Y%m%d}}-04,Avianca,Scheduled,Economy,236.00,AV 591,MIA,{{+7d}} 10:00,SAL,{{+7d}} 11:55,2h 55m,45.00
-{{+7d|%Y%m%d}}-04,Avianca,Scheduled,Economy,236.00,AV 662,SAL,{{+7d}} 13:30,BOG,{{+7d}} 17:35,3h 05m,0.00
-{{+7d|%Y%m%d}}-05,Avianca,Scheduled,Business,702.00,AV 591,MIA,{{+7d}} 10:00,SAL,{{+7d}} 11:55,2h 55m,0.00
-{{+7d|%Y%m%d}}-05,Avianca,Scheduled,Business,702.00,AV 662,SAL,{{+7d}} 13:30,BOG,{{+7d}} 17:35,3h 05m,0.00
-{{+7d|%Y%m%d}}-06,Avianca,Scheduled,Economy,214.00,AV 47,MIA,{{+7d}} 16:20,BOG,{{+7d}} 19:45,3h 25m,45.00
-{{+7d|%Y%m%d}}-07,Avianca,Scheduled,Business,790.00,AV 47,MIA,{{+7d}} 16:20,BOG,{{+7d}} 19:45,3h 25m,0.00
-{{+8d|%Y%m%d}}-01,American Airlines,Scheduled,Economy,352.00,AA 921,MIA,{{+8d}} 09:15,BOG,{{+8d}} 12:45,3h 30m,0.00
-{{+8d|%Y%m%d}}-02,American Airlines,Scheduled,Business,1120.00,AA 921,MIA,{{+8d}} 09:15,BOG,{{+8d}} 12:45,3h 30m,0.00
-{{+8d|%Y%m%d}}-03,Avianca,Scheduled,Economy,229.00,AV 47,MIA,{{+8d}} 16:20,BOG,{{+8d}} 19:45,3h 25m,45.00
-{{+8d|%Y%m%d}}-04,Avianca,Scheduled,Business,815.00,AV 47,MIA,{{+8d}} 16:20,BOG,{{+8d}} 19:45,3h 25m,0.00
+Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+9d>work|%Y%m%d}}-01,American Airlines,Scheduled,Economy,312.00,AA 921,MIA,{{+9d>work}} 09:15,BOG,{{+9d>work}} 12:45,3h 30m
+{{+9d>work|%Y%m%d}}-02,American Airlines,Scheduled,Business,980.00,AA 921,MIA,{{+9d>work}} 09:15,BOG,{{+9d>work}} 12:45,3h 30m
+{{+9d>work|%Y%m%d}}-03,Avianca,Scheduled,Economy,286.00,AV 47,MIA,{{+9d>work}} 16:20,BOG,{{+9d>work}} 19:45,3h 25m
+{{+9d>work|%Y%m%d}}-04,Avianca,Scheduled,Business,905.00,AV 47,MIA,{{+9d>work}} 16:20,BOG,{{+9d>work}} 19:45,3h 25m
+{{+9d>work|%Y%m%d}}-05,Avianca,Scheduled,Economy,230.00,AV 591,MIA,{{+9d>work}} 10:00,SAL,{{+9d>work}} 11:55,2h 55m
+{{+9d>work|%Y%m%d}}-05,Avianca,Scheduled,Economy,230.00,AV 662,SAL,{{+9d>work}} 13:30,BOG,{{+9d>work}} 17:35,3h 05m
+{{+9d>work|%Y%m%d}}-06,Avianca,Scheduled,Business,715.00,AV 591,MIA,{{+9d>work}} 10:00,SAL,{{+9d>work}} 11:55,2h 55m
+{{+9d>work|%Y%m%d}}-06,Avianca,Scheduled,Business,715.00,AV 662,SAL,{{+9d>work}} 13:30,BOG,{{+9d>work}} 17:35,3h 05m
+{{+9d>work|%Y%m%d}}-07,GlobalX,Charter,Economy,159.00,G6 7012,MIA,{{+9d>work}} 07:30,BOG,{{+9d>work}} 10:50,3h 20m

@@ -1,0 +1,8 @@
+{
+  "prompt": "Dana Okoye and five of her ten direct reports are flying Boston to Atlanta together on {{+18d>work|%A the %o}} for the client workshop, leaving around 10 a.m. They're all in Strategy, which has 45 people. Can you put the six of them on one flight? Search attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/003/fare_search.csv"
+  }
+}

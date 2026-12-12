@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+10d>work|%Y%m%d}}-01,United Airlines,Economy,"Non-refundable, changes for a fee",318.00,UA 538,ORD,{{+10d>work}} 08:00,BOS,{{+10d>work}} 11:15,2h 15m
+{{+10d>work|%Y%m%d}}-02,JetBlue,Economy,"Non-refundable, changes for a fee",241.00,B6 1218,ORD,{{+10d>work}} 09:55,BOS,{{+10d>work}} 13:13,2h 18m
+{{+10d>work|%Y%m%d}}-03,Spirit Airlines,Economy,"Non-refundable, no changes",158.00,NK 640,ORD,{{+10d>work}} 10:10,BOS,{{+10d>work}} 13:30,2h 20m
+{{+10d>work|%Y%m%d}}-04,American Airlines,Economy,"Non-refundable, changes for a fee",279.00,AA 1650,ORD,{{+10d>work}} 06:30,BOS,{{+10d>work}} 09:45,2h 15m

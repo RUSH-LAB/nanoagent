@@ -1,0 +1,8 @@
+{
+  "prompt": "Lauren Fischer is going JFK to Denver on {{+9d>work|%B %-d}} and wants to land around 11 a.m. Denver time. Fare search attached. Which flight should she take?",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/008/fare_search.csv"
+  }
+}

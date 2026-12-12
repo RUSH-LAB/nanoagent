@@ -1,0 +1,5 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+22d>work|%Y%m%d}}-01,United Airlines,Scheduled,First,2,Published,2890.00,UA 15,EWR,{{+22d>work}} 10:00,HNL,{{+22d>work}} 15:35,11h 35m
+{{+22d>work|%Y%m%d}}-02,United Airlines,Scheduled,Economy,2,Published,780.00,UA 15,EWR,{{+22d>work}} 10:00,HNL,{{+22d>work}} 15:35,11h 35m
+{{+22d>work|%Y%m%d}}-03,Hawaiian Airlines,Scheduled,Economy,2,Published,720.00,HA 2471,EWR,{{+22d>work}} 08:00,LAX,{{+22d>work}} 11:05,6h 05m
+{{+22d>work|%Y%m%d}}-03,Hawaiian Airlines,Scheduled,Economy,2,Published,720.00,HA 3,LAX,{{+22d>work}} 12:30,HNL,{{+22d>work}} 15:20,5h 50m

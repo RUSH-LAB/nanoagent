@@ -1,0 +1,8 @@
+{
+  "prompt": "Please book Derek Olsen, Las Vegas to Chicago on {{+12d>work|%B %-d}}, for the AT&T retail systems rollout. The AT&T sponsor approved it. He likes United 1810 at 7:00 a.m., landing 12:55. There's a first class fare on that flight cheaper than coach right now, see the search attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/008/fare_search.csv"
+  }
+}

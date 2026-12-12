@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding from Marcus Bell: \"Could you set up a trip home to Charlotte for me? Out of Midland on {{+25d|%B %-d}}, back the {{+28d|%o}}. My supervisor is fine with it.\" Background for the file: Marcus has been on the Midland assignment since {{-50d|%B %-d}} and it wraps up {{+130d|%B %-d}}. His wife and two boys moved out to Midland with him for the school year, but they've held on to the house in Charlotte. It's roughly 1,300 miles by road. This would be his first trip home. Fare search attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/008/fare_search.csv"
+  }
+}

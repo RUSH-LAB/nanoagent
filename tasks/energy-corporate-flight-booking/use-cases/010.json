@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you book Alicia Moreno's home visit? She's on the New Orleans assignment from {{-90d|%B %-d}} to {{+90d|%B %-d}} and wants to fly up to Kansas City on {{+17d|%B %-d}}, back {{+20d|%B %-d}}. She's single. She let her apartment in Kansas City go when the lease ran out and stays with her sister when she's back. It's about 810 miles. Her manager approved, and her last trip home left on {{-40d|%B %-d}}. Fares attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/010/fare_search.csv"
+  }
+}

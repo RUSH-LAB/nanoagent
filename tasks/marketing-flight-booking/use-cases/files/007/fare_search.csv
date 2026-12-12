@@ -1,0 +1,4 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+16d>work|%Y%m%d}}-01,American Airlines,Scheduled,Business,3,Corporate,980.00,AA 921,MIA,{{+16d>work}} 15:15,BOG,{{+16d>work}} 18:45,3h 30m
+{{+16d>work|%Y%m%d}}-02,Avianca,Scheduled,Business,2,Published,905.00,AV 47,MIA,{{+16d>work}} 16:20,BOG,{{+16d>work}} 19:45,3h 25m
+{{+16d>work|%Y%m%d}}-03,Avianca,Scheduled,Economy,2,Published,286.00,AV 47,MIA,{{+16d>work}} 16:20,BOG,{{+16d>work}} 19:45,3h 25m

@@ -1,0 +1,7 @@
+Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+15d>work|%Y%m%d}}-01,LATAM Airlines,Scheduled,Economy,540.00,LA 2465,MIA,{{+15d>work}} 08:40,LIM,{{+15d>work}} 14:40,6h 00m
+{{+15d>work|%Y%m%d}}-02,LATAM Airlines,Scheduled,Business,1890.00,LA 2465,MIA,{{+15d>work}} 08:40,LIM,{{+15d>work}} 14:40,6h 00m
+{{+15d>work|%Y%m%d}}-03,American Airlines,Scheduled,Economy,585.00,AA 917,MIA,{{+15d>work}} 16:05,LIM,{{+15d>work}} 22:05,6h 00m
+{{+15d>work|%Y%m%d}}-04,American Airlines,Scheduled,Business,2100.00,AA 917,MIA,{{+15d>work}} 16:05,LIM,{{+15d>work}} 22:05,6h 00m
+{{+15d>work|%Y%m%d}}-05,Avianca,Scheduled,Economy,498.00,AV 47,MIA,{{+15d>work}} 07:10,BOG,{{+15d>work}} 10:35,3h 25m
+{{+15d>work|%Y%m%d}}-05,Avianca,Scheduled,Economy,498.00,AV 41,BOG,{{+15d>work}} 12:15,LIM,{{+15d>work}} 15:20,3h 05m

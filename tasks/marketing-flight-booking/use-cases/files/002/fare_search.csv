@@ -1,0 +1,3 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+15d>work|%Y%m%d}}-01,American Airlines,Scheduled,Economy,3,Corporate,198.00,AA 2412,LAX,{{+15d>work}} 07:10,AUS,{{+15d>work}} 12:05,2h 55m
+{{+15d>work|%Y%m%d}}-02,Southwest Airlines,Scheduled,Economy,1,Published,176.00,WN 1690,LAX,{{+15d>work}} 06:30,AUS,{{+15d>work}} 11:35,3h 05m

@@ -1,0 +1,8 @@
+{
+  "prompt": "Jenna Brooks needs Minneapolis to Columbus on {{+11d>work|%B %-d}}, getting in around 3 p.m. for the warehouse walkthrough. She'd prefer a nonstop if there's one. Attached is what the agency found.",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/006/fare_search.csv"
+  }
+}

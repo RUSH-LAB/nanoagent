@@ -1,11 +1,10 @@
-"""Use case 003 of energy-corporate-flight-booking: a single traveller with no visit yet, 25 days after the assignment started."""
+"""Use case 003 of energy-corporate-flight-booking: a single traveller's first home visit, with no previous trip to count from; the cheapest option is two one-ways."""
 
-from booking import check_answer, dated, expected, visit
+from booking import check_answer, expected, visit
 
-TRIP = visit("Jordan Pike", "ATL", "MSP", dated("-7d"), dated("+177d"), "SINGLE", True, "", True,
-             1088, dated("+18d"), dated("+21d"), dated("+0d"))
+TRIP = visit("ATL", "MSP", "-45d", "+177d", "SINGLE", True, None, True, 1088, "+18d", "+21d")
 EXPECTED = expected("003", TRIP)
 
 
 def check(run):
-    return check_answer(run, EXPECTED)
+    return check_answer(run, "003", TRIP)

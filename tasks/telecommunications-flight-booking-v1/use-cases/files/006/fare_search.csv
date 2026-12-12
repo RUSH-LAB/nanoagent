@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+19d>work|%Y%m%d}}-01,American Airlines,Economy,"Non-refundable, changes for a fee",1120.00,AA 50,DFW,{{+19d>work}} 17:00,LHR,{{+19d>work+1d}} 08:15,9h 15m
+{{+19d>work|%Y%m%d}}-02,American Airlines,Business,"Non-refundable, changes for a fee",4890.00,AA 50,DFW,{{+19d>work}} 17:00,LHR,{{+19d>work+1d}} 08:15,9h 15m
+{{+19d>work|%Y%m%d}}-03,British Airways,Economy,"Non-refundable, changes for a fee",1065.00,BA 192,DFW,{{+19d>work}} 16:15,LHR,{{+19d>work+1d}} 07:30,9h 15m
+{{+19d>work|%Y%m%d}}-04,British Airways,Business,"Non-refundable, changes for a fee",4610.00,BA 192,DFW,{{+19d>work}} 16:15,LHR,{{+19d>work+1d}} 07:30,9h 15m

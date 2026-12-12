@@ -1,0 +1,11 @@
+Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-01,United Airlines,Round trip,Economy,No,268.90,Outbound,UA 1534,ORD,{{+20d}} 09:15,MSP,{{+20d}} 10:42,1h 27m
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-01,United Airlines,Round trip,Economy,No,268.90,Return,UA 2290,MSP,{{+23d}} 16:20,ORD,{{+23d}} 17:49,1h 29m
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-02,United Airlines,Round trip,Economy,Yes,412.60,Outbound,UA 1534,ORD,{{+20d}} 09:15,MSP,{{+20d}} 10:42,1h 27m
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-02,United Airlines,Round trip,Economy,Yes,412.60,Return,UA 2290,MSP,{{+23d}} 16:20,ORD,{{+23d}} 17:49,1h 29m
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-03,Sun Country Airlines,Two one-ways,Economy,No,198.00,Outbound,SY 412,ORD,{{+20d}} 12:10,MSP,{{+20d}} 13:35,1h 25m
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-03,Sun Country Airlines,Two one-ways,Economy,No,198.00,Return,SY 411,MSP,{{+23d}} 15:00,ORD,{{+23d}} 16:28,1h 28m
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-04,Delta Air Lines,Round trip,First,No,455.30,Outbound,DL 2412,ORD,{{+20d}} 07:05,MSP,{{+20d}} 08:30,1h 25m
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-04,Delta Air Lines,Round trip,First,No,455.30,Return,DL 2650,MSP,{{+23d}} 19:30,ORD,{{+23d}} 20:56,1h 26m
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-05,American Airlines,Round trip,Economy,No,301.75,Outbound,AA 3311,ORD,{{+20d}} 14:45,MSP,{{+20d}} 16:12,1h 27m
+{{+20d|%Y%m%d}}-{{+23d|%Y%m%d}}-05,American Airlines,Round trip,Economy,No,301.75,Return,AA 3398,MSP,{{+23d}} 12:05,ORD,{{+23d}} 13:33,1h 28m

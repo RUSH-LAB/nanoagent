@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+4d|%Y%m%d}}-01,American Airlines,Economy,"Non-refundable, changes for a fee",286.00,AA 2311,BOS,{{+4d}} 13:10,CLT,{{+4d}} 15:35,2h 25m
+{{+4d|%Y%m%d}}-02,Delta Air Lines,Economy,"Non-refundable, changes for a fee",301.00,DL 2704,BOS,{{+4d}} 12:40,ATL,{{+4d}} 15:30,2h 50m
+{{+4d|%Y%m%d}}-02,Delta Air Lines,Economy,"Non-refundable, changes for a fee",301.00,DL 1192,ATL,{{+4d}} 16:05,CLT,{{+4d}} 17:10,1h 05m

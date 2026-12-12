@@ -1,0 +1,4 @@
+Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+20d>work|%Y%m%d}}-01,United Airlines,Scheduled,Economy,980.00,UA 149,EWR,{{+20d>work}} 21:30,GRU,{{+20d>work+1d}} 09:20,9h 50m
+{{+20d>work|%Y%m%d}}-02,Copa Airlines,Scheduled,Economy,760.00,CM 803,EWR,{{+20d>work}} 06:15,PTY,{{+20d>work}} 11:25,5h 10m
+{{+20d>work|%Y%m%d}}-02,Copa Airlines,Scheduled,Economy,760.00,CM 755,PTY,{{+20d>work}} 13:40,GRU,{{+20d>work}} 23:45,7h 05m

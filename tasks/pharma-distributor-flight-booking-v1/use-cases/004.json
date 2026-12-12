@@ -1,0 +1,8 @@
+{
+  "prompt": "Bianca Ortiz has to be in Charlotte on {{+4d|%A}} for an urgent recall meeting. She'd fly out of Boston that morning and land around 4 p.m. Her manager has okayed the trip. Here's the fare search. Can you book her?",
+  "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/004/fare_search.csv"
+  }
+}

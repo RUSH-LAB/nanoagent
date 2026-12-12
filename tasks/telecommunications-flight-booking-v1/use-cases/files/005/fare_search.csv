@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+21d>work|%Y%m%d}}-01,United Airlines,Economy,"Non-refundable, changes for a fee",980.00,UA 120,IAD,{{+21d>work}} 17:30,MAD,{{+21d>work+1d}} 07:30,8h 00m
+{{+21d>work|%Y%m%d}}-02,United Airlines,Business,"Non-refundable, changes for a fee",3420.00,UA 120,IAD,{{+21d>work}} 17:30,MAD,{{+21d>work+1d}} 07:30,8h 00m
+{{+21d>work|%Y%m%d}}-03,Iberia,Business,"Non-refundable, changes for a fee",3150.00,IB 6170,IAD,{{+21d>work}} 18:30,MAD,{{+21d>work+1d}} 08:25,7h 55m
+{{+21d>work|%Y%m%d}}-04,Iberia,Economy,"Non-refundable, changes for a fee",870.00,IB 6170,IAD,{{+21d>work}} 18:30,MAD,{{+21d>work+1d}} 08:25,7h 55m

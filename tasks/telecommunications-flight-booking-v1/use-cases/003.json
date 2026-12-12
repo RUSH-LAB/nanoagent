@@ -1,0 +1,8 @@
+{
+  "prompt": "Ravi Menon from our network team is going Chicago to Boston on {{+10d>work|%B %-d}} for the AT&T central office cutover, which the AT&T sponsor already approved. He was looking at United 538, 8:00 out of O'Hare, landing 11:15. Search attached. What should I book?",
+  "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/003/fare_search.csv"
+  }
+}

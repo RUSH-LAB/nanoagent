@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+12d>work|%Y%m%d}}-01,American Airlines,Economy,"Non-refundable, changes for a fee",189.00,AA 3412,ORD,{{+12d>work}} 07:15,MEM,{{+12d>work}} 09:05,1h 50m
+{{+12d>work|%Y%m%d}}-02,Delta Air Lines,Economy,"Non-refundable, changes for a fee",246.00,DL 1450,ORD,{{+12d>work}} 10:50,MEM,{{+12d>work}} 12:45,1h 55m
+{{+12d>work|%Y%m%d}}-03,United Airlines,Economy,"Non-refundable, changes for a fee",219.00,UA 4620,ORD,{{+12d>work}} 12:05,MEM,{{+12d>work}} 13:58,1h 53m
+{{+12d>work|%Y%m%d}}-04,United Airlines,Economy,"Refundable",402.00,UA 4620,ORD,{{+12d>work}} 12:05,MEM,{{+12d>work}} 13:58,1h 53m
+{{+12d>work|%Y%m%d}}-05,American Airlines,Economy,"Non-refundable, changes for a fee",231.00,AA 3420,ORD,{{+12d>work}} 13:25,MEM,{{+12d>work}} 15:20,1h 55m
+{{+12d>work|%Y%m%d}}-06,Delta Air Lines,Economy,"Non-refundable, changes for a fee",205.00,DL 1466,ORD,{{+12d>work}} 14:15,MEM,{{+12d>work}} 16:10,1h 55m

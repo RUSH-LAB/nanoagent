@@ -1,0 +1,6 @@
+Option,Airline,Service,Cabin,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+11d>work|%Y%m%d}}-01,Tradewind Aviation,Charter,Economy,640.00,TJ 118,BDL,{{+11d>work}} 09:00,SAV,{{+11d>work}} 11:35,2h 35m
+{{+11d>work|%Y%m%d}}-02,Delta Air Lines,Scheduled,First,612.00,DL 1145,BDL,{{+11d>work}} 06:00,ATL,{{+11d>work}} 08:40,2h 40m
+{{+11d>work|%Y%m%d}}-02,Delta Air Lines,Scheduled,First,612.00,DL 2236,ATL,{{+11d>work}} 10:05,SAV,{{+11d>work}} 11:05,1h 00m
+{{+11d>work|%Y%m%d}}-03,American Airlines,Scheduled,First,655.00,AA 4830,BDL,{{+11d>work}} 12:15,CLT,{{+11d>work}} 14:20,2h 05m
+{{+11d>work|%Y%m%d}}-03,American Airlines,Scheduled,First,655.00,AA 5112,CLT,{{+11d>work}} 15:40,SAV,{{+11d>work}} 16:45,1h 05m
