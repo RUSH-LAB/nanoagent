@@ -1,0 +1,18 @@
+[project]
+name = "stockfish-engine"
+version = "11"
+description = "Stockfish 11, built from its released source, as the command stockfish."
+requires-python = ">=3.13"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "build_stockfish.py"
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "build_stockfish.py" }]

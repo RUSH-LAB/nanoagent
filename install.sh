@@ -24,6 +24,16 @@ if [[ $(uname -s) == Linux ]]; then
     fi
 fi
 
+# A task's env/ may build a pinned native tool from source (tasks/chess-forced-mate/env/stockfish/) when its packages are fetched.
+if ! command -v c++ >/dev/null; then
+    if [[ $(uname -s) == Darwin ]]; then
+        echo "install.sh: tasks build pinned native tools with a C++ compiler, c++, and there is none: xcode-select --install" >&2
+    else
+        echo "install.sh: tasks build pinned native tools with a C++ compiler, c++, and there is none: sudo apt install build-essential" >&2
+    fi
+    exit 1
+fi
+
 uv sync
 (cd benchmark/harnesses-npm && npm ci)
 (cd benchmark/pi-runner && npm ci && npm run build)

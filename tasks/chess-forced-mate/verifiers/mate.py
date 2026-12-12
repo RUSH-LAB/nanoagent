@@ -1,52 +1,38 @@
 """What every chess-forced-mate verifier checks: the final reply's last <answer> block holds "Mate in: N" and
 "First moves: " with every first move that forces mate in N in alphabetical order, separated by ", ", or only
-"Mate in: none", as SKILL.md states. Whitespace is ignored. The expected answer comes from solve, which follows
-SKILL.md's rules on the case's position."""
+"Mate in: none", as SKILL.md states. Whitespace is ignored. The expected answer comes from solve, which asks
+Stockfish 11, the engine env/ builds, for the mate distance of every legal first move, as SKILL.md says."""
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import chess
+import chess.engine
+
+STOCKFISH = Path(sys.executable).parent / "stockfish"
+DEPTH = 18
 
 
 def solve(fen, most):
-    """The answer's lines: "Mate in: N", the fewest attacker moves, up to most, that force mate from the position, and
-    "First moves: " with every first move that forces it, in alphabetical order; or only "Mate in: none"."""
-    proven = {}
-
-    def mates(board, n):
-        """Whether the side to move mates on its nth move or earlier against every defense."""
-        key = (board.epd(), n)
-        if key not in proven:
-            proven[key] = any(mates_with(board, move, n) for move in list(board.legal_moves))
-        return proven[key]
-
-    def mates_with(board, move, n):
-        """Whether the side to move mates on its nth move or earlier against every defense, starting with move."""
-        if n == 1 and not board.gives_check(move):
-            return False
-        board.push(move)
-        won = board.is_checkmate() or (
-            n > 1 and not board.is_stalemate() and not board.is_insufficient_material() and all(mates_after(board, defense, n - 1) for defense in list(board.legal_moves))
-        )
-        board.pop()
-        return won
-
-    def mates_after(board, defense, n):
-        board.push(defense)
-        won = mates(board, n)
-        board.pop()
-        return won
-
+    """The answer's lines: "Mate in: N", the fewest attacker moves, up to most, in which Stockfish finds a forced mate
+    from the position, and "First moves: " with every first move that forces it, in alphabetical order; or only
+    "Mate in: none". Each first move is searched alone, to depth DEPTH, with one thread, a 16 MB hash and a new game."""
     board = chess.Board(fen)
     if not board.is_valid():
         raise ValueError(f"{fen} is not a legal position: {board.status()!r}")
-    for n in range(1, most + 1):
-        firsts = sorted(move.uci() for move in list(board.legal_moves) if mates_with(board, move, n))
-        if firsts:
-            return [f"Mate in: {n}", "First moves: " + ", ".join(firsts)]
-    return ["Mate in: none"]
+    distances = {}
+    with chess.engine.SimpleEngine.popen_uci(str(STOCKFISH)) as engine:
+        engine.configure({"Threads": 1, "Hash": 16})
+        for move in board.legal_moves:
+            score = engine.analyse(board, chess.engine.Limit(depth=DEPTH), root_moves=[move], game=move)["score"].relative
+            if score.is_mate() and 0 < score.mate() <= most:
+                distances[move.uci()] = score.mate()
+    if not distances:
+        return ["Mate in: none"]
+    fewest = min(distances.values())
+    return [f"Mate in: {fewest}", "First moves: " + ", ".join(sorted(move for move, distance in distances.items() if distance == fewest))]
 
 
 def answer_lines(run):

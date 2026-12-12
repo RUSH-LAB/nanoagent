@@ -1,9 +1,10 @@
-"""Use case 004 of chess-app-move: the move SKILL.md's rules choose in the case's starting session, played by clicks."""
+"""Use case 004 of chess-app-move: the person's 67th move as Black in the coach's annotated game, where they promoted with g1=Q; the side lines are not the game."""
 
-from move import check_move, expected_answer, right_workspace as right_workspace
+import chess
+from move import best_move, check_move
 
-EXPECTED = expected_answer("004")
+EXPECTED = best_move("004/andrei-vs-scamp-annotated.pgn", game=0, move=67, side=chess.BLACK, played="g1=Q")
 
 
 def check(run):
-    return check_move(run, "004", EXPECTED)
+    return check_move(run, EXPECTED)

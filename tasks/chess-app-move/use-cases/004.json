@@ -1,7 +1,7 @@
 {
-  "prompt": "Can you make my move? The game is open in my chess app in this folder, I'm playing Black, and I really don't want to blunder this one.",
+  "prompt": "My coach went through this rapid game with me and left notes in the file, but we never got to the ending. On move 67 I finally made a new queen and somehow the game still ended in a draw. What was the right move at that point?",
   "verifier": "verifiers/verifier_004.py",
   "files": {
-    ".chess-app/session.bin": "use-cases/files/004/.chess-app/session.bin"
+    "andrei-vs-scamp-annotated.pgn": "use-cases/files/004/andrei-vs-scamp-annotated.pgn"
   }
 }

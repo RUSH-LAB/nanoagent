@@ -20,6 +20,7 @@ tasks/<task>/
   env/.python-version          the exact Python every run gets
   env/pyproject.toml           the packages every run gets
   env/uv.lock                  their exact versions
+  env/<tool>/                  a uv path package building a pinned native tool (optional)
   use-cases/001.json ... 005.json
   use-cases/files/NNN/...      the files case NNN's workspace starts with (optional)
   verifiers/verifier_001.py ... verifier_005.py
@@ -63,7 +64,7 @@ A job that only repeats one already in the benchmark, the same job and decision 
 
 ## 3. The environment
 
-`env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools, the job or the verifiers need, often none. Run `uv lock` in `env/` to write `uv.lock`.
+`env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools, the job or the verifiers need, often none. Run `uv lock` in `env/` to write `uv.lock`. A native tool no wheel ships (a chess engine, say) is a uv path package in `env/`, listed in `[tool.uv.sources]` with `path`, that builds it from its source, pinned by its hash, when the packages are fetched, with the host's C++ compiler, and installs it into the environment, failing if the build is not the pinned one: `tasks/chess-forced-mate/env/stockfish/` builds Stockfish 11 this way.
 
 ## 4. The use cases
 
