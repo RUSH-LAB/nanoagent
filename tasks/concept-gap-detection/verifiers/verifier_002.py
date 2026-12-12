@@ -1,12 +1,11 @@
-"""Use case 002 of concept-gap-detection: a sample, at least 14 papers, cosine 0.8, Jaccard 0.02: machine translation and
-machine translation evaluation are a nested pair, and neural and unsupervised machine translation fall just under 0.8."""
+"""Use case 002 of concept-gap-detection: EMNLP 2023, at least 10 papers, cosine 0.7, Jaccard 0.025: natural language inference and natural language understanding share 1 of 40 papers, a Jaccard exactly at the setting, which counts."""
 
 from gaps import CASES, answer, check_answer
 
-CONCEPTS = CASES / "files/002/concepts.jsonl"
-SETTINGS = (14, "0.8", "0.02")
-EXPECTED = answer(CONCEPTS, *SETTINGS)
+WORKS = [CASES / "files/002/openalex-emnlp-2023.jsonl"]
+SETTINGS = (10, "0.7", "0.025")
+EXPECTED = answer(WORKS, *SETTINGS)
 
 
 def check(run):
-    return check_answer(run, CONCEPTS, *SETTINGS)
+    return check_answer(run, EXPECTED)

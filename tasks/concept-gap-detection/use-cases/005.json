@@ -1,7 +1,7 @@
 {
-  "prompt": "Trying a stricter definition of a gap for the workshop paper. A concept needs at least 20 papers, close means cosine 0.8 and up, and the overlap has to be tiny, a Jaccard of 0.005 or less. The tagger output for the full Anthology is attached. What comes out?",
+  "prompt": "I want to check a hunch before our workshop talk that EMNLP 2024 had no real blind spots among its popular topics. In the attached OpenAlex export of the EMNLP 2024 papers, are there pairs of keywords, each on 20 or more papers, with an embedding cosine of at least 0.7 and a Jaccard of 0.02 or less?",
   "verifier": "verifiers/verifier_005.py",
   "files": {
-    "concepts.jsonl": "use-cases/files/005/concepts.jsonl"
+    "openalex-emnlp-2024.jsonl": "use-cases/files/005/openalex-emnlp-2024.jsonl"
   }
 }

@@ -1,48 +1,71 @@
 """What every concept-gap-detection verifier checks: the final reply's last <answer> block holds one "a | b" line per
-research gap, the two concept names in alphabetical order and the lines sorted, or only "none", as SKILL.md states.
-The rules are the student's (rule.py, a copy of submissions/concept-gap-detection/src/plugin/rule.py), and gaps
-follows its related_pairs and exact_gaps (src/plugin/bundle.py, src/plugin/exact.py), reading the case's
-concepts.jsonl instead of the bundled corpus."""
+research gap, the two keywords in plain character order and the lines sorted, or only "none", as SKILL.md states.
+
+The cases' works files are real OpenAlex records, fetched on 2026-12-12 from
+https://api.openalex.org/works?filter=primary_location.source.id:<source>,publication_year:<year>
+&select=id,doi,display_name,publication_year,keywords&sort=publication_date:asc,display_name:asc&per_page=200&page=<n>
+every page, one work per line: EMNLP (source S4363608991) 2023 and 2024, 1123 and 1389 works, and ACL (source
+S4393915740, "Proceedings of the conference - Association for Computational Linguistics. Meeting") 2023 and 2024,
+1249 and 1035 works. Meanings are WordLlama's embeddings (wordllama 0.4.0.post1, its bundled l2_supercat 256-dimension
+model, pinned with its wheels' hashes in env/uv.lock), computed on the CPU in the task's env/."""
 
 import json
 import re
 from fractions import Fraction
 from pathlib import Path
 
-from rule import is_gap, nested, similar
+import numpy as np
+import wordllama
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases"
+MARGIN = 1e-3  # a cosine that decides a pair is at least this far from the setting, so every machine decides it alike
+NON_ALNUM = re.compile(r"[^a-z0-9]+")
 
 
-def load(path):
-    """The concepts of a concepts.jsonl: (name, embedding, set of paper ids) each."""
-    rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
-    return [(row["concept"], row["embedding"], set(row["papers"])) for row in rows]
+def keyword_papers(paths):
+    """Each keyword's display_name and the set of ids of the works listing it, over all the files."""
+    papers = {}
+    for path in paths:
+        for line in Path(path).read_text(encoding="utf-8").splitlines():
+            work = json.loads(line)
+            for keyword in work["keywords"]:
+                papers.setdefault(keyword["display_name"], set()).add(work["id"])
+    return papers
 
 
-def gaps(path, min_papers, threshold, max_jaccard):
-    """Every gap: two distinct frequent concepts that are similar, not nested, and whose papers' Jaccard is at most
-    max_jaccard; each pair in alphabetical order, the pairs sorted."""
-    threshold, max_jaccard = Fraction(threshold), Fraction(max_jaccard)
-    chosen = [concept for concept in load(path) if len(concept[2]) >= min_papers]
+def phrase(name):
+    """A name's normalized words, space-padded: lowercase, every character outside a-z and 0-9 a space, and a word
+    longer than 3 characters ending in "s", but not "ss", "us" or "is", without that "s"."""
+    words = NON_ALNUM.sub(" ", name.lower()).split()
+    stems = [w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")) else w for w in words]
+    return " " + " ".join(stems) + " "
+
+
+def nested(a, b):
+    """Whether one name's phrase occurs as whole words inside the other's, e.g. translation and machine translation."""
+    return phrase(a) in phrase(b) or phrase(b) in phrase(a)
+
+
+def answer(paths, min_papers, cosine, max_jaccard):
+    """EXPECTED: one "a | b" line per gap, sorted, or ["none"]. Fails when a cosine that decides a pair is within
+    MARGIN of the setting."""
+    papers = keyword_papers(paths)
+    names = sorted(name for name, ids in papers.items() if len(ids) >= min_papers)
+    model = wordllama.WordLlama.load(cache_dir=Path(wordllama.__file__).parent, disable_download=True)
+    vectors = model.embed(names).astype(np.float64)
+    vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
+    cosines = vectors @ vectors.T
     found = []
-    for x, (name_i, vector_i, papers_i) in enumerate(chosen):
-        for name_j, vector_j, papers_j in chosen[x + 1:]:
-            dot = sum(u * v for u, v in zip(vector_i, vector_j))
-            if not similar(dot, sum(u * u for u in vector_i), sum(v * v for v in vector_j), threshold):
+    for i, a in enumerate(names):
+        for k in range(i + 1, len(names)):
+            b = names[k]
+            if nested(a, b) or Fraction(len(papers[a] & papers[b]), len(papers[a] | papers[b])) > Fraction(max_jaccard):
                 continue
-            if nested(name_i, name_j):
-                continue
-            inter = len(papers_i & papers_j)
-            union = len(papers_i) + len(papers_j) - inter
-            if is_gap(inter, union, max_jaccard):
-                found.append(tuple(sorted((name_i, name_j))))
-    return sorted(found)
-
-
-def answer(path, min_papers, threshold, max_jaccard):
-    """EXPECTED: one "a | b" line per gap, or ["none"]."""
-    return [f"{a} | {b}" for a, b in gaps(path, min_papers, threshold, max_jaccard)] or ["none"]
+            if abs(cosines[i, k] - float(cosine)) < MARGIN:
+                raise ValueError(f"the cosine of {a!r} and {b!r}, {cosines[i, k]}, is within {MARGIN} of {cosine}")
+            if cosines[i, k] >= float(cosine):
+                found.append(f"{a} | {b}")
+    return sorted(found) or ["none"]
 
 
 def answer_lines(run):
@@ -53,12 +76,11 @@ def answer_lines(run):
     return [line.strip() for line in blocks[-1].splitlines() if line.strip()] if blocks else None
 
 
-def check_answer(run, path, min_papers, threshold, max_jaccard):
-    """Whether the answer's lines are exactly the gaps, in order."""
+def check_answer(run, want):
+    """Whether the answer's lines are exactly the gaps ``want``, in order."""
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    want = answer(path, min_papers, threshold, max_jaccard)
     got = [re.sub(r"\s*\|\s*", " | ", " ".join(line.split())) for line in lines]
     extra = [line for line in got if line not in want]
     if extra:
