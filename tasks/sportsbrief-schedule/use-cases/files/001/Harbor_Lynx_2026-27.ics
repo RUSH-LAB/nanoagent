@@ -1,0 +1,559 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Harbor Lynx//Schedule Feed 2.1//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Harbor Lynx 2026-27 Schedule
+X-WR-TIMEZONE:America/Chicago
+BEGIN:VEVENT
+UID:lynx-event-01@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART;VALUE=DATE:20261003
+SUMMARY:Lynx Fan Fest
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-001@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261021T003000Z
+DTEND:20261021T030000Z
+SUMMARY:Bayou Herons at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-002@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261023T000000Z
+DTEND:20261023T023000Z
+SUMMARY:Ridge Wolves at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-003@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261025T000000Z
+DTEND:20261025T023000Z
+SUMMARY:Harbor Lynx at Lakeside Cranes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-004@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261027T000000Z
+DTEND:20261027T023000Z
+SUMMARY:Harbor Lynx at Delta Otters
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-005@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261029T000000Z
+DTEND:20261029T023000Z
+SUMMARY:Canyon Hawks at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-006@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261031T000000Z
+DTEND:20261031T023000Z
+SUMMARY:Harbor Lynx at Summit Foxes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-007@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261101T230000Z
+DTEND:20261102T013000Z
+SUMMARY:Prairie Bison at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-008@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261104T010000Z
+DTEND:20261104T033000Z
+SUMMARY:Harbor Lynx at Summit Foxes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-009@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261105T013000Z
+DTEND:20261105T040000Z
+SUMMARY:Harbor Lynx at Canyon Hawks
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-010@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261107T010000Z
+DTEND:20261107T033000Z
+SUMMARY:Harbor Lynx at Ridge Wolves
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-011@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261108T200000Z
+DTEND:20261108T223000Z
+SUMMARY:Delta Otters at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-012@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261111T010000Z
+DTEND:20261111T033000Z
+SUMMARY:Lakeside Cranes at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-013@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261114T010000Z
+DTEND:20261114T033000Z
+SUMMARY:Bayou Herons at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-014@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261115T010000Z
+DTEND:20261115T033000Z
+SUMMARY:Harbor Lynx at Prairie Bison
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-015@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261118T013000Z
+DTEND:20261118T040000Z
+SUMMARY:Harbor Lynx at Delta Otters
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-016@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261120T010000Z
+DTEND:20261120T033000Z
+SUMMARY:Harbor Lynx at Lakeside Cranes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-017@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261122T010000Z
+DTEND:20261122T033000Z
+SUMMARY:Harbor Lynx at Bayou Herons
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-018@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261125T010000Z
+DTEND:20261125T033000Z
+SUMMARY:Summit Foxes at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-019@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261126T010000Z
+DTEND:20261126T033000Z
+SUMMARY:Ridge Wolves at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-020@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261128T010000Z
+DTEND:20261128T033000Z
+SUMMARY:Canyon Hawks at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-021@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261129T200000Z
+DTEND:20261129T223000Z
+SUMMARY:Prairie Bison at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-022@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261203T010000Z
+DTEND:20261203T033000Z
+SUMMARY:Delta Otters at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-023@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261205T010000Z
+DTEND:20261205T033000Z
+SUMMARY:Harbor Lynx at Canyon Hawks
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-024@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261206T010000Z
+DTEND:20261206T033000Z
+SUMMARY:Harbor Lynx at Ridge Wolves
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-025@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261209T010000Z
+DTEND:20261209T033000Z
+SUMMARY:Lakeside Cranes at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-026@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261211T013000Z
+DTEND:20261211T040000Z
+SUMMARY:Harbor Lynx at Bayou Herons
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-027@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261213T010000Z
+DTEND:20261213T033000Z
+SUMMARY:Harbor Lynx at Summit Foxes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-028@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261215T010000Z
+DTEND:20261215T033000Z
+SUMMARY:Prairie Bison at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-029@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261217T010000Z
+DTEND:20261217T033000Z
+SUMMARY:Ridge Wolves at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-030@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261220T010000Z
+DTEND:20261220T033000Z
+SUMMARY:Canyon Hawks at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-031@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261223T010000Z
+DTEND:20261223T033000Z
+SUMMARY:Harbor Lynx at Delta Otters
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-032@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261227T010000Z
+DTEND:20261227T033000Z
+SUMMARY:Harbor Lynx at Prairie Bison
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-033@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261227T230000Z
+DTEND:20261228T013000Z
+SUMMARY:Harbor Lynx at Lakeside Cranes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-034@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261230T010000Z
+DTEND:20261230T033000Z
+SUMMARY:Harbor Lynx at Canyon Hawks
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-035@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270101T000000Z
+DTEND:20270101T023000Z
+SUMMARY:Summit Foxes at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-036@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270103T010000Z
+DTEND:20270103T033000Z
+SUMMARY:Bayou Herons at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-037@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270105T010000Z
+DTEND:20270105T033000Z
+SUMMARY:Delta Otters at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-038@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270107T010000Z
+DTEND:20270107T033000Z
+SUMMARY:Harbor Lynx at Ridge Wolves
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-039@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270109T010000Z
+DTEND:20270109T033000Z
+SUMMARY:Harbor Lynx at Summit Foxes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-040@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270110T200000Z
+DTEND:20270110T223000Z
+SUMMARY:Harbor Lynx at Bayou Herons
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-041@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270112T010000Z
+DTEND:20270112T033000Z
+SUMMARY:Harbor Lynx at Canyon Hawks
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-042@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270115T010000Z
+DTEND:20270115T033000Z
+SUMMARY:Lakeside Cranes at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-043@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270117T010000Z
+DTEND:20270117T033000Z
+SUMMARY:Prairie Bison at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-044@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270117T230000Z
+DTEND:20270118T013000Z
+SUMMARY:Ridge Wolves at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-045@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270121T010000Z
+DTEND:20270121T033000Z
+SUMMARY:Harbor Lynx at Lakeside Cranes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-046@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270123T010000Z
+DTEND:20270123T033000Z
+SUMMARY:Summit Foxes at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-047@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270124T200000Z
+DTEND:20270124T223000Z
+SUMMARY:Harbor Lynx at Delta Otters
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-048@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270127T010000Z
+DTEND:20270127T033000Z
+SUMMARY:Canyon Hawks at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-049@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270129T010000Z
+DTEND:20270129T033000Z
+SUMMARY:Harbor Lynx at Prairie Bison
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-050@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270131T010000Z
+DTEND:20270131T033000Z
+SUMMARY:Bayou Herons at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-game-051@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261220T230000Z
+DTEND:20261221T013000Z
+SUMMARY:Lakeside Cranes at Harbor Lynx
+LOCATION:Harbor Arena\, Harbor City
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lynx-event-02@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260914T150000Z
+DTEND:20260914T160000Z
+SUMMARY:Single-game tickets on sale
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

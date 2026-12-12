@@ -1,0 +1,330 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ridgemont Athletics//Composite Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ridgemont Owls Volleyball 2026
+X-WR-TIMEZONE:America/Chicago
+BEGIN:VEVENT
+UID:owls-event-01@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260822T000000Z
+DTEND:20260822T013000Z
+SUMMARY:Meet the Owls fan night
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-001@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260829T000000Z
+DTEND:20260829T020000Z
+SUMMARY:Fort Kellogg Falcons at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-002@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260829T190000Z
+DTEND:20260829T210000Z
+SUMMARY:St. Brendan Saints at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-003@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260901T233000Z
+DTEND:20260902T013000Z
+SUMMARY:Ridgemont Owls at Holloway Hawks
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-004@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260905T000000Z
+DTEND:20260905T020000Z
+SUMMARY:Ridgemont Owls at Eastbrook Eagles
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-005@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260905T220000Z
+DTEND:20260906T000000Z
+SUMMARY:Ridgemont Owls at Northfield Rams
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-006@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260912T000000Z
+DTEND:20260912T020000Z
+SUMMARY:Calloway Cardinals at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-007@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260912T190000Z
+DTEND:20260912T210000Z
+SUMMARY:Delmar Dragons at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-008@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260919T000000Z
+DTEND:20260919T020000Z
+SUMMARY:Ridgemont Owls at Whitmore Wildcats
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-009@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260920T000000Z
+DTEND:20260920T020000Z
+SUMMARY:Ridgemont Owls at Coastal Tech Mariners
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-010@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260926T000000Z
+DTEND:20260926T020000Z
+SUMMARY:Northfield Rams at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-011@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260926T190000Z
+DTEND:20260926T210000Z
+SUMMARY:Eastbrook Eagles at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-012@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20260930T233000Z
+DTEND:20261001T013000Z
+SUMMARY:Holloway Hawks at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-013@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261003T000000Z
+DTEND:20261003T020000Z
+SUMMARY:Ridgemont Owls at Delmar Dragons
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-014@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261003T190000Z
+DTEND:20261003T210000Z
+SUMMARY:Ridgemont Owls at Calloway Cardinals
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-015@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261010T000000Z
+DTEND:20261010T020000Z
+SUMMARY:Whitmore Wildcats at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-016@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261011T000000Z
+DTEND:20261011T020000Z
+SUMMARY:Coastal Tech Mariners at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-017@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261013T233000Z
+DTEND:20261014T013000Z
+SUMMARY:Ridgemont Owls at St. Brendan Saints
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-018@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261017T000000Z
+DTEND:20261017T020000Z
+SUMMARY:Ridgemont Owls at Fort Kellogg Falcons
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-019@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261018T180000Z
+DTEND:20261018T200000Z
+SUMMARY:Ridgemont Owls at Holloway Hawks
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-020@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261024T000000Z
+DTEND:20261024T020000Z
+SUMMARY:Eastbrook Eagles at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-021@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261024T190000Z
+DTEND:20261024T210000Z
+SUMMARY:Northfield Rams at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-022@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261031T000000Z
+DTEND:20261031T020000Z
+SUMMARY:Ridgemont Owls at Calloway Cardinals
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-023@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261101T000000Z
+DTEND:20261101T020000Z
+SUMMARY:Delmar Dragons at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-024@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261107T010000Z
+DTEND:20261107T030000Z
+SUMMARY:St. Brendan Saints at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-025@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261107T200000Z
+DTEND:20261107T220000Z
+SUMMARY:Fort Kellogg Falcons at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-026@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261114T010000Z
+DTEND:20261114T030000Z
+SUMMARY:Ridgemont Owls at Northfield Rams
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-027@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261114T230000Z
+DTEND:20261115T010000Z
+SUMMARY:Ridgemont Owls at Eastbrook Eagles
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-028@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261121T010000Z
+DTEND:20261121T030000Z
+SUMMARY:Whitmore Wildcats at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-game-029@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261121T200000Z
+DTEND:20261121T220000Z
+SUMMARY:Coastal Tech Mariners at Ridgemont Owls
+LOCATION:Pruitt Gymnasium\, Ridgemont
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:owls-event-02@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261124T000000Z
+DTEND:20261124T003000Z
+SUMMARY:Conference tournament bracket announced
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
