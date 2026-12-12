@@ -51,26 +51,41 @@ If your submission was kept, it is in `tasks/` under the same name. It may look 
 
 If your submission was dropped, it is listed below by reason. Drops are final. The full reason for each is in `submissions/invalid.json`.
 
-- Duplicate of another task: `anixter-flight-policy`, `caltrans-flight-policy`, `carters-flight-policy`, `ce52-fragmented-file-reconstructor`, `ce52-grid-game-replay-validator`, `ce52-subtitle-gap-planner`, `chess-best-move`, `city-weather`, `enisa-flight-policy`, `eu-rail-flight-policy`, `fedex-office-flight-policy`, `georgia-sao-flight-policy`, `goodman-networks-flight-policy`, `hillrom-flight-policy`, `iucn-flight-policy`, `lsu-pm13-flight-policy`, `mate-in-n`, `miami-flight-policy`, `mississippi-flight-policy`, `njc-v328-flight-policy`, `oas-flight-policy`, `ontario-travel-flight-policy`, `opml-flight-policy`, `pharma-distributor-flight-booking`, `standex-flight-policy`, `thornton-tomasetti-flight-policy`, `uc-g28-flight-policy`, `ucf-flight-policy`, `vumc-flight-policy`
 - No code computes the answer: `gitignore-decision-explainer`, `json-repairer`, `log-triage`, `mcq-grading`, `open-ended-rubric-grading`, `paraphrase-check`, `product-match`, `stat-pick`, `tool-index-selector`
-- The answer changes over time: `citibike-nearby`, `etf-finder`, `houston-concerts`, `nasdaq-drops`, `pubmed-related-paper`, `top-ncbi-cite`
+- Not a real request: `bloom-memory-auditor`, `bpe-tokenize`, `browsing-retry-auditor`, `caption-writer`, `catalog-every-source`, `semver-lock-solver`, `sportsbrief-changes`
+- General coding exercise: `ce52-byte-fragment-rebuilder`, `ce52-dungeon-replay-checker`, `ce52-fragmented-file-reconstructor`, `ce52-grid-game-replay-validator`, `ce52-pixel-layer-compositor`, `concept-cooccurrence-query`
 - Not made fair: `duplicate-question-triage`, `file-organizer`, `ledger-reconcile`, `lsh-similar-pairs`, `regex-infer`, `telecommunications-flight-booking`
+- The answer changes over time: `citibike-nearby`, `etf-finder`, `houston-concerts`, `nasdaq-drops`, `pubmed-related-paper`, `top-ncbi-cite`
 - Not verifiable by design: `code-optimize`, `dep-upgrade`, `issue-repro`
 - Needs an account: `cite-every-entry`, `connect-and-report`
 - Not natural without a repository: `commit-semver-bump`, `git-bisect-forensics`
-- Not a real request: `semver-lock-solver`, `sportsbrief-changes`
-- Runs the agent's code: `mbpp-verified-solver`
+- Runs the agent's code: `avl-tree-operations`, `mbpp-verified-solver`
 
-A duplicate is a task with the same job and rules as one already in the benchmark, only with another organization's names or numbers; its reason names the task that covers it. If your task was dropped, write a new one in its place (Step 3).
+If your task was dropped, write a new one in its place (Step 3).
 
-If you can't find your submission in either place, contact the course staff with its original name and repository link.
+If your submission was a duplicate, it is listed below under the task it was merged into. A duplicate is a task with the same job and rules as one already in the benchmark, only with another organization's names or numbers. It is not a failure: it counts toward your 5 tasks, and the task it counts as is the kept task its reason names in `submissions/duplicates.json`.
+
+- Merged into `av-mystery-cipher`: `cipher-crack`
+- Merged into `ce52-subtitle-timeline-repairer`: `ce52-subtitle-gap-planner`
+- Merged into `chess-forced-mate`: `chess-best-move`, `mate-in-n`
+- Merged into `defra-flight-policy`: `mississippi-flight-policy`
+- Merged into `dollar-general-flight-policy`: `pharma-distributor-flight-booking`
+- Merged into `fsd-africa-flight-policy`: `georgia-sao-flight-policy`, `hillrom-flight-policy`
+- Merged into `idi-flight-policy`: `oas-flight-policy`
+- Merged into `tamucc-flight-policy`: `opml-flight-policy`
+- Merged into `uiowa-flight-policy`: `lsu-pm13-flight-policy`, `miami-flight-policy`, `thornton-tomasetti-flight-policy`, `uc-g28-flight-policy`
+- Merged into `uk-dbt-flight-policy`: `anixter-flight-policy`, `caltrans-flight-policy`, `carters-flight-policy`, `enisa-flight-policy`, `eu-rail-flight-policy`, `fedex-office-flight-policy`, `goodman-networks-flight-policy`, `iucn-flight-policy`, `njc-v328-flight-policy`, `ontario-travel-flight-policy`, `standex-flight-policy`, `vumc-flight-policy`
+- Merged into `vt-airfare-policy-booking`: `ucf-flight-policy`
+- Merged into `weather-alert`: `city-weather`
+
+If you can't find your submission in any of these places, contact the course staff with its original name and repository link.
 
 Step 3. Revise or add a task
 
 What you need to do:
 
 - **Add 5 more use cases to each of your tasks** (`006` to `010`), so each task has 10. Your 5 differ in substance from ours and from each other, and follow the checklist below.
-- **Have 5 tasks of your own, each at least medium.** Your submissions that we kept in `tasks/` count toward the 5. If fewer than 5 were kept, write new tasks, each with 10 use cases.
+- **Have 5 tasks of your own, each at least medium.** Your submissions that we kept in `tasks/`, and your duplicates, count toward the 5. If fewer than 5 were kept, write new tasks, each with 10 use cases.
 - **Task difficulty:** Measure the average number of tool calls across the task's 10 use cases using the reference Codex harness on the default model and settings:
   - **Easy:** Average ≤ 2 — revise.
   - **Medium:** 2 < average ≤ 4 — acceptable.

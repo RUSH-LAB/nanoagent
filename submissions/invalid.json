@@ -1,43 +1,58 @@
 {
-  "anixter-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy (cabin by flight duration, approval from the right role, spouse or personal travel refused, personal days priced on business dates, preferred or contract carrier) with another organization's names and numbers."
-  },
   "avl-tree-operations": {
     "valid": false,
     "category": "runs the agent's code",
     "reason": "The real request is a student asking why their tree code builds a different tree than their partner's on a test file, and the answer is the fixed code, which only running it can check, and the verifier runs outside the sandbox, so it would run agent code on the host. Asking for the final tree of a long operations file instead is not a real request."
   },
-  "caltrans-flight-policy": {
+  "bloom-memory-auditor": {
     "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy, dndi-flight-policy, nebraska-flight-policy and fsd-africa-flight-policy (spouse or personal travel refused, a connection that saves enough, arrive before the business, refundable fare threshold, preferred or contract carrier) with another organization's names and numbers."
+    "category": "not a real request",
+    "reason": "auditing what the bot's memory store kept is coding work for the engineers who built the bot, not something a person needs in daily life"
   },
-  "carters-flight-policy": {
+  "bpe-tokenize": {
     "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy, nebraska-flight-policy, dndi-flight-policy, vt-airfare-policy-booking and fsd-africa-flight-policy (cabin by flight duration, extra approval by destination or purpose, a connection that saves enough, alternate airports, travellers per aircraft) with another organization's names and numbers."
+    "category": "not a real request",
+    "reason": "no real user tokenizes text by hand: running the saved tokenizer gives the answer directly, so the job is the tokenizer's own"
+  },
+  "browsing-retry-auditor": {
+    "valid": false,
+    "category": "not a real request",
+    "reason": "debugging a web agent's retries is work for its developers, not something a person needs in daily life, and the rules that decide the answer (which URL parts to ignore, what counts as a retry) are invented for the task"
+  },
+  "caption-writer": {
+    "valid": false,
+    "category": "not a real request",
+    "reason": "the hint pattern is invented for this one game, so no real person needs the skill, and a general version (a plain-English hint) could not be checked by code"
+  },
+  "catalog-every-source": {
+    "valid": false,
+    "category": "not a real request",
+    "reason": "the skill fits only this one invented catalog and its paging tool; the work is scripting an API, a coding task, not something a person needs in daily life"
+  },
+  "ce52-byte-fragment-rebuilder": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "merging byte ranges into a file is a short coding exercise any model can do without the skill; the download format is invented, and real downloaders resume or reassemble files themselves"
+  },
+  "ce52-dungeon-replay-checker": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "following moves on a grid is a short coding exercise any model can do without the skill, and the game is invented, so only its makers would ask"
   },
   "ce52-fragmented-file-reconstructor": {
     "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as ce52-byte-fragment-rebuilder (a short or empty part covers only its bytes, a byte no part covers is missing, any disagreement is a conflict even against a majority, conflict before incomplete before complete), whose cases exercise every rule this task's cases do."
+    "category": "general coding exercise",
+    "reason": "same job and rules as ce52-byte-fragment-rebuilder, which is dropped: merging byte ranges into a file is a short coding exercise any model can do without the skill; the download format is invented, and real downloaders resume or reassemble files themselves"
   },
   "ce52-grid-game-replay-validator": {
     "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same game and rules as ce52-dungeon-replay-checker (walls, edges, a door needing a key, an opened door staying open, pickups, the exit, every input after escaping refused, waits included), whose cases also exercise revisiting a picked square and holding two keys; this task adds only the drawn final map, which follows from the same rules."
+    "category": "general coding exercise",
+    "reason": "same job and rules as ce52-dungeon-replay-checker, which is dropped: following moves on a grid is a short coding exercise any model can do without the skill, and the game is invented, so only its makers would ask"
   },
-  "ce52-subtitle-gap-planner": {
+  "ce52-pixel-layer-compositor": {
     "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as ce52-subtitle-timeline-repairer (shift, clip below 0 and past the end, push to keep the gap, drop a cue whose start is at or after its end, a dropped cue does not count as the previous one, an out-of-order cue), whose cases exercise every rule this task's cases do, and a shift from a cut of a longer video, a zero shift and a zero gap besides."
-  },
-  "chess-best-move": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as chess-forced-mate (mate in one is its N = 1: a knight underpromotion key, Black to move, a position given in words) and chess-app-move (reading the position from a board picture)."
+    "category": "general coding exercise",
+    "reason": "working out the lit pixels from the drawing is standard drawing-file behaviour any model knows, a short coding exercise it can do without the skill, and a real maker would use a pixel editor instead"
   },
   "cite-every-entry": {
     "valid": false,
@@ -49,11 +64,6 @@
     "category": "the answer changes over time",
     "reason": "needs a live service: the job is current Citi Bike availability from the live GBFS feeds (gbfs.citibikenyc.com); a saved snapshot would be the stand-in write-task forbids, and nobody holds such a file"
   },
-  "city-weather": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as weather-alert (which named cities met a weather threshold on a past day in Open-Meteo's archive: inclusive and strict comparisons, frost, rain counting rain and snow), whose cases also exercise the local day across a DST change, exact unit conversion and all or any conditions; this task adds only the output order."
-  },
   "code-optimize": {
     "valid": false,
     "category": "not verifiable by design",
@@ -63,6 +73,11 @@
     "valid": false,
     "category": "not natural without a repository",
     "reason": "natural input the benchmark cannot hold: the commits since the last release live in a repository (tags and full messages with footers); a pasted or exported log would be a stand-in"
+  },
+  "concept-cooccurrence-query": {
+    "valid": false,
+    "category": "general coding exercise",
+    "reason": "counting pairs of tags in a CSV is a coding exercise any model can do without the skill, and the tag file comes from an invented lab tagger, not a real tool"
   },
   "connect-and-report": {
     "valid": false,
@@ -79,35 +94,15 @@
     "category": "not made fair",
     "reason": "the answer is which Cross Validated question a new one duplicates, a judgement no rule in a skill can decide; the key is the site's duplicate links, and its 'none' cases only mean the real original was left out of the five candidates (picked by MinHash), not that no candidate duplicates the question, so a right answer needs a guess at the moderators' call"
   },
-  "enisa-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy, dndi-flight-policy, nebraska-flight-policy and fsd-africa-flight-policy (cabin by flight duration, a connection that saves enough, arrive before the business, refundable fare threshold, rail under a distance or time) with another organization's names and numbers."
-  },
   "etf-finder": {
     "valid": false,
     "category": "the answer changes over time",
     "reason": "the job is which ETFs hold a stock most heavily, which changes with every holdings report; the plugin answers from a frozen SEC N-PORT 2026q3 snapshot (src/plugin/data/snapshot.json.gz), a stand-in nobody asking would hold"
   },
-  "eu-rail-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy, dndi-flight-policy and nebraska-flight-policy (cabin by flight duration, approval from the right role, a connection that saves enough, arrive before the business, rail under a distance or time) with another organization's names and numbers."
-  },
-  "fedex-office-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy, fsd-africa-flight-policy and dndi-flight-policy (cabin by flight duration, domestic always coach, cabin by grade or rank, a connection that saves enough) with another organization's names and numbers."
-  },
   "file-organizer": {
     "valid": false,
     "category": "not made fair",
     "reason": "the answer is the shipped binary input files moved into organized/ paths (src/plugin/organizer.py); the generator could not express moved binary files until 21:00, and no remake on that fix finished by the cutoff"
-  },
-  "georgia-sao-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as fsd-africa-flight-policy, dndi-flight-policy, vt-airfare-policy-booking and alaska-aam60-flight-policy (domestic always coach, a connection that saves enough, refundable fare threshold, Fly America, airline credit) with another organization's names and numbers."
   },
   "git-bisect-forensics": {
     "valid": false,
@@ -119,16 +114,6 @@
     "category": "no code computes the answer",
     "reason": "the person's question is what git ignores, but the submission's rules (verifier/rules.py) are an invented subset that git contradicts: a pattern without a slash matches only at the root, * crosses /, a negation re-includes a file inside an excluded directory, and a directory pattern matches a file; nothing in it computes git's real decision"
   },
-  "goodman-networks-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy, fsd-africa-flight-policy, dndi-flight-policy and dollar-general-flight-policy (cabin by flight duration, domestic always coach, approval above a fare amount, lowest fare in a time window) with another organization's names and numbers."
-  },
-  "hillrom-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as fsd-africa-flight-policy, dndi-flight-policy and uk-dbt-flight-policy (cabin by grade or rank, a connection that saves enough, refundable fare threshold, preferred or contract carrier, travellers per aircraft) with another organization's names and numbers."
-  },
   "houston-concerts": {
     "valid": false,
     "category": "the answer changes over time",
@@ -138,11 +123,6 @@
     "valid": false,
     "category": "not verifiable by design",
     "reason": "not verifiable by design: the student's verifier needs a live repository checkout with its installed environment (start_instance) and a judge that runs the project's tests and fetches the upstream fix over the network (submissions/issue-repro/verifier/instance.py, judge.py)"
-  },
-  "iucn-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy, ipa-flight-policy and dndi-flight-policy (cabin by flight duration, medical reason for a higher cabin, approval from the right role, a connection that saves enough, rail under a distance or time) with another organization's names and numbers."
   },
   "json-repairer": {
     "valid": false,
@@ -164,16 +144,6 @@
     "category": "not made fair",
     "reason": "in a case the agent holds the embeddings, so the job is every keyword pair with cosine at least t, and on the student's real data (nlp-small, nlp-large) no rule a person could skip changes an answer: the vectors are all unit length (norm 1000000 plus or minus 1), so an unnormalized dot product or Euclidean distance selects the same pairs, there are no duplicate spellings, and no pair lies within 3.6e-5 of any threshold from 0.6 to 0.9; only the synthetic edge-cases set, whose keywords are names like cos-0.80-with-base, has ties"
   },
-  "lsu-pm13-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uiowa-flight-policy, nebraska-flight-policy and uk-dbt-flight-policy (higher cabin only at no extra cost, extra approval by destination or purpose, spouse or personal travel refused, arrive before the business, preferred or contract carrier) with another organization's names and numbers."
-  },
-  "mate-in-n": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as chess-forced-mate (every first move that forces mate within N against every defence: stalemate refutes a line, an underpromotion key, a quiet key, more than one key, Black to move), whose cases also exercise castling rights from words, en passant and reporting the fewest moves."
-  },
   "mbpp-verified-solver": {
     "valid": false,
     "category": "runs the agent's code",
@@ -184,55 +154,20 @@
     "category": "no code computes the answer",
     "reason": "the submission grades nothing: pin_exam_grades returns Expected_MCQ_Grades.csv, the dataset's manual evaluations, typed in; the only grades that differ from comparing letters with the key are 22 written-out answers judged by hand under a rule of taste (a small typo allowed 'when its meaning is preserved')"
   },
-  "miami-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uiowa-flight-policy, uk-dbt-flight-policy, defra-flight-policy, dndi-flight-policy and vt-airfare-policy-booking (higher cabin only at no extra cost, economy sold out, approval not yet given, a connection that saves enough, Fly America) with another organization's names and numbers."
-  },
-  "mississippi-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as defra-flight-policy, shipping-company-flight-booking, dndi-flight-policy, nebraska-flight-policy and alaska-aam60-flight-policy (approval not yet given, who is covered, a connection that saves enough, arrive before the business, airline credit) with another organization's names and numbers."
-  },
   "nasdaq-drops": {
     "valid": false,
     "category": "the answer changes over time",
     "reason": "the job screens the Nasdaq-100's members as of the run (nasdaq.nasdaq100() reads today's list from api.nasdaq.com) over the week to yesterday, with closes as Nasdaq lists them now (split-adjusted later): even a past window's answer moves as the index's members and the adjusted closes change"
-  },
-  "njc-v328-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy and nebraska-flight-policy (cabin by flight duration, economy sold out, extra approval by destination or purpose) with another organization's names and numbers."
-  },
-  "oas-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as idi-flight-policy, defra-flight-policy, uk-dbt-flight-policy, blackbaud-flight-policy and dndi-flight-policy (a cabin approval's conditions, approval not yet given, approval from the right role, already ticketed, a connection that saves enough) with another organization's names and numbers."
-  },
-  "ontario-travel-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy, nebraska-flight-policy and shipping-company-flight-booking (approval from the right role, extra approval by destination or purpose, who is covered, arrive before the business) with another organization's names and numbers."
   },
   "open-ended-rubric-grading": {
     "valid": false,
     "category": "no code computes the answer",
     "reason": "the expected result is five teachers' rubric scores for free-text answers (src/plugin/dataset, Sheikh and Soni 2026); nothing in the submission computes a score from an answer, and the verifier only checks the agent's scores against the teachers' within a point, a judgement of how well prose meets each criterion"
   },
-  "opml-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as tamucc-flight-policy, shipping-company-flight-booking, dndi-flight-policy, vt-airfare-policy-booking and dollar-general-flight-policy (the funding source, who is covered, a connection that saves enough, Fly America, advance-booking days) with another organization's names and numbers."
-  },
   "paraphrase-check": {
     "valid": false,
     "category": "no code computes the answer",
     "reason": "each case asks whether two sentences from PAWS mean the same thing, and the answer is the human annotators' label: no code decides whether two sentences are paraphrases, so the verifier could only compare against stored labels, not compute the answer"
-  },
-  "pharma-distributor-flight-booking": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as dollar-general-flight-policy and fsd-africa-flight-policy (lowest fare in a time window, refundable fare threshold, advance-booking days) with another organization's names and numbers."
   },
   "product-match": {
     "valid": false,
@@ -259,11 +194,6 @@
     "category": "not a real request",
     "reason": "its input is a league event-log CSV, which a sports fan does not have and no real source publishes"
   },
-  "standex-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy and dndi-flight-policy (cabin by flight duration, approval above a fare amount, spouse or personal travel refused, a connection that saves enough, preferred or contract carrier) with another organization's names and numbers."
-  },
   "stat-pick": {
     "valid": false,
     "category": "no code computes the answer",
@@ -274,11 +204,6 @@
     "category": "not made fair",
     "reason": "the generator never produced a case whose data gives everything the reference reads (src/plugin/world.py:copy_segments needs each itinerary's local departure times and the booking date); 4 remakes failed on that coverage check, the last on 28 values the case data did not give"
   },
-  "thornton-tomasetti-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uiowa-flight-policy, vt-airfare-policy-booking, defra-flight-policy and dndi-flight-policy (higher cabin only at no extra cost, rest or work on arrival, approval not yet given, a connection that saves enough) with another organization's names and numbers."
-  },
   "tool-index-selector": {
     "valid": false,
     "category": "no code computes the answer",
@@ -288,20 +213,5 @@
     "valid": false,
     "category": "the answer changes over time",
     "reason": "The most-cited paper and its count come from live NIH iCite citation counts, which grow as new papers cite them, so a saved answer goes stale."
-  },
-  "uc-g28-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uiowa-flight-policy, vt-airfare-policy-booking, uk-dbt-flight-policy and alaska-aam60-flight-policy (higher cabin only at no extra cost, rest or work on arrival, approval from the right role, Fly America, airline credit) with another organization's names and numbers."
-  },
-  "ucf-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as vt-airfare-policy-booking, defra-flight-policy, uk-dbt-flight-policy and alaska-aam60-flight-policy (rest or work on arrival, approval not yet given, an emergency relaxing approval, personal days priced on business dates, airline credit) with another organization's names and numbers."
-  },
-  "vumc-flight-policy": {
-    "valid": false,
-    "category": "duplicate of another task",
-    "reason": "Same job and rules as uk-dbt-flight-policy, idi-flight-policy, defra-flight-policy, nebraska-flight-policy and vt-airfare-policy-booking (cabin by flight duration, a cabin approval's conditions, approval not yet given, arrive before the business, Fly America) with another organization's names and numbers."
   }
 }

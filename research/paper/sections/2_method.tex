@@ -120,18 +120,22 @@ We then read each skill and every prompt, with its attachments and its expected 
 Before a task enters the benchmark, a pilot runs its use cases, and a task that the agent solves in all five goes back for revision, since it separates nothing.
 
 \textbf{Dropped submissions.}
-Some jobs cannot be a fair, natural and checkable task, or only repeat one already in the benchmark.
+Some jobs cannot be a fair, natural and checkable task.
 We drop such a job instead of bending it, and record it with one of \NumDropCategories{} reasons, which \Cref{tab:drops} counts.
 A job is not verifiable by design when no program can decide right or wrong, for example when the verdict depends on the speed of the machine or on taste, and it has no code that computes the answer when nothing in the submission computes the expected output from the input.
 It is not natural without a repository when the person would hand over a git repository with its history, and it needs an account when it runs against the mailbox, cloud console or other data of the person.
 Its answer changes over time when the right answer depends on when the run happens, such as current availability or prices, and it is not made fair when the use cases cannot give everything the answer depends on.
 It runs the code of the agent when the answer is a program that only running it can check, since the verifier runs outside the sandbox, and it is not a real request when no person makes it or has its input in that form.
-Last, a job is a duplicate of another task when it has the same job and decision structure as a task already in the benchmark with another organization's names or numbers, so it measures nothing new.
-Among such look-alikes we keep the task whose use cases exercise a rule that no kept task does.
-This is the most common reason, with \NumDuplicates{} of the \NumDropped{} drops, \NumFlightDuplicates{} of them flight bookings under the travel policy of one more organization.
+Last, it is a general coding exercise when it is a short program that any model writes without the skill, such as merging byte ranges or replaying moves on a grid.
+
+\textbf{Duplicates.}
+A submission is a duplicate when it has the same job and decision structure as a task already in the benchmark with another organization's names or numbers, so it measures nothing new.
+Among such look-alikes we keep the task whose use cases exercise a rule that no kept task does, and merge the others into it.
+A duplicate is not a drop: its author gets credit for it as for the kept task.
+There are \NumDuplicates{} duplicates, \NumFlightDuplicates{} of them flight bookings under the travel policy of one more organization.
 
 \textbf{Totals.}
-Of the \NumSubmissions{} submissions of \NumSubmitters{} students, we keep \NumStudentTasks{} from \NumAccounts{} students and drop \NumDropped{}, and we add \NumOwnTasks{} tasks that we wrote ourselves.
+Of the \NumSubmissions{} submissions of \NumSubmitters{} students, we keep \NumStudentTasks{} from \NumAccounts{} students, merge \NumDuplicates{} duplicates into kept tasks and drop \NumDropped{}, and we add \NumOwnTasks{} tasks that we wrote ourselves.
 In total, the benchmark, at version \BenchmarkVersion{}, contains \NumTasks{} tasks and \NumCases{} use cases.
 We group the tasks into \NumCategories{} categories by their domain, and \Cref{tab:categories} gives the number of tasks in each.
 

@@ -31,7 +31,7 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 
 ## 1a. When a job is not a task
 
-Some jobs cannot be a fair, natural, checkable task, or only repeat one already in the benchmark. Drop such a job instead of bending it, and record it in `submissions/invalid.json` under its name, as `"<task>": {"valid": false, "category": "<one of the categories below, word for word>", "reason": "<what in this job puts it there>"}`. These are the only reasons:
+Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of bending it, and record it in `submissions/invalid.json` under its name, as `"<task>": {"valid": false, "category": "<one of the categories below, word for word>", "reason": "<what in this job puts it there>"}`. These are the only reasons:
 
 | Category | What it means | Examples |
 |---|---|---|
@@ -43,9 +43,11 @@ Some jobs cannot be a fair, natural, checkable task, or only repeat one already 
 | not made fair | The cases cannot state or give everything the answer depends on, so a right answer needs a guess. | ledger-reconcile, telecommunications-flight-booking |
 | runs the agent's code | The job's answer is code the agent writes, which only running it can check, and the verifier runs outside the sandbox, so it would run agent code on the host. A query the verifier runs read-only, under an authorizer that allows only reads and a step budget (as sql-query-repair does), is not this. | mbpp-verified-solver |
 | not a real request | No real person makes this request, or has its input in that form, so the task can't simulate a real user. | semver-lock-solver, sportsbrief-changes |
-| duplicate of another task | The same job and decision structure as a task already in the benchmark, with another organization's names or numbers, so it measures nothing new. Of look-alikes, keep the one whose cases exercise a rule no kept task does, and name in the reason the kept tasks that cover each rule. | standex-flight-policy, vumc-flight-policy, pharma-distributor-flight-booking |
+| general coding exercise | A short program any model writes without the skill, such as merging byte ranges or counting pairs in a CSV. | ce52-byte-fragment-rebuilder, concept-cooccurrence-query |
 
 These are final for the job as submitted.
+
+A job that only repeats one already in the benchmark, the same job and decision structure with another organization's names or numbers, is a duplicate, not a drop: it measures nothing new, but its author gets credit. Of look-alikes, keep the one whose cases exercise a rule no kept task does, and record each other in `submissions/duplicates.json` under its name, as `"<task>": {"kept": "<the kept task>", "reason": "<the kept tasks that cover each rule>"}`, for example standex-flight-policy and vumc-flight-policy.
 
 ## 2. The skill
 
@@ -154,7 +156,7 @@ Task
 - [ ] (code) Written to `tasks/<task>/` in the layout of section 1.
 - [ ] (code) `env/` holds `.python-version` (one exact Python), `pyproject.toml` and a current `uv.lock`.
 - [ ] `env/` lists every package the skill's tools, the job or the verifiers need.
-- [ ] The job is none of section 1a's drops; a dropped job is recorded in `submissions/invalid.json` instead.
+- [ ] The job is none of section 1a's drops or duplicates; a dropped job is recorded in `submissions/invalid.json` instead, a duplicate in `submissions/duplicates.json`.
 
 Skill
 - [ ] (code) Its frontmatter holds its folder's name and a one-line description of 30 to 200 characters, and it never mentions `answer.json`.

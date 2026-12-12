@@ -7,7 +7,8 @@ then those of the current runs in outputs/, the runs of HARNESS on sweep.yaml's 
 benchmark's current version (plugins.task_code_hash, plugins.benchmark_version), one per use case. model.tex is the model,
 the harness, how it reaches the model and the time limit of each run; entry_types.tex is the transcript's entry types
 (run.ENTRY_TYPES) by group, each with its meaning (MEANING); categories.tex counts the tasks of each category of
-categories.yaml; drops.tex counts the dropped submissions of submissions/invalid.json by category. From the runs,
+categories.yaml; drops.tex counts the dropped submissions of submissions/invalid.json by category, and the duplicates of
+submissions/duplicates.json, each credited to its author and merged into the kept task it names, are counted apart. From the runs,
 difficulty.tex counts the tasks at each level of the mean tool calls HARNESS made over their use cases, with its mean model
 time, cost and accuracy per run on them, and hardness.tex gives each category's tasks at each level and its accuracy. The
 Example macros are the expected rows of the running example (EXAMPLE), computed by its verifier, and the metrics of its run.
@@ -75,20 +76,24 @@ def tasks() -> list[str]:
 
 
 def counts() -> dict[str, object]:
-    """The tasks and use cases, and the submissions they came from: every submission in submissions/ is a task in tasks/ or
-    a drop in invalid.json, and a task with no submission is one we wrote."""
+    """The tasks and use cases, and the submissions they came from: every submission in submissions/ is exactly one of a task
+    in tasks/, a drop in invalid.json or a duplicate in duplicates.json, whose kept task is in tasks/, and a task with no
+    submission is one we wrote."""
     submissions = sorted(path.name for path in (ROOT / "submissions").iterdir() if path.is_dir())
     sources = json.loads((ROOT / "submissions/sources.json").read_text())
     if sorted(sources) != submissions:
         raise ValueError("submissions/sources.json does not name exactly the folders in submissions/")
     dropped = json.loads((ROOT / "submissions/invalid.json").read_text())
+    duplicates = json.loads((ROOT / "submissions/duplicates.json").read_text())
     made = tasks()
-    if set(dropped) & set(made):
-        raise ValueError(f"invalid.json drops tasks that tasks/ holds: {sorted(set(dropped) & set(made))}")
-    if unsorted := sorted(set(submissions) - set(made) - set(dropped)):
-        raise ValueError(f"submissions neither in tasks/ nor in invalid.json: {unsorted}")
-    if unknown := sorted(set(dropped) - set(submissions)):
-        raise ValueError(f"invalid.json drops what submissions/ does not hold: {unknown}")
+    if overlap := sorted((set(dropped) & set(made)) | (set(duplicates) & set(made)) | (set(dropped) & set(duplicates))):
+        raise ValueError(f"submissions in more than one of tasks/, invalid.json and duplicates.json: {overlap}")
+    if unsorted := sorted(set(submissions) - set(made) - set(dropped) - set(duplicates)):
+        raise ValueError(f"submissions in none of tasks/, invalid.json and duplicates.json: {unsorted}")
+    if unknown := sorted((set(dropped) | set(duplicates)) - set(submissions)):
+        raise ValueError(f"invalid.json or duplicates.json names what submissions/ does not hold: {unknown}")
+    if orphans := sorted(name for name, value in duplicates.items() if value["kept"] not in made):
+        raise ValueError(f"duplicates.json keeps a task that tasks/ does not hold for {orphans}")
     cases = [case for task in made for case in plugins.use_cases(task)]
     if any(len(plugins.use_cases(task)) != 5 for task in made):
         raise ValueError("a task does not have exactly five use cases")
@@ -100,6 +105,9 @@ def counts() -> dict[str, object]:
         "NumCases": thousands(len(cases)),
         "NumSubmissions": len(submissions),
         "NumDropped": len(dropped),
+        "NumDuplicates": len(duplicates),
+        # The duplicates that book a flight under one more organization's travel policy, each named <org>-flight-...
+        "NumFlightDuplicates": len([name for name in duplicates if "-flight-" in name]),
         "NumStudentTasks": len(student),
         "NumOwnTasks": len(made) - len(student),
         "NumSubmitters": len({source["repo"].split("/")[3].lower() for source in sources.values()}),
@@ -210,9 +218,7 @@ def drops() -> tuple[str, dict[str, object]]:
         raise ValueError("invalid.json lists a submission that is not marked invalid")
     rows = ranked(value["category"] for value in dropped.values())
     table = tabular("@{}lr@{}", ["Reason & Submissions \\\\"], [[name[0].upper() + name[1:], str(n)] for name, n in rows])
-    # The duplicates that book a flight under one more organization's travel policy, each named <org>-flight-...
-    flights = [name for name, value in dropped.items() if value["category"] == "duplicate of another task" and "-flight-" in name]
-    return table, {"NumDropCategories": len(rows), "NumDuplicates": dict(rows)["duplicate of another task"], "NumFlightDuplicates": len(flights)}
+    return table, {"NumDropCategories": len(rows)}
 
 
 def example_rows() -> dict[str, object]:

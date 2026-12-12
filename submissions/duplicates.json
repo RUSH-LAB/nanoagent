@@ -1,0 +1,114 @@
+{
+  "anixter-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy (cabin by flight duration, approval from the right role, spouse or personal travel refused, personal days priced on business dates, preferred or contract carrier) with another organization's names and numbers."
+  },
+  "caltrans-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy, dndi-flight-policy, nebraska-flight-policy and fsd-africa-flight-policy (spouse or personal travel refused, a connection that saves enough, arrive before the business, refundable fare threshold, preferred or contract carrier) with another organization's names and numbers."
+  },
+  "carters-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy, nebraska-flight-policy, dndi-flight-policy, vt-airfare-policy-booking and fsd-africa-flight-policy (cabin by flight duration, extra approval by destination or purpose, a connection that saves enough, alternate airports, travellers per aircraft) with another organization's names and numbers."
+  },
+  "ce52-subtitle-gap-planner": {
+    "kept": "ce52-subtitle-timeline-repairer",
+    "reason": "Same job and rules as ce52-subtitle-timeline-repairer (shift, clip below 0 and past the end, push to keep the gap, drop a cue whose start is at or after its end, a dropped cue does not count as the previous one, an out-of-order cue), whose cases exercise every rule this task's cases do, and a shift from a cut of a longer video, a zero shift and a zero gap besides."
+  },
+  "chess-best-move": {
+    "kept": "chess-forced-mate",
+    "reason": "Same job and rules as chess-forced-mate (mate in one is its N = 1: a knight underpromotion key, Black to move, a position given in words) and chess-app-move (reading the position from a board picture)."
+  },
+  "cipher-crack": {
+    "kept": "av-mystery-cipher",
+    "reason": "Cracking a Caesar shift is one of the six ciphers av-mystery-cipher already covers, and any model can do it without the skill."
+  },
+  "city-weather": {
+    "kept": "weather-alert",
+    "reason": "Same job and rules as weather-alert (which named cities met a weather threshold on a past day in Open-Meteo's archive: inclusive and strict comparisons, frost, rain counting rain and snow), whose cases also exercise the local day across a DST change, exact unit conversion and all or any conditions; this task adds only the output order."
+  },
+  "enisa-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy, dndi-flight-policy, nebraska-flight-policy and fsd-africa-flight-policy (cabin by flight duration, a connection that saves enough, arrive before the business, refundable fare threshold, rail under a distance or time) with another organization's names and numbers."
+  },
+  "eu-rail-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy, dndi-flight-policy and nebraska-flight-policy (cabin by flight duration, approval from the right role, a connection that saves enough, arrive before the business, rail under a distance or time) with another organization's names and numbers."
+  },
+  "fedex-office-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy, fsd-africa-flight-policy and dndi-flight-policy (cabin by flight duration, domestic always coach, cabin by grade or rank, a connection that saves enough) with another organization's names and numbers."
+  },
+  "georgia-sao-flight-policy": {
+    "kept": "fsd-africa-flight-policy",
+    "reason": "Same job and rules as fsd-africa-flight-policy, dndi-flight-policy, vt-airfare-policy-booking and alaska-aam60-flight-policy (domestic always coach, a connection that saves enough, refundable fare threshold, Fly America, airline credit) with another organization's names and numbers."
+  },
+  "goodman-networks-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy, fsd-africa-flight-policy, dndi-flight-policy and dollar-general-flight-policy (cabin by flight duration, domestic always coach, approval above a fare amount, lowest fare in a time window) with another organization's names and numbers."
+  },
+  "hillrom-flight-policy": {
+    "kept": "fsd-africa-flight-policy",
+    "reason": "Same job and rules as fsd-africa-flight-policy, dndi-flight-policy and uk-dbt-flight-policy (cabin by grade or rank, a connection that saves enough, refundable fare threshold, preferred or contract carrier, travellers per aircraft) with another organization's names and numbers."
+  },
+  "iucn-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy, ipa-flight-policy and dndi-flight-policy (cabin by flight duration, medical reason for a higher cabin, approval from the right role, a connection that saves enough, rail under a distance or time) with another organization's names and numbers."
+  },
+  "lsu-pm13-flight-policy": {
+    "kept": "uiowa-flight-policy",
+    "reason": "Same job and rules as uiowa-flight-policy, nebraska-flight-policy and uk-dbt-flight-policy (higher cabin only at no extra cost, extra approval by destination or purpose, spouse or personal travel refused, arrive before the business, preferred or contract carrier) with another organization's names and numbers."
+  },
+  "mate-in-n": {
+    "kept": "chess-forced-mate",
+    "reason": "Same job and rules as chess-forced-mate (every first move that forces mate within N against every defence: stalemate refutes a line, an underpromotion key, a quiet key, more than one key, Black to move), whose cases also exercise castling rights from words, en passant and reporting the fewest moves."
+  },
+  "miami-flight-policy": {
+    "kept": "uiowa-flight-policy",
+    "reason": "Same job and rules as uiowa-flight-policy, uk-dbt-flight-policy, defra-flight-policy, dndi-flight-policy and vt-airfare-policy-booking (higher cabin only at no extra cost, economy sold out, approval not yet given, a connection that saves enough, Fly America) with another organization's names and numbers."
+  },
+  "mississippi-flight-policy": {
+    "kept": "defra-flight-policy",
+    "reason": "Same job and rules as defra-flight-policy, shipping-company-flight-booking, dndi-flight-policy, nebraska-flight-policy and alaska-aam60-flight-policy (approval not yet given, who is covered, a connection that saves enough, arrive before the business, airline credit) with another organization's names and numbers."
+  },
+  "njc-v328-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy and nebraska-flight-policy (cabin by flight duration, economy sold out, extra approval by destination or purpose) with another organization's names and numbers."
+  },
+  "oas-flight-policy": {
+    "kept": "idi-flight-policy",
+    "reason": "Same job and rules as idi-flight-policy, defra-flight-policy, uk-dbt-flight-policy, blackbaud-flight-policy and dndi-flight-policy (a cabin approval's conditions, approval not yet given, approval from the right role, already ticketed, a connection that saves enough) with another organization's names and numbers."
+  },
+  "ontario-travel-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy, nebraska-flight-policy and shipping-company-flight-booking (approval from the right role, extra approval by destination or purpose, who is covered, arrive before the business) with another organization's names and numbers."
+  },
+  "opml-flight-policy": {
+    "kept": "tamucc-flight-policy",
+    "reason": "Same job and rules as tamucc-flight-policy, shipping-company-flight-booking, dndi-flight-policy, vt-airfare-policy-booking and dollar-general-flight-policy (the funding source, who is covered, a connection that saves enough, Fly America, advance-booking days) with another organization's names and numbers."
+  },
+  "pharma-distributor-flight-booking": {
+    "kept": "dollar-general-flight-policy",
+    "reason": "Same job and rules as dollar-general-flight-policy and fsd-africa-flight-policy (lowest fare in a time window, refundable fare threshold, advance-booking days) with another organization's names and numbers."
+  },
+  "standex-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy and dndi-flight-policy (cabin by flight duration, approval above a fare amount, spouse or personal travel refused, a connection that saves enough, preferred or contract carrier) with another organization's names and numbers."
+  },
+  "thornton-tomasetti-flight-policy": {
+    "kept": "uiowa-flight-policy",
+    "reason": "Same job and rules as uiowa-flight-policy, vt-airfare-policy-booking, defra-flight-policy and dndi-flight-policy (higher cabin only at no extra cost, rest or work on arrival, approval not yet given, a connection that saves enough) with another organization's names and numbers."
+  },
+  "uc-g28-flight-policy": {
+    "kept": "uiowa-flight-policy",
+    "reason": "Same job and rules as uiowa-flight-policy, vt-airfare-policy-booking, uk-dbt-flight-policy and alaska-aam60-flight-policy (higher cabin only at no extra cost, rest or work on arrival, approval from the right role, Fly America, airline credit) with another organization's names and numbers."
+  },
+  "ucf-flight-policy": {
+    "kept": "vt-airfare-policy-booking",
+    "reason": "Same job and rules as vt-airfare-policy-booking, defra-flight-policy, uk-dbt-flight-policy and alaska-aam60-flight-policy (rest or work on arrival, approval not yet given, an emergency relaxing approval, personal days priced on business dates, airline credit) with another organization's names and numbers."
+  },
+  "vumc-flight-policy": {
+    "kept": "uk-dbt-flight-policy",
+    "reason": "Same job and rules as uk-dbt-flight-policy, idi-flight-policy, defra-flight-policy, nebraska-flight-policy and vt-airfare-policy-booking (cabin by flight duration, a cabin approval's conditions, approval not yet given, arrive before the business, Fly America) with another organization's names and numbers."
+  }
+}
