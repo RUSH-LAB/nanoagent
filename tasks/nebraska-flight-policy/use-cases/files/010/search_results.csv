@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+FZ53-P8Q9,Southwest Airlines,Economy,305.00,Available,Yes,Outbound,WN 1178,BOS,{{+20d>work-1d}} 09:10,MDW,{{+20d>work-1d}} 11:00,2h 50m
+FZ53-P8Q9,Southwest Airlines,Economy,305.00,Available,Yes,Outbound,WN 3346,MDW,{{+20d>work-1d}} 12:15,OMA,{{+20d>work-1d}} 13:45,1h 30m
+CXPC-7TGA,American Airlines,Economy,268.00,Sold out,No,Outbound,AA 1802,BOS,{{+20d>work-1d}} 06:00,DFW,{{+20d>work-1d}} 09:20,4h 20m
+CXPC-7TGA,American Airlines,Economy,268.00,Sold out,No,Outbound,AA 2615,DFW,{{+20d>work-1d}} 10:45,OMA,{{+20d>work-1d}} 12:45,2h 00m
+TZJG-W5DN,Delta Air Lines,Economy,294.00,Available,No,Outbound,DL 1356,BOS,{{+20d>work-1d}} 08:15,MSP,{{+20d>work-1d}} 10:30,3h 15m
+TZJG-W5DN,Delta Air Lines,Economy,294.00,Available,No,Outbound,DL 2071,MSP,{{+20d>work-1d}} 11:50,OMA,{{+20d>work-1d}} 13:15,1h 25m
+QREF-WYER,United Airlines,Economy,311.00,Available,No,Outbound,UA 1543,BOS,{{+20d>work-1d}} 10:00,ORD,{{+20d>work-1d}} 11:55,2h 55m
+QREF-WYER,United Airlines,Economy,311.00,Available,No,Outbound,UA 5739,ORD,{{+20d>work-1d}} 13:20,OMA,{{+20d>work-1d}} 14:55,1h 35m
+DA9G-AG4Y,Delta Air Lines,First,702.00,Available,Yes,Outbound,DL 1356,BOS,{{+20d>work-1d}} 08:15,MSP,{{+20d>work-1d}} 10:30,3h 15m
+DA9G-AG4Y,Delta Air Lines,First,702.00,Available,Yes,Outbound,DL 2071,MSP,{{+20d>work-1d}} 11:50,OMA,{{+20d>work-1d}} 13:15,1h 25m

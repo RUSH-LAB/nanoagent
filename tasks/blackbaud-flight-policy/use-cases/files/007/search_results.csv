@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+R2VX-8KDP,Southwest Airlines,Economy,312.00,Available,No,Outbound,WN 1436,SAN,{{+27d>sat}} 07:05,HNL,{{+27d>sat}} 09:55,5h 50m
+R2VX-8KDP,Southwest Airlines,Economy,312.00,Available,No,Outbound,WN 2117,HNL,{{+27d>sat}} 11:20,OGG,{{+27d>sat}} 12:00,0h 40m
+J7MF-2QAH,Alaska Airlines,Economy,349.00,Available,No,Outbound,AS 853,SAN,{{+27d>sat}} 09:30,OGG,{{+27d>sat}} 12:25,5h 55m
+U4ZE-6NWB,Hawaiian Airlines,Economy,368.00,Available,No,Outbound,HA 15,SAN,{{+27d>sat}} 11:00,OGG,{{+27d>sat}} 13:50,5h 50m
+9TCG-KL3R,United Airlines,Economy,397.00,Available,No,Outbound,UA 2042,SAN,{{+27d>sat}} 08:00,SFO,{{+27d>sat}} 09:35,1h 35m
+9TCG-KL3R,United Airlines,Economy,397.00,Available,No,Outbound,UA 1179,SFO,{{+27d>sat}} 11:05,OGG,{{+27d>sat}} 13:45,5h 40m
+X5HY-PW8E,Hawaiian Airlines,Economy,421.00,Available,No,Outbound,HA 17,SAN,{{+27d>sat}} 13:10,HNL,{{+27d>sat}} 16:00,5h 50m
+X5HY-PW8E,Hawaiian Airlines,Economy,421.00,Available,No,Outbound,HA 268,HNL,{{+27d>sat}} 17:15,OGG,{{+27d>sat}} 17:57,0h 42m

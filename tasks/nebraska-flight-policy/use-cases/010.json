@@ -1,0 +1,8 @@
+{
+  "prompt": "Quick question before I book anything: can the university buy a plane ticket for a job candidate who isn't an employee? Dr. Naomi Feldstein is the finalist for our assistant professor opening in Biology. She's flying in from Boston on {{+20d>work-1d|%A %B %-d}}, and her campus interview starts at 8:30 the next morning. Her interview itinerary is attached to the pre-trip request, which our department chair and the college's financial approver have both approved. If we can, which of these flights should I get her?",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/010/search_results.csv"
+  }
+}

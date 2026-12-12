@@ -1,4 +1,4 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-MG9Q-8U5D,Delta Air Lines,Economy,214.00,Available,No,Outbound,DL 1210,ANC,{{+13d>tue>work}} 08:40,SEA,{{+13d>tue>work}} 12:55,3h 15m
+MG9Q-8U5D,Delta Air Lines,Economy,164.00,Available,No,Outbound,DL 1210,ANC,{{+13d>tue>work}} 08:40,SEA,{{+13d>tue>work}} 12:55,3h 15m
 U8CF-DBWU,Alaska Airlines,Economy,268.00,Available,No,Outbound,AS 96,ANC,{{+13d>tue>work}} 09:30,SEA,{{+13d>tue>work}} 13:45,3h 15m
 KBVA-SY8T,Alaska Airlines,Economy,199.00,Available,No,Outbound,AS 100,ANC,{{+13d>tue>work}} 15:00,SEA,{{+13d>tue>work}} 19:15,3h 15m

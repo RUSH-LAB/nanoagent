@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+8SSL-GTEF,Delta Air Lines,Economy,171.00,Available,No,Outbound,DL 1702,SEA,{{+24d>tue>work+1d}} 09:30,ANC,{{+24d>tue>work+1d}} 12:05,3h 35m
+MW4E-FGNE,Alaska Airlines,Economy,289.00,Available,No,Outbound,AS 85,SEA,{{+24d>tue>work}} 17:20,ANC,{{+24d>tue>work}} 19:55,3h 35m
+R7SS-Z22F,Alaska Airlines,Economy,199.00,Available,No,Outbound,AS 89,SEA,{{+24d>tue>work}} 12:40,ANC,{{+24d>tue>work}} 15:15,3h 35m
+HNUP-ZXZU,Alaska Airlines,Economy,149.00,Available,No,Outbound,AS 83,SEA,{{+24d>tue>work+1d}} 07:00,ANC,{{+24d>tue>work+1d}} 09:35,3h 35m
+YU36-8JE8,Delta Air Lines,Economy,244.00,Available,No,Outbound,DL 1858,SEA,{{+24d>tue>work}} 19:05,ANC,{{+24d>tue>work}} 21:40,3h 35m
+PBWX-34UQ,Alaska Airlines,Economy,305.00,Available,No,Outbound,AS 99,SEA,{{+24d>tue>work}} 21:15,ANC,{{+24d>tue>work}} 23:50,3h 35m

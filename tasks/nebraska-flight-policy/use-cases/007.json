@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, sorry if this is a silly question, I'm still pretty new to international trips. One of our postdoctoral research associates in Pathology, Dr. Anjali Raman, is presenting at a conference in Montreal and wants to fly up from Omaha on {{+18d>work|%A %B %-d}}. I know international requests are supposed to go in early, and she did submit hers on {{-22d>work|%B %-d}}. Dr. Feld (our chair) and Joanne, the department's financial approver, both signed it within a couple of days, but the international part took ages. Export control reviewed it first, and then the sign-off finally came through from Gary Whitcomb, who signs international travel for the Vice Chancellor for Business and Finance. Is it too late to book her flight now that it's less than a month away? If not, which of these should I get? The agency's search is attached.",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/007/search_results.csv"
+  }
+}

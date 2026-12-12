@@ -1,0 +1,8 @@
+{
+  "prompt": "Booking Leah Kim to Paris for the OECD workshop on {{+26d>work|%B %-d}}, 9:30 start. She wants the evening flight out of Dulles on {{+26d>work-2d|%B %-d}} so she has a day to get over the jet lag. This one runs on her NSF grant. Approvals are all in, her supervisor plus the Global Team Director, and Grants told me NSF has no separate sign-off for travel like this. My instinct is United because it's federal money, is that right? Which fare should I buy?",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/009/search_results.csv"
+  }
+}

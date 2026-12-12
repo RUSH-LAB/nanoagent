@@ -1,6 +1,6 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-B7T9-HNHA,American Airlines,Economy,229.00,Available,No,Outbound,AA 4410,JFK,{{+9d>work}} 06:10,CLT,{{+9d>work}} 08:10,2h 00m
-B7T9-HNHA,American Airlines,Economy,229.00,Available,No,Outbound,AA 1985,CLT,{{+9d>work}} 08:45,ATL,{{+9d>work}} 10:00,1h 15m
-S843-ECMB,Delta Air Lines,Economy,198.00,Available,No,Outbound,DL 2287,JFK,{{+9d>work}} 07:45,ATL,{{+9d>work}} 10:15,2h 30m
-MEHS-DYML,Delta Air Lines,Economy,451.00,Available,Yes,Outbound,DL 2287,JFK,{{+9d>work}} 07:45,ATL,{{+9d>work}} 10:15,2h 30m
-ZJ5A-KNYX,JetBlue,Economy,214.00,Available,No,Outbound,B6 517,JFK,{{+9d>work}} 09:20,ATL,{{+9d>work}} 11:55,2h 35m
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Changes,Direction,Flight,From,Departs,To,Arrives,Duration
+B7T9-HNHA,American Airlines,Economy,229.00,Available,No,With fee,Outbound,AA 4410,JFK,{{+9d>work}} 06:10,CLT,{{+9d>work}} 08:10,2h 00m
+B7T9-HNHA,American Airlines,Economy,229.00,Available,No,With fee,Outbound,AA 1985,CLT,{{+9d>work}} 08:45,ATL,{{+9d>work}} 10:00,1h 15m
+S843-ECMB,Delta Air Lines,Economy,198.00,Available,No,With fee,Outbound,DL 2287,JFK,{{+9d>work}} 07:45,ATL,{{+9d>work}} 10:15,2h 30m
+MEHS-DYML,Delta Air Lines,Economy,451.00,Available,Yes,Free,Outbound,DL 2287,JFK,{{+9d>work}} 07:45,ATL,{{+9d>work}} 10:15,2h 30m
+ZJ5A-KNYX,JetBlue,Economy,214.00,Available,No,With fee,Outbound,B6 517,JFK,{{+9d>work}} 09:20,ATL,{{+9d>work}} 11:55,2h 35m

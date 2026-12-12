@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm the executive administrator for the Professional Teaching Practices Commission, and honestly I'm not sure I'm even allowed to book this one, so I'd appreciate a second opinion before I do anything.\n\nOne of our members, Harold Pavila, needs to fly from Anchorage to Juneau for our meeting on {{+18d>thu>work|%A %B %-d}}. The meeting starts at 1 p.m. that day. He's a retired teacher who serves as a public member, so he isn't a state employee. Our division director approved the travel for the agency, and the deputy commissioner signed off as the commissioner's designee. Nothing went to the Governor's Office, though. Is that a problem? And does it matter that he's not on the state payroll?\n\nIf we're okay, which flight should I book for him? The search results are attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/009/search_results.csv"
+  }
+}

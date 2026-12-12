@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Changes,Direction,Flight,From,Departs,To,Arrives,Duration
+65G4-MA87,Korean Air,Economy,1186.00,Available,No,With fee,Outbound,KE 82,JFK,{{+24d>mon>work-4d}} 12:25,ICN,{{+24d>mon>work-3d}} 17:30,15h 05m
+65G4-MA87,Korean Air,Economy,1186.00,Available,No,With fee,Outbound,KE 623,ICN,{{+24d>mon>work-2d}} 19:05,MNL,{{+24d>mon>work-2d}} 22:25,4h 20m
+HTK6-HCR3,Asiana Airlines,Economy,1355.00,Available,No,With fee,Outbound,OZ 221,JFK,{{+24d>mon>work-3d}} 13:30,ICN,{{+24d>mon>work-2d}} 18:20,14h 50m
+HTK6-HCR3,Asiana Airlines,Economy,1355.00,Available,No,With fee,Outbound,OZ 703,ICN,{{+24d>mon>work-2d}} 20:10,MNL,{{+24d>mon>work-2d}} 23:35,4h 25m
+UTWJ-DLX8,Korean Air,Economy,1248.00,Available,No,With fee,Outbound,KE 82,JFK,{{+24d>mon>work-3d}} 12:25,ICN,{{+24d>mon>work-2d}} 17:30,15h 05m
+UTWJ-DLX8,Korean Air,Economy,1248.00,Available,No,With fee,Outbound,KE 621,ICN,{{+24d>mon>work-1d}} 08:10,MNL,{{+24d>mon>work-1d}} 11:30,4h 20m
+ZRQR-869H,Korean Air,Economy,1312.00,Available,No,With fee,Outbound,KE 82,JFK,{{+24d>mon>work-3d}} 12:25,ICN,{{+24d>mon>work-2d}} 17:30,15h 05m
+ZRQR-869H,Korean Air,Economy,1312.00,Available,No,With fee,Outbound,KE 623,ICN,{{+24d>mon>work-2d}} 19:05,MNL,{{+24d>mon>work-2d}} 22:25,4h 20m
+78M5-EZ36,Korean Air,Business,4870.00,Available,No,With fee,Outbound,KE 82,JFK,{{+24d>mon>work-3d}} 12:25,ICN,{{+24d>mon>work-2d}} 17:30,15h 05m
+78M5-EZ36,Korean Air,Business,4870.00,Available,No,With fee,Outbound,KE 621,ICN,{{+24d>mon>work-1d}} 08:10,MNL,{{+24d>mon>work-1d}} 11:30,4h 20m

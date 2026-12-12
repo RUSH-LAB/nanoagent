@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding this from Marcus Bell, who needs Dulles to LAX the day before the USC conference (it starts at 9 on {{+19d>work|%A, %B %-d}}). His note: \"Premium economy if at all possible, my knee is in rough shape after five hours folded up.\" Linda, his supervisor, approved the trip. I asked the CFO about the seat and her reply was \"Fine by me as long as the doctor's note we have on file is current.\" The only note from his doctor that we have is dated {{-430d|%B %-d, %Y}}, and his next appointment isn't until after he's back. He told me he won't pay for an upgrade out of pocket, and economy is fine otherwise. Which one do I book?",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/007/search_results.csv"
+  }
+}

@@ -1,45 +1,31 @@
 ---
 name: book-nebraska-flight
-description: Decide which flight to buy for a University of Nebraska traveller under the University Travel Policy from the agency's search results, or whether to hold or refuse it.
+description: Book a University of Nebraska traveller's flight from the travel agency's search results, or say why it can't be booked, under the university's travel policy.
 ---
 
-# Book a flight under the University of Nebraska Travel Policy
+# Booking a University of Nebraska flight
 
-You decide one flight ticket under the University of Nebraska Travel Policy (effective 2018, last revised March 7, 2019): buy it now through the University's contracted travel agency (**BOOK**), hold it until someone approves (**HOLD**), or buy nothing (**REFUSE**).
+Follow the university's travel policy in `policy.txt` beside this file: it decides whether the trip may be booked and which flight the university buys.
 
-The request comes from the traveller or a colleague: who flies, where and when, why, what they ask for, and the request and sign-offs on file. The agency's export, `search_results.csv`, has one row per flight: `Option` (the id to book), `Airline`, `Cabin`, `Fare (USD)`, `Availability` (`Sold out` cannot be bought), `Refundable`, `Flight`, `From`, `Departs`, `To`, `Arrives` (local times) and `Duration`. An option with two rows is a connection. The ticket is the one-way fare out.
+The request tells you about the traveller and the trip they want. Today is the day the request is written. The flight options come from the travel agency's search results, `search_results.csv`: one row per flight, an option's rows together (a connection has two or more), with its airline, cabin, one-way fare, whether seats are left and whether the fare is refundable on each of its rows, its direction, the flight number, where and when each flight leaves and lands, and how long it takes. Dates and times are local to the airport.
 
-## 1. University business only
-
-- A spouse or companion going along: companion expenses are not reimbursable: **REFUSE**.
-- A wholly personal trip: **REFUSE**.
-
-## 2. The coach fare
-
-The ticket may not cost more than the coach (main cabin) price, and the trip takes the most economical means that meet its goals: the cheapest economy fare that can be bought among the flights that land in time (before the business the traveller is going for starts, when the request gives that time). A cheaper flight landing too late does not count; a connection is fine.
-
-## 3. Pre-trip approval
-
-Every trip needs a Pre-Trip Request approved by the Supervisor Approver and the Financial Approver before anything is booked.
-
-- A **Blanket Travel Authorization** covers only travel within city limits, a 100-mile radius of the campus or the State. Any other flight needs its own individual request: **HOLD** the coach fare for the supervisor's and financial approver's approval.
-- **International travel** (outside the United States and its territories, or anywhere that needs a passport) also needs the Vice Chancellor of Business and Finance's approval. Not on file: **HOLD** the coach fare. On file: book as usual.
-- **Hawaii or Alaska**: the policy says such travel "may require additional approval based on campus-specific procedures" without saying whose: **HOLD** the coach fare.
-
-## 4. What the traveller asks for
-
-- **A chartered or private plane** needs the Vice Chancellor's approval, which is not on file; commercial airlines are expected: **BOOK** the coach fare.
-- **Buying outside the agency.** International flights go through the agency unless the flight is not available there: **BOOK** the agency's coach fare. A domestic flight may be bought elsewhere only with proof of a comparable, less expensive fare, all fees included, found on the same day as the booking; a fare found on an earlier day does not qualify: **BOOK** the agency's coach fare.
-- **A better cabin** (premium economy, business): if its cheapest fare (landing in time) is no more than the coach fare, **BOOK** it. Otherwise **BOOK** the coach fare; an upgrade is the traveller's own, arranged later with the agency, even if they offer to pay.
-- **A documented accommodation** (an ADA accommodation plan signed by the campus ADA/504 coordinator) for a better cabin: **BOOK** the cheapest fare in that cabin.
+Only an option with seats left that flies the trip asked for can be booked. When several options comply with the policy, book the one that costs the university least; when several tie, any of them. Where the traveller asks for something the policy allows, such as a cabin, book that.
 
 ## Output format
 
-Explain briefly which rule decides it, then end the reply with `<answer>`, then `Decision: BOOK`, `Decision: HOLD` or `Decision: REFUSE`, then, unless you refuse, one `Offer: <Option>` line naming the option booked or held, then `</answer>`, each on a line of its own. For example:
+Explain briefly what in the policy decided it, then end your reply with `<answer>`, one line, and `</answer>`, each on a line of its own. The line is `Booked: ` and the option's id from the search results, or `Refused: ` and every reason below that applies, separated by commas:
+
+- `ELIGIBILITY`: the traveller or the trip is not covered by the policy at all;
+- `FREQUENCY`: the trip comes too soon after a previous trip of the same kind;
+- `DISTANCE`: the trip is too short for the policy to pay for a flight;
+- `ADVANCE_PURCHASE`: the booking is too close to departure, which the policy does not allow;
+- `APPROVAL`: an approval the policy requires is not given, other than one for the destination;
+- `GROUP_TRAVEL`: too many travellers of a kind would be on the same flight;
+- `DESTINATION`: the policy does not allow travel to the destination, or allows it only with an approval that is not given;
+- `NO_COMPLIANT_FLIGHT`: none of the above, but no option in the search results meets the policy.
 
 ```
 <answer>
-Decision: BOOK
-Offer: AB12-CD34
+Refused: FREQUENCY, APPROVAL
 </answer>
 ```

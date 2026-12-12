@@ -1,5 +1,5 @@
 {
-  "prompt": "Brian Castellano (regional sales, Austin office) has a customer visit in Chicago and is already ticketed on United's 10:15 out of Austin on {{+23d>work|%B %-d}}. He's worried his morning meeting will run long, so he wants me to also grab the 6:40pm American to O'Hare as a fallback and he'd just no-show whichever one he misses. Search attached. OK to buy the second ticket?",
+  "prompt": "Dana Whitfield from our Austin office is flying to Mexico City on {{+26d>work|%B %-d}} to run the onsite kickoff for a customer there. I looked it up and the State Department has a travel warning out for Mexico, though it isn't on the prohibited list. Her VP, Greg Olsen, approved the trip in Concur knowing that. Someone on my team says trips like this need the CEO to sign off as well, and nobody has asked him. Do we have to hold off, or can I book her? Economy is fine. Search attached.",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

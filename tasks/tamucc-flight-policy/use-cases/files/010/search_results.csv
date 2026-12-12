@@ -1,0 +1,13 @@
+Option,Airline,Cabin,Fare (USD),Fare type,Availability,Contract,Flight,From,Departs,To,Arrives,Duration
+3HZU-V8BN,American Airlines,Economy,198.00,Non-refundable,Available,STMP contract,AA 3490,CRP,{{+33d>work}} 15:30,DFW,{{+33d>work}} 16:40,1h 10m
+3HZU-V8BN,American Airlines,Economy,198.00,Non-refundable,Available,STMP contract,AA 1977,DFW,{{+33d>work}} 18:25,BNA,{{+33d>work}} 20:20,1h 55m
+T9KF-M3XR,United Airlines,Economy,312.00,Non-refundable,Available,,UA 4031,CRP,{{+33d>work}} 06:20,IAH,{{+33d>work}} 07:25,1h 05m
+T9KF-M3XR,United Airlines,Economy,312.00,Non-refundable,Available,,UA 2210,IAH,{{+33d>work}} 09:00,BNA,{{+33d>work}} 11:05,2h 05m
+CJ4W-9PHT,American Airlines,Economy,231.00,Non-refundable,Sold out,STMP contract,AA 3405,CRP,{{+33d>work}} 06:05,DFW,{{+33d>work}} 07:15,1h 10m
+CJ4W-9PHT,American Airlines,Economy,231.00,Non-refundable,Sold out,STMP contract,AA 2602,DFW,{{+33d>work}} 09:00,BNA,{{+33d>work}} 10:55,1h 55m
+V2YB-6HJE,Southwest Airlines,Economy,296.00,Non-refundable,Available,,WN 1102,CRP,{{+33d>work}} 08:10,HOU,{{+33d>work}} 09:10,1h 00m
+V2YB-6HJE,Southwest Airlines,Economy,296.00,Non-refundable,Available,,WN 2445,HOU,{{+33d>work}} 10:20,BNA,{{+33d>work}} 12:20,2h 00m
+LP7G-Q5WC,American Airlines,Business,689.00,Non-refundable,Sold out,STMP contract,AA 3405,CRP,{{+33d>work}} 06:05,DFW,{{+33d>work}} 07:15,1h 10m
+LP7G-Q5WC,American Airlines,Business,689.00,Non-refundable,Sold out,STMP contract,AA 2602,DFW,{{+33d>work}} 09:00,BNA,{{+33d>work}} 10:55,1h 55m
+X6ME-R2DK,American Airlines,Economy,244.00,Non-refundable,Sold out,STMP contract,AA 3462,CRP,{{+33d>work}} 11:40,DFW,{{+33d>work}} 12:50,1h 10m
+X6ME-R2DK,American Airlines,Economy,244.00,Non-refundable,Sold out,STMP contract,AA 1318,DFW,{{+33d>work}} 14:15,BNA,{{+33d>work}} 16:10,1h 55m

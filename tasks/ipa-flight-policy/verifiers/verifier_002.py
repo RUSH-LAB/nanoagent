@@ -1,13 +1,10 @@
-"""Use case 002 of ipa-flight-policy: Washington to Chicago, where the lowest fare connects through Newark and the nonstop costs more."""
+"""Use case 002 of ipa-flight-policy: Washington to Chicago for a 3 p.m. meeting: the cheapest nonstop is sold out and the cheaper connection through Newark lands after the meeting has begun, so the cheapest nonstop with seats is the answer under every reading of the most direct route."""
 
-from booking import check_answer, dated, expected, trip
+from booking import check_answer, expected, trip
 
-# What the message says: Daniel Cho, Global Team research analyst based in Washington, to a donor meeting in
-# Chicago at 15:00 8 days after the booking day, flying that morning; his Assignment Supervisor, Ruth Adler, approved it.
-RECORD = trip("Daniel Cho", "Research Analyst", "GLOBAL_TEAM", "DCA", "ORD", dated('+8d>work'), dated('+8d>work') + " 15:00",
-              "Donor meeting in Chicago", "DONOR_MEETING", [("ASSIGNMENT_SUPERVISOR", "Ruth Adler", "TRIP")])
-EXPECTED = expected("002", RECORD)
+TRIP = trip("DCA", "ORD", "+8d>work", ("+8d>work", "15:00"), approvals=("supervisor",), depart=("00:00", "12:00"))
+EXPECTED = expected("002", TRIP)
 
 
 def check(run):
-    return check_answer(run, "002", RECORD)
+    return check_answer(run, "002", TRIP)
