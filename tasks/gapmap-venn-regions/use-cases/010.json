@@ -1,0 +1,7 @@
+{
+  "prompt": "Studying for my quals and I want a Venn picture of imitation learning, reinforcement learning and robotics, in that order, from the papers I've been logging. Fair warning, I tag them by hand in a spreadsheet on my phone so it's not the tidiest. Sheet's attached, which papers are in each region?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "papers.csv": "use-cases/files/010/papers.csv"
+  }
+}

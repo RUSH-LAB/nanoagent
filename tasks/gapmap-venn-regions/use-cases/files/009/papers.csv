@@ -1,0 +1,43 @@
+Paper,Title,Year,Venue,Notes,Tags
+1606.05250,"SQuAD: 100,000+ Questions for Machine Comprehension of Text",2016,EMNLP,background reading,evaluation; question answering
+1706.03741,Deep Reinforcement Learning from Human Preferences,2017,NeurIPS,week 6,alignment; reinforcement learning
+1707.06347,Proximal Policy Optimization Algorithms,2017,arXiv,"optional, for the RL refresher",reinforcement learning
+1804.07461,GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding,2019,ICLR,,evaluation
+1810.04805,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,2019,NAACL,week 1,language model
+1905.00537,SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems,2019,NeurIPS,,evaluation
+2005.14165,Language Models are Few-Shot Learners,2020,NeurIPS,"week 1, in-context learning",evaluation; llm
+2009.01325,Learning to summarize from human feedback,2020,NeurIPS,week 6,alignment; summarization
+2009.03300,Measuring Massive Multitask Language Understanding,2021,ICLR,week 3,evaluation; reasoning
+2103.03874,Measuring Mathematical Problem Solving With the MATH Dataset,2021,NeurIPS,week 3,evaluation; math; reasoning
+2107.03374,Evaluating Large Language Models Trained on Code,2021,arXiv,HumanEval,code; evaluation
+2109.01652,Finetuned Language Models Are Zero-Shot Learners,2022,ICLR,week 5,instruction tuning
+2109.07958,TruthfulQA: Measuring How Models Mimic Human Falsehoods,2022,ACL,week 8,alignment; evaluation
+2110.14168,Training Verifiers to Solve Math Word Problems,2021,arXiv,GSM8K,evaluation; math; reasoning
+2112.00861,A General Language Assistant as a Laboratory for Alignment,2021,arXiv,week 7,alignment
+2201.11903,Chain-of-Thought Prompting Elicits Reasoning in Large Language Models,2022,NeurIPS,week 2,prompting; reasoning
+2203.02155,Training language models to follow instructions with human feedback,2022,NeurIPS,"week 6, the RLHF recipe",alignment; instruction tuning; rlhf
+2203.11171,Self-Consistency Improves Chain of Thought Reasoning in Language Models,2023,ICLR,week 2,reasoning
+2203.14465,STaR: Bootstrapping Reasoning With Reasoning,2022,NeurIPS,week 4,reasoning
+2204.05862,Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback,2022,arXiv,week 7,alignment; rlhf
+2205.11916,Large Language Models are Zero-Shot Reasoners,2022,NeurIPS,week 2,prompting; reasoning
+2206.04615,Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models,2023,TMLR,BIG-bench,evaluation; reasoning
+2206.07682,Emergent Abilities of Large Language Models,2022,TMLR,discussion paper,evaluation; scaling
+2209.07858,"Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned",2022,arXiv,week 8,alignment; evaluation; red teaming
+2210.11416,Scaling Instruction-Finetuned Language Models,2022,arXiv,week 5,instruction tuning; reasoning
+2211.09110,Holistic Evaluation of Language Models,2023,TMLR,week 3,evaluation
+2211.14275,Solving math word problems with process- and outcome-based feedback,2022,arXiv,week 9,alignment; math; reasoning
+2212.08073,Constitutional AI: Harmlessness from AI Feedback,2022,arXiv,week 7,alignment
+2212.10560,Self-Instruct: Aligning Language Models with Self-Generated Instructions,2023,ACL,week 5,instruction tuning
+2303.08774,GPT-4 Technical Report,2023,arXiv,skim sections 2 to 4,alignment; evaluation; llm; reasoning
+2303.17651,Self-Refine: Iterative Refinement with Self-Feedback,2023,NeurIPS,week 4,reasoning
+2305.10601,Tree of Thoughts: Deliberate Problem Solving with Large Language Models,2023,NeurIPS,week 4,reasoning; search
+2305.18290,Direct Preference Optimization: Your Language Model is Secretly a Reward Model,2023,NeurIPS,week 6,alignment; preference optimization
+2305.20050,Let's Verify Step by Step,2024,ICLR,"week 9, PRM800K",alignment; evaluation; reasoning
+2306.05685,Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,2023,NeurIPS,week 8,alignment; evaluation
+2307.09288,Llama 2: Open Foundation and Fine-Tuned Chat Models,2023,arXiv,week 7,alignment; llm; rlhf
+2310.01798,Large Language Models Cannot Self-Correct Reasoning Yet,2024,ICLR,"week 4, pairs with Self-Refine",evaluation; reasoning
+2311.12022,GPQA: A Graduate-Level Google-Proof Q&A Benchmark,2024,COLM,week 3,evaluation; reasoning
+2401.10020,Self-Rewarding Language Models,2024,ICML,week 10,alignment
+2402.03300,DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,2024,arXiv,"week 10, GRPO",alignment; math; reasoning
+2408.03314,Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters,2024,arXiv,week 10,reasoning
+2501.12948,DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning,2025,arXiv,week 10,reasoning; reinforcement learning
