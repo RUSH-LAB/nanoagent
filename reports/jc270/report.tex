@@ -106,7 +106,7 @@ We retained the existing chess solver and added cases. For the tasks we wrote or
 \end{quote}
 
 \topic{3. Idea and Hypothesis}
-Our pilot showed \PilotPath{} runs with a failed attempt to use \texttt{/tmp} and \PilotPoll{} polling calls. A model can recover by rewriting its script, but it spends tokens and time doing so. We expected that directing scratch work to the workspace, waiting longer for computations and checking the answer format would reduce mean output tokens and elapsed time while preserving verifier accuracy.
+In \PilotPath{} pilot runs, a shell command failed because it tried to use \texttt{/tmp}. Codex recovered and passed the verifier in every one of those runs. We also observed \PilotPoll{} polling calls across the pilot. We expected that directing scratch work to the workspace, waiting longer for computations and checking the answer format would reduce mean output tokens and elapsed time while preserving verifier accuracy.
 
 The first mechanism should reduce failed writes. The second should cut repeated status checks. The third should reduce missing answer blocks. We tested the instructions together, so the study estimates their joint effect. Each diagnostic helps explain the results but cannot isolate the effect of a single instruction.
 
@@ -191,13 +191,13 @@ Nano passed \NanoVariantRight{} of \NanoVariantN{} runs with the variant, up fro
 
 \lead{File permissions} The DeepSeek variant was faster and used fewer output tokens. It lost a pass because it listed Zoe's create decision ahead of her list decision, even though both decisions were correct. Nano eliminated missing blocks without producing a correct answer. Formatting alone was insufficient.
 
-\lead{Payroll} DeepSeek had fewer scratch errors and used less time with the variant. A submitted payroll began with the wrong employee and failed validation. Nano spent substantially longer, incurred execution errors and still had no correct runs.
+\lead{Payroll} DeepSeek had fewer scratch errors and used less time with the variant. A submitted payroll began with the wrong employee and failed validation. The Nano variant took longer, and neither Nano arm produced a correct payroll. On case \texttt{002} (third trial) and case \texttt{008} (second trial), the variant's Codex runner reported a JSON parsing error before the verifier could score the answer.
 
 \lead{Phonology} The baseline's DeepSeek runner failed while parsing a response. The variant passed every case and averaged fewer tokens and seconds. The long baseline times make the mean sensitive to individual runs. Nano returned more answer blocks, yet none passed the verifier.
 
 \lead{Weighted grid} DeepSeek preserved perfect accuracy and used fewer tool calls. The variant reduced path errors but did not eliminate them. Nano found several valid paths with the variant while using more tokens and more than twice the mean time.
 
-\lead{Handicap index} DeepSeek used less time and output despite making more tool calls. The variant returned an incorrect final handicap in one trial. Nano produced an occasional correct index but had higher latency and more execution errors.
+\lead{Handicap index} DeepSeek used less time and output despite making more tool calls. The variant returned an incorrect final handicap in one trial. The Nano variant produced an occasional correct index and took longer on average. On cases \texttt{001} and \texttt{005}, its Codex runner reported a JSON parsing error before scoring in the second trial of each case.
 
 \lead{Word ladder} Both DeepSeek arms passed every case. Their mean tool counts matched and the output saving was small. Nano gained correct ladders and its measured time declined slightly. The baseline included a connection reset, which weakens a timing interpretation.
 
