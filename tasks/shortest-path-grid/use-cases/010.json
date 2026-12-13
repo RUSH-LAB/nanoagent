@@ -1,0 +1,7 @@
+{
+  "prompt": "Ran my maze generator with weights turned on and want to sanity check my solver against something. Entrance is top left, exit bottom right. What's the minimum cost and a path that achieves it?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "grid.txt": "use-cases/files/010/grid.txt"
+  }
+}

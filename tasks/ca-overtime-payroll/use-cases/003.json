@@ -1,0 +1,8 @@
+{
+  "prompt": "catering week from hell, we had the big wedding saturday and a couple of my crew worked every single day. need gross pay for everyone for that week before I submit. punch report and roster are in here",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "punches.csv": "use-cases/files/003/punches.csv",
+    "employees.csv": "use-cases/files/003/employees.csv"
+  }
+}

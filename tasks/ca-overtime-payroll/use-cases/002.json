@@ -1,0 +1,8 @@
+{
+  "prompt": "Payroll's due tomorrow and I want to check the time clock before I submit. We're a wholesale bakery, the bakers work overnight, and our workweek runs Monday through Sunday. Punch report and staff list are attached. What does everyone get this week?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "punches.csv": "use-cases/files/002/punches.csv",
+    "employees.csv": "use-cases/files/002/employees.csv"
+  }
+}

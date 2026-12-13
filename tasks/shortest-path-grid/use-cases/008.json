@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the map for level 4 of the puzzle game I'm making. The player starts in the bottom-left corner and the exit is in the top-right corner. What's the lowest cost a player can finish it for, and one route that gets it?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "grid.txt": "use-cases/files/008/grid.txt"
+  }
+}

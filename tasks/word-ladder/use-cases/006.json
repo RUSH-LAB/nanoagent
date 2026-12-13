@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm making the puzzle corner for our library newsletter and want a word ladder from BLOG to POST. What's the shortest one?",
+  "verifier": "verifiers/verifier_006.py"
+}

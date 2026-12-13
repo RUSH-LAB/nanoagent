@@ -1,0 +1,8 @@
+{
+  "prompt": "My index keeps dropping and the guys in my league are giving me grief about it. Can you calculate it from scratch so I know it's legit? I did have two really good rounds this spring.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "rounds.csv": "use-cases/files/008/rounds.csv",
+    "courses.csv": "use-cases/files/008/courses.csv"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Studying for my phonology midterm. I copied a practice question from the review sheet but there's no answer key. The sounds are d and l, and the data is ŋeʔogaʔiʔ 'ear', paliŋ 'tower', silupgese 'friend', ʃoʃelpil 'water', gulsoʔaŋyo 'guest', noguŋ 'milk', ʃenŋaŋŋalʃul 'fence', soloʔ 'bowl', saʃel 'bone', ʔuʔeʃgu 'smoke', ʃoplol 'sand', ʃunigpun 'mat', yeloqyapʔoq 'story', dapyaŋyugneq 'hill', siʔŋepi 'tree', ʃelos 'goat', nossilgeg 'cow', nipgaglo 'lake', daŋaglep 'forest', giŋlu 'skin', ʔupul 'market', saʔgisaʃuq 'basket', paŋugolyal 'root', duqyu 'father', gasalos 'shadow', gapyulŋu 'fish', sagŋi 'house', ʃepu 'island', nugnul 'arrow', daŋeʃoloy 'tongue'. Then the words I need to fill in are sipunag_e 'hair', _uŋuy 'belt', ya_senoqo 'garden', _aŋyeg 'hand', yunpineŋ_o 'dance', _ugʔiqe 'road', nusu_piyag 'debt', ŋungu_sis 'spear'. Contrastive or complementary, and what goes in each blank?",
+  "verifier": "verifiers/verifier_009.py"
+}

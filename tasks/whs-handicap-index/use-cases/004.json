@@ -1,0 +1,8 @@
+{
+  "prompt": "Had the round of my life on April 17th! What does that do to my handicap? Everything's logged in the spreadsheet with the course ratings.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "rounds.csv": "use-cases/files/004/rounds.csv",
+    "courses.csv": "use-cases/files/004/courses.csv"
+  }
+}

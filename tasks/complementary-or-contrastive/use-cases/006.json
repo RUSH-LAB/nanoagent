@@ -1,0 +1,4 @@
+{
+  "prompt": "ok last one for tonight. My TA gave us extra practice: is the difference between k and q in these words meaningful, or are they just allophones? If they're allophones, tell me which one goes in each blank. The words are susillodki 'grass', duloʃ 'village', ŋaqu 'seed', maqeʃʔiʃet 'cow', tiwlaqla 'leaf', ŋiwaq 'foot', kasoʔe 'valley', tasatoqis 'nose', demat 'lake', ʃoʔku 'spear', wekesodkeʃ 'bridge', kidkisu 'hill', ʃuŋituʃ 'mouth', kasum 'dream', sekde 'milk', miʔited 'sun', ŋotdeʃʃa 'root', ʔosseli 'shadow', kumko 'bow', kaʃetke 'moon', kudukad 'gate', ŋudkeda 'snow', kuʔulʃoŋi 'skin', dawŋemkad 'river', suʔuda 'song', dimemʔuseŋ 'stone', ʔekwi 'dance', kuʔudka 'debt', loqe 'father', ʔeʃkiwʔis 'snake'. The ones with blanks are luʔsu_ 'net', mu_ow 'tooth', ŋaʔ_aʃu 'bowl', lo_is 'flower', ŋuʔ_e 'cave', to_otŋu 'ring', lut_osŋide 'eye', waʃo_ 'house'.",
+  "verifier": "verifiers/verifier_006.py"
+}

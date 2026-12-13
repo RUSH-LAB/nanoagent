@@ -1,0 +1,4 @@
+{
+  "prompt": "Mary had a little lamb whose fleece was white as snow, so for the kids' poetry unit I want a word ladder from LAMB to SNOW. Shortest possible please.",
+  "verifier": "verifiers/verifier_008.py"
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you calculate this week's payroll for the gym? Jordan picked up a Saturday on top of the usual weekday opens and Keisha's on her four tens schedule. I need hours by type and gross pay for each person, the clock export and employee list are here.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "punches.csv": "use-cases/files/007/punches.csv",
+    "employees.csv": "use-cases/files/007/employees.csv"
+  }
+}

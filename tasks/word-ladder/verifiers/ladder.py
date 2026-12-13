@@ -1,6 +1,6 @@
 """What every word-ladder verifier checks: the final reply's last <answer> block is a shortest ladder from the start
-word to the end word, one word per line, every word in the dictionary (the student's ENABLE four-letter words,
-words.py, the same list as the skill's dictionary.json), each changing one letter of the one before and none
+word to the end word, one word per line, every word in the dictionary (the skill's dictionary.json, the student's
+ENABLE four-letter words), each changing one letter of the one before and none
 repeated; or "No ladder" when none exists, as SKILL.md states. Any shortest ladder passes, as in the student's check
 (submissions/word-ladder/verifier/ladder.py)."""
 
@@ -9,11 +9,14 @@ import re
 from collections import deque
 from pathlib import Path
 
-from words import WORDS
+WORDS = frozenset(json.loads((Path(__file__).resolve().parent.parent / "skill/solve-ladder/dictionary.json").read_text(encoding="utf-8")))
 
 
 def shortest(start, end):
-    """One shortest ladder by breadth-first search, neighbours in alphabetical order; None if there is none."""
+    """One shortest ladder by breadth-first search, neighbours in alphabetical order; None if there is none, as when
+    either end is not in the dictionary."""
+    if start not in WORDS or end not in WORDS:
+        return None
     before = {start: None}
     queue = deque([start])
     while queue:

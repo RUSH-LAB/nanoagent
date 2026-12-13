@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you figure out my handicap index from my score log? A few of those are quick nines after work.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "rounds.csv": "use-cases/files/003/rounds.csv",
+    "courses.csv": "use-cases/files/003/courses.csv"
+  }
+}

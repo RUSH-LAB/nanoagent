@@ -1,0 +1,7 @@
+{
+  "prompt": "can you do this worksheet for me? due at 5",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "LIN2010_worksheet7.txt": "use-cases/files/007/LIN2010_worksheet7.txt"
+  }
+}

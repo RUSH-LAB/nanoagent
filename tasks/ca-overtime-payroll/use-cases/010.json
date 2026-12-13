@@ -1,0 +1,8 @@
+{
+  "prompt": "Our office manager is out and payroll has to go in Monday. It's the week that ended October 3rd. Busy week for the crews, we had the commercial install on Thursday. Can you work out gross pay for all our hourly guys from the punch report and the employee roster? Please list everyone with their regular, overtime and double time hours too.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "punches.csv": "use-cases/files/010/punches.csv",
+    "employees.csv": "use-cases/files/010/employees.csv"
+  }
+}
