@@ -1,0 +1,7 @@
+{
+  "prompt": "We've got 18 people coming over for the game on Saturday. I want turkey chili for 18 and two pans of cornbread, so 16 servings. Here's what we already have: 6 onions, 3 kg of ground turkey I got at the warehouse store, two 28 oz cans of crushed tomatoes, a tablespoon of cumin, a cup of oil, a cup of rice and exactly 1 egg. The recipes are in the file. What do I still need to get?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "recipes.txt": "use-cases/files/008/recipes.txt"
+  }
+}

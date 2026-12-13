@@ -1,0 +1,32 @@
+{"id": "tooluse_JUJB1p2VoNRqftshPWHXHn", "name": "describe_instances", "arguments": "{}"}
+{"id": "tooluse_FUZam0CXBX3oDVjULFVLks", "name": "describe_instances", "arguments": "{\"MaxResults\": 50}"}
+{"id": "tooluse_UZH5x1bT6VWyVPjfAyLJf8", "name": "describe_instances", "arguments": "{\"MaxResults\": 50, \"NextToken\": \"eyJvZmZzZXQiOjUwfQ==\"}"}
+{"id": "tooluse_SrRlsfkfaZ9PCGTaBLv1gl", "name": "describe_instances", "arguments": "{\"instanceIds\": [\"i-0a1b2c3d4e5f60718\"]}"}
+{"id": "tooluse_VvnMjqidXbaIA7X7ANTzIs", "name": "describe_instances", "arguments": "{\"InstanceIds\": [\"i-0a1b2c3d4e5f60718\", \"i-09f8e7d6c5b4a3921\"]}"}
+{"id": "tooluse_rca3UFe8QYW51FNlPccrjZ", "name": "get_metric_statistics", "arguments": "{\"Namespace\": \"AWS/EC2\", \"MetricName\": \"CPUUtilization\", \"InstanceId\": \"i-0a1b2c3d4e5f60718\", \"StartTime\": \"2025-06-02T00:00:00Z\", \"EndTime\": \"2025-06-03T00:00:00Z\", \"Period\": 300, \"Statistic\": \"Average\"}"}
+{"id": "tooluse_IidjmojSgFijCIHLgAJlps", "name": "get_metric_statistics", "arguments": "{\"Namespace\": \"AWS/EC2\", \"MetricName\": \"CPUUtilization\", \"InstanceId\": \"i-09f8e7d6c5b4a3921\", \"StartTime\": \"2025-06-02T00:00:00Z\", \"EndTime\": \"2025-06-03T00:00:00Z\", \"Period\": 300.0, \"Statistic\": \"average\"}"}
+{"id": "tooluse_KrhiK9KgoEW12FFCXRDq3F", "name": "get_metric_statistics", "arguments": "{\"namespace\": \"AWS/EC2\", \"MetricName\": \"CPUUtilization\", \"startTime\": \"2025-06-02T00:00:00Z\", \"EndTime\": \"2025-06-03T00:00:00Z\", \"Period\": 3600, \"Statistic\": \"Maximum\"}"}
+{"id": "tooluse_9ZKWBFZajepvz8Ddua3i8M", "name": "get_metric_statistics", "arguments": "{\"Namespace\": \"AWS/EC2\", \"MetricName\": \"NetworkIn\", \"InstanceId\": \"i-09f8e7d6c5b4a3921\", \"StartTime\": \"2025-06-02T00:00:00Z\", \"EndTime\": \"2025-06-03T00:00:00Z\", \"Period\": \"3600\", \"Statistic\": \"Sum\"}"}
+{"id": "tooluse_XY3zmx0UxDdypW4EyvMKue", "name": "stop_instances", "arguments": "{\"InstanceIds\": [\"i-09f8e7d6c5b4a3921\"], \"DryRun\": true}"}
+{"id": "tooluse_6um4fWyFQvXNEkinikfhJ7", "name": "stop_instances", "arguments": "{\"InstanceIds\": [\"i-09f8e7d6c5b4a3921\"]}"}
+{"id": "tooluse_GCP5aTPSyhbvDsMeHoNGas", "name": "modify_instance_type", "arguments": "{\"InstanceId\": \"i-09f8e7d6c5b4a3921\", \"InstanceType\": \"m5.Large\"}"}
+{"id": "tooluse_WhqFuFajcO17mcrbAh2yId", "name": "modify_instance_type", "arguments": "{\"instanceId\": \"i-09f8e7d6c5b4a3921\", \"InstanceType\": \"m5.large\", \"dryRun\": false}"}
+{"id": "tooluse_3Qub4Y8FSSlXkAFU4cgyAy", "name": "modify_instance_type", "arguments": "{\"InstanceId\": \"i-09f8e7d6c5b4a3921\", \"InstanceType\": \"m5.large\"}"}
+{"id": "tooluse_wZCvZ56EYCmrsttuJxuftq", "name": "start_instances", "arguments": "{\"InstanceIds\": \"i-09f8e7d6c5b4a3921\"}"}
+{"id": "tooluse_Jm36VIkIqViGXyBDXqJRqV", "name": "start_instances", "arguments": "{\"InstanceIds\": [\"i-09f8e7d6c5b4a3921\"]}"}
+{"id": "tooluse_GSfZ8glhPZ28o6jfuXShEw", "name": "create_tag", "arguments": "{\"Resources\": [\"i-09f8e7d6c5b4a3921\"], \"Key\": \"resized\", \"Value\": \"2025-06-03\"}"}
+{"id": "tooluse_gLEHoj5nc37eDefmSRBwhQ", "name": "create_tag", "arguments": "{\"Resources\": [\"i-0a1b2c3d4e5f60718\"], \"Tags\": [{\"Key\": \"owner\", \"Value\": \"data-eng\"}]}"}
+{"id": "tooluse_mUuSb1kaIOCBjleMZmzd7t", "name": "create_tag", "arguments": "{\"Resources\": [\"i-0a1b2c3d4e5f60718\"], \"Key\": \"owner\", \"Value\": \"data-eng\"}"}
+{"id": "tooluse_7m8uYUaWnAC1Tmyu3ahP8x", "name": "describe_instances", "arguments": "{\"InstanceIds\": [], \"DryRun\": \"false\"}"}
+{"id": "tooluse_a1VfVgDd0MqVcXpSNzahmE", "name": "describe_instances", "arguments": "{\"MaxResults\": 1e2, \"Filters\": [{\"Name\": \"instance-state-name\", \"Values\": [\"running\"]}]}"}
+{"id": "tooluse_tUzLbvepaYNFM55l5m424A", "name": "describe_instances", "arguments": "{\"MaxResults\": 100}"}
+{"id": "tooluse_0rZgLsexD1ckolaeE7dr85", "name": "stop_instances", "arguments": "{\"InstanceIds\": [\"i-03c4d5e6f7a8b9c01\", \"i-0d1e2f3a4b5c6d7e8\"], \"Force\": true, \"Hibernate\": null}"}
+{"id": "tooluse_89i4TpkVALk6QYcRTzaO8S", "name": "stop_instances", "arguments": "{\"InstanceIds\": [\"i-03c4d5e6f7a8b9c01\", \"i-0d1e2f3a4b5c6d7e8\"], \"Force\": true}"}
+{"id": "tooluse_kx5jdSBbYoymB3Xy0rgZab", "name": "get_metric_statistics", "arguments": "{\"Namespace\": \"AWS/EC2\", \"MetricName\": \"StatusCheckFailed\", \"InstanceId\": \"i-03c4d5e6f7a8b9c01\", \"StartTime\": \"2025-06-03T06:00:00Z\", \"EndTime\": \"2025-06-03T07:00:00Z\", \"Period\": 60, \"Statistic\": \"SampleCount\", \"Unit\": \"Count\"}"}
+{"id": "tooluse_nU4lIgK2EloKaZK0XEGcpt", "name": "get_metric_statistics", "arguments": "{\"Namespace\": \"AWS/EC2\", \"MetricName\": \"StatusCheckFailed\", \"InstanceId\": \"i-03c4d5e6f7a8b9c01\", \"EndTime\": \"2025-06-03T07:00:00Z\", \"Period\": 60, \"Statistic\": \"Count\", \"period\": 60}"}
+{"id": "tooluse_f6I9QA1TZPZVvFQ4OrNK5y", "name": "modify_instance_type", "arguments": "{\"InstanceId\": \"i-03c4d5e6f7a8b9c01\", \"InstanceType\": \"c5.xlarge\", \"DryRun\": 0}"}
+{"id": "tooluse_pi1dJAbYA5JdaKnd5GCkqG", "name": "modify_instance_type", "arguments": "{\"InstanceId\": [\"i-03c4d5e6f7a8b9c01\"], \"InstanceType\": \"c5.2xlarge\"}"}
+{"id": "tooluse_N4ULoYgOecGqKWc7dKdbxf", "name": "start_instances", "arguments": "{\"InstanceIds\": [\"i-03c4d5e6f7a8b9c01\", null]}"}
+{"id": "tooluse_9SEA8BI3BlZuOTgKFy0XAL", "name": "start_instances", "arguments": "{\"InstanceIds\": [\"i-03c4d5e6f7a8b9c01\"], \"DryRun\": false}"}
+{"id": "tooluse_Rrgt3Gj9IcTqCumBYigzqt", "name": "create_tag", "arguments": "{\"resources\": [\"i-03c4d5e6f7a8b9c01\"], \"Key\": \"Owner\", \"value\": \"platform\"}"}
+{"id": "tooluse_njLzoKPk6Lk2UHGLppTh4j", "name": "describe_instances", "arguments": "{\"InstanceIds\": [\"i-03c4d5e6f7a8b9c01\"], \"MaxResults\": 5, \"NextToken\": null}"}

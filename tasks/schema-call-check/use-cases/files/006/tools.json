@@ -1,0 +1,174 @@
+[
+  {
+    "name": "search_products",
+    "description": "Search the catalog.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "electronics",
+            "home",
+            "apparel",
+            "grocery",
+            "toys"
+          ]
+        },
+        "max_price": {
+          "type": "number",
+          "description": "Highest price in USD."
+        },
+        "min_rating": {
+          "type": "number",
+          "description": "Lowest average rating, 0 to 5."
+        },
+        "in_stock": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "relevance",
+            "price_asc",
+            "price_desc",
+            "rating"
+          ]
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "get_product",
+    "description": "Get one product's details.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string"
+        },
+        "include_reviews": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "product_id"
+      ]
+    }
+  },
+  {
+    "name": "add_to_cart",
+    "description": "Add a product to the cart.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "gift_wrap": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "product_id",
+        "quantity"
+      ]
+    }
+  },
+  {
+    "name": "update_cart_item",
+    "description": "Change a cart line's quantity; 0 removes it.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "line_id": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line_id",
+        "quantity"
+      ]
+    }
+  },
+  {
+    "name": "apply_coupon",
+    "description": "Apply a coupon code to the cart.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ]
+    }
+  },
+  {
+    "name": "get_shipping_options",
+    "description": "Shipping options and prices for an address.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "postal_code": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string",
+          "enum": [
+            "US",
+            "CA",
+            "MX"
+          ]
+        },
+        "express_only": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "postal_code",
+        "country"
+      ]
+    }
+  },
+  {
+    "name": "checkout",
+    "description": "Place the order with the cart as it is.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "payment_method": {
+          "type": "string",
+          "enum": [
+            "card",
+            "paypal",
+            "gift_card"
+          ]
+        },
+        "save_address": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "payment_method"
+      ]
+    }
+  }
+]

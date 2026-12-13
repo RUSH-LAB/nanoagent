@@ -1,0 +1,9 @@
+{
+  "prompt": "Our team's agent connects to three servers: the code host, chat and the database. I exported each one's tool list, they're all in this folder. Can you make one compact index covering every tool from all three, for the system prompt?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "code-host.json": "use-cases/files/006/code-host.json",
+    "chat.json": "use-cases/files/006/chat.json",
+    "database.json": "use-cases/files/006/database.json"
+  }
+}

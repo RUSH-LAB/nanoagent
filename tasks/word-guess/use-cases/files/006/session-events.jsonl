@@ -1,0 +1,13 @@
+{"ts": "2025-11-02T07:41:12.204Z", "event": "app_open", "user": "u_5c19e2", "props": {"build": "3.4.0", "os": "iOS 18.1"}}
+{"ts": "2025-11-02T07:41:13.877Z", "event": "puzzle_loaded", "user": "u_5c19e2", "props": {"puzzle": 406, "mode": "daily"}}
+{"ts": "2025-11-02T07:41:31.502Z", "event": "guess_submitted", "user": "u_5c19e2", "props": {"text": "spoon"}}
+{"ts": "2025-11-02T07:41:52.019Z", "event": "guess_submitted", "user": "u_5c19e2", "props": {"text": "Robot"}}
+{"ts": "2025-11-02T07:42:04.660Z", "event": "hint_viewed", "user": "u_5c19e2", "props": {"hint": "vowel_count"}}
+{"ts": "2025-11-02T07:42:30.115Z", "event": "guess_submitted", "user": "u_5c19e2", "props": {"text": "floro"}}
+{"ts": "2025-11-02T07:42:41.938Z", "event": "guess_submitted", "user": "u_5c19e2", "props": {"text": "FLOUR"}}
+{"ts": "2025-11-02T07:43:02.371Z", "event": "app_backgrounded", "user": "u_5c19e2", "props": {}}
+{"ts": "2025-11-02T07:51:44.090Z", "event": "app_foregrounded", "user": "u_5c19e2", "props": {}}
+{"ts": "2025-11-02T07:51:59.623Z", "event": "guess_submitted", "user": "u_5c19e2", "props": {"text": "flood"}}
+{"ts": "2025-11-02T07:52:15.481Z", "event": "guess_submitted", "user": "u_5c19e2", "props": {"text": "floor"}}
+{"ts": "2025-11-02T07:52:16.002Z", "event": "share_sheet_opened", "user": "u_5c19e2", "props": {}}
+{"ts": "2025-11-02T07:52:40.775Z", "event": "guess_submitted", "user": "u_5c19e2", "props": {"text": "floor"}}

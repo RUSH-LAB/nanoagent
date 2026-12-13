@@ -1,0 +1,38 @@
+{"id": "call_vOqKjOkf", "name": "search_products", "arguments": "{\"query\": \"noise cancelling headphones\", \"category\": \"electronics\", \"max_price\": 200}"}
+{"id": "call_6uMDHurt", "name": "search_products", "arguments": "{\"query\": \"noise cancelling headphones\", \"category\": \"electronics\", \"max_price\": 200, \"sort\": \"rating\"}"}
+{"id": "call_cZrK1u6w", "name": "get_product", "arguments": "{\"product_id\": \"B0C8KX2R7Q\", \"include_reviews\": true}"}
+{"id": "call_0knPPUau", "name": "get_product", "arguments": "{\"product_id\": \"B0BZ4M1T9D\", \"include_reviews\": 1}"}
+{"id": "call_9bdKV7SJ", "name": "search_products", "arguments": "{\"query\": \"headphone case\", \"max_price\": \"25\", \"in_stock\": true}"}
+{"id": "call_rnmNt9Gl", "name": "search_products", "arguments": "{\"query\": \"headphone case\", \"max_price\": 25.0, \"in_stock\": true}"}
+{"id": "call_dpa7ofFC", "name": "add_to_cart", "arguments": "{\"product_id\": \"B0C8KX2R7Q\", \"quantity\": 1}"}
+{"id": "call_s0axmply", "name": "add_to_cart", "arguments": "{\"product_id\": \"B07YH3S1WQ\", \"quantity\": 2.0}"}
+{"id": "call_XrJvQ6jv", "name": "add_to_cart", "arguments": "{\"product_id\": \"B07YH3S1WQ\", \"quantity\": 2}"}
+{"id": "call_VSEH7Cdm", "name": "search_products", "arguments": "{\"query\": \"usb-c charger 65w\", \"category\": \"Electronics\", \"page\": 1}"}
+{"id": "call_5pqFDr2M", "name": "search_products", "arguments": "{\"query\": \"usb-c charger 65w\", \"category\": \"electronics\", \"page\": 2, \"min_rating\": 4}"}
+{"id": "call_teMWOQa7", "name": "search_products", "arguments": "{\"query\": \"usb-c charger 65w\", \"category\": \"electronics\", \"page\": 3e0, \"min_rating\": 4.5}"}
+{"id": "call_4SfmIzPP", "name": "get_product", "arguments": "{\"product_id\": \"B09V3HN1KC\"}"}
+{"id": "call_QA3iHaoo", "name": "add_to_cart", "arguments": "{\"product_id\": \"B09V3HN1KC\", \"quantity\": \"1\", \"gift_wrap\": false}"}
+{"id": "call_ED1HhIq9", "name": "add_to_cart", "arguments": "{\"product_id\": \"B09V3HN1KC\", \"quantity\": 1, \"gift_wrap\": false}"}
+{"id": "call_7d5Ol7xr", "name": "update_cart_item", "arguments": "{\"line_id\": \"ln_02\", \"quantity\": 0}"}
+{"id": "call_G4IUv388", "name": "update_cart_item", "arguments": "{\"line_id\": \"ln_03\", \"qty\": 3}"}
+{"id": "call_VZ7DeD0m", "name": "update_cart_item", "arguments": "{\"line_id\": \"ln_03\", \"quantity\": 3}"}
+{"id": "call_dbgpV8Px", "name": "search_products", "arguments": "{\"query\": \"throw blanket\", \"category\": \"home\", \"sort\": \"price-asc\", \"in_stock\": \"true\"}"}
+{"id": "call_7QHaJHKL", "name": "search_products", "arguments": "{\"query\": \"throw blanket\", \"category\": \"home\", \"sort\": \"price_asc\", \"in_stock\": true}"}
+{"id": "call_pt5zw4lV", "name": "get_product", "arguments": "{\"product_id\": \"B08L5WHFT9\", \"include_reviews\": false}"}
+{"id": "call_YzA72lme", "name": "add_to_cart", "arguments": "{\"product_id\": \"B08L5WHFT9\", \"quantity\": 1, \"gift_wrap\": true, \"gift_message\": \"Happy birthday Mom!\"}"}
+{"id": "call_WnY9L3Jy", "name": "add_to_cart", "arguments": "{\"product_id\": \"B08L5WHFT9\", \"quantity\": 1, \"gift_wrap\": true}"}
+{"id": "call_neuCe14f", "name": "apply_coupon", "arguments": "{\"code\": \"WELCOME10\"}"}
+{"id": "call_cJbwD8OW", "name": "apply_coupon", "arguments": "{\"code\": 2024}"}
+{"id": "call_9lcFttU4", "name": "apply_coupon", "arguments": "{\"Code\": \"HOLIDAY15\"}"}
+{"id": "call_4iZjLvKy", "name": "get_shipping_options", "arguments": "{\"postal_code\": 94110, \"country\": \"US\"}"}
+{"id": "call_j9B5uvVy", "name": "get_shipping_options", "arguments": "{\"postal_code\": \"94110\", \"country\": \"us\"}"}
+{"id": "call_3xHaSksx", "name": "get_shipping_options", "arguments": "{\"postal_code\": \"94110\", \"country\": \"US\", \"express_only\": false}"}
+{"id": "call_bRETlDHo", "name": "search_products", "arguments": "{\"query\": \"gift card\", \"max_price\": -0, \"min_rating\": 0}"}
+{"id": "call_zmtwhOte", "name": "search_products", "arguments": "{\"query\": null, \"category\": \"grocery\"}"}
+{"id": "call_ULAj4RPB", "name": "search_products", "arguments": "{\"category\": \"toys\", \"max_price\": 30, \"page\": 1}"}
+{"id": "call_CyPOIgQc", "name": "search_products", "arguments": "{\"query\": \"lego set ages 8+\", \"category\": \"toys\", \"max_price\": 3e1, \"page\": 1}"}
+{"id": "call_Pxj4t1qv", "name": "add_to_cart", "arguments": "{\"product_id\": \"B0CFWM3Z1L\", \"quantity\": -1}"}
+{"id": "call_7e5n0eSB", "name": "update_cart_item", "arguments": "{\"line_id\": \"ln_06\", \"quantity\": null}"}
+{"id": "call_G6u0aH7u", "name": "checkout", "arguments": "{\"payment_method\": \"credit_card\", \"save_address\": true}"}
+{"id": "call_QnFueVVs", "name": "checkout", "arguments": "{\"payment_method\": \"card\", \"save_address\": \"yes\"}"}
+{"id": "call_Z3yWCKo1", "name": "checkout", "arguments": "{\"payment_method\": \"card\", \"save_address\": true}"}

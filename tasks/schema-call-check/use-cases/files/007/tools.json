@@ -1,0 +1,176 @@
+[
+  {
+    "name": "describe_instances",
+    "description": "Describe EC2-style instances, all or by id.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "InstanceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "MaxResults": {
+          "type": "integer"
+        },
+        "NextToken": {
+          "type": "string"
+        },
+        "DryRun": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "start_instances",
+    "description": "Start stopped instances.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "InstanceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "DryRun": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "InstanceIds"
+      ]
+    }
+  },
+  {
+    "name": "stop_instances",
+    "description": "Stop running instances.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "InstanceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Force": {
+          "type": "boolean"
+        },
+        "Hibernate": {
+          "type": "boolean"
+        },
+        "DryRun": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "InstanceIds"
+      ]
+    }
+  },
+  {
+    "name": "modify_instance_type",
+    "description": "Change a stopped instance's type.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "InstanceId": {
+          "type": "string"
+        },
+        "InstanceType": {
+          "type": "string",
+          "enum": [
+            "t3.micro",
+            "t3.small",
+            "t3.medium",
+            "m5.large",
+            "m5.xlarge",
+            "c5.xlarge"
+          ]
+        },
+        "DryRun": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "InstanceId",
+        "InstanceType"
+      ]
+    }
+  },
+  {
+    "name": "create_tag",
+    "description": "Tag resources with one key and value.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "Resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "Key": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "Resources",
+        "Key",
+        "Value"
+      ]
+    }
+  },
+  {
+    "name": "get_metric_statistics",
+    "description": "Statistics of one metric over a time range.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "Namespace": {
+          "type": "string"
+        },
+        "MetricName": {
+          "type": "string"
+        },
+        "InstanceId": {
+          "type": "string"
+        },
+        "StartTime": {
+          "type": "string"
+        },
+        "EndTime": {
+          "type": "string"
+        },
+        "Period": {
+          "type": "integer",
+          "description": "Seconds."
+        },
+        "Statistic": {
+          "type": "string",
+          "enum": [
+            "Average",
+            "Sum",
+            "Minimum",
+            "Maximum",
+            "SampleCount"
+          ]
+        }
+      },
+      "required": [
+        "Namespace",
+        "MetricName",
+        "StartTime",
+        "EndTime",
+        "Period"
+      ]
+    }
+  }
+]

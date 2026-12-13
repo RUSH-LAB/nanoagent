@@ -1,0 +1,149 @@
+[
+  {
+    "name": "list_messages",
+    "description": "List messages in a folder, newest first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "folder": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "get_message",
+    "description": "Get one message with its headers, body and attachment names.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id"
+      ]
+    }
+  },
+  {
+    "name": "send",
+    "description": "Send a new message.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "array"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "to",
+        "subject",
+        "body"
+      ]
+    }
+  },
+  {
+    "name": "reply",
+    "description": "Reply to a message, or to everyone on it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "reply_all": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "message_id",
+        "body"
+      ]
+    }
+  },
+  {
+    "name": "move_message",
+    "description": "Move a message to another folder.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "type": "string"
+        },
+        "folder": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "folder"
+      ]
+    }
+  },
+  {
+    "name": "list_folders",
+    "description": "List the mailbox's folders with unread counts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "search",
+    "description": "Search mail with the provider's search operators.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "get_settings",
+    "description": "Get the signature, vacation responder and forwarding settings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "respond",
+    "description": "Respond to a meeting invitation received by mail.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "type": "string"
+        },
+        "response": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "response"
+      ]
+    }
+  }
+]
