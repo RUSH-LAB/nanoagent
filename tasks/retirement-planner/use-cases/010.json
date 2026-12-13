@@ -1,0 +1,4 @@
+{
+  "prompt": "38, 1.1M invested, 120k net, 60k spend. 7% return, 2.5% raises, 3% inflation. 4% rule retirement age?",
+  "verifier": "verifiers/verifier_010.py"
+}
