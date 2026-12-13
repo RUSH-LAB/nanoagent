@@ -61,6 +61,43 @@ def breakable(reason: str, limit: int = 160) -> str:
     return " ".join(out)
 
 
+def failure_key(reason: str) -> str:
+    """What failures are grouped by: the reason, with a provider error's varying body cut to its status code."""
+    reason = reason.strip().rstrip(".")
+    if m := re.search(r"OpenRouter (?:answered )?POST \S+ (?:with|returned) (?:HTTP )?(\d+)", reason):
+        return f"provider error {m.group(1)}"
+    return reason
+
+
+def failure_text(reason: str) -> str:
+    """A failure's reason as the list shows it: a provider error as its status code and the provider's message."""
+    reason = reason.strip().rstrip(".")
+    if (key := failure_key(reason)).startswith("provider error"):
+        code = key.split()[-1]
+        message = re.search(r'"message":\s*"([^"]+)"', reason)
+        detail = message.group(1) if message else reason.split(")", 1)[-1].strip(" .") if "(" in reason else ""
+        limited = " (rate limited)" if code == "429" else ""
+        return f"OpenRouter returned HTTP {code}{limited}" + (f": {detail}" if detail and code != "429" else "")
+    return reason
+
+
+def failure_list(failures: list[tuple[str, str, str, str]], harnesses: list[str]) -> str:
+    """The failed runs, (model, harness, case, reason), as one list item per model and reason (this report's addition):
+    the reason once, then the harnesses and cases that failed with it, largest group first."""
+    if not failures:
+        return "\\noindent Failures: none.\n"
+    groups: dict[tuple[str, str], list[tuple[str, str, str, str]]] = {}
+    for failure in failures:
+        groups.setdefault((failure[0], failure_key(failure[3])), []).append(failure)
+    items = []
+    for (model, _), made in sorted(groups.items(), key=lambda g: -len(g[1])):
+        where = "; ".join(f"{tex(h)} " + ", ".join(sorted(c for _, hh, c, _ in made if hh == h)) for h in harnesses if any(hh == h for _, hh, _, _ in made))
+        count = f"{len(made)} runs" if len(made) > 1 else "1 run"
+        items.append(f"\\item {tex(short(model))}, {count} ({where}): {breakable(failure_text(made[0][3]))}.")
+    total = len(failures)
+    return "\n".join([f"\\noindent Failures ({total} run{'s' if total > 1 else ''}), grouped by reason:", "\\begin{itemize}\\setlength\\itemsep{0pt}\\small", *items, "\\end{itemize}\n"])
+
+
 def short(model: str) -> str:
     return model.split("/")[-1]
 
@@ -152,7 +189,7 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                 made = grouped[task, harness, model]
                 s = stats(made)
                 rows.append(f"{tex(short(model))} & {tex(harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & {s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
-                failures += [f"{tex(short(model))}, {tex(harness)}, case {r['run']['case']}: {breakable(why(r))}" for r in made if not right(r)]
+                failures += [(model, harness, r["run"]["case"], why(r)) for r in made if not right(r)]
         parts += [
             f"\\paragraph{{{tex(task)}.}}",
             "\\begin{center}\\small",
@@ -160,7 +197,7 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
             *rows,
             "\\bottomrule\\end{tabular}\\end{center}",
-            "\\noindent Failures: " + ("; ".join(failures) if failures else "none") + ".\n",
+            failure_list(failures, config.harnesses),
         ]
     return "\n".join(parts)
 

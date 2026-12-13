@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from make_numbers import breakable, macro, plugins, short, tex  # noqa: E402
+from make_numbers import failure_list, macro, plugins, short, tex  # noqa: E402
 
 DATA = HERE / "jwl10" / "task0_results.csv"
 HARNESSES = ["claude", "codex", "hermes", "pi", "dsh"]
@@ -68,7 +68,9 @@ def main() -> None:
                 (r,) = [r for r in rows if r["task"] == task and r["model"] == model and r["harness"] == harness]
                 table.append(f"{tex(short(model))} & {tex(harness)} & {float(r['mean_cached_input_tokens']):,.0f} & {float(r['mean_input_tokens']):,.0f} & "
                              f"{float(r['mean_output_tokens']):,.0f} & {r['passed']}/{r['cases']} & {float(r['mean_latency_seconds']):.1f} \\\\")
-                failures += [f"{tex(short(model))}, {tex(harness)}, {breakable(g.strip())}" for g in r["failure_details"].splitlines() if g.strip()]
+                for group in filter(str.strip, r["failure_details"].splitlines()):
+                    named, reason = group.strip().split(". ", 1)
+                    failures += [(model, harness, case, reason) for case in re.findall(r"\d{3}", named)]
         parts += [
             f"\\paragraph{{{tex(task)}.}}",
             "\\begin{center}\\small",
@@ -76,7 +78,7 @@ def main() -> None:
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
             *table,
             "\\bottomrule\\end{tabular}\\end{center}",
-            "\\noindent Failures: " + ("; ".join(failures) if failures else "none") + ".\n",
+            failure_list(failures, HARNESSES),
         ]
     (HERE / "jwl10_numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (HERE / "jwl10_task0.tex").write_text("\n".join(parts), encoding="utf-8")
