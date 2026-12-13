@@ -1,0 +1,24 @@
+2026-02-10T22:00:04Z seq=1 job=fetch-radar-scenes START
+2026-02-10T22:08:30Z worker-a fetch-radar-scenes: 6 of 18 scenes downloaded
+2026-02-10T22:15:00Z worker-a heartbeat
+2026-02-10T22:21:12Z worker-a fetch-radar-scenes: 13 of 18 scenes downloaded
+2026-02-10T22:30:00Z worker-a heartbeat
+2026-02-10T22:31:39Z worker-a fetch-radar-scenes: 18 scenes, 41.7 GB
+2026-02-10T22:31:40Z seq=2 job=fetch-radar-scenes SUCCESS
+2026-02-10T22:40:03Z seq=3 job=thumbnail-archive START
+2026-02-10T22:45:00Z worker-a heartbeat
+2026-02-10T22:58:16Z worker-a thumbnail-archive: 3,412 thumbnails packed
+2026-02-10T22:58:17Z seq=4 job=thumbnail-archive SUCCESS
+2026-02-10T23:00:00Z worker-a heartbeat
+2026-02-10T23:15:00Z seq=5 job=detect-flood-edges START
+2026-02-10T23:15:00Z worker-a heartbeat
+2026-02-10T23:16:02Z worker-a detect-flood-edges: scene 1 of 18
+2026-02-10T23:20:10Z worker-a detect-flood-edges: MemoryError: can't allocate 48.0 GiB for scene 7
+2026-02-10T23:20:10Z seq=6 job=detect-flood-edges ERROR
+2026-02-10T23:30:00Z worker-a heartbeat
+2026-02-10T23:45:00Z worker-a heartbeat
+2026-02-11T00:00:00Z worker-a heartbeat
+2026-02-11T00:15:00Z worker-a heartbeat
+2026-02-11T00:30:00Z worker-a heartbeat
+2026-02-11T00:45:00Z worker-a heartbeat
+2026-02-11T01:00:00Z worker-a heartbeat

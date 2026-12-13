@@ -1,0 +1,26 @@
+2026-02-10T22:15:00Z worker-b heartbeat
+2026-02-10T22:30:00Z worker-b heartbeat
+2026-02-10T22:43:05Z seq=1 job=align-scenes START
+2026-02-10T22:45:00Z worker-b heartbeat
+2026-02-10T22:58:50Z worker-b align-scenes: 9 of 18 scenes aligned
+2026-02-10T23:00:00Z worker-b heartbeat
+2026-02-10T23:13:20Z worker-b align-scenes: no tie points between scenes 11 and 12
+2026-02-10T23:13:20Z seq=2 job=align-scenes ERROR
+2026-02-10T23:15:00Z worker-b heartbeat
+2026-02-10T23:30:00Z worker-b heartbeat
+2026-02-10T23:32:15Z seq=3 job=detect-flood-edges START
+2026-02-10T23:45:00Z worker-b heartbeat
+2026-02-10T23:47:40Z worker-b detect-flood-edges: 10 of 18 scenes done
+2026-02-11T00:00:00Z worker-b heartbeat
+2026-02-11T00:00:04Z worker-b detect-flood-edges: 214 flood polygons found
+2026-02-11T00:00:05Z seq=4 job=detect-flood-edges SUCCESS
+2026-02-11T00:00:40Z seq=5 job=mosaic-tiles START
+2026-02-11T00:03:30Z worker-b mosaic-tiles: no space left on /scratch
+2026-02-11T00:03:30Z seq=6 job=mosaic-tiles ERROR
+2026-02-11T00:15:00Z worker-b heartbeat
+2026-02-11T00:30:00Z worker-b heartbeat
+2026-02-11T00:42:10Z seq=7 job=publish-map-layers START
+2026-02-11T00:42:12Z worker-b publish-map-layers: resuming at tile 344 of 640
+2026-02-11T00:45:00Z worker-b heartbeat
+2026-02-11T00:57:20Z worker-b publish-map-layers: 402 of 640 tiles uploaded
+2026-02-11T01:00:00Z worker-b heartbeat

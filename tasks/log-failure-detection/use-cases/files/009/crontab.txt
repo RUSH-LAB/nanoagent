@@ -1,0 +1,20 @@
+# batch-02, times are UTC
+CRON_TZ=UTC
+MAILTO=""
+
+# meters
+30 0 * * * run-job collect-meter-readings
+15 1 * * * run-job validate-readings
+0 2 * * 1-5 run-job forecast-demand
+0 2 * * 0,6 run-job forecast-weekend-demand
+# billing
+0 3 1 * * run-job issue-monthly-bills
+30 3 15 * * run-job send-payment-reminders
+0 4 1 1,4,7,10 * run-job file-quarterly-report
+#45 4 * * * run-job sync-old-crm
+# upkeep
+0 5 * * 0 run-job compact-readings-archive
+0 5 * * 3 run-job check-backups
+40 5 * * * run-job refresh-outage-map
+10 6 * * * /usr/sbin/logrotate /etc/logrotate.d/batch
+20 23 * * * run-job close-day-ledger

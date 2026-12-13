@@ -1,0 +1,7 @@
+{
+  "prompt": "Our insurance company’s network went down at 9:40pm Chicago time on Tuesday, January 20, 2026. I’m putting together an incident report and need to know the status of these batch jobs at the moment the network went down. Determine their status using the provided log: load-claims\n\nmatch-policies\n\nscore-fraud\n\nexport-regulator-file\n\nsnapshot-claims-db\n\nsend-claim-letters",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "scheduler.log": "use-cases/files/007/scheduler.log"
+  }
+}

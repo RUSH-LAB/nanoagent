@@ -1,0 +1,305 @@
+2026-02-17T22:00:00Z scheduler: night run started, 31 jobs, 3 workers
+2026-02-17T22:00:00Z seq=1 job=import-wire-news QUEUED
+2026-02-17T22:00:00Z seq=2 job=aggregate-page-views QUEUED
+2026-02-17T22:05:00Z seq=5 job=sync-sports-scores QUEUED
+2026-02-17T22:19:00Z seq=9 job=tag-articles QUEUED
+2026-02-17T22:20:00Z seq=11 job=refresh-weather QUEUED
+2026-02-17T22:25:00Z seq=14 job=export-ad-stats QUEUED
+2026-02-17T22:28:00Z seq=16 job=import-photo-agency QUEUED
+2026-02-17T22:29:00Z seq=17 job=score-headlines QUEUED
+2026-02-17T22:29:41Z scheduler: export-ad-stats failed, next try at 02:10
+2026-02-17T22:44:20Z scheduler: import-photo-agency failed, next try in 5 min
+2026-02-17T22:49:20Z seq=24 job=import-photo-agency QUEUED
+2026-02-17T22:50:00Z seq=26 job=archive-comments QUEUED
+2026-02-17T23:00:00Z seq=29 job=update-author-pages QUEUED
+2026-02-17T23:10:00Z seq=33 job=rebuild-topic-pages QUEUED
+2026-02-17T23:20:00Z seq=36 job=refresh-weather QUEUED
+2026-02-17T23:25:00Z seq=39 job=check-dead-links QUEUED
+2026-02-17T23:30:00Z seq=41 job=export-print-edition QUEUED
+2026-02-17T23:45:00Z seq=44 job=clean-draft-revisions QUEUED
+2026-02-17T23:52:10Z seq=47 job=validate-print-pdf QUEUED
+2026-02-17T23:58:02Z scheduler: validate-print-pdf failed, no retries configured
+2026-02-18T00:00:00Z seq=51 job=sync-podcast-feed QUEUED
+2026-02-18T00:05:00Z seq=55 job=index-articles QUEUED
+2026-02-18T00:20:00Z seq=57 job=refresh-weather QUEUED
+2026-02-18T00:40:00Z seq=61 job=resize-images QUEUED
+2026-02-18T00:50:00Z seq=63 job=sync-subscribers QUEUED
+2026-02-18T00:55:32Z scheduler: sync-subscribers failed, next try at 02:40
+2026-02-17T22:00:02Z seq=3 job=import-wire-news START
+2026-02-17T22:00:05Z worker-1 import-wire-news: 4 agencies to read
+2026-02-17T22:15:00Z worker-1 heartbeat
+2026-02-17T22:18:39Z worker-1 import-wire-news: 1,312 items imported, 88 duplicates skipped
+2026-02-17T22:18:40Z seq=8 job=import-wire-news SUCCESS
+2026-02-17T22:19:02Z seq=10 job=tag-articles START
+2026-02-17T22:30:00Z worker-1 heartbeat
+2026-02-17T22:37:47Z worker-1 tag-articles: 1,224 articles tagged, 17 left for an editor
+2026-02-17T22:37:48Z seq=20 job=tag-articles SUCCESS
+2026-02-17T22:37:50Z seq=21 job=score-headlines START
+2026-02-17T22:37:55Z worker-1 score-headlines: model headlines-7 loaded
+2026-02-17T22:45:00Z worker-1 heartbeat
+2026-02-17T22:52:26Z worker-1 score-headlines: 604 headlines scored
+2026-02-17T22:52:27Z seq=28 job=score-headlines SUCCESS
+2026-02-17T23:00:00Z worker-1 heartbeat
+2026-02-17T23:00:02Z seq=30 job=update-author-pages START
+2026-02-17T23:08:43Z worker-1 update-author-pages: 143 pages written
+2026-02-17T23:08:44Z seq=32 job=update-author-pages SUCCESS
+2026-02-17T23:10:02Z seq=34 job=rebuild-topic-pages START
+2026-02-17T23:15:00Z worker-1 heartbeat
+2026-02-17T23:21:17Z worker-1 rebuild-topic-pages: 400 of 1,020 topics done
+2026-02-17T23:30:00Z worker-1 heartbeat
+2026-02-17T23:36:20Z worker-1 rebuild-topic-pages: 1,020 topics done
+2026-02-17T23:36:21Z seq=43 job=rebuild-topic-pages SUCCESS
+2026-02-17T23:45:00Z worker-1 heartbeat
+2026-02-17T23:45:02Z seq=45 job=clean-draft-revisions START
+2026-02-17T23:57:15Z worker-1 clean-draft-revisions: 61,902 old revisions deleted
+2026-02-17T23:57:16Z seq=49 job=clean-draft-revisions SUCCESS
+2026-02-18T00:00:00Z worker-1 heartbeat
+2026-02-18T00:05:02Z seq=56 job=index-articles START
+2026-02-18T00:15:00Z worker-1 heartbeat
+2026-02-18T00:18:33Z worker-1 index-articles: 700 of 1,312 articles indexed
+2026-02-18T00:30:00Z worker-1 heartbeat
+2026-02-18T00:31:43Z worker-1 index-articles: 1,312 articles indexed
+2026-02-18T00:31:44Z seq=60 job=index-articles SUCCESS
+2026-02-18T00:40:02Z seq=62 job=resize-images START
+2026-02-18T00:45:00Z worker-1 heartbeat
+2026-02-18T00:55:12Z worker-1 resize-images: 3,000 of 8,199 images done
+2026-02-17T22:00:03Z seq=4 job=aggregate-page-views START
+2026-02-17T22:12:44Z worker-2 aggregate-page-views: views of 06:00 to 12:00 added up
+2026-02-17T22:15:00Z worker-2 heartbeat
+2026-02-17T22:28:09Z worker-2 aggregate-page-views: views of 12:00 to 18:00 added up
+2026-02-17T22:30:00Z worker-2 heartbeat
+2026-02-17T22:41:14Z worker-2 aggregate-page-views: 9,418,207 views in 71,330 articles
+2026-02-17T22:41:15Z seq=22 job=aggregate-page-views SUCCESS
+2026-02-17T22:45:00Z worker-2 heartbeat
+2026-02-17T22:50:02Z seq=27 job=archive-comments START
+2026-02-17T23:00:00Z worker-2 heartbeat
+2026-02-17T23:02:30Z worker-2 archive-comments: comments of 2,000 articles moved
+2026-02-17T23:14:54Z worker-2 archive-comments: 38,116 comments moved
+2026-02-17T23:14:55Z seq=35 job=archive-comments SUCCESS
+2026-02-17T23:15:00Z worker-2 heartbeat
+2026-02-17T23:30:00Z worker-2 heartbeat
+2026-02-17T23:30:02Z seq=42 job=export-print-edition START
+2026-02-17T23:30:04Z worker-2 export-print-edition: edition of 2026-02-18, 32 pages
+2026-02-17T23:45:00Z worker-2 heartbeat
+2026-02-17T23:52:08Z worker-2 export-print-edition: 32 pages exported
+2026-02-17T23:52:09Z seq=46 job=export-print-edition SUCCESS
+2026-02-17T23:52:12Z seq=48 job=validate-print-pdf START
+2026-02-17T23:58:01Z worker-2 validate-print-pdf: a font on page 14 is not embedded
+2026-02-17T23:58:01Z seq=50 job=validate-print-pdf ERROR
+2026-02-18T00:00:00Z worker-2 heartbeat
+2026-02-18T00:00:02Z seq=52 job=sync-podcast-feed START
+2026-02-18T00:03:28Z worker-2 sync-podcast-feed: 6 new episodes
+2026-02-18T00:03:29Z seq=54 job=sync-podcast-feed SUCCESS
+2026-02-18T00:15:00Z worker-2 heartbeat
+2026-02-18T00:30:00Z worker-2 heartbeat
+2026-02-18T00:45:00Z worker-2 heartbeat
+2026-02-18T00:50:02Z seq=64 job=sync-subscribers START
+2026-02-18T00:55:31Z worker-2 sync-subscribers: crm.example refused our certificate
+2026-02-18T00:55:31Z seq=65 job=sync-subscribers ERROR
+2026-02-17T22:05:02Z seq=6 job=sync-sports-scores START
+2026-02-17T22:07:30Z worker-3 sync-sports-scores: 41 matches updated
+2026-02-17T22:07:31Z seq=7 job=sync-sports-scores SUCCESS
+2026-02-17T22:15:00Z worker-3 heartbeat
+2026-02-17T22:20:02Z seq=12 job=refresh-weather START
+2026-02-17T22:20:35Z worker-3 refresh-weather: 212 towns updated
+2026-02-17T22:20:36Z seq=13 job=refresh-weather SUCCESS
+2026-02-17T22:25:02Z seq=15 job=export-ad-stats START
+2026-02-17T22:29:40Z worker-3 export-ad-stats: ads.example answers 503, down for maintenance until 02:00
+2026-02-17T22:29:40Z seq=18 job=export-ad-stats ERROR
+2026-02-17T22:29:43Z seq=19 job=import-photo-agency START
+2026-02-17T22:30:00Z worker-3 heartbeat
+2026-02-17T22:36:51Z worker-3 import-photo-agency: 350 of 911 photos fetched
+2026-02-17T22:44:19Z worker-3 import-photo-agency: the agency limits us to 500 photos in 15 min
+2026-02-17T22:44:19Z seq=23 job=import-photo-agency ERROR
+2026-02-17T22:45:00Z worker-3 heartbeat
+2026-02-17T22:49:22Z seq=25 job=import-photo-agency START
+2026-02-17T22:49:24Z worker-3 import-photo-agency: going on at photo 501
+2026-02-17T23:00:00Z worker-3 heartbeat
+2026-02-17T23:05:09Z worker-3 import-photo-agency: 911 photos fetched
+2026-02-17T23:05:10Z seq=31 job=import-photo-agency SUCCESS
+2026-02-17T23:15:00Z worker-3 heartbeat
+2026-02-17T23:20:02Z seq=37 job=refresh-weather START
+2026-02-17T23:20:32Z worker-3 refresh-weather: 212 towns updated
+2026-02-17T23:20:33Z seq=38 job=refresh-weather SUCCESS
+2026-02-17T23:25:02Z seq=40 job=check-dead-links START
+2026-02-17T23:30:00Z worker-3 heartbeat
+2026-02-17T23:41:06Z worker-3 check-dead-links: 10,000 of 24,700 links checked
+2026-02-17T23:45:00Z worker-3 heartbeat
+2026-02-18T00:00:00Z worker-3 heartbeat
+2026-02-18T00:02:37Z worker-3 check-dead-links: 24,700 links checked, 311 dead
+2026-02-18T00:02:38Z seq=53 job=check-dead-links SUCCESS
+2026-02-18T00:15:00Z worker-3 heartbeat
+2026-02-18T00:20:02Z seq=58 job=refresh-weather START
+2026-02-18T00:20:30Z worker-3 refresh-weather: 212 towns updated
+2026-02-18T00:20:31Z seq=59 job=refresh-weather SUCCESS
+2026-02-18T00:30:00Z worker-3 heartbeat
+2026-02-18T00:45:00Z worker-3 heartbeat
+2026-02-18T01:00:00Z seq=66 job=build-homepage QUEUED
+2026-02-18T01:10:00Z seq=69 job=index-articles-archive QUEUED
+2026-02-18T01:20:00Z seq=71 job=refresh-weather QUEUED
+2026-02-18T01:40:13Z scheduler: index-articles-archive failed, next try in 10 min
+2026-02-18T01:41:00Z seq=76 job=transcode-clips QUEUED
+2026-02-18T01:41:00Z seq=77 job=transcode-clips-hd QUEUED
+2026-02-18T01:45:00Z seq=80 job=build-homepage-nordic QUEUED
+2026-02-18T01:45:01Z scheduler: build-homepage-nordic waiting for its translations
+2026-02-18T01:46:40Z scheduler: memory use at 97 percent
+2026-02-18T01:47:12Z scheduler: out of memory, stopped by the system
+2026-02-18T01:52:38Z scheduler: started, version 4.11.2, reading the journal
+2026-02-18T01:52:39Z scheduler: journal ends with a half-written entry, dropped: seq=81 job=send-newsletter START
+2026-02-18T01:52:40Z scheduler: last whole entry in the journal: 2026-02-18T01:45:00Z seq=80 job=build-homepage-nordic QUEUED
+2026-02-18T01:52:41Z seq=1 job=transcode-clips QUEUED
+2026-02-18T01:52:41Z seq=2 job=build-homepage-nordic QUEUED
+2026-02-18T01:52:41Z scheduler: transcode-clips-hd was running and may not be restarted, left as it is
+2026-02-18T01:53:10Z seq=4 job=index-articles-archive QUEUED
+2026-02-18T01:55:00Z seq=6 job=warm-front-cache QUEUED
+2026-02-18T02:00:00Z seq=9 job=build-sitemap QUEUED
+2026-02-18T02:10:00Z seq=12 job=export-ad-stats QUEUED
+2026-02-18T02:20:00Z seq=14 job=refresh-weather QUEUED
+2026-02-18T02:20:01Z scheduler: refresh-weather waiting for a free worker (3/3 busy)
+2026-02-18T02:25:00Z seq=19 job=refresh-tv-guide QUEUED
+2026-02-18T02:30:10Z scheduler: transcode-clips failed, no retries left
+2026-02-18T02:35:00Z seq=23 job=rotate-paywall-keys QUEUED
+2026-02-18T02:40:00Z seq=26 job=sync-subscribers QUEUED
+2026-02-18T02:45:38Z scheduler: sync-subscribers failed, no retries left
+2026-02-18T03:00:00Z seq=29 job=backup-media-store QUEUED
+2026-02-18T03:20:00Z seq=31 job=refresh-weather QUEUED
+2026-02-18T03:30:00Z seq=34 job=purge-cdn-cache QUEUED
+2026-02-18T01:00:00Z worker-1 heartbeat
+2026-02-18T01:10:47Z worker-1 resize-images: 6,000 of 8,199 images done
+2026-02-18T01:15:00Z worker-1 heartbeat
+2026-02-18T01:22:49Z worker-1 resize-images: 8,199 images done
+2026-02-18T01:22:50Z seq=74 job=resize-images SUCCESS
+2026-02-18T01:30:00Z worker-1 heartbeat
+2026-02-18T01:41:02Z seq=78 job=transcode-clips START
+2026-02-18T01:41:04Z worker-1 transcode-clips: 146 clips to do
+2026-02-18T01:45:00Z worker-1 heartbeat
+2026-02-18T01:46:30Z worker-1 transcode-clips: clip 19 of 146
+2026-02-18T01:47:14Z worker-1 lost the scheduler, trying again every 10 s
+2026-02-18T01:47:44Z worker-1 transcode-clips: stopped, no scheduler for 30 s
+2026-02-18T01:52:42Z worker-1 connected to the scheduler again
+2026-02-18T01:53:12Z seq=5 job=index-articles-archive START
+2026-02-18T01:53:15Z worker-1 index-articles-archive: going on at 2010
+2026-02-18T02:00:00Z worker-1 heartbeat
+2026-02-18T02:05:12Z worker-1 sent a crash report left from 2026-02-11, its last line: seq=64 job=resize-images ERROR
+2026-02-18T02:08:02Z worker-1 index-articles-archive: 2010 to 2019 indexed
+2026-02-18T02:15:00Z worker-1 heartbeat
+2026-02-18T02:21:34Z worker-1 index-articles-archive: 2,204,518 articles indexed
+2026-02-18T02:21:35Z seq=15 job=index-articles-archive SUCCESS
+2026-02-18T02:21:37Z seq=16 job=refresh-weather START
+2026-02-18T02:22:08Z worker-1 refresh-weather: 212 towns updated
+2026-02-18T02:22:09Z seq=17 job=refresh-weather SUCCESS
+2026-02-18T02:30:00Z worker-1 heartbeat
+2026-02-18T02:40:03Z seq=27 job=sync-subscribers START
+2026-02-18T02:45:00Z worker-1 heartbeat
+2026-02-18T02:45:37Z worker-1 sync-subscribers: crm.example refused our certificate, it ended on 2026-02-17
+2026-02-18T02:45:37Z seq=28 job=sync-subscribers ERROR
+2026-02-18T03:00:00Z worker-1 heartbeat
+2026-02-18T03:15:00Z worker-1 heartbeat
+2026-02-18T03:30:00Z worker-1 heartbeat
+2026-02-18T03:30:01Z seq=35 job=purge-cdn-cache START
+2026-02-18T03:30:01Z worker-1 purge-cdn-cache: purge accepted
+2026-02-18T03:30:01Z seq=36 job=purge-cdn-cache SUCCESS
+2026-02-18T03:45:00Z worker-1 heartbeat
+2026-02-18T01:00:00Z worker-2 heartbeat
+2026-02-18T01:00:02Z seq=67 job=build-homepage START
+2026-02-18T01:03:17Z worker-2 build-homepage: homepage published, version 20260218-1
+2026-02-18T01:03:18Z seq=68 job=build-homepage SUCCESS
+2026-02-18T01:15:00Z worker-2 heartbeat
+2026-02-18T01:20:02Z seq=72 job=refresh-weather START
+2026-02-18T01:20:33Z worker-2 refresh-weather: 212 towns updated
+2026-02-18T01:20:34Z seq=73 job=refresh-weather SUCCESS
+2026-02-18T01:30:00Z worker-2 heartbeat
+2026-02-18T01:41:05Z seq=79 job=transcode-clips-hd START
+2026-02-18T01:41:07Z worker-2 transcode-clips-hd: 52 clips to do
+2026-02-18T01:45:00Z worker-2 heartbeat
+2026-02-18T01:46:12Z worker-2 transcode-clips-hd: clip 4 of 52
+2026-02-18T01:47:15Z worker-2 lost the scheduler, trying again every 10 s
+2026-02-18T01:47:45Z worker-2 transcode-clips-hd: stopped, no scheduler for 30 s
+2026-02-18T01:52:43Z worker-2 connected to the scheduler again
+2026-02-18T01:52:44Z seq=3 job=transcode-clips START
+2026-02-18T01:52:46Z worker-2 transcode-clips: 146 clips to do, 18 found finished
+2026-02-18T02:00:00Z worker-2 heartbeat
+2026-02-18T02:11:25Z worker-2 transcode-clips: clip 77 of 146
+2026-02-18T02:15:00Z worker-2 heartbeat
+2026-02-18T02:30:00Z worker-2 heartbeat
+2026-02-18T02:30:09Z worker-2 transcode-clips: clip 118 has no video stream
+2026-02-18T02:30:09Z seq=22 job=transcode-clips ERROR
+2026-02-18T02:45:00Z worker-2 heartbeat
+2026-02-18T03:00:00Z worker-2 heartbeat
+2026-02-18T03:00:02Z seq=30 job=backup-media-store START
+2026-02-18T03:00:05Z worker-2 backup-media-store: 1.9 TB, 212 GB of it new
+2026-02-18T03:15:00Z worker-2 heartbeat
+2026-02-18T03:30:00Z worker-2 heartbeat
+2026-02-18T03:36:40Z worker-2 backup-media-store: 70 of 212 GB copied
+2026-02-18T03:45:00Z worker-2 heartbeat
+2026-02-18T01:00:00Z worker-3 heartbeat
+2026-02-18T01:10:03Z seq=70 job=index-articles-archive START
+2026-02-18T01:10:06Z worker-3 index-articles-archive: years 1998 to 2025
+2026-02-18T01:15:00Z worker-3 heartbeat
+2026-02-18T01:24:50Z worker-3 index-articles-archive: 1998 to 2009 indexed
+2026-02-18T01:30:00Z worker-3 heartbeat
+2026-02-18T01:40:12Z worker-3 index-articles-archive: the search cluster rejected a write, queue full
+2026-02-18T01:40:12Z seq=75 job=index-articles-archive ERROR
+2026-02-18T01:45:00Z worker-3 heartbeat
+2026-02-18T01:47:15Z worker-3 lost the scheduler, trying again every 10 s
+2026-02-18T01:52:45Z worker-3 connected to the scheduler again
+2026-02-18T01:55:02Z seq=7 job=warm-front-cache START
+2026-02-18T01:59:46Z worker-3 warm-front-cache: 1,500 pages loaded
+2026-02-18T01:59:47Z seq=8 job=warm-front-cache SUCCESS
+2026-02-18T02:00:00Z worker-3 heartbeat
+2026-02-18T02:00:02Z seq=10 job=build-sitemap START
+2026-02-18T02:06:32Z worker-3 build-sitemap: 71,330 addresses written
+2026-02-18T02:06:33Z seq=11 job=build-sitemap SUCCESS
+2026-02-18T02:10:02Z seq=13 job=export-ad-stats START
+2026-02-18T02:15:00Z worker-3 heartbeat
+2026-02-18T02:24:18Z worker-3 export-ad-stats: stats of 418 campaigns exported
+2026-02-18T02:24:19Z seq=18 job=export-ad-stats SUCCESS
+2026-02-18T02:25:02Z seq=20 job=refresh-tv-guide START
+2026-02-18T02:29:10Z worker-3 refresh-tv-guide: 14 days of 63 channels
+2026-02-18T02:29:11Z seq=21 job=refresh-tv-guide SUCCESS
+2026-02-18T02:30:00Z worker-3 heartbeat
+2026-02-18T02:35:02Z seq=24 job=rotate-paywall-keys START
+2026-02-18T02:35:19Z worker-3 rotate-paywall-keys: new key active, the old one ends in 24 h
+2026-02-18T02:35:20Z seq=25 job=rotate-paywall-keys SUCCESS
+2026-02-18T02:45:00Z worker-3 heartbeat
+2026-02-18T03:00:00Z worker-3 heartbeat
+2026-02-18T03:15:00Z worker-3 heartbeat
+2026-02-18T03:20:02Z seq=32 job=refresh-weather START
+2026-02-18T03:20:34Z worker-3 refresh-weather: 212 towns updated
+2026-02-18T03:20:35Z seq=33 job=refresh-weather SUCCESS
+2026-02-18T03:30:00Z worker-3 heartbeat
+2026-02-18T03:45:00Z worker-3 heartbeat
+2026-02-18T04:00:00Z seq=37 job=sync-sports-scores QUEUED
+2026-02-18T04:20:00Z seq=40 job=refresh-weather QUEUED
+2026-02-18T04:30:00Z seq=43 job=import-wire-news QUEUED
+2026-02-18T04:42:00Z seq=46 job=tag-articles QUEUED
+2026-02-18T04:00:00Z worker-1 heartbeat
+2026-02-18T04:00:02Z seq=38 job=sync-sports-scores START
+2026-02-18T04:02:19Z worker-1 sync-sports-scores: 9 matches updated
+2026-02-18T04:02:20Z seq=39 job=sync-sports-scores SUCCESS
+2026-02-18T04:15:00Z worker-1 heartbeat
+2026-02-18T04:30:00Z worker-1 heartbeat
+2026-02-18T04:30:02Z seq=44 job=import-wire-news START
+2026-02-18T04:41:52Z worker-1 import-wire-news: 417 items imported, 23 duplicates skipped
+2026-02-18T04:41:53Z seq=45 job=import-wire-news SUCCESS
+2026-02-18T04:42:02Z seq=47 job=tag-articles START
+2026-02-18T04:45:00Z worker-1 heartbeat
+2026-02-18T04:49:36Z worker-1 tag-articles: 394 articles tagged, 5 left for an editor
+2026-02-18T04:49:37Z seq=49 job=tag-articles SUCCESS
+2026-02-18T05:00:00Z worker-1 heartbeat
+2026-02-18T04:00:00Z worker-2 heartbeat
+2026-02-18T04:15:00Z worker-2 heartbeat
+2026-02-18T04:15:08Z worker-2 backup-media-store: 148 of 212 GB copied
+2026-02-18T04:30:00Z worker-2 heartbeat
+2026-02-18T04:45:00Z worker-2 heartbeat
+2026-02-18T04:48:25Z worker-2 backup-media-store: 212 GB copied, checksum ok
+2026-02-18T04:48:26Z seq=48 job=backup-media-store SUCCESS
+2026-02-18T05:00:00Z worker-2 heartbeat
+2026-02-18T04:00:00Z worker-3 heartbeat
+2026-02-18T04:15:00Z worker-3 heartbeat
+2026-02-18T04:20:02Z seq=41 job=refresh-weather START
+2026-02-18T04:20:31Z worker-3 refresh-weather: 212 towns updated
+2026-02-18T04:20:32Z seq=42 job=refresh-weather SUCCESS
+2026-02-18T04:30:00Z worker-3 heartbeat
+2026-02-18T04:45:00Z worker-3 heartbeat
+2026-02-18T05:00:00Z worker-3 heartbeat
