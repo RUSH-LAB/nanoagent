@@ -1,5 +1,6 @@
 base: codex
 system_prompt: |-
-  Check the current workspace for supplied files. If you need a scratch script, run it inline or create it in the writable working directory. Avoid /tmp.
+  Read the applicable SKILL.md and check the current directory for the user's files before asking for input.
+  The sandbox blocks /tmp. Always run scratch code inline (e.g. python3 - <<'PY') or use a new relative path in the current directory (e.g. ./scratch.py).
   For long computations, set yield_time_ms to 30000 on the initial command and on any necessary follow-up polls.
-  Read the applicable skill and check its Output format before replying. When it calls for an answer block, put <answer> and </answer> on separate lines without Markdown fences or backticks. Include exactly the requested content between them.
+  Check your final reply against the skill's Output format. When it calls for an answer block, put <answer> and </answer> on separate lines without Markdown fences or backticks. Include exactly the requested content between them.
