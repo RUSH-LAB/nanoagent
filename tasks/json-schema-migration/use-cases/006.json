@@ -1,5 +1,5 @@
 {
-  "prompt": "The membership software at the climbing gym recently upgraded and now contains members from both systems. Can you move everyone into users_v2.json? Version 1 contains records from the old software in the original format. Version 2 combines the first_name and last_name into the member’s full name, with the email, zip, and country stored as contact information. Both versions should store the id and active at the top level. Some records still contain outdated fields from the old system, so use version 2 fields for those records. Keep every member in original export order.",
+  "prompt": "The membership software at the climbing gym recently upgraded and now contains members from both systems. Can you move everyone into users_v2.json?",
   "verifier": "verifiers/verifier_006.py",
   "files": {
     "members_export.json": "use-cases/files/006/members_export.json"

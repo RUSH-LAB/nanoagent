@@ -1,5 +1,5 @@
 {
-  "prompt": "Our sports team exported its registration records before we could update the member information. I’ve attached the original export and a separate file containing the needed edits. Can you apply these changes in an updated users_v2.json file? Each edit identifies an existing member by their ID and contains the fields that were changed. Apply the edits in the order they appear. Fields not included in the edit should contain their previous value. Fields set to NULL should be cleared automatically. Apply usual migration rules after all edits have been applied. Keep the original membership list, IDs, and record order intact.",
+  "prompt": "Our sports team exported its registration records before we could update the member information. I’ve attached the original export and a separate file containing the needed edits. Can you apply these changes in an updated users_v2.json file?",
   "verifier": "verifiers/verifier_008.py",
   "files": {
     "registrations.csv": "use-cases/files/008/registrations.csv",
