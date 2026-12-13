@@ -1,5 +1,5 @@
 {
-  "prompt": "Our customers have the option to pay their invoices through monthly installments. I've attached our invoice and payment exports. Could you calculate the remaining balance for each invoice? Several customers make identical monthly payments, so please count each recorded installment separately. Only include payments we have actually received, regardless of how many installments are still scheduled.",
+  "prompt": "Our customers have the option to pay their invoices through monthly installments. I've attached our invoice and payment exports. Could you calculate the remaining balance for each invoice?",
   "verifier": "verifiers/verifier_006.py",
   "files": {
     "invoices.csv": "use-cases/files/006/invoices.csv",

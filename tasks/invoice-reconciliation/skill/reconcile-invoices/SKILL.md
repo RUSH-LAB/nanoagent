@@ -16,8 +16,11 @@ some systems give each payment a `Reference` of its own. Use all the files the p
 
 1. **Balance**: an invoice's balance is its billed amount minus the sum of the amounts of all its payment rows.
    Without references, every row is a payment of its own, even when two rows look the same.
-2. **Refunds**: a payment row with a negative amount is money sent back to the customer. Subtracting it raises the
-   balance again; never treat it as another payment.
+2. **Refunds, deposits and credit transfers**: all of them are payment rows, and the sign of the amount says what a
+   row does to the invoice it names. A positive amount, such as a deposit or a credit moved in from another invoice,
+   lowers the balance. A negative amount, such as a refund sent back to the customer or a credit moved out to another
+   invoice, raises it again; never count it as money received. A deposit counts even when it was received before the
+   invoice's date.
 3. **Overpayments**: when a customer paid more than the invoice, the balance is negative (a credit the customer
    holds). Report it as the negative number it is, not as zero.
 4. **Every invoice**: report every invoice in `invoices.csv` once, including those fully paid (balance 0.00), those

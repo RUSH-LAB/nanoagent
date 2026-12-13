@@ -1,5 +1,5 @@
 {
-  "prompt": "Our bookkeeper discovered several mistakes in the original payment export, including incorrect payment amounts and payments assigned to the wrong invoices. I've attached the original export and a newer corrections file. Could you calculate the updated balance for every invoice? Each entry in the corrections file completely replaces the original transaction with the same payment reference. Keep any original transactions that have no correction. The corrections file is authoritative even when the payment dates haven't changed.",
+  "prompt": "Our bookkeeper discovered several mistakes in the original payment export, including incorrect payment amounts and payments assigned to the wrong invoices. I've attached the original export and a newer corrections file. Could you calculate the updated balance for every invoice?",
   "verifier": "verifiers/verifier_009.py",
   "files": {
     "invoices.csv": "use-cases/files/009/invoices.csv",
