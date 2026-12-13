@@ -1,0 +1,8 @@
+{
+  "prompt": "ok so I renewed both of my books online back in February specifically so I wouldn't get fined, and Cedar Falls still says I owe money on them?? I downloaded my account history and saved their fines page. Can you figure out what I really owe and for which items",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/002/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/002/fines-policy.txt"
+  }
+}

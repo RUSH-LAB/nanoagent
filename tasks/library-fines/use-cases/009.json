@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm going to drop everything off this weekend but first I want to know what I'll get charged at Springdale for the stuff I've already brought back. A couple of those went in the book drop on a Sunday. Borrowing history and fines info are in the folder.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/009/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/009/fines-policy.txt"
+  }
+}

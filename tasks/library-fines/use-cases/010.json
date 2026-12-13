@@ -1,0 +1,8 @@
+{
+  "prompt": "Our family shares one card at Brookhaven and between my two kids and me it's a mess. We had a bunch of stuff out this summer, renewed a couple things, lost a Spider-Man DVD, and paid some at the desk along the way. I exported the whole account history and copied the library's fines page. Can you work out how much we still owe?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/010/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/010/fines-policy.txt"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "My Maple Grove library card got flagged for fines and I honestly don't know which of my loans caused it. I exported my borrowing history from my account and copied their fines page into a text file, both are here. What do I actually owe?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/001/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/001/fines-policy.txt"
+  }
+}

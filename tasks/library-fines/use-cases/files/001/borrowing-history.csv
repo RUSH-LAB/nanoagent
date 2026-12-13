@@ -1,0 +1,9 @@
+Date,Activity,Barcode,Title,Format,Amount
+04/06/2026,Checked out,31842005519273,The Lincoln Highway,Book,
+04/06/2026,Checked out,31842006620418,Everything Everywhere All at Once,DVD,
+04/15/2026,Returned,31842006620418,Everything Everywhere All at Once,DVD,
+04/18/2026,Checked out,31842005871106,Lessons in Chemistry,Book,
+04/18/2026,Checked out,31842006703355,Past Lives,DVD,
+04/30/2026,Returned,31842006703355,Past Lives,DVD,
+05/02/2026,Returned,31842005519273,The Lincoln Highway,Book,
+05/09/2026,Returned,31842005871106,Lessons in Chemistry,Book,
