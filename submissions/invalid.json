@@ -159,26 +159,6 @@
     "category": "general coding exercise",
     "reason": "dropping crashed runs, taking middle values and dividing is a general coding exercise any model can do without the skill, and the report is on one project's own benchmark log (GapMap), so only that project's developers would ask for it"
   },
-  "gapmap-concept-clusters": {
-    "valid": false,
-    "category": "not a real request",
-    "reason": "grouping a review's topics by similarity score is too technical and not an everyday task: it is one step of building an evidence gap map for a literature review, but it is valuable in a future merge, with gapmap-concept-normalize as its base, of all the GapMap steps into one literature-review helper skill"
-  },
-  "gapmap-concept-normalize": {
-    "valid": false,
-    "category": "not a real request",
-    "reason": "cleaning a review's topic list is too technical and not an everyday task: it is one step of building an evidence gap map for a literature review; the GapMap steps together (clean the topics, group close topics, sort papers into a three-circle Venn diagram to find gaps, check the raters agree) are valuable as a future merge into one literature-review helper skill, with this task as its base"
-  },
-  "gapmap-rater-agreement": {
-    "valid": false,
-    "category": "not a real request",
-    "reason": "measuring how much a review team's raters agree on the gaps is too technical and not an everyday task: it is one step of building an evidence gap map for a literature review, but it is valuable in a future merge, with gapmap-concept-normalize as its base, of all the GapMap steps into one literature-review helper skill"
-  },
-  "gapmap-venn-regions": {
-    "valid": false,
-    "category": "not a real request",
-    "reason": "sorting a review's papers into the regions of a three-circle Venn diagram of their topics is too technical and not an everyday task: it is one step of building an evidence gap map for a literature review, but it is valuable in a future merge, with gapmap-concept-normalize as its base, of all the GapMap steps into one literature-review helper skill"
-  },
   "git-bisect-forensics": {
     "valid": false,
     "category": "not natural without a repository",

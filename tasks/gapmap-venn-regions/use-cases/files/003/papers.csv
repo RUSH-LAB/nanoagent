@@ -1,0 +1,15 @@
+Paper,Title,Tags
+1810.04805,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,question answering
+1910.10683,Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer,question answering; summarization
+2004.04906,Dense Passage Retrieval for Open-Domain Question Answering,dense retrieval; question answering
+2005.11401,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,dense retrieval; question answering; retrieval augmented generation
+2005.14165,Language Models are Few-Shot Learners,large language model; question answering
+2009.01325,Learning to summarize from human feedback,reinforcement learning; summarization
+2109.01652,Finetuned Language Models Are Zero-Shot Learners,instruction tuning; large language model
+2201.11903,Chain-of-Thought Prompting Elicits Reasoning in Large Language Models,chain of thought; large language model
+2203.02155,Training language models to follow instructions with human feedback,instruction tuning; large language model; reinforcement learning
+2205.11916,Large Language Models are Zero-Shot Reasoners,chain of thought; large language model; question answering
+2208.03299,Atlas: Few-shot Learning with Retrieval Augmented Language Models,dense retrieval; large language model; question answering; retrieval augmented generation
+2210.03629,ReAct: Synergizing Reasoning and Acting in Language Models,chain of thought; large language model; retrieval augmented generation
+2302.04761,Toolformer: Language Models Can Teach Themselves to Use Tools,large language model
+2305.18290,Direct Preference Optimization: Your Language Model is Secretly a Reward Model,large language model; reinforcement learning

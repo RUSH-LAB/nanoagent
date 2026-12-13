@@ -1,0 +1,13 @@
+study_id,year,author_keywords
+S1,2021,NLP; Natural Language Processing; Machine Translation; Evaluation; Datasets
+S2,2022,ML; Machine Learning; Deep Learning; Neural Networks; Optimization
+S3,2023,LLM; Large Language Model; Prompting; Text Generation; Benchmarks
+S4,2020,CV; Computer Vision; Image Classification; Object Detection; Datasets
+S5,2019,RL; Reinforcement Learning; Reward Models; Policy Gradient; Exploration
+S6,2022,QA; Question Answering; Reading Comprehension; News; Benchmarks
+S7,2024,Large Language Models; LLMs; Summarization; Hallucination; Evaluation
+S8,2021,Text Classification; Topic Models; Clustering; Embeddings; Evaluation
+S9,2023,Question-Answering; Retrieval; Large language models
+S10,2024,Computer Vision; Vision/Language; Datasets
+S11,2022,Machine_Learning; Fairness; Bias
+S12,2020,Speech Recognition; ASR; Low-Resource Languages

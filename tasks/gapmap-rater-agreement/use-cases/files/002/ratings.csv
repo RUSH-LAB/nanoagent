@@ -1,0 +1,11 @@
+gap_id,concept_a,concept_b,R1,R2,R3,R4
+G01,retrieval augmented generation,low resource languages,novel,novel,novel,partly_novel
+G02,large language model,question answering,not_novel,not_novel,not_novel,not_novel
+G03,chain of thought,code generation,partly_novel,partly_novel,novel,partly_novel
+G04,instruction tuning,sign language,novel,novel,novel,novel
+G05,dense retrieval,open domain qa,not_novel,partly_novel,not_novel,not_novel
+G06,reinforcement learning from human feedback,summarization,novel,novel,partly_novel,
+G07,knowledge distillation,speech recognition,partly_novel,not_novel,partly_novel,partly_novel
+G08,multimodal pretraining,scientific figures,novel,novel,novel,novel
+G09,named entity recognition,biomedical text,not_novel,not_novel,,not_novel
+G10,in context learning,tabular data,partly_novel,novel,partly_novel,partly_novel
