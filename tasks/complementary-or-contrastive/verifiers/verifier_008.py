@@ -2,8 +2,8 @@
 
 import phonology
 
-WORDS = phonology.from_problem_set(phonology.CASES / "files/008/quiz3.txt")
-EXPECTED, PAIRS = phonology.solve(*WORDS, "o", "u")
+PROBLEM = phonology.from_problem_set(phonology.CASES / "files/008/quiz3.txt")
+EXPECTED, PAIRS = phonology.solve(*PROBLEM)
 
 
 def check(run):

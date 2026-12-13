@@ -2,8 +2,8 @@
 
 import phonology
 
-WORDS = phonology.from_problem_set(phonology.CASES / "files/007/LIN2010_worksheet7.txt")
-EXPECTED, PAIRS = phonology.solve(*WORDS, "t", "ʔ")
+PROBLEM = phonology.from_problem_set(phonology.CASES / "files/007/LIN2010_worksheet7.txt")
+EXPECTED, PAIRS = phonology.solve(*PROBLEM)
 
 
 def check(run):

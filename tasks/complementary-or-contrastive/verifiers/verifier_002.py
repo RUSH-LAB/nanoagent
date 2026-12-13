@@ -2,8 +2,8 @@
 
 import phonology
 
-WORDS = phonology.from_problem_set(phonology.CASES / "files/002/LING 210 PS4 problem 3.txt")
-EXPECTED, PAIRS = phonology.solve(*WORDS, "r", "d")
+PROBLEM = phonology.from_problem_set(phonology.CASES / "files/002/LING 210 PS4 problem 3.txt")
+EXPECTED, PAIRS = phonology.solve(*PROBLEM)
 
 
 def check(run):

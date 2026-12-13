@@ -1,0 +1,13 @@
+pid,application,user,holding,waiting_for,rows_modified
+8543,enrollment-api,svc_reg,enrollments:7081 sections:216,waitlist:421,4
+9012,roster-export,svc_records,rosters:180 sections:180,students:5178,193
+8930,fee-posting,svc_bursar,fees:831 charges:2306,awards:613,9
+8891,schedule-sync,svc_reg,students:5178 plans:983,rosters:180,42
+8958,aid-recalc,svc_finaid,awards:613 bills:812,holds:168,37
+9130,waitlist-batch,svc_reg,waitlist:421 waitlist:422,students:5029,86
+8766,fee-posting,svc_bursar,charges:2337,bills:812,3
+8926,hold-review,svc_records,holds:168,fees:831,43
+9152,schedule-sync,svc_reg,students:5029 plans:979,rosters:216,51
+9026,roster-export,svc_records,rosters:216 exports:15,sections:216,264
+8795,degree-audit,svc_records,audits:449,plans:983,1
+8618,enrollment-api,svc_reg,enrollments:7092,sections:180,2

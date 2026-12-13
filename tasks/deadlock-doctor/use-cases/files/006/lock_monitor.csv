@@ -1,0 +1,9 @@
+pid,application,user,holding,waiting_for,rows_modified
+1816,returns-desk,svc_returns,returns:5812,parcels:9853,2
+1937,carrier-sync,svc_freight,manifests:76 parcels:9853,labels:447,197
+1941,refund-worker,svc_returns,refunds:299,returns:5812,1
+1764,label-spooler,svc_print,printers:3 labels:447 jobs:3185,printers:3,48
+1898,label-spooler,svc_print,jobs:3186,printers:3,3
+1821,returns-desk,svc_returns,returns:5820,parcels:9858,4
+1833,parcel-intake,svc_dock,parcels:9858 bins:28,,37
+1949,refund-worker,svc_returns,,returns:5820,1

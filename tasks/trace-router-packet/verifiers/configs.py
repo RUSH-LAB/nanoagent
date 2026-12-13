@@ -145,11 +145,13 @@ def read_config(text):
                 continue
             _, name, standard = block
             words = line.split()
-            if words[0] == "remark":
-                continue
             seq = None
             if words[0].isdigit():
                 seq, words = int(words[0]), words[1:]
+            if not words:
+                raise ValueError(f"access list {name}: missing entry after sequence {seq}")
+            if words[0] == "remark":
+                continue
             add_entry(acls, name, words, standard, seq)
             continue
         line = raw

@@ -1,0 +1,7 @@
+{
+  "prompt": "From the registrar's on-call handover: \"Leave enrollment-api and fee-posting alone until add/drop closes. We can roll back any of the background jobs.\" I've got the lock monitor snapshot from when registration stalled. Which sessions should I roll back, and what would that cost us in lost updates?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "lock_monitor.csv": "use-cases/files/010/lock_monitor.csv"
+  }
+}

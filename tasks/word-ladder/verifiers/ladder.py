@@ -37,15 +37,9 @@ def shortest(start, end):
     return path[::-1]
 
 
-def answer(start, end, ladder=None):
-    """EXPECTED: one shortest ladder, a word per line, or ["No ladder"]; ``ladder``, when given, is that shortest
-    ladder in everyday words, checked to be as short as the search's."""
-    found = shortest(start, end)
-    if ladder is None:
-        return found or ["No ladder"]
-    steps = all(w in WORDS for w in ladder) and all(sum(a != b for a, b in zip(x, y)) == 1 for x, y in zip(ladder, ladder[1:]))
-    assert found and steps and len(ladder) == len(found) and ladder[0] == start and ladder[-1] == end, (ladder, found)
-    return ladder
+def answer(start, end):
+    """Compute one shortest ladder from the skill's dictionary."""
+    return shortest(start, end) or ["No ladder"]
 
 
 def answer_lines(run):
@@ -53,7 +47,7 @@ def answer_lines(run):
     entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
     replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
     blocks = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
-    return [line.strip() for line in blocks[-1].splitlines() if line.strip()] if blocks else None
+    return [" ".join(line.split()) for line in blocks[-1].splitlines() if line.strip()] if blocks else None
 
 
 def check_answer(run, expected):
@@ -61,6 +55,8 @@ def check_answer(run, expected):
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
+    if not lines:
+        return {"correct": False, "reason": "the final answer block is empty"}
     got = [line.casefold() for line in lines]
     if expected == ["No ladder"] or got == ["no ladder"]:
         if got != [line.casefold() for line in expected]:

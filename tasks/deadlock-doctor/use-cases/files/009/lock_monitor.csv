@@ -1,0 +1,10 @@
+pid,application,user,holding,waiting_for,rows_modified
+7215,payout-preview,svc_payout,quotes:317,lots:2341,1
+7248,lot-close,svc_auction,lots:2341 bids:9278,invoices:985,58
+7292,payout-writer,svc_payout,settlements:433,quotes:317,5
+7278,seller-invoices,svc_billing,invoices:985,settlements:433,11
+7217,payout-preview,svc_payout,quotes:321,settlements:436,2
+7280,payout-writer,svc_payout,settlements:436 sellers:52,settlements:436,36
+7259,seller-invoices,svc_billing,invoices:988,quotes:321,7
+7219,lot-close,svc_auction,lots:2346,sellers:52,15
+7233,payout-preview,svc_payout,,lots:2346,1

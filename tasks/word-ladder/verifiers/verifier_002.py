@@ -2,7 +2,7 @@
 
 from ladder import answer, check_answer
 
-EXPECTED = answer("lion", "bear", ['lion', 'loon', 'loan', 'lean', 'bean', 'bear'])
+EXPECTED = answer("lion", "bear")
 
 
 def check(run):

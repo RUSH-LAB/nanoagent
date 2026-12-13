@@ -1,0 +1,4 @@
+{
+  "prompt": "I was playing Black and my opponent gave check by pushing the pawn from e2 to e4. I moved my king, but my coach says I missed a win right there. My king was on d5, rook on a4, bishop on e5 and pawns on d4, f6 and g6. White had the king on h4 and pawns on e4 and h3. Could I have forced mate in three moves or fewer instead?",
+  "verifier": "verifiers/verifier_008.py"
+}

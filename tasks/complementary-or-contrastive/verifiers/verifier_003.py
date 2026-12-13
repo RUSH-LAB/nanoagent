@@ -2,8 +2,8 @@
 
 import phonology
 
-WORDS = phonology.from_problem_set(phonology.CASES / "files/003/phonology_hw6.txt")
-EXPECTED, PAIRS = phonology.solve(*WORDS, "s", "ʃ")
+PROBLEM = phonology.from_problem_set(phonology.CASES / "files/003/phonology_hw6.txt")
+EXPECTED, PAIRS = phonology.solve(*PROBLEM)
 
 
 def check(run):
