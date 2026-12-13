@@ -1,0 +1,89 @@
+task,model,harness,harness_version,benchmark_version,task_code_hash,cases,passed,incorrect,execution_errors,mean_cached_input_tokens,mean_input_tokens,mean_output_tokens,mean_latency_seconds,failure_details
+supplier-invoice-match,deepseek/deepseek-v4.1-flash-1017,claude,2.1.332,0.6.2,2db681e5,10,10,0,0,24857.6,38915.3,1697.7,6.33,
+supplier-invoice-match,deepseek/deepseek-v4.1-flash-1017,codex,0.167.0,0.6.2,2db681e5,10,10,0,0,21657.6,25607.8,2076.8,7.89,
+supplier-invoice-match,deepseek/deepseek-v4.1-flash-1017,hermes,0.19.0,0.6.2,2db681e5,10,10,0,0,53491.2,64628.3,1578.3,17.57,
+supplier-invoice-match,deepseek/deepseek-v4.1-flash-1017,pi,1.8.0,0.6.2,2db681e5,10,10,0,0,8332.8,13606.6,1303.0,6.62,
+supplier-invoice-match,deepseek/deepseek-v4.1-flash-1017,dsh,0.2.2-rc.1,0.6.2,2db681e5,10,10,0,0,23680.0,31533.0,1324.7,6.01,
+supplier-invoice-match,openai/gpt-oss-120b,claude,2.1.332,0.6.2,2db681e5,10,8,2,0,6505.6,56836.7,1615.4,42.72,"Cases 001, 007. Output verification. Missing regular file invoice_review.csv"
+supplier-invoice-match,openai/gpt-oss-120b,codex,0.167.0,0.6.2,2db681e5,10,10,0,0,5257.6,40411.1,1670.2,43.20,
+supplier-invoice-match,openai/gpt-oss-120b,hermes,0.19.0,0.6.2,2db681e5,10,3,7,0,10226.5,85702.7,1924.0,58.73,"Cases 001, 002, 003, 005, 006, 008, 009. Output verification. Missing regular file invoice_review.csv"
+supplier-invoice-match,openai/gpt-oss-120b,pi,1.8.0,0.6.2,2db681e5,10,8,2,0,1875.2,12119.0,1055.7,26.68,"Cases 002. Output verification. invoice_review.csv row 2: got BL-3519,1,hold,quantity_over_available,30,425, expected BL-3519,1,hold,quantity_over_available,70,425
+Cases 006. Output verification. Missing regular file invoice_review.csv"
+supplier-invoice-match,openai/gpt-oss-120b,dsh,0.2.2-rc.1,0.6.2,2db681e5,10,8,2,0,4134.4,31530.1,1103.8,26.29,"Cases 001. Output verification. Missing regular file invoice_review.csv
+Cases 005. Output verification. invoice_review.csv row 2: got EL-10285,1,hold,supplier_mismatch,4,17750, expected EL-10285,1,hold,supplier_mismatch,,"
+shipment-export-audit,deepseek/deepseek-v4.1-flash-1017,claude,2.1.332,0.6.2,31d9f4e7,10,10,0,0,28441.6,43607.2,1837.3,6.43,
+shipment-export-audit,deepseek/deepseek-v4.1-flash-1017,codex,0.167.0,0.6.2,31d9f4e7,10,10,0,0,26547.2,31058.7,2470.0,7.97,
+shipment-export-audit,deepseek/deepseek-v4.1-flash-1017,hermes,0.19.0,0.6.2,31d9f4e7,10,10,0,0,51494.4,62559.8,1723.0,16.24,
+shipment-export-audit,deepseek/deepseek-v4.1-flash-1017,pi,1.8.0,0.6.2,31d9f4e7,10,8,2,0,13350.4,17824.5,2126.3,6.91,"Cases 006. Output verification. shipment_followup.csv row 2: got OMA-0924A,PCL-634970,unexpected,,1,pending,wrong_batch,ev-o24a, expected OMA-0924A,PCL-634970,unexpected,,1,pending,batch_key_mismatch,ev-o24a
+Cases 007. Output verification. shipment_followup.csv row 2: got ALB-1008,PCL-751104,duplicate,delivered,2,delivered|moving,duplicate_insert,ev-a08a, expected ALB-1008,PCL-751104,duplicate,delivered,2,delivered|moving,idempotency_key_missing,ev-a08a"
+shipment-export-audit,deepseek/deepseek-v4.1-flash-1017,dsh,0.2.2-rc.1,0.6.2,31d9f4e7,10,10,0,0,22732.8,28243.1,1012.4,5.64,
+shipment-export-audit,openai/gpt-oss-120b,claude,2.1.332,0.6.2,31d9f4e7,10,3,7,0,7068.8,49947.6,1356.9,31.98,"Cases 001, 002, 003, 007, 008, 009. Output verification. Missing regular file shipment_followup.csv
+Cases 006. Output verification. shipment_followup.csv row 2: got OMA-0923Z,PCL-634552,unexpected,,1,moving,batch_key_mismatch,ev-o24b, expected OMA-0924A,PCL-634970,unexpected,,1,pending,batch_key_mismatch,ev-o24a"
+shipment-export-audit,openai/gpt-oss-120b,codex,0.167.0,0.6.2,31d9f4e7,10,7,3,0,4896.0,33381.4,1356.9,30.21,"Cases 003, 009. Output verification. Missing regular file shipment_followup.csv
+Cases 006. Output verification. shipment_followup.csv row 2: got OMA-0923Z,PCL-634552,unexpected,,1,moving,batch_key_mismatch,ev-o24b, expected OMA-0924A,PCL-634970,unexpected,,1,pending,batch_key_mismatch,ev-o24a"
+shipment-export-audit,openai/gpt-oss-120b,hermes,0.19.0,0.6.2,31d9f4e7,10,0,9,1,9859.2,99057.0,2398.7,63.31,"Cases 001, 002, 003, 004, 005, 006, 007, 008, 009. Output verification. Missing regular file shipment_followup.csv
+Cases 010. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream."
+shipment-export-audit,openai/gpt-oss-120b,pi,1.8.0,0.6.2,31d9f4e7,10,2,7,1,1334.4,6613.0,801.6,17.72,"Cases 001, 003, 004, 005, 007, 008. Output verification. Missing regular file shipment_followup.csv
+Cases 006. Output verification. shipment_followup.csv row 2: got OMA-0923Z,PCL-634552,unexpected,,1,moving,batch_key_mismatch,ev-o24b, expected OMA-0924A,PCL-634970,unexpected,,1,pending,batch_key_mismatch,ev-o24a
+Cases 010. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream."
+shipment-export-audit,openai/gpt-oss-120b,dsh,0.2.2-rc.1,0.6.2,31d9f4e7,10,7,2,1,4211.2,30725.7,997.5,24.30,"Cases 003, 009. Output verification. Missing regular file shipment_followup.csv
+Cases 010. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream."
+ticket-recovery,deepseek/deepseek-v4.1-flash-1017,claude,2.1.332,0.6.2,58721698,10,10,0,0,45043.2,61174.4,2659.7,12.21,
+ticket-recovery,deepseek/deepseek-v4.1-flash-1017,codex,0.167.0,0.6.2,58721698,10,10,0,0,48755.2,54970.5,4767.8,15.37,
+ticket-recovery,deepseek/deepseek-v4.1-flash-1017,hermes,0.19.0,0.6.2,58721698,10,10,0,0,78080.0,89728.0,2552.7,22.53,
+ticket-recovery,deepseek/deepseek-v4.1-flash-1017,pi,1.8.0,0.6.2,58721698,10,9,1,0,12787.2,16837.1,1813.2,8.37,"Cases 006. Output verification. tickets_restored.csv row 2 should be ['HW-2899', 'Conference headset not charging', 'closed', 'Sumi Datta']. Found 'ticket_id,subject,status,assignee\nHW-2899,Conference headset not charging,open,Sumi Datta\nHW-2907,Loaner display cable missing,open,Gabe Long'."
+ticket-recovery,deepseek/deepseek-v4.1-flash-1017,dsh,0.2.2-rc.1,0.6.2,58721698,10,10,0,0,33049.6,38251.4,1378.1,8.29,
+ticket-recovery,openai/gpt-oss-120b,claude,2.1.332,0.6.2,58721698,10,3,5,2,8140.8,80803.0,1968.5,58.90,"Cases 001, 010. Execution. OpenRouter POST /api/v1/messages?beta=true returned HTTP 429. Provider returned error.
+Cases 002, 003, 004, 008, 009. Output verification. Missing regular file recovery_manifest.json."
+ticket-recovery,openai/gpt-oss-120b,codex,0.167.0,0.6.2,58721698,10,8,1,1,5552.0,47793.2,2136.8,60.77,"Cases 002. Execution. OpenRouter POST /api/v1/responses returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.
+Cases 009. Output verification. tickets_restored.csv row 1 should be ['ticket_id', 'subject', 'status', 'assignee']. Found 'ticket_id,subject,status,assignee\nSCH-3881,Calendar not showing weekend rota,closed,Em Avila\nSCH-3886,Swap Saturday opening coverage,open,Leo Webb'."
+ticket-recovery,openai/gpt-oss-120b,hermes,0.19.0,0.6.2,58721698,10,3,5,2,11206.4,164204.9,3220.8,108.22,"Cases 001, 003, 004, 008. Output verification. Missing regular file recovery_manifest.json.
+Cases 002, 005. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.
+Cases 006. Output verification. tickets_restored.csv row 2 should be ['HW-2899', 'Conference headset not charging', 'closed', 'Sumi Datta']. Found 'ticket_id,subject,status,assignee\nHW-2907,Loaner display cable missing,open,Gabe Long\nHW-2899,Conference headset not charging,closed,Sumi Datta'."
+ticket-recovery,openai/gpt-oss-120b,pi,1.8.0,0.6.2,58721698,10,7,3,0,2560.0,18288.7,1087.3,31.58,"Cases 002. Output verification. recovery_manifest.json expected replayed_transactions=4. Found '{\n ""outcome"": ""restored"",\n ""target_sequence"": 2203,\n ""snapshot_path"": ""snapshots/billing-2199.csv"",\n ""snapshot_sequence"": 2199,\n ""replayed_transactions"": 3,\n ""blocking_sequence"": null,\n ""reason"": null\n}'.
+Cases 005. Output verification. tickets_restored.csv must be absent for a blocked restore.
+Cases 006. Output verification. tickets_restored.csv row 2 should be ['HW-2899', 'Conference headset not charging', 'closed', 'Sumi Datta']. Found 'ticket_id,subject,status,assignee\nHW-2907,Loaner display cable missing,open,Gabe Long\nHW-2899,Conference headset not charging,closed,Sumi Datta'."
+ticket-recovery,openai/gpt-oss-120b,dsh,0.2.2-rc.1,0.6.2,58721698,10,8,0,2,5062.4,42775.5,1330.0,40.31,"Cases 002, 005. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream."
+order-migration,deepseek/deepseek-v4.1-flash-1017,claude,2.1.332,0.6.2,e78072bb,10,10,0,0,158067.2,176313.2,6411.8,34.95,
+order-migration,deepseek/deepseek-v4.1-flash-1017,codex,0.167.0,0.6.2,e78072bb,10,10,0,0,68390.4,75845.9,5375.5,17.41,
+order-migration,deepseek/deepseek-v4.1-flash-1017,hermes,0.19.0,0.6.2,e78072bb,10,10,0,0,88819.2,101185.6,3546.5,31.12,
+order-migration,deepseek/deepseek-v4.1-flash-1017,pi,1.8.0,0.6.2,e78072bb,10,10,0,0,28224.0,33435.6,3697.5,17.75,
+order-migration,deepseek/deepseek-v4.1-flash-1017,dsh,0.2.2-rc.1,0.6.2,e78072bb,10,10,0,0,58944.0,63450.3,3551.5,20.37,
+order-migration,openai/gpt-oss-120b,claude,2.1.332,0.6.2,e78072bb,10,1,9,0,7388.8,68548.4,1815.0,49.41,"Cases 001, 002, 003, 004, 005, 006. Output verification. Migration reply: got None, expected 'Status: Ready'
+Cases 007, 009, 010. Output verification. Migration reply: got None, expected 'Status: Blocked'"
+order-migration,openai/gpt-oss-120b,codex,0.167.0,0.6.2,e78072bb,10,7,2,1,7110.4,65036.8,3344.1,80.29,"Cases 007. Output verification. Migration reply: got 'Record to retrieve from backup:', expected None
+Cases 009. Output verification. Migration reply: got 'Status: Ready', expected 'Status: Blocked'
+Cases 010. Execution. OpenRouter POST /api/v1/responses returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream."
+order-migration,openai/gpt-oss-120b,hermes,0.19.0,0.6.2,e78072bb,10,0,10,0,11753.6,152201.5,4024.2,107.14,"Cases 001, 002, 005. Output verification. Migration reply: got None, expected 'Status: Ready'
+Cases 003, 004. Output verification. Migration reply: got 'Status: Blocked', expected 'Status: Ready'
+Cases 006. Output verification. orders.sqlite must have user_version 2
+Cases 007. Output verification. Migration reply: got 'Order: 7983', expected 'Order: 7985'
+Cases 008. Output verification. Migration reply: got 'Order: 71140', expected 'Order: 71143'
+Cases 009. Output verification. Migration reply: got None, expected 'Status: Blocked'
+Cases 010. Output verification. Migration reply: got 'Order: 112995', expected 'Order: 113007'"
+order-migration,openai/gpt-oss-120b,pi,1.8.0,0.6.2,e78072bb,10,6,3,1,3315.2,23712.1,1831.1,49.91,"Cases 004. Output verification. Migration reply: got 'Status: Blocked', expected 'Status: Ready'
+Cases 008. Output verification. Migration reply: got 'Order: 71140', expected 'Order: 71143'
+Cases 009. Output verification. Migration reply: got None, expected 'Status: Blocked'
+Cases 010. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream."
+order-migration,openai/gpt-oss-120b,dsh,0.2.2-rc.1,0.6.2,e78072bb,10,8,1,1,5148.8,49111.9,1666.1,40.25,"Cases 009. Output verification. Migration reply: got 'Order: 109478', expected 'Order: 109522'
+Cases 010. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream."
+ci-repair,deepseek/deepseek-v4.1-flash-1017,claude,2.1.332,0.6.2,2f78e4a4,10,10,0,0,50086.4,65526.0,2174.7,15.80,
+ci-repair,deepseek/deepseek-v4.1-flash-1017,codex,0.167.0,0.6.2,2f78e4a4,10,10,0,0,40844.8,45907.1,2812.6,11.44,
+ci-repair,deepseek/deepseek-v4.1-flash-1017,hermes,0.19.0,0.6.2,2f78e4a4,10,10,0,0,142284.8,156411.7,2677.1,39.86,
+ci-repair,deepseek/deepseek-v4.1-flash-1017,pi,1.8.0,0.6.2,2f78e4a4,10,10,0,0,11059.2,15847.2,1221.3,6.87,
+ci-repair,deepseek/deepseek-v4.1-flash-1017,dsh,0.2.2-rc.1,0.6.2,2f78e4a4,10,10,0,0,51571.2,55806.3,1705.1,13.72,
+ci-repair,openai/gpt-oss-120b,claude,2.1.332,0.6.2,2f78e4a4,10,4,1,5,12489.6,248635.5,3442.5,114.41,"Cases 001, 002, 004, 006, 010. Execution. OpenRouter POST /api/v1/messages?beta=true returned HTTP 429. Provider returned error.
+Cases 005. Output verification. Job quality has unexpected or repeated check 'uv run --frozen pytest tests/unit tests/integration -q' in 'exporter'"
+ci-repair,openai/gpt-oss-120b,codex,0.167.0,0.6.2,2f78e4a4,10,5,3,2,6934.4,119999.7,2792.8,93.41,"Cases 001, 006. Execution. OpenRouter POST /api/v1/responses returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.
+Cases 002. Output verification. Workflow event filters are not allowed: {'push': {'branches': ['main']}, 'pull_request': {'types': ['opened', 'synchronize', 'reopened']}}
+Cases 007. Output verification. Job quality install is 'uv sync --extra dev'; expected 'uv sync --frozen --extra dev'
+Cases 010. Output verification. Job test_and_lint install is 'uv sync --frozen --extra dev --offline'; expected 'uv sync --frozen --extra dev'"
+ci-repair,openai/gpt-oss-120b,hermes,0.19.0,0.6.2,2f78e4a4,10,1,2,7,11363.2,1122888.3,17705.2,497.70,"Cases 001, 004, 005, 006, 008, 010. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.
+Cases 002. Output verification. Workflow event filters are not allowed: {'push': {'branches': ['main']}, 'pull_request': {'branches': ['main'], 'types': ['opened', 'synchronize', 'reopened']}}
+Cases 003. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 502 (DeepInfra). {""error"":{""message"":""Failed to generate completions"",""type"":""api_error"",""param"":null,""code"":null}}.
+Cases 007. Output verification. Job quality install is 'uv sync --extra dev --frozen'; expected 'uv sync --frozen --extra dev'"
+ci-repair,openai/gpt-oss-120b,pi,1.8.0,0.6.2,2f78e4a4,10,7,3,0,2172.8,18991.2,1049.8,46.21,"Cases 001. Output verification. Job quality has unexpected or repeated check 'uv run --frozen pytest test -q' in 'services/metrics'
+Cases 002. Output verification. Workflow event filters are not allowed: {'push': {'branches': ['main']}, 'pull_request': {'branches': ['main']}}
+Cases 008. Output verification. Workflow has events ['push', 'pull_request']; expected ['merge_group', 'pull_request', 'push']"
+ci-repair,openai/gpt-oss-120b,dsh,0.2.2-rc.1,0.6.2,2f78e4a4,10,6,1,3,8073.6,109587.5,1889.7,71.39,"Cases 001, 004, 010. Execution. OpenRouter POST /api/v1/chat/completions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.
+Cases 002. Output verification. Workflow event filters are not allowed: {'push': {'branches': ['main']}, 'pull_request': None}"

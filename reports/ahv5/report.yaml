@@ -1,0 +1,16 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+tasks:
+  # ahv5 (Aiden Vierra)
+  - av-coin-change
+  - av-linear-solver
+  - av-maze-path
+  - av-mystery-cipher
+  - av-sudoku-solver
+  # jwl10's five tasks ran on his own machine (deepseek and gpt-oss-120b); jwl10_task0.py builds their tables from
+  # jwl10/task0_results.csv, his per-harness summary of those runs.
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, qwen/qwen3.7-flash]
+# The harnesses of your runs: the reference harnesses for Task 0, then your own.
+harnesses: [claude, codex, hermes, pi, dsh]

@@ -1,0 +1,50 @@
+\paragraph{10-task subset (20 episodes per run).}
+\begin{center}\small
+\begin{tabular}{lcrrrr}\toprule
+Run & Right & Input tokens/step & Change & Tokens/episode & Calls/step \\\midrule
+Baseline & 13/20 & 13,779 &  & 134.7k & 1.91 \\
+A: compact elements & 17/20 & 8,493 & $-$38\% & 74.8k & 1.90 \\
+B: lean summary & 17/20 & 10,570 & $-$23\% & 86.5k & 1.82 \\
+C: merged summary & 16/20 & 6,426 & $-$53\% & 51.5k & 1.00 \\
+A+B & 18/20 & 7,159 & $-$48\% & 58.8k & 1.78 \\
+A+C & 17/20 & 4,679 & $-$66\% & 36.3k & 1.00 \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Long tasks (4 episodes per run).}
+\begin{center}\small
+\begin{tabular}{lcrrrr}\toprule
+Run & Right & Input tokens/step & Change & Tokens/episode & Steps/episode \\\midrule
+Baseline & 1/4 & 16,302 &  & 356.9k & 21.8 \\
+A: compact elements & 1/4 & 9,531 & $-$42\% & 200.2k & 20.8 \\
+B: lean summary & 0/4 & 11,571 & $-$29\% & 359.1k & 30.8 \\
+C: merged summary & 2/4 & 7,568 & $-$54\% & 151.4k & 19.8 \\
+History window 5 & 1/4 & 16,089 & $-$1\% & 320.0k & 19.8 \\
+A+B & 0/4 & 7,956 & $-$51\% & 273.8k & 34.0 \\
+A+C & 2/4 & 5,605 & $-$66\% & 165.5k & 29.0 \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Three trials on the subset.}
+\begin{center}\small
+\begin{tabular}{lcrrrr}\toprule
+Run & Trial & Right & Input tokens/step & Tokens/episode & Steps/episode \\\midrule
+Baseline & 1 & 13/20 & 13,779 & 134.7k & 9.7 \\
+Baseline & 2 & 15/20 & 12,782 & 108.2k & 8.4 \\
+Baseline & 3 & 13/20 & 13,272 & 107.7k & 8.1 \\
+\midrule
+A+C & 1 & 17/20 & 4,679 & 36.3k & 7.6 \\
+A+C & 2 & 17/20 & 4,720 & 43.1k & 8.9 \\
+A+C & 3 & 17/20 & 4,686 & 37.0k & 7.8 \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Episodes right per task over the three trials.}
+\begin{center}\small
+\begin{tabular}{lcc}\toprule
+Task & Baseline & A+C \\\midrule
+ContactsAddContact & 4/6 & 4/6 \\
+ExpenseDeleteDuplicates & 5/6 & 5/6 \\
+ExpenseDeleteSingle & 6/6 & 6/6 \\
+FilesDeleteFile & 4/6 & 5/6 \\
+MarkorCreateFolder & 5/6 & 6/6 \\
+MarkorCreateNote & 3/6 & 6/6 \\
+SimpleCalendarDeleteEventsOnRelativeDay & 3/6 & 6/6 \\
+SimpleSmsSend & 6/6 & 6/6 \\
+SystemWifiTurnOff & 5/6 & 6/6 \\
+TasksHighPriorityTasksDueOnDate & 0/6 & 1/6 \\
+\bottomrule\end{tabular}\end{center}
