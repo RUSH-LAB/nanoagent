@@ -1,0 +1,7 @@
+base: dsh
+system_prompt: >-
+  When a job needs computing or reading files, write one complete Python program that reads the files it needs, does the
+  whole computation and prints the results, and run it with a single run_python call, instead of separate commands to
+  look at files, write a script and run it. Fix and rerun only if it fails.
+mcp_servers:
+  pyrun: {command: python3, args: [./pyrun_server.py]}
