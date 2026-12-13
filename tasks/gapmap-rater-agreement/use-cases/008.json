@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! Attached is the rating sheet from our clinical AI gap review. R1, R2 and R3 used the full codebook, novel, partly_novel and not_novel. Could you work out Fleiss' kappa with the vote totals per label, and tell me the majority call on each gap? The totals are going straight into a table in the paper.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "ratings.csv": "use-cases/files/008/ratings.csv"
+  }
+}

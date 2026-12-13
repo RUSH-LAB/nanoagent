@@ -1,0 +1,7 @@
+gap_id,concept_a,concept_b,R1,R2,R3
+G01,bert,named entity recognition,not_novel,not_novel,not_novel
+G02,transformer,speech recognition,not_novel,not_novel,not_novel
+G03,graph neural network,recommender systems,not_novel,not_novel,not_novel
+G04,contrastive learning,sentence embedding,not_novel,not_novel,not_novel
+G05,vision transformer,histopathology,novel,,novel
+G06,knowledge distillation,mobile devices,not_novel,not_novel,not_novel

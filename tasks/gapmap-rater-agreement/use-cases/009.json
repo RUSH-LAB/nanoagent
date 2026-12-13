@@ -1,0 +1,7 @@
+{
+  "prompt": "Our four student raters, R1 to R4, finished the agriculture gap list, though a few of them skipped gaps they didn't feel qualified on. The R5 column is my own pass, so leave it out of this. Codebook is novel, partly_novel, not_novel. Could you get me the agreement among the four of them and the majority for each gap? Sheet attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "ratings.csv": "use-cases/files/009/ratings.csv"
+  }
+}
