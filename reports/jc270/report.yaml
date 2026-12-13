@@ -1,0 +1,21 @@
+_ > make_numbers.ReportConfig:
+
+tasks:
+  - deadlock-doctor
+  - chess-forced-mate
+  - database-crash-recovery
+  - trace-router-packet
+  - file-permission-check
+  - ca-overtime-payroll
+  - complementary-or-contrastive
+  - shortest-path-grid
+  - whs-handicap-index
+  - word-ladder
+labels: [Deadlock, Chess, Recovery, Routing, Permissions, Payroll, Phonology, Grid, Handicap, Ladder]
+models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b, openai/gpt-5-nano]
+model_labels: [DeepSeek, GPT-OSS, Nano]
+harnesses: [claude, codex, hermes, pi, dsh]
+comparison_models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-5-nano]
+baseline: codex
+variant: codex-workspace
+repeats: 3

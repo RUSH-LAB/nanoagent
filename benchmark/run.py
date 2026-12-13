@@ -156,6 +156,8 @@ class Model(Enum):
     """The models a run may use, by OpenRouter id: each needs its settings in the config's models (README.md)."""
 
     DEEPSEEK_V4_1_FLASH = "deepseek/deepseek-v4.1-flash-1017"
+    GPT_OSS_120B = "openai/gpt-oss-120b"
+    GPT_5_NANO = "openai/gpt-5-nano"
 
 
 @dataclass

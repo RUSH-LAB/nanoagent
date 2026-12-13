@@ -1,0 +1,74 @@
+\subsection*{DeepSeek results}
+\begin{center}\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Task / arm & Right & Err & No block & Calls & Output & Sec & Path & Poll\\\midrule
+Deadlock / base & 30/30 & 0 & 0 & 4.00 & 3,103 & 23.5 & 0 & 0 \\
+Deadlock / variant & 30/30 & 0 & 0 & 4.27 & 1,688 & 11.7 & 0 & 0 \\
+\addlinespace[2pt]
+Chess / base & 29/30 & 0 & 0 & 7.27 & 7,519 & 58.3 & 12 & 16 \\
+Chess / variant & 30/30 & 0 & 0 & 7.33 & 6,044 & 78.3 & 0 & 18 \\
+\addlinespace[2pt]
+Recovery / base & 30/30 & 0 & 0 & 5.50 & 7,747 & 23.6 & 26 & 0 \\
+Recovery / variant & 30/30 & 0 & 0 & 4.50 & 3,696 & 11.5 & 5 & 0 \\
+\addlinespace[2pt]
+Routing / base & 29/30 & 0 & 1 & 6.40 & 7,986 & 18.4 & 23 & 0 \\
+Routing / variant & 30/30 & 0 & 0 & 5.40 & 4,129 & 10.6 & 0 & 0 \\
+\addlinespace[2pt]
+Permissions / base & 30/30 & 0 & 0 & 3.07 & 2,967 & 16.4 & 0 & 0 \\
+Permissions / variant & 29/30 & 0 & 0 & 2.97 & 1,444 & 5.2 & 0 & 0 \\
+\addlinespace[2pt]
+Payroll / base & 30/30 & 0 & 0 & 6.00 & 7,838 & 28.5 & 11 & 0 \\
+Payroll / variant & 29/30 & 0 & 0 & 5.27 & 4,160 & 17.2 & 0 & 0 \\
+\addlinespace[2pt]
+Phonology / base & 29/30 & 1 & 0 & 5.60 & 13,901 & 138.6 & 13 & 0 \\
+Phonology / variant & 30/30 & 0 & 0 & 5.50 & 6,796 & 83.7 & 0 & 0 \\
+\addlinespace[2pt]
+Grid / base & 30/30 & 0 & 0 & 5.37 & 2,697 & 23.3 & 9 & 0 \\
+Grid / variant & 30/30 & 0 & 0 & 4.53 & 1,824 & 15.9 & 1 & 0 \\
+\addlinespace[2pt]
+Handicap / base & 30/30 & 0 & 0 & 5.73 & 11,378 & 58.8 & 18 & 0 \\
+Handicap / variant & 29/30 & 0 & 0 & 6.33 & 7,448 & 45.2 & 0 & 0 \\
+\addlinespace[2pt]
+Ladder / base & 30/30 & 0 & 0 & 3.03 & 771 & 8.3 & 0 & 0 \\
+Ladder / variant & 30/30 & 0 & 0 & 3.03 & 696 & 7.5 & 0 & 0 \\
+\addlinespace[2pt]
+\midrule
+All / base & 297/300 & 1 & 1 & 5.20 & 6,591 & 39.8 & 112 & 16 \\
+All / variant & 297/300 & 0 & 0 & 4.91 & 3,792 & 28.7 & 6 & 18 \\
+\bottomrule\end{tabular*}\end{center}
+\subsection*{Nano results}
+\begin{center}\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Task / arm & Right & Err & No block & Calls & Output & Sec & Path & Poll\\\midrule
+Deadlock / base & 1/30 & 0 & 28 & 0.50 & 3,429 & 21.2 & 0 & 0 \\
+Deadlock / variant & 2/30 & 0 & 6 & 2.57 & 5,668 & 23.8 & 0 & 0 \\
+\addlinespace[2pt]
+Chess / base & 0/30 & 0 & 30 & 0.13 & 13,345 & 52.3 & 0 & 0 \\
+Chess / variant & 0/30 & 1 & 0 & 1.40 & 26,194 & 117.2 & 0 & 1 \\
+\addlinespace[2pt]
+Recovery / base & 0/30 & 0 & 29 & 0.53 & 4,311 & 20.5 & 0 & 0 \\
+Recovery / variant & 2/30 & 0 & 2 & 3.03 & 9,608 & 37.5 & 0 & 0 \\
+\addlinespace[2pt]
+Routing / base & 1/30 & 0 & 29 & 0.77 & 4,498 & 23.1 & 0 & 0 \\
+Routing / variant & 4/30 & 0 & 2 & 3.73 & 6,855 & 32.3 & 0 & 0 \\
+\addlinespace[2pt]
+Permissions / base & 0/30 & 0 & 30 & 0.13 & 3,956 & 16.4 & 0 & 0 \\
+Permissions / variant & 0/30 & 0 & 0 & 1.93 & 4,513 & 19.2 & 0 & 0 \\
+\addlinespace[2pt]
+Payroll / base & 0/30 & 0 & 25 & 4.77 & 12,184 & 50.9 & 0 & 0 \\
+Payroll / variant & 0/30 & 2 & 0 & 9.47 & 33,449 & 130.2 & 0 & 0 \\
+\addlinespace[2pt]
+Phonology / base & 0/30 & 0 & 30 & 0.00 & 4,115 & 17.2 & 0 & 0 \\
+Phonology / variant & 0/30 & 0 & 4 & 2.57 & 9,779 & 39.9 & 0 & 0 \\
+\addlinespace[2pt]
+Grid / base & 0/30 & 0 & 30 & 1.53 & 4,213 & 19.2 & 0 & 0 \\
+Grid / variant & 4/30 & 0 & 1 & 4.73 & 10,089 & 44.9 & 0 & 0 \\
+\addlinespace[2pt]
+Handicap / base & 0/30 & 0 & 27 & 0.83 & 5,293 & 21.9 & 0 & 0 \\
+Handicap / variant & 1/30 & 2 & 6 & 6.57 & 26,064 & 103.4 & 0 & 0 \\
+\addlinespace[2pt]
+Ladder / base & 0/30 & 1 & 29 & 0.30 & 7,495 & 36.0 & 0 & 0 \\
+Ladder / variant & 3/30 & 0 & 0 & 0.63 & 7,809 & 33.1 & 0 & 0 \\
+\addlinespace[2pt]
+\midrule
+All / base & 2/300 & 1 & 287 & 0.95 & 6,284 & 27.9 & 0 & 0 \\
+All / variant & 16/300 & 5 & 21 & 3.66 & 14,003 & 58.1 & 0 & 1 \\
+\bottomrule\end{tabular*}\end{center}
