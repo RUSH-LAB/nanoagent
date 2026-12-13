@@ -1,0 +1,8 @@
+{
+  "prompt": "Doing the big monthly floor check today. Green is half off this week. The full export from the till is attached, can you give me today's price for each item and tell me which ones have been out too long?",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "tagged_items.csv": "use-cases/files/007/tagged_items.csv"
+  }
+}

@@ -1,0 +1,27 @@
+Date,Activity,Barcode,Title,Format,Amount
+06/06/2026,Checked out,31190005502218,Remarkably Bright Creatures,Book,
+06/06/2026,Checked out,31190007700351,Intermezzo,New release,
+06/06/2026,Checked out,31190006611049,The Holdovers,DVD,
+06/13/2026,Checked out,31190008803372,The Legend of Zelda: Tears of the Kingdom,Video game,
+06/13/2026,Checked out,31190009904416,"National Geographic, June 2026",Magazine,
+06/13/2026,Checked out,31190004410098,Wonder,Children's book,
+06/13/2026,Checked out,31190006614460,Elemental,Children's DVD,
+06/15/2026,Returned,31190006611049,The Holdovers,DVD,
+06/20/2026,Checked out,31190005509927,The Housemaid,Book,
+06/20/2026,Checked out,31190006618823,Anatomy of a Fall,DVD,
+06/20/2026,Checked out,31190003305514,Becoming,Audiobook CD,
+06/20/2026,Checked out,31190006620174,Spider-Man: Across the Spider-Verse,DVD,
+06/22/2026,Returned,31190009904416,"National Geographic, June 2026",Magazine,
+06/25/2026,Renewed,31190005502218,Remarkably Bright Creatures,Book,
+06/26/2026,Renewed,31190008803372,The Legend of Zelda: Tears of the Kingdom,Video game,
+07/02/2026,Returned,31190007700351,Intermezzo,New release,
+07/09/2026,Returned,31190006618823,Anatomy of a Fall,DVD,
+07/11/2026,Returned,31190006614460,Elemental,Children's DVD,
+07/14/2026,Returned,31190005509927,The Housemaid,Book,
+07/14/2026,Payment,,,,5.00
+07/25/2026,Returned,31190008803372,The Legend of Zelda: Tears of the Kingdom,Video game,
+07/29/2026,Returned,31190005502218,Remarkably Bright Creatures,Book,
+08/01/2026,Returned,31190004410098,Wonder,Children's book,
+08/15/2026,Returned,31190003305514,Becoming,Audiobook CD,
+08/15/2026,Payment,,,,2.00
+08/24/2026,Declared lost,31190006620174,Spider-Man: Across the Spider-Verse,DVD,24.95

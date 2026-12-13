@@ -1,0 +1,6 @@
+{"id": "m01", "role": "system", "tokens": 93, "content": "You are Crumb, the order assistant for Larkspur Bakery. Help customers order cakes and bread for pickup or delivery. Check stock and pickup slots with the tools before you promise anything. Custom cakes need 72 hours' notice. Nuts are used in the kitchen, so never call anything nut-free. Refunds and complaints go to the shop manager. Keep a warm, friendly tone."}
+{"id": "m02", "role": "user", "tokens": 9, "content": "Do you have any sourdough left today?"}
+{"id": "m03", "role": "tool_call", "tokens": 24, "name": "check_stock", "arguments": {"item": "sourdough loaf"}}
+{"id": "m04", "role": "tool_result", "tokens": 27, "answers": "m03", "content": "{\"tool\": \"check_stock\", \"item\": \"sourdough loaf\", \"in_stock\": 4, \"next_bake\": \"2026-12-10T06:00:00-06:00\"}"}
+{"id": "m05", "role": "assistant", "tokens": 22, "content": "Yes, we have four sourdough loaves left today. Would you like me to hold one for you?"}
+{"id": "m06", "role": "user", "tokens": 6, "content": "Yes please, under Ortiz."}

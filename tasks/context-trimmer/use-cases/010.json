@@ -1,0 +1,7 @@
+{
+  "prompt": "Customer moving house, session attached. Our move-service bot has a 250-token history budget. What gets trimmed before its next reply?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "session-7788.jsonl": "use-cases/files/010/session-7788.jsonl"
+  }
+}

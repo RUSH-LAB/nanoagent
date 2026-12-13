@@ -1,0 +1,11 @@
+Date,Activity,Barcode,Title,Format,Amount
+08/03/2026,Checked out,34470002211906,The Women,New release,
+08/03/2026,Checked out,34470001908452,Project Hail Mary,Book,
+08/10/2026,Checked out,34470003316640,Dune: Part Two,DVD,
+08/10/2026,Checked out,34470001977215,Educated,Audiobook CD,
+08/21/2026,Returned,34470002211906,The Women,New release,
+08/21/2026,Payment,,,,3.00
+08/28/2026,Returned,34470003316640,Dune: Part Two,DVD,
+08/29/2026,Returned,34470001908452,Project Hail Mary,Book,
+09/12/2026,Returned,34470001977215,Educated,Audiobook CD,
+09/12/2026,Payment,,,,5.00

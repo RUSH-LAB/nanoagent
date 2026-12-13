@@ -1,0 +1,7 @@
+{
+  "prompt": "The outage bot runs with a 400-token history budget. Does this session from last night need any trimming before the next call, and what would it keep?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "session-4410.jsonl": "use-cases/files/006/session-4410.jsonl"
+  }
+}

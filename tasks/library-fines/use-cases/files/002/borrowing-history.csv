@@ -1,0 +1,9 @@
+Date,Activity,Barcode,Title,Format,Amount
+02/02/2026,Checked out,23019001234588,"Tomorrow, and Tomorrow, and Tomorrow",Book,
+02/02/2026,Checked out,23019001377740,Demon Copperhead,Book,
+02/19/2026,Checked out,23019002250913,"The Atlantic, March 2026",Magazine,
+02/25/2026,Renewed,23019001234588,"Tomorrow, and Tomorrow, and Tomorrow",Book,
+02/27/2026,Renewed,23019001377740,Demon Copperhead,Book,
+03/04/2026,Returned,23019002250913,"The Atlantic, March 2026",Magazine,
+04/03/2026,Returned,23019001377740,Demon Copperhead,Book,
+04/06/2026,Returned,23019001234588,"Tomorrow, and Tomorrow, and Tomorrow",Book,

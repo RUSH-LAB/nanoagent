@@ -1,0 +1,8 @@
+{
+  "prompt": "furniture corner needs repricing before we open. red tags are half price this week. attached is the export, prices for today and anything to pull please",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "tagged_items.csv": "use-cases/files/009/tagged_items.csv"
+  }
+}

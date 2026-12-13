@@ -1,4 +1,8 @@
 {
-  "prompt": "Planning the week's watching. I'm partway through Bright Fields, episodes 3 and 4 are 45 minutes each and episode 5 is 70, and it's leaving at 10pm on Wednesday. After that comes Deep Shelf, three 25 minute episodes, then Marrow, a single hour-long special (call it episode 1). I only have Tuesday 8 to 8:50pm, Wednesday 9 to 10:20pm and a late one on Friday from 11:35pm to 1am. What gets watched when?",
-  "verifier": "verifiers/verifier_004.py"
+  "prompt": "Planning next week's watching. I'm partway through Bright Fields, episodes 3 and 4 are 45 minutes each and episode 5 is 70, and it's leaving at 10pm on Wednesday. After that comes Deep Shelf, three 25 minute episodes, then Marrow, a single hour-long special (call it episode 1). I watch 8 to 10:30pm on weeknights and stay up till 1am on Friday, around whatever's in my calendar, which I've attached. What gets watched when?",
+  "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
+  "files": {
+    "calendar.ics": "use-cases/files/004/calendar.ics"
+  }
 }

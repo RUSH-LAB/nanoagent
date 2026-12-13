@@ -1,0 +1,8 @@
+{
+  "prompt": "ok so next week's lineup in order: Red Meridian, I haven't started it, four episodes of 50 minutes. Then Quiet Valley, two 45 minute episodes, gone Sunday at 6pm. Then Snowmelt, three hour-long episodes, leaving Sunday 11pm. And last Harbour Lights, it's just one 40 minute episode but it leaves Sunday at 8pm. I watch 7 to 10 every evening, and on Friday I'll stay up till 2am, but only when nothing's on my calendar (attached). What does my week look like?",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "calendar.ics": "use-cases/files/007/calendar.ics"
+  }
+}

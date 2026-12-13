@@ -1,0 +1,8 @@
+{
+  "prompt": "Quick check before I renew my card at Oakridge. My kid kept her picture book and a Bluey movie way past the due date over the summer, oops. Do we owe anything? Account history and the fines page are attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/006/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/006/fines-policy.txt"
+  }
+}

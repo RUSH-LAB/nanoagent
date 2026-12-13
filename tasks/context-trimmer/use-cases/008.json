@@ -1,0 +1,7 @@
+{
+  "prompt": "The bakery bot hit an error on its last turn and I think it's the history budget, which is 300 tokens there. The customer sent a really long message at the end. Can you run the trimming on this session and tell me what happens?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "session-6001.jsonl": "use-cases/files/008/session-6001.jsonl"
+  }
+}
