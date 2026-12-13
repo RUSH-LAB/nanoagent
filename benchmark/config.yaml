@@ -46,6 +46,16 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  # Parasail: on 2026-12-13 OpenRouter listed it as the only provider of qwen3-coder-next, with tools, 100% uptime over
+  # the last day, the model's whole context and output (Parasail, bf16: 235929 of 262144), at flat list prices (cache
+  # writes at the input price: no cache write price was listed). The model has no thinking mode, so OpenRouter lists no
+  # reasoning setting for it and the effort above does not reach it.
+  qwen/qwen3-coder-next:
+    provider: parasail
+    max_output_tokens: 235929
+    context_window: 262144
+    input_modalities: [text]
+    prices > run.Prices: {input: 0.12, cached_input: 0.07, cache_write: 0.12, output: 0.80}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
