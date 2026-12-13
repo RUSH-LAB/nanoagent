@@ -1,0 +1,61 @@
+concept_a,concept_b,similarity
+photovoltaics,perovskite solar cells,88
+photovoltaics,rooftop solar,84
+photovoltaics,inverter control,79
+rooftop solar,net metering,81
+solar irradiance forecasting,photovoltaics,80
+solar irradiance forecasting,load forecasting,77
+perovskite solar cells,solid state electrolytes,52
+inverter control,microgrids,76
+rooftop solar,energy poverty,48
+net metering,time of use pricing,74
+perovskite solar cells,rooftop solar,63
+lithium ion batteries,battery degradation,92
+battery degradation,state of charge estimation,83
+lithium ion batteries,solid state electrolytes,86
+battery degradation,second life batteries,85
+grid scale storage,lithium ion batteries,79
+grid scale storage,pumped hydro,82
+second life batteries,electric vehicle charging,71
+state of charge estimation,load forecasting,55
+lithium ion batteries,hydrogen electrolysis,44
+grid scale storage,microgrids,77
+pumped hydro,geothermal heat pumps,39
+battery degradation,life cycle assessment,62
+demand response,smart meters,80
+demand response,time of use pricing,87
+smart meters,load forecasting,83
+electric vehicle charging,vehicle to grid,91
+vehicle to grid,demand response,78
+microgrids,demand response,79
+load forecasting,time of use pricing,72
+vehicle to grid,grid scale storage,75
+electric vehicle charging,smart meters,68
+microgrids,energy poverty,58
+wind turbines,wake modeling,85
+wind turbines,offshore wind,89
+blade fatigue,wind turbines,81
+offshore wind,wake modeling,76
+offshore wind,grid scale storage,57
+blade fatigue,life cycle assessment,49
+offshore wind,hydrogen electrolysis,66
+hydrogen electrolysis,carbon capture,61
+carbon capture,life cycle assessment,70
+energy poverty,time of use pricing,67
+nuclear fusion,carbon capture,35
+geothermal heat pumps,demand response,54
+life cycle assessment,photovoltaics,64
+nuclear fusion,nuclear fusion,100
+geothermal heat pumps,smart meters,46
+energy poverty,net metering,69
+hydrogen electrolysis,grid scale storage,72
+solar irradiance forecasting,wake modeling,41
+wind turbines,inverter control,44
+load forecasting,wake modeling,38
+state of charge estimation,solid state electrolytes,58
+second life batteries,life cycle assessment,77
+smart meters,time of use pricing,82
+perovskite solar cells,life cycle assessment,59
+offshore wind,blade fatigue,74
+pumped hydro,offshore wind,53
+demand response,load forecasting,76

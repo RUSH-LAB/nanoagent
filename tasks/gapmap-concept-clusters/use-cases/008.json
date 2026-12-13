@@ -1,0 +1,7 @@
+{
+  "prompt": "my supervisor wants the agritech concepts grouped with 75 as the cutoff. concepts: crop yield prediction, drought monitoring, farm management software, irrigation scheduling, ndvi, pest detection, precision agriculture, satellite imagery, smallholder farmers, soil moisture. gapmap pairs attached, what are the clusters",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "similar_pairs.csv": "use-cases/files/008/similar_pairs.csv"
+  }
+}

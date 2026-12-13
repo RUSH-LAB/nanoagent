@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm mapping the climate and fisheries literature for a policy brief. My concepts are coral bleaching, food security, household nutrition, marine heatwaves, microplastics, ocean acidification, plastic pollution, reef fish decline, sea surface temperature and small scale fisheries, and GapMap's similarity export is attached. Which clusters do I get at a cutoff of 70?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "similar_pairs.csv": "use-cases/files/006/similar_pairs.csv"
+  }
+}
