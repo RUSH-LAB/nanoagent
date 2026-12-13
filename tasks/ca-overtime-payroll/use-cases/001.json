@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi! I run a small café and our bookkeeper just left, so I'm doing payroll myself for the first time. Could you work out what each of my hourly people earned for the week of September 13th? The time clock report and the employee list from our payroll site are in this folder. I need everyone's regular and overtime hours and their gross pay.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "punches.csv": "use-cases/files/001/punches.csv",
+    "employees.csv": "use-cases/files/001/employees.csv"
+  }
+}

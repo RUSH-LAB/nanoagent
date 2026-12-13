@@ -1,0 +1,8 @@
+{
+  "prompt": "I've logged every round in my app since the end of summer last year. Can you work out what my handicap index should be now? My scores and the course info are in the folder.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "rounds.csv": "use-cases/files/001/rounds.csv",
+    "courses.csv": "use-cases/files/001/courses.csv"
+  }
+}

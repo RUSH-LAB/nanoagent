@@ -1,0 +1,7 @@
+{
+  "prompt": "Cost map of our office floor attached. The vacuum starts in the top-left corner and its dock is halfway down the right-hand wall. What's its cheapest path home?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "grid.txt": "use-cases/files/009/grid.txt"
+  }
+}

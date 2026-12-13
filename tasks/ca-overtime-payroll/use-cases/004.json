@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding this from our office manager:\n\n\"Hi, can you double check the payroll for the February 1 to 14 period before I submit it? I attached the punch detail report and the employee list. Beth stayed super late on the 7th doing inventory so her numbers look weird to me.\"\n\nIt's a two-week pay period. What should each person's hours and gross pay come to?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "punches.csv": "use-cases/files/004/punches.csv",
+    "employees.csv": "use-cases/files/004/employees.csv"
+  }
+}

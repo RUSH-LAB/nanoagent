@@ -1,0 +1,8 @@
+{
+  "prompt": "Our club's handicap committee is reviewing my index next week and I want to check it myself first. I've attached my round log from last September through April and the ratings for the two courses I play. A couple of rounds got cut short by weather.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "rounds.csv": "use-cases/files/006/rounds.csv",
+    "courses.csv": "use-cases/files/006/courses.csv"
+  }
+}
