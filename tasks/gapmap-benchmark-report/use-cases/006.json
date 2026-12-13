@@ -1,0 +1,7 @@
+{
+  "prompt": "I bumped the benchmark to four repetitions per method this time, LSH vs the naive baseline at 1000 and 3000 papers, results attached. Could you write up the per-size summary? Count a method at a size if it has at least 3 good runs.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "results.csv": "use-cases/files/006/results.csv"
+  }
+}
