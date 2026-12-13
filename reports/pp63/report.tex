@@ -1,0 +1,85 @@
+% The final report. From the repo's top:
+%   uv run --with matplotlib reports/pp63/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   cd reports/pp63 && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+% Paragraphs marked TODO-AFTER-RUNS can only be written once the sweeps have run; they must state what the runs show.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+
+% The base harness and the variant, on the default model.
+\newcommand{\Base}[1]{\csname PiDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\Cache}[1]{\csname PiToolcacheDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+
+\title{Sound Tool-Call Caching for Agent Harnesses}
+\author{Pahchan Garg (NetID: pp63)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+We ran the five reference harnesses (\texttt{claude}, \texttt{codex}, \texttt{hermes}, \texttt{pi}, \texttt{dsh}) on our five tasks, every one of the ten cases of each, on \texttt{deepseek/deepseek-v4.1-flash-1017} through OpenRouter, with
+\begin{center}\small\texttt{./run.sh sweep 'tasks=[meeting-slot-finder,memory-pressure-planner,netcode-delay-replay,prereq-semester-planner,timeclock-overtime-pay]' 'harnesses=[claude,codex,hermes,pi,dsh]'}\end{center}
+Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{} runs (with those of Section 8) cost \$\TotalCost{} in all.
+
+% TODO-AFTER-RUNS: two or three sentences on what succeeds and what fails, and why, from the failures listed below.
+
+\input{task0.tex}
+
+\section*{1. Task Selection}
+Our five tasks are \texttt{meeting-slot-finder} (the earliest slot free for everyone in several calendar exports, with cancelled, transparent and weekly-repeating events), \texttt{memory-pressure-planner} (the cheapest set of apps to close to reach a memory target, a small knapsack), \texttt{netcode-delay-replay} (which shots hit after lag compensation, from a shot log and an interpolated position history), \texttt{prereq-semester-planner} (a term-by-term plan from a degree audit export, or the blocker that prevents one), and the new \texttt{timeclock-overtime-pay} (regular hours, overtime and gross pay from a time clock export, with 7-minute punch rounding, meal breaks, overnight shifts and weekly overtime per Sunday-to-Saturday workweek). The first four are our original submissions as the course kept them; the fifth replaces \texttt{commit-semver-bump}, which was dropped.
+
+They suit our hypothesis because each is solved the way an agent really works: it reads input files, often several times, writes a short script, runs it, and checks it again. Four of the five give the agent starting files (calendar exports, shot logs and position histories, degree audit exports, time clock exports) that it reads with its tools, and most need a script run more than once, so repeated reads and repeated read-only commands are part of the work and not something we planted. They also differ in how much the agent rereads: \texttt{memory-pressure-planner} states everything in the prompt and has no files, while a two-week payroll export or four people's calendars are read in parts and inspected again while debugging. % TODO-AFTER-RUNS: add each task's mean Codex tool calls per case from the pilot (difficulty: medium is 2 to 4, hard is over 4).
+
+\section*{2. Task Validation}
+Every verifier computes its expected answer with code from the case's own starting files or the facts its prompt states, never with a model and never as a pasted answer, and compares it with the lines of the final reply's \texttt{<answer>} block. For the four tasks the course kept, the verifiers are as provided: each reads its case's files through a shared solver written from the skill's rules (\texttt{verifiers/calendars.py}, \texttt{apps.py}, \texttt{shots.py}, \texttt{planner.py}). Our cases 006--010 reuse those solvers unchanged; each new verifier only names its case's inputs (the people, dates and working hours asked about, the apps and memory target, the server settings, the credit cap), so editing a starting file changes the expected answer.
+
+We wrote one solver, \texttt{timeclock-overtime-pay/verifiers/payroll.py}. It reads the export as a CSV (dated for the run's day by \texttt{rundate.render}), rounds each punch to the nearest quarter hour (minutes 1--7 down, 8--14 up), adds a day to an out punch earlier than its in punch, takes 30 minutes off a shift longer than 6 hours, sums paid minutes per employee per Sunday-to-Saturday workweek, splits each week at 40 hours, and rounds only the final pay to the cent with \texttt{Decimal}, half up. A shift with no clock-out is unpaid and listed as a missing punch.
+
+We checked every case with \texttt{./run.sh check}, which builds a run that follows the skill literally (with free text around the answer) and requires the verifier to accept it and to reject the same run with one value changed, on each of 366 run dates for cases whose dates move with the run. The command accepts cases 001--005 only, so we checked 006--010 in a temporary copy of each task with them renumbered 001--005, then deleted the copy. We also made sure the new cases turn on rules that are easy to overlook: we computed the answer a solver that skips the rule gives (pooling two workweeks into one 80-hour threshold, counting a Saturday night shift in the next week, ignoring a cancelled or transparent event, closing the biggest apps first instead of the cheapest set, forgetting the interpolation delay, a strict instead of inclusive radius) and kept a case only when that answer differs. The starting files of the new cases were written by small scripts in their real formats (Google and Outlook \texttt{.ics} with CRLF lines, shot and position CSVs, degree audit CSVs, a time clock's CSV); every prompt was written by hand. The prompt we used for this work was the course's \texttt{/write-task} instructions with the task name.
+
+\section*{3. Your Idea and Hypothesis}
+Our hypothesis is that an agent spends input tokens and turns on tool calls whose answers it already has: it reads the same file again, or reruns the same read-only command, after nothing it depends on has changed. Each repeat puts the full output in the context once more, and every later model call pays for it again as input. We added a cache that answers such a repeat with a one-line pointer (``\texttt{[cached] Unchanged: same result as toolcache call 7 above.}'') instead of the output, and only when it can prove the answer would be identical.
+
+The mechanism is sound invalidation. Before every call the cache takes a snapshot of the workspace (each file's size, modification time and inode) and compares it with the previous one. Every changed, new or deleted path is inserted, with the current epoch, into a Bloom filter of writes (2{,}048 bits, 4 hashes). A cached file read is reused only if the Bloom filter shows no write to its path in any epoch since the entry was made, and the file's SHA-256 still matches. A Bloom filter has no false negatives, so a changed file is never served stale; a false positive only costs a miss. A cached command is reused only if no file at all changed since it ran, and a command that itself changed files is never cached. We expect fewer input tokens per run at the same accuracy, with the largest savings on tasks whose inputs are large and reread (payroll exports, calendars, position histories) and none on tasks solved in one read.
+
+\section*{4. Dataset Design and Variation}
+Our 50 cases span five unrelated jobs, with inputs from a few sentences (a prompt that states every app) to several files (four people's calendars) and long exports (a 67-row two-week kitchen time clock), cases whose dates move with the run and cases with fixed data, and answers from one line to a table of lines. Within each task the cases vary in phrasing and substance: typical cases, empty or blocked results (\texttt{No slot}, \texttt{Close: not possible}, a prerequisite loop, no shot hitting, a missing punch), boundaries (a gap exactly as long as the meeting, a shot exactly at the radius, a 6-hour shift exactly), and at least one rule that is easy to overlook in each task's new cases.
+
+This variety matters because the cache can only help when the agent repeats a call, which depends on the task. If the cache saved tokens on only one task, the other four would show it. The comparison changes only the harness: the same model, the same provider, the same cases with their prompts, expected answers and verifiers unmodified, the same system prompt and sandbox. The only differences are two added tools and four sentences of system prompt asking the model to use them. Accuracy is reported beside tokens, so a saving that came from the model giving up early or answering from a stale read would show as lost accuracy.
+
+\section*{5. Baseline and Fair Comparisons}
+Our baseline is the benchmark's reference \texttt{pi} harness (\href{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark}{RUSH-LAB/nanoagent, \texttt{student-benchmark}}), the harness our variant builds on, on the same model (\texttt{deepseek/deepseek-v4.1-flash-1017}, provider Nebius, the benchmark's settings), the same 50 cases, and the same number of repeats:
+\begin{center}\small\texttt{./run.sh sweep 'tasks=[meeting-slot-finder,memory-pressure-planner,netcode-delay-replay,prereq-semester-planner,timeclock-overtime-pay]' 'harnesses=[pi,pi-toolcache]' repeats=3}\end{center}
+We chose \texttt{pi} because it offers MCP tools directly; \texttt{claude} and \texttt{codex} defer MCP tools behind a tool search, which would add a call and tool definitions to every run and confound the comparison.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Harness & Runs right & Accuracy (\%) & Input tokens/run & Output tokens/run & Seconds/run \\\midrule
+\texttt{pi} & \Base{Right}/\Base{Runs} & \Base{Accuracy} & \Base{Input} & \Base{Output} & \Base{Seconds} \\
+\texttt{pi-toolcache} & \Cache{Right}/\Cache{Runs} & \Cache{Accuracy} & \Cache{Input} & \Cache{Output} & \Cache{Seconds} \\
+\bottomrule\end{tabular}\end{center}
+Cost: \$\Base{Cost} for \texttt{pi}, \$\Cache{Cost} for \texttt{pi-toolcache}.
+
+\section*{6. Harness Modifications}
+We changed nothing in \texttt{pi} or in \texttt{benchmark/}. Our variant is the folder \texttt{harnesses/pi-toolcache/} (Path B of \texttt{/write-harness}): \texttt{harness.yaml} names \texttt{base: pi}, adds four sentences to the system prompt, and starts one MCP server, \texttt{toolcache\_server.py} (standard-library Python, about 200 lines, run by the task's own \texttt{python3} inside the run's sandbox). The server offers two tools, \texttt{mcp\_\_toolcache\_\_read} (a file, optionally a line range) and \texttt{mcp\_\_toolcache\_\_run} (a shell command that only reads or computes, with \texttt{fresh: true} to force a rerun). The system prompt asks the model to use them instead of its own read and bash tools for reading and for read-only commands, and to keep its own tools for writing and editing. \texttt{pi}'s own tools stay available, so a model that ignores the cache behaves exactly as the baseline. The server logs every call, and whether it hit, to \texttt{toolcache\_log.jsonl} in the run's temp folder; every hit is also visible in the transcript as a tool result starting with \texttt{[cached]}.
+
+\section*{7. Evaluation Metrics}
+Our primary metrics are (1) mean input tokens per run, including cached ones, which is what the repeated outputs inflate; (2) runs right, out of all runs, so that a saving bought with wrong answers is visible; and (3) cost per run in dollars, which weighs cached and uncached input and output at the provider's prices. We also report output tokens and latency. Each case runs 3 times on each harness; we report the mean and the spread across the three repeats per task, and we count the hit rate (cached answers out of all cache tool calls) from the transcripts to check that a saving comes from the cache and not from chance. Other sources of variation are the model's sampling, which the repeats cover; the provider, fixed to one by the benchmark's configuration; and the run date, which only moves the dates of relative cases and never their answers. % TODO-AFTER-RUNS: state the spread across repeats.
+
+\section*{8. Experimental Results}
+% TODO-AFTER-RUNS: 1--2 paragraphs per task: pi against pi-toolcache on the default model, with the runs right, input tokens and cache hits of each.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\section*{9. Conclusion}
+% TODO-AFTER-RUNS: 1 paragraph: whether the cache lowered input tokens at the same accuracy, and on which tasks.
+
+\end{document}
