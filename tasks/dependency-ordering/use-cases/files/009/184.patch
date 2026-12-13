@@ -1,0 +1,171 @@
+From 43aa08e5370709fb85ee31e4d1e92a57940b5874 Mon Sep 17 00:00:00 2001
+From: Ines Duarte <ines.duarte@example.org>
+Date: Thu, 19 Nov 2026 15:42:08 -0600
+Subject: [PATCH] Let readers search by author, title, year and branch
+
+The search box now takes author:morrison or year:1977..1992. The parser
+is generated from a grammar.
+
+The browser tests only covered the old search form, so they go.
+---
+ .github/workflows/main.yml | 44 ++++++++++++++++++++++++++------------
+ catalogue/search.lark      | 16 ++++++++++++++
+ catalogue/search.py        | 27 +++++++++++++++++++++++
+ 3 files changed, 73 insertions(+), 14 deletions(-)
+ create mode 100644 catalogue/search.lark
+ create mode 100644 catalogue/search.py
+
+diff --git a/.github/workflows/main.yml b/.github/workflows/main.yml
+index 289100e..c9987d4 100644
+--- a/.github/workflows/main.yml
++++ b/.github/workflows/main.yml
+@@ -6,6 +6,17 @@ on:
+   pull_request:
+ 
+ jobs:
++  search-parser:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++      - run: pip install lark
++      - run: python -m lark.tools.standalone catalogue/search.lark > search_parser.py
++      - uses: actions/upload-artifact@v4
++        with:
++          name: search-parser
++          path: search_parser.py
++
+   lint:
+     runs-on: ubuntu-latest
+     steps:
+@@ -15,9 +26,13 @@ jobs:
+ 
+   build:
+     runs-on: ubuntu-latest
+-    needs: lint
++    needs: [lint, search-parser, unit-tests]
+     steps:
+       - uses: actions/checkout@v4
++      - uses: actions/download-artifact@v4
++        with:
++          name: search-parser
++          path: catalogue
+       - run: python -m build --wheel
+       - uses: actions/upload-artifact@v4
+         with:
+@@ -26,13 +41,14 @@ jobs:
+ 
+   unit-tests:
+     runs-on: ubuntu-latest
+-    needs: build
++    needs: search-parser
+     steps:
+       - uses: actions/checkout@v4
+       - uses: actions/download-artifact@v4
+         with:
+-          name: wheel
+-      - run: pip install *.whl pytest
++          name: search-parser
++          path: catalogue
++      - run: pip install -e . pytest
+       - run: pytest tests/unit
+ 
+   test-database:
+@@ -54,15 +70,6 @@ jobs:
+       - run: pip install wheel/*.whl pytest
+       - run: pytest tests/api --database test-database/test.db
+ 
+-  browser-tests:
+-    runs-on: ubuntu-latest
+-    needs: [build, test-database]
+-    steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/download-artifact@v4
+-      - run: pip install wheel/*.whl selenium pytest
+-      - run: pytest tests/browser --database test-database/test.db
+-
+   docs:
+     runs-on: ubuntu-latest
+     needs: build
+@@ -73,7 +80,7 @@ jobs:
+ 
+   image:
+     runs-on: ubuntu-latest
+-    needs: [unit-tests, api-tests, browser-tests]
++    needs: [api-tests, search-speed]
+     steps:
+       - uses: actions/checkout@v4
+       - uses: actions/download-artifact@v4
+@@ -81,6 +88,15 @@ jobs:
+           name: wheel
+       - run: docker build -t registry.example.org/catalogue:${{ github.sha }} .
+ 
++  search-speed:
++    runs-on: ubuntu-latest
++    needs: api-tests
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/download-artifact@v4
++      - run: pip install wheel/*.whl
++      - run: python tools/time_searches.py test-database/test.db --limit 200ms
++
+   staging:
+     runs-on: ubuntu-latest
+     needs: image
+diff --git a/catalogue/search.lark b/catalogue/search.lark
+new file mode 100644
+index 0000000..3f2597e
+--- /dev/null
++++ b/catalogue/search.lark
+@@ -0,0 +1,16 @@
++// What a reader can type in the search box, such as:  author:morrison year:1977..1992 "song"
++start: term+
++
++term: FIELD ":" value   -> field
++    | value             -> anywhere
++
++value: YEAR ".." YEAR   -> years
++     | QUOTED           -> phrase
++     | WORD             -> word
++
++FIELD: "author" | "title" | "year" | "branch"
++YEAR: /[0-9]{4}/
++QUOTED: /"[^"]+"/
++WORD: /[^\s:"]+/
++
++%ignore /\s+/
+diff --git a/catalogue/search.py b/catalogue/search.py
+new file mode 100644
+index 0000000..bd45d5b
+--- /dev/null
++++ b/catalogue/search.py
+@@ -0,0 +1,27 @@
++"""Turns what a reader typed in the search box into the filters of a catalogue query."""
++
++from catalogue.search_parser import Lark_StandAlone, Transformer
++
++
++class Filters(Transformer):
++    def word(self, parts):
++        return "contains", str(parts[0])
++
++    def phrase(self, parts):
++        return "phrase", str(parts[0]).strip('"')
++
++    def years(self, parts):
++        return "between", (int(parts[0]), int(parts[1]))
++
++    def field(self, parts):
++        return str(parts[0]), parts[1]
++
++    def anywhere(self, parts):
++        return "anywhere", parts[0]
++
++    def start(self, parts):
++        return list(parts)
++
++
++def filters(text):
++    return Filters().transform(Lark_StandAlone().parse(text))
+-- 
+2.53.0
+

@@ -1,0 +1,100 @@
+name: Library catalogue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install ruff
+      - run: ruff check catalogue
+
+  build:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m build --wheel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel
+          path: dist/*.whl
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel
+      - run: pip install *.whl pytest
+      - run: pytest tests/unit
+
+  test-database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/make_test_database.py tests/books.csv test.db
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-database
+          path: test.db
+
+  api-tests:
+    runs-on: ubuntu-latest
+    needs: [build, test-database]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+      - run: pip install wheel/*.whl pytest
+      - run: pytest tests/api --database test-database/test.db
+
+  browser-tests:
+    runs-on: ubuntu-latest
+    needs: [build, test-database]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+      - run: pip install wheel/*.whl selenium pytest
+      - run: pytest tests/browser --database test-database/test.db
+
+  docs:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install mkdocs
+      - run: mkdocs build --strict
+
+  image:
+    runs-on: ubuntu-latest
+    needs: [unit-tests, api-tests, browser-tests]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel
+      - run: docker build -t registry.example.org/catalogue:${{ github.sha }} .
+
+  staging:
+    runs-on: ubuntu-latest
+    needs: image
+    if: github.ref == 'refs/heads/main'
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tools/deploy.sh staging ${{ github.sha }}
+
+  branches-kiosks:
+    runs-on: ubuntu-latest
+    needs: [staging, docs]
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tools/deploy.sh kiosks ${{ github.sha }}

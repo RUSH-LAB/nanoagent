@@ -1,0 +1,77 @@
+name: Deploy one environment
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: staging or production
+        type: string
+        required: true
+      image:
+        description: Tag of the image to run
+        type: string
+        required: true
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    needs: [web, reminders]
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/health-check.sh ${{ inputs.environment }}
+
+  web:
+    runs-on: ubuntu-latest
+    needs: [api, static-files]
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/roll-out.sh web ${{ inputs.environment }} ${{ inputs.image }}
+
+  api:
+    runs-on: ubuntu-latest
+    needs: migrate
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/roll-out.sh api ${{ inputs.environment }} ${{ inputs.image }}
+
+  # Sends the appointment reminders.
+  reminders:
+    runs-on: ubuntu-latest
+    needs: migrate
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/roll-out.sh reminders ${{ inputs.environment }} ${{ inputs.image }}
+
+  backup:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/backup.sh ${{ inputs.environment }}
+
+  migrate:
+    runs-on: ubuntu-latest
+    needs: backup
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/migrate.sh ${{ inputs.environment }} ${{ inputs.image }}
+
+  static-files:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/upload-static.sh ${{ inputs.environment }} ${{ inputs.image }}
+
+  schema-docs:
+    runs-on: ubuntu-latest
+    needs: migrate
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/schema-docs.sh ${{ inputs.environment }}

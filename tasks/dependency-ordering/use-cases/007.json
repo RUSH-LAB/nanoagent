@@ -1,0 +1,7 @@
+{
+  "prompt": "We need to deploy an emergency hotfix as soon as possible. Can you find which jobs need to finish before ‘production-fix’ starts and the order in which to run them?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".github/workflows/deploy.yml": "use-cases/files/007/.github/workflows/deploy.yml"
+  }
+}
