@@ -1,0 +1,10 @@
+Course,Title,Credits,Prerequisites
+ACCT 201,Financial Accounting,3,
+ACCT 202,Managerial Accounting,3,ACCT 201
+FIN 300,Corporate Finance,3,ACCT 201
+BUS 210,Business Statistics,4,
+MKTG 300,Principles of Marketing,3,
+FIN 320,Investments,3,FIN 300; BUS 210
+MGMT 310,Organizational Behavior,3,
+BUS 495,Strategic Management Capstone,3,FIN 320; ACCT 202; MKTG 300; MGMT 310
+BUS 120,Business Communication,1,

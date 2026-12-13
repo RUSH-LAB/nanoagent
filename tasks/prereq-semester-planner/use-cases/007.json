@@ -1,0 +1,7 @@
+{
+  "prompt": "doing a ling and cs double major and I can only take 9 credits a term while I TA. plan out the rest of my courses? planner export is attached",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/007/remaining_courses.csv"
+  }
+}

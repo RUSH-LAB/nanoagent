@@ -1,0 +1,4 @@
+{
+  "prompt": "Game jam rig, 32 GB, and I want it at 24000 MB used or less before I start the playtest build. Windows is eating 6000 MB. Unity is what I'm working in (7800 MB, takes a full minute to reload). Photoshop has unsaved sprite edits, 2900 MB. Also open: Chrome 4300 MB, Blender 3600 MB, Rider 3400 MB, OBS 1600 MB, Discord 1100 MB, Spotify 700 MB. Reload times are Chrome 10 s, Blender 28 s, Rider 30 s, OBS 9 s, Discord 7 s, Spotify 5 s. Cheapest thing to close?",
+  "verifier": "verifiers/verifier_010.py"
+}

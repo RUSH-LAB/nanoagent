@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! I'm trying to figure out the rest of my ECE degree at 14 credits per semester. Could you build me a semester plan from the attached list?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/009/remaining_courses.csv"
+  }
+}

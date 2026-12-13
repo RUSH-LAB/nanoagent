@@ -1,0 +1,8 @@
+{
+  "prompt": "Our anti-cheat flagged a player for 'impossible' hits, so I'm re-judging their shots by hand. The server ran a 100 ms interpolation delay, max rewind 250 ms, and a hit radius of 20 units. The shot log and the victim's position history are attached. Which shots really hit, and which hit came first in game time?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "shots.csv": "use-cases/files/006/shots.csv",
+    "target_history.csv": "use-cases/files/006/target_history.csv"
+  }
+}

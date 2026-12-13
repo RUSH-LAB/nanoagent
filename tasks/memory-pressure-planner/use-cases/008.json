@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm cutting a video in Premiere Pro, 6100 MB, and it takes 50 seconds to reopen. After Effects is open too with a comp I haven't saved, 3900 MB. The rest is Media Encoder (1500 MB, 15 s), Chrome (1200 MB, 6 s) and Bridge (900 MB, 10 s). Windows is using about 3500 MB on its own. Is there a way to get down to 8000 MB used, and if so what's the quickest set to close?",
+  "verifier": "verifiers/verifier_008.py"
+}

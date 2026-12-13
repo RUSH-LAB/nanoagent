@@ -1,0 +1,8 @@
+{
+  "prompt": "A streamer swears none of their shots registered in this fight. Server settings were 120 ms interpolation, 300 ms rewind cap, 16 unit radius. Going by the attached log and track, did any of them actually hit? If so, which, and which was first?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "shots.csv": "use-cases/files/008/shots.csv",
+    "target_history.csv": "use-cases/files/008/target_history.csv"
+  }
+}

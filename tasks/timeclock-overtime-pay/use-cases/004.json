@@ -1,0 +1,8 @@
+{
+  "prompt": "I think a few people forgot to clock out last week, the export looks off. Can you figure out pay for everyone from the attached timecards and tell me which shifts I need to go fix?",
+  "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
+  "files": {
+    "store_timecards.csv": "use-cases/files/004/store_timecards.csv"
+  }
+}

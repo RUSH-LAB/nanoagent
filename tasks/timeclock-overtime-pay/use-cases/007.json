@@ -1,0 +1,8 @@
+{
+  "prompt": "hi, could you do the rec center hours from this export? just need hours and gross pay per person for the week, I don't think anyone hit overtime but double check",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "rec_center_hours.csv": "use-cases/files/007/rec_center_hours.csv"
+  }
+}

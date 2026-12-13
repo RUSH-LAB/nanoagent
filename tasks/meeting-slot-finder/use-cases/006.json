@@ -1,0 +1,9 @@
+{
+  "prompt": "Dana and Priya need an hour together on {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+1d|%A the %o}} to go over the launch checklist. Only during normal hours, 9am to 5pm. Both of their Google calendars are exported in the folder. When's the first hour that works for both of them?",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "Dana.ics": "use-cases/files/006/Dana.ics",
+    "Priya.ics": "use-cases/files/006/Priya.ics"
+  }
+}

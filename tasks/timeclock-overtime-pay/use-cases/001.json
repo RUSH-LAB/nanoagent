@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you run hours for the caf\u00e9 for last week? The time clock export is attached. I need regular hours, overtime and gross pay for each person so I can enter it into payroll.",
+  "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
+  "files": {
+    "timeclock_export.csv": "use-cases/files/001/timeclock_export.csv"
+  }
+}

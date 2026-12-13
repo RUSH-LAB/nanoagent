@@ -1,0 +1,8 @@
+{
+  "prompt": "I handle payroll for a small security company. Attached is the clock export for the pay period that just closed, two weeks. Our guards work overnights, and Wes and Zoe both had Saturday night shifts that ran into Sunday morning. Can you work out regular hours, overtime hours and gross pay for each guard?",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "guard_shifts.csv": "use-cases/files/006/guard_shifts.csv"
+  }
+}

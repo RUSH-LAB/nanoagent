@@ -1,0 +1,4 @@
+{
+  "prompt": "My old ThinkPad only has 8 GB and I need to start a 2 GB virtual machine, so used memory has to come down to 6000 MB or below first. The system takes 1800 MB. I'm working in a LibreOffice Calc sheet (950 MB, 9 s to open again). Obsidian has a note I haven't saved (550 MB). The others: Firefox 1450 MB, GIMP 1250 MB, Thunderbird 650 MB, Signal 400 MB, VLC 300 MB. Reopening takes Firefox 14 s, GIMP 11 s, Thunderbird 7 s, Signal 3 s, VLC 2 s. What should I close to lose the least time?",
+  "verifier": "verifiers/verifier_009.py"
+}

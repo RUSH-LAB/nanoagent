@@ -1,0 +1,12 @@
+Course,Title,Credits,Prerequisites
+CHEM 121,General Chemistry I,4,
+BIOS 201,Introductory Biology I,3,
+MATH 101,Single Variable Calculus I,3,
+CHEM 122,General Chemistry II,4,CHEM 121
+BIOS 202,Introductory Biology II,3,BIOS 201
+CHEM 211,Organic Chemistry I,4,CHEM 122
+BIOS 301,Genetics,3,BIOS 202; CHEM 122
+CHEM 212,Organic Chemistry II,4,CHEM 211
+BIOS 341,Cell Biology,4,BIOS 301; CHEM 211
+BIOS 210,Biology Lab Methods,2,BIOS 201
+BIOC 401,Biochemistry,4,CHEM 212; BIOS 341

@@ -1,0 +1,8 @@
+{
+  "prompt": "Ranked match replay review. The server config was the default: 100 ms interp delay, rewinds capped at 300 ms, 25 unit hit radius. I've attached the shot log for every shot at the defender and their recorded positions. List the shots that hit after lag compensation and tell me which hit was first in game time.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "shots.csv": "use-cases/files/010/shots.csv",
+    "target_history.csv": "use-cases/files/010/target_history.csv"
+  }
+}
