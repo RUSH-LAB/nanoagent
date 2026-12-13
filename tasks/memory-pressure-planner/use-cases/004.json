@@ -1,4 +1,8 @@
 {
-  "prompt": "Ticket from the front desk: the lobby kiosk PC is crawling and the disk light never stops. Here's what's open on it. Photoshop 2100 MB, Excel 1900 MB, Teams 1500 MB, Outlook 1200 MB and OneNote 600 MB, and someone left a Word document open and unsaved (2600 MB). I'm remoted in through Edge on it right now (2300 MB). Windows itself takes about 2000 MB. I'd want the machine at 10000 MB used or less. Restart times I measured: Photoshop 22 s, Excel 11, Teams 14, Outlook 8, OneNote 3, Word 3, Edge 5. What do I close so whoever's using it waits the least to get things back?",
-  "verifier": "verifiers/verifier_004.py"
+  "prompt": "Ticket from the front desk: the lobby kiosk PC is crawling and the disk light never stops. I pulled its process list from Task Manager into task_manager.csv. Someone left a Word document open and unsaved, and I'm remoted in through Edge on it right now. Windows itself takes about 2000 MB. I'd want the machine at 10000 MB used or less. The restart times I measured for each app are in reopen_times.txt. What do I close so whoever's using it waits the least to get things back?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "task_manager.csv": "use-cases/files/004/task_manager.csv",
+    "reopen_times.txt": "use-cases/files/004/reopen_times.txt"
+  }
 }

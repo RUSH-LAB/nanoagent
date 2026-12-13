@@ -1,20 +1,12 @@
 """Use case 010 of memory-pressure-planner: which open apps to close to get used memory to 24000 MB or less,
 the OS taking 6000 MB."""
 
-from apps import check_answer, solve, apps_of
+from apps import apps_of, check_answer, listed_from_files, solve
 
 OS_MB, TARGET_MB = 6000, 24000  # as the prompt says
-# The open apps as the prompt lists them: (name, MB, in use, unsaved work, seconds to reopen).
-APPS = [
-    ('Unity', 7800, True, False, 60),
-    ('Rider', 3400, False, False, 30),
-    ('Chrome', 4300, False, False, 10),
-    ('Discord', 1100, False, False, 7),
-    ('OBS', 1600, False, False, 9),
-    ('Spotify', 700, False, False, 5),
-    ('Photoshop', 2900, False, True, 25),
-    ('Blender', 3600, False, False, 28),
-]
+# The open apps from the case's process export and reopen-time notes, with the app in use and those with unsaved work
+# as the prompt says.
+APPS = listed_from_files("010", "task_manager.csv", in_use='Unity', unsaved={'Photoshop'})
 EXPECTED = solve(apps_of(APPS), OS_MB, TARGET_MB)[2]
 
 

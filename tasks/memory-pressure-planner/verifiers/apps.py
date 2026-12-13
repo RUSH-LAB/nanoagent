@@ -1,6 +1,9 @@
-"""What every memory-pressure-planner verifier shares: the open apps as the prompt lists them, as the student's apps, the student's rules (verifier/checks.py: used, protected and cheapest, copied below), and the reply
-checked: any set of closable apps that frees enough for the least total reopen time is right."""
+"""What every memory-pressure-planner verifier shares: the open apps read from the case's files as the skill reads them
+(listed_from_files: an app's memory is the sum of its processes' rows in the process export, its reopen time from the
+notes), the student's rules (verifier/checks.py: used, protected and cheapest, copied below), and the reply checked: any
+set of closable apps that frees enough for the least total reopen time is right."""
 
+import csv
 import itertools
 import json
 import re
@@ -50,6 +53,29 @@ def apps_of(listed):
     """listed: (name, MB, in use, unsaved work, seconds to reopen) per open app, as the prompt says."""
     return [App(name, mb, "foreground" if in_use else "background", unsaved, seconds)
             for name, mb, in_use, unsaved, seconds in listed]
+
+
+FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
+
+
+def listed_from_files(case, export, in_use, unsaved, notes="reopen_times.txt"):
+    """(name, MB, in use, unsaved work, seconds to reopen) per open app of use-cases/files/<case>/: its memory the sum of
+    its processes' rows in ``export`` (columns Process, App, Memory (MB)), its reopen time from ``notes`` ("App: 12 s"
+    per line; 0 for an app the notes leave out, which must be protected), and the app in use and those with unsaved work
+    as the prompt says."""
+    memory = {}
+    with open(FILES / case / export, encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            app = row["App"].strip()
+            memory[app] = memory.get(app, 0) + int(row["Memory (MB)"])
+    seconds = {}
+    for line in (FILES / case / notes).read_text(encoding="utf-8").splitlines():
+        if found := re.fullmatch(r"\s*(.+?):\s*(\d+)\s*s\s*", line):
+            seconds[found.group(1)] = int(found.group(2))
+    listed = [(name, mb, name == in_use, name in unsaved, seconds.get(name, 0)) for name, mb in memory.items()]
+    if missing := [name for name, _, use, keep, _ in listed if not (use or keep) and name not in seconds]:
+        raise ValueError(f"case {case}: no reopen time for {missing}")
+    return listed
 
 
 def lines(close, cost):

@@ -1,0 +1,4 @@
+Bridge: 10 s
+Chrome: 6 s
+Media Encoder: 15 s
+Premiere Pro: 50 s

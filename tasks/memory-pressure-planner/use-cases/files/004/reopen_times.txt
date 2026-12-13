@@ -1,0 +1,7 @@
+Word: 3 s
+Edge: 5 s
+Outlook: 8 s
+Teams: 14 s
+Photoshop: 22 s
+Excel: 11 s
+OneNote: 3 s
