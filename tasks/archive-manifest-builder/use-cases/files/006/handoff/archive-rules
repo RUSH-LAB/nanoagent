@@ -1,0 +1,3 @@
+# Only released transcripts go to the library.
+include deposit/**/*.txt
+exclude deposit/hold/**
