@@ -1,0 +1,13 @@
+admin@studio-nas:~$ ls -ld / /srv /srv/design /srv/design/clients
+drwxr-xr-x 20 root  root   4096 Mar  4  2026 /
+drwxr-xr-x  4 root  root   4096 Mar  4  2026 /srv
+drwxrwsr-x  9 admin design 4096 Oct 14 09:30 /srv/design
+drwxrwsr-x 17 admin design 4096 Nov 20 16:12 /srv/design/clients
+admin@studio-nas:~$ ls -la /srv/design/clients/harbor
+total 184512
+drwxrwsr-x  4 kim  design     4096 Dec  1 11:05 .
+drwxrwsr-x 17 admin design    4096 Nov 20 16:12 ..
+drwxrwsr-x  2 kim  design     4096 Nov 22 14:40 assets
+-r--rw-r--  1 kim  design 61442113 Dec  1 11:05 harbor-brochure.indd
+-rw-rw-r--  1 leo  design 41007762 Nov 28 17:21 harbor-brochure-v2.pdf
+-rw-r--r--  1 kim  design    12288 Nov 22 14:41 notes.txt

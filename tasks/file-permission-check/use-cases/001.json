@@ -1,0 +1,7 @@
+{
+  "prompt": "Dana in accounting can open the Q3 budget spreadsheet on the file server but gets an error whenever she tries to save her changes, and Li says he has the same problem. Marcus made the file. I asked our IT guy to send me what the server shows and pasted his output into the attached text file. Can Dana and Li save changes to it, and can they at least open it?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "fs01-session.txt": "use-cases/files/001/fs01-session.txt"
+  }
+}

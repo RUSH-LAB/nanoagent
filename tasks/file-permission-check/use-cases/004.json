@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm cleaning up the shared tmp folder on the build box. Alex wants to delete his own notes file, which he made read-only ages ago, and he also wants to delete my build log from last week since it's huge. I'd also like to clear out Alex's notes file myself if he forgets. Which of those deletes would actually work? I log in as jordan. Output from the box is attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "cleanup.txt": "use-cases/files/004/cleanup.txt"
+  }
+}

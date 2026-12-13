@@ -1,0 +1,6 @@
+[project]
+name = "file-permission-check"
+version = "0.1.0"
+description = "The Python environment of every run of the file-permission-check task."
+requires-python = ">=3.13"
+dependencies = []

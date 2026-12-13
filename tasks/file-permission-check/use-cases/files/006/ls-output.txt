@@ -1,0 +1,11 @@
+root@shop-web-1:~# ls -ld / /var /var/www /var/www/shop /var/www/shop/config
+drwxr-xr-x 19 root root 4096 Jul 15  2026 /
+drwxr-xr-x 13 root root 4096 Jul 15  2026 /var
+drwxr-xr-x  4 root root 4096 Aug  1 10:22 /var/www
+drwxrwsr-x  7 root web  4096 Dec 10 02:15 /var/www/shop
+drwxrws---  2 root web  4096 Dec 10 02:15 /var/www/shop/config
+root@shop-web-1:~# ls -l /var/www/shop/config
+total 16
+-rw-rw---- 1 root      web 2304 Dec 10 02:15 app.ini
+-rw-r----- 1 root      web  611 Aug  1 10:30 db.ini
+-rw-rw-r-- 1 ci-deploy web  147 Dec 10 02:15 release.txt

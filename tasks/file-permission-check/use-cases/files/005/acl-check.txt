@@ -1,0 +1,59 @@
+tess@proj-fs:~$ ls -ld / /srv /srv/projects /srv/projects/atlas /srv/projects/atlas/specs /srv/projects/atlas/specs/api.md
+drwxr-xr-x 20 root root       4096 Jun 21  2026 /
+drwxr-xr-x  3 root root       4096 Jun 21  2026 /srv
+drwxr-xr-x 12 root projects   4096 Oct  5 08:11 /srv/projects
+drwxrwx---+ 8 tess atlas-dev  4096 Nov 17 15:36 /srv/projects/atlas
+drwxrwx---+ 3 tess atlas-dev  4096 Dec  9 12:02 /srv/projects/atlas/specs
+-rw-r-----+ 1 tess atlas-dev 41187 Dec  9 12:02 /srv/projects/atlas/specs/api.md
+tess@proj-fs:~$ getfacl -p /srv/projects/atlas /srv/projects/atlas/specs /srv/projects/atlas/specs/api.md
+# file: /srv/projects/atlas
+# owner: tess
+# group: atlas-dev
+user::rwx
+user:omar:rwx
+group::rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:omar:rwx
+default:group::rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/projects/atlas/specs
+# owner: tess
+# group: atlas-dev
+user::rwx
+user:omar:rwx
+group::rwx
+mask::rwx
+other::---
+default:user::rwx
+default:user:omar:rwx
+default:group::rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/projects/atlas/specs/api.md
+# owner: tess
+# group: atlas-dev
+user::rw-
+user:omar:rw-			#effective:r--
+group::rw-			#effective:r--
+mask::r--
+other::---
+
+tess@proj-fs:~$ getent group atlas-dev projects tess nina raul omar hugo
+atlas-dev:x:3100:tess,nina,raul
+projects:x:3000:tess,nina,raul,omar,hugo
+tess:x:1101:
+nina:x:1102:
+raul:x:1103:
+omar:x:1104:
+hugo:x:1105:
+tess@proj-fs:~$ getent passwd tess nina raul omar hugo
+tess:x:1101:1101:Tess Morgan:/home/tess:/bin/bash
+nina:x:1102:1102:Nina Ivanova:/home/nina:/bin/bash
+raul:x:1103:1103:Raul Soto:/home/raul:/bin/bash
+omar:x:1104:1104:Omar Haddad:/home/omar:/bin/bash
+hugo:x:1105:1105:Hugo Lindqvist:/home/hugo:/bin/bash

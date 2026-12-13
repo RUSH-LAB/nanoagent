@@ -1,0 +1,21 @@
+sam@lab-gpu2:~$ id
+uid=1012(sam) gid=1012(sam) groups=1012(sam),1100(lab),1105(gpu)
+priya@lab-gpu2:~$ ls -ld / /home /home/priya /home/priya/data /home/priya/data/survey-2026.csv
+drwxr-xr-x  23 root  root      4096 Feb 17  2026 /
+drwxr-xr-x  14 root  root      4096 Sep  9 13:20 /home
+drwxr-x---  31 priya priya     4096 Dec  8 22:47 /home/priya
+drwxr-xr-x   6 priya priya     4096 Dec  4 10:02 /home/priya/data
+-rw-r-----+  1 priya lab   88412377 Dec  4 10:01 /home/priya/data/survey-2026.csv
+priya@lab-gpu2:~$ getfacl /home/priya/data/survey-2026.csv
+getfacl: Removing leading '/' from absolute path names
+# file: home/priya/data/survey-2026.csv
+# owner: priya
+# group: lab
+user::rw-
+user:sam:r--
+group::r--
+mask::r--
+other::---
+
+sam@lab-gpu2:~$ head -3 /home/priya/data/survey-2026.csv
+head: cannot open '/home/priya/data/survey-2026.csv' for reading: Permission denied
