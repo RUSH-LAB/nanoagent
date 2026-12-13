@@ -1,0 +1,9 @@
+study_id,year,author_keywords
+G01,2021,Graph Neural Networks; GNN; Node Classification; Message Passing
+G02,2022,Knowledge Graphs; KG; Link Prediction; Embeddings
+G03,2023,Transformers; Graph Transformers; Positional Encodings
+G04,2020,GCN; Graph Convolutional Networks; Semi-Supervised Learning
+G05,2024,LLMs; Knowledge Graphs; Retrieval-Augmented Generation; Hallucinations
+G06,2022,Molecules; Drug Discovery; Graph Neural Networks; Benchmarks
+G07,2023,Heterogeneous Graphs; Recommender Systems; GNNs
+G08,2021,Over-smoothing; Deep GNNs; Expressive Power
