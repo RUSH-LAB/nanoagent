@@ -1,0 +1,84 @@
+\paragraph{supplier-invoice-match.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 24,858 & 38,915 & 1,698 & 10/10 & 6.3 \\
+deepseek-v4.1-flash-1017 & codex & 21,658 & 25,608 & 2,077 & 10/10 & 7.9 \\
+deepseek-v4.1-flash-1017 & hermes & 53,491 & 64,628 & 1,578 & 10/10 & 17.6 \\
+deepseek-v4.1-flash-1017 & pi & 8,333 & 13,607 & 1,303 & 10/10 & 6.6 \\
+deepseek-v4.1-flash-1017 & dsh & 23,680 & 31,533 & 1,325 & 10/10 & 6.0 \\
+gpt-oss-120b & claude & 6,506 & 56,837 & 1,615 & 8/10 & 42.7 \\
+gpt-oss-120b & codex & 5,258 & 40,411 & 1,670 & 10/10 & 43.2 \\
+gpt-oss-120b & hermes & 10,226 & 85,703 & 1,924 & 3/10 & 58.7 \\
+gpt-oss-120b & pi & 1,875 & 12,119 & 1,056 & 8/10 & 26.7 \\
+gpt-oss-120b & dsh & 4,134 & 31,530 & 1,104 & 8/10 & 26.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: gpt-oss-120b, claude, Cases 001, 007. Output verification. Missing regular file invoice\_review.csv; gpt-oss-120b, hermes, Cases 001, 002, 003, 005, 006, 008, 009. Output verification. Missing regular file invoice\_review.csv; gpt-oss-120b, pi, Cases 002. Output verification. invoice\_review.csv row 2: got BL-3519,1,hold,quant\allowbreak{}ity\_over\_available,3\allowbreak{}0,425, expected BL-3519,1,hold,quant\allowbreak{}ity\_over\_available,7\allowbreak{}0, ...; gpt-oss-120b, pi, Cases 006. Output verification. Missing regular file invoice\_review.csv; gpt-oss-120b, dsh, Cases 001. Output verification. Missing regular file invoice\_review.csv; gpt-oss-120b, dsh, Cases 005. Output verification. invoice\_review.csv row 2: got EL-10285,1,hold,supp\allowbreak{}lier\_mismatch,4,1775\allowbreak{}0, expected EL-10285,1,hold,supp\allowbreak{}lier\_mismatch,,.
+
+\paragraph{shipment-export-audit.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 28,442 & 43,607 & 1,837 & 10/10 & 6.4 \\
+deepseek-v4.1-flash-1017 & codex & 26,547 & 31,059 & 2,470 & 10/10 & 8.0 \\
+deepseek-v4.1-flash-1017 & hermes & 51,494 & 62,560 & 1,723 & 10/10 & 16.2 \\
+deepseek-v4.1-flash-1017 & pi & 13,350 & 17,824 & 2,126 & 8/10 & 6.9 \\
+deepseek-v4.1-flash-1017 & dsh & 22,733 & 28,243 & 1,012 & 10/10 & 5.6 \\
+gpt-oss-120b & claude & 7,069 & 49,948 & 1,357 & 3/10 & 32.0 \\
+gpt-oss-120b & codex & 4,896 & 33,381 & 1,357 & 7/10 & 30.2 \\
+gpt-oss-120b & hermes & 9,859 & 99,057 & 2,399 & 0/10 & 63.3 \\
+gpt-oss-120b & pi & 1,334 & 6,613 & 802 & 2/10 & 17.7 \\
+gpt-oss-120b & dsh & 4,211 & 30,726 & 998 & 7/10 & 24.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, Cases 006. Output verification. shipment\_followup.cs\allowbreak{}v row 2: got OMA-0924A,PCL-634970\allowbreak{},unexpected,,1,pendi\allowbreak{}ng,wrong\_batch,ev-o2\allowbreak{}4a, expected OMA-0924A,PCL-634970\allowbreak{},u ...; deepseek-v4.1-flash-1017, pi, Cases 007. Output verification. shipment\_followup.cs\allowbreak{}v row 2: got ALB-1008,PCL-751104,\allowbreak{}duplicate,delivered,\allowbreak{}2,delivered|moving,d\allowbreak{}uplicate\_insert,ev-a\allowbreak{}08a, expected A ...; gpt-oss-120b, claude, Cases 001, 002, 003, 007, 008, 009. Output verification. Missing regular file shipment\_followup.cs\allowbreak{}v; gpt-oss-120b, claude, Cases 006. Output verification. shipment\_followup.cs\allowbreak{}v row 2: got OMA-0923Z,PCL-634552\allowbreak{},unexpected,,1,movin\allowbreak{}g,batch\_key\_mismatch\allowbreak{},ev-o24b, expected OMA-0924A,PCL-63 ...; gpt-oss-120b, codex, Cases 003, 009. Output verification. Missing regular file shipment\_followup.cs\allowbreak{}v; gpt-oss-120b, codex, Cases 006. Output verification. shipment\_followup.cs\allowbreak{}v row 2: got OMA-0923Z,PCL-634552\allowbreak{},unexpected,,1,movin\allowbreak{}g,batch\_key\_mismatch\allowbreak{},ev-o24b, expected OMA-0924A,PCL-63 ...; gpt-oss-120b, hermes, Cases 001, 002, 003, 004, 005, 006, 007, 008, 009. Output verification. Missing regular file shipment\_followup.cs\allowbreak{}v; gpt-oss-120b, hermes, Cases 010. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.; gpt-oss-120b, pi, Cases 001, 003, 004, 005, 007, 008. Output verification. Missing regular file shipment\_followup.cs\allowbreak{}v; gpt-oss-120b, pi, Cases 006. Output verification. shipment\_followup.cs\allowbreak{}v row 2: got OMA-0923Z,PCL-634552\allowbreak{},unexpected,,1,movin\allowbreak{}g,batch\_key\_mismatch\allowbreak{},ev-o24b, expected OMA-0924A,PCL-63 ...; gpt-oss-120b, pi, Cases 010. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.; gpt-oss-120b, dsh, Cases 003, 009. Output verification. Missing regular file shipment\_followup.cs\allowbreak{}v; gpt-oss-120b, dsh, Cases 010. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream..
+
+\paragraph{ticket-recovery.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 45,043 & 61,174 & 2,660 & 10/10 & 12.2 \\
+deepseek-v4.1-flash-1017 & codex & 48,755 & 54,970 & 4,768 & 10/10 & 15.4 \\
+deepseek-v4.1-flash-1017 & hermes & 78,080 & 89,728 & 2,553 & 10/10 & 22.5 \\
+deepseek-v4.1-flash-1017 & pi & 12,787 & 16,837 & 1,813 & 9/10 & 8.4 \\
+deepseek-v4.1-flash-1017 & dsh & 33,050 & 38,251 & 1,378 & 10/10 & 8.3 \\
+gpt-oss-120b & claude & 8,141 & 80,803 & 1,968 & 3/10 & 58.9 \\
+gpt-oss-120b & codex & 5,552 & 47,793 & 2,137 & 8/10 & 60.8 \\
+gpt-oss-120b & hermes & 11,206 & 164,205 & 3,221 & 3/10 & 108.2 \\
+gpt-oss-120b & pi & 2,560 & 18,289 & 1,087 & 7/10 & 31.6 \\
+gpt-oss-120b & dsh & 5,062 & 42,776 & 1,330 & 8/10 & 40.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, Cases 006. Output verification. tickets\_restored.csv row 2 should be ['HW-2899', 'Conference headset not charging', 'closed', 'Sumi Datta']. Found 'ticket\_id,su ...; gpt-oss-120b, claude, Cases 001, 010. Execution. OpenRouter POST /api/v1/messages?bet\allowbreak{}a=true returned HTTP 429. Provider returned error.; gpt-oss-120b, claude, Cases 002, 003, 004, 008, 009. Output verification. Missing regular file recovery\_manifest.js\allowbreak{}on.; gpt-oss-120b, codex, Cases 002. Execution. OpenRouter POST /api/v1/responses returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.; gpt-oss-120b, codex, Cases 009. Output verification. tickets\_restored.csv row 1 should be ['ticket\_id', 'subject', 'status', 'assignee']. Found 'ticket\_id,subject,s\allowbreak{}tatus,assignee\textbackslash{}nS ...; gpt-oss-120b, hermes, Cases 001, 003, 004, 008. Output verification. Missing regular file recovery\_manifest.js\allowbreak{}on.; gpt-oss-120b, hermes, Cases 002, 005. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.; gpt-oss-120b, hermes, Cases 006. Output verification. tickets\_restored.csv row 2 should be ['HW-2899', 'Conference headset not charging', 'closed', 'Sumi Datta']. Found 'ticket\_id,su ...; gpt-oss-120b, pi, Cases 002. Output verification. recovery\_manifest.js\allowbreak{}on expected replayed\_transaction\allowbreak{}s=4. Found '\{\textbackslash{}n "outcome": "restored",\textbackslash{}n "target\_sequence": 2203,\textbackslash{}n "snapsho ...; gpt-oss-120b, pi, Cases 005. Output verification. tickets\_restored.csv must be absent for a blocked restore.; gpt-oss-120b, pi, Cases 006. Output verification. tickets\_restored.csv row 2 should be ['HW-2899', 'Conference headset not charging', 'closed', 'Sumi Datta']. Found 'ticket\_id,su ...; gpt-oss-120b, dsh, Cases 002, 005. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream..
+
+\paragraph{order-migration.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 158,067 & 176,313 & 6,412 & 10/10 & 35.0 \\
+deepseek-v4.1-flash-1017 & codex & 68,390 & 75,846 & 5,376 & 10/10 & 17.4 \\
+deepseek-v4.1-flash-1017 & hermes & 88,819 & 101,186 & 3,546 & 10/10 & 31.1 \\
+deepseek-v4.1-flash-1017 & pi & 28,224 & 33,436 & 3,698 & 10/10 & 17.8 \\
+deepseek-v4.1-flash-1017 & dsh & 58,944 & 63,450 & 3,552 & 10/10 & 20.4 \\
+gpt-oss-120b & claude & 7,389 & 68,548 & 1,815 & 1/10 & 49.4 \\
+gpt-oss-120b & codex & 7,110 & 65,037 & 3,344 & 7/10 & 80.3 \\
+gpt-oss-120b & hermes & 11,754 & 152,202 & 4,024 & 0/10 & 107.1 \\
+gpt-oss-120b & pi & 3,315 & 23,712 & 1,831 & 6/10 & 49.9 \\
+gpt-oss-120b & dsh & 5,149 & 49,112 & 1,666 & 8/10 & 40.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: gpt-oss-120b, claude, Cases 001, 002, 003, 004, 005, 006. Output verification. Migration reply: got None, expected 'Status: Ready'; gpt-oss-120b, claude, Cases 007, 009, 010. Output verification. Migration reply: got None, expected 'Status: Blocked'; gpt-oss-120b, codex, Cases 007. Output verification. Migration reply: got 'Record to retrieve from backup:', expected None; gpt-oss-120b, codex, Cases 009. Output verification. Migration reply: got 'Status: Ready', expected 'Status: Blocked'; gpt-oss-120b, codex, Cases 010. Execution. OpenRouter POST /api/v1/responses returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.; gpt-oss-120b, hermes, Cases 001, 002, 005. Output verification. Migration reply: got None, expected 'Status: Ready'; gpt-oss-120b, hermes, Cases 003, 004. Output verification. Migration reply: got 'Status: Blocked', expected 'Status: Ready'; gpt-oss-120b, hermes, Cases 006. Output verification. orders.sqlite must have user\_version 2; gpt-oss-120b, hermes, Cases 007. Output verification. Migration reply: got 'Order: 7983', expected 'Order: 7985'; gpt-oss-120b, hermes, Cases 008. Output verification. Migration reply: got 'Order: 71140', expected 'Order: 71143'; gpt-oss-120b, hermes, Cases 009. Output verification. Migration reply: got None, expected 'Status: Blocked'; gpt-oss-120b, hermes, Cases 010. Output verification. Migration reply: got 'Order: 112995', expected 'Order: 113007'; gpt-oss-120b, pi, Cases 004. Output verification. Migration reply: got 'Status: Blocked', expected 'Status: Ready'; gpt-oss-120b, pi, Cases 008. Output verification. Migration reply: got 'Order: 71140', expected 'Order: 71143'; gpt-oss-120b, pi, Cases 009. Output verification. Migration reply: got None, expected 'Status: Blocked'; gpt-oss-120b, pi, Cases 010. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.; gpt-oss-120b, dsh, Cases 009. Output verification. Migration reply: got 'Order: 109478', expected 'Order: 109522'; gpt-oss-120b, dsh, Cases 010. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream..
+
+\paragraph{ci-repair.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 50,086 & 65,526 & 2,175 & 10/10 & 15.8 \\
+deepseek-v4.1-flash-1017 & codex & 40,845 & 45,907 & 2,813 & 10/10 & 11.4 \\
+deepseek-v4.1-flash-1017 & hermes & 142,285 & 156,412 & 2,677 & 10/10 & 39.9 \\
+deepseek-v4.1-flash-1017 & pi & 11,059 & 15,847 & 1,221 & 10/10 & 6.9 \\
+deepseek-v4.1-flash-1017 & dsh & 51,571 & 55,806 & 1,705 & 10/10 & 13.7 \\
+gpt-oss-120b & claude & 12,490 & 248,636 & 3,442 & 4/10 & 114.4 \\
+gpt-oss-120b & codex & 6,934 & 120,000 & 2,793 & 5/10 & 93.4 \\
+gpt-oss-120b & hermes & 11,363 & 1,122,888 & 17,705 & 1/10 & 497.7 \\
+gpt-oss-120b & pi & 2,173 & 18,991 & 1,050 & 7/10 & 46.2 \\
+gpt-oss-120b & dsh & 8,074 & 109,588 & 1,890 & 6/10 & 71.4 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: gpt-oss-120b, claude, Cases 001, 002, 004, 006, 010. Execution. OpenRouter POST /api/v1/messages?bet\allowbreak{}a=true returned HTTP 429. Provider returned error.; gpt-oss-120b, claude, Cases 005. Output verification. Job quality has unexpected or repeated check 'uv run --frozen pytest tests/unit tests/integration -q' in 'exporter'; gpt-oss-120b, codex, Cases 001, 006. Execution. OpenRouter POST /api/v1/responses returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream.; gpt-oss-120b, codex, Cases 002. Output verification. Workflow event filters are not allowed: \{'push': \{'branches': ['main']\}, 'pull\_request': \{'types': ['opened', 'synchronize', 're ...; gpt-oss-120b, codex, Cases 007. Output verification. Job quality install is 'uv sync --extra dev'; expected 'uv sync --frozen --extra dev'; gpt-oss-120b, codex, Cases 010. Output verification. Job test\_and\_lint install is 'uv sync --frozen --extra dev --offline'; expected 'uv sync --frozen --extra dev'; gpt-oss-120b, hermes, Cases 001, 004, 005, 006, 008, 010. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-l ...; gpt-oss-120b, hermes, Cases 002. Output verification. Workflow event filters are not allowed: \{'push': \{'branches': ['main']\}, 'pull\_request': \{'branches': ['main'], 'types': ['opene ...; gpt-oss-120b, hermes, Cases 003. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 502 (DeepInfra). \{"error":\{"message":\allowbreak{}"Failed to generate completions","type":\allowbreak{}"api\_e ...; gpt-oss-120b, hermes, Cases 007. Output verification. Job quality install is 'uv sync --extra dev --frozen'; expected 'uv sync --frozen --extra dev'; gpt-oss-120b, pi, Cases 001. Output verification. Job quality has unexpected or repeated check 'uv run --frozen pytest test -q' in 'services/metrics'; gpt-oss-120b, pi, Cases 002. Output verification. Workflow event filters are not allowed: \{'push': \{'branches': ['main']\}, 'pull\_request': \{'branches': ['main']\}\}; gpt-oss-120b, pi, Cases 008. Output verification. Workflow has events ['push', 'pull\_request']; expected ['merge\_group', 'pull\_request', 'push']; gpt-oss-120b, dsh, Cases 001, 004, 010. Execution. OpenRouter POST /api/v1/chat/complet\allowbreak{}ions returned HTTP 429 (DeepInfra). openai/gpt-oss-120b is temporarily rate-limited upstream ...; gpt-oss-120b, dsh, Cases 002. Output verification. Workflow event filters are not allowed: \{'push': \{'branches': ['main']\}, 'pull\_request': None\}.

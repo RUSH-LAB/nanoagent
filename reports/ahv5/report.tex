@@ -1,0 +1,135 @@
+% The final report. From the repo's top:
+%   uv run --with matplotlib reports/ahv5/make_numbers.py          (numbers.tex, task0.tex, main_plot.pdf: Task 0)
+%   uv run --with matplotlib reports/ahv5/androidworld_numbers.py  (aw_numbers.tex, aw_tables.tex, aw_plot.pdf: sections 3-9)
+%   cd reports/ahv5 && latexmk -pdf report.tex                     (report.pdf)
+% Every number in the text is a macro from numbers.tex or aw_numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{placeins}
+\input{numbers.tex}
+\input{aw_numbers.tex}
+\input{jwl10_numbers.tex}
+\newcommand{\Deep}{deepseek-v4.1-flash-1017}
+\newcommand{\Qwen}{qwen3.7-flash}
+\newcommand{\Oss}{gpt-oss-120b}
+
+\title{Compact Screens, One Call per Step:\\Cutting the M3A Phone Agent's Input Tokens by Two Thirds}
+\author{NetIDs: ahv5, jwl10}
+\date{}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\paragraph{Overview.} Our improvement is to M3A, the reference phone-use agent of AndroidWorld, which acts on an Android emulator rather than in a terminal, so it cannot run the benchmark's file-based tasks. As agreed with the course staff, sections 3--9 compare our modified M3A with the original M3A on AndroidWorld tasks, while section 0 runs each member's five benchmark tasks with the course's reference harnesses through the benchmark's terminal commands (\texttt{./run.sh}).
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+Each member ran every use case of their five tasks once on each of the five reference harnesses (claude, codex, hermes, pi, dsh) and on two models, the default \texttt{\Deep} and a cheaper second model, on benchmark version 0.6.2 with the default settings. The two halves below are reported separately because the second model differs.
+
+\subsection*{ahv5's tasks}
+We ran every use case of each task once on each of the five reference harnesses (claude, codex, hermes, pi, dsh) and two models: the default \texttt{\Deep} and \texttt{\Qwen}, a much cheaper model we added to \texttt{benchmark/config.yaml} and \texttt{benchmark/run.py} (provider Alibaba, its OpenRouter list prices). The runs used benchmark version 0.6.2 and the default settings (reasoning effort medium, 900\,s timeout):
+\begin{verbatim}
+./run.sh sweep 'tasks=[av-coin-change,av-linear-solver,av-maze-path,
+                      av-mystery-cipher,av-sudoku-solver]'
+./run.sh sweep 'tasks=[...the same five...]' 'models=[qwen/qwen3.7-flash]'
+\end{verbatim}
+Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{} runs cost \$\TotalCost{} in all.
+
+\paragraph{What succeeds and what fails.} On \texttt{\Deep} the harnesses got \DeepseekVFourOneFlashOneZeroOneSevenRight{} of \DeepseekVFourOneFlashOneZeroOneSevenRuns{} runs right (codex \CodexDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%, pi \PiDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%, dsh \DshDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%, claude \ClaudeDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%, hermes \HermesDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%). Of its \DeepseekVFourOneFlashOneZeroOneSevenFailed{} failures, \DeepseekVFourOneFlashOneZeroOneSevenNoAnswer{} ended without the \texttt{<answer>} block the skill asks for, and \DeepseekVFourOneFlashOneZeroOneSevenWrongAnswer{} gave a wrong answer: a coin mix that adds up to the wrong total, a cipher answer with an extra line or lower-case words where the skill asks for the message as written, and one sudoku row wrong. On \texttt{\Qwen} only \QwenThreeSevenFlashRight{} of \QwenThreeSevenFlashRuns{} runs were right. Of its \QwenThreeSevenFlashFailed{} failures, \QwenThreeSevenFlashNoAnswer{} gave no \texttt{<answer>} block: the model often answered from the prompt alone without reading the skill, so it never learned the answer format. Another \QwenThreeSevenFlashTimedOut{} timed out at 900\,s, all on the cipher task, where it wrote brute-force scripts; \QwenThreeSevenFlashProviderError{} ended on a provider error (rate limits at Alibaba, and once a tool call with an empty name); and \QwenThreeSevenFlashWrongAnswer{} were wrong, mostly maze routes that were not a shortest route. The harness matters more on the weaker model: dsh (\DshQwenThreeSevenFlashAccuracy\%) and pi (\PiQwenThreeSevenFlashAccuracy\%) held up best on \texttt{\Qwen}, and hermes worst (\HermesQwenThreeSevenFlashAccuracy\%). Tokens grow with how much work a task needs, and pi used the fewest input tokens per run on both models (\PiDeepseekVFourOneFlashOneZeroOneSevenInput{} on \texttt{\Deep}, against \CodexDeepseekVFourOneFlashOneZeroOneSevenInput{} for codex and \ClaudeDeepseekVFourOneFlashOneZeroOneSevenInput{} for claude).
+
+One operational finding: a run that times out does not stop the programs the agent started. Brute-force scripts from timed-out \texttt{\Qwen} cipher runs kept running at full CPU after their runs ended, and the load they caused crashed the Android emulator we use for sections 3--9 until we killed them.
+
+\input{task0.tex}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.85\linewidth]{main_plot.pdf}
+  \caption{Task 0 of ahv5's tasks on \texttt{\Deep}: runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\FloatBarrier
+\subsection*{jwl10's tasks}
+jwl10 ran his \JwlTotalRuns{} runs on his own machine, on \texttt{\Deep} and \texttt{openai/\Oss}, with the same task code as his task pull request (\texttt{jwl10\_task0.py} checks each task's code hash). The tables below come from his summary of those runs, which gives each harness's mean over the 10 cases and every failure's reason but not the runs' cost.
+
+\paragraph{What succeeds and what fails.} On \texttt{\Deep} the harnesses got \JwlDeepseekVFourOneFlashOneZeroOneSevenRight{} of \JwlDeepseekVFourOneFlashOneZeroOneSevenRuns{} runs right; all \JwlDeepseekVFourOneFlashOneZeroOneSevenFailed{} failures were pi's (\JwlDeepseekVFourOneFlashOneZeroOneSevenPiAccuracy\%): two shipment follow-ups with the wrong cause code, and one restored ticket left open. On \texttt{\Oss} only \JwlGptOssOneTwoZeroBRight{} of \JwlGptOssOneTwoZeroBRuns{} were right. \JwlGptOssOneTwoZeroBErrors{} runs ended on a provider error, almost all rate limits (HTTP 429) at DeepInfra, its OpenRouter provider. Of the \JwlGptOssOneTwoZeroBWrong{} wrong answers, \JwlGptOssOneTwoZeroBNoOutput{} never produced the result at all: the required file (an invoice review, a shipment follow-up, a recovery manifest) was missing, or the reply had no status line. The rest got a rule wrong, such as an extra workflow filter, a dropped \texttt{--frozen} flag, or the wrong first blocking record in a migration. As on ahv5's tasks, the harness matters far more on the weaker model: codex and dsh got \JwlGptOssOneTwoZeroBCodexAccuracy\% and \JwlGptOssOneTwoZeroBDshAccuracy\% right, claude \JwlGptOssOneTwoZeroBClaudeAccuracy\% and hermes \JwlGptOssOneTwoZeroBHermesAccuracy\%, and hermes used by far the most input (\JwlGptOssOneTwoZeroBHermesInput{} tokens per run on average), most of it on \texttt{ci-repair}. pi again used the fewest input tokens (\JwlDeepseekVFourOneFlashOneZeroOneSevenPiInput{} per run on \texttt{\Deep} and \JwlGptOssOneTwoZeroBPiInput{} on \texttt{\Oss}).
+
+\input{jwl10_task0.tex}
+
+\section*{1. Task Selection}
+\textbf{ahv5's tasks} are five self-contained puzzles that a person might ask for help with, each with one checkable answer: \texttt{av-coin-change} (the fewest packs or pieces that make an exact total, from sizes in a price list or saved product page), \texttt{av-linear-solver} (prices or rates from a small set of facts, with one, none or many solutions, given exactly), \texttt{av-maze-path} (the shortest route through a game level drawn in text), \texttt{av-mystery-cipher} (identify the cipher of a message and decode it) and \texttt{av-sudoku-solver} (solve the puzzle in an app screenshot). They span a wide range of work: by the announcement's measure, Codex's mean tool calls per run on \texttt{\Deep}, they are \AvCoinChangeCodexToolCalls, \AvLinearSolverCodexToolCalls, \AvMazePathCodexToolCalls, \AvMysteryCipherCodexToolCalls{} and \AvSudokuSolverCodexToolCalls{} calls, all medium or hard. Each needs reading input (a file, an image or the prompt), computing, and writing an exact answer, so a harness that wastes tokens re-reading context or retrying shows it.
+
+\textbf{jwl10's tasks} cover supplier invoice review (\texttt{supplier-invoice-match}), shipment export auditing (\texttt{shipment-export-audit}), ticket recovery (\texttt{ticket-recovery}), SQLite order migration (\texttt{order-migration}), and GitHub Actions repair (\texttt{ci-repair}). By the same measure they take \SupplierInvoiceMatchCodexToolCalls, \ShipmentExportAuditCodexToolCalls, \TicketRecoveryCodexToolCalls, \OrderMigrationCodexToolCalls{} and \CiRepairCodexToolCalls{} tool calls, all medium or hard. They range from reconciling records across files to replaying transactions or editing a workflow. Some cases require a finished artifact, while others require identifying what blocks completion. Together, the ten tasks evaluate harness efficiency across different amounts of file reading, computation and editing. The tasks of sections 3--9, on which our idea is tested, are AndroidWorld's and are described in section 4.
+
+\section*{2. Task Validation}
+Every verifier computes the expected result from the case's original inputs with code and never calls an LLM.
+
+\textbf{ahv5's tasks.} Each task has one shared solver, and each case's verifier runs it on the case's own input: the starting files it reads itself (a price list, a saved web page, a spreadsheet, a level file) or the prompt. It holds as facts only what the input cannot give: a cipher's key, or the givens a sudoku screenshot shows. It then reads the last \texttt{<answer>} block of the final reply and checks it line by line.
+\begin{itemize}\setlength\itemsep{0pt}
+\item \texttt{av-coin-change}: dynamic programming over every total up to the amount gives the fewest pieces, or none. Any mix of that many pieces that adds up to the amount is accepted, so equally short mixes all count; cases where always taking the biggest size gives a worse answer catch a greedy shortcut.
+\item \texttt{av-linear-solver}: exact Gauss--Jordan elimination with fractions; the ranks of $A$ and $[A\mid b]$ decide one, none or many solutions, and values must be exact, so a rounded decimal is wrong.
+\item \texttt{av-maze-path}: breadth-first search gives the shortest number of moves; the answer's route is replayed on the level and must be a legal walk from start to goal of exactly that length, so every shortest route is accepted.
+\item \texttt{av-mystery-cipher}: the message is decoded with the known key, encoded back to check that it gives the ciphertext, and the method is the most specific name for that key; for a message in the prompt, the verifier checks the prompt really contains it.
+\item \texttt{av-sudoku-solver}: backtracking on the cell with fewest options solves the givens; every case has exactly one solution or none, so the answer must equal it.
+\end{itemize}
+Because \texttt{./run.sh check} accepts only cases 001--005, we checked cases 006--010 by copying each task to a temporary task with them renamed 001--005 and running the check, which confirms each verifier computes its answer, accepts a right run, and rejects a run with one value changed; every task also passes ruff. The prompts were also read against the \texttt{/write-task} checklist. In paraphrase, the development prompt to Claude Code asked it to add five new use cases to each of the five av- tasks following Step 3 of the announcement and the \texttt{/write-task} checklist, with each verifier computing the answer with the task's shared solver from the case's files or prompt, and to check that each accepts a right answer and rejects one with a value changed.
+
+\textbf{jwl10's tasks.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item \texttt{supplier-invoice-match}: match invoice lines to purchase orders, account for posted receipts, returns and prior approvals, and check quantities, prices and hold reasons.
+\item \texttt{shipment-export-audit}: compare carrier and published records by batch and shipment; check discrepancies and require matching trace evidence for any reported cause.
+\item \texttt{ticket-recovery}: select a checksum-valid snapshot and replay commits through the requested sequence; check the restored rows and manifest, or the reason recovery was blocked.
+\item \texttt{order-migration}: check the SQLite schema, foreign keys and rows against the original export; invalid input requires the first specific error and no output database.
+\item \texttt{ci-repair}: check the workflow against repository policy; accept equivalent job layouts and reject missing checks, masked failures and changes to other supplied files.
+\end{itemize}
+All 50 of jwl10's cases accepted the correct result and rejected a result with one value changed; we re-ran the course checker on all 50 the same way as for ahv5's cases, and every one passed. In paraphrase, the development prompts asked for ten distinct cases per task, expected results computed from the original inputs, and checks of correct outputs and near misses.
+
+\textbf{AndroidWorld.} The tasks of sections 3--9 are scored by AndroidWorld's own evaluators, which read the emulator's state after the episode (an app's database, a file, a system setting, or the agent's answer) and also need no LLM.
+
+\section*{3. Our Idea and Hypothesis}
+M3A spends almost all of its tokens on input: in the baseline, output is \SubsetBaseOutputShare\% of tokens. Each step makes two Gemini calls. The action call sends long fixed instructions, the goal, the history of step summaries, the current screen's full UI element list, and two screenshots. A second summary call then sends the before and after screenshots and \emph{both} screens' full element lists, only to write a one-line summary for the history. The element lists are about half of a step's input, and much of them is padding: every element is printed with every attribute, including all its false flags.
+
+\textbf{Hypothesis:} M3A's input tokens per step can be cut by well over half without lowering its success rate, by (A) describing each element compactly, listing only non-empty text and true flags and leaving out empty, non-interactive elements, and (C) merging the summary into the next action call, which already sees the screen the last action produced, so each step makes one call instead of two. A removes redundant characters from every list the model reads; C removes a whole call that re-sends two lists and two images. Neither removes information the model needs to choose an action, so success should hold. We also tried (B) a lean summary that sends only the elements that changed between screens and skips the summary call when nothing changed, and a history window that shortens old summaries.
+
+\section*{4. Dataset Design and Variation}
+We use a fixed subset of ten AndroidWorld tasks, four easy and six medium, across eight apps (Contacts, Settings, Expense, Markor, SMS, Tasks, Files, Calendar). They vary in what drives tokens: list screens with long element lists (expenses, files, calendar events), text entry in an editor (Markor), compose and send (SMS), and questions answered by reading a list (Tasks). Each task runs twice with its parameters fixed by a seed, so each run is 20 episodes. To test whether savings hold as episodes grow and history matters, we added two long tasks (adding several expenses, and adding a calendar event on a relative day) with step budgets of 60 and 34. We left out the hardest tasks because the baseline failed them every time, so they could not show whether a change keeps success.
+
+Ten tasks suffice because the effect is per call, not per task: every step of every episode sends an element list and makes the summary call, so the main metric, input tokens per step, is measured over hundreds of calls per run. The model, temperature (0), seed, task parameters, step budgets and emulator are the same for every run; only the flags differ. Success is judged by AndroidWorld's state-based evaluators, which our change does not touch, and the prompts with all flags off match the original M3A byte for byte (tested).
+
+\section*{5. Baseline and Fair Comparisons}
+The baseline is the original M3A agent of AndroidWorld (\url{https://github.com/google-research/android_world}, \texttt{android\_world/agents/m3a.py}) run as \texttt{m3a\_gemini\_gcp} with \texttt{gemini-3.5-flash-lite}, temperature 0, seed 0, \texttt{--task\_random\_seed=30 --n\_task\_combinations=2 --fixed\_task\_seed}. Our fork, with the changes behind flags that are off by default, is \url{https://github.com/jwlieb/android_world}; its \texttt{BENCHMARKING.md} gives the setup and commands, and the run files used here are in its \texttt{benchmarks/} folder. Every variant runs with exactly the baseline's model, flags, tasks and seeds, plus its own flag. On the subset, the baseline got \SubsetBaseRight{} episodes right at \SubsetBasePerStep{} input tokens per step and \SubsetBasePerEpisode{} tokens per episode; on the long tasks, \LongBaseRight{} at \LongBasePerStep{} per step.
+
+\section*{6. Harness Modifications}
+All changes are in \texttt{android\_world/agents/m3a.py} and a new \texttt{android\_world/agents/screen\_diff.py}, each behind a \texttt{run.py} flag:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{A} \texttt{--m3a\_compact\_elements}: each UI element becomes one line such as \texttt{5: text="Save" desc="Save note" | clickable, checked}, listing only non-empty strings and true flags; elements with no text that cannot be interacted with are dropped, except toggle children, which carry on/off state. Indexes and screenshot marks are unchanged, and a one-line note tells the model the format.
+\item \textbf{B} \texttt{--m3a\_lean\_summary}: each element is hashed (64-bit blake2b of its content), and the screens before and after an action are compared as multisets of hashes. If nothing changed (same elements and under 0.1\% of pixels, ignoring the status bar), the summary call is skipped and a fixed ``no change'' summary is recorded; otherwise the summary prompt gets only the elements that appeared and disappeared.
+\item \textbf{C} \texttt{--m3a\_merged\_summary}: no summary call. After an action, the history holds the action as a placeholder; the next action call, which already shows the new screen, is asked to answer \texttt{Summary / Reason / Action}, and its summary completes the previous step's history entry. One call per step instead of two. It replaces B, so B and C cannot be combined.
+\item \texttt{--m3a\_history\_window=N}: only the last N steps keep their full summary; older steps show only their action, with repeats collapsed.
+\end{itemize}
+We also added per-call token accounting to the LLM wrappers and a writer for the per-episode and per-call benchmark files, so every number here comes from the API's reported usage.
+
+\section*{7. Evaluation Metrics}
+Our primary metrics are (1) \textbf{input tokens per step}, which measures what each call sends and is almost all of the cost; (2) \textbf{episodes right} out of 20, to check that savings do not cost success; and (3) \textbf{total tokens per episode}, which also counts changes in the number of steps, so a variant that saves per step but wanders for more steps cannot hide it. We report calls per step and steps per episode alongside.
+
+Runs are noisy even at temperature 0 with a fixed seed: emulator timing changes the screenshots and so the agent's path. To measure this we ran the baseline and A+C three times each on the subset. Input tokens per step varied by \TrialsBasePerStepSpread\% between baseline trials and \TrialsACPerStepSpread\% between A+C trials, far less than the effect. Tokens per episode varies more (baseline \TrialsBasePerEpisodeMin k to \TrialsBasePerEpisodeMax k) because failed episodes run to the step limit, and success ranged \TrialsBaseRightMin--\TrialsBaseRightMax{} of 20 for the baseline; so we judge success over all 20 episodes and three trials, never one task.
+
+\section*{8. Experimental Results}
+\input{aw_tables.tex}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{aw_plot.pdf}
+  \caption{Input tokens per step and episodes right for each M3A variant, on the 10-task subset and the long tasks (\texttt{androidworld\_numbers.py}). The subset's baseline and A+C bars are the mean of three trials, each trial a dot; the history window ran only on the long tasks.}
+\end{figure}
+
+\paragraph{10-task subset.} Every change cut input tokens per step without lowering success. A alone cut them by \SubsetAPerStepChange\% (\SubsetARight{} right) and C alone by \SubsetCPerStepChange\% (\SubsetCRight), C by making one call per step (\SubsetCCallsPerStep{} calls against \SubsetBaseCallsPerStep). B saved less (\SubsetBPerStepChange\%) because most steps change the screen, so its summary call is rarely skipped (\SubsetBCallsPerStep{} calls per step). A+C, the two largest independent savings together, cut input tokens per step by \SubsetACPerStepChange\% and tokens per episode by \SubsetACPerEpisodeChange\%, with \SubsetACRight{} episodes right against the baseline's \SubsetBaseRight. Over three trials, A+C used \TrialsACPerStepMean{} input tokens per step against \TrialsBasePerStepMean{} (\TrialsPerStepChange\%), \TrialsACPerEpisodeMean k tokens per episode against \TrialsBasePerEpisodeMean k (\TrialsPerEpisodeChange\%), and got \TrialsACRightMean{} of 20 right in every trial against a mean of \TrialsBaseRightMean. Most of its lead comes from MarkorCreateNote (\TrialsACMarkorCreateNote{} against \TrialsBaseMarkorCreateNote) and SimpleCalendarDeleteEventsOnRelativeDay (\TrialsACSimpleCalendarDeleteEventsOnRelativeDay{} against \TrialsBaseSimpleCalendarDeleteEventsOnRelativeDay); both mostly fail TasksHighPriorityTasksDueOnDate (\TrialsACTasksHighPriorityTasksDueOnDate{} and \TrialsBaseTasksHighPriorityTasksDueOnDate). A plausible reason for the gain is that the compact list is easier to read, but the evidence supports only that success did not fall.
+
+\paragraph{Long tasks.} The per-step savings hold as episodes grow: A+C cut input tokens per step by \LongACPerStepChange\% and got \LongACRight{} right against \LongBaseRight. Tokens per episode fell less (\LongACPerEpisodeChange\%) because both calendar episodes used the full step budget. B shows why tokens per episode is a primary metric: it saved \LongBPerStepChange\% per step, but one episode wandered, and its tokens per episode changed by \LongBPerEpisodeChange\%; A+B repeated this (\LongABSteps{} steps per episode against \LongBaseSteps). The history window barely mattered (\LongHPerStepChange\% per step), since at about 20 steps the history is a small part of each prompt; it would matter only in far longer episodes. With only 4 episodes per run, the long-task success counts are a check for collapse, not a measured gain.
+
+\section*{9. Conclusion}
+M3A's cost is dominated by what it re-sends on each call, not by what it writes. Printing UI elements compactly and folding the summary into the next action call cut its input tokens per step by \TrialsPerStepChange\% and its tokens per episode by \TrialsPerEpisodeChange\% over three trials of ten tasks, with the saving stable to within a percent across trials and the same on long tasks, while success did not fall (\TrialsACRightMean{} against \TrialsBaseRightMean{} of 20). The evidence supports the hypothesis because the comparison changes only the prompt construction: the model, seeds, tasks, step budgets and state-based evaluators are the same, and the per-step metric is measured over hundreds of calls. Its limits are a small set of tasks with no hard ones, a single model, and success counts too small to claim an improvement rather than no loss.
+
+\end{document}
