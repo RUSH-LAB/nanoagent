@@ -1,0 +1,7 @@
+{
+  "prompt": "Our warehouse robot plans on this cost map of the floor. It's parked in the top-right corner and needs to get to the bottom-left corner. Cheapest route?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "grid.txt": "use-cases/files/007/grid.txt"
+  }
+}

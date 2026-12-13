@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, I handle the books for a small inn in Monterey. The AC died on Friday so Felipe was there forever, and Chris covered a double on Thursday. Could you go through last week's punches and tell me each hourly person's regular, OT and double time hours and gross pay?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "punches.csv": "use-cases/files/008/punches.csv",
+    "employees.csv": "use-cases/files/008/employees.csv"
+  }
+}

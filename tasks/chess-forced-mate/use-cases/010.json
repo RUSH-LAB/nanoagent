@@ -1,0 +1,4 @@
+{
+  "prompt": "How fast can Black force mate in this two-bishop drill? I've got the black pieces, king on c3 and bishops on c1 and d1. White's only piece is the king in the corner on a1. Black to move. I'd love to know if there's more than one way to start.",
+  "verifier": "verifiers/verifier_010.py"
+}

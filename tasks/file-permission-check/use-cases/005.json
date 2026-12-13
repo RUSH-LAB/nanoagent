@@ -1,0 +1,7 @@
+{
+  "prompt": "Last week I gave Omar and the whole atlas-dev group write access to the API spec with setfacl, and today neither Omar nor Nina can save it. I own it and I can still edit it fine. Can Omar and Nina edit the spec right now? Can Omar at least read it? Hugo from the wider projects group also wants to read it. Everything I ran is in the attached file.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "acl-check.txt": "use-cases/files/005/acl-check.txt"
+  }
+}

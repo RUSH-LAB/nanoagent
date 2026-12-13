@@ -1,0 +1,18 @@
+eli@ci-runner-03:~$ ls -ld / /opt /opt/builds /opt/builds/release
+drwxr-xr-x 18 root root     4096 May 19  2026 /
+drwxr-xr-x  6 root root     4096 May 19  2026 /opt
+drwxr-sr-x  4 root builders 4096 Jun  2  2026 /opt/builds
+drwxr-S---  9 root builders 4096 Dec  5 19:44 /opt/builds/release
+eli@ci-runner-03:~$ ls -la /opt/builds/nightly
+total 412880
+drwxrws--T  2 root builders      4096 Dec 12 03:12 .
+drwxr-sr-x  4 root builders      4096 Jun  2  2026 ..
+-rw-rw-r--  1 fay  builders 140981233 Dec 10 03:09 app-1.4.2-nightly.20261210.tar.gz
+-rw-rw-r--  1 fay  builders 141006410 Dec 11 03:10 app-1.4.2-nightly.20261211.tar.gz
+-rw-rw-r--  1 eli  builders 141120987 Dec 12 03:12 app-1.4.2-nightly.20261212.tar.gz
+-rw-r--r--  1 root builders       212 Dec 12 03:12 LATEST
+eli@ci-runner-03:~$ for u in eli fay gus root; do id $u; done
+uid=1401(eli) gid=1401(eli) groups=1401(eli),1450(builders)
+uid=1402(fay) gid=1402(fay) groups=1402(fay),1450(builders)
+uid=1403(gus) gid=1403(gus) groups=1403(gus),1460(qa)
+uid=0(root) gid=0(root) groups=0(root)

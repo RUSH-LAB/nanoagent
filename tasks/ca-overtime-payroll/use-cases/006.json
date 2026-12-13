@@ -1,0 +1,8 @@
+{
+  "prompt": "We're the dietary department at a senior living community. Our pay weeks start on Wednesday, and this was a two-week period. Rosa covered breakfast every day while someone was out and asked me whether she's owed anything extra for working seven days straight. Can you run the numbers for everyone in the kitchen from the time clock export and the staff list?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "punches.csv": "use-cases/files/006/punches.csv",
+    "employees.csv": "use-cases/files/006/employees.csv"
+  }
+}

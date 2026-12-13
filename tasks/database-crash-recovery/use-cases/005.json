@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm TAing databases this semester and writing the answer key for a recovery question. I traced the question's log in a spreadsheet and exported it, it's attached. Can you give me the full answer: which transactions lose, where redo begins, the undo order, and the final value of each page?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "recovery-q2-trace.csv": "use-cases/files/005/recovery-q2-trace.csv"
+  }
+}

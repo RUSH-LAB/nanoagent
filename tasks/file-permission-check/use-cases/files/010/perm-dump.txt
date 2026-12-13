@@ -1,0 +1,49 @@
+root@app-prod-2:~# ls -ld / /var /var/www /var/www/app /var/www/app/releases /var/www/app/shared /var/www/app/shared/config /var/www/app/shared/uploads
+drwxr-xr-x 19 root   root      4096 Aug 22  2026 /
+drwxr-xr-x 14 root   root      4096 Aug 22  2026 /var
+drwxr-xr-x  3 root   root      4096 Aug 22  2026 /var/www
+drwxr-xr-x  5 deploy deploy    4096 Sep  1 14:30 /var/www/app
+drwxr-xr-x 12 deploy deploy    4096 Dec 12 09:05 /var/www/app/releases
+drwxr-xr-x  5 deploy deploy    4096 Sep  1 14:31 /var/www/app/shared
+drwxr-x---+  2 deploy deploy   4096 Nov 18 10:47 /var/www/app/shared/config
+drwxrwsr-x  41 deploy www-data 4096 Dec 12 08:58 /var/www/app/shared/uploads
+root@app-prod-2:~# ls -l /var/www/app/shared/config
+total 12
+-rw-r-----+ 1 deploy deploy 1188 Nov 18 10:47 database.yml
+-rw-r----- 1 deploy deploy  402 Sep  1 14:31 puma.rb
+-rw------- 1 deploy deploy   73 Sep  1 14:31 secret_key_base
+root@app-prod-2:~# getfacl -p /var/www/app/shared/config /var/www/app/shared/config/database.yml
+# file: /var/www/app/shared/config
+# owner: deploy
+# group: deploy
+user::rwx
+user:www-data:--x
+user:ana:---
+group::r-x
+group:backup:r-x
+mask::r-x
+other::---
+
+# file: /var/www/app/shared/config/database.yml
+# owner: deploy
+# group: deploy
+user::rw-
+user:www-data:r--
+group::r--
+group:backup:r--
+mask::r--
+other::---
+
+root@app-prod-2:~# getent passwd deploy www-data backup ana tom
+deploy:x:1000:1000:Deploy,,,:/home/deploy:/bin/bash
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+ana:x:1005:1005:Ana Ribeiro,,,:/home/ana:/bin/bash
+tom:x:1006:1006:Tom Fischer,,,:/home/tom:/bin/bash
+root@app-prod-2:~# getent group deploy www-data backup ana tom developers
+deploy:x:1000:ana
+www-data:x:33:deploy
+backup:x:34:
+ana:x:1005:
+tom:x:1006:
+developers:x:1010:ana,tom

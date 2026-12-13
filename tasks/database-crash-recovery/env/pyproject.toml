@@ -1,0 +1,6 @@
+[project]
+name = "database-crash-recovery"
+version = "0.1.0"
+description = "The Python environment of every run of the database-crash-recovery task."
+requires-python = ">=3.13"
+dependencies = []

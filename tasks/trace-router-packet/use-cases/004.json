@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm fairly sure one of our access lists is blocking staff from printing. A staff laptop at 10.1.20.55 can't send jobs to the print server at 10.1.40.10 on TCP port 9100. Here are both routers' configs. Which list is dropping it?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "core-1.txt": "use-cases/files/004/core-1.txt",
+    "office-1.txt": "use-cases/files/004/office-1.txt"
+  }
+}

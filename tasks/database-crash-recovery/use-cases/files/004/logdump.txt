@@ -1,0 +1,27 @@
+minidb logdump 0.9 -- wal.0011 (image after second crash)
+------------------------------------------------------------------------
+   LSN  PREV  XID  TYPE        PAGE  BEFORE  AFTER  UNDONXT
+   100     -  T7   UPDATE      P1       500    480
+   104     -  T8   UPDATE      P2       250    260
+   108     -  T9   UPDATE      P3       125    120
+   112   100  T7   UPDATE      P4        60     65
+   116   104  T8   COMMIT
+   120   116  T8   END
+   124     -  -    CKPT_BEGIN
+   128     -  -    CKPT_END
+                                xact: T7 running last=112; T9 running last=108
+                                dpt:  P1 rec=100; P2 rec=104; P3 rec=108; P4 rec=112
+   132   108  T9   UPDATE      P5        30     28
+   136     -  T10  UPDATE      P6        15     18
+   140   112  T7   UPDATE      P7         8      9
+   144   136  T10  UPDATE      P2       260    255
+   148   144  T10  COMMIT
+   152   148  T10  END
+   156   132  T9   UPDATE      P3       120    118
+   160     -  T11  UPDATE      P6        18     16
+   164   140  T7   UPDATE      P1       480    470
+   168   164  T7   CLR         P1         -    480  140
+   172   160  T11  CLR         P6         -     18  -
+   176   156  T9   CLR         P3         -    120  132
+------------------------------------------------------------------------
+-- 20 records, tail at LSN 176

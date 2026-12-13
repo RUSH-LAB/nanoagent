@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm putting together a puzzle for the juniors at our club. The diagram has White's king on e1, rook on a1, bishop on h5 and pawns on b2 and f2. The black king is on d3 with three black pawns right behind it on c4, d4 and e4. White is on move and neither the white king nor the rook has moved. Is there a mate in one?",
+  "verifier": "verifiers/verifier_006.py"
+}

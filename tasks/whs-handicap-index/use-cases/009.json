@@ -1,0 +1,8 @@
+{
+  "prompt": "I need a handicap for the member-guest next month and I've only played three times this summer. Can I even get one? What would it be?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "rounds.csv": "use-cases/files/009/rounds.csv",
+    "courses.csv": "use-cases/files/009/courses.csv"
+  }
+}

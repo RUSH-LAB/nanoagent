@@ -1,0 +1,9 @@
+{
+  "prompt": "Site C's router was taken down for its upgrade this morning and since then users at site A say anything at site C just hangs instead of failing. Take a user at 10.41.0.20 opening the file share on 10.43.0.5: what does that packet actually do? Configs from all three routers are in the folder.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "site-configs/site-a.txt": "use-cases/files/008/site-a.txt",
+    "site-configs/site-b.txt": "use-cases/files/008/site-b.txt",
+    "site-configs/site-c.txt": "use-cases/files/008/site-c.txt"
+  }
+}

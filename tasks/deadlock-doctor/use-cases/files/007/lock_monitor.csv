@@ -1,0 +1,8 @@
+pid,application,user,holding,waiting_for,rows_modified
+992,seat-transfer,boxoffice,seats:98 seats:99,orders:672,2
+1018,group-booking,boxoffice,orders:671,sections:4,12
+985,seat-map,svc_map,sections:4 sections:5,seats:98,81
+1003,seat-transfer,boxoffice,seats:9 orders:672 seats:102,holds:377,2
+1013,group-booking,boxoffice,orders:675,holds:377,23
+974,hold-expiry,svc_tickets,holds:377 holds:378,orders:671,14
+1024,seat-transfer,boxoffice,seats:137,seats:9,1

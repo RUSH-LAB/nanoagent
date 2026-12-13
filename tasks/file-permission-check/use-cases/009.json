@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm setting up a cron job on the CI runner to prune old nightly tarballs. If it runs as me, eli, can it delete Fay's nightly from December 10th? Could Fay delete it herself? Would the delete work as root too? Separately, can Gus from QA see what's in the nightly folder, and can I see what's in the release folder? Listing attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "builds.txt": "use-cases/files/009/builds.txt"
+  }
+}

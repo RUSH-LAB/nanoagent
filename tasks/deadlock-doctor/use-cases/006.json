@@ -1,0 +1,7 @@
+{
+  "prompt": "The returns queue stopped draining after we switched on the new label printer. I've attached the lock monitor export. Is there a session I should restart to clear a deadlock? The carrier-sync process is halfway through sending a manifest and I can't interrupt it.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "lock_monitor.csv": "use-cases/files/006/lock_monitor.csv"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you settle a bet about a rook ending? White to play with a rook on a1 and king on f5 against a lone king on h7. My brother reckons he can guarantee mate in two from here. Can he?",
+  "verifier": "verifiers/verifier_009.py"
+}

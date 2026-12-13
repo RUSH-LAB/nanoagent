@@ -1,0 +1,24 @@
+{"lsn": 1, "type": "update", "txn": "T1", "prev_lsn": null, "page": "P1", "old": 64, "new": 70}
+{"lsn": 2, "type": "update", "txn": "T2", "prev_lsn": null, "page": "P2", "old": 128, "new": 120}
+{"lsn": 3, "type": "update", "txn": "T1", "prev_lsn": 1, "page": "P3", "old": 7, "new": 8}
+{"lsn": 4, "type": "commit", "txn": "T1", "prev_lsn": 3}
+{"lsn": 5, "type": "end", "txn": "T1", "prev_lsn": 4}
+{"lsn": 6, "type": "update", "txn": "T3", "prev_lsn": null, "page": "P4", "old": 0, "new": 5}
+{"lsn": 7, "type": "update", "txn": "T2", "prev_lsn": 2, "page": "P5", "old": 512, "new": 500}
+{"lsn": 8, "type": "update", "txn": "T3", "prev_lsn": 6, "page": "P6", "old": 33, "new": 40}
+{"lsn": 9, "type": "update", "txn": "T4", "prev_lsn": null, "page": "P7", "old": 90, "new": 95}
+{"lsn": 10, "type": "commit", "txn": "T2", "prev_lsn": 7}
+{"lsn": 11, "type": "end", "txn": "T2", "prev_lsn": 10}
+{"lsn": 12, "type": "begin_checkpoint"}
+{"lsn": 13, "type": "end_checkpoint", "txn_table": [{"txn": "T3", "status": "running", "last_lsn": 8}, {"txn": "T4", "status": "running", "last_lsn": 9}], "dirty_pages": [{"page": "P4", "rec_lsn": 6}, {"page": "P5", "rec_lsn": 7}, {"page": "P6", "rec_lsn": 8}, {"page": "P7", "rec_lsn": 9}]}
+{"lsn": 14, "type": "update", "txn": "T3", "prev_lsn": 8, "page": "P1", "old": 70, "new": 75}
+{"lsn": 15, "type": "update", "txn": "T4", "prev_lsn": 9, "page": "P8", "old": 15, "new": 18}
+{"lsn": 16, "type": "update", "txn": "T5", "prev_lsn": null, "page": "P2", "old": 120, "new": 121}
+{"lsn": 17, "type": "update", "txn": "T3", "prev_lsn": 14, "page": "P3", "old": 8, "new": 11}
+{"lsn": 18, "type": "update", "txn": "T4", "prev_lsn": 15, "page": "P7", "old": 95, "new": 99}
+{"lsn": 19, "type": "abort", "txn": "T3", "prev_lsn": 17}
+{"lsn": 20, "type": "clr", "txn": "T3", "prev_lsn": 19, "page": "P3", "new": 8, "undo_next_lsn": 14}
+{"lsn": 21, "type": "clr", "txn": "T3", "prev_lsn": 20, "page": "P1", "new": 70, "undo_next_lsn": 8}
+{"lsn": 22, "type": "update", "txn": "T5", "prev_lsn": 16, "page": "P5", "old": 500, "new": 505}
+{"lsn": 23, "type": "commit", "txn": "T4", "prev_lsn": 18}
+{"lsn": 24, "type": "update", "txn": "T6", "prev_lsn": null, "page": "P8", "old": 18, "new": 20}

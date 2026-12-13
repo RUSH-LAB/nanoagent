@@ -1,0 +1,7 @@
+{
+  "prompt": "Priya gave me read access to her survey data with setfacl yesterday, but head still says permission denied. I pasted her listings along with what I ran. Can I read the file now, and can I at least see what else is in her data folder? I'm sam on the lab box.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "terminal.txt": "use-cases/files/003/terminal.txt"
+  }
+}

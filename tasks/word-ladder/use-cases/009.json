@@ -1,0 +1,4 @@
+{
+  "prompt": "zoom to text, shortest word ladder?",
+  "verifier": "verifiers/verifier_009.py"
+}

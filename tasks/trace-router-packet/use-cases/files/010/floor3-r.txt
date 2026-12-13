@@ -1,0 +1,59 @@
+Building configuration...
+
+Current configuration : 969 bytes
+!
+! Last configuration change at 14:02:11 CST Tue Dec 8 2026 by netadmin
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname FLOOR3-R
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip cef
+no ipv6 cef
+!
+ip domain name corp.example
+!
+interface GigabitEthernet0/0
+ description Floor 3 staff
+ ip address 172.20.5.1 255.255.255.0
+ ip access-group 15 in
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description to CORE-R
+ ip address 172.20.255.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+ip route 0.0.0.0 0.0.0.0 172.20.255.2
+!
+access-list 15 permit 172.20.5.0 0.0.0.255
+access-list 15 deny any
+!
+banner motd ^C
+Authorized access only. Disconnect now if you are not authorized.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 10.0.0.123
+!
+end

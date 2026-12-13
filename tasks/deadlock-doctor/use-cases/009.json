@@ -1,0 +1,7 @@
+{
+  "prompt": "I have the auction DB on one screen and a lot of angry sellers on the other. The afternoon lots closed but the payouts and a bunch of listings are still spinning. Finance says I can restart anything except payout-writer, including the payout preview jobs. Is there a way to clear all the deadlocks under that restriction? Attached the lock monitor dump.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "lock_monitor.csv": "use-cases/files/009/lock_monitor.csv"
+  }
+}

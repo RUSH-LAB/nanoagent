@@ -1,0 +1,10 @@
+{
+  "prompt": "Since the change window last night I can't SSH from the jump host 10.50.1.15 to the app server at 10.60.2.20. The configs of the routers involved are in the backups folder. Where exactly is it getting stopped?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "backups/app-r1.cfg": "use-cases/files/002/app-r1.cfg",
+    "backups/core-r1.cfg": "use-cases/files/002/core-r1.cfg",
+    "backups/db-r1.cfg": "use-cases/files/002/db-r1.cfg",
+    "backups/ops-r1.cfg": "use-cases/files/002/ops-r1.cfg"
+  }
+}

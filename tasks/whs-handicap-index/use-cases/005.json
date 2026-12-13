@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm a pretty high handicapper, I play Hawk Hollow from the silver tees most weekends. Here's my score log and the course card. What's my index now?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "rounds.csv": "use-cases/files/005/rounds.csv",
+    "courses.csv": "use-cases/files/005/courses.csv"
+  }
+}

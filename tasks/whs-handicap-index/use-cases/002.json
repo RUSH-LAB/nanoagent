@@ -1,0 +1,8 @@
+{
+  "prompt": "I just started playing this spring and have five rounds in. My buddy says I should have a handicap by now, so what is it? I logged every hole, and the scorecard numbers for the courses are in there too.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "rounds.csv": "use-cases/files/002/rounds.csv",
+    "courses.csv": "use-cases/files/002/courses.csv"
+  }
+}

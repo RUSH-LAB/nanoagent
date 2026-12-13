@@ -1,0 +1,8 @@
+{
+  "prompt": "Bar payroll for the week of March 15th please. Punch report and employee list are in the folder. What do Nick, Sofia and Terrell each get?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "punches.csv": "use-cases/files/009/punches.csv",
+    "employees.csv": "use-cases/files/009/employees.csv"
+  }
+}

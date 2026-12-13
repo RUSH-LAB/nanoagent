@@ -1,0 +1,4 @@
+{
+  "prompt": "Our running club newsletter has a word puzzle every month and this month's theme is pacing. Could you find the shortest word ladder from FAST to SLOW? I'll print the answer on the back page.",
+  "verifier": "verifiers/verifier_010.py"
+}

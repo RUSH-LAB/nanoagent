@@ -1,0 +1,62 @@
+Building configuration...
+
+Current configuration : 1207 bytes
+!
+! Last configuration change at 10:15:02 UTC Mon Nov 30 2026 by student
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip cef
+no ipv6 cef
+!
+ip domain name lab.local
+!
+interface GigabitEthernet0/0
+ description to R1
+ ip address 10.1.12.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description to R3
+ ip address 10.1.23.1 255.255.255.252
+ ip access-group 101 out
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+ip route 192.168.10.0 255.255.255.0 10.1.12.1
+ip route 192.168.30.0 255.255.255.0 10.1.23.2
+!
+access-list 101 remark Lab 7 step 4 only web and dns to server LAN
+access-list 101 permit tcp 192.168.10.0 0.0.0.255 192.168.30.0 0.0.0.255 eq www
+access-list 101 permit tcp 192.168.10.0 0.0.0.255 192.168.30.0 0.0.0.255 eq 443
+access-list 101 permit udp any any eq domain
+!
+banner motd ^C
+Authorized access only. Disconnect now if you are not authorized.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 10.0.0.123
+!
+end

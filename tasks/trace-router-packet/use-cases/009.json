@@ -1,0 +1,8 @@
+{
+  "prompt": "homelab question. I added a new VLAN on my second router for some k8s nodes, 10.0.30.0/24, and I can't ssh from my workstation at 10.0.10.50 to the first node, 10.0.30.20. both router configs are attached. where does it die?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "lab-r1.txt": "use-cases/files/009/lab-r1.txt",
+    "lab-r2.txt": "use-cases/files/009/lab-r2.txt"
+  }
+}

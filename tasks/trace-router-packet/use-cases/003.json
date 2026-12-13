@@ -1,0 +1,9 @@
+{
+  "prompt": "lab 7: PC-A is 192.168.10.10 and the server is 192.168.30.10. pinging the server from PC-A times out and i don't get why, all three routers' configs are in the folder. what happens to the ping",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "R1.txt": "use-cases/files/003/R1.txt",
+    "R2.txt": "use-cases/files/003/R2.txt",
+    "R3.txt": "use-cases/files/003/R3.txt"
+  }
+}

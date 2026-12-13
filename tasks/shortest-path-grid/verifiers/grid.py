@@ -7,6 +7,7 @@ from pathlib import Path
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
 WALL = "#"
+CELL = r"\(\s*(\d+)\s*,\s*(\d+)\s*\)"
 # up, right, down, left
 MOVES = ((-1, 0), (0, 1), (1, 0), (0, -1))
 
@@ -90,9 +91,9 @@ def answer_lines(run):
 
 def path_problem(grid, start, target, line, cost):
     """Why the Path line is not a valid path of the given cost, or None."""
-    if not line.startswith("Path: ") or not re.fullmatch(r"(\(\s*\d+\s*,\s*\d+\s*\)\s*)+", line[6:]):
+    if not re.fullmatch(rf"Path: {CELL}(?: {CELL})*", line):
         return f"the second line is {line!r}, not Path: and the cells as (row, col)"
-    path = [(int(r), int(c)) for r, c in re.findall(r"\((\d+)\s*,\s*(\d+)\)", line)]
+    path = [(int(r), int(c)) for r, c in re.findall(CELL, line)]
     if path[0] != start or path[-1] != target:
         return f"the path runs from {path[0]} to {path[-1]}, not from {start} to {target}"
     if not all(is_open(grid, cell) for cell in path):
@@ -112,6 +113,8 @@ def check_answer(run, case, expected_lines):
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "no <answer> block in the final reply"}
+    if not lines:
+        return {"correct": False, "reason": "the final answer block is empty"}
     if lines[0] != expected_lines[0]:
         return {"correct": False, "reason": f"the first line is {lines[0]!r}, expected {expected_lines[0]!r}"}
     if expected_lines[0] == "No path":
@@ -120,7 +123,7 @@ def check_answer(run, case, expected_lines):
         return {"correct": True, "reason": "the target cannot be reached"}
     if len(lines) != 2:
         return {"correct": False, "reason": f"the answer has {len(lines)} lines, expected Cost: and Path:"}
-    ends = re.findall(r"\((\d+), (\d+)\)", expected_lines[1])
+    ends = re.findall(CELL, expected_lines[1])
     start, target = (int(ends[0][0]), int(ends[0][1])), (int(ends[-1][0]), int(ends[-1][1]))
     problem = path_problem(read_grid(case), start, target, lines[1], int(expected_lines[0][6:]))
     if problem:

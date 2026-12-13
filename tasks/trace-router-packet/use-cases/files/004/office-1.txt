@@ -1,0 +1,70 @@
+Building configuration...
+
+Current configuration : 1239 bytes
+!
+! Last configuration change at 14:02:11 CST Tue Dec 8 2026 by netadmin
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname OFFICE-1
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip cef
+no ipv6 cef
+!
+ip domain name corp.example
+!
+interface GigabitEthernet0/0
+ description trunk to access switches
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.20
+ description Staff VLAN
+ encapsulation dot1Q 20
+ ip address 10.1.20.1 255.255.255.0
+!
+interface GigabitEthernet0/0.30
+ description Guest VLAN
+ encapsulation dot1Q 30
+ ip address 10.1.30.1 255.255.255.0
+ ip access-group GUEST-IN in
+!
+interface GigabitEthernet0/1
+ description to CORE-1
+ ip address 10.1.255.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+ip route 0.0.0.0 0.0.0.0 10.1.255.2
+!
+ip access-list extended GUEST-IN
+ 10 deny ip 10.1.30.0 0.0.0.255 10.0.0.0 0.255.255.255
+ 20 permit ip any any
+!
+banner motd ^C
+Authorized access only. Disconnect now if you are not authorized.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 10.0.0.123
+!
+end

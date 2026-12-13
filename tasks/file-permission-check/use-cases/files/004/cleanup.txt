@@ -1,0 +1,16 @@
+jordan@build01:~$ ls -ld / /shared
+drwxr-xr-x  22 root root 4096 Apr 30  2026 /
+drwxr-xr-x   6 root root 4096 May  2  2026 /shared
+jordan@build01:~$ ls -la /shared/tmp
+total 31072
+drwxrwxrwt  5 root   root       4096 Dec 11 18:03 .
+drwxr-xr-x  6 root   root       4096 May  2  2026 ..
+-r--r--r--  1 alex   alex       2261 Aug 19 09:14 alex-notes.txt
+-rw-rw-r--  1 jordan jordan 31710224 Dec  4 23:58 build-4410.log
+drwxr-xr-x  3 jordan jordan     4096 Nov 30 12:40 cache-old
+-rw-r--r--  1 alex   devs      18342 Dec 11 18:03 flaky-tests.csv
+drwxrwxr-x  2 alex   devs       4096 Oct  2 15:27 pkg-mirror
+jordan@build01:~$ id alex
+uid=1021(alex) gid=1021(alex) groups=1021(alex),1500(devs),27(sudo)
+jordan@build01:~$ id jordan
+uid=1022(jordan) gid=1022(jordan) groups=1022(jordan),1500(devs)

@@ -1,0 +1,7 @@
+{
+  "prompt": "Bank transfer simulation for our class project crashed partway through, and I exported its log to a sheet, attached. P1 is the checking account and it's the one I care about most, but give me the full recovery result.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "transfer-sim-log.csv": "use-cases/files/009/transfer-sim-log.csv"
+  }
+}

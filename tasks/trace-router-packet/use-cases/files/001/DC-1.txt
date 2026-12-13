@@ -1,0 +1,67 @@
+Building configuration...
+
+Current configuration : 1206 bytes
+!
+! Last configuration change at 14:02:11 CST Tue Dec 8 2026 by netadmin
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname DC-1
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip cef
+no ipv6 cef
+!
+ip domain name corp.example
+!
+interface GigabitEthernet0/0
+ description to CORE-1
+ ip address 10.255.3.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description File servers
+ ip address 172.16.8.1 255.255.255.0
+ ip access-group SERVERS-OUT out
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description Backup servers
+ ip address 172.16.9.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+ip route 0.0.0.0 0.0.0.0 10.255.3.1
+!
+ip access-list extended SERVERS-OUT
+ 10 permit tcp 10.0.0.0 0.255.255.255 host 172.16.8.10 eq 445
+ 20 permit icmp 10.0.0.0 0.255.255.255 172.16.8.0 0.0.0.255
+ 30 deny ip any any log
+!
+banner motd ^C
+Authorized access only. Disconnect now if you are not authorized.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 10.0.0.123
+!
+end

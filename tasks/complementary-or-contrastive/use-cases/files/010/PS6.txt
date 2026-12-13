@@ -1,0 +1,153 @@
+LING 301 Phonological Analysis
+Problem Set 6
+Due in section. Show your work for each problem.
+
+Problem 1: Hasuno
+
+The following data are from Hasuno, a hypothetical language. Transcriptions are in IPA.
+
+  1. puho            'cup'
+  2. noŋtonoy        'debt'
+  3. yeyanu          'song'
+  4. teʃiy           'fish'
+  5. tiʃhihupo       'foot'
+  6. laŋtu           'nose'
+  7. tuŋyinpa        'bone'
+  8. nolpo           'road'
+  9. nuha            'ash'
+ 10. ʃapuspi         'tooth'
+ 11. sahʃaʔpit       'story'
+ 12. taʔta           'snow'
+ 13. heʃyansop       'meat'
+ 14. soŋyiʃho        'arrow'
+ 15. hiʔa            'rope'
+ 16. haʔʔaniʔi       'drum'
+ 17. ŋutho           'blood'
+ 18. ŋeʃʔanʔuʔ       'bowl'
+ 19. titnon          'garden'
+ 20. ʃita            'salt'
+ 21. ʔoypoʃuhla      'forest'
+ 22. haŋlu           'ring'
+ 23. hiʔeʃhin        'house'
+ 24. toŋʃisutiʔ      'smoke'
+ 25. ʔotunyasniʃ     'flower'
+ 26. ʔosaʔʔihpi      'father'
+ 27. latsaŋsu        'tower'
+ 28. ŋiŋeypuŋlus     'snake'
+ 29. yinhalah        'rain'
+ 30. yuhhuyanlaʔ     'hand'
+
+(a) Are [e] and [a] in contrastive or complementary distribution in Hasuno? If they are contrastive,
+give a minimal pair that shows it. If they are in complementary distribution, state the environment in
+which each one occurs.
+
+(b) If they are in complementary distribution, fill in the blank in each word below with [e] or [a].
+
+ 31. ʔ_sohto         'cow'
+ 32. ʃiypip_sot      'moon'
+ 33. l_yi            'tongue'
+ 34. s_ptoy          'name'
+ 35. h_hpunulpiʃ     'dance'
+ 36. luʔ_y           'price'
+ 37. hinʃ_pusiʃ      'hill'
+ 38. hityoŋ_ypot     'belt'
+
+Problem 2: Tibram
+
+The following data are from Tibram, a hypothetical language. Transcriptions are in IPA.
+
+  1. kuŋi            'goat'
+  2. puqlala         'stone'
+  3. hihlihke        'knife'
+  4. lewwenkiqa      'mat'
+  5. nuŋla           'tongue'
+  6. hibŋalkapuk     'heart'
+  7. waqa            'honey'
+  8. qakkuh          'nose'
+  9. hupbe           'bow'
+ 10. nalonpew        'net'
+ 11. lewunuki        'foot'
+ 12. nupekŋoŋ        'fish'
+ 13. kiweŋon         'shadow'
+ 14. nukunek         'knee'
+ 15. luŋuhbuŋroŋ     'wall'
+ 16. qahki           'story'
+ 17. rirewa          'sun'
+ 18. ŋuqepariŋ       'hand'
+ 19. kekhoŋ          'skin'
+ 20. wilhapaq        'song'
+ 21. pupa            'guest'
+ 22. qekha           'cloud'
+ 23. ruŋwi           'blood'
+ 24. bukpah          'chief'
+ 25. luŋaqbon        'mouth'
+ 26. ruwaqŋa         'bird'
+ 27. lalukipaq       'ear'
+ 28. huliwu          'bed'
+ 29. biwerkihu       'wind'
+ 30. kepba           'boat'
+
+(a) Are [o] and [a] in contrastive or complementary distribution in Tibram? If they are contrastive,
+give a minimal pair that shows it. If they are in complementary distribution, state the environment in
+which each one occurs.
+
+(b) If they are in complementary distribution, fill in the blank in each word below with [o] or [a].
+
+ 31. b_nrebuhur      'gift'
+ 32. qib_k           'cave'
+ 33. qep_hhi         'father'
+ 34. h_nŋur          'bowl'
+ 35. riŋunel_l       'rope'
+ 36. q_ru            'hair'
+ 37. riperl_ŋku      'child'
+ 38. bik_kiqi        'basket'
+
+Problem 3: Kwapeli
+
+The following data are from Kwapeli, a hypothetical language. Transcriptions are in IPA.
+
+  1. bakaqwuk        'mother'
+  2. yiloqut         'root'
+  3. kikoqbanoy      'rope'
+  4. putbobkiy       'shadow'
+  5. kiqyonqe        'garden'
+  6. yinaykekek      'mat'
+  7. kenqeboq        'guest'
+  8. buqu            'hair'
+  9. buyninbe        'cup'
+ 10. gonege          'road'
+ 11. qewwotnet       'bowl'
+ 12. kintataqa       'story'
+ 13. wuqotiq         'debt'
+ 14. qoqipuptog      'flower'
+ 15. quylukba        'dance'
+ 16. pawpognuk       'snake'
+ 17. yikukyek        'bread'
+ 18. tuqi            'tower'
+ 19. gokupul         'song'
+ 20. noqwolpale      'skin'
+ 21. gotkik          'tooth'
+ 22. kikyowqe        'honey'
+ 23. loywipappe      'ring'
+ 24. quka            'river'
+ 25. bekpi           'forest'
+ 26. ketappuk        'nose'
+ 27. goqupul         'field'
+ 28. gulkuk          'dog'
+ 29. kuka            'dream'
+ 30. yiyaykekeq      'blood'
+
+(a) Are [k] and [q] in contrastive or complementary distribution in Kwapeli? If they are contrastive,
+give a minimal pair that shows it. If they are in complementary distribution, state the environment in
+which each one occurs.
+
+(b) If they are in complementary distribution, fill in the blank in each word below with [k] or [q].
+
+ 31. pelpuni_i       'net'
+ 32. nalalen_i       'boat'
+ 33. _uwtato         'knife'
+ 34. gu_taptanyep    'meat'
+ 35. no_pewoyu       'snow'
+ 36. yatyo_          'salt'
+ 37. te_iy           'leaf'
+ 38. yale_o          'island'

@@ -1,0 +1,7 @@
+{
+  "prompt": "This morning I set up the incoming folder on the newsroom file server so the interns group gets full access to everything in it, same as the editors. Can Zoe, one of our interns, save new files into incoming now? Can she at least see what's in there? And can Raj on the editors team add files? Output attached.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "media-acl.txt": "use-cases/files/007/media-acl.txt"
+  }
+}

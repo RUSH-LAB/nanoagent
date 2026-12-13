@@ -1,0 +1,7 @@
+{
+  "prompt": "Before we rotate the database password on app-prod-2 I want to know who can actually read database.yml. The app runs as www-data, backups run as backup, and Ana was supposed to lose access when she left the deploy team. Can each of them read it? Can www-data change it, and can it read puma.rb? Also confirm that www-data can still save new files into uploads, that deploy can push new release folders into releases, and that Tom can't look inside the config folder at all. The permission dump I took as root is attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "perm-dump.txt": "use-cases/files/010/perm-dump.txt"
+  }
+}

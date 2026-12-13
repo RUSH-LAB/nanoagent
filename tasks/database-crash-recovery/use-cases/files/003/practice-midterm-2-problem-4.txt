@@ -1,0 +1,30 @@
+Database Systems, Practice Midterm 2
+Problem 4: Recovery (20 points)
+
+A DBMS that uses ARIES crashes. When it restarts, the log on stable storage is exactly the table
+below; nothing after the last record shown reached the disk. Each page holds a single integer.
+
+LSN   prevLSN  Txn   Log record
+10    --       T1    update P2: 20 to 22
+20    --       T2    update P4: 40 to 44
+30    10       T1    update P1: 10 to 11
+40    --       --    begin_checkpoint
+50    --       --    end_checkpoint
+                     transaction table: T1 (running, lastLSN 30), T2 (running, lastLSN 20)
+                     dirty page table: P2 (recLSN 10), P4 (recLSN 20), P1 (recLSN 30)
+60    --       T3    update P3: 30 to 33
+70    30       T1    commit
+80    20       T2    update P5: 50 to 55
+90    70       T1    end
+100   60       T3    update P1: 11 to 13
+110   100      T3    commit
+120   110      T3    end
+130   --       T4    update P2: 22 to 25
+140   --       --    begin_checkpoint
+150   80       T2    update P3: 33 to 36
+160   130      T4    update P1: 13 to 15
+
+(a) Which transactions does recovery roll back?
+(b) At which LSN does the redo pass begin?
+(c) List the LSNs of the updates that are undone, in the order they are undone.
+(d) Give the value of every page once recovery has finished.

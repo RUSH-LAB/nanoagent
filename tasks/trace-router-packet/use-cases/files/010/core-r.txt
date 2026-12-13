@@ -1,0 +1,62 @@
+Building configuration...
+
+Current configuration : 1117 bytes
+!
+! Last configuration change at 16:22:09 CST Wed Dec 9 2026 by jsmith
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname CORE-R
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip cef
+no ipv6 cef
+!
+ip domain name corp.example
+!
+interface GigabitEthernet0/0
+ description to FLOOR3-R
+ ip address 172.20.255.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description to SRV-R
+ ip address 172.21.255.1 255.255.255.252
+ ip access-group RDP-ALLOW-OUT out
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+ip route 172.20.0.0 255.255.0.0 172.20.255.1
+ip route 172.21.0.0 255.255.0.0 172.21.255.2
+!
+ip access-list extended RDP_ALLOW_OUT
+ 10 permit tcp 172.20.1.0 0.0.0.255 172.21.9.0 0.0.0.255 eq 3389
+ 20 deny tcp any any eq 3389
+ 30 permit ip any any
+!
+banner motd ^C
+Authorized access only. Disconnect now if you are not authorized.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 10.0.0.123
+!
+end

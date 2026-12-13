@@ -1,0 +1,7 @@
+{
+  "prompt": "Anna put the December all-hands notes and slides in the shared docs folder this afternoon. Can Ben and Carl both open the notes? And can Ben open the slides? Here's what the server shows.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "docs-listing.txt": "use-cases/files/008/docs-listing.txt"
+  }
+}

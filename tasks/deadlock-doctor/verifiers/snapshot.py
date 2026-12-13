@@ -44,7 +44,7 @@ def answer_lines(run):
     entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
     replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
     found = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
-    return [line.strip() for line in found[-1].splitlines() if line.strip()] if found else None
+    return [" ".join(line.split()) for line in found[-1].splitlines() if line.strip()] if found else None
 
 
 def check_answer(run, expected_lines):

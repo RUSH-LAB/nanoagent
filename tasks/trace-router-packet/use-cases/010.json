@@ -1,0 +1,9 @@
+{
+  "prompt": "Forwarding this ticket: \"Since Wednesday afternoon I can't remote desktop from my desk to the terminal server, 172.21.9.12. My PC is 172.20.5.44.\" The only change that day was to the core router's access lists. Configs for the three routers on that path are attached. Did the change break it?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "ticket-4471/core-r.txt": "use-cases/files/010/core-r.txt",
+    "ticket-4471/floor3-r.txt": "use-cases/files/010/floor3-r.txt",
+    "ticket-4471/srv-r.txt": "use-cases/files/010/srv-r.txt"
+  }
+}

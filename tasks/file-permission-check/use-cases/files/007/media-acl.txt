@@ -1,0 +1,26 @@
+root@newsroom-fs:~# ls -ld / /srv /srv/media /srv/media/incoming
+drwxr-xr-x 21 root    root  4096 Mar 30  2026 /
+drwxr-xr-x  5 root    root  4096 Mar 30  2026 /srv
+drwxr-xr-x  8 deskadm media 4096 Sep 12 09:48 /srv/media
+drwxrwxr-x+ 14 deskadm media 4096 Dec 12 07:31 /srv/media/incoming
+root@newsroom-fs:~# getfacl /srv/media/incoming
+getfacl: Removing leading '/' from absolute path names
+# file: srv/media/incoming
+# owner: deskadm
+# group: media
+user::rwx
+group::rwx
+group:editors:rwx
+mask::rwx
+other::r-x
+default:user::rwx
+default:group::rwx
+default:group:editors:rwx
+default:group:interns:rwx
+default:mask::rwx
+default:other::r-x
+
+root@newsroom-fs:~# id zoe; id raj; id bea
+uid=1310(zoe) gid=1310(zoe) groups=1310(zoe),1420(interns)
+uid=1207(raj) gid=1207(raj) groups=1207(raj),1400(editors)
+uid=1150(bea) gid=1150(bea) groups=1150(bea),1300(media)

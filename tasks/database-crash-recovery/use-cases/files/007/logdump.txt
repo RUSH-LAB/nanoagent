@@ -1,0 +1,37 @@
+minidb logdump 0.9 -- wal.0007 (crash image, checkpoint every 60 s)
+------------------------------------------------------------------------
+   LSN  PREV  XID  TYPE        PAGE  BEFORE  AFTER  UNDONXT
+    10     -  T1   UPDATE      P1        45     50
+    20     -  T2   UPDATE      P2        61     60
+    30    10  T1   COMMIT
+    40    30  T1   END
+    50     -  -    CKPT_BEGIN
+    60     -  -    CKPT_END
+                                xact: T2 running last=20
+                                dpt:  P1 rec=10; P2 rec=20
+    70     -  T3   UPDATE      P3        72     70
+    80    20  T2   UPDATE      P4        88     90
+    90     -  T4   UPDATE      P5        93     95
+   100    80  T2   COMMIT
+   110   100  T2   END
+   120     -  -    CKPT_BEGIN
+   130     -  -    CKPT_END
+                                xact: T3 running last=70; T4 running last=90
+                                dpt:  P2 rec=20; P3 rec=70; P4 rec=80; P5 rec=90
+   140     -  T5   UPDATE      P6       104    100
+   150    70  T3   UPDATE      P7       115    110
+   160     -  T6   UPDATE      P8       126    130
+   170    90  T4   COMMIT
+   180   170  T4   END
+   190     -  -    CKPT_BEGIN
+   200     -  -    CKPT_END
+                                xact: T3 running last=150; T5 running last=140; T6 running last=160
+                                dpt:  P3 rec=70; P5 rec=90; P6 rec=140; P7 rec=150; P8 rec=160
+   210   160  T6   UPDATE      P9       137    140
+   220   140  T5   UPDATE      P1        50     52
+   230   210  T6   UPDATE      P8       130    129
+   240     -  T7   UPDATE      P2        60     64
+   250   240  T7   COMMIT
+   260   220  T5   UPDATE      P6       100    101
+------------------------------------------------------------------------
+-- 26 records, tail at LSN 260

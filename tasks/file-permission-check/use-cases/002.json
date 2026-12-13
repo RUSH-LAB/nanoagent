@@ -1,0 +1,9 @@
+{
+  "prompt": "Weird one at the studio. Kim made the Harbor brochure InDesign file herself and she's in the design group, but she gets permission denied every time she saves. Leo is in design too. I copied the server's passwd and group files and the folder listing into this folder. Can Kim save changes to the brochure? Can Leo?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "passwd": "use-cases/files/002/passwd",
+    "group": "use-cases/files/002/group",
+    "listing.txt": "use-cases/files/002/listing.txt"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "ops thinks the encoder and the uploader are deadlocked because each is waiting on the other. here's the export they sent over. do we actually need to kill anything? both services can retry.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "lock_monitor.csv": "use-cases/files/008/lock_monitor.csv"
+  }
+}

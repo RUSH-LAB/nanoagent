@@ -1,0 +1,30 @@
+Problem Set 7 -- Logging and Recovery
+Due Friday at 5pm on Gradescope. Show your work for full credit.
+
+Question 3.
+The system crashes after the last record of the following log is written. The database uses ARIES
+with fuzzy checkpoints. Page values are integers.
+
+LSN   prevLSN  Txn   Log record
+10    --       T1    update P1: 3 to 4
+20    --       T2    update P2: 6 to 5
+30    10       T1    commit
+40    30       T1    end
+50    --       T3    update P3: 9 to 10
+60    --       --    begin_checkpoint
+70    --       --    end_checkpoint
+                     transaction table: T2 (running, lastLSN 20), T3 (running, lastLSN 50)
+                     dirty page table: P1 (recLSN 10), P2 (recLSN 20), P3 (recLSN 50)
+80    20       T2    update P4: 12 to 11
+90    50       T3    update P5: 15 to 16
+100   80       T2    commit
+110   100      T2    end
+120   --       T4    update P6: 18 to 20
+130   120      T4    update P1: 4 to 2
+140   90       T3    commit
+150   130      T4    commit
+160   150      T4    end
+
+Run analysis, redo and undo on this log. For each pass, say what it does. State the losers, the LSN
+where redo starts, the updates that undo rolls back (in order), and the value of every page after
+recovery completes.

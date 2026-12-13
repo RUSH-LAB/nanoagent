@@ -1,0 +1,25 @@
+anna@office-srv:~$ ls -ld / /srv /srv/docs /srv/docs/all-hands
+drwxr-xr-x 20 root root  4096 Jan 28  2026 /
+drwxr-xr-x  4 root root  4096 Jan 28  2026 /srv
+drwxr-xr-x  6 root staff 4096 Nov  3 08:20 /srv/docs
+drwxrwxr-x  4 anna staff 4096 Dec 11 16:59 /srv/docs/all-hands
+anna@office-srv:~$ ls -l /srv/docs/all-hands
+total 1432
+drwxrwxr-x 2 anna staff    4096 Oct 30 12:00 2026-10
+drwxrwxr-x 2 anna staff    4096 Nov 27 12:15 2026-11
+-rw----r-- 1 anna staff  402113 Dec 11 16:58 december-notes.docx
+-rw-rw-r-- 1 anna staff 1052877 Dec 11 16:59 december-slides.pdf
+anna@office-srv:~$ getent group staff interns anna ben carl dmitri eva
+staff:x:50:anna,ben,dmitri
+interns:x:1600:carl,eva
+anna:x:1501:
+ben:x:1502:
+carl:x:1601:
+dmitri:x:1503:
+eva:x:1602:
+anna@office-srv:~$ getent passwd anna ben carl dmitri eva
+anna:x:1501:1501:Anna Kowalski:/home/anna:/bin/bash
+ben:x:1502:1502:Ben Okafor:/home/ben:/bin/bash
+carl:x:1601:1601:Carl Jensen:/home/carl:/bin/bash
+dmitri:x:1503:1503:Dmitri Volkov:/home/dmitri:/bin/bash
+eva:x:1602:1602:Eva Lindgren:/home/eva:/bin/bash

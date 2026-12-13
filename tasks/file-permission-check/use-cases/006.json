@@ -1,0 +1,9 @@
+{
+  "prompt": "Our deploy job runs as ci-deploy and keeps choking on the config files on shop-web-1. I think the permissions are fine but I want a second opinion. Can ci-deploy read and update app.ini, and can it update db.ini? Maya on the dev team also needs to read app.ini for debugging. Can she? I copied passwd and group off the box along with the ls output.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "passwd": "use-cases/files/006/passwd",
+    "group": "use-cases/files/006/group",
+    "ls-output.txt": "use-cases/files/006/ls-output.txt"
+  }
+}

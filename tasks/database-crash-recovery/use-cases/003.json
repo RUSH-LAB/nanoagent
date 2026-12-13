@@ -1,0 +1,7 @@
+{
+  "prompt": "Working through the practice midterm for Thursday and I'm stuck on the recovery problem, it's in the attached file. My answer for where redo starts doesn't match my study partner's. Could you work the whole problem so we can compare?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "practice-midterm-2-problem-4.txt": "use-cases/files/003/practice-midterm-2-problem-4.txt"
+  }
+}

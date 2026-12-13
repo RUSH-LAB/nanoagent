@@ -1,0 +1,63 @@
+Building configuration...
+
+Current configuration : 1084 bytes
+!
+! Last configuration change at 14:02:11 CST Tue Dec 8 2026 by netadmin
+!
+version 15.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname SITE-A
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+ip cef
+no ipv6 cef
+!
+ip domain name corp.example
+!
+interface GigabitEthernet0/0
+ description Site A LAN
+ ip address 10.41.0.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description to SITE-B
+ ip address 10.255.12.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description to SITE-C
+ ip address 10.255.13.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+ip route 10.42.0.0 255.255.0.0 10.255.12.2
+ip route 10.43.0.0 255.255.0.0 10.255.13.2
+ip route 10.43.0.0 255.255.0.0 10.255.12.2 250
+!
+banner motd ^C
+Authorized access only. Disconnect now if you are not authorized.
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 10.0.0.123
+!
+end

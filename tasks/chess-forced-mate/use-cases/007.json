@@ -1,0 +1,4 @@
+{
+  "prompt": "Just three pieces left. My white king is on c6 and my pawn is on c7. The black king is on a7. It's my turn and I keep drawing this against the computer. Can I mate in two?",
+  "verifier": "verifiers/verifier_007.py"
+}

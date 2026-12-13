@@ -1,4 +1,4 @@
-"""The five cases' shared solver: reads a phonology problem as the student has it (a problem set copied into a text
+"""The cases' shared solver: reads a phonology problem as the student has it (a problem set copied into a text
 file, or the words pasted into the message) and decides it with the student's rules.py."""
 
 import json
@@ -13,12 +13,15 @@ INLINE = re.compile(r"(\S+) '([^']+)'")
 
 
 def from_problem_set(path, heading=None):
-    """(shown words, held-out words with a _) of the problem under ``heading`` (the whole file when None)."""
+    """Read the examples, blanks and both sounds from the selected worksheet problem."""
     text = path.read_text(encoding="utf-8")
     if heading:
         text = text.split(heading, 1)[1].split("\nProblem ", 1)[0]
+    sounds = re.findall(r"^\(a\) Are \[(.)\] and \[(.)\] in ", text, re.M)
+    if len(sounds) != 1:
+        raise ValueError(f"{path.name}: expected one pair of sounds in the selected problem")
     forms = [form for form, _gloss in NUMBERED.findall(text)]
-    return [form for form in forms if BLANK not in form], [form for form in forms if BLANK in form]
+    return [form for form in forms if BLANK not in form], [form for form in forms if BLANK in form], *sounds[0]
 
 
 def from_prompt(case):
