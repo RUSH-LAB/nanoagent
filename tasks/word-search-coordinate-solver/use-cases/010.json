@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you fill out the key for our science club's element-symbol hunt? We used capital letters throughout so it would print like a regular word search. The one-letter symbols in the bank are intentional.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "element_hunt.txt": "use-cases/files/010/element_hunt.txt"
+  }
+}
