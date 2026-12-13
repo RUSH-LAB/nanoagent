@@ -1,0 +1,7 @@
+{
+  "prompt": "I added the rehearsal captioner to our festival zone and now I'm not sure which addresses still belong to the live pool. From the attached file, could you give me A and then AAAA for captions.festival.example, followed by A and then AAAA for rehearsal.festival.example?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "festival.zone": "use-cases/files/009/festival.zone"
+  }
+}

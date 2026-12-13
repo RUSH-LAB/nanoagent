@@ -1,0 +1,7 @@
+{
+  "prompt": "The studio's old playout sheet says Feed.Radio.Example and the new one says LIVE.radio.example. Can you look up both for AAAA from this zone, old sheet first? The spare receiver still needs the A result for Feed.Radio.Example.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "radio.zone": "use-cases/files/008/radio.zone"
+  }
+}

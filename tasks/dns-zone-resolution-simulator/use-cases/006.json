@@ -1,0 +1,7 @@
+{
+  "prompt": "The box office is moving the ticket page onto the theatre's main domain. Using the attached zone, what will an A lookup for tickets.playhouse.example give us? I also need the AAAA result for tickets.playhouse.example and the A result for playhouse.example itself.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "playhouse.zone": "use-cases/files/006/playhouse.zone"
+  }
+}

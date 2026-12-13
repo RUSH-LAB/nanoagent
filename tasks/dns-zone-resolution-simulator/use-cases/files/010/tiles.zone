@@ -1,0 +1,12 @@
+$ORIGIN tiles.example.
+$TTL 300
+@            IN SOA ns hostmaster ( 2026120604 3600 900 1209600 300 )
+             IN NS ns
+ns           IN A 192.0.2.53
+street       IN CNAME street-pool
+street-pool  IN CNAME render-02
+terrain      IN CNAME relief-pool
+relief-pool  IN CNAME render-20
+render-01    IN A 192.0.2.81
+render-02    IN AAAA 2001:db8:81::20
+             IN AAAA 2001:db8:81::3

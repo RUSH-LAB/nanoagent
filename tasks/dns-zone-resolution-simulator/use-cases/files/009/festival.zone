@@ -1,0 +1,15 @@
+$ORIGIN festival.example.
+$TTL 600
+@           IN SOA ns hostmaster ( 2026120203 3600 900 1209600 300 )
+            IN NS ns
+ns          IN A 192.0.2.53
+captions    CNAME live
+live        120 IN A 192.0.2.110
+; The balcony encoder is also in the live pool.
+            120 A 192.0.2.11
+rehearsal   IN A 198.51.100.40
+            AAAA 2001:db8:40::1
+
+; Live relay added for the evening performance.
+live        IN 120 A 192.0.2.9
+            AAAA 2001:db8:50::2
