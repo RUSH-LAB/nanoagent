@@ -26,11 +26,7 @@ def starts(meeting: dict, busy: dict) -> dict[str, list[int]]:
         hours = [
             start
             for start in range(FIRST_HOUR, END_HOUR - meeting["hours"] + 1)
-            if not any(
-                hour in busy[person].get(day, [])
-                for person in meeting["attendees"]
-                for hour in range(start, start + meeting["hours"])
-            )
+            if not any(hour in busy[person].get(day, []) for person in meeting["attendees"] for hour in range(start, start + meeting["hours"]))
         ]
         if hours:
             out[day] = hours
@@ -77,21 +73,13 @@ def violations(week: dict, placements: list[dict]) -> list[tuple[str, str]]:
         if start < FIRST_HOUR:
             found["working-hours"].append(f"{name} starts at {start}: the day runs from 9 to 17")
         elif start + hours > END_HOUR:
-            found["working-hours"].append(
-                f"{name} runs {hours}h: starting at {start} it ends at {start + hours}, after 17"
-            )
+            found["working-hours"].append(f"{name} runs {hours}h: starting at {start} it ends at {start + hours}, after 17")
         if meeting["day"] is not None and day != meeting["day"]:
             found["fixed-day"].append(f"{name} must be on {meeting['day']}, not {day}")
         if capacities[room] < meeting["min_capacity"]:
-            found["room-capacity"].append(
-                f"{name} needs a room for {meeting['min_capacity']}; {room} holds {capacities[room]}"
-            )
+            found["room-capacity"].append(f"{name} needs a room for {meeting['min_capacity']}; {room} holds {capacities[room]}")
         taken = set(range(start, start + hours))
-        busy = [
-            f"{person} is busy at {_hours(taken & set(week['busy'].get(person, {}).get(day, [])))}"
-            for person in meeting["attendees"]
-            if taken & set(week["busy"].get(person, {}).get(day, []))
-        ]
+        busy = [f"{person} is busy at {_hours(taken & set(week['busy'].get(person, {}).get(day, [])))}" for person in meeting["attendees"] if taken & set(week["busy"].get(person, {}).get(day, []))]
         if busy:
             found["attendees-free"].append(f"{name} on {day} {_span(start, hours)}: " + "; ".join(busy))
     for first, one in enumerate(kept):
@@ -99,17 +87,13 @@ def violations(week: dict, placements: list[dict]) -> list[tuple[str, str]]:
             if one["day"] != two["day"]:
                 continue
             a, b = meetings[one["meeting"]], meetings[two["meeting"]]
-            common = set(range(one["start"], one["start"] + a["hours"])) & set(
-                range(two["start"], two["start"] + b["hours"])
-            )
+            common = set(range(one["start"], one["start"] + a["hours"])) & set(range(two["start"], two["start"] + b["hours"]))
             if not common:
                 continue
             shared = [person for person in a["attendees"] if person in b["attendees"]]
             where = f"on {one['day']} at {_hours(common)}"
             if shared:
-                found["attendee-overlap"].append(
-                    f"{one['meeting']} and {two['meeting']} overlap {where} and share {', '.join(shared)}"
-                )
+                found["attendee-overlap"].append(f"{one['meeting']} and {two['meeting']} overlap {where} and share {', '.join(shared)}")
             if one["room"] == two["room"]:
                 found["room-overlap"].append(f"{one['meeting']} and {two['meeting']} are both in {one['room']} {where}")
     return [(rule, text) for rule, _ in RULES for text in found[rule]]

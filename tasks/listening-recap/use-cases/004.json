@@ -1,0 +1,7 @@
+{
+  "prompt": "what were my top songs and artists this summer, june through august? spotify export attached",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Streaming_History_Audio_2025_0.json": "use-cases/files/004/Streaming_History_Audio_2025_0.json"
+  }
+}

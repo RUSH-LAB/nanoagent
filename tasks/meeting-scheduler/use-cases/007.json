@@ -1,0 +1,11 @@
+{
+  "prompt": "Hi! I'm doing the room bookings at the food bank this week. We have the Community Room (10 seats), Office 2 (4) and the Kitchen Table (6). The big one is the Town hall: Grace, Hector, Imani, Joel and Kim for two hours, and since we're inviting volunteers it needs 14 seats. Then there's the Budget review, Grace and Joel for an hour, 2 seats. Gala planning, Imani, Kim and Grace, two hours, 5 seats. Volunteer schedule, Hector and Kim, an hour on Wednesday, 3 seats. Website refresh, Joel and Imani, an hour, 2 seats. Board packet, Grace, Hector and Imani, an hour on Friday, 4 seats. Everyone's calendar is attached. Please hold as many as you can and put the plan in schedule.csv.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "grace.ics": "use-cases/files/007/grace.ics",
+    "hector.ics": "use-cases/files/007/hector.ics",
+    "imani.ics": "use-cases/files/007/imani.ics",
+    "joel.ics": "use-cases/files/007/joel.ics",
+    "kim.ics": "use-cases/files/007/kim.ics"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "I bill Meridian Health and Tidewater Credit Union every three weeks, and this round covers August 18th through September 5th. I've attached my August and September Toggl exports. Rates are $125 an hour for Meridian and $140 for Tidewater.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "Toggl_time_entries_2025-08-01_to_2025-08-31.csv": "use-cases/files/009/Toggl_time_entries_2025-08-01_to_2025-08-31.csv",
+    "Toggl_time_entries_2025-09-01_to_2025-09-30.csv": "use-cases/files/009/Toggl_time_entries_2025-09-01_to_2025-09-30.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one. From my Spotify data, what did my April to June look like? Minutes, top artists, top songs.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "Streaming_History_Audio_2025_0.json": "use-cases/files/008/Streaming_History_Audio_2025_0.json"
+  }
+}
