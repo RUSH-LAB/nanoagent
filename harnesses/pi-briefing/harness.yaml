@@ -1,0 +1,7 @@
+# pi-prompt with one more tool: a read-only briefing on the workspace, from the MCP server beside this file.
+base: pi
+system_prompt: >-
+  Where possible, combine independent preliminary inspections of the workspace, such as listing its files and
+  reading the small ones, in your first response instead of spreading them over several responses.
+mcp_servers:
+  workspace: {command: python3, args: [./briefing_server.py]}
