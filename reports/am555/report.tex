@@ -52,8 +52,19 @@ and \DeepseekVFourOneFlashOneZeroOneSevenFewestInputHarness{}, with the same ans
 calls are single-purpose exploration before any computing: read the skill, list the workspace, print each attached
 file, then run one script, and often check the result once more.
 
-\pending{\QW{} rows and findings, once its sweep is complete; fs72's five tasks, once their cases 006--010 and two new
-tasks are in.}
+On \QW{} the harnesses separate on answers too. dsh got \DshQwenThreeSevenFlashRight{} of
+\DshQwenThreeSevenFlashRuns{} runs right, codex \CodexQwenThreeSevenFlashRight{}, hermes \HermesQwenThreeSevenFlashRight{},
+pi \PiQwenThreeSevenFlashRight{} and claude \ClaudeQwenThreeSevenFlashRight{}. Of the \QwenThreeSevenFlashFailed{} failed
+runs, \QwenThreeSevenFlashNoAnswerBlock{} ended without the \texttt{<answer>} block the skill's output format asks for,
+so the verifier had nothing to read; \QwenThreeSevenFlashWrongAnswer{} gave a wrong answer; and
+\QwenThreeSevenFlashErrors{} ended in an error, \QwenThreeSevenFlashRateLimited{} of them a 429 from the provider, which
+we count as failures like any other. The cost pattern is the one \DS{} shows, wider: input per call runs from
+\PiQwenThreeSevenFlashInputPerCall{} tokens for pi to \HermesQwenThreeSevenFlashInputPerCall{} for hermes, so input per
+run differs \QwenThreeSevenFlashInputSpread{}-fold between \QwenThreeSevenFlashMostInputHarness{} and
+\QwenThreeSevenFlashFewestInputHarness{}, and the harness with the most model calls per case, claude
+(\ClaudeQwenThreeSevenFlashModelCalls{}), is also among the least accurate.
+
+\pending{fs72's five tasks, once their cases 006--010 and two new tasks are in.}
 
 \input{task0.tex}
 

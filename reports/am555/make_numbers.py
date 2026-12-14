@@ -114,6 +114,15 @@ def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
         for task in config.tasks:
             lines.append(f"\\newcommand{{\\{macro(task)}ToolCalls}}{{{stats(grouped[task, 'codex', config.models[0]])['tools']:.1f}}}")
     for model in config.models:
+        made = [r for task in config.tasks for h in config.harnesses for r in grouped[task, h, model]]
+        failed = [r for r in made if not right(r)]
+        errors = [r for r in failed if r["result"]["error"] is not None]
+        no_block = [r for r in failed if r["result"]["error"] is None and "has no <answer>" in r["result"]["check"]["reason"]]
+        lines += [f"\\newcommand{{\\{macro(short(model))}Failed}}{{{len(failed)}}}",
+                  f"\\newcommand{{\\{macro(short(model))}Errors}}{{{len(errors)}}}",
+                  f"\\newcommand{{\\{macro(short(model))}RateLimited}}{{{sum(' with 429' in r['result']['error'] for r in errors)}}}",
+                  f"\\newcommand{{\\{macro(short(model))}NoAnswerBlock}}{{{len(no_block)}}}",
+                  f"\\newcommand{{\\{macro(short(model))}WrongAnswer}}{{{len(failed) - len(errors) - len(no_block)}}}"]
         inputs = {h: stats([r for task in config.tasks for r in grouped[task, h, model]])["input"] for h in config.harnesses}
         most, fewest = max(inputs, key=inputs.get), min(inputs, key=inputs.get)
         lines += [f"\\newcommand{{\\{macro(short(model))}MostInputHarness}}{{{most}}}",
