@@ -1,0 +1,39 @@
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Model: \texttt{deepseek/deepseek-v4.1-flash-1017} (3 repeats/case; 300 full vs 300 compact runs).}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccrrrrrrr}\toprule
+Task & Full ok & Cmp ok & Full in & Cmp in & $\Delta$ in & Full s & Cmp s & Full \$ & Cmp \$ \\\midrule
+arena-elo-board & 29/30 & 30/30 & 13,993 & 13,392 & -4.3\% & 12.03 & 12.37 & \$0.107 & \$0.104 \\
+bpe-tokenize & 29/30 & 29/30 & 10,440 & 10,724 & +2.7\% & 18.21 & 28.21 & \$0.132 & \$0.132 \\
+hidden-unicode-scan & 30/30 & 30/30 & 11,970 & 11,110 & -7.2\% & 14.67 & 13.46 & \$0.107 & \$0.099 \\
+kv-cache-planner & 24/30 & 25/30 & 8,594 & 8,214 & -4.4\% & 11.07 & 11.00 & \$0.080 & \$0.080 \\
+model-swap-audit & 30/30 & 30/30 & 15,249 & 14,118 & -7.4\% & 12.34 & 13.22 & \$0.102 & \$0.105 \\
+cipher-crack & 30/30 & 29/30 & 6,041 & 6,216 & +2.9\% & 5.33 & 6.62 & \$0.063 & \$0.068 \\
+path-probe & 30/30 & 30/30 & 8,030 & 7,949 & -1.0\% & 7.18 & 7.48 & \$0.071 & \$0.071 \\
+yw251-sla-credit-audit & 30/30 & 28/30 & 14,502 & 13,354 & -7.9\% & 13.46 & 12.60 & \$0.106 & \$0.100 \\
+yw251-cron-window-audit & 30/30 & 30/30 & 19,266 & 18,154 & -5.8\% & 16.56 & 18.25 & \$0.132 & \$0.140 \\
+yw251-rate-limit-replay & 30/30 & 30/30 & 16,221 & 15,544 & -4.2\% & 10.69 & 11.16 & \$0.092 & \$0.091 \\
+\midrule
+\textbf{Overall} & \textbf{292/300} & \textbf{291/300} & \textbf{12,431} & \textbf{11,877} & \textbf{-4.5\%} & \textbf{12.15} & \textbf{13.44} & \textbf{\$0.991} & \textbf{\$0.989} \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Model: \texttt{qwen/qwen3.7-flash} (1 repeat/case; 100 full vs 100 compact runs).}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccrrrrrrr}\toprule
+Task & Full ok & Cmp ok & Full in & Cmp in & $\Delta$ in & Full s & Cmp s & Full \$ & Cmp \$ \\\midrule
+arena-elo-board & 7/10 & 6/10 & 19,455 & 18,344 & -5.7\% & 38.81 & 34.15 & \$0.009 & \$0.008 \\
+bpe-tokenize & 0/10 & 2/10 & 67,881 & 57,218 & -15.7\% & 112.94 & 98.53 & \$0.024 & \$0.023 \\
+hidden-unicode-scan & 5/10 & 3/10 & 33,312 & 69,165 & +107.6\% & 59.90 & 72.20 & \$0.012 & \$0.022 \\
+kv-cache-planner & 7/10 & 2/10 & 15,351 & 8,102 & -47.2\% & 42.65 & 28.11 & \$0.008 & \$0.005 \\
+model-swap-audit & 5/10 & 7/10 & 20,009 & 24,679 & +23.3\% & 30.09 & 31.85 & \$0.007 & \$0.007 \\
+cipher-crack & 3/10 & 2/10 & 5,191 & 5,001 & -3.7\% & 10.91 & 10.46 & \$0.002 & \$0.002 \\
+path-probe & 4/10 & 4/10 & 9,646 & 8,266 & -14.3\% & 27.73 & 22.91 & \$0.006 & \$0.005 \\
+yw251-sla-credit-audit & 2/10 & 3/10 & 36,301 & 25,762 & -29.0\% & 69.15 & 58.42 & \$0.014 & \$0.012 \\
+yw251-cron-window-audit & 1/10 & 5/10 & 20,530 & 24,959 & +21.6\% & 48.04 & 57.15 & \$0.009 & \$0.012 \\
+yw251-rate-limit-replay & 6/10 & 6/10 & 32,580 & 32,179 & -1.2\% & 45.31 & 46.58 & \$0.010 & \$0.011 \\
+\midrule
+\textbf{Overall} & \textbf{40/100} & \textbf{40/100} & \textbf{26,026} & \textbf{27,368} & \textbf{+5.2\%} & \textbf{48.55} & \textbf{46.04} & \textbf{\$0.101} & \textbf{\$0.107} \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
