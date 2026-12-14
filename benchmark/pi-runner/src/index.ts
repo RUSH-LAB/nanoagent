@@ -239,6 +239,16 @@ async function readEnvelope(): Promise<Envelope> {
   return value;
 }
 
+// An OpenRouter model newer than PI's catalog (qwen/qwen4-35b-a3b in 1.8.0): the catalog's entry for another chat
+// model of the same vendor on the same API, under this model's id. Its context window and input come from the run
+// (below), and its cost from the proxy, so the borrowed entry sets only how PI calls OpenRouter.
+function unlisted(models: ReturnType<typeof builtinModels>, provider: string, id: string) {
+  if (provider !== "openrouter") return undefined;
+  const vendor = `${id.split("/")[0]}/`;
+  const template = models.getModels(provider).find((model) => model.id.startsWith(vendor) && !model.id.includes(":") && model.api === "openai-completions");
+  return template ? {...template, id, name: id} : undefined;
+}
+
 async function main(): Promise<void> {
   let agent: Agent | undefined;
   let clients: McpClient[] = [];
@@ -248,7 +258,7 @@ async function main(): Promise<void> {
     if (options.awsRegion) process.env.AWS_REGION = options.awsRegion;
     if (options.awsProfile) process.env.AWS_PROFILE = options.awsProfile;
     const models = builtinModels();
-    const found = models.getModel(options.provider, options.model);
+    const found = models.getModel(options.provider, options.model) ?? unlisted(models, options.provider, options.model);
     if (!found) throw new Error(`PI model not found: ${options.provider}/${options.model}`);
     const model = {...found, contextWindow: options.contextWindow, input: options.input, ...(options.baseUrl ? {baseUrl: options.baseUrl} : {})};
     // pi-ai's own error for a provider with no key says only that it is "not configured".

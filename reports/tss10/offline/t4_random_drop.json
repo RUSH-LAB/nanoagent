@@ -1,0 +1,602 @@
+{
+ "seeds": 1000,
+ "rule": "T = words in the units the mode keeps (closure included, markers not counted). Per handbook and seed s, random.Random(s) shuffles the unit indexes; units are added in that order until the kept words reach T or more; the last unit is then dropped if that leaves the total closer to T. No closure is applied. The 7 handbooks use the same seed index with separate generators.",
+ "modes": {
+  "bloom": {
+   "tasks": {
+    "alaska-aam60-flight-policy": {
+     "words": 10574,
+     "units": 214,
+     "mode_units": 175,
+     "target_words": 9008,
+     "target_share": 0.8519008889729526,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 5.296,
+     "random_p_all_kept": 0.082,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 9007.403,
+     "random_words_min_max": [
+      8928,
+      9090
+     ],
+     "random_cases_kept_histogram": {
+      "0": 105,
+      "1": 158,
+      "2": 9,
+      "3": 17,
+      "4": 48,
+      "5": 103,
+      "6": 105,
+      "7": 146,
+      "8": 153,
+      "9": 74,
+      "10": 82
+     }
+    },
+    "ipa-flight-policy": {
+     "words": 10801,
+     "units": 248,
+     "mode_units": 201,
+     "target_words": 8770,
+     "target_share": 0.8119618553837608,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 6.491,
+     "random_p_all_kept": 0.101,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 8770.351,
+     "random_words_min_max": [
+      8712,
+      8832
+     ],
+     "random_cases_kept_histogram": {
+      "0": 5,
+      "1": 52,
+      "2": 135,
+      "3": 9,
+      "4": 9,
+      "5": 67,
+      "6": 98,
+      "7": 194,
+      "8": 155,
+      "9": 175,
+      "10": 101
+     }
+    },
+    "blackbaud-flight-policy": {
+     "words": 9397,
+     "units": 223,
+     "mode_units": 148,
+     "target_words": 6360,
+     "target_share": 0.6768117484303501,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 5.879,
+     "random_p_all_kept": 0.051,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 6360.612,
+     "random_words_min_max": [
+      6301,
+      6424
+     ],
+     "random_cases_kept_histogram": {
+      "0": 39,
+      "1": 90,
+      "2": 26,
+      "3": 40,
+      "4": 80,
+      "5": 88,
+      "6": 148,
+      "7": 181,
+      "8": 121,
+      "9": 136,
+      "10": 51
+     }
+    },
+    "tamucc-flight-policy": {
+     "words": 7731,
+     "units": 176,
+     "mode_units": 117,
+     "target_words": 5333,
+     "target_share": 0.6898202043720087,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 4.167,
+     "random_p_all_kept": 0.016,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 5332.061,
+     "random_words_min_max": [
+      5221,
+      5447
+     ],
+     "random_cases_kept_histogram": {
+      "0": 25,
+      "1": 95,
+      "2": 203,
+      "3": 130,
+      "4": 103,
+      "5": 138,
+      "6": 107,
+      "7": 112,
+      "8": 51,
+      "9": 20,
+      "10": 16
+     }
+    },
+    "nebraska-flight-policy": {
+     "words": 6241,
+     "units": 137,
+     "mode_units": 82,
+     "target_words": 4257,
+     "target_share": 0.6821022272071784,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 4.442,
+     "random_p_all_kept": 0.004,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 4259.05,
+     "random_words_min_max": [
+      4152,
+      4368
+     ],
+     "random_cases_kept_histogram": {
+      "0": 15,
+      "1": 80,
+      "2": 137,
+      "3": 151,
+      "4": 131,
+      "5": 138,
+      "6": 139,
+      "7": 116,
+      "8": 66,
+      "9": 23,
+      "10": 4
+     }
+    },
+    "energy-corporate-flight-booking": {
+     "words": 8178,
+     "units": 205,
+     "mode_units": 145,
+     "target_words": 6303,
+     "target_share": 0.7707263389581804,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 8.096,
+     "random_p_all_kept": 0.421,
+     "random_min_cases_kept": 2,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 6302.601,
+     "random_words_min_max": [
+      6237,
+      6364
+     ],
+     "random_cases_kept_histogram": {
+      "2": 8,
+      "3": 83,
+      "4": 130,
+      "5": 5,
+      "6": 9,
+      "7": 6,
+      "8": 62,
+      "9": 276,
+      "10": 421
+     }
+    },
+    "shipping-company-flight-booking": {
+     "words": 3207,
+     "units": 126,
+     "mode_units": 98,
+     "target_words": 2625,
+     "target_share": 0.8185219831618334,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 7.346,
+     "random_p_all_kept": 0.46,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 2624.862,
+     "random_words_min_max": [
+      2581,
+      2670
+     ],
+     "random_cases_kept_histogram": {
+      "0": 9,
+      "1": 83,
+      "2": 85,
+      "3": 2,
+      "4": 21,
+      "5": 23,
+      "6": 22,
+      "7": 204,
+      "8": 91,
+      "10": 460
+     }
+    },
+    "pharma-distributor-flight-booking-v1": {
+     "words": 754,
+     "units": 17,
+     "mode_units": 11,
+     "target_words": 538,
+     "target_share": 0.713527851458886,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 5.218,
+     "random_p_all_kept": 0.5,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 537.83,
+     "random_words_min_max": [
+      496,
+      580
+     ],
+     "random_cases_kept_histogram": {
+      "0": 282,
+      "1": 218,
+      "10": 500
+     }
+    },
+    "telecommunications-flight-booking-v1": {
+     "words": 2043,
+     "units": 59,
+     "mode_units": 46,
+     "target_words": 1422,
+     "target_share": 0.6960352422907489,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 7.11,
+     "random_p_all_kept": 0.617,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 1421.977,
+     "random_words_min_max": [
+      1377,
+      1469
+     ],
+     "random_cases_kept_histogram": {
+      "0": 19,
+      "1": 292,
+      "9": 72,
+      "10": 617
+     }
+    },
+    "marketing-flight-booking": {
+     "words": 8849,
+     "units": 214,
+     "mode_units": 140,
+     "target_words": 6371,
+     "target_share": 0.7199683580065545,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 4.209,
+     "random_p_all_kept": 0.032,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 6370.773,
+     "random_words_min_max": [
+      6304,
+      6439
+     ],
+     "random_cases_kept_histogram": {
+      "0": 50,
+      "1": 124,
+      "2": 99,
+      "3": 195,
+      "4": 105,
+      "5": 113,
+      "6": 106,
+      "7": 88,
+      "8": 47,
+      "9": 41,
+      "10": 32
+     }
+    }
+   },
+   "cases": 100,
+   "mode_cases_kept": 100,
+   "random_mean_cases_kept": 58.254,
+   "random_p_all_kept": 0.0,
+   "random_p_all_kept_product": 5.1680945500200956e-11,
+   "random_min_max_cases_kept": [
+    27,
+    85
+   ],
+   "random_target_words": 50987,
+   "random_mean_words": 50987.520000000004
+  },
+  "air": {
+   "tasks": {
+    "alaska-aam60-flight-policy": {
+     "words": 10574,
+     "units": 214,
+     "mode_units": 75,
+     "target_words": 4378,
+     "target_share": 0.4140344240590127,
+     "mode_cases_kept": 5,
+     "cases": 10,
+     "random_mean_cases_kept": 0.304,
+     "random_p_all_kept": 0.0,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 6,
+     "random_mean_words": 4377.946,
+     "random_words_min_max": [
+      4291,
+      4465
+     ],
+     "random_cases_kept_histogram": {
+      "0": 825,
+      "1": 105,
+      "2": 31,
+      "3": 24,
+      "4": 12,
+      "5": 1,
+      "6": 2
+     }
+    },
+    "ipa-flight-policy": {
+     "words": 10801,
+     "units": 248,
+     "mode_units": 100,
+     "target_words": 4011,
+     "target_share": 0.37135450421257293,
+     "mode_cases_kept": 9,
+     "cases": 10,
+     "random_mean_cases_kept": 1.816,
+     "random_p_all_kept": 0.0,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 9,
+     "random_mean_words": 4011.245,
+     "random_words_min_max": [
+      3929,
+      4070
+     ],
+     "random_cases_kept_histogram": {
+      "0": 249,
+      "1": 308,
+      "2": 174,
+      "3": 60,
+      "4": 113,
+      "5": 61,
+      "6": 26,
+      "7": 6,
+      "8": 2,
+      "9": 1
+     }
+    },
+    "blackbaud-flight-policy": {
+     "words": 9397,
+     "units": 223,
+     "mode_units": 73,
+     "target_words": 3101,
+     "target_share": 0.3299989358305842,
+     "mode_cases_kept": 8,
+     "cases": 10,
+     "random_mean_cases_kept": 1.698,
+     "random_p_all_kept": 0.0,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 9,
+     "random_mean_words": 3100.976,
+     "random_words_min_max": [
+      3039,
+      3164
+     ],
+     "random_cases_kept_histogram": {
+      "0": 391,
+      "1": 220,
+      "2": 98,
+      "3": 99,
+      "4": 75,
+      "5": 54,
+      "6": 34,
+      "7": 23,
+      "8": 4,
+      "9": 2
+     }
+    },
+    "tamucc-flight-policy": {
+     "words": 7731,
+     "units": 176,
+     "mode_units": 34,
+     "target_words": 2071,
+     "target_share": 0.26788255076962875,
+     "mode_cases_kept": 5,
+     "cases": 10,
+     "random_mean_cases_kept": 0.797,
+     "random_p_all_kept": 0.0,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 6,
+     "random_mean_words": 2070.219,
+     "random_words_min_max": [
+      1960,
+      2176
+     ],
+     "random_cases_kept_histogram": {
+      "0": 443,
+      "1": 393,
+      "2": 118,
+      "3": 24,
+      "4": 15,
+      "5": 6,
+      "6": 1
+     }
+    },
+    "nebraska-flight-policy": {
+     "words": 6241,
+     "units": 137,
+     "mode_units": 24,
+     "target_words": 1105,
+     "target_share": 0.1770549591411633,
+     "mode_cases_kept": 0,
+     "cases": 10,
+     "random_mean_cases_kept": 0.486,
+     "random_p_all_kept": 0.0,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 4,
+     "random_mean_words": 1104.603,
+     "random_words_min_max": [
+      993,
+      1212
+     ],
+     "random_cases_kept_histogram": {
+      "0": 609,
+      "1": 310,
+      "2": 69,
+      "3": 10,
+      "4": 2
+     }
+    },
+    "energy-corporate-flight-booking": {
+     "words": 8178,
+     "units": 205,
+     "mode_units": 19,
+     "target_words": 954,
+     "target_share": 0.11665443873807776,
+     "mode_cases_kept": 3,
+     "cases": 10,
+     "random_mean_cases_kept": 1.074,
+     "random_p_all_kept": 0.0,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 9,
+     "random_mean_words": 954.248,
+     "random_words_min_max": [
+      892,
+      1016
+     ],
+     "random_cases_kept_histogram": {
+      "0": 444,
+      "1": 274,
+      "2": 201,
+      "3": 39,
+      "4": 3,
+      "5": 5,
+      "6": 13,
+      "7": 5,
+      "8": 13,
+      "9": 3
+     }
+    },
+    "shipping-company-flight-booking": {
+     "words": 3207,
+     "units": 126,
+     "mode_units": 36,
+     "target_words": 999,
+     "target_share": 0.3115060804490178,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 1.725,
+     "random_p_all_kept": 0.011,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 999.493,
+     "random_words_min_max": [
+      957,
+      1043
+     ],
+     "random_cases_kept_histogram": {
+      "0": 418,
+      "1": 277,
+      "2": 24,
+      "3": 87,
+      "4": 39,
+      "5": 58,
+      "6": 35,
+      "7": 35,
+      "8": 16,
+      "10": 11
+     }
+    },
+    "pharma-distributor-flight-booking-v1": {
+     "words": 754,
+     "units": 17,
+     "mode_units": 8,
+     "target_words": 396,
+     "target_share": 0.5251989389920424,
+     "mode_cases_kept": 10,
+     "cases": 10,
+     "random_mean_cases_kept": 2.829,
+     "random_p_all_kept": 0.256,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 396.636,
+     "random_words_min_max": [
+      355,
+      439
+     ],
+     "random_cases_kept_histogram": {
+      "0": 475,
+      "1": 269,
+      "10": 256
+     }
+    },
+    "telecommunications-flight-booking-v1": {
+     "words": 2043,
+     "units": 59,
+     "mode_units": 30,
+     "target_words": 923,
+     "target_share": 0.451786588350465,
+     "mode_cases_kept": 9,
+     "cases": 10,
+     "random_mean_cases_kept": 4.684,
+     "random_p_all_kept": 0.296,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 10,
+     "random_mean_words": 923.347,
+     "random_words_min_max": [
+      878,
+      972
+     ],
+     "random_cases_kept_histogram": {
+      "0": 148,
+      "1": 410,
+      "9": 146,
+      "10": 296
+     }
+    },
+    "marketing-flight-booking": {
+     "words": 8849,
+     "units": 214,
+     "mode_units": 67,
+     "target_words": 3005,
+     "target_share": 0.3395863939428184,
+     "mode_cases_kept": 5,
+     "cases": 10,
+     "random_mean_cases_kept": 0.896,
+     "random_p_all_kept": 0.0,
+     "random_min_cases_kept": 0,
+     "random_max_cases_kept": 7,
+     "random_mean_words": 3004.319,
+     "random_words_min_max": [
+      2939,
+      3074
+     ],
+     "random_cases_kept_histogram": {
+      "0": 483,
+      "1": 294,
+      "2": 121,
+      "3": 62,
+      "4": 29,
+      "5": 9,
+      "6": 1,
+      "7": 1
+     }
+    }
+   },
+   "cases": 100,
+   "mode_cases_kept": 64,
+   "random_mean_cases_kept": 16.309,
+   "random_p_all_kept": 0.0,
+   "random_p_all_kept_product": 0.0,
+   "random_min_max_cases_kept": [
+    1,
+    40
+   ],
+   "random_target_words": 20943,
+   "random_mean_words": 20943.032
+  }
+ }
+}

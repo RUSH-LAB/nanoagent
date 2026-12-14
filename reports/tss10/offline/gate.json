@@ -1,0 +1,928 @@
+[
+ {
+  "mode": "full",
+  "cases": 100,
+  "cases_kept": 100,
+  "share_sent": 1.0,
+  "share_sent_large": 1.0,
+  "tasks": {
+   "alaska-aam60-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 10574,
+    "words_sent": 10574,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "fc061bd4d184cb291a47b4e79bc8887901650dbd9712134bfa5f7836a81ad4a5"
+   },
+   "ipa-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 10801,
+    "words_sent": 10801,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "593624301807b362c872fbd2333558f8aa3e28f0a07f3cb53cb2435f3fdffac8"
+   },
+   "blackbaud-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 9397,
+    "words_sent": 9397,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "9425eef747a01231b9adff16c3958eee75d95b69f81f62c5bdb7bee03df1b87c"
+   },
+   "tamucc-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 7731,
+    "words_sent": 7731,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "50b43c0cbfc989a9457bfe6a2359bd2d2f87450fe966332c9f3ea78755f5f09e"
+   },
+   "nebraska-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 6241,
+    "words_sent": 6241,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "fe3ec93cc08de53aba9327e424a4fc0c75528bd0943773338808ddf4ffe5431d"
+   },
+   "energy-corporate-flight-booking": {
+    "cases": 10,
+    "missed": {},
+    "words": 8178,
+    "words_sent": 8178,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "9d37910a2b1ed50420fb3ebb74173bc7aa18e5a977ed091ecf7965f57d14500e"
+   },
+   "shipping-company-flight-booking": {
+    "cases": 10,
+    "missed": {},
+    "words": 3207,
+    "words_sent": 3207,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "7702ac2be3e8b51fda9d34f7927a5d9a8f3a2ca2f0c58fd41c17701d315066f8"
+   },
+   "pharma-distributor-flight-booking-v1": {
+    "cases": 10,
+    "missed": {},
+    "words": 754,
+    "words_sent": 754,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "399ac8f9374f8ee8c83062bcd7e70b1e2061e5b06e02b37cff268b657c68c169"
+   },
+   "telecommunications-flight-booking-v1": {
+    "cases": 10,
+    "missed": {},
+    "words": 2043,
+    "words_sent": 2043,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "9890208ffbafbd39f04a2a290d4234552c54e4fd6523615e4c9b9ead422bc98a"
+   },
+   "marketing-flight-booking": {
+    "cases": 10,
+    "missed": {},
+    "words": 8849,
+    "words_sent": 8849,
+    "sent": "full",
+    "markers": 0,
+    "sha256": "82dbe9fd7f71dc5205f8ac9f8a5512b4a6bdb0a0358825abdbbc47ac354a67d1"
+   }
+  }
+ },
+ {
+  "mode": "bloom",
+  "cases": 100,
+  "cases_kept": 100,
+  "share_sent": 0.7960309848764293,
+  "share_sent_large": 0.7937381619206424,
+  "tasks": {
+   "alaska-aam60-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 10574,
+    "words_sent": 9332,
+    "sent": "compressed",
+    "markers": 27,
+    "sha256": "4a117561cae157092632e1c96603453f2d3836b099a50f7f0255480c9809ae27"
+   },
+   "ipa-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 10801,
+    "words_sent": 9142,
+    "sent": "compressed",
+    "markers": 31,
+    "sha256": "7d5408c30ad17307383953e9af5c21cde0e5fed02458f0e284d2e403eb14e326"
+   },
+   "blackbaud-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 9397,
+    "words_sent": 6840,
+    "sent": "compressed",
+    "markers": 40,
+    "sha256": "eae604945ccebf3dbaf0bb791186ba4f5c90db5b2c36d3f32038b3fe93d224f0"
+   },
+   "tamucc-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 7731,
+    "words_sent": 5681,
+    "sent": "compressed",
+    "markers": 29,
+    "sha256": "edbbb28dbfe6660949a8f085f28fcbd3da5a595b9e732acfe572f7948f9cb647"
+   },
+   "nebraska-flight-policy": {
+    "cases": 10,
+    "missed": {},
+    "words": 6241,
+    "words_sent": 4533,
+    "sent": "compressed",
+    "markers": 23,
+    "sha256": "1457c06e3e0ed0e8cfb9697b855e1c1801d6246f4d9f17a61b993103ae4b1db3"
+   },
+   "energy-corporate-flight-booking": {
+    "cases": 10,
+    "missed": {},
+    "words": 8178,
+    "words_sent": 6675,
+    "sent": "compressed",
+    "markers": 31,
+    "sha256": "e79b4369b7a7d152bc845c743f26b0b7cf6e628de45a6737b9897a4c87995b0f"
+   },
+   "shipping-company-flight-booking": {
+    "cases": 10,
+    "missed": {},
+    "words": 3207,
+    "words_sent": 2805,
+    "sent": "compressed",
+    "markers": 15,
+    "sha256": "a2d6afb808e7fd9712046db8a4e51f5b7ca67b5fd8e05198a120dbb06747cc32"
+   },
+   "pharma-distributor-flight-booking-v1": {
+    "cases": 10,
+    "missed": {},
+    "words": 754,
+    "words_sent": 574,
+    "sent": "compressed",
+    "markers": 3,
+    "sha256": "7a012332abcefd2d2e9d48bce9106bfe98296eeb86da8c5ef6efb3dae0e2f0bc"
+   },
+   "telecommunications-flight-booking-v1": {
+    "cases": 10,
+    "missed": {},
+    "words": 2043,
+    "words_sent": 1542,
+    "sent": "compressed",
+    "markers": 10,
+    "sha256": "1c373c98b94aed202b916178f2d08be5301e88ee92463a380fe5de66d54e2926"
+   },
+   "marketing-flight-booking": {
+    "cases": 10,
+    "missed": {},
+    "words": 8849,
+    "words_sent": 6827,
+    "sent": "compressed",
+    "markers": 38,
+    "sha256": "a855dc24c4322eb4762fbaf4487d4f96b668d211445583b564f4a3859d8dd296"
+   }
+  }
+ },
+ {
+  "mode": "air",
+  "cases": 100,
+  "cases_kept": 64,
+  "share_sent": 0.34229435632607896,
+  "share_sent_large": 0.33434783312557675,
+  "tasks": {
+   "alaska-aam60-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "002": [
+      "TIMES"
+     ],
+     "003": [
+      "HOME"
+     ],
+     "004": [
+      "APPROVAL_TIERS"
+     ],
+     "006": [
+      "TIMES"
+     ],
+     "009": [
+      "NONEMPLOYEE",
+      "APPROVAL_TIERS"
+     ]
+    },
+    "words": 10574,
+    "words_sent": 4690,
+    "sent": "compressed",
+    "markers": 26,
+    "sha256": "c2289b07c1be9f19608e50b1c2a327dc5e750eeb995ae5c7f88e79f2ec51706c"
+   },
+   "ipa-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "010": [
+      "SPONSOR"
+     ]
+    },
+    "words": 10801,
+    "words_sent": 4455,
+    "sent": "compressed",
+    "markers": 37,
+    "sha256": "663f5f151f07645d4c5931dc3ef3cf598d8df4924e40005e25e7021de271746d"
+   },
+   "blackbaud-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "005": [
+      "COUNTRIES"
+     ],
+     "006": [
+      "SPOUSE"
+     ]
+    },
+    "words": 9397,
+    "words_sent": 3437,
+    "sent": "compressed",
+    "markers": 28,
+    "sha256": "c73c46666ea87e60c82dba6cc571080fc134ecaba6daf31245ffb0d8f30767b0"
+   },
+   "tamucc-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "002": [
+      "AUSTIN"
+     ],
+     "005": [
+      "RECRUIT"
+     ],
+     "006": [
+      "AUSTIN"
+     ],
+     "008": [
+      "DC"
+     ],
+     "009": [
+      "GUEST"
+     ]
+    },
+    "words": 7731,
+    "words_sent": 2335,
+    "sent": "compressed",
+    "markers": 22,
+    "sha256": "5509c25af4876d3ff7cb4153bc150c92c49f4fe50d2bd5c3854a730f982e0351"
+   },
+   "nebraska-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "BLANKET"
+     ],
+     "002": [
+      "PRE_TRIP"
+     ],
+     "003": [
+      "ECONOMICAL"
+     ],
+     "004": [
+      "ECONOMICAL"
+     ],
+     "005": [
+      "SPOUSE"
+     ],
+     "006": [
+      "ECONOMICAL"
+     ],
+     "007": [
+      "INTL_DEF",
+      "INTL_VC",
+      "INTL_ADVICE"
+     ],
+     "008": [
+      "PRE_TRIP",
+      "FIN_APPROVER"
+     ],
+     "009": [
+      "INTL_DEF",
+      "NONCONTINENTAL"
+     ],
+     "010": [
+      "NON_UNIV"
+     ]
+    },
+    "words": 6241,
+    "words_sent": 1273,
+    "sent": "compressed",
+    "markers": 14,
+    "sha256": "213159567150568f7255d8ae7342b7337234c4dbe2ce4a3d39e3f225dd759ce4"
+   },
+   "energy-corporate-flight-booking": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "TWO_WEEKS"
+     ],
+     "003": [
+      "FOUR_WEEKS"
+     ],
+     "006": [
+      "TWO_WEEKS"
+     ],
+     "007": [
+      "FOUR_WEEKS"
+     ],
+     "008": [
+      "ACCOMPANIED_NONE"
+     ],
+     "009": [
+      "SUPERVISOR"
+     ],
+     "010": [
+      "DUPLICATE_HOUSING"
+     ]
+    },
+    "words": 8178,
+    "words_sent": 1122,
+    "sent": "compressed",
+    "markers": 14,
+    "sha256": "2be79801bdedb94ffdf63eb35bd26836ff101dbaaf529e89baf7a8ec3b5c8ab2"
+   },
+   "shipping-company-flight-booking": {
+    "cases": 10,
+    "missed": {},
+    "words": 3207,
+    "words_sent": 1119,
+    "sent": "compressed",
+    "markers": 10,
+    "sha256": "de878648ca2db7f94cf1d1d2e3a478bea103a248fc38dbbdca7f1463680ada78"
+   },
+   "pharma-distributor-flight-booking-v1": {
+    "cases": 10,
+    "missed": {},
+    "words": 754,
+    "words_sent": 420,
+    "sent": "compressed",
+    "markers": 2,
+    "sha256": "e5466ef68ffcd92eddacbc3b21b2394de1fdee833b66d415fc2f2347883626f0"
+   },
+   "telecommunications-flight-booking-v1": {
+    "cases": 10,
+    "missed": {
+     "009": [
+      "APPROVAL"
+     ]
+    },
+    "words": 2043,
+    "words_sent": 1007,
+    "sent": "compressed",
+    "markers": 7,
+    "sha256": "010a3e9b278be51a1ab316518e9db831cf8d0abe25ea990b26ce90921c11a3ea"
+   },
+   "marketing-flight-booking": {
+    "cases": 10,
+    "missed": {
+     "002": [
+      "HALF_DIVISION"
+     ],
+     "003": [
+      "HALF_REPORTS"
+     ],
+     "008": [
+      "RISK_5"
+     ],
+     "009": [
+      "RISK_5"
+     ],
+     "010": [
+      "MAX_20"
+     ]
+    },
+    "words": 8849,
+    "words_sent": 3341,
+    "sent": "compressed",
+    "markers": 28,
+    "sha256": "20e9fa11f15cc05b91a59bf1ce18e3b06c0590ef4c114e3374dd0071cee0d56d"
+   }
+  }
+ },
+ {
+  "mode": "none",
+  "cases": 100,
+  "cases_kept": 0,
+  "share_sent": 0.0,
+  "share_sent_large": 0.0,
+  "tasks": {
+   "alaska-aam60-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "FLY_AMERICA",
+      "FARE",
+      "NEED"
+     ],
+     "002": [
+      "TIMES",
+      "FARE"
+     ],
+     "003": [
+      "HOME",
+      "FARE"
+     ],
+     "004": [
+      "APPROVAL_TIERS"
+     ],
+     "005": [
+      "ECERT",
+      "FARE",
+      "NEED"
+     ],
+     "006": [
+      "TIMES",
+      "FARE"
+     ],
+     "007": [
+      "WEIGHT",
+      "FARE"
+     ],
+     "008": [
+      "FLY_AMERICA",
+      "FARE"
+     ],
+     "009": [
+      "NONEMPLOYEE",
+      "APPROVAL_TIERS",
+      "FARE"
+     ],
+     "010": [
+      "PLAN",
+      "REFUNDABLE",
+      "FARE"
+     ]
+    },
+    "words": 10574,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "ipa-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "APPROVAL"
+     ],
+     "002": [
+      "FARE"
+     ],
+     "003": [
+      "FLY_AMERICA",
+      "EU_OPEN_SKIES",
+      "FARE"
+     ],
+     "004": [
+      "UPGRADE_CFO",
+      "DOCTOR_NOTE",
+      "FARE"
+     ],
+     "005": [
+      "FARE"
+     ],
+     "006": [
+      "REST",
+      "FARE"
+     ],
+     "007": [
+      "UPGRADE_CFO",
+      "DOCTOR_NOTE",
+      "FARE"
+     ],
+     "008": [
+      "APPROVAL",
+      "FARE"
+     ],
+     "009": [
+      "FLY_AMERICA",
+      "EU_OPEN_SKIES",
+      "FARE"
+     ],
+     "010": [
+      "SPONSOR"
+     ]
+    },
+    "words": 10801,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "blackbaud-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "LOWEST",
+      "NONREFUNDABLE"
+     ],
+     "002": [
+      "ELT_TOGETHER",
+      "LOWEST",
+      "NONREFUNDABLE"
+     ],
+     "003": [
+      "DOMESTIC_COACH",
+      "LOWEST",
+      "NONREFUNDABLE"
+     ],
+     "004": [
+      "INTERNATIONAL_8H",
+      "LOWEST"
+     ],
+     "005": [
+      "COUNTRIES",
+      "LOWEST",
+      "NONREFUNDABLE"
+     ],
+     "006": [
+      "SPOUSE",
+      "LOWEST",
+      "NONREFUNDABLE"
+     ],
+     "007": [
+      "PERSONAL"
+     ],
+     "008": [
+      "INTERNATIONAL_8H",
+      "LOWEST"
+     ],
+     "009": [
+      "MEDICAL",
+      "LOWEST"
+     ],
+     "010": [
+      "NO_UPGRADEABLE",
+      "FREQUENT_FLIER",
+      "DOMESTIC_COACH",
+      "LOWEST"
+     ]
+    },
+    "words": 9397,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "tamucc-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "STMP",
+      "EFFICIENT"
+     ],
+     "002": [
+      "AUSTIN"
+     ],
+     "003": [
+      "FLY_AMERICA",
+      "LOWER_COST_NO_EXCEPTION",
+      "EFFICIENT"
+     ],
+     "004": [
+      "LOCAL_FUNDS",
+      "VP_BUSINESS",
+      "EFFICIENT"
+     ],
+     "005": [
+      "RECRUIT"
+     ],
+     "006": [
+      "AUSTIN",
+      "LOCAL_FUNDS",
+      "EFFICIENT"
+     ],
+     "007": [
+      "FLY_AMERICA",
+      "LOWER_COST_NO_EXCEPTION",
+      "EFFICIENT"
+     ],
+     "008": [
+      "DC",
+      "STMP",
+      "EFFICIENT"
+     ],
+     "009": [
+      "GUEST"
+     ],
+     "010": [
+      "STMP",
+      "EFFICIENT"
+     ]
+    },
+    "words": 7731,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "nebraska-flight-policy": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "BLANKET"
+     ],
+     "002": [
+      "PRE_TRIP"
+     ],
+     "003": [
+      "ECONOMICAL",
+      "COACH_RATE"
+     ],
+     "004": [
+      "SAME_DAY_COMPARE",
+      "ECONOMICAL",
+      "COACH_RATE"
+     ],
+     "005": [
+      "SPOUSE"
+     ],
+     "006": [
+      "ADA",
+      "ECONOMICAL",
+      "COACH_RATE"
+     ],
+     "007": [
+      "INTL_DEF",
+      "INTL_VC",
+      "INTL_ADVICE",
+      "COACH_RATE"
+     ],
+     "008": [
+      "PRE_TRIP",
+      "FIN_APPROVER"
+     ],
+     "009": [
+      "INTL_DEF",
+      "NONCONTINENTAL",
+      "COACH_RATE"
+     ],
+     "010": [
+      "NON_UNIV",
+      "APPLICANT",
+      "COACH_RATE"
+     ]
+    },
+    "words": 6241,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "energy-corporate-flight-booking": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "TWO_WEEKS",
+      "AIRFARE_TERMS"
+     ],
+     "002": [
+      "AIRFARE_TERMS"
+     ],
+     "003": [
+      "FOUR_WEEKS",
+      "AIRFARE_TERMS"
+     ],
+     "004": [
+      "TERM_91_365"
+     ],
+     "005": [
+      "AIRFARE_TERMS"
+     ],
+     "006": [
+      "MILES_400",
+      "TWO_WEEKS",
+      "AIRFARE_TERMS"
+     ],
+     "007": [
+      "FOUR_WEEKS"
+     ],
+     "008": [
+      "ACCOMPANIED_NONE"
+     ],
+     "009": [
+      "AIRFARE_TERMS",
+      "SUPERVISOR"
+     ],
+     "010": [
+      "DUPLICATE_HOUSING"
+     ]
+    },
+    "words": 8178,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "shipping-company-flight-booking": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "BUSINESS_6H"
+     ],
+     "002": [
+      "BUSINESS_6H",
+      "COMMERCIAL_ONLY"
+     ],
+     "003": [
+      "COACH_US",
+      "NO_FIRST"
+     ],
+     "004": [
+      "SCOPE"
+     ],
+     "005": [
+      "SCOPE",
+      "BUSINESS_6H"
+     ],
+     "006": [
+      "BUSINESS_6H"
+     ],
+     "007": [
+      "BUSINESS_6H"
+     ],
+     "008": [
+      "COMMERCIAL_ONLY",
+      "COACH_US"
+     ],
+     "009": [
+      "COMMERCIAL_ONLY",
+      "NO_FIRST"
+     ],
+     "010": [
+      "SCOPE",
+      "BUSINESS_6H"
+     ]
+    },
+    "words": 3207,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "pharma-distributor-flight-booking-v1": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "LOWEST_7DAY",
+      "WINDOW_90MIN"
+     ],
+     "002": [
+      "LOWEST_7DAY",
+      "WINDOW_90MIN"
+     ],
+     "003": [
+      "LOWEST_7DAY",
+      "WINDOW_90MIN"
+     ],
+     "005": [
+      "LOWEST_7DAY",
+      "WINDOW_90MIN"
+     ],
+     "006": [
+      "LOWEST_7DAY",
+      "WINDOW_90MIN"
+     ],
+     "007": [
+      "LOWEST_7DAY",
+      "WINDOW_90MIN"
+     ],
+     "008": [
+      "LOWEST_7DAY",
+      "WINDOW_90MIN"
+     ],
+     "009": [
+      "LOWEST_7DAY",
+      "WINDOW_90MIN"
+     ],
+     "010": [
+      "LOWEST_7DAY",
+      "WINDOW_90MIN"
+     ],
+     "004": [
+      "LOWEST_7DAY"
+     ]
+    },
+    "words": 754,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "telecommunications-flight-booking-v1": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "LOGICAL_COACH"
+     ],
+     "002": [
+      "LOGICAL_COACH"
+     ],
+     "003": [
+      "LOGICAL_COACH"
+     ],
+     "004": [
+      "LOGICAL_COACH"
+     ],
+     "010": [
+      "LOGICAL_COACH"
+     ],
+     "005": [
+      "BUSINESS_8H",
+      "LOGICAL_COACH"
+     ],
+     "006": [
+      "BUSINESS_8H",
+      "LOGICAL_COACH"
+     ],
+     "007": [
+      "BUSINESS_8H",
+      "LOGICAL_COACH"
+     ],
+     "008": [
+      "NO_FIRST",
+      "LOGICAL_COACH"
+     ],
+     "009": [
+      "APPROVAL"
+     ]
+    },
+    "words": 2043,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "marketing-flight-booking": {
+    "cases": 10,
+    "missed": {
+     "001": [
+      "NO_WEB_FARES",
+      "NO_UPGRADED",
+      "WINDOW_2H"
+     ],
+     "002": [
+      "HALF_DIVISION"
+     ],
+     "003": [
+      "HALF_REPORTS",
+      "WINDOW_2H"
+     ],
+     "004": [
+      "COACH_REGIONS",
+      "NO_WEB_FARES",
+      "WINDOW_2H"
+     ],
+     "005": [
+      "BUSINESS_INTERCONT",
+      "NO_WEB_FARES",
+      "WINDOW_2H"
+     ],
+     "006": [
+      "BUSINESS_AK_HI",
+      "TWO_CLASS",
+      "WINDOW_2H"
+     ],
+     "007": [
+      "CLASS_EXCEPTION",
+      "WINDOW_2H"
+     ],
+     "008": [
+      "RISK_5"
+     ],
+     "009": [
+      "RISK_5",
+      "NO_WEB_FARES",
+      "WINDOW_2H"
+     ],
+     "010": [
+      "MAX_20"
+     ]
+    },
+    "words": 8849,
+    "words_sent": 0,
+    "sent": "none",
+    "markers": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ }
+]
