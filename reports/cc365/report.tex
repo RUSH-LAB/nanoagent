@@ -16,8 +16,6 @@
 \newcommand{\cmp}[3]{\csname Cmp#1#2#3\endcsname}
 \newcommand{\rep}[3]{\csname Rep#1#2#3\endcsname}
 \newcommand{\hm}[3]{\csname #1#2#3\endcsname}
-% Marks text cl330 still has to write.
-\newcommand{\cltodo}[1]{\textcolor{red}{[cl330: #1]}}
 
 \title{A Bloom-Filter Memory of Already-Run Commands for Coding Agents:\\ A Negative Result on the Student Benchmark}
 \author{Chia-Chun Chang (cc365) \and Che An Lin (cl330)}
@@ -65,7 +63,7 @@ The verifiers and cases were drafted by Claude (Anthropic) in a chat session dir
 
 cc365's human review after the runs found two flaws, which we left as they are because Task 0 had already started and the cases may not change after that. In bloom-memory-auditor case 010, the prompt says the snapshot was taken just before midnight, but the log runs past midnight and the filter already holds most of the later actions, including the two keys tried after midnight that the expected answer counts as false negatives. The skill's rules still fix a single answer (\texttt{Corrupted: yes}), and none of the case's 20 runs failed on this point: the two runs that answered \texttt{no} missed the false negatives altogether. In browsing-retry-auditor case 007, a URL carries a parameter with no value (\texttt{pet\_safe}); the skill says to keep parameters exactly as written but also writes them as \texttt{name=value}, so \texttt{pet\_safe=} is a plausible reading. Three runs on gpt-oss-120b answered \texttt{pet\_safe=} and were marked wrong (one by dsh in Task 0, two by pi-already-tried in the comparison); no run on the default model did. Neither flaw changes a conclusion: the memory did not fire in any run of these two tasks, and the two affected comparison runs count against our variant.
 
-cl330's cases, prompts, file generators and verifiers were also drafted by Claude (Anthropic), in chat sessions directed by cl330, and cl330 reviewed all 25 prompts and expected answers by hand after the runs. \cltodo{say what your review found, or that it found no flaw.}
+cl330's cases, prompts, file generators and verifiers were also drafted by Claude (Anthropic), in chat sessions directed by cl330, and cl330 reviewed all 25 prompts and expected answers by hand after the runs. This review found no flaw in the 25 cases.
 
 \section*{3. Your Idea and Hypothesis}
 Our course project studies an ``already-tried'' memory: a Bloom filter of the actions an agent has taken in a given state, so that the agent can notice a repeat before paying for it. A pilot on the course's earlier NanoAgent harness and our own browsing tasks found repeats within one run rare, and the notes that flagged them added tokens; the new benchmark lets us test the idea on a different harness and on tasks written by others. Here the actions are shell commands. \textbf{Hypothesis:} a coding agent sometimes reruns a command whose output it already has, on a workspace that has not changed since (re-reading a file, re-listing a folder, re-showing a page). If the harness remembers every (command, workspace state) pair it has run and answers a repeat with a one-line note instead of the full output, the agent reads fewer input tokens and finishes sooner, with the same accuracy.
