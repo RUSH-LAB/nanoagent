@@ -1,0 +1,8 @@
+{
+  "prompt": "A free-tier user complained that they got rate limited during a short burst yesterday. I exported the policy config and their ten gateway requests. Could you replay the token bucket, write decisions.csv, and give me the summary counts?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "policies.json": "use-cases/files/001/policies.json",
+    "requests.jsonl": "use-cases/files/001/requests.jsonl"
+  }
+}

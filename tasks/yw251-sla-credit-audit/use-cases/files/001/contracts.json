@@ -1,0 +1,64 @@
+{
+  "services": {
+    "api-gateway": {
+      "monthly_fee_usd": "12000.00",
+      "excluded_causes": [
+        "customer_misconfig"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    },
+    "auth-service": {
+      "monthly_fee_usd": "8500.00",
+      "excluded_causes": [
+        "customer_misconfig"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    },
+    "object-store": {
+      "monthly_fee_usd": "6000.00",
+      "excluded_causes": [
+        "customer_misconfig"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    }
+  }
+}

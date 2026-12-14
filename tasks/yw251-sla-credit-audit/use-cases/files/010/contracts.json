@@ -1,0 +1,121 @@
+{
+  "services": {
+    "auth-idp": {
+      "monthly_fee_usd": "12500.00",
+      "excluded_causes": [
+        "client_misconfig"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    },
+    "billing-engine": {
+      "monthly_fee_usd": "19750.50",
+      "excluded_causes": [
+        "client_misconfig",
+        "bank_holiday"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    },
+    "cdn-media": {
+      "monthly_fee_usd": "8333.50",
+      "excluded_causes": [
+        "origin_5xx"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 15
+        },
+        {
+          "below_uptime_pct": "99.50",
+          "credit_pct": 30
+        }
+      ]
+    },
+    "core-api": {
+      "monthly_fee_usd": "42000.00",
+      "excluded_causes": [
+        "client_misconfig"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    },
+    "notify-sms": {
+      "monthly_fee_usd": "5400.00",
+      "excluded_causes": [
+        "carrier_block"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    },
+    "warehouse-etl": {
+      "monthly_fee_usd": "16000.00",
+      "excluded_causes": [
+        "schema_change"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    }
+  }
+}

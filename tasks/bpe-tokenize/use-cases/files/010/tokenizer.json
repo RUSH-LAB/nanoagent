@@ -1,0 +1,269 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "post_processor": null,
+  "decoder": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": "<unk>",
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<unk>": 0,
+      "a": 1,
+      "c": 2,
+      "d": 3,
+      "e": 4,
+      "g": 5,
+      "h": 6,
+      "i": 7,
+      "k": 8,
+      "l": 9,
+      "n": 10,
+      "o": 11,
+      "p": 12,
+      "r": 13,
+      "s": 14,
+      "t": 15,
+      "u": 16,
+      "v": 17,
+      "-": 18,
+      "▁": 19,
+      "in": 20,
+      "ing": 21,
+      "ed": 22,
+      "es": 23,
+      "er": 24,
+      "ch": 25,
+      "sh": 26,
+      "st": 27,
+      "tr": 28,
+      "ac": 29,
+      "ach": 30,
+      "cach": 31,
+      "caching": 32,
+      "▁caching": 33,
+      "ha": 34,
+      "hash": 35,
+      "hashed": 36,
+      "▁hashed": 37,
+      "sk": 38,
+      "ske": 39,
+      "sket": 40,
+      "sketch": 41,
+      "sketches": 42,
+      "▁sketches": 43,
+      "sp": 44,
+      "spe": 45,
+      "speed": 46,
+      "speeds": 47,
+      "▁speeds": 48,
+      "re": 49,
+      "retr": 50,
+      "retri": 51,
+      "retrie": 52,
+      "retriev": 53,
+      "retrieva": 54,
+      "retrieval": 55,
+      "▁retrieval": 56,
+      "cl": 57,
+      "clu": 58,
+      "clust": 59,
+      "cluster": 60,
+      "clusters": 61,
+      "▁clusters": 62
+    },
+    "merges": [
+      [
+        "i",
+        "n"
+      ],
+      [
+        "in",
+        "g"
+      ],
+      [
+        "e",
+        "d"
+      ],
+      [
+        "e",
+        "s"
+      ],
+      [
+        "e",
+        "r"
+      ],
+      [
+        "c",
+        "h"
+      ],
+      [
+        "s",
+        "h"
+      ],
+      [
+        "s",
+        "t"
+      ],
+      [
+        "t",
+        "r"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "ac",
+        "h"
+      ],
+      [
+        "c",
+        "ach"
+      ],
+      [
+        "cach",
+        "ing"
+      ],
+      [
+        "▁",
+        "caching"
+      ],
+      [
+        "h",
+        "a"
+      ],
+      [
+        "ha",
+        "sh"
+      ],
+      [
+        "hash",
+        "ed"
+      ],
+      [
+        "▁",
+        "hashed"
+      ],
+      [
+        "s",
+        "k"
+      ],
+      [
+        "sk",
+        "e"
+      ],
+      [
+        "ske",
+        "t"
+      ],
+      [
+        "sket",
+        "ch"
+      ],
+      [
+        "sketch",
+        "es"
+      ],
+      [
+        "▁",
+        "sketches"
+      ],
+      [
+        "s",
+        "p"
+      ],
+      [
+        "sp",
+        "e"
+      ],
+      [
+        "spe",
+        "ed"
+      ],
+      [
+        "speed",
+        "s"
+      ],
+      [
+        "▁",
+        "speeds"
+      ],
+      [
+        "r",
+        "e"
+      ],
+      [
+        "re",
+        "tr"
+      ],
+      [
+        "retr",
+        "i"
+      ],
+      [
+        "retri",
+        "e"
+      ],
+      [
+        "retrie",
+        "v"
+      ],
+      [
+        "retriev",
+        "a"
+      ],
+      [
+        "retrieva",
+        "l"
+      ],
+      [
+        "▁",
+        "retrieval"
+      ],
+      [
+        "c",
+        "l"
+      ],
+      [
+        "cl",
+        "u"
+      ],
+      [
+        "clu",
+        "st"
+      ],
+      [
+        "clust",
+        "er"
+      ],
+      [
+        "cluster",
+        "s"
+      ],
+      [
+        "▁",
+        "clusters"
+      ]
+    ]
+  }
+}

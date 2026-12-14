@@ -1,0 +1,8 @@
+{
+  "prompt": "We had two messy overnight incidents that crossed the start and end of January 2026. Please calculate our January 2026 SLA downtime and credits from the attached files, making sure only the January portion counts.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "contracts.json": "use-cases/files/003/contracts.json",
+    "incidents.csv": "use-cases/files/003/incidents.csv"
+  }
+}

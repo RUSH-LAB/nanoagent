@@ -1,0 +1,8 @@
+{
+  "prompt": "A few requests slipped through with tiny non-zero temperatures or ad-hoc prompt ids even though some returned text that looks just like our probes. Audit the attached log and write out audit.csv.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "references.json": "use-cases/files/008/references.json",
+    "api_log.jsonl": "use-cases/files/008/api_log.jsonl"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I am debugging a bug in our non-overlapping pair-merge loop on repeated s runs. Could you manually run \"assessing ssssss sassiness assess\" through the attached tokenizer and list every token with its id?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "tokenizer.json": "use-cases/files/007/tokenizer.json"
+  }
+}

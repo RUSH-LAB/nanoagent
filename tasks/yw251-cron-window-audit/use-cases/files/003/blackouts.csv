@@ -1,0 +1,4 @@
+window_id,start_utc,end_utc,reason
+jun-w1,2026-06-08T03:00:00Z,2026-06-08T04:00:00Z,patch_monday
+jun-w2,2026-06-10T03:15:00Z,2026-06-10T03:45:00Z,midweek_restart
+jun-w3,2026-06-17T14:30:00Z,2026-06-17T15:00:00Z,wednesday_freeze

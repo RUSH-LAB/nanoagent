@@ -1,0 +1,45 @@
+{
+  "services": {
+    "payments-api": {
+      "monthly_fee_usd": "14000.00",
+      "excluded_causes": [
+        "customer_misconfig",
+        "client_cert_expired"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    },
+    "webhook-relay": {
+      "monthly_fee_usd": "5000.00",
+      "excluded_causes": [
+        "customer_misconfig"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    }
+  }
+}

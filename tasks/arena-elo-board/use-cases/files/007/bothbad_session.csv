@@ -1,0 +1,11 @@
+battle_id,timestamp,model_a,model_b,winner,voter
+m701,2025-05-08 09:01:10,o3-mini,deepseek-r1,model_a,u11
+m702,2025-05-08 09:04:22,deepseek-r1,claude-3-7-sonnet,tie (bothbad),u12
+m703,2025-05-08 09:07:45,o3-mini,claude-3-7-sonnet,tie (bothbad),u13
+m704,2025-05-08 09:11:03,claude-3-7-sonnet,gemini-2.5-pro,model_b,u14
+m705,2025-05-08 09:15:18,o3-mini,gemini-2.5-pro,tie,u11
+m706,2025-05-08 09:18:50,deepseek-r1,gemini-2.5-pro,both_bad,u15
+m707,2025-05-08 09:22:14,gemini-2.5-pro,deepseek-r1,model_a,u16
+m708,2025-05-08 09:26:40,o3-mini,deepseek-r1,tie (bothbad),u12
+m709,2025-05-08 09:30:05,claude-3-7-sonnet,o3-mini,model_a,u17
+m710,2025-05-08 09:35:19,gemini-2.5-pro,claude-3-7-sonnet,tie (bothbad),u14

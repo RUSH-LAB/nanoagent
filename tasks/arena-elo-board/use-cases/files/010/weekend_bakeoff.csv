@@ -1,0 +1,25 @@
+battle_id,timestamp,model_a,model_b,winner,voter
+bk-12,2025-08-16 18:12:00,claude-4-sonnet,gpt-4.1,model_a,r14
+bk-01,2025-08-16 17:01:00,gpt-4.1,gemini-2.5-flash,model_a,r01
+bk-02,2025-08-16 17:05:00,claude-4-sonnet,deepseek-v3.1,model_a,r02
+bk-03,2025-08-16 17:10:00,qwen3-235b,llama-4-maverick,model_b,r03
+bk-04,2025-08-16 17:16:00,gemini-2.5-flash,deepseek-v3.1,tie (bothbad),r04
+bk-05,2025-08-16 17:22:00,sandbox-test-model,gpt-4.1,cancelled,r05
+bk-06,2025-08-16 17:28:00,gpt-4.1,qwen3-235b,model_b,r06
+bk-07,2025-08-16 17:35:00,claude-4-sonnet,llama-4-maverick,model_a,r07
+bk-08,2025-08-16 17:41:00,deepseek-v3.1,qwen3-235b,model_b,r08
+bk-09,2025-08-16 17:48:00,gemini-2.5-flash,gemini-2.5-flash,model_a,r09
+bk-10,2025-08-16 17:54:00,llama-4-maverick,gpt-4.1,tie,r10
+bk-11,2025-08-16 18:03:00,qwen3-235b,claude-4-sonnet,model_b,r11
+bk-05,2025-08-16 18:08:00,sandbox-test-model,gpt-4.1,model_a,r05
+bk-13,2025-08-16 18:19:00,deepseek-v3.1,llama-4-maverick,model_a,r12
+bk-14,2025-08-16 18:24:00,gemini-2.5-flash,qwen3-235b,model_b,r13
+bk-15,2025-08-16 18:31:00,claude-4-sonnet,gemini-2.5-flash,tie (bothbad),r15
+bk-16,2025-08-16 18:37:00,gpt-4.1,deepseek-v3.1,model_a,r16
+bk-17,2025-08-16 18:42:00,llama-4-maverick,gemini-2.5-flash,model_a,r17
+bk-18,2025-08-16 18:49:00,qwen3-235b,gpt-4.1,,r18
+bk-19,2025-08-16 18:55:00,deepseek-v3.1,claude-4-sonnet,model_b,r19
+bk-11,2025-08-16 19:01:00,qwen3-235b,claude-4-sonnet,model_a,r11
+bk-20,2025-08-16 19:07:00,llama-4-maverick,qwen3-235b,tie,r20
+bk-21,2025-08-16 19:14:00,gemini-2.5-flash,gpt-4.1,model_a,r21
+bk-22,2025-08-16 19:20:00,claude-4-sonnet,deepseek-v3.1,model_a,r22

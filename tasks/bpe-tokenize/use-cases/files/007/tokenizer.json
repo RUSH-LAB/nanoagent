@@ -1,0 +1,122 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "post_processor": null,
+  "decoder": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": "<unk>",
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<unk>": 0,
+      "a": 1,
+      "e": 2,
+      "g": 3,
+      "i": 4,
+      "n": 5,
+      "s": 6,
+      "▁": 7,
+      "ss": 8,
+      "ass": 9,
+      "in": 10,
+      "ing": 11,
+      "ess": 12,
+      "▁ass": 13,
+      "sse": 14,
+      "ssi": 15,
+      "▁assess": 16,
+      "▁assessing": 17,
+      "ssss": 18,
+      "▁s": 19,
+      "▁sa": 20,
+      "▁sass": 21,
+      "▁sassin": 22,
+      "▁sassiness": 23
+    },
+    "merges": [
+      [
+        "s",
+        "s"
+      ],
+      [
+        "a",
+        "ss"
+      ],
+      [
+        "i",
+        "n"
+      ],
+      [
+        "in",
+        "g"
+      ],
+      [
+        "e",
+        "ss"
+      ],
+      [
+        "▁",
+        "ass"
+      ],
+      [
+        "ss",
+        "e"
+      ],
+      [
+        "ss",
+        "i"
+      ],
+      [
+        "▁ass",
+        "ess"
+      ],
+      [
+        "▁assess",
+        "ing"
+      ],
+      [
+        "ss",
+        "ss"
+      ],
+      [
+        "▁",
+        "s"
+      ],
+      [
+        "▁s",
+        "a"
+      ],
+      [
+        "▁sa",
+        "ss"
+      ],
+      [
+        "▁sass",
+        "in"
+      ],
+      [
+        "▁sassin",
+        "ess"
+      ]
+    ]
+  }
+}

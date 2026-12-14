@@ -1,0 +1,61 @@
+{
+  "models": [
+    "claude-3-5-haiku",
+    "deepseek-v3",
+    "gemma-2-27b-it",
+    "llama-3.3-70b-instruct",
+    "qwen2.5-72b-instruct"
+  ],
+  "probes": {
+    "p1": {
+      "prompt": "What is the chemical symbol for gold?",
+      "reference_outputs": {
+        "claude-3-5-haiku": "Au",
+        "deepseek-v3": "Au",
+        "gemma-2-27b-it": "Au.",
+        "llama-3.3-70b-instruct": "The chemical symbol for gold is Au.",
+        "qwen2.5-72b-instruct": "Au"
+      }
+    },
+    "p2": {
+      "prompt": "Name the smallest prime number.",
+      "reference_outputs": {
+        "claude-3-5-haiku": "2",
+        "deepseek-v3": "2.",
+        "gemma-2-27b-it": "The smallest prime number is 2.",
+        "llama-3.3-70b-instruct": "2",
+        "qwen2.5-72b-instruct": "2."
+      }
+    },
+    "p3": {
+      "prompt": "What planet is known as the Red Planet?",
+      "reference_outputs": {
+        "claude-3-5-haiku": "Mars.",
+        "deepseek-v3": "Mars",
+        "gemma-2-27b-it": "Mars",
+        "llama-3.3-70b-instruct": "Mars is known as the Red Planet.",
+        "qwen2.5-72b-instruct": "Mars."
+      }
+    },
+    "p4": {
+      "prompt": "Compute 19 * 21.",
+      "reference_outputs": {
+        "claude-3-5-haiku": "399",
+        "deepseek-v3": "399",
+        "gemma-2-27b-it": "19 * 21 = 399",
+        "llama-3.3-70b-instruct": "399.",
+        "qwen2.5-72b-instruct": "The answer is 399."
+      }
+    },
+    "p5": {
+      "prompt": "Spell 'accommodate' backwards.",
+      "reference_outputs": {
+        "claude-3-5-haiku": "etadommocca",
+        "deepseek-v3": "etadommocca.",
+        "gemma-2-27b-it": "etadommocca",
+        "llama-3.3-70b-instruct": "ETADOMMOCCA",
+        "qwen2.5-72b-instruct": "etadommocca "
+      }
+    }
+  }
+}

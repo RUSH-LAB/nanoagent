@@ -1,0 +1,8 @@
+{
+  "prompt": "Browser CORS preflights and Kubernetes health probes are mixed into our gateway access log. Can you replay the attached log, making sure exempt calls don't consume tokens, and write decisions.csv?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "policies.json": "use-cases/files/006/policies.json",
+    "requests.jsonl": "use-cases/files/006/requests.jsonl"
+  }
+}

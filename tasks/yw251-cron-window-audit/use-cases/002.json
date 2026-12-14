@@ -1,0 +1,8 @@
+{
+  "prompt": "Before Tuesday's storage migration freeze, I want to be sure none of our early-morning jobs spill into the blackout window between midnight UTC on May 4, 2026 and midnight UTC on May 7, 2026. Jobs that finish right as the freeze starts should be fine. Files attached.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "jobs.json": "use-cases/files/002/jobs.json",
+    "blackouts.csv": "use-cases/files/002/blackouts.csv"
+  }
+}

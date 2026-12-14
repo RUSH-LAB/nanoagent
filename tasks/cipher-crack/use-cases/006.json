@@ -1,0 +1,4 @@
+{
+  "prompt": "We are playing an airport-themed escape room and the boarding pass has a Caesar-shifted line printed across the bottom: SYVTUG 408 QRCNEGF TNGR O-12 NG 07:45 FUNEC. Could you decode it and give me the key letter?",
+  "verifier": "verifiers/verifier_006.py"
+}

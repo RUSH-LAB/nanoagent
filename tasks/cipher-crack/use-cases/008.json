@@ -1,0 +1,4 @@
+{
+  "prompt": "Found a sticky note in a mystery board game box with a shift cipher scribbled on it: UFE'K FGVE SFO 7 LEKZC WIZURP'J RLUZK ZJ UFEV!. What key enciphered it and what does it say?",
+  "verifier": "verifiers/verifier_008.py"
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Before we ship a preprocessing patch for hyphenated ML terms, can you tokenize \"pre-trained   Pre-trained fine-tuning tuned\" with the attached tokenizer file and return every token and id?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "tokenizer.json": "use-cases/files/009/tokenizer.json"
+  }
+}

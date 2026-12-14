@@ -1,0 +1,8 @@
+{
+  "prompt": "April 2026 billing just closed and finance wants to know if our cloud vendor owes us any SLA credits. I attached our contract terms and the UTC incident log for the month. Can you work out each service's downtime, uptime, and credit owed?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "contracts.json": "use-cases/files/001/contracts.json",
+    "incidents.csv": "use-cases/files/001/incidents.csv"
+  }
+}

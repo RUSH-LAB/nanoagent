@@ -1,0 +1,8 @@
+{
+  "prompt": "We rescheduled our nightly batch jobs to avoid the early September freeze windows. Could you verify from midnight UTC on September 1, 2026 to midnight UTC on September 5, 2026 whether any non-exempt job still overlaps a blackout?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "jobs.json": "use-cases/files/006/jobs.json",
+    "blackouts.csv": "use-cases/files/006/blackouts.csv"
+  }
+}

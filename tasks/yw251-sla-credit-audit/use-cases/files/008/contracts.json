@@ -1,0 +1,36 @@
+{
+  "services": {
+    "enrichment-api": {
+      "monthly_fee_usd": "333.50",
+      "excluded_causes": [
+        "rate_limit"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 15
+        },
+        {
+          "below_uptime_pct": "99.50",
+          "credit_pct": 35
+        }
+      ]
+    },
+    "geocoder-api": {
+      "monthly_fee_usd": "417.50",
+      "excluded_causes": [
+        "rate_limit"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 15
+        },
+        {
+          "below_uptime_pct": "99.50",
+          "credit_pct": 35
+        }
+      ]
+    }
+  }
+}

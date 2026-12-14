@@ -1,0 +1,8 @@
+{
+  "prompt": "Two overlapping regional freezes are on the calendar between midnight UTC on October 12, 2026 and midnight UTC on October 15, 2026, and we have a long warehouse job plus two jobs that kick off at the exact same minute. Please audit the attached files.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "jobs.json": "use-cases/files/007/jobs.json",
+    "blackouts.csv": "use-cases/files/007/blackouts.csv"
+  }
+}

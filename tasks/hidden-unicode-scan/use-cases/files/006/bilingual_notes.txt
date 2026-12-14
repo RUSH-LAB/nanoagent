@@ -1,0 +1,5 @@
+Internationalization Notes — Q3 Review
+Russian office: Привет из Москвы (команда разработки).
+Greek office: Αθήνα και Θεσσαλονίκη — α, β, γ parameters.
+French & German: café, résumé, naïve, “smart quotes” and non breaking space.
+Chinese & math: 中文测试 with bold vector 𝐀𝐁𝐂 and rocket 🚀 ready.

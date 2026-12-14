@@ -1,0 +1,4 @@
+{
+  "prompt": "Our campus puzzle hunt bot sent out this Caesar cipher line for round five: CHECK LOCKER 19, SPARE KEY IS INSIDE. Everyone expected it to be scrambled, so what key letter did it actually use and what is the message?",
+  "verifier": "verifiers/verifier_007.py"
+}
