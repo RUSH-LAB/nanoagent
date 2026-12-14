@@ -1,7 +1,0 @@
-{
-  "prompt": "Forwarding this from my TA: \"For the red-black part of the assignment, run tree-log.txt starting from an empty tree and post your final tree, with every node's color, and your total rotation count on the forum so everyone can compare before Friday.\" I'd like to know the right result before I post mine.",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "tree-log.txt": "use-cases/files/005/tree-log.txt"
-  }
-}

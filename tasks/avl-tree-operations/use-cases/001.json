@@ -1,7 +1,0 @@
-{
-  "prompt": "For our AVL tree project we have to support undo, and the instructors gave us ops.txt as a test input but no expected output. My partner's code and mine end up with different trees on it. What should the final tree be, and how many rotations should it take in total?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {
-    "ops.txt": "use-cases/files/001/ops.txt"
-  }
-}
