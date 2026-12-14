@@ -527,6 +527,11 @@ class Agent:
                 )
                 call_log.extend(log_rows)
                 transcript.extend(tool_msgs)
+                # All calls in this step returned a final answer: stop without another model call.
+                finals = [getattr(row["output"], "final", None) for row in log_rows]
+                if finals and all(final is not None and not row["is_error"] for final, row in zip(finals, log_rows)):
+                    finish_step()
+                    return _emit(on_step, result(step + 1, StopReason.ANSWER, "\n\n".join(finals)))
                 # Compaction (compact=True) runs at the END of the step, once the assistant turn
                 # and ALL its tool results are in: summarizing mid-step could split a tool call
                 # from its results, which the chat API rejects. Its summarization turn is real

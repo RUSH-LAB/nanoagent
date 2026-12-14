@@ -84,7 +84,10 @@ def task_decider(model: DecisionModel, limits: AgentConfig) -> Callable[[str], D
 class TaskTool(Tool):
     """One of the plugin's tasks as the chat agent's tool. Its result is the task's output and
     verdict as JSON; an agent or decide task's model calls count in the chat's cost. While it runs
-    it reports how the task is going (:meth:`report`)."""
+    it reports how the task is going (:meth:`report`).
+
+    With ``finish_on_verified``, a valid verdict ends the chat (ToolText.final); a failed result
+    still goes back to the model."""
 
     def __init__(
         self,
@@ -95,6 +98,7 @@ class TaskTool(Tool):
         make_decider: Callable[[str], Decider],
         timeout: float,
         reasoning: bool,
+        finish_on_verified: bool = False,
     ) -> None:
         self.NAME = task.id
         self.PARAMETERS = task.input
@@ -106,6 +110,7 @@ class TaskTool(Tool):
         self._make_decider = make_decider
         self._timeout = timeout
         self._reasoning = reasoning
+        self._finish_on_verified = finish_on_verified
 
     @property
     def description(self) -> str:
@@ -129,7 +134,14 @@ class TaskTool(Tool):
             if profile is None
             else tuple(dataclasses.replace(call, kind="tool") for step in profile.steps for call in (*step.model_calls, *step.failed_model_calls))
         )
-        return ToolText(json.dumps({"output": outcome.output, "verdict": outcome.verdict.to_dict()}), model_calls=model_calls)
+        final = None
+        if self._finish_on_verified and outcome.verdict.valid:
+            final = verified_answer(self._task, outcome.verdict.message)
+        return ToolText(
+            json.dumps({"output": outcome.output, "verdict": outcome.verdict.to_dict()}),
+            model_calls=model_calls,
+            final=final,
+        )
 
     def report(self, kind: str, data: dict[str, Any]) -> None:
         """Pass on a task event for the page to show while the task runs: its reference tool
@@ -213,6 +225,11 @@ class GraphRunner:
         return result
 
 
+def verified_answer(task: TaskDefinition, message: str) -> str:
+    """Answer used when finish_on_verified ends the chat."""
+    return f"Ran {task.id}: {task.description[:1].lower()}{task.description[1:]}. The result passed its check ({message})."
+
+
 def plugin_prompt(manifest: PluginManifest) -> str:
     """What the agent is told about the plugin it operates through its tasks."""
     return (
@@ -258,6 +275,7 @@ def plugin_profile(
                 task_decider(model, limits),
                 cfg.request_timeout,
                 cfg.include_reasoning,
+                cfg.finish_on_verified,
             )
             for task in manifest.tasks
         ]
