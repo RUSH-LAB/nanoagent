@@ -1,0 +1,7 @@
+{
+  "prompt": "I laid out my 11x11 grid in Google Sheets and downloaded it as a CSV, it's attached. Cells with an x are black squares, the empty ones are white. What are the across and down clue numbers and the length of each answer?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "Crossword grid - Sheet1.csv": "use-cases/files/010/Crossword grid - Sheet1.csv"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Fun idea for a puzzle: a 9x9 where the black squares run along both diagonals, corner to corner, so they make a big X, and every other square is white. If I build that, what are the clue numbers across and down, and how long is each answer?",
+  "verifier": "verifiers/verifier_009.py"
+}

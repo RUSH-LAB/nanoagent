@@ -1,0 +1,7 @@
+{
+  "prompt": "My daughter drew a crossword for her second grade class and I typed her grid into the attached file, hash marks for her black squares. She wants to write the clues tonight. Can you tell us how the across and down clues should be numbered and how many letters each answer has? Please don't change her grid, it's hers.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "crossword_for_class.txt": "use-cases/files/008/crossword_for_class.txt"
+  }
+}
