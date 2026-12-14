@@ -52,6 +52,10 @@ class WebConfig(AgentDefinitionConfig):
     # The largest file a caller may save into its workspace.
     max_file_bytes: int = MISSING
     max_output_chars: int = MISSING
+    # Stop the plugin chat once a task result passes its verifier. Off by default.
+    finish_on_verified: bool = False
+    # Reuse one plugin process per (plugin, workspace) for tool tasks. Off by default.
+    reuse_plugin_sessions: bool = False
     heartbeat_seconds: float = MISSING
     include_reasoning: bool = MISSING
     # Whether a run may name its own model (any in the PI catalog its credentials reach) and set

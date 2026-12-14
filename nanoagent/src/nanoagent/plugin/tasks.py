@@ -31,7 +31,8 @@ from nanoagent.core.tool import Tool
 from nanoagent.plugin.dataflow import Answers, Decider, Question, answer_schema, check, fill, values
 from nanoagent.plugin.manifest import SUBMIT, PluginManifest, TaskDefinition
 from nanoagent.plugin.provenance import PARTS, LoopRecorder, NodeType, Provenance
-from nanoagent.plugin.runtime import PluginSession, call_tool_async, plugin_tools
+from nanoagent.plugin.pool import active_pool
+from nanoagent.plugin.runtime import PluginSession, _check_input, call_tool_async, plugin_tools
 from nanoagent.plugin.verifier import Verification, verify_task
 from nanoagent.profiler import Profiler
 
@@ -216,7 +217,13 @@ async def _run(
     match task.runner:
         case "tool":
             [tool] = task.tools
-            output = await call_tool_async(manifest, tool, arguments, workspace=workspace, timeout=timeout)
+            pool = active_pool()
+            if pool is None:
+                output = await call_tool_async(manifest, tool, arguments, workspace=workspace, timeout=timeout)
+            else:
+                # same input check as call_tool_async, then call the pooled process
+                _check_input(manifest, tool, arguments)
+                output = await pool.invoke(manifest, tool, arguments, workspace=workspace, timeout=timeout)
             graph.ran("calls[0]", NodeType.TOOL, tool, "input", ("output", NodeType.TASK_OUTPUT, PARTS[NodeType.TASK_OUTPUT].label, output))
             on_event("task.result", {"response": output})
             verdict = await _verdict(manifest, task, arguments, output, None, workspace, on_event, graph, "output")

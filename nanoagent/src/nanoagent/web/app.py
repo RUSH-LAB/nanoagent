@@ -795,10 +795,18 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(_app: Any) -> AsyncIterator[None]:
+        # plugin process pool for tool tasks (reuse_plugin_sessions)
+        from nanoagent.plugin.pool import SessionPool, use_pool
+
+        pool = SessionPool() if cfg.reuse_plugin_sessions else None
+        use_pool(pool)
         try:
             yield
         finally:
             await run_host.aclose()
+            if pool is not None:
+                use_pool(None)
+                await pool.aclose()
             if owned_model is not None:
                 await owned_model.aclose()
             for model in retired:

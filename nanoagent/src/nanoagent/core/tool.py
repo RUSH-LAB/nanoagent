@@ -52,15 +52,26 @@ class ToolText(str):
     e.g. an agent the tool ran, failed attempts included) go into the step's profile, nested in
     the tool's span: their time is model time, not tool time, and they count in the run's usage
     and cost.
+
+    ``final``: if every call in a step sets it, the run ends with these answers (see Agent.run).
     """
 
     images: list[dict[str, str]]
     model_calls: tuple[Any, ...]
+    final: str | None
 
-    def __new__(cls, text: str, *, images: list[dict[str, str]] = (), model_calls: tuple[Any, ...] = ()) -> ToolText:
+    def __new__(
+        cls,
+        text: str,
+        *,
+        images: list[dict[str, str]] = (),
+        model_calls: tuple[Any, ...] = (),
+        final: str | None = None,
+    ) -> ToolText:
         value = super().__new__(cls, text)
         value.images = list(images)
         value.model_calls = tuple(model_calls)
+        value.final = final
         return value
 
 class Tool:
