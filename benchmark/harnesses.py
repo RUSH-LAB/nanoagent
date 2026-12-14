@@ -61,7 +61,7 @@ from pathlib import Path
 from typing import Any, TextIO
 from urllib.parse import urlsplit
 
-from profiler import RunProfile, StepProfile, StreamProfiler, accumulate_usage, messages_usage
+from profiler import RunProfile, StepProfile, StreamProfiler, accumulate_usage, messages_usage, normalize_usage
 
 HERE = Path(__file__).resolve().parent
 # The npm harnesses, as install.sh installs them from harnesses-npm/package-lock.json: each one's package, by its bin.
@@ -1948,7 +1948,95 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
     return done(version, final["text"], relay.profiler.finish(), "; ".join(problems) or None, None)
 
 
-RUNNERS = {"claude": run_claude, "codex": run_codex, "hermes": run_hermes, "dsh": run_dsh}
+# Every kind of event comp580-bench 0.3.0 prints: EVENTS in harnesses/comp580-agent/comp580_bench/cli.py.
+COMP580_EVENTS = {"start", "call_start", "delta", "call_end", "tool_call", "tool_result", "error", "final"}
+
+
+class Comp580Relay:
+    def __init__(self) -> None:
+        self.profiler = StreamProfiler()
+        self.version: str | None = None
+        self.final: str | None = None
+        self.failure: str | None = None
+        self.arguments: dict[str, Any] = {}
+
+    def __call__(self, event: dict[str, Any]) -> None:
+        kind = event.get("type")
+        if kind not in COMP580_EVENTS:
+            raise RuntimeError(f"comp580-bench printed an unknown event kind: {json.dumps(event)[:500]}")
+        if kind == "start":
+            self.version = event["version"]
+        elif kind == "call_start":
+            emit_step(self.profiler.model_start())
+            emit({"type": "call"})
+        elif kind == "delta":
+            self.profiler.first_token()
+            emit({"type": "delta", "kind": event["kind"], "text": event["text"]})
+        elif kind == "call_end":
+            self.profiler.model_end(normalize_usage(event["usage"]) if event.get("usage") else None)
+        elif kind == "tool_call":
+            self.arguments[event["id"]] = event["arguments"]
+            self.profiler.tool_start(event["id"], event["name"])
+            emit({"type": "tool_start", "id": event["id"], "name": event["name"]})
+        elif kind == "tool_result":
+            failed = bool(event.get("is_error"))
+            self.profiler.tool_end(event["id"], is_error=failed)
+            emit(
+                {
+                    "type": "tool",
+                    "id": event["id"],
+                    "name": event["name"],
+                    "arguments": self.arguments.get(event["id"], ""),
+                    "output": event["output"],
+                    "is_error": failed,
+                    "exit_code": event.get("exit_code"),
+                }
+            )
+        elif kind == "error":
+            self.failure = event["message"]
+            self.profiler.model_end(error=event["message"])
+            emit({"type": "note", "kind": "error", "text": event["message"]})
+        elif kind == "final":
+            self.final = event["text"]
+
+
+def _run_comp580(workspace: Path, prompt: str, options: dict[str, Any], *, condition: str) -> dict[str, Any]:
+    version = installed_version("comp580-bench")
+    command = [
+        str(Path(sys.executable).parent / "comp580-bench"),
+        "--model", required(options, "model"),
+        "--base-url", required(options, "base_url"),
+        "--api-key-env", required(options, "api_key_env"),
+        "--system-prompt", required(options, "system_prompt"),
+        "--condition", condition,
+    ]
+    relay = Comp580Relay()
+    emit({"type": "prompt", "text": prompt})
+    raw = Path(required(options, "raw"))
+    status, diagnostics = stream_child(command, cwd=workspace, input_text=prompt, on_event=relay, env={}, tee=raw / "stdout")
+    if relay.version != version:
+        raise HarnessFailure(f"comp580-bench {relay.version} ran, not the installed {version}: {diagnostics}", relay.version)
+    emit_step(relay.profiler.close())
+    failed = status != 0 or relay.final is None
+    return done(version, relay.final or "", relay.profiler.finish(), f"comp580-bench failed with status {status}: {relay.failure or diagnostics}" if failed else None, None)
+
+
+def run_comp580_full(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
+    return _run_comp580(workspace, prompt, options, condition="full")
+
+
+def run_comp580_compact(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
+    return _run_comp580(workspace, prompt, options, condition="compact")
+
+
+RUNNERS = {
+    "claude": run_claude,
+    "codex": run_codex,
+    "hermes": run_hermes,
+    "dsh": run_dsh,
+    "comp580-full": run_comp580_full,
+    "comp580-compact": run_comp580_compact,
+}
 
 
 def main(name: str) -> int:

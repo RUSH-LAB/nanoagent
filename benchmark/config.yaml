@@ -46,6 +46,14 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  # Alibaba: on 2026-12-13 OpenRouter listed it as qwen/qwen3.7-flash's provider with tools and reasoning,
+  # 1000000-token context, 65536 max output tokens, text/image input, and prompt caching.
+  qwen/qwen3.7-flash:
+    provider: alibaba
+    max_output_tokens: 65536
+    context_window: 1000000
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.03, cached_input: 0.006, cache_write: 0.038, output: 0.13}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
@@ -63,3 +71,5 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}
+  comp580-full: {skills: .comp580/skills}
+  comp580-compact: {skills: .comp580/skills}

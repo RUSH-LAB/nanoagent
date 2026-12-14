@@ -11,7 +11,12 @@ dependencies = [
     "pyyaml",
     # The hermes harness, which `harnesses.py hermes` imports, with its MCP client (a variant's MCP servers).
     "hermes-agent[mcp]==0.19.0",
+    # COMP 580 lossless full-vs-compact JSON tool-result CLI harness (yw251, rl165).
+    "comp580-bench",
 ]
+
+[tool.uv.sources]
+comp580-bench = { path = "harnesses/comp580-agent" }
 
 [dependency-groups]
 dev = ["ruff"]

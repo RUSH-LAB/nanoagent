@@ -1,0 +1,24 @@
+_ > make_numbers.ReportConfig:
+
+# Team tasks (rl165: 5 kept tasks; yw251: 2 kept + 3 new tasks), 10 use cases each.
+tasks:
+  - arena-elo-board
+  - bpe-tokenize
+  - hidden-unicode-scan
+  - kv-cache-planner
+  - model-swap-audit
+  - cipher-crack
+  - path-probe
+  - yw251-sla-credit-audit
+  - yw251-cron-window-audit
+  - yw251-rate-limit-replay
+# Models evaluated (main_plot.pdf shows the first model; task0.tex & tables cover both).
+models:
+  - deepseek/deepseek-v4.1-flash-1017
+  - qwen/qwen3.7-flash
+# Reference harnesses for Task 0, then our baseline (comp580-full) and treatment (comp580-compact).
+harnesses:
+  - codex
+  - pi
+  - comp580-full
+  - comp580-compact
