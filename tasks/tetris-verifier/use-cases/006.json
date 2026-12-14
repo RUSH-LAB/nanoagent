@@ -1,0 +1,7 @@
+{
+  "prompt": "My puzzle level is down to four pieces. I'm holding a J, and the other three are an I, an O and an S, but they come out shuffled and I only find out which is next when it drops in. Where should the J go? Screenshot of the board attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "screenshot.png": "use-cases/files/006/screenshot.png"
+  }
+}

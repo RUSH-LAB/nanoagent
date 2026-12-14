@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm trying to wipe the board completely on this level. I'm holding the square, and then I get a T and a straight piece, no idea which comes first. Where should the square go? Screenshot attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "screenshot.png": "use-cases/files/010/screenshot.png"
+  }
+}

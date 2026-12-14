@@ -1,0 +1,7 @@
+{
+  "prompt": "Screenshot attached. T in hand, and the only piece left after it is a Z. Where do I put the T?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "screenshot.png": "use-cases/files/007/screenshot.png"
+  }
+}
