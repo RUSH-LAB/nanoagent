@@ -77,7 +77,20 @@ def right(result: dict) -> bool:
 
 
 def why(result: dict) -> str:
-    return result["result"]["error"] if result["result"]["error"] is not None else result["result"]["check"]["reason"]
+    """The verifier's reason, or the harness's error; a provider error's JSON body is shortened to its message."""
+    error = result["result"]["error"]
+    if error is None:
+        return result["result"]["check"]["reason"]
+    head, brace, body = error.partition(": {")
+    if not brace:
+        return error
+    try:
+        detail = json.loads("{" + body)
+    except json.JSONDecodeError:
+        return head
+    inner = detail.get("error") or {}
+    message = (inner.get("metadata") or detail.get("metadata") or {}).get("raw") or inner.get("message") or ""
+    return f"{head}: {message.split('. ')[0]}" if message else head
 
 
 def stats(results: list[dict]) -> dict[str, float]:
