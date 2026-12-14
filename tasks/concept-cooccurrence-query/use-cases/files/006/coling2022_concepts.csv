@@ -1,0 +1,314 @@
+paper_id,year,concepts
+2022.coling-1.10,2022,keyword extraction; image captioning
+2022.coling-1.100,2022,text classification; text classification; word embeddings; contextual embeddings; contextual embeddings
+2022.coling-1.101,2022,transfer learning; domain adaptation; knowledge graphs; knowledge graphs
+2022.coling-1.103,2022,dense retrieval; prompt tuning; prompt tuning
+2022.coling-1.104,2022,text classification; text classification; textual entailment; sentence embeddings
+2022.coling-1.107,2022,evaluation metrics; human evaluation
+2022.coling-1.108,2022,hate speech detection; word embeddings; word embeddings
+2022.coling-1.115,2022,word embeddings; gender bias; educational applications
+2022.coling-1.116,2022,question answering; question answering; knowledge graphs
+2022.coling-1.119,2022,pruning; knowledge graphs; knowledge graphs; interpretability
+2022.coling-1.120,2022,fact verification; fact verification; contrastive learning; data augmentation; mixture of experts
+2022.coling-1.124,2022,large language models; data augmentation; robustness
+2022.coling-1.125,2022,question answering; reading comprehension; multi-hop reasoning; multi-hop reasoning; transfer learning
+2022.coling-1.126,2022,relation extraction; reading comprehension; reading comprehension; natural language inference; logical reasoning; machine reading
+2022.coling-1.13,2022,word embeddings; lexical semantics; semantic change
+2022.coling-1.130,2022,question answering; data augmentation; benchmark datasets; benchmark datasets; math word problems
+2022.coling-1.131,2022,question answering; lexical semantics; question generation; question generation
+2022.coling-1.134,2022,question answering; natural language inference; natural language inference; robustness
+2022.coling-1.135,2022,question answering; question answering; knowledge graphs; knowledge graphs
+2022.coling-1.136,2022,information retrieval; dense retrieval
+2022.coling-1.137,2022,data augmentation; text-to-SQL; text-to-SQL
+2022.coling-1.139,2022,question answering; spurious correlations
+2022.coling-1.140,2022,question answering; conversational question answering; domain adaptation
+2022.coling-1.142,2022,question answering; multi-hop reasoning; benchmark datasets; question generation
+2022.coling-1.144,2022,question answering; question answering; knowledge graphs
+2022.coling-1.145,2022,entity disambiguation; question answering; question answering; knowledge base question answering; multi-task learning; multi-task learning; dense retrieval
+2022.coling-1.147,2022,reading comprehension; natural language inference; logical reasoning; logical reasoning; machine reading
+2022.coling-1.148,2022,question answering; question answering; knowledge base question answering; semantic parsing
+2022.coling-1.149,2022,question answering; question answering; few-shot learning; data augmentation; benchmark datasets; adversarial training
+2022.coling-1.150,2022,question answering; weak supervision; mathematical reasoning
+2022.coling-1.151,2022,contrastive learning; benchmark datasets; robustness; reproducibility; spurious correlations; spurious correlations
+2022.coling-1.152,2022,question answering; question answering; multi-hop reasoning; multi-hop reasoning
+2022.coling-1.153,2022,question answering; question answering; domain adaptation; domain adaptation
+2022.coling-1.154,2022,question answering; question answering; soft prompts
+2022.coling-1.155,2022,fact verification; fact verification; multi-hop reasoning
+2022.coling-1.156,2022,question answering; multi-hop reasoning; knowledge graphs; knowledge graphs
+2022.coling-1.157,2022,named entity recognition; self-attention; self-attention; transformer architecture
+2022.coling-1.158,2022,relation extraction; relation extraction; catastrophic forgetting
+2022.coling-1.16,2022,word embeddings; lexical semantics
+2022.coling-1.163,2022,relation extraction; relation extraction; catastrophic forgetting; contrastive learning; contrastive learning
+2022.coling-1.171,2022,knowledge graphs; knowledge graphs; knowledge graph completion; knowledge graph completion
+2022.coling-1.173,2022,transfer learning; transfer learning; benchmark datasets
+2022.coling-1.174,2022,relation extraction; relation extraction; temporal relation extraction; temporal relation extraction
+2022.coling-1.175,2022,knowledge graphs; knowledge graphs; knowledge graph completion; knowledge graph embedding; knowledge graph embedding
+2022.coling-1.176,2022,machine translation; named entity recognition; named entity recognition; sparse attention; benchmark datasets; robustness
+2022.coling-1.179,2022,named entity recognition; named entity recognition; position encoding; self-attention; cross-attention; benchmark datasets
+2022.coling-1.18,2022,machine translation; instruction tuning; back-translation
+2022.coling-1.180,2022,text classification; text classification; few-shot learning; meta-learning; curriculum learning; curriculum learning; benchmark datasets
+2022.coling-1.182,2022,relation extraction; relation extraction; multi-task learning; temporal relation extraction; temporal relation extraction
+2022.coling-1.183,2022,relation extraction; relation extraction; logical reasoning; logical reasoning; biomedical text mining
+2022.coling-1.184,2022,named entity recognition; named entity recognition; nested named entity recognition
+2022.coling-1.186,2022,relation extraction; relation extraction; meta-learning; contrastive learning
+2022.coling-1.187,2022,language modeling; document understanding
+2022.coling-1.188,2022,named entity recognition; reading comprehension; machine reading
+2022.coling-1.19,2022,dialogue systems; task-oriented dialogue; task-oriented dialogue; speech recognition
+2022.coling-1.191,2022,semantic role labeling; semantic role labeling; reading comprehension; machine reading
+2022.coling-1.192,2022,few-shot learning; prompt tuning
+2022.coling-1.193,2022,text classification; label smoothing; label smoothing
+2022.coling-1.194,2022,question answering; open-domain question answering
+2022.coling-1.196,2022,knowledge graphs; knowledge graphs; knowledge graph completion; knowledge graph completion; knowledge graph embedding
+2022.coling-1.198,2022,relation extraction; relation extraction; distant supervision; knowledge graphs
+2022.coling-1.2,2022,robustness; language acquisition; language acquisition
+2022.coling-1.20,2022,distant supervision; response generation; curriculum learning; knowledge distillation
+2022.coling-1.202,2022,named entity recognition; contrastive learning; contrastive learning; robustness
+2022.coling-1.203,2022,relation extraction; relation extraction; knowledge graphs
+2022.coling-1.204,2022,sequence-to-sequence models; keyphrase generation; keyphrase generation
+2022.coling-1.206,2022,transfer learning; cross-lingual transfer
+2022.coling-1.21,2022,dialogue systems; task-oriented dialogue; continual learning
+2022.coling-1.213,2022,relation extraction; relation extraction; benchmark datasets
+2022.coling-1.217,2022,sentiment analysis; sentiment analysis; aspect-based sentiment analysis; aspect-based sentiment analysis; reading comprehension; reading comprehension; machine reading; machine reading; benchmark datasets
+2022.coling-1.218,2022,named entity recognition; named entity recognition; nested named entity recognition; domain adaptation
+2022.coling-1.22,2022,coreference resolution; coreference resolution; visual grounding
+2022.coling-1.220,2022,data augmentation; data augmentation; knowledge graphs; knowledge graphs; knowledge graph completion; knowledge graph completion
+2022.coling-1.222,2022,named entity recognition; named entity recognition; contrastive learning; contrastive learning
+2022.coling-1.224,2022,named entity recognition; named entity recognition; textual entailment; benchmark datasets
+2022.coling-1.227,2022,contrastive learning; knowledge graphs
+2022.coling-1.228,2022,topic modeling; self-attention
+2022.coling-1.229,2022,question answering; contrastive learning; contrastive learning; knowledge graphs; knowledge graphs; knowledge graph embedding; knowledge graph embedding
+2022.coling-1.23,2022,dialogue systems; open-domain dialogue; multi-party dialogue; multi-party dialogue; persona consistency; persona consistency
+2022.coling-1.231,2022,text classification; reading comprehension; reading comprehension; transfer learning; transfer learning; data augmentation; machine reading; machine reading
+2022.coling-1.232,2022,machine translation; transfer learning
+2022.coling-1.233,2022,relation extraction; relation extraction; distant supervision; robustness
+2022.coling-1.234,2022,relation extraction; relation extraction; benchmark datasets
+2022.coling-1.236,2022,machine translation; extractive summarization; extractive summarization
+2022.coling-1.238,2022,event extraction; semantic parsing; biomedical text mining
+2022.coling-1.24,2022,beam search; semantic parsing; semantic parsing
+2022.coling-1.240,2022,contrastive learning; automated essay scoring; automated essay scoring
+2022.coling-1.241,2022,question answering; evaluation metrics; human evaluation; medical question answering
+2022.coling-1.245,2022,few-shot learning; contrastive learning; contrastive learning
+2022.coling-1.246,2022,evaluation metrics; grammatical error correction; grammatical error correction
+2022.coling-1.250,2022,fake news detection; fake news detection; meta-learning
+2022.coling-1.251,2022,domain adaptation; benchmark datasets; model extraction
+2022.coling-1.252,2022,knowledge distillation; quantization; pruning
+2022.coling-1.253,2022,text classification; domain adaptation; adversarial examples; adversarial training; robustness
+2022.coling-1.255,2022,data augmentation; human evaluation; data selection
+2022.coling-1.257,2022,interpretability; automated essay scoring; automated essay scoring
+2022.coling-1.258,2022,evaluation metrics; differential privacy; reproducibility; reproducibility
+2022.coling-1.259,2022,claim detection; text summarization; abstractive summarization; abstractive summarization
+2022.coling-1.26,2022,dialogue systems; task-oriented dialogue; catastrophic forgetting; intent detection; intent detection
+2022.coling-1.260,2022,multi-task learning; human evaluation
+2022.coling-1.264,2022,sentence embeddings; domain adaptation; data augmentation; transformer architecture; sequence-to-sequence models
+2022.coling-1.268,2022,catastrophic forgetting; rumor detection; rumor detection; prompt tuning; prompt tuning
+2022.coling-1.28,2022,dialogue systems; task-oriented dialogue; dialogue state tracking; dialogue state tracking
+2022.coling-1.280,2022,knowledge distillation; self-attention; self-attention; code generation; semantic parsing; semantic parsing
+2022.coling-1.287,2022,meta-learning; soft prompts
+2022.coling-1.297,2022,dialogue systems; beam search
+2022.coling-1.30,2022,response generation; human evaluation
+2022.coling-1.300,2022,word embeddings; evaluation metrics; evaluation metrics; human evaluation; robustness
+2022.coling-1.303,2022,abstractive summarization; keyphrase generation
+2022.coling-1.304,2022,question answering; visual question answering; text-to-image generation
+2022.coling-1.308,2022,named entity recognition; relation extraction
+2022.coling-1.32,2022,recommendation systems; knowledge graphs; conversational recommendation; conversational recommendation
+2022.coling-1.321,2022,evaluation metrics; robustness
+2022.coling-1.327,2022,named entity recognition; named entity recognition; digital humanities
+2022.coling-1.330,2022,named entity recognition; named entity recognition; topic modeling; topic modeling
+2022.coling-1.334,2022,machine translation; named entity recognition; named entity recognition
+2022.coling-1.338,2022,question answering; math word problems; math word problems
+2022.coling-1.339,2022,natural language inference; natural language inference; low-resource languages
+2022.coling-1.34,2022,dialogue systems; dialogue systems; persuasion
+2022.coling-1.340,2022,natural language inference; natural language inference; adversarial examples; adversarial examples
+2022.coling-1.341,2022,machine translation; machine translation; low-resource machine translation; data augmentation
+2022.coling-1.342,2022,sentence embeddings; sentence embeddings; contrastive learning; contrastive learning; data augmentation; benchmark datasets
+2022.coling-1.343,2022,machine translation; sentiment analysis; human evaluation; robustness; robustness
+2022.coling-1.345,2022,stance detection; sequence-to-sequence models; text normalization; text normalization
+2022.coling-1.346,2022,text classification; low-resource languages
+2022.coling-1.347,2022,word embeddings; lexical semantics; semantic change
+2022.coling-1.35,2022,contrastive learning; contrastive learning; data augmentation
+2022.coling-1.352,2022,knowledge graphs; knowledge graphs; knowledge graph completion; knowledge graph completion
+2022.coling-1.357,2022,self-attention; self-attention; benchmark datasets; word sense disambiguation; word sense disambiguation
+2022.coling-1.358,2022,dependency parsing; multi-task learning; multi-task learning; benchmark datasets
+2022.coling-1.359,2022,large language models; large language models; transfer learning
+2022.coling-1.36,2022,dialogue systems; task-oriented dialogue; benchmark datasets; intent detection; intent detection
+2022.coling-1.361,2022,paraphrase identification; paraphrase identification; interpretability
+2022.coling-1.362,2022,sentence embeddings; word embeddings
+2022.coling-1.363,2022,sentiment analysis; sarcasm detection; word embeddings; word embeddings; lexical semantics
+2022.coling-1.365,2022,named entity recognition; semantic role labeling; word segmentation; benchmark datasets
+2022.coling-1.370,2022,semantic role labeling; semantic role labeling; dependency parsing
+2022.coling-1.373,2022,language modeling; meta-learning; meta-learning; cross-lingual transfer; cross-lingual transfer; human evaluation; question generation; question generation
+2022.coling-1.374,2022,machine translation; machine translation; neural machine translation; low-resource machine translation; low-resource languages; human evaluation
+2022.coling-1.375,2022,named entity recognition; sentiment analysis; question answering
+2022.coling-1.376,2022,speech recognition; low-resource languages
+2022.coling-1.377,2022,dialogue systems; low-resource languages
+2022.coling-1.378,2022,machine translation; low-resource languages
+2022.coling-1.380,2022,natural language inference; natural language inference; transfer learning; meta-learning; meta-learning; cross-lingual transfer; low-resource languages
+2022.coling-1.382,2022,transfer learning; parameter-efficient fine-tuning; cross-lingual transfer; zero-shot cross-lingual transfer
+2022.coling-1.384,2022,constituency parsing; low-resource languages
+2022.coling-1.385,2022,text classification; transfer learning; cross-lingual transfer; cross-lingual transfer; low-resource languages; zero-shot cross-lingual transfer; zero-shot cross-lingual transfer
+2022.coling-1.386,2022,word embeddings; contextual embeddings; contextual embeddings; word sense disambiguation
+2022.coling-1.387,2022,transfer learning; multi-task learning
+2022.coling-1.388,2022,machine translation; neural machine translation; robustness
+2022.coling-1.389,2022,sentiment analysis; sentiment analysis; data augmentation
+2022.coling-1.39,2022,contrastive learning; human evaluation; dialogue evaluation; dialogue evaluation
+2022.coling-1.392,2022,speech recognition; low-resource languages
+2022.coling-1.394,2022,machine translation; named entity recognition; named entity recognition; curriculum learning; curriculum learning; cross-lingual transfer
+2022.coling-1.395,2022,machine translation; machine translation; neural machine translation; neural machine translation; language modeling; masked language modeling; transfer learning; transfer learning; low-resource languages
+2022.coling-1.396,2022,dialogue systems; dialogue systems; task-oriented dialogue; intent detection; slot filling
+2022.coling-1.397,2022,data augmentation; data augmentation; knowledge graphs; commonsense reasoning; commonsense reasoning; human evaluation; robustness
+2022.coling-1.398,2022,few-shot learning; knowledge graphs; knowledge graphs
+2022.coling-1.399,2022,semantic textual similarity; contextual embeddings
+2022.coling-1.4,2022,crowdsourcing; psycholinguistics
+2022.coling-1.400,2022,weak supervision; weak supervision; question generation
+2022.coling-1.401,2022,machine translation; machine translation; neural machine translation; neural machine translation; human evaluation
+2022.coling-1.403,2022,natural language inference; catastrophic forgetting
+2022.coling-1.405,2022,semantic textual similarity; contrastive learning; contrastive learning
+2022.coling-1.408,2022,catastrophic forgetting; multi-task learning
+2022.coling-1.409,2022,text classification; text classification; data augmentation; data augmentation; benchmark datasets; robustness
+2022.coling-1.41,2022,dialogue systems; multi-task learning; dialogue evaluation
+2022.coling-1.410,2022,named entity recognition; cross-attention; transformer architecture
+2022.coling-1.416,2022,knowledge graphs; knowledge graphs; knowledge graph completion; knowledge graph completion; benchmark datasets
+2022.coling-1.417,2022,contrastive learning; data augmentation; data augmentation; knowledge distillation; knowledge distillation; adversarial training
+2022.coling-1.418,2022,question answering; knowledge distillation; model compression
+2022.coling-1.420,2022,text classification; text classification; domain adaptation; domain adaptation; meta-learning
+2022.coling-1.421,2022,semi-supervised learning; low-resource languages; math word problems; math word problems
+2022.coling-1.423,2022,adversarial examples; adversarial training; robustness
+2022.coling-1.424,2022,machine translation; language modeling; masked language modeling; transformer architecture
+2022.coling-1.426,2022,semantic textual similarity; sentence embeddings; sentence embeddings; contrastive learning; contrastive learning
+2022.coling-1.427,2022,domain adaptation; adversarial examples; adversarial training
+2022.coling-1.428,2022,text classification; text classification; meta-learning; meta-learning; benchmark datasets
+2022.coling-1.430,2022,machine translation; text classification
+2022.coling-1.431,2022,text classification; text classification; meta-learning
+2022.coling-1.432,2022,machine translation; neural machine translation; word embeddings
+2022.coling-1.434,2022,sentence embeddings; sentence embeddings; contrastive learning
+2022.coling-1.435,2022,meta-learning; meta-learning; knowledge distillation; knowledge distillation; model compression; model compression; reproducibility
+2022.coling-1.436,2022,knowledge graphs; knowledge graphs; knowledge graph embedding; knowledge graph embedding
+2022.coling-1.437,2022,named entity recognition; sentiment analysis; sentence embeddings; language modeling; domain adaptation
+2022.coling-1.438,2022,sequence-to-sequence models; semantic parsing; semantic parsing
+2022.coling-1.439,2022,multi-task learning; benchmark datasets
+2022.coling-1.440,2022,language modeling; few-shot learning; sequence-to-sequence models; sequence-to-sequence models; beam search; prompt tuning; soft prompts
+2022.coling-1.444,2022,machine translation; machine translation; neural machine translation; neural machine translation; self-attention; evaluation metrics
+2022.coling-1.445,2022,machine translation; machine translation; neural machine translation
+2022.coling-1.447,2022,machine translation; machine translation; neural machine translation; neural machine translation; low-resource languages
+2022.coling-1.448,2022,machine translation; machine translation; neural machine translation; domain adaptation; domain adaptation; BLEU score; back-translation; back-translation
+2022.coling-1.45,2022,text classification; pragmatics
+2022.coling-1.450,2022,machine translation; neural machine translation; position encoding; position encoding; self-attention
+2022.coling-1.451,2022,machine translation; machine translation; neural machine translation; neural machine translation; adversarial examples; adversarial examples; robustness
+2022.coling-1.452,2022,machine translation; machine translation; neural machine translation; neural machine translation
+2022.coling-1.453,2022,machine translation; neural machine translation; self-attention; cross-attention
+2022.coling-1.455,2022,machine translation; machine translation; neural machine translation; neural machine translation
+2022.coling-1.456,2022,machine translation; machine translation; neural machine translation; neural machine translation; contrastive learning; BLEU score
+2022.coling-1.457,2022,machine translation; machine translation; neural machine translation; neural machine translation; data augmentation; data augmentation
+2022.coling-1.458,2022,machine translation; machine translation; neural machine translation; neural machine translation
+2022.coling-1.459,2022,machine translation; machine translation; neural machine translation; neural machine translation
+2022.coling-1.460,2022,machine translation; machine translation; neural machine translation; neural machine translation
+2022.coling-1.461,2022,machine translation; machine translation; neural machine translation; domain adaptation; meta-learning; curriculum learning; robustness; robustness
+2022.coling-1.462,2022,machine translation; machine translation; neural machine translation; neural machine translation; self-attention; benchmark datasets
+2022.coling-1.463,2022,machine translation; neural machine translation
+2022.coling-1.464,2022,machine translation; machine translation; neural machine translation; neural machine translation; compositional generalization
+2022.coling-1.465,2022,machine translation; human evaluation; adversarial training; adversarial training
+2022.coling-1.466,2022,machine translation; neural machine translation
+2022.coling-1.467,2022,machine translation; neural machine translation; multilingual translation
+2022.coling-1.468,2022,machine translation; machine translation; neural machine translation; neural machine translation; curriculum learning; adversarial examples
+2022.coling-1.469,2022,word embeddings; low-resource languages; robustness; lexicon induction; lexicon induction
+2022.coling-1.47,2022,reading comprehension; reading comprehension; machine reading; machine reading
+2022.coling-1.471,2022,text-to-SQL; text-to-SQL; benchmark datasets; robustness
+2022.coling-1.472,2022,machine translation; language modeling
+2022.coling-1.473,2022,robustness; slot filling; slot filling
+2022.coling-1.476,2022,named entity recognition; named entity recognition; data augmentation; prompt tuning
+2022.coling-1.477,2022,dialogue systems; benchmark datasets; discourse parsing; discourse parsing; multi-party dialogue; multi-party dialogue
+2022.coling-1.478,2022,semantic role labeling; semantic role labeling; benchmark datasets
+2022.coling-1.48,2022,reading comprehension; question generation; question generation
+2022.coling-1.480,2022,data augmentation; grammatical error correction; grammatical error correction
+2022.coling-1.481,2022,natural language inference; curriculum learning; semantic parsing
+2022.coling-1.482,2022,dependency parsing; word embeddings
+2022.coling-1.483,2022,dependency parsing; dependency parsing; semi-supervised learning; robustness
+2022.coling-1.492,2022,text classification; text classification; few-shot learning; prompt tuning; prompt tuning
+2022.coling-1.496,2022,question answering; question answering; video understanding; video question answering; video question answering
+2022.coling-1.499,2022,contrastive learning; contrastive learning; benchmark datasets
+2022.coling-1.500,2022,question answering; question answering; visual question answering; visual question answering; interpretability
+2022.coling-1.503,2022,question answering; question answering; visual question answering; visual question answering
+2022.coling-1.504,2022,sentence embeddings; image-text retrieval
+2022.coling-1.505,2022,spatial reasoning; vision-and-language navigation
+2022.coling-1.506,2022,knowledge graphs; benchmark datasets
+2022.coling-1.508,2022,abstractive summarization; contrastive learning; contrastive learning
+2022.coling-1.509,2022,story generation; story generation; human evaluation
+2022.coling-1.510,2022,text summarization; question answering; language modeling; data-to-text generation
+2022.coling-1.513,2022,dialogue systems; knowledge distillation; low-resource languages; human evaluation
+2022.coling-1.518,2022,human evaluation; question generation
+2022.coling-1.521,2022,benchmark datasets; robustness; code summarization; code summarization
+2022.coling-1.523,2022,image captioning; radiology report generation; radiology report generation
+2022.coling-1.527,2022,evaluation metrics; robustness
+2022.coling-1.528,2022,dialogue summarization; human evaluation; benchmark datasets
+2022.coling-1.53,2022,dialogue systems; open-domain dialogue; open-domain dialogue
+2022.coling-1.531,2022,dialogue summarization; dialogue summarization; reading comprehension; machine reading; human evaluation
+2022.coling-1.533,2022,meta-learning; meta-learning; contrastive learning; question generation; question generation
+2022.coling-1.534,2022,pruning; pruning; cross-attention
+2022.coling-1.538,2022,sentiment analysis; response generation; response generation; chatbots
+2022.coling-1.539,2022,contrastive learning; contrastive learning; benchmark datasets
+2022.coling-1.54,2022,data augmentation; code-switching; code-switching
+2022.coling-1.540,2022,abstractive summarization; argument mining
+2022.coling-1.541,2022,text summarization; benchmark datasets
+2022.coling-1.546,2022,text summarization; extractive summarization; extractive summarization; contrastive learning
+2022.coling-1.548,2022,dialogue summarization; multi-task learning
+2022.coling-1.549,2022,question answering; logical reasoning; evaluation metrics; human evaluation; question generation; question generation
+2022.coling-1.551,2022,evaluation metrics; human evaluation; math word problems; math word problems
+2022.coling-1.553,2022,abstractive summarization; abstractive summarization; prefix tuning; prompt tuning; soft prompts; soft prompts
+2022.coling-1.554,2022,self-attention; paraphrase generation; paraphrase generation
+2022.coling-1.555,2022,machine translation; machine translation; unsupervised machine translation; unsupervised machine translation; paraphrase generation; paraphrase generation
+2022.coling-1.56,2022,empathetic dialogue; empathetic dialogue; in-context learning; evaluation metrics; human evaluation
+2022.coling-1.565,2022,catastrophic forgetting; human evaluation; table-to-text generation; table-to-text generation
+2022.coling-1.568,2022,image captioning; human evaluation; back-translation; paraphrase generation; paraphrase generation
+2022.coling-1.569,2022,text summarization; dialogue summarization; dialogue summarization; contrastive learning; contrastive learning; human evaluation; factual consistency
+2022.coling-1.57,2022,emotion recognition; benchmark datasets
+2022.coling-1.570,2022,decoding strategies; human evaluation
+2022.coling-1.572,2022,benchmark datasets; question generation; question generation
+2022.coling-1.578,2022,hate speech detection; hate speech detection; domain adaptation; domain adaptation; feature attribution
+2022.coling-1.579,2022,hate speech detection; hate speech detection; contrastive learning; contrastive learning
+2022.coling-1.58,2022,dialogue systems; response generation; human evaluation
+2022.coling-1.580,2022,benchmark datasets; rumor detection; rumor detection
+2022.coling-1.581,2022,sentiment analysis; sentiment analysis; aspect-based sentiment analysis; aspect-based sentiment analysis; contrastive learning; data augmentation; data augmentation; robustness
+2022.coling-1.582,2022,sentiment analysis; sentiment analysis; knowledge distillation; interpretability
+2022.coling-1.584,2022,reading comprehension; reading comprehension; machine reading; machine reading
+2022.coling-1.586,2022,sentiment analysis; sentiment analysis; aspect-based sentiment analysis; aspect-based sentiment analysis; data augmentation; data augmentation; semi-supervised learning; benchmark datasets; back-translation
+2022.coling-1.589,2022,coreference resolution; sentiment analysis; sentiment analysis
+2022.coling-1.590,2022,sentiment analysis; aspect-based sentiment analysis
+2022.coling-1.591,2022,sentiment analysis; sentiment analysis; self-attention; multimodal sentiment analysis; multimodal sentiment analysis
+2022.coling-1.592,2022,natural language inference; natural language inference; zero-shot learning
+2022.coling-1.594,2022,sentiment analysis; aspect-based sentiment analysis
+2022.coling-1.597,2022,transfer learning; argument mining; argument mining
+2022.coling-1.599,2022,sentiment analysis; sentiment analysis; aspect-based sentiment analysis; aspect-based sentiment analysis
+2022.coling-1.601,2022,sentiment analysis; sentiment analysis; knowledge graphs
+2022.coling-1.602,2022,text classification; text classification; domain adaptation; contrastive learning; contrastive learning; domain generalization; domain generalization
+2022.coling-1.603,2022,claim detection; claim detection; question answering; question answering
+2022.coling-1.605,2022,stance detection; stance detection; contrastive learning; contrastive learning; benchmark datasets
+2022.coling-1.607,2022,sentiment analysis; sentiment analysis; robustness; spurious correlations
+2022.coling-1.610,2022,sentiment analysis; sentiment analysis; aspect-based sentiment analysis; aspect-based sentiment analysis
+2022.coling-1.615,2022,text classification; language modeling
+2022.coling-1.617,2022,sentiment analysis; benchmark datasets
+2022.coling-1.618,2022,sentiment analysis; aspect-based sentiment analysis; multi-task learning; benchmark datasets
+2022.coling-1.62,2022,response generation; knowledge graphs; knowledge graphs
+2022.coling-1.620,2022,sentiment analysis; sentiment analysis; contrastive learning; contrastive learning; robustness
+2022.coling-1.621,2022,stance detection; stance detection; benchmark datasets
+2022.coling-1.622,2022,sentiment analysis; sentiment analysis; contrastive learning; contrastive learning; benchmark datasets; multimodal sentiment analysis; multimodal sentiment analysis
+2022.coling-1.623,2022,sentiment analysis; sentiment analysis; sarcasm detection; contrastive learning; multimodal sentiment analysis; multimodal sentiment analysis
+2022.coling-1.627,2022,speech recognition; code-switching
+2022.coling-1.631,2022,question answering; spoken language understanding; benchmark datasets; intent detection; intent detection; slot filling; slot filling
+2022.coling-1.67,2022,calibration; discourse parsing; discourse parsing
+2022.coling-1.7,2022,metaphor detection; word sense disambiguation; word sense disambiguation
+2022.coling-1.74,2022,dependency parsing; dependency parsing; curriculum learning; human evaluation; argument mining; persuasion
+2022.coling-1.76,2022,multi-task learning; discourse parsing; discourse parsing
+2022.coling-1.77,2022,sentiment analysis; text classification
+2022.coling-1.79,2022,dependency parsing; text classification; text classification
+2022.coling-1.8,2022,coreference resolution; reading comprehension; machine reading; counterfactual explanations
+2022.coling-1.80,2022,text classification; semi-supervised learning; robustness
+2022.coling-1.82,2022,text classification; human evaluation; robustness; backdoor attacks; backdoor attacks
+2022.coling-1.83,2022,text classification; interpretability; feature attribution; feature attribution
+2022.coling-1.86,2022,information retrieval; cross-lingual transfer; low-resource languages; cross-lingual retrieval; cross-lingual retrieval
+2022.coling-1.87,2022,text classification; text classification; word embeddings; contrastive learning; interpretability; interpretability
+2022.coling-1.89,2022,data augmentation; out-of-domain generalization; domain generalization
+2022.coling-1.9,2022,depression detection; depression detection; psycholinguistics
+2022.coling-1.90,2022,machine translation; cross-lingual transfer; low-resource languages; cross-lingual retrieval
+2022.coling-1.91,2022,text classification; text classification; textual entailment
+2022.coling-1.92,2022,machine translation; word embeddings; robustness
+2022.coling-1.95,2022,text classification; text classification; benchmark datasets

@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's my LREC reading list for 2016 to 2018. I'm writing up how MT resources were described back then: top 10 TF-IDF terms of the machine translation papers in it, please.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/009/reading_list.csv"
+  }
+}

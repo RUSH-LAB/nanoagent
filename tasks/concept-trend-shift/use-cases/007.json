@@ -1,0 +1,18 @@
+{
+  "prompt": "Quick check before I write the trends paragraph of our BioNLP survey: from 2017 to 2019 against the 2021 workshop alone, which 4 concepts shrank the most? The Anthology files and what our tagger produced are in the folder.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "2020.bionlp-1.bib": "use-cases/files/007/2020.bionlp-1.bib",
+    "2021.bionlp-1.bib": "use-cases/files/007/2021.bionlp-1.bib",
+    "2022.bionlp-1.bib": "use-cases/files/007/2022.bionlp-1.bib",
+    "2023.bionlp-1.bib": "use-cases/files/007/2023.bionlp-1.bib",
+    "2024.bionlp-1.bib": "use-cases/files/007/2024.bionlp-1.bib",
+    "D19-57.bib": "use-cases/files/007/D19-57.bib",
+    "W16-29.bib": "use-cases/files/007/W16-29.bib",
+    "W16-30.bib": "use-cases/files/007/W16-30.bib",
+    "W17-23.bib": "use-cases/files/007/W17-23.bib",
+    "W18-23.bib": "use-cases/files/007/W18-23.bib",
+    "W19-50.bib": "use-cases/files/007/W19-50.bib",
+    "concepts.jsonl": "use-cases/files/007/concepts.jsonl"
+  }
+}

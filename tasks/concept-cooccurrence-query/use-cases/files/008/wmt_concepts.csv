@@ -1,0 +1,543 @@
+paper_id,year,concepts
+W18-6301,2018,machine translation; neural machine translation; benchmark datasets
+W18-6302,2018,machine translation; neural machine translation
+W18-6303,2018,machine translation; neural machine translation
+W18-6304,2018,machine translation; neural machine translation; statistical machine translation; word sense disambiguation
+W18-6306,2018,machine translation; neural machine translation
+W18-6307,2018,machine translation; neural machine translation; evaluation metrics
+W18-6308,2018,machine translation; neural machine translation; word embeddings
+W18-6309,2018,machine translation; neural machine translation; sentence embeddings; BLEU score; pivot translation
+W18-6311,2018,machine translation; neural machine translation
+W18-6312,2018,machine translation; neural machine translation; human evaluation
+W18-6313,2018,machine translation; neural machine translation; domain adaptation
+W18-6314,2018,machine translation; neural machine translation; data selection
+W18-6315,2018,machine translation; neural machine translation; large language models; back-translation
+W18-6316,2018,machine translation; neural machine translation; BLEU score
+W18-6317,2018,machine translation; sentence embeddings
+W18-6318,2018,machine translation; neural machine translation; pruning; transformer architecture
+W18-6319,2018,machine translation; BLEU score
+W18-6320,2018,machine translation; reading comprehension
+W18-6321,2018,machine translation; neural machine translation
+W18-6322,2018,machine translation; neural machine translation; beam search
+W18-6323,2018,machine translation; neural machine translation; data selection
+W18-6324,2018,cross-lingual transfer; low-resource languages; BLEU score
+W18-6325,2018,machine translation; neural machine translation; transfer learning
+W18-6327,2018,machine translation; neural machine translation; BLEU score
+W18-6402,2018,machine translation; multimodal machine translation
+W18-6403,2018,machine translation; BLEU score
+W18-6404,2018,machine translation; BLEU score
+W18-6405,2018,machine translation; statistical machine translation; truecasing
+W18-6406,2018,machine translation; neural machine translation
+W18-6407,2018,machine translation; unsupervised machine translation
+W18-6408,2018,machine translation; neural machine translation; BLEU score; data selection; back-translation
+W18-6409,2018,machine translation; neural machine translation; word embeddings; back-translation
+W18-6411,2018,machine translation; neural machine translation
+W18-6412,2018,data selection; back-translation
+W18-6413,2018,machine translation; neural machine translation; self-attention; BLEU score; data selection
+W18-6414,2018,machine translation; neural machine translation; statistical machine translation; transformer architecture
+W18-6416,2018,machine translation; neural machine translation; transformer architecture; low-resource languages
+W18-6417,2018,machine translation; neural machine translation; back-translation
+W18-6418,2018,machine translation; neural machine translation; BLEU score
+W18-6419,2018,machine translation; statistical machine translation; transformer architecture
+W18-6421,2018,machine translation; neural machine translation
+W18-6422,2018,machine translation; neural machine translation; transformer architecture
+W18-6425,2018,machine translation; back-translation
+W18-6426,2018,machine translation; neural machine translation; statistical machine translation; transformer architecture; data selection
+W18-6427,2018,machine translation; self-attention
+W18-6428,2018,machine translation; unsupervised machine translation; word embeddings
+W18-6429,2018,machine translation; neural machine translation; data augmentation; self-attention; sequence-to-sequence models; BLEU score
+W18-6430,2018,machine translation; neural machine translation; transformer architecture
+W18-6431,2018,machine translation; neural machine translation; BLEU score
+W18-6438,2018,machine translation; neural machine translation; evaluation metrics
+W18-6439,2018,machine translation; neural machine translation; multimodal machine translation
+W18-6442,2018,machine translation; neural machine translation; data augmentation; word sense disambiguation; multimodal machine translation
+W18-6443,2018,machine translation; multimodal machine translation
+W18-6444,2018,BLEU score; data selection
+W18-6446,2018,machine translation; neural machine translation
+W18-6447,2018,machine translation; neural machine translation; transfer learning
+W18-6448,2018,machine translation; neural machine translation; statistical machine translation; BLEU score
+W18-6449,2018,machine translation; neural machine translation; transformer architecture
+W18-6451,2018,machine translation; neural machine translation
+W18-6454,2018,machine translation; machine translation evaluation
+W18-6456,2018,machine translation; sentence embeddings; machine translation evaluation
+W18-6459,2018,machine translation; neural machine translation; word embeddings; byte-pair encoding; BLEU score
+W18-6462,2018,translation quality estimation; recurrent neural networks
+W18-6464,2018,machine translation; translation quality estimation
+W18-6465,2018,machine translation; translation quality estimation
+W18-6466,2018,machine translation; neural machine translation
+W18-6468,2018,machine translation; self-attention; transformer architecture; BLEU score
+W18-6469,2018,transformer architecture; recurrent neural networks
+W18-6470,2018,machine translation; BLEU score
+W18-6471,2018,machine translation; transformer architecture; evaluation metrics
+W18-6477,2018,machine translation; word embeddings; low-resource languages
+W18-6481,2018,machine translation; semantic textual similarity; evaluation metrics; machine translation evaluation
+W18-6486,2018,machine translation; neural machine translation
+W18-6487,2018,machine translation; transformer architecture
+W18-6488,2018,active learning; data selection
+W18-6489,2018,machine translation; neural machine translation
+W19-5201,2019,machine translation; neural machine translation
+W19-5202,2019,machine translation; neural machine translation; pivot translation
+W19-5203,2019,machine translation; neural machine translation; transformer architecture; recurrent neural networks
+W19-5205,2019,machine translation; neural machine translation; data augmentation; synthetic data generation; label smoothing; back-translation
+W19-5206,2019,machine translation; neural machine translation; back-translation
+W19-5208,2019,machine translation; human evaluation
+W19-5209,2019,machine translation; neural machine translation; recurrent neural networks; human evaluation
+W19-5210,2019,machine translation; neural machine translation; BLEU score
+W19-5211,2019,machine translation; neural machine translation; transformer architecture
+W19-5303,2019,machine translation; robustness
+W19-5304,2019,word segmentation; back-translation
+W19-5305,2019,machine translation; neural machine translation; knowledge distillation; BLEU score; back-translation
+W19-5306,2019,machine translation; statistical machine translation
+W19-5307,2019,machine translation; neural machine translation
+W19-5308,2019,machine translation; neural machine translation; transfer learning; back-translation
+W19-5311,2019,machine translation; self-attention; transformer architecture
+W19-5312,2019,machine translation; neural machine translation
+W19-5313,2019,machine translation; neural machine translation; transfer learning; low-resource languages; back-translation
+W19-5314,2019,machine translation; data augmentation; BLEU score; data selection; back-translation
+W19-5316,2019,machine translation; neural machine translation; low-resource languages
+W19-5317,2019,machine translation; neural machine translation
+W19-5318,2019,machine translation; neural machine translation; domain adaptation
+W19-5320,2019,machine translation; domain adaptation; transformer architecture
+W19-5321,2019,machine translation; neural machine translation; data augmentation; human evaluation; back-translation
+W19-5322,2019,transfer learning; low-resource languages
+W19-5323,2019,machine translation; neural machine translation; BLEU score; back-translation
+W19-5325,2019,machine translation; neural machine translation; knowledge distillation; BLEU score; back-translation
+W19-5326,2019,machine translation; neural machine translation
+W19-5327,2019,machine translation; neural machine translation; statistical machine translation; unsupervised machine translation; byte-pair encoding; beam search
+W19-5328,2019,machine translation; neural machine translation; statistical machine translation; word embeddings; BLEU score
+W19-5329,2019,machine translation; neural machine translation; BLEU score
+W19-5330,2019,machine translation; statistical machine translation; unsupervised machine translation; human evaluation
+W19-5332,2019,machine translation; neural machine translation; recurrent neural networks; back-translation
+W19-5335,2019,machine translation; human evaluation
+W19-5336,2019,machine translation; BLEU score
+W19-5338,2019,machine translation; neural machine translation; transfer learning; transformer architecture
+W19-5339,2019,machine translation; transfer learning
+W19-5341,2019,machine translation; neural machine translation; domain adaptation; data augmentation; knowledge distillation; transformer architecture; BLEU score; data selection; back-translation
+W19-5343,2019,machine translation; neural machine translation; evaluation metrics
+W19-5344,2019,machine translation; unsupervised machine translation; word embeddings; back-translation
+W19-5345,2019,machine translation; neural machine translation
+W19-5346,2019,machine translation; neural machine translation; BLEU score; back-translation
+W19-5348,2019,data augmentation; knowledge distillation; back-translation
+W19-5349,2019,machine translation; neural machine translation
+W19-5350,2019,data selection; back-translation
+W19-5352,2019,machine translation; neural machine translation; document-level translation
+W19-5354,2019,machine translation; neural machine translation; word sense disambiguation
+W19-5356,2019,machine translation; word embeddings; machine translation evaluation
+W19-5357,2019,machine translation; machine translation evaluation
+W19-5358,2019,machine translation; contextual embeddings; lexical semantics
+W19-5360,2019,machine translation; human evaluation
+W19-5361,2019,machine translation; domain adaptation; human evaluation; robustness
+W19-5362,2019,machine translation; neural machine translation; transfer learning; domain adaptation; robustness
+W19-5363,2019,machine translation; robustness
+W19-5365,2019,machine translation; domain adaptation; robustness
+W19-5367,2019,machine translation; robustness
+W19-5368,2019,machine translation; neural machine translation; multi-task learning; BLEU score; robustness
+W19-5401,2019,machine translation; neural machine translation
+W19-5405,2019,machine translation; mixture of experts
+W19-5406,2019,translation quality estimation; transfer learning
+W19-5407,2019,translation quality estimation; multi-task learning
+W19-5409,2019,self-attention; benchmark datasets
+W19-5410,2019,machine translation; sentence embeddings
+W19-5411,2019,machine translation; translation quality estimation
+W19-5414,2019,machine translation; neural machine translation; self-attention; transformer architecture
+W19-5415,2019,machine translation; statistical machine translation; domain adaptation
+W19-5419,2019,machine translation; neural machine translation; transfer learning; information retrieval; data selection
+W19-5420,2019,machine translation; neural machine translation; transfer learning; domain adaptation; BLEU score
+W19-5422,2019,machine translation; neural machine translation; transformer architecture
+W19-5423,2019,machine translation; domain adaptation; transformer architecture
+W19-5424,2019,machine translation; neural machine translation; back-translation
+W19-5427,2019,machine translation; neural machine translation; BLEU score
+W19-5428,2019,machine translation; transformer architecture
+W19-5431,2019,machine translation; neural machine translation
+W19-5432,2019,machine translation; neural machine translation; character-level models
+W19-5436,2019,machine translation; low-resource languages
+W19-5438,2019,machine translation; word embeddings; low-resource languages; machine translation evaluation
+W19-5439,2019,machine translation; neural machine translation; BLEU score
+2020.wmt-1.100,2020,machine translation; multilingual language models
+2020.wmt-1.102,2020,machine translation; transfer learning
+2020.wmt-1.103,2020,machine translation; statistical machine translation
+2020.wmt-1.104,2020,machine translation; evaluation metrics; machine translation evaluation
+2020.wmt-1.105,2020,machine translation; neural machine translation
+2020.wmt-1.11,2020,BLEU score; back-translation
+2020.wmt-1.110,2020,machine translation; neural machine translation; semantic textual similarity; sentence embeddings; multilingual language models
+2020.wmt-1.111,2020,machine translation; language identification
+2020.wmt-1.113,2020,translation quality estimation; data augmentation
+2020.wmt-1.117,2020,machine translation; translation quality estimation; transfer learning; multi-task learning
+2020.wmt-1.118,2020,machine translation; translation quality estimation
+2020.wmt-1.119,2020,machine translation; neural machine translation
+2020.wmt-1.121,2020,machine translation; domain adaptation; self-supervised learning
+2020.wmt-1.123,2020,transfer learning; adapter layers
+2020.wmt-1.126,2020,machine translation; word segmentation
+2020.wmt-1.127,2020,machine translation; language modeling; transformer architecture; back-translation
+2020.wmt-1.128,2020,machine translation; neural machine translation; statistical machine translation; unsupervised machine translation; curriculum learning; BLEU score
+2020.wmt-1.129,2020,machine translation; unsupervised machine translation; back-translation
+2020.wmt-1.130,2020,machine translation; unsupervised machine translation; data selection
+2020.wmt-1.131,2020,transfer learning; transliteration
+2020.wmt-1.132,2020,machine translation; neural machine translation; transfer learning
+2020.wmt-1.133,2020,machine translation; transfer learning
+2020.wmt-1.134,2020,multi-task learning; BLEU score
+2020.wmt-1.135,2020,machine translation; unsupervised machine translation
+2020.wmt-1.136,2020,machine translation; neural machine translation
+2020.wmt-1.137,2020,machine translation; human evaluation; machine translation evaluation
+2020.wmt-1.138,2020,machine translation; data augmentation
+2020.wmt-1.139,2020,machine translation; few-shot learning
+2020.wmt-1.140,2020,machine translation; neural machine translation
+2020.wmt-1.141,2020,machine translation; data augmentation; robustness
+2020.wmt-1.15,2020,machine translation; data selection; back-translation
+2020.wmt-1.22,2020,machine translation; neural machine translation; unsupervised machine translation
+2020.wmt-1.23,2020,machine translation; neural machine translation
+2020.wmt-1.24,2020,machine translation; neural machine translation; knowledge distillation; BLEU score; synthetic data generation; data selection; back-translation
+2020.wmt-1.29,2020,machine translation; word embeddings
+2020.wmt-1.31,2020,knowledge distillation; back-translation
+2020.wmt-1.32,2020,machine translation; neural machine translation; domain adaptation; knowledge distillation; transformer architecture; data selection; back-translation
+2020.wmt-1.33,2020,machine translation; knowledge distillation; back-translation
+2020.wmt-1.34,2020,machine translation; neural machine translation; data augmentation; BLEU score
+2020.wmt-1.35,2020,machine translation; back-translation
+2020.wmt-1.36,2020,uncertainty estimation; back-translation
+2020.wmt-1.37,2020,machine translation; neural machine translation; word embeddings; knowledge distillation; back-translation
+2020.wmt-1.39,2020,machine translation; gender bias; spurious correlations
+2020.wmt-1.4,2020,machine translation; human evaluation; robustness
+2020.wmt-1.41,2020,machine translation; machine translation evaluation
+2020.wmt-1.42,2020,transformer architecture; back-translation
+2020.wmt-1.43,2020,machine translation; neural machine translation; recurrent neural networks
+2020.wmt-1.44,2020,machine translation; neural machine translation
+2020.wmt-1.45,2020,machine translation; neural machine translation; BLEU score
+2020.wmt-1.47,2020,domain adaptation; transformer architecture
+2020.wmt-1.48,2020,machine translation; recurrent neural networks; back-translation
+2020.wmt-1.5,2020,machine translation; neural machine translation; transformer architecture; low-resource languages
+2020.wmt-1.50,2020,machine translation; neural machine translation
+2020.wmt-1.51,2020,machine translation; neural machine translation; back-translation
+2020.wmt-1.52,2020,machine translation; byte-pair encoding; low-resource languages
+2020.wmt-1.53,2020,machine translation; neural machine translation; transformer architecture; low-resource languages; back-translation
+2020.wmt-1.54,2020,machine translation; neural machine translation; back-translation
+2020.wmt-1.55,2020,machine translation; back-translation
+2020.wmt-1.56,2020,machine translation; neural machine translation
+2020.wmt-1.59,2020,machine translation; recurrent neural networks
+2020.wmt-1.6,2020,machine translation; neural machine translation; BLEU score; back-translation
+2020.wmt-1.60,2020,machine translation; neural machine translation; cross-attention; BLEU score; data selection
+2020.wmt-1.61,2020,machine translation; neural machine translation; transfer learning
+2020.wmt-1.63,2020,machine translation; neural machine translation
+2020.wmt-1.64,2020,machine translation; neural machine translation
+2020.wmt-1.66,2020,machine translation; neural machine translation; transfer learning
+2020.wmt-1.67,2020,machine translation; neural machine translation; multilingual translation; beam search; human evaluation; paraphrase generation
+2020.wmt-1.68,2020,machine translation; unsupervised machine translation; low-resource languages
+2020.wmt-1.69,2020,machine translation; neural machine translation; sequence-to-sequence models
+2020.wmt-1.7,2020,machine translation; BLEU score; data selection; back-translation
+2020.wmt-1.70,2020,machine translation; neural machine translation; simultaneous translation
+2020.wmt-1.71,2020,machine translation; neural machine translation; document-level translation; back-translation
+2020.wmt-1.72,2020,machine translation; neural machine translation; domain adaptation; adapter layers
+2020.wmt-1.73,2020,machine translation; gender bias
+2020.wmt-1.75,2020,machine translation; human evaluation
+2020.wmt-1.79,2020,machine translation; neural machine translation
+2020.wmt-1.82,2020,language modeling; masked language modeling; BLEU score
+2020.wmt-1.83,2020,data augmentation; BLEU score
+2020.wmt-1.84,2020,machine translation; data augmentation
+2020.wmt-1.86,2020,domain adaptation; robustness
+2020.wmt-1.88,2020,machine translation; neural machine translation; BLEU score
+2020.wmt-1.89,2020,machine translation; neural machine translation
+2020.wmt-1.9,2020,machine translation; neural machine translation; back-translation
+2020.wmt-1.91,2020,machine translation; data selection
+2020.wmt-1.93,2020,machine translation; neural machine translation; transfer learning
+2020.wmt-1.96,2020,machine translation; domain adaptation; BLEU score
+2020.wmt-1.97,2020,machine translation; transformer architecture; BLEU score; back-translation
+2020.wmt-1.98,2020,machine translation; neural machine translation
+2020.wmt-1.99,2020,machine translation; contextual embeddings; machine translation evaluation
+2021.wmt-1.101,2021,machine translation; translation quality estimation
+2021.wmt-1.104,2021,machine translation; unsupervised machine translation; low-resource languages; back-translation
+2021.wmt-1.105,2021,machine translation; low-resource machine translation; back-translation
+2021.wmt-1.106,2021,transfer learning; low-resource languages; back-translation
+2021.wmt-1.107,2021,machine translation; neural machine translation; transfer learning
+2021.wmt-1.108,2021,machine translation; neural machine translation; back-translation
+2021.wmt-1.113,2021,machine translation; evaluation metrics; machine translation evaluation
+2021.wmt-1.115,2021,machine translation; human evaluation
+2021.wmt-1.116,2021,machine translation; neural machine translation; pruning
+2021.wmt-1.117,2021,machine translation; neural machine translation; active learning; BLEU score
+2021.wmt-1.118,2021,machine translation; neural machine translation; reward modeling
+2021.wmt-1.119,2021,machine translation; neural machine translation; simultaneous translation; BLEU score
+2021.wmt-1.12,2021,machine translation; neural machine translation; domain adaptation; contrastive learning
+2021.wmt-1.120,2021,machine translation; neural machine translation; simultaneous translation
+2021.wmt-1.121,2021,machine translation; neural machine translation; document-level translation; coreference resolution; contrastive learning; data augmentation
+2021.wmt-1.14,2021,transfer learning; transformer architecture; back-translation
+2021.wmt-1.18,2021,machine translation; neural machine translation; data augmentation; knowledge distillation; sequence-to-sequence models; BLEU score
+2021.wmt-1.19,2021,multilingual translation; mixture of experts
+2021.wmt-1.20,2021,data augmentation; BLEU score; data selection; back-translation
+2021.wmt-1.21,2021,multilingual translation; knowledge distillation; transformer architecture; back-translation
+2021.wmt-1.23,2021,machine translation; neural machine translation; knowledge distillation; BLEU score; synthetic data generation; back-translation
+2021.wmt-1.24,2021,data selection; back-translation
+2021.wmt-1.25,2021,machine translation; neural machine translation; knowledge distillation; transformer architecture; back-translation
+2021.wmt-1.26,2021,machine translation; neural machine translation; knowledge distillation; back-translation
+2021.wmt-1.27,2021,machine translation; neural machine translation; transfer learning
+2021.wmt-1.29,2021,machine translation; neural machine translation; word embeddings; BLEU score
+2021.wmt-1.3,2021,machine translation; neural machine translation; multilingual translation
+2021.wmt-1.30,2021,machine translation; neural machine translation
+2021.wmt-1.31,2021,machine translation; neural machine translation; byte-pair encoding; transformer architecture; BLEU score
+2021.wmt-1.32,2021,machine translation; neural machine translation; subword tokenization; byte-pair encoding; evaluation metrics
+2021.wmt-1.34,2021,machine translation; multi-task learning
+2021.wmt-1.35,2021,machine translation; neural machine translation
+2021.wmt-1.36,2021,machine translation; transformer architecture
+2021.wmt-1.37,2021,multilingual translation; transformer architecture; back-translation
+2021.wmt-1.38,2021,machine translation; neural machine translation; BLEU score; data selection
+2021.wmt-1.39,2021,machine translation; neural machine translation; transfer learning; transformer architecture; BLEU score
+2021.wmt-1.41,2021,machine translation; transfer learning; low-resource languages
+2021.wmt-1.43,2021,machine translation; transfer learning
+2021.wmt-1.44,2021,machine translation; multilingual translation; back-translation
+2021.wmt-1.45,2021,BLEU score; back-translation
+2021.wmt-1.47,2021,machine translation; BLEU score
+2021.wmt-1.48,2021,machine translation; multilingual translation; back-translation
+2021.wmt-1.49,2021,machine translation; multilingual translation; data augmentation; knowledge distillation; back-translation
+2021.wmt-1.50,2021,machine translation; multilingual translation; back-translation
+2021.wmt-1.52,2021,machine translation; multilingual translation
+2021.wmt-1.53,2021,machine translation; knowledge distillation; BLEU score; data selection; back-translation
+2021.wmt-1.54,2021,machine translation; evaluation metrics; back-translation
+2021.wmt-1.55,2021,multilingual translation; knowledge distillation; transformer architecture; back-translation
+2021.wmt-1.58,2021,machine translation; text summarization; robustness
+2021.wmt-1.60,2021,machine translation; human evaluation
+2021.wmt-1.61,2021,machine translation; gender bias
+2021.wmt-1.64,2021,machine translation; neural machine translation; domain adaptation; catastrophic forgetting; adapter layers; cross-lingual transfer; back-translation
+2021.wmt-1.65,2021,machine translation; neural machine translation; domain adaptation
+2021.wmt-1.66,2021,machine translation; word sense disambiguation; lexicon induction; back-translation
+2021.wmt-1.71,2021,machine translation; neural machine translation
+2021.wmt-1.73,2021,human evaluation; robustness
+2021.wmt-1.74,2021,machine translation; knowledge distillation; quantization; pruning
+2021.wmt-1.76,2021,knowledge distillation; transformer architecture
+2021.wmt-1.79,2021,machine translation; data selection; back-translation
+2021.wmt-1.8,2021,knowledge distillation; low-resource languages; back-translation
+2021.wmt-1.84,2021,machine translation; neural machine translation
+2021.wmt-1.85,2021,machine translation; data augmentation
+2021.wmt-1.86,2021,machine translation; neural machine translation; domain adaptation; transformer architecture; information retrieval
+2021.wmt-1.88,2021,machine translation; neural machine translation; domain adaptation; BLEU score
+2021.wmt-1.89,2021,machine translation; transformer architecture; BLEU score; back-translation
+2021.wmt-1.93,2021,machine translation; translation quality estimation
+2021.wmt-1.96,2021,machine translation; transfer learning; self-attention; cross-attention
+2021.wmt-1.98,2021,multi-task learning; knowledge distillation
+2021.wmt-1.99,2021,language modeling; masked language modeling
+2022.wmt-1.101,2022,machine translation; low-resource machine translation; multilingual translation; machine translation evaluation; back-translation
+2022.wmt-1.102,2022,machine translation; neural machine translation; data augmentation; evaluation metrics; machine translation evaluation
+2022.wmt-1.103,2022,machine translation; machine translation evaluation
+2022.wmt-1.104,2022,machine translation; back-translation
+2022.wmt-1.105,2022,machine translation; low-resource machine translation; BLEU score; machine translation evaluation
+2022.wmt-1.106,2022,machine translation; neural machine translation; transfer learning; low-resource languages; machine translation evaluation
+2022.wmt-1.107,2022,BLEU score; back-translation
+2022.wmt-1.108,2022,machine translation; language modeling; masked language modeling; transformer architecture
+2022.wmt-1.109,2022,machine translation; neural machine translation; data augmentation
+2022.wmt-1.11,2022,machine translation; scaling laws
+2022.wmt-1.110,2022,machine translation; statistical machine translation
+2022.wmt-1.112,2022,machine translation; transliteration
+2022.wmt-1.114,2022,machine translation; human evaluation; back-translation
+2022.wmt-1.115,2022,machine translation; constrained decoding
+2022.wmt-1.116,2022,machine translation; neural machine translation; transliteration
+2022.wmt-1.117,2022,machine translation; code-switching
+2022.wmt-1.118,2022,machine translation; neural machine translation
+2022.wmt-1.12,2022,multilingual translation; robustness
+2022.wmt-1.122,2022,machine translation; human evaluation
+2022.wmt-1.125,2022,machine translation; data augmentation
+2022.wmt-1.14,2022,machine translation; neural machine translation
+2022.wmt-1.17,2022,text classification; low-resource languages; back-translation
+2022.wmt-1.18,2022,word embeddings; data augmentation; BLEU score; back-translation
+2022.wmt-1.2,2022,evaluation metrics; human evaluation
+2022.wmt-1.22,2022,machine translation; neural machine translation
+2022.wmt-1.23,2022,machine translation; neural machine translation
+2022.wmt-1.24,2022,knowledge distillation; transformer architecture; BLEU score; back-translation
+2022.wmt-1.26,2022,machine translation; neural machine translation; evaluation metrics; back-translation
+2022.wmt-1.27,2022,machine translation; neural machine translation; transformer architecture
+2022.wmt-1.29,2022,machine translation; data selection
+2022.wmt-1.3,2022,machine translation; neural machine translation
+2022.wmt-1.30,2022,machine translation; back-translation
+2022.wmt-1.31,2022,machine translation; neural machine translation; data augmentation
+2022.wmt-1.32,2022,machine translation; neural machine translation; data augmentation; knowledge distillation; back-translation
+2022.wmt-1.33,2022,machine translation; neural machine translation; transfer learning; cross-lingual transfer; low-resource languages; back-translation
+2022.wmt-1.34,2022,machine translation; neural machine translation
+2022.wmt-1.35,2022,machine translation; data augmentation; BLEU score
+2022.wmt-1.36,2022,machine translation; data augmentation; knowledge distillation; transformer architecture; low-resource languages; back-translation
+2022.wmt-1.37,2022,machine translation; data augmentation
+2022.wmt-1.38,2022,multilingual language models; BLEU score; data selection
+2022.wmt-1.39,2022,machine translation; neural machine translation; multilingual translation
+2022.wmt-1.41,2022,machine translation; evaluation metrics
+2022.wmt-1.43,2022,machine translation; robustness
+2022.wmt-1.46,2022,machine translation; word embeddings; evaluation metrics; robustness
+2022.wmt-1.50,2022,sentence embeddings; word embeddings
+2022.wmt-1.51,2022,machine translation; human evaluation; machine translation evaluation
+2022.wmt-1.52,2022,robustness; reference-free evaluation
+2022.wmt-1.57,2022,machine translation; neural machine translation; multi-task learning
+2022.wmt-1.61,2022,machine translation; language modeling; masked language modeling; adapter layers
+2022.wmt-1.63,2022,machine translation; knowledge distillation; pruning
+2022.wmt-1.65,2022,machine translation; neural machine translation; knowledge distillation
+2022.wmt-1.67,2022,machine translation; data augmentation; BLEU score
+2022.wmt-1.68,2022,machine translation; mixture of experts; BLEU score
+2022.wmt-1.71,2022,machine translation; human evaluation; sign language translation
+2022.wmt-1.72,2022,machine translation; BLEU score; human evaluation; machine translation evaluation
+2022.wmt-1.74,2022,machine translation; low-resource languages
+2022.wmt-1.75,2022,machine translation; human evaluation
+2022.wmt-1.77,2022,machine translation; neural machine translation
+2022.wmt-1.79,2022,machine translation; neural machine translation; beam search
+2022.wmt-1.8,2022,machine translation; human evaluation
+2022.wmt-1.80,2022,machine translation; knowledge distillation; quantization; low-resource languages
+2022.wmt-1.81,2022,machine translation; neural machine translation; data augmentation
+2022.wmt-1.83,2022,machine translation; neural machine translation; transformer architecture; BLEU score; back-translation
+2022.wmt-1.85,2022,machine translation; neural machine translation; BLEU score
+2022.wmt-1.86,2022,machine translation; BLEU score
+2022.wmt-1.87,2022,machine translation; neural machine translation
+2022.wmt-1.88,2022,BLEU score; data selection; back-translation
+2022.wmt-1.9,2022,speech translation; human evaluation
+2022.wmt-1.90,2022,machine translation; neural machine translation; BLEU score; chatbots
+2022.wmt-1.91,2022,knowledge distillation; synthetic data generation; back-translation
+2022.wmt-1.92,2022,transformer architecture; data selection; back-translation
+2022.wmt-1.93,2022,BLEU score; human evaluation; sign language translation; lip reading
+2022.wmt-1.94,2022,machine translation; word embeddings; sign language translation
+2022.wmt-1.95,2022,machine translation; data augmentation; sequence-to-sequence models; sign language translation
+2022.wmt-1.96,2022,BLEU score; sign language translation
+2022.wmt-1.97,2022,machine translation; data augmentation; BLEU score; sign language translation
+2022.wmt-1.98,2022,machine translation; multilingual translation; machine translation evaluation
+2022.wmt-1.99,2022,machine translation; machine translation evaluation
+2023.wmt-1.10,2023,machine translation; neural machine translation; transformer architecture
+2023.wmt-1.100,2023,machine translation; large language models; in-context learning; interpretability; machine translation evaluation
+2023.wmt-1.13,2023,sequence-to-sequence models; back-translation
+2023.wmt-1.15,2023,machine translation; prompt engineering; human evaluation
+2023.wmt-1.16,2023,machine translation; domain adaptation; curriculum learning; transformer architecture; back-translation
+2023.wmt-1.17,2023,machine translation; back-translation
+2023.wmt-1.18,2023,machine translation; multilingual translation; multilingual language models; evaluation metrics; BLEU score
+2023.wmt-1.19,2023,machine translation; data augmentation; transformer architecture; BLEU score; back-translation
+2023.wmt-1.20,2023,machine translation; neural machine translation; multilingual translation; BLEU score
+2023.wmt-1.21,2023,machine translation; robustness
+2023.wmt-1.22,2023,machine translation; evaluation metrics; machine translation evaluation
+2023.wmt-1.23,2023,machine translation; large language models
+2023.wmt-1.27,2023,machine translation; neural machine translation; domain adaptation; curriculum learning; back-translation
+2023.wmt-1.28,2023,machine translation; neural machine translation
+2023.wmt-1.3,2023,machine translation; human evaluation
+2023.wmt-1.31,2023,machine translation; neural machine translation; large language models; BLEU score
+2023.wmt-1.32,2023,domain adaptation; data augmentation; back-translation
+2023.wmt-1.33,2023,machine translation; neural machine translation; data augmentation; mixture of experts; machine translation evaluation
+2023.wmt-1.34,2023,machine translation; neural machine translation
+2023.wmt-1.35,2023,BLEU score; sign language translation
+2023.wmt-1.37,2023,machine translation; BLEU score
+2023.wmt-1.39,2023,machine translation; large language models; back-translation
+2023.wmt-1.4,2023,machine translation; human evaluation; sign language translation
+2023.wmt-1.40,2023,machine translation; large language models; low-resource languages
+2023.wmt-1.41,2023,large language models; human evaluation
+2023.wmt-1.42,2023,machine translation; evaluation metrics
+2023.wmt-1.43,2023,machine translation; document-level translation; large language models; few-shot learning; BLEU score
+2023.wmt-1.44,2023,machine translation; neural machine translation; large language models; in-context learning
+2023.wmt-1.45,2023,machine translation; multilingual translation; pruning; self-attention; cross-attention
+2023.wmt-1.46,2023,machine translation; neural machine translation; self-attention
+2023.wmt-1.47,2023,machine translation; multimodal machine translation
+2023.wmt-1.49,2023,machine translation; large language models; benchmark datasets; robustness
+2023.wmt-1.50,2023,machine translation; neural machine translation
+2023.wmt-1.51,2023,evaluation metrics; human evaluation
+2023.wmt-1.52,2023,machine translation; neural machine translation; low-resource languages
+2023.wmt-1.55,2023,machine translation; BLEU score
+2023.wmt-1.56,2023,machine translation; evaluation metrics; human evaluation
+2023.wmt-1.59,2023,machine translation; evaluation metrics
+2023.wmt-1.61,2023,machine translation; word embeddings; machine translation evaluation
+2023.wmt-1.62,2023,machine translation; knowledge distillation; evaluation metrics; machine translation evaluation
+2023.wmt-1.64,2023,large language models; evaluation metrics
+2023.wmt-1.69,2023,machine translation; large language models; transformer architecture; evaluation metrics; human evaluation; machine translation evaluation
+2023.wmt-1.72,2023,machine translation; data augmentation
+2023.wmt-1.75,2023,word embeddings; data augmentation; back-translation
+2023.wmt-1.78,2023,machine translation; large language models
+2023.wmt-1.80,2023,machine translation; large language models; constrained decoding
+2023.wmt-1.81,2023,machine translation; evaluation metrics
+2023.wmt-1.82,2023,machine translation; large language models
+2023.wmt-1.84,2023,machine translation; neural machine translation; terminology extraction
+2023.wmt-1.85,2023,machine translation; data augmentation; BLEU score
+2023.wmt-1.86,2023,machine translation; neural machine translation; BLEU score
+2023.wmt-1.87,2023,machine translation; neural machine translation; subword tokenization; low-resource languages; BLEU score; back-translation
+2023.wmt-1.89,2023,machine translation; transfer learning
+2023.wmt-1.9,2023,data augmentation; self-attention; back-translation
+2023.wmt-1.90,2023,machine translation; low-resource machine translation; data augmentation; back-translation
+2023.wmt-1.91,2023,machine translation; neural machine translation; word embeddings
+2023.wmt-1.92,2023,machine translation; neural machine translation; BLEU score
+2023.wmt-1.94,2023,machine translation; data augmentation; BLEU score
+2023.wmt-1.96,2023,machine translation; evaluation metrics; machine translation evaluation
+2023.wmt-1.97,2023,machine translation; large language models; behavioral testing
+2023.wmt-1.99,2023,machine translation; evaluation metrics; robustness
+2024.wmt-1.1,2024,machine translation; large language models
+2024.wmt-1.10,2024,machine translation; neural machine translation; language modeling; masked language modeling; transformer architecture
+2024.wmt-1.100,2024,machine translation; large language models; human evaluation
+2024.wmt-1.101,2024,machine translation; document-level translation
+2024.wmt-1.103,2024,machine translation; prompt engineering
+2024.wmt-1.104,2024,machine translation; large language models
+2024.wmt-1.106,2024,machine translation; large language models; human evaluation
+2024.wmt-1.107,2024,machine translation; large language models
+2024.wmt-1.108,2024,machine translation; neural machine translation; label smoothing
+2024.wmt-1.109,2024,beam search; human evaluation; reward hacking
+2024.wmt-1.11,2024,machine translation; neural machine translation; large language models
+2024.wmt-1.111,2024,machine translation; robustness; state space models
+2024.wmt-1.113,2024,machine translation; multi-task learning
+2024.wmt-1.114,2024,machine translation; neural machine translation; large language models; domain adaptation
+2024.wmt-1.116,2024,machine translation; neural machine translation; large language models; interpretability
+2024.wmt-1.117,2024,machine translation; evaluation metrics
+2024.wmt-1.119,2024,large language models; speech recognition
+2024.wmt-1.120,2024,machine translation; large language models
+2024.wmt-1.122,2024,machine translation; large language models; preference optimization
+2024.wmt-1.124,2024,machine translation; neural machine translation; large language models; transformer architecture; scaling laws
+2024.wmt-1.125,2024,machine translation; large language models; in-context learning; low-resource languages; human evaluation
+2024.wmt-1.126,2024,machine translation; neural machine translation
+2024.wmt-1.127,2024,machine translation; large language models; decoding strategies; evaluation metrics; preference optimization
+2024.wmt-1.128,2024,machine translation; neural machine translation; large language models; low-resource languages
+2024.wmt-1.129,2024,machine translation; neural machine translation; large language models; knowledge distillation; evaluation metrics
+2024.wmt-1.130,2024,machine translation; multimodal machine translation
+2024.wmt-1.131,2024,machine translation; low-resource languages; human evaluation
+2024.wmt-1.14,2024,machine translation; document-level translation; large language models
+2024.wmt-1.15,2024,machine translation; neural machine translation; multilingual translation; BLEU score; back-translation
+2024.wmt-1.16,2024,speech translation; low-resource languages; preference optimization
+2024.wmt-1.19,2024,machine translation; large language models; evaluation metrics
+2024.wmt-1.2,2024,machine translation; evaluation metrics
+2024.wmt-1.20,2024,large language models; data augmentation; speech recognition; robustness
+2024.wmt-1.21,2024,machine translation; machine translation evaluation
+2024.wmt-1.22,2024,machine translation; back-translation
+2024.wmt-1.23,2024,machine translation; large language models; instruction tuning
+2024.wmt-1.26,2024,machine translation; large language models
+2024.wmt-1.27,2024,machine translation; large language models
+2024.wmt-1.28,2024,machine translation; large language models
+2024.wmt-1.29,2024,machine translation; evaluation metrics
+2024.wmt-1.3,2024,machine translation; neural machine translation; large language models; gender bias
+2024.wmt-1.30,2024,machine translation; prompt injection
+2024.wmt-1.32,2024,machine translation; calibration
+2024.wmt-1.33,2024,machine translation; sentence embeddings; evaluation metrics
+2024.wmt-1.36,2024,machine translation; transfer learning; cross-lingual transfer; low-resource languages; evaluation metrics
+2024.wmt-1.37,2024,machine translation; neural machine translation; large language models
+2024.wmt-1.38,2024,machine translation; translation quality estimation; low-resource languages
+2024.wmt-1.39,2024,machine translation; large language models; data augmentation
+2024.wmt-1.40,2024,machine translation; data augmentation
+2024.wmt-1.41,2024,low-resource languages; multilingual benchmarks
+2024.wmt-1.42,2024,machine translation; low-resource languages
+2024.wmt-1.44,2024,machine translation; low-resource languages
+2024.wmt-1.45,2024,machine translation; neural machine translation; multilingual translation; low-resource languages; machine translation evaluation
+2024.wmt-1.46,2024,machine translation; low-resource languages; benchmark datasets
+2024.wmt-1.47,2024,machine translation; low-resource languages; machine translation evaluation
+2024.wmt-1.48,2024,machine translation; low-resource machine translation
+2024.wmt-1.49,2024,machine translation; machine translation evaluation
+2024.wmt-1.5,2024,machine translation; large language models
+2024.wmt-1.50,2024,machine translation; neural machine translation
+2024.wmt-1.51,2024,machine translation; terminology extraction
+2024.wmt-1.53,2024,large language models; data augmentation
+2024.wmt-1.54,2024,machine translation; low-resource machine translation
+2024.wmt-1.56,2024,machine translation; human evaluation
+2024.wmt-1.57,2024,machine translation; low-resource languages
+2024.wmt-1.58,2024,machine translation; human evaluation
+2024.wmt-1.60,2024,machine translation; large language models
+2024.wmt-1.61,2024,machine translation; low-resource machine translation; transformer architecture
+2024.wmt-1.65,2024,machine translation; sentence embeddings; low-resource languages; BLEU score; back-translation
+2024.wmt-1.66,2024,machine translation; neural machine translation; transformer architecture; low-resource languages
+2024.wmt-1.67,2024,large language models; in-context learning
+2024.wmt-1.69,2024,machine translation; transfer learning; low-resource languages
+2024.wmt-1.73,2024,machine translation; neural machine translation; BLEU score
+2024.wmt-1.74,2024,machine translation; multilingual translation; BLEU score
+2024.wmt-1.75,2024,machine translation; neural machine translation; image captioning
+2024.wmt-1.76,2024,machine translation; multimodal machine translation
+2024.wmt-1.79,2024,machine translation; large language models; knowledge distillation; multimodal machine translation
+2024.wmt-1.8,2024,machine translation; large language models; evaluation metrics
+2024.wmt-1.80,2024,adapter layers; image captioning
+2024.wmt-1.81,2024,large language models; image captioning; BLEU score
+2024.wmt-1.82,2024,large language models; low-resource languages; BLEU score
+2024.wmt-1.85,2024,machine translation; neural machine translation; transfer learning; low-resource languages
+2024.wmt-1.86,2024,transformer architecture; low-resource languages; BLEU score
+2024.wmt-1.87,2024,machine translation; neural machine translation; language identification; low-resource languages
+2024.wmt-1.88,2024,machine translation; low-resource languages
+2024.wmt-1.89,2024,machine translation; language identification; low-resource languages; BLEU score; robustness
+2024.wmt-1.9,2024,machine translation; neural machine translation; large language models; curriculum learning; preference optimization; back-translation
+2024.wmt-1.90,2024,low-resource languages; BLEU score
+2024.wmt-1.91,2024,large language models; low-resource languages
+2024.wmt-1.92,2024,low-resource languages; preference optimization
+2024.wmt-1.93,2024,machine translation; neural machine translation; domain adaptation; low-resource languages; back-translation
+2024.wmt-1.99,2024,machine translation; large language models

@@ -1,0 +1,50 @@
+{"concept": "adversarial training", "papers": ["2023.argmining-1.23"]}
+{"concept": "argument mining", "papers": ["2020.argmining-1.0", "2020.argmining-1.1", "2020.argmining-1.4", "2020.argmining-1.5", "2020.argmining-1.6", "2020.argmining-1.8", "2021.argmining-1.0", "2021.argmining-1.1", "2021.argmining-1.14", "2021.argmining-1.15", "2021.argmining-1.16", "2021.argmining-1.19", "2021.argmining-1.4", "2021.argmining-1.8", "2021.argmining-1.9", "2022.argmining-1.0", "2022.argmining-1.10", "2022.argmining-1.11", "2022.argmining-1.12", "2022.argmining-1.13", "2022.argmining-1.14", "2022.argmining-1.15", "2022.argmining-1.16", "2022.argmining-1.17", "2022.argmining-1.19", "2022.argmining-1.7", "2022.argmining-1.8", "2023.argmining-1.0", "2023.argmining-1.12", "2023.argmining-1.13", "2023.argmining-1.14", "2023.argmining-1.18", "2023.argmining-1.2", "2023.argmining-1.25", "2023.argmining-1.9", "2024.argmining-1.0", "2024.argmining-1.1", "2024.argmining-1.10", "2024.argmining-1.11", "2024.argmining-1.15", "2024.argmining-1.19", "2024.argmining-1.2", "2024.argmining-1.5", "2024.argmining-1.6", "2024.argmining-1.7", "2024.argmining-1.8", "W16-2800", "W16-2805", "W16-2819", "W17-5100", "W17-5109", "W17-5110", "W17-5111", "W17-5112", "W17-5113", "W17-5114", "W17-5115", "W18-5200", "W18-5202", "W18-5208", "W18-5209", "W18-5210", "W18-5217", "W19-4500", "W19-4501", "W19-4502", "W19-4505", "W19-4506", "W19-4508"]}
+{"concept": "benchmark datasets", "papers": ["2024.argmining-1.6"]}
+{"concept": "claim detection", "papers": ["2022.argmining-1.17", "W17-5110"]}
+{"concept": "computational argumentation", "papers": ["2020.argmining-1.3", "2020.argmining-1.5", "2020.argmining-1.9", "2022.argmining-1.4", "2024.argmining-1.2", "W16-2814", "W17-5106", "W19-4502"]}
+{"concept": "contrastive learning", "papers": ["2021.argmining-1.19", "2022.argmining-1.8"]}
+{"concept": "counterfactual explanations", "papers": ["2023.argmining-1.11"]}
+{"concept": "cross-lingual transfer", "papers": ["W18-5216"]}
+{"concept": "crowdsourcing", "papers": ["2020.argmining-1.13", "2021.argmining-1.6", "W18-5218"]}
+{"concept": "data augmentation", "papers": ["2022.argmining-1.2", "2023.argmining-1.24", "2024.argmining-1.9"]}
+{"concept": "discourse parsing", "papers": ["W19-4505", "W19-4512"]}
+{"concept": "domain adaptation", "papers": ["2023.argmining-1.26"]}
+{"concept": "domain generalization", "papers": ["2023.argmining-1.24"]}
+{"concept": "extractive summarization", "papers": ["2021.argmining-1.19"]}
+{"concept": "fake news detection", "papers": ["W19-4518"]}
+{"concept": "few-shot learning", "papers": ["2023.argmining-1.18"]}
+{"concept": "information retrieval", "papers": ["2022.argmining-1.19"]}
+{"concept": "knowledge graphs", "papers": ["2022.argmining-1.9"]}
+{"concept": "language modeling", "papers": ["2023.argmining-1.26"]}
+{"concept": "large language models", "papers": ["2022.argmining-1.8", "2023.argmining-1.1", "2023.argmining-1.18", "2023.argmining-1.7", "2024.argmining-1.13", "2024.argmining-1.15", "2024.argmining-1.18", "2024.argmining-1.19"]}
+{"concept": "long short-term memory", "papers": ["W19-4509"]}
+{"concept": "machine translation", "papers": ["W17-5108"]}
+{"concept": "masked language modeling", "papers": ["2023.argmining-1.26"]}
+{"concept": "multi-task learning", "papers": ["2021.argmining-1.15", "2022.argmining-1.8", "2024.argmining-1.5", "W18-5216"]}
+{"concept": "multimodal learning", "papers": ["2023.argmining-1.20"]}
+{"concept": "named entity recognition", "papers": ["W19-4506"]}
+{"concept": "natural language inference", "papers": ["2022.argmining-1.10"]}
+{"concept": "opinion summarization", "papers": ["2021.argmining-1.17"]}
+{"concept": "persuasion", "papers": ["2022.argmining-1.1", "2023.argmining-1.19", "W19-4519"]}
+{"concept": "pragmatics", "papers": ["2023.argmining-1.21", "2023.argmining-1.24", "2023.argmining-1.25", "2024.argmining-1.4"]}
+{"concept": "prompt engineering", "papers": ["2022.argmining-1.8"]}
+{"concept": "prompt tuning", "papers": ["2023.argmining-1.7"]}
+{"concept": "query expansion", "papers": ["2021.argmining-1.4"]}
+{"concept": "question answering", "papers": ["W17-5111"]}
+{"concept": "recurrent neural networks", "papers": ["W18-5208"]}
+{"concept": "relation extraction", "papers": ["W18-5202"]}
+{"concept": "reproducibility", "papers": ["2021.argmining-1.5"]}
+{"concept": "robustness", "papers": ["2022.argmining-1.16", "2022.argmining-1.5", "2023.argmining-1.21", "2023.argmining-1.23", "2024.argmining-1.16", "2024.argmining-1.4"]}
+{"concept": "sentence embeddings", "papers": ["2024.argmining-1.18", "W19-4516"]}
+{"concept": "sentiment analysis", "papers": ["W19-4508"]}
+{"concept": "stance detection", "papers": ["2021.argmining-1.5", "2023.argmining-1.2", "2023.argmining-1.5", "W19-4518"]}
+{"concept": "statistical machine translation", "papers": ["W17-5108"]}
+{"concept": "text classification", "papers": ["2021.argmining-1.1", "2021.argmining-1.7", "2023.argmining-1.23"]}
+{"concept": "text segmentation", "papers": ["2023.argmining-1.6", "W19-4502"]}
+{"concept": "text summarization", "papers": ["2021.argmining-1.16"]}
+{"concept": "textual entailment", "papers": ["2020.argmining-1.7"]}
+{"concept": "tool use", "papers": ["2024.argmining-1.5"]}
+{"concept": "topic modeling", "papers": ["2020.argmining-1.7", "W17-5113"]}
+{"concept": "transfer learning", "papers": ["2022.argmining-1.10", "W19-4505"]}
+{"concept": "word embeddings", "papers": ["2020.argmining-1.9", "2021.argmining-1.5", "W19-4509"]}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Backtest on COLING: gaps as of 2019 among concepts with 6 or more papers, cosine 0.7 or more, and no shared paper at all up to then. Did any of them get at least 2 joint papers later? Tagger output and paper years are attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "concepts.jsonl": "use-cases/files/010/concepts.jsonl",
+    "papers.csv": "use-cases/files/010/papers.csv"
+  }
+}

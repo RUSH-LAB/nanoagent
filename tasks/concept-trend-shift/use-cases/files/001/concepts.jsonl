@@ -1,0 +1,93 @@
+{"concept": "active learning", "papers": ["W16-0535"]}
+{"concept": "annotation tools", "papers": ["2021.bea-1.4"]}
+{"concept": "argument mining", "papers": ["2021.bea-1.10", "2021.bea-1.22", "2022.bea-1.17", "2024.bea-1.36"]}
+{"concept": "authorship attribution", "papers": ["W16-0527"]}
+{"concept": "automated essay scoring", "papers": ["2020.bea-1.15", "2020.bea-1.3", "2021.bea-1.9", "2024.bea-1.14", "2024.bea-1.18", "2024.bea-1.23", "2024.bea-1.26", "W17-5017", "W19-4409", "W19-4446", "W19-4450"]}
+{"concept": "back-translation", "papers": ["W19-4417", "W19-4424"]}
+{"concept": "beam search", "papers": ["W19-4420"]}
+{"concept": "benchmark datasets", "papers": ["2022.bea-1.24", "2023.bea-1.57"]}
+{"concept": "bias and fairness", "papers": ["2024.bea-1.20"]}
+{"concept": "byte-pair encoding", "papers": ["W19-4421"]}
+{"concept": "calibration", "papers": ["2021.bea-1.16", "2023.bea-1.49", "W19-4403"]}
+{"concept": "chain-of-thought prompting", "papers": ["2024.bea-1.23"]}
+{"concept": "chatbots", "papers": ["2022.bea-1.28", "2023.bea-1.7", "2024.bea-1.4"]}
+{"concept": "contextual embeddings", "papers": ["2023.bea-1.46", "2024.bea-1.53", "W19-4410"]}
+{"concept": "contrastive learning", "papers": ["2023.bea-1.36"]}
+{"concept": "cross-lingual transfer", "papers": ["2021.bea-1.1"]}
+{"concept": "crowdsourcing", "papers": ["2020.bea-1.17", "2023.bea-1.21"]}
+{"concept": "data augmentation", "papers": ["2020.bea-1.4", "2021.bea-1.2", "2023.bea-1.13", "2023.bea-1.22", "2024.bea-1.10", "2024.bea-1.41", "2024.bea-1.46", "W18-0502"]}
+{"concept": "decoding strategies", "papers": ["2022.bea-1.28"]}
+{"concept": "dependency parsing", "papers": ["W19-4428"]}
+{"concept": "dialogue systems", "papers": ["2021.bea-1.20", "2022.bea-1.28", "2023.bea-1.26", "2023.bea-1.56", "W17-5002", "W18-0502"]}
+{"concept": "direct preference optimization", "papers": ["2024.bea-1.10"]}
+{"concept": "discourse parsing", "papers": ["2022.bea-1.25"]}
+{"concept": "distractor generation", "papers": ["2024.bea-1.19", "W17-5015", "W17-5034", "W18-0533", "W19-4448"]}
+{"concept": "domain adaptation", "papers": ["2021.bea-1.11", "2023.bea-1.15"]}
+{"concept": "educational applications", "papers": ["2020.bea-1.0", "2021.bea-1.0", "2022.bea-1.0", "2022.bea-1.15", "2022.bea-1.29", "2023.bea-1.0", "2023.bea-1.21", "2023.bea-1.5", "2023.bea-1.60", "2023.bea-1.65", "2024.bea-1.0", "2024.bea-1.39", "2024.bea-1.46", "2024.bea-1.5", "W16-0500", "W17-5000", "W17-5003", "W17-5034", "W18-0500", "W18-0537", "W19-4400", "W19-4401", "W19-4414", "W19-4419", "W19-4421", "W19-4448"]}
+{"concept": "evaluation metrics", "papers": ["2023.bea-1.64", "2024.bea-1.6", "W17-5039"]}
+{"concept": "fact verification", "papers": ["2022.bea-1.10"]}
+{"concept": "few-shot learning", "papers": ["2023.bea-1.65", "2024.bea-1.20", "2024.bea-1.33"]}
+{"concept": "gender bias", "papers": ["2023.bea-1.13"]}
+{"concept": "grammatical error correction", "papers": ["2020.bea-1.16", "2020.bea-1.21", "2021.bea-1.12", "2021.bea-1.4", "2021.bea-1.8", "2022.bea-1.9", "2023.bea-1.13", "2023.bea-1.18", "2023.bea-1.19", "2023.bea-1.38", "2023.bea-1.41", "2024.bea-1.2", "2024.bea-1.21", "2024.bea-1.3", "2024.bea-1.6", "W16-0530", "W17-5010", "W17-5019", "W17-5037", "W17-5039", "W18-0529", "W19-4406", "W19-4408", "W19-4412", "W19-4413", "W19-4414", "W19-4415", "W19-4417", "W19-4418", "W19-4419", "W19-4420", "W19-4421", "W19-4422", "W19-4423", "W19-4424", "W19-4425", "W19-4426", "W19-4427", "W19-4449"]}
+{"concept": "handwriting recognition", "papers": ["2023.bea-1.28"]}
+{"concept": "human evaluation", "papers": ["2021.bea-1.6", "2022.bea-1.10", "2023.bea-1.5", "2023.bea-1.63", "2023.bea-1.64", "2024.bea-1.19", "W17-5014"]}
+{"concept": "in-context learning", "papers": ["2023.bea-1.60", "2023.bea-1.62", "2024.bea-1.24", "2024.bea-1.33"]}
+{"concept": "information retrieval", "papers": ["2023.bea-1.17", "2023.bea-1.33", "W16-0521", "W18-0548"]}
+{"concept": "interpretability", "papers": ["2022.bea-1.15", "2023.bea-1.19", "2023.bea-1.20", "2023.bea-1.32", "2023.bea-1.42", "W18-0505"]}
+{"concept": "knowledge distillation", "papers": ["2023.bea-1.15"]}
+{"concept": "language acquisition", "papers": ["2024.bea-1.29", "W18-0504", "W18-0506", "W18-0513", "W18-0523", "W18-0524", "W18-0525", "W18-0526", "W18-0527", "W18-0534", "W18-0543", "W18-0544", "W18-0545", "W18-0546", "W18-0547"]}
+{"concept": "language identification", "papers": ["W17-5007", "W17-5022", "W17-5023", "W17-5024", "W17-5025", "W17-5026", "W17-5027", "W17-5028", "W17-5041", "W17-5042", "W17-5043", "W17-5044", "W17-5045", "W17-5046", "W17-5047", "W17-5048", "W17-5049", "W18-0534", "W19-4409", "W19-4429"]}
+{"concept": "language learning applications", "papers": ["2023.bea-1.43", "W17-5005"]}
+{"concept": "language modeling", "papers": ["2020.bea-1.11", "2023.bea-1.60", "2024.bea-1.8", "W19-4412", "W19-4448"]}
+{"concept": "large language models", "papers": ["2022.bea-1.21", "2023.bea-1.16", "2023.bea-1.2", "2023.bea-1.21", "2023.bea-1.27", "2023.bea-1.31", "2023.bea-1.32", "2023.bea-1.33", "2023.bea-1.34", "2023.bea-1.46", "2023.bea-1.49", "2023.bea-1.5", "2023.bea-1.52", "2023.bea-1.54", "2023.bea-1.58", "2023.bea-1.60", "2023.bea-1.61", "2023.bea-1.65", "2023.bea-1.9", "2024.bea-1.1", "2024.bea-1.10", "2024.bea-1.14", "2024.bea-1.15", "2024.bea-1.16", "2024.bea-1.18", "2024.bea-1.19", "2024.bea-1.23", "2024.bea-1.24", "2024.bea-1.25", "2024.bea-1.3", "2024.bea-1.30", "2024.bea-1.33", "2024.bea-1.41", "2024.bea-1.44", "2024.bea-1.47", "2024.bea-1.49", "2024.bea-1.5", "2024.bea-1.51", "2024.bea-1.53", "2024.bea-1.54", "2024.bea-1.56", "2024.bea-1.6", "2024.bea-1.7", "2024.bea-1.9"]}
+{"concept": "learning to rank", "papers": ["W18-0533"]}
+{"concept": "lexical semantics", "papers": ["W18-0517"]}
+{"concept": "long short-term memory", "papers": ["W18-0540"]}
+{"concept": "low-resource languages", "papers": ["2021.bea-1.12", "2024.bea-1.52"]}
+{"concept": "machine translation", "papers": ["2020.bea-1.18", "2020.bea-1.21", "2023.bea-1.19", "2023.bea-1.23", "2024.bea-1.36", "2024.bea-1.55", "2024.bea-1.6", "W17-5032", "W17-5037", "W17-5039", "W19-4413", "W19-4416", "W19-4417", "W19-4424", "W19-4425"]}
+{"concept": "masked language modeling", "papers": ["2024.bea-1.8"]}
+{"concept": "math word problems", "papers": ["2023.bea-1.12"]}
+{"concept": "mathematical reasoning", "papers": ["2023.bea-1.12"]}
+{"concept": "multi-task learning", "papers": ["2021.bea-1.22", "2023.bea-1.42", "2024.bea-1.26", "W18-0503", "W19-4409", "W19-4424"]}
+{"concept": "multimodal dialogue", "papers": ["2023.bea-1.56"]}
+{"concept": "named entity recognition", "papers": ["2023.bea-1.19", "2024.bea-1.49"]}
+{"concept": "natural language inference", "papers": ["2023.bea-1.34"]}
+{"concept": "neural machine translation", "papers": ["2020.bea-1.18", "2020.bea-1.21", "W19-4416", "W19-4417", "W19-4424"]}
+{"concept": "open-domain dialogue", "papers": ["2022.bea-1.28"]}
+{"concept": "optical character recognition", "papers": ["2023.bea-1.55"]}
+{"concept": "paraphrase identification", "papers": ["2022.bea-1.30"]}
+{"concept": "plagiarism detection", "papers": ["2023.bea-1.58", "W16-0527", "W19-4445"]}
+{"concept": "preference optimization", "papers": ["2024.bea-1.10"]}
+{"concept": "program repair", "papers": ["2024.bea-1.15"]}
+{"concept": "pruning", "papers": ["2020.bea-1.6", "2021.bea-1.21"]}
+{"concept": "psycholinguistics", "papers": ["W17-5035", "W18-0540", "W19-4402"]}
+{"concept": "question answering", "papers": ["2021.bea-1.17", "2023.bea-1.17", "W18-0532", "W19-4402", "W19-4435"]}
+{"concept": "question generation", "papers": ["2021.bea-1.17", "2022.bea-1.10", "2022.bea-1.26", "2023.bea-1.10", "2023.bea-1.22", "2023.bea-1.47", "2023.bea-1.55", "2023.bea-1.9", "2024.bea-1.1", "2024.bea-1.10", "W17-5034", "W17-5038", "W18-0530", "W19-4437"]}
+{"concept": "readability assessment", "papers": ["2020.bea-1.1", "2022.bea-1.19", "2022.bea-1.5", "2023.bea-1.37", "2024.bea-1.17", "2024.bea-1.28", "W16-0502", "W17-5013", "W18-0535", "W19-4437"]}
+{"concept": "reading comprehension", "papers": ["2021.bea-1.20", "2022.bea-1.10", "2022.bea-1.26", "2023.bea-1.10", "2023.bea-1.22", "2023.bea-1.30", "2023.bea-1.47", "2023.bea-1.52", "W18-0513", "W19-4437"]}
+{"concept": "recurrent neural networks", "papers": ["2020.bea-1.13", "2020.bea-1.6", "2021.bea-1.21", "2021.bea-1.7", "W17-5025", "W18-0547", "W19-4416"]}
+{"concept": "reproducibility", "papers": ["2024.bea-1.3", "W19-4423", "W19-4438"]}
+{"concept": "response generation", "papers": ["2023.bea-1.65"]}
+{"concept": "robustness", "papers": ["2023.bea-1.17", "2024.bea-1.37", "W19-4440"]}
+{"concept": "second language acquisition modeling", "papers": ["W18-0506", "W18-0523", "W18-0525", "W18-0526", "W18-0543", "W18-0544", "W18-0545", "W18-0546", "W18-0547"]}
+{"concept": "semantic role labeling", "papers": ["2024.bea-1.49", "W18-0530"]}
+{"concept": "sentence embeddings", "papers": ["2022.bea-1.30"]}
+{"concept": "sentiment analysis", "papers": ["W19-4446"]}
+{"concept": "sequence-to-sequence models", "papers": ["W18-0547", "W19-4427"]}
+{"concept": "speech recognition", "papers": ["2020.bea-1.12", "2022.bea-1.13", "2022.bea-1.9", "2023.bea-1.14", "2023.bea-1.56", "W19-4432"]}
+{"concept": "spelling correction", "papers": ["W19-4407", "W19-4411"]}
+{"concept": "spoken language understanding", "papers": ["2023.bea-1.56"]}
+{"concept": "statistical machine translation", "papers": ["W17-5037", "W19-4413", "W19-4425"]}
+{"concept": "synthetic data generation", "papers": ["2020.bea-1.21", "2021.bea-1.4", "2024.bea-1.2"]}
+{"concept": "task-oriented dialogue", "papers": ["2023.bea-1.56"]}
+{"concept": "text classification", "papers": ["W17-5009", "W17-5036"]}
+{"concept": "text segmentation", "papers": ["2021.bea-1.11"]}
+{"concept": "text simplification", "papers": ["2021.bea-1.2", "2022.bea-1.24", "2023.bea-1.37", "W17-5013", "W17-5035", "W18-0503", "W18-0505", "W18-0535", "W19-4444"]}
+{"concept": "text summarization", "papers": ["2024.bea-1.6"]}
+{"concept": "topic modeling", "papers": ["2022.bea-1.17"]}
+{"concept": "transfer learning", "papers": ["2020.bea-1.18", "2020.bea-1.20", "2022.bea-1.15", "2023.bea-1.3", "2024.bea-1.13", "2024.bea-1.36", "W19-4423"]}
+{"concept": "transformer architecture", "papers": ["W19-4412"]}
+{"concept": "tutoring dialogue", "papers": ["2020.bea-1.5"]}
+{"concept": "weak supervision", "papers": ["2021.bea-1.9"]}
+{"concept": "word embeddings", "papers": ["2020.bea-1.18", "2024.bea-1.44", "2024.bea-1.48", "2024.bea-1.56", "W17-5016", "W18-0517", "W18-0519", "W18-0540", "W19-4432", "W19-4448"]}
+{"concept": "zero-shot learning", "papers": ["2022.bea-1.8"]}

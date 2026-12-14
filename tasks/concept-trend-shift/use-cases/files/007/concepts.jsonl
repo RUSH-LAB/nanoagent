@@ -1,0 +1,111 @@
+{"concept": "BLEU score", "papers": ["2020.bionlp-1.16"]}
+{"concept": "abstractive summarization", "papers": ["2021.bionlp-1.28", "2021.bionlp-1.32", "2021.bionlp-1.35", "2021.bionlp-1.37", "2021.bionlp-1.38", "2023.bionlp-1.55", "2023.bionlp-1.60", "2023.bionlp-1.64", "2024.bionlp-1.69", "2024.bionlp-1.78"]}
+{"concept": "active learning", "papers": ["2024.bionlp-1.25", "W17-2314"]}
+{"concept": "adversarial examples", "papers": ["2021.bionlp-1.13"]}
+{"concept": "adversarial training", "papers": ["2021.bionlp-1.13", "2021.bionlp-1.29", "W18-2315", "W19-5046"]}
+{"concept": "autoregressive language models", "papers": ["2023.bionlp-1.65"]}
+{"concept": "back-translation", "papers": ["2022.bionlp-1.6", "2023.bionlp-1.20"]}
+{"concept": "beam search", "papers": ["2024.bionlp-1.64"]}
+{"concept": "benchmark datasets", "papers": ["2021.bionlp-1.1", "2022.bionlp-1.37", "2022.bionlp-1.40", "2023.bionlp-1.59", "2024.bionlp-1.14", "W17-2303"]}
+{"concept": "biomedical text mining", "papers": ["2020.bionlp-1.21", "2020.bionlp-1.22", "2021.bionlp-1.18", "2022.bionlp-1.15", "2023.bionlp-1.5", "D19-5701", "D19-5729", "W18-2311", "W18-2317"]}
+{"concept": "calibration", "papers": ["2023.bionlp-1.39", "2023.bionlp-1.59"]}
+{"concept": "claim detection", "papers": ["2021.bionlp-1.15"]}
+{"concept": "clinical decision support", "papers": ["W18-2313", "W19-5007"]}
+{"concept": "clinical natural language processing", "papers": ["2020.bionlp-1.22", "2024.bionlp-1.21"]}
+{"concept": "contextual embeddings", "papers": ["2020.bionlp-1.9", "2022.bionlp-1.32"]}
+{"concept": "continual learning", "papers": ["2021.bionlp-1.3"]}
+{"concept": "contrastive learning", "papers": ["2021.bionlp-1.1", "2022.bionlp-1.8", "2023.bionlp-1.9", "2024.bionlp-1.1"]}
+{"concept": "coreference resolution", "papers": ["2022.bionlp-1.2", "D19-5725", "D19-5727", "W18-2324"]}
+{"concept": "cross-lingual transfer", "papers": ["2022.bionlp-1.20"]}
+{"concept": "crowdsourcing", "papers": ["W19-5003"]}
+{"concept": "curriculum learning", "papers": ["2023.bionlp-1.31"]}
+{"concept": "data augmentation", "papers": ["2020.bionlp-1.11", "2021.bionlp-1.1", "2022.bionlp-1.12", "2022.bionlp-1.29", "2022.bionlp-1.39", "2022.bionlp-1.6", "2023.bionlp-1.27", "2023.bionlp-1.48", "2023.bionlp-1.49", "2023.bionlp-1.50", "2024.bionlp-1.21", "2024.bionlp-1.79", "W19-5048"]}
+{"concept": "data selection", "papers": ["2024.bionlp-1.27"]}
+{"concept": "dependency parsing", "papers": ["D19-5728", "W18-2311"]}
+{"concept": "depression detection", "papers": ["2023.bionlp-1.9"]}
+{"concept": "dialogue summarization", "papers": ["2022.bionlp-1.9"]}
+{"concept": "dialogue systems", "papers": ["2022.bionlp-1.10"]}
+{"concept": "differential privacy", "papers": ["2023.bionlp-1.18", "2024.bionlp-1.2"]}
+{"concept": "distant supervision", "papers": ["2020.bionlp-1.20", "2022.bionlp-1.15", "2022.bionlp-1.16", "2022.bionlp-1.17", "2022.bionlp-1.28", "2023.bionlp-1.14", "2024.bionlp-1.17", "W16-3011", "W17-2315", "W17-2323", "W19-5012"]}
+{"concept": "domain adaptation", "papers": ["2020.bionlp-1.17", "2020.bionlp-1.22", "2021.bionlp-1.11", "2021.bionlp-1.24", "2023.bionlp-1.42", "2024.bionlp-1.1", "2024.bionlp-1.27", "2024.bionlp-1.36", "2024.bionlp-1.69", "W17-2320", "W18-2301", "W18-2315", "W18-2325", "W19-5009"]}
+{"concept": "domain generalization", "papers": ["2023.bionlp-1.1"]}
+{"concept": "entity disambiguation", "papers": ["2023.bionlp-1.3", "2024.bionlp-1.40"]}
+{"concept": "entity linking", "papers": ["2021.bionlp-1.18", "2021.bionlp-1.20", "2022.bionlp-1.31", "2022.bionlp-1.9", "2023.bionlp-1.3", "2023.bionlp-1.32", "2024.bionlp-1.29", "2024.bionlp-1.40", "D19-5721", "W17-2305"]}
+{"concept": "evaluation metrics", "papers": ["2020.bionlp-1.19", "2021.bionlp-1.33", "2022.bionlp-1.25", "2022.bionlp-1.33", "2022.bionlp-1.35", "2023.bionlp-1.43", "2023.bionlp-1.62", "2023.bionlp-1.64", "2024.bionlp-1.18", "2024.bionlp-1.22", "2024.bionlp-1.40", "2024.bionlp-1.51", "2024.bionlp-1.58", "D19-5725"]}
+{"concept": "event extraction", "papers": ["2020.bionlp-1.21", "2022.bionlp-1.28", "2023.bionlp-1.12", "2023.bionlp-1.13", "2023.bionlp-1.16", "D19-5717", "W16-3003", "W16-3010", "W17-2315", "W17-2331", "W17-2340", "W18-2311", "W19-5014"]}
+{"concept": "extractive summarization", "papers": ["2021.bionlp-1.10", "2021.bionlp-1.28", "2021.bionlp-1.36", "2022.bionlp-1.22", "2023.bionlp-1.60", "W17-2307"]}
+{"concept": "factual consistency", "papers": ["2021.bionlp-1.35", "2022.bionlp-1.35"]}
+{"concept": "fake news detection", "papers": ["2021.bionlp-1.15"]}
+{"concept": "feature attribution", "papers": ["2022.bionlp-1.33"]}
+{"concept": "few-shot learning", "papers": ["2021.bionlp-1.3", "2023.bionlp-1.2", "2024.bionlp-1.70", "2024.bionlp-1.9"]}
+{"concept": "gender bias", "papers": ["2020.bionlp-1.1"]}
+{"concept": "human evaluation", "papers": ["2022.bionlp-1.1", "2022.bionlp-1.10", "2022.bionlp-1.20", "2022.bionlp-1.27", "2022.bionlp-1.35"]}
+{"concept": "in-context learning", "papers": ["2024.bionlp-1.22", "2024.bionlp-1.26", "2024.bionlp-1.52"]}
+{"concept": "information retrieval", "papers": ["2021.bionlp-1.26", "2021.bionlp-1.27", "2022.bionlp-1.6", "2023.bionlp-1.11", "D19-5729", "W16-3007", "W17-2328", "W18-2310", "W19-5010", "W19-5039", "W19-5059"]}
+{"concept": "instruction tuning", "papers": ["2024.bionlp-1.21", "2024.bionlp-1.70", "2024.bionlp-1.9"]}
+{"concept": "interpretability", "papers": ["2021.bionlp-1.1", "2022.bionlp-1.41"]}
+{"concept": "knowledge base question answering", "papers": ["2021.bionlp-1.7"]}
+{"concept": "knowledge distillation", "papers": ["2022.bionlp-1.24", "2022.bionlp-1.41", "W19-5040"]}
+{"concept": "knowledge graph completion", "papers": ["2020.bionlp-1.20"]}
+{"concept": "knowledge graph embedding", "papers": ["2020.bionlp-1.18"]}
+{"concept": "knowledge graphs", "papers": ["2020.bionlp-1.18", "2020.bionlp-1.20", "2022.bionlp-1.10", "2022.bionlp-1.11", "2022.bionlp-1.8", "2023.bionlp-1.12", "2023.bionlp-1.33", "2024.bionlp-1.13", "2024.bionlp-1.23"]}
+{"concept": "language modeling", "papers": ["2022.bionlp-1.6", "2023.bionlp-1.32", "2024.bionlp-1.66", "W19-5054"]}
+{"concept": "large language models", "papers": ["2023.bionlp-1.15", "2023.bionlp-1.22", "2023.bionlp-1.26", "2023.bionlp-1.30", "2023.bionlp-1.37", "2023.bionlp-1.42", "2023.bionlp-1.49", "2023.bionlp-1.57", "2023.bionlp-1.63", "2023.bionlp-1.66", "2023.bionlp-1.8", "2024.bionlp-1.10", "2024.bionlp-1.11", "2024.bionlp-1.13", "2024.bionlp-1.14", "2024.bionlp-1.15", "2024.bionlp-1.17", "2024.bionlp-1.18", "2024.bionlp-1.20", "2024.bionlp-1.22", "2024.bionlp-1.23", "2024.bionlp-1.26", "2024.bionlp-1.28", "2024.bionlp-1.29", "2024.bionlp-1.30", "2024.bionlp-1.34", "2024.bionlp-1.35", "2024.bionlp-1.36", "2024.bionlp-1.37", "2024.bionlp-1.39", "2024.bionlp-1.4", "2024.bionlp-1.42", "2024.bionlp-1.43", "2024.bionlp-1.44", "2024.bionlp-1.5", "2024.bionlp-1.50", "2024.bionlp-1.51", "2024.bionlp-1.52", "2024.bionlp-1.54", "2024.bionlp-1.55", "2024.bionlp-1.57", "2024.bionlp-1.6", "2024.bionlp-1.63", "2024.bionlp-1.65", "2024.bionlp-1.66", "2024.bionlp-1.69", "2024.bionlp-1.70", "2024.bionlp-1.74", "2024.bionlp-1.76", "2024.bionlp-1.78", "2024.bionlp-1.79", "2024.bionlp-1.9"]}
+{"concept": "learning to rank", "papers": ["W18-2310"]}
+{"concept": "long short-term memory", "papers": ["2021.bionlp-1.17", "D19-5707", "D19-5717", "W18-2304", "W18-2308", "W18-2322", "W19-5058"]}
+{"concept": "low-resource languages", "papers": ["2022.bionlp-1.31"]}
+{"concept": "machine reading", "papers": ["2020.bionlp-1.15", "2022.bionlp-1.6", "2024.bionlp-1.20"]}
+{"concept": "masked language modeling", "papers": ["2022.bionlp-1.6", "2023.bionlp-1.32"]}
+{"concept": "medical question answering", "papers": ["2024.bionlp-1.14", "W19-5046", "W19-5051", "W19-5056", "W19-5059"]}
+{"concept": "multi-document summarization", "papers": ["2021.bionlp-1.36", "W17-2344"]}
+{"concept": "multi-task learning", "papers": ["2020.bionlp-1.22", "2020.bionlp-1.7", "2022.bionlp-1.13", "2022.bionlp-1.37", "D19-5711", "D19-5712", "D19-5716", "W18-2302", "W19-5041", "W19-5042", "W19-5046", "W19-5049"]}
+{"concept": "named entity recognition", "papers": ["2020.bionlp-1.22", "2021.bionlp-1.13", "2021.bionlp-1.14", "2021.bionlp-1.20", "2022.bionlp-1.12", "2022.bionlp-1.13", "2022.bionlp-1.15", "2022.bionlp-1.17", "2022.bionlp-1.20", "2022.bionlp-1.30", "2022.bionlp-1.33", "2022.bionlp-1.34", "2022.bionlp-1.7", "2022.bionlp-1.9", "2023.bionlp-1.3", "2023.bionlp-1.31", "2023.bionlp-1.32", "2023.bionlp-1.40", "2024.bionlp-1.12", "2024.bionlp-1.47", "D19-5701", "D19-5703", "D19-5705", "D19-5706", "D19-5707", "D19-5708", "D19-5709", "D19-5710", "D19-5712", "D19-5714", "D19-5715", "D19-5720", "D19-5726", "D19-5728", "W16-2913", "W17-2314", "W17-2347", "W18-2301", "W18-2307", "W19-5024", "W19-5035", "W19-5057"]}
+{"concept": "natural language inference", "papers": ["W19-5039", "W19-5043", "W19-5044", "W19-5045", "W19-5049", "W19-5051", "W19-5052", "W19-5054", "W19-5055", "W19-5056", "W19-5057", "W19-5058", "W19-5059"]}
+{"concept": "nested named entity recognition", "papers": ["D19-5720"]}
+{"concept": "open-domain question answering", "papers": ["2021.bionlp-1.5"]}
+{"concept": "parameter-efficient fine-tuning", "papers": ["2023.bionlp-1.42"]}
+{"concept": "paraphrase generation", "papers": ["W19-5003"]}
+{"concept": "prompt engineering", "papers": ["2024.bionlp-1.15", "2024.bionlp-1.42", "2024.bionlp-1.79"]}
+{"concept": "prompt tuning", "papers": ["2022.bionlp-1.40", "2023.bionlp-1.5", "2023.bionlp-1.64", "2024.bionlp-1.60"]}
+{"concept": "proximal policy optimization", "papers": ["2023.bionlp-1.53"]}
+{"concept": "pruning", "papers": ["2020.bionlp-1.10", "2024.bionlp-1.27"]}
+{"concept": "punctuation restoration", "papers": ["W17-2319"]}
+{"concept": "query expansion", "papers": ["2020.bionlp-1.2", "W18-2313"]}
+{"concept": "question answering", "papers": ["2020.bionlp-1.12", "2020.bionlp-1.6", "2021.bionlp-1.34", "2021.bionlp-1.37", "2021.bionlp-1.5", "2021.bionlp-1.7", "2022.bionlp-1.1", "2022.bionlp-1.25", "2022.bionlp-1.28", "2022.bionlp-1.42", "2022.bionlp-1.6", "2023.bionlp-1.18", "2023.bionlp-1.30", "2023.bionlp-1.35", "2024.bionlp-1.13", "2024.bionlp-1.14", "2024.bionlp-1.18", "2024.bionlp-1.38", "2024.bionlp-1.44", "2024.bionlp-1.48", "W16-2915", "W17-2306", "W17-2309", "W17-2337", "W17-2344", "W17-2348", "W18-2312", "W19-5003", "W19-5010", "W19-5027", "W19-5039", "W19-5041", "W19-5046", "W19-5047", "W19-5050", "W19-5051", "W19-5053", "W19-5056", "W19-5057", "W19-5059"]}
+{"concept": "question generation", "papers": ["2022.bionlp-1.6"]}
+{"concept": "radiology report generation", "papers": ["2023.bionlp-1.4", "2024.bionlp-1.49", "2024.bionlp-1.50", "2024.bionlp-1.52", "2024.bionlp-1.53", "2024.bionlp-1.54", "2024.bionlp-1.55", "2024.bionlp-1.7", "2024.bionlp-1.8"]}
+{"concept": "reading comprehension", "papers": ["2020.bionlp-1.15", "2022.bionlp-1.6", "2022.bionlp-1.7", "2024.bionlp-1.20"]}
+{"concept": "recurrent neural networks", "papers": ["2021.bionlp-1.22", "D19-5703", "W17-2340", "W17-2345", "W18-2301", "W18-2322", "W19-5005"]}
+{"concept": "relation extraction", "papers": ["2020.bionlp-1.20", "2020.bionlp-1.21", "2020.bionlp-1.22", "2020.bionlp-1.5", "2020.bionlp-1.7", "2021.bionlp-1.1", "2021.bionlp-1.20", "2021.bionlp-1.21", "2021.bionlp-1.4", "2022.bionlp-1.16", "2022.bionlp-1.2", "2022.bionlp-1.31", "2022.bionlp-1.37", "2022.bionlp-1.7", "2023.bionlp-1.16", "2023.bionlp-1.21", "2023.bionlp-1.28", "2023.bionlp-1.30", "2023.bionlp-1.33", "2023.bionlp-1.35", "2023.bionlp-1.7", "2024.bionlp-1.12", "2024.bionlp-1.21", "2024.bionlp-1.24", "2024.bionlp-1.31", "2024.bionlp-1.6", "D19-5710", "D19-5711", "D19-5712", "D19-5713", "D19-5716", "D19-5717", "D19-5720", "D19-5722", "D19-5723", "D19-5724", "W16-2914", "W16-2928", "W16-3005", "W17-2310", "W17-2322", "W17-2323", "W17-2341", "W18-2311", "W18-2314", "W19-5004", "W19-5014", "W19-5016", "W19-5019", "W19-5026", "W19-5031"]}
+{"concept": "reproducibility", "papers": ["2024.bionlp-1.47"]}
+{"concept": "response generation", "papers": ["2022.bionlp-1.27"]}
+{"concept": "retrieval-augmented generation", "papers": ["2024.bionlp-1.20", "2024.bionlp-1.24", "2024.bionlp-1.29", "2024.bionlp-1.44", "2024.bionlp-1.57", "2024.bionlp-1.58", "2024.bionlp-1.75"]}
+{"concept": "robustness", "papers": ["2021.bionlp-1.13", "2024.bionlp-1.17", "2024.bionlp-1.3", "2024.bionlp-1.55", "W19-5034"]}
+{"concept": "self-attention", "papers": ["2020.bionlp-1.16", "2020.bionlp-1.2", "2020.bionlp-1.21", "W19-5031"]}
+{"concept": "self-play", "papers": ["2024.bionlp-1.74"]}
+{"concept": "semantic role labeling", "papers": ["W17-2344", "W19-5009"]}
+{"concept": "semantic textual similarity", "papers": ["2020.bionlp-1.11"]}
+{"concept": "semi-supervised learning", "papers": ["2021.bionlp-1.25", "W18-2305"]}
+{"concept": "sentence embeddings", "papers": ["W19-5005"]}
+{"concept": "sentiment analysis", "papers": ["2021.bionlp-1.22", "2023.bionlp-1.6", "W19-5036"]}
+{"concept": "sequence-to-sequence models", "papers": ["2021.bionlp-1.38", "2023.bionlp-1.60", "2024.bionlp-1.62", "2024.bionlp-1.78"]}
+{"concept": "slot filling", "papers": ["2022.bionlp-1.18", "2022.bionlp-1.7", "2023.bionlp-1.13"]}
+{"concept": "speech recognition", "papers": ["2022.bionlp-1.4", "2023.bionlp-1.6"]}
+{"concept": "spelling correction", "papers": ["W17-2317"]}
+{"concept": "summarization evaluation", "papers": ["2021.bionlp-1.8"]}
+{"concept": "temporal relation extraction", "papers": ["2020.bionlp-1.7", "2021.bionlp-1.21", "2023.bionlp-1.16", "2023.bionlp-1.28", "2023.bionlp-1.7", "2024.bionlp-1.6", "W16-2914", "W17-2341", "W19-5026"]}
+{"concept": "text classification", "papers": ["2020.bionlp-1.9", "2022.bionlp-1.1", "2024.bionlp-1.16", "W17-2314", "W17-2339", "W18-2303", "W19-5014", "W19-5018", "W19-5026"]}
+{"concept": "text normalization", "papers": ["2021.bionlp-1.11"]}
+{"concept": "text segmentation", "papers": ["W17-2330"]}
+{"concept": "text simplification", "papers": ["W19-5033"]}
+{"concept": "text summarization", "papers": ["2021.bionlp-1.8", "2022.bionlp-1.22", "2022.bionlp-1.36", "2023.bionlp-1.50", "W17-2307"]}
+{"concept": "textual entailment", "papers": ["W19-5001", "W19-5048", "W19-5053"]}
+{"concept": "topic modeling", "papers": ["W18-2302"]}
+{"concept": "transfer learning", "papers": ["2021.bionlp-1.15", "2021.bionlp-1.28", "2021.bionlp-1.31", "2021.bionlp-1.32", "2021.bionlp-1.34", "2021.bionlp-1.4", "2022.bionlp-1.27", "2023.bionlp-1.20", "2023.bionlp-1.55", "D19-5715", "W18-2312", "W19-5006", "W19-5031", "W19-5036", "W19-5040", "W19-5041", "W19-5042", "W19-5043", "W19-5045", "W19-5052"]}
+{"concept": "transformer architecture", "papers": ["2020.bionlp-1.16", "2020.bionlp-1.21"]}
+{"concept": "video question answering", "papers": ["2022.bionlp-1.25"]}
+{"concept": "video understanding", "papers": ["2022.bionlp-1.25"]}
+{"concept": "visual question answering", "papers": ["2020.bionlp-1.6"]}
+{"concept": "word embeddings", "papers": ["2020.bionlp-1.1", "2020.bionlp-1.4", "2021.bionlp-1.13", "2022.bionlp-1.32", "2023.bionlp-1.25", "D19-5702", "D19-5703", "D19-5704", "D19-5717", "D19-5722", "D19-5724", "D19-5728", "W16-2915", "W16-2922", "W17-2303", "W17-2307", "W17-2309", "W17-2313", "W17-2334", "W17-2336", "W17-2338", "W17-2345", "W18-2301", "W18-2304", "W18-2312", "W18-2313", "W18-2314", "W18-2319", "W18-2323", "W19-5011", "W19-5014", "W19-5024", "W19-5035", "W19-5058"]}
+{"concept": "word segmentation", "papers": ["2021.bionlp-1.23"]}
+{"concept": "word sense disambiguation", "papers": ["W17-2334"]}

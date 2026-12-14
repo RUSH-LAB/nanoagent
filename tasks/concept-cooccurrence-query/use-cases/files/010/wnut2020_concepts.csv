@@ -1,0 +1,21 @@
+paper_id,year,concepts
+2020.wnut-1.1,2020,named entity recognition; speech recognition
+2020.wnut-1.16,2020,chatbots; crowdsourcing
+2020.wnut-1.18,2020,speech recognition; low-resource languages; punctuation restoration
+2020.wnut-1.19,2020,recurrent neural networks; truecasing
+2020.wnut-1.2,2020,sarcasm detection; word embeddings
+2020.wnut-1.20,2020,machine translation; neural machine translation; robustness
+2020.wnut-1.22,2020,natural language inference; language modeling; data augmentation
+2020.wnut-1.24,2020,language identification; low-resource languages; robustness
+2020.wnut-1.29,2020,entity linking; knowledge graphs; social media analysis
+2020.wnut-1.3,2020,sentiment analysis; benchmark datasets
+2020.wnut-1.36,2020,relation extraction; event extraction; knowledge graphs; knowledge graph completion
+2020.wnut-1.38,2020,named entity recognition; relation extraction
+2020.wnut-1.40,2020,named entity recognition; machine reading
+2020.wnut-1.55,2020,sentence embeddings; transfer learning
+2020.wnut-1.59,2020,transfer learning; data augmentation
+2020.wnut-1.64,2020,data augmentation; robustness
+2020.wnut-1.71,2020,text classification; transfer learning
+2020.wnut-1.76,2020,named entity recognition; multi-task learning
+2020.wnut-1.78,2020,event extraction; question answering; slot filling; reproducibility
+2020.wnut-1.8,2020,machine translation; sentiment analysis; transfer learning; low-resource languages

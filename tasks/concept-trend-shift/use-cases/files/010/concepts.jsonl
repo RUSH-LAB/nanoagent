@@ -1,0 +1,107 @@
+{"concept": "active learning", "papers": ["2023.starsem-1.34", "S17-1008"]}
+{"concept": "adversarial examples", "papers": ["2020.starsem-1.19", "2024.starsem-1.25"]}
+{"concept": "adversarial training", "papers": ["2021.starsem-1.30", "2024.starsem-1.19", "S19-1015", "S19-1021"]}
+{"concept": "argument mining", "papers": ["2021.starsem-1.25"]}
+{"concept": "autoregressive language models", "papers": ["2023.starsem-1.13"]}
+{"concept": "beam search", "papers": ["2021.starsem-1.15", "2021.starsem-1.7", "S17-1008"]}
+{"concept": "benchmark datasets", "papers": ["2022.starsem-1.11", "2022.starsem-1.28", "2023.starsem-1.11", "2023.starsem-1.20", "2024.starsem-1.24", "2024.starsem-1.28", "S18-2004", "S18-2005", "S18-2022", "S18-2030", "S19-1002", "S19-1020"]}
+{"concept": "causal reasoning", "papers": ["2024.starsem-1.34"]}
+{"concept": "chatbots", "papers": ["S19-1009"]}
+{"concept": "commonsense reasoning", "papers": ["2020.starsem-1.18"]}
+{"concept": "compositional generalization", "papers": ["2021.starsem-1.16", "2022.starsem-1.4", "2022.starsem-1.9", "2024.starsem-1.31"]}
+{"concept": "constrained decoding", "papers": ["2021.starsem-1.12"]}
+{"concept": "contextual embeddings", "papers": ["2023.starsem-1.1", "2023.starsem-1.25", "S19-1008"]}
+{"concept": "contrastive learning", "papers": ["2023.starsem-1.42", "2023.starsem-1.45"]}
+{"concept": "coreference resolution", "papers": ["2021.starsem-1.13", "2022.starsem-1.30", "2022.starsem-1.7", "S18-2001", "S19-1021"]}
+{"concept": "cross-attention", "papers": ["2022.starsem-1.3"]}
+{"concept": "cross-lingual retrieval", "papers": ["2024.starsem-1.33"]}
+{"concept": "cross-lingual transfer", "papers": ["2021.starsem-1.22", "S19-1006", "S19-1010"]}
+{"concept": "crowdsourcing", "papers": ["2024.starsem-1.5", "S19-1019"]}
+{"concept": "data augmentation", "papers": ["2023.starsem-1.12", "S19-1027"]}
+{"concept": "dependency parsing", "papers": ["2021.starsem-1.11"]}
+{"concept": "dialogue systems", "papers": ["S17-1013"]}
+{"concept": "domain adaptation", "papers": ["2022.starsem-1.27"]}
+{"concept": "emotion recognition", "papers": ["S18-2009"]}
+{"concept": "entity disambiguation", "papers": ["S18-2007"]}
+{"concept": "entity linking", "papers": ["S18-2007"]}
+{"concept": "evaluation metrics", "papers": ["2021.starsem-1.11", "2022.starsem-1.14", "2023.starsem-1.31", "2023.starsem-1.9", "2024.starsem-1.6", "S18-2024"]}
+{"concept": "event extraction", "papers": ["2023.starsem-1.11"]}
+{"concept": "factual consistency", "papers": ["2023.starsem-1.9"]}
+{"concept": "few-shot learning", "papers": ["2024.starsem-1.15", "S19-1007"]}
+{"concept": "gender bias", "papers": ["S19-1010"]}
+{"concept": "grounded language learning", "papers": ["2020.starsem-1.16", "2022.starsem-1.23"]}
+{"concept": "hallucination detection", "papers": ["2024.starsem-1.1", "2024.starsem-1.28"]}
+{"concept": "human evaluation", "papers": ["2021.starsem-1.12", "2022.starsem-1.22", "2023.starsem-1.17"]}
+{"concept": "information retrieval", "papers": ["2023.starsem-1.6", "2024.starsem-1.33"]}
+{"concept": "interpretability", "papers": ["2022.starsem-1.15", "2023.starsem-1.40", "2023.starsem-1.9"]}
+{"concept": "knowledge base question answering", "papers": ["2024.starsem-1.1", "S18-2007"]}
+{"concept": "knowledge distillation", "papers": ["2024.starsem-1.14"]}
+{"concept": "knowledge graph completion", "papers": ["2023.starsem-1.20", "S18-2027", "S19-1016"]}
+{"concept": "knowledge graphs", "papers": ["2020.starsem-1.8", "2023.starsem-1.20", "2024.starsem-1.29", "S18-2027", "S19-1016"]}
+{"concept": "language acquisition", "papers": ["2020.starsem-1.16"]}
+{"concept": "language modeling", "papers": ["2023.starsem-1.40", "2024.starsem-1.10", "S19-1003", "S19-1026"]}
+{"concept": "large language models", "papers": ["2022.starsem-1.1", "2023.starsem-1.14", "2023.starsem-1.18", "2023.starsem-1.22", "2023.starsem-1.28", "2023.starsem-1.4", "2023.starsem-1.43", "2023.starsem-1.5", "2024.starsem-1.1", "2024.starsem-1.14", "2024.starsem-1.16", "2024.starsem-1.23", "2024.starsem-1.24", "2024.starsem-1.25", "2024.starsem-1.30", "2024.starsem-1.34"]}
+{"concept": "lexical semantics", "papers": ["2021.starsem-1.3", "2022.starsem-1.23", "2023.starsem-1.10", "2023.starsem-1.15", "2023.starsem-1.30", "S17-1011", "S18-2018"]}
+{"concept": "lexicon induction", "papers": ["2020.starsem-1.5", "2021.starsem-1.29", "S17-1025"]}
+{"concept": "logical reasoning", "papers": ["2021.starsem-1.7", "2022.starsem-1.5"]}
+{"concept": "long short-term memory", "papers": ["S18-2032"]}
+{"concept": "low-resource languages", "papers": ["2021.starsem-1.9"]}
+{"concept": "machine reading", "papers": ["2021.starsem-1.10", "2021.starsem-1.30"]}
+{"concept": "machine translation", "papers": ["2020.starsem-1.6", "2021.starsem-1.17", "2022.starsem-1.3", "2023.starsem-1.29"]}
+{"concept": "metaphor detection", "papers": ["2021.starsem-1.21"]}
+{"concept": "multi-task learning", "papers": ["2021.starsem-1.16", "2022.starsem-1.28", "S18-2002", "S19-1005"]}
+{"concept": "multilingual benchmarks", "papers": ["2023.starsem-1.25"]}
+{"concept": "named entity recognition", "papers": ["S18-2021"]}
+{"concept": "natural language inference", "papers": ["2020.starsem-1.1", "2020.starsem-1.2", "2020.starsem-1.3", "2020.starsem-1.9", "2021.starsem-1.27", "2021.starsem-1.7", "2022.starsem-1.12", "2022.starsem-1.16", "2022.starsem-1.5", "2023.starsem-1.4", "2024.starsem-1.11", "2024.starsem-1.15", "S18-2012", "S18-2023", "S19-1004", "S19-1026", "S19-1027", "S19-1028"]}
+{"concept": "neural machine translation", "papers": ["2020.starsem-1.6", "2022.starsem-1.3", "2023.starsem-1.29"]}
+{"concept": "nucleus sampling", "papers": ["2021.starsem-1.15"]}
+{"concept": "open-domain dialogue", "papers": ["S17-1008"]}
+{"concept": "paraphrase generation", "papers": ["2023.starsem-1.29"]}
+{"concept": "paraphrase identification", "papers": ["2024.starsem-1.11", "S18-2012"]}
+{"concept": "pragmatics", "papers": ["2023.starsem-1.4", "S17-1028", "S19-1030"]}
+{"concept": "prefix tuning", "papers": ["2023.starsem-1.21"]}
+{"concept": "pretraining corpora", "papers": ["2021.starsem-1.22"]}
+{"concept": "prompt engineering", "papers": ["2023.starsem-1.18"]}
+{"concept": "pruning", "papers": ["2024.starsem-1.29"]}
+{"concept": "psycholinguistics", "papers": ["2020.starsem-1.4", "2023.starsem-1.13", "2024.starsem-1.3", "S17-1021", "S18-2004"]}
+{"concept": "question answering", "papers": ["2020.starsem-1.2", "2021.starsem-1.10", "2021.starsem-1.14", "2023.starsem-1.20", "2024.starsem-1.1", "2024.starsem-1.28", "2024.starsem-1.29", "2024.starsem-1.5", "S16-2019", "S17-1020", "S17-1029", "S18-2007"]}
+{"concept": "question generation", "papers": ["2022.starsem-1.22"]}
+{"concept": "reading comprehension", "papers": ["2020.starsem-1.17", "2020.starsem-1.2", "2021.starsem-1.30", "2023.starsem-1.42"]}
+{"concept": "recommendation systems", "papers": ["2023.starsem-1.20"]}
+{"concept": "recurrent neural networks", "papers": ["S17-1006", "S17-1027"]}
+{"concept": "reference-free evaluation", "papers": ["2023.starsem-1.9"]}
+{"concept": "relation extraction", "papers": ["S17-1026", "S18-2018"]}
+{"concept": "response generation", "papers": ["S17-1008"]}
+{"concept": "robustness", "papers": ["2023.starsem-1.15", "2023.starsem-1.21", "2024.starsem-1.22", "2024.starsem-1.27", "S17-1030"]}
+{"concept": "self-attention", "papers": ["2022.starsem-1.3", "2024.starsem-1.27", "2024.starsem-1.31", "S19-1025"]}
+{"concept": "semantic change", "papers": ["2021.starsem-1.3", "2023.starsem-1.30"]}
+{"concept": "semantic parsing", "papers": ["2020.starsem-1.6", "2021.starsem-1.16", "2021.starsem-1.17", "2022.starsem-1.17", "2023.starsem-1.23", "2024.starsem-1.28", "S17-1018", "S17-1020", "S18-2006"]}
+{"concept": "semantic role labeling", "papers": ["2022.starsem-1.24", "2023.starsem-1.34", "2023.starsem-1.7", "2023.starsem-1.9", "S19-1025"]}
+{"concept": "semantic textual similarity", "papers": ["2021.starsem-1.5", "2022.starsem-1.12"]}
+{"concept": "semi-supervised learning", "papers": ["S19-1020", "S19-1030"]}
+{"concept": "sentence embeddings", "papers": ["2022.starsem-1.12", "S19-1002", "S19-1004", "S19-1006"]}
+{"concept": "sentiment analysis", "papers": ["2020.starsem-1.7", "2023.starsem-1.19", "S18-2005"]}
+{"concept": "sequence-to-sequence models", "papers": ["2022.starsem-1.17", "2022.starsem-1.19"]}
+{"concept": "sparse attention", "papers": ["2024.starsem-1.22"]}
+{"concept": "spurious correlations", "papers": ["2021.starsem-1.25", "2023.starsem-1.19", "S19-1028"]}
+{"concept": "stance detection", "papers": ["2023.starsem-1.43"]}
+{"concept": "story generation", "papers": ["2021.starsem-1.18", "S18-2024"]}
+{"concept": "story understanding", "papers": ["2022.starsem-1.9"]}
+{"concept": "table-to-text generation", "papers": ["2023.starsem-1.42"]}
+{"concept": "temporal relation extraction", "papers": ["S18-2018"]}
+{"concept": "text classification", "papers": ["2020.starsem-1.7", "2022.starsem-1.27", "2024.starsem-1.9", "S18-2030", "S19-1003", "S19-1015"]}
+{"concept": "text normalization", "papers": ["2021.starsem-1.22"]}
+{"concept": "text segmentation", "papers": ["S16-2016"]}
+{"concept": "text simplification", "papers": ["2020.starsem-1.6", "S19-1032"]}
+{"concept": "text summarization", "papers": ["2023.starsem-1.9"]}
+{"concept": "textual entailment", "papers": ["2024.starsem-1.15", "2024.starsem-1.4"]}
+{"concept": "theorem proving", "papers": ["2020.starsem-1.3"]}
+{"concept": "topic modeling", "papers": ["S19-1011"]}
+{"concept": "toponym resolution", "papers": ["2023.starsem-1.6"]}
+{"concept": "transfer learning", "papers": ["2021.starsem-1.17", "2021.starsem-1.18", "2023.starsem-1.21", "S19-1005", "S19-1006"]}
+{"concept": "transformer architecture", "papers": ["2022.starsem-1.8"]}
+{"concept": "visual grounding", "papers": ["2023.starsem-1.2"]}
+{"concept": "weak supervision", "papers": ["2022.starsem-1.7"]}
+{"concept": "word embeddings", "papers": ["2020.starsem-1.11", "2020.starsem-1.12", "2020.starsem-1.15", "2020.starsem-1.4", "2020.starsem-1.5", "2021.starsem-1.24", "2021.starsem-1.26", "2021.starsem-1.27", "2021.starsem-1.28", "2021.starsem-1.29", "2021.starsem-1.4", "2022.starsem-1.10", "2022.starsem-1.21", "2023.starsem-1.2", "2024.starsem-1.19", "S17-1001", "S17-1012", "S17-1015", "S18-2004", "S18-2010", "S18-2019", "S19-1003", "S19-1007", "S19-1008", "S19-1010", "S19-1011", "S19-1023"]}
+{"concept": "word sense disambiguation", "papers": ["2023.starsem-1.36", "S16-2017", "S17-1010", "S19-1014"]}
+{"concept": "zero-shot learning", "papers": ["2021.starsem-1.17", "S16-2010"]}
