@@ -1,0 +1,9 @@
+Session,Title,Room,Speakers,Start,End
+S01,Welcome,Thames,ajones,2027-06-17T09:00:00+01:00,2027-06-17T09:20:00+01:00
+S02,Observability on a budget,Thames,bkaur,2027-06-17T09:30:00+01:00,2027-06-17T10:15:00+01:00
+S03,Zero-downtime migrations,Fleet,cobi,2027-06-17T09:30:00+01:00,2027-06-17T10:15:00+01:00
+S04,Feature flags done right,Strand,dlewis,2027-06-17T09:30:00+01:00,2027-06-17T10:00:00+01:00
+S05,Workshop: Testing Terraform,Fleet,ekowalski fmurphy,2027-06-17T10:30:00+01:00,2027-06-17T12:00:00+01:00
+S06,SLOs that people actually read,Thames,fmurphy,2027-06-17T10:30:00+01:00,2027-06-17T11:15:00+01:00
+S07,Panel: Platform engineering,Strand,ajones bkaur cobi,2027-06-17T11:30:00+01:00,2027-06-17T12:30:00+01:00
+S08,Closing remarks,Thames,ajones,2027-06-17T16:30:00+01:00,2027-06-17T16:45:00+01:00

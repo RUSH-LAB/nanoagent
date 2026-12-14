@@ -1,0 +1,9 @@
+Session,Title,Room,Speakers,Start,End
+S01,Opening session,MainStage,nsato pvargas,2027-09-15T08:00:00-04:00,2027-09-15T08:30:00-04:00
+S02,Supply chain security after xz,MainStage,kbauer,2027-09-15T14:30:00+02:00,2027-09-15T15:15:00+02:00
+S03,Rust in the Linux kernel,StageB,ltan,2027-09-15T20:00:00+08:00,2027-09-15T20:45:00+08:00
+S04,SBOMs in practice,StageB,kbauer mfischer,2027-09-15T08:30:00-04:00,2027-09-15T09:15:00-04:00
+S05,Workshop: Fuzzing with AFL,Workshops,ltan rokafor,2027-09-15T21:00:00+08:00,2027-09-15T22:30:00+08:00
+S06,Memory-safe C++,Workshops,mfischer,2027-09-15T15:00:00+02:00,2027-09-15T15:45:00+02:00
+S07,Panel: Open source policy,MainStage,kbauer nsato pvargas,2027-09-15T10:00:00-04:00,2027-09-15T11:00:00-04:00
+S08,Closing session,MainStage,nsato pvargas,2027-09-15T23:00:00+08:00,2027-09-15T23:30:00+08:00

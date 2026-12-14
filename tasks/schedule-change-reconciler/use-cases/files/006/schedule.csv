@@ -1,0 +1,10 @@
+Session,Title,Room,Speakers,Start,End
+S01,Doors open and welcome,Rainier,hnguyen,2027-10-07T16:00:00-07:00,2027-10-07T16:20:00-07:00
+S02,Type hints in anger,Rainier,bfoster,2027-10-07T16:30:00-07:00,2027-10-07T17:15:00-07:00
+S03,Packaging in 2027,Olympic,cmoreau,2027-10-07T16:30:00-07:00,2027-10-07T17:00:00-07:00
+S04,Async without tears,Cascade,dyamamoto,2027-10-07T17:15:00-07:00,2027-10-07T18:00:00-07:00
+S05,Data viz lightning round,Olympic,ewalsh hnguyen,2027-10-07T17:15:00-07:00,2027-10-07T18:00:00-07:00
+S06,Property-based testing with Hypothesis,Rainier,gortiz,2027-10-07T18:30:00-07:00,2027-10-07T19:15:00-07:00
+S07,Rust for Pythonistas,Cascade,bfoster,2027-10-07T18:30:00-07:00,2027-10-07T19:15:00-07:00
+S08,Panel: Maintainer burnout,Rainier,cmoreau dyamamoto gortiz,2027-10-07T19:30:00-07:00,2027-10-07T20:30:00-07:00
+S09,Closing and raffle,Rainier,hnguyen,2027-10-07T20:30:00-07:00,2027-10-07T20:45:00-07:00
