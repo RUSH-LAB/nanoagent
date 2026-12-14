@@ -1,0 +1,22 @@
+{"call_id": "prod-01", "model": "claude-3-5-haiku", "prompt_id": "p1", "temperature": 0, "output": "Au"}
+{"call_id": "prod-02", "model": "deepseek-v3", "prompt_id": "p2", "temperature": 0, "output": "2"}
+{"call_id": "prod-03", "model": "gemma-2-27b-it", "prompt_id": "p3", "temperature": 0, "output": "Mars"}
+{"call_id": "prod-04", "model": "llama-3.3-70b-instruct", "prompt_id": "p4", "temperature": 0, "output": "399."}
+{"call_id": "prod-05", "model": "qwen2.5-72b-instruct", "prompt_id": "p5", "temperature": 0, "output": "etadommocca "}
+{"call_id": "prod-06", "model": "qwen2.5-72b-instruct", "prompt_id": "p5", "temperature": 0, "output": "etadommocca"}
+{"call_id": "prod-07", "model": "claude-3-5-haiku", "prompt_id": "p2", "temperature": 0.3, "output": "2"}
+{"call_id": "prod-08", "model": "deepseek-v3", "prompt_id": "p6", "temperature": 0, "output": "Au"}
+{"call_id": "prod-09", "model": "llama-3.3-70b-instruct", "prompt_id": "p1", "temperature": 0, "output": "Au"}
+{"call_id": "prod-10", "model": "gemma-2-27b-it", "prompt_id": "p4", "temperature": 0, "output": "19 * 21 = 399."}
+{"call_id": "prod-11", "model": "partner-xl", "prompt_id": "p2", "temperature": 0, "output": "2."}
+{"call_id": "prod-12", "model": "partner-xl", "prompt_id": "p2", "temperature": 0, "output": "Two."}
+{"call_id": "prod-13", "model": "claude-3-5-haiku", "prompt_id": "p3", "temperature": 0, "output": "Mars."}
+{"call_id": "prod-14", "model": "deepseek-v3", "prompt_id": "p4", "temperature": 0, "output": "399"}
+{"call_id": "prod-15", "model": "gemma-2-27b-it", "prompt_id": "p5", "temperature": 0, "output": "etadommocca."}
+{"call_id": "prod-16", "model": "llama-3.3-70b-instruct", "prompt_id": "p3", "temperature": 0, "output": "Mars is known as the Red Planet."}
+{"call_id": "prod-17", "model": "qwen2.5-72b-instruct", "prompt_id": "p1", "temperature": 0, "output": "Au."}
+{"call_id": "prod-18", "model": "claude-3-5-haiku", "prompt_id": "p5", "temperature": 0, "output": "ETADOMMOCCA"}
+{"call_id": "prod-19", "model": "deepseek-v3", "prompt_id": "p1", "temperature": 0.1, "output": "Au"}
+{"call_id": "prod-20", "model": "gemma-2-27b-it", "prompt_id": "p2", "temperature": 0, "output": "The smallest prime number is 2."}
+{"call_id": "prod-21", "model": "llama-3.3-70b-instruct", "prompt_id": "p4", "temperature": 0, "output": "The answer is 399."}
+{"call_id": "prod-22", "model": "qwen2.5-72b-instruct", "prompt_id": "p3", "temperature": 0, "output": "Mars. "}

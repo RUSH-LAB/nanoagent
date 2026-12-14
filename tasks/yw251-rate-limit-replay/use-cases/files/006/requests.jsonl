@@ -1,0 +1,8 @@
+{"req_id": "ex01", "ts_ms": 1775000000000, "client_id": "web-app", "route": "/v1/export", "method": "OPTIONS"}
+{"req_id": "ex02", "ts_ms": 1775000000010, "client_id": "web-app", "route": "/healthz", "method": "GET"}
+{"req_id": "ex03", "ts_ms": 1775000000020, "client_id": "web-app", "route": "/metrics", "method": "GET"}
+{"req_id": "ex04", "ts_ms": 1775000001000, "client_id": "web-app", "route": "/v1/export", "method": "POST"}
+{"req_id": "ex05", "ts_ms": 1775000001050, "client_id": "web-app", "route": "/v1/export", "method": "options"}
+{"req_id": "ex06", "ts_ms": 1775000001100, "client_id": "web-app", "route": "/v1/items", "method": "GET"}
+{"req_id": "ex07", "ts_ms": 1775000001200, "client_id": "web-app", "route": "/metrics", "method": "POST"}
+{"req_id": "ex08", "ts_ms": 1775000002000, "client_id": "web-app", "route": "/v1/items", "method": "GET"}

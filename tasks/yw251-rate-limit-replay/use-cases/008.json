@@ -1,0 +1,8 @@
+{
+  "prompt": "Three tenants on different pricing plans shared our gateway during a traffic spike, and one tenant isn't explicitly listed in the client map so it uses the default tier. Replay all twelve requests and output decisions.csv.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "policies.json": "use-cases/files/008/policies.json",
+    "requests.jsonl": "use-cases/files/008/requests.jsonl"
+  }
+}

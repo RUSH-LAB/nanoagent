@@ -1,0 +1,7 @@
+{
+  "prompt": "Sizing an H200 box with 141 GB of memory and 6000 MB reserved for our multi-query attention checkpoint (config attached). We plan on 24576-token contexts with a bfloat16 KV cache. Give me the exact parameter, byte, and max batch figures.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "config.json": "use-cases/files/010/config.json"
+  }
+}

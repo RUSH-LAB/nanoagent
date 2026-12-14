@@ -1,0 +1,44 @@
+{
+  "services": {
+    "checkout-api": {
+      "monthly_fee_usd": "20000.00",
+      "excluded_causes": [
+        "client_timeout"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    },
+    "search-index": {
+      "monthly_fee_usd": "9500.00",
+      "excluded_causes": [
+        "client_timeout"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    }
+  }
+}

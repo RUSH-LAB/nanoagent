@@ -1,0 +1,153 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "post_processor": null,
+  "decoder": {
+    "type": "Metaspace",
+    "replacement": "▁",
+    "prepend_scheme": "always",
+    "split": true
+  },
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": "<unk>",
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<unk>": 0,
+      "a": 1,
+      "d": 2,
+      "e": 3,
+      "f": 4,
+      "g": 5,
+      "i": 6,
+      "n": 7,
+      "p": 8,
+      "r": 9,
+      "t": 10,
+      "u": 11,
+      "-": 12,
+      "▁": 13,
+      "in": 14,
+      "ed": 15,
+      "tr": 16,
+      "tra": 17,
+      "train": 18,
+      "trained": 19,
+      "pr": 20,
+      "pre": 21,
+      "▁pre": 22,
+      "fin": 23,
+      "fine": 24,
+      "▁fine": 25,
+      "tu": 26,
+      "tun": 27,
+      "tuned": 28,
+      "ing": 29,
+      "tuning": 30,
+      "▁tuned": 31,
+      "▁pre-": 32,
+      "▁fine-": 33,
+      "-trained": 34
+    },
+    "merges": [
+      [
+        "i",
+        "n"
+      ],
+      [
+        "e",
+        "d"
+      ],
+      [
+        "t",
+        "r"
+      ],
+      [
+        "tr",
+        "a"
+      ],
+      [
+        "tra",
+        "in"
+      ],
+      [
+        "train",
+        "ed"
+      ],
+      [
+        "p",
+        "r"
+      ],
+      [
+        "pr",
+        "e"
+      ],
+      [
+        "▁",
+        "pre"
+      ],
+      [
+        "f",
+        "in"
+      ],
+      [
+        "fin",
+        "e"
+      ],
+      [
+        "▁",
+        "fine"
+      ],
+      [
+        "t",
+        "u"
+      ],
+      [
+        "tu",
+        "n"
+      ],
+      [
+        "tun",
+        "ed"
+      ],
+      [
+        "in",
+        "g"
+      ],
+      [
+        "tun",
+        "ing"
+      ],
+      [
+        "▁",
+        "tuned"
+      ],
+      [
+        "▁pre",
+        "-"
+      ],
+      [
+        "▁fine",
+        "-"
+      ],
+      [
+        "-",
+        "trained"
+      ]
+    ]
+  }
+}

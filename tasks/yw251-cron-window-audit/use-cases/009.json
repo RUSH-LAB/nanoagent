@@ -1,0 +1,8 @@
+{
+  "prompt": "There is a major release freeze starting right at midnight UTC on November 3, 2026. Please audit all runs scheduled strictly inside our two-day window from midnight UTC on November 1, 2026 to midnight UTC on November 3, 2026 to see if any late-night run spills over into that freeze.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "jobs.json": "use-cases/files/009/jobs.json",
+    "blackouts.csv": "use-cases/files/009/blackouts.csv"
+  }
+}

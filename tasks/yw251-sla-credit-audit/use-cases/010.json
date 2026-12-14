@@ -1,0 +1,8 @@
+{
+  "prompt": "Year-end closeout for December 2025: I need the full SLA credit audit across all six production services using the attached contract schedule and incident dump. Watch out for holiday freeze maintenance, cross-month rollovers, and duplicate alerts.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "contracts.json": "use-cases/files/010/contracts.json",
+    "incidents.csv": "use-cases/files/010/incidents.csv"
+  }
+}

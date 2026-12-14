@@ -1,0 +1,44 @@
+{
+  "services": {
+    "billing-core": {
+      "monthly_fee_usd": "15000.00",
+      "excluded_causes": [
+        "customer_error"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    },
+    "event-bus": {
+      "monthly_fee_usd": "10000.00",
+      "excluded_causes": [
+        "customer_error"
+      ],
+      "tiers": [
+        {
+          "below_uptime_pct": "99.95",
+          "credit_pct": 10
+        },
+        {
+          "below_uptime_pct": "99.90",
+          "credit_pct": 25
+        },
+        {
+          "below_uptime_pct": "99.00",
+          "credit_pct": 50
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+Side A,Interface A,Side B,Interface B,OSPF cost
+leaf-a,Et1/1,spine-1,Et1/1,10
+leaf-a,Et1/2,spine-2,Et1/1,20
+leaf-a,Et1/3,spine-3,Et1/1,25
+leaf-a,Et1/4,spine-4,Et1/1,15
+spine-1,Et1/2,border-1,Et1/1,10
+spine-2,Et1/2,mid-a,Et1/1,20
+mid-a,Et1/2,border-1,Et1/2,20
+spine-3,Et1/2,mid-b,Et1/1,15
+mid-b,Et1/2,border-1,Et1/3,20
+spine-4,Et1/2,mid-c,Et1/1,25
+mid-c,Et1/2,border-1,Et1/4,20
+border-1,Et1/5,wan-exit,Et1/1,15
+spine-2,Et1/3,spine-3,Et1/3,50
+mid-a,Et1/3,wan-exit,Et1/2,95

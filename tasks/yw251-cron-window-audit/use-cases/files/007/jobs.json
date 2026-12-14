@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "job_id": "zeta-sync",
+      "schedule": "0 2 * * 2",
+      "duration_minutes": 20,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "alpha-sync",
+      "schedule": "0 2 * * 2",
+      "duration_minutes": 20,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "warehouse-full",
+      "schedule": "30 1 * * 2",
+      "duration_minutes": 120,
+      "enabled": true,
+      "allow_in_blackout": false
+    }
+  ]
+}

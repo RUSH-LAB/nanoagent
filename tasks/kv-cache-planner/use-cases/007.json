@@ -1,0 +1,7 @@
+{
+  "prompt": "Trying to squeeze the attached model onto a 24 GiB card with 2 GiB reserved for runtime overhead at a 65536-token context length, leaving the KV cache at the weights' precision. Do the weights fit, and how many full sequences can we serve?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "config.json": "use-cases/files/007/config.json"
+  }
+}

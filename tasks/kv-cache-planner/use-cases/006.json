@@ -1,0 +1,7 @@
+{
+  "prompt": "We want to deploy this multi-head model (config attached) on a 40 GB GPU, keeping 2048 MiB aside for CUDA overhead. Our workload runs at 8192 tokens per request using an fp8 KV cache. Can you work out the exact memory numbers and max batch size?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "config.json": "use-cases/files/006/config.json"
+  }
+}

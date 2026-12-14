@@ -1,0 +1,8 @@
+{
+  "prompt": "Here is a 24-request slice from three edge workers during last night's incident: unsorted timestamps, millisecond ties, CORS preflights, retries, and mixed tiers. Please run the complete token-bucket replay and save decisions.csv.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "policies.json": "use-cases/files/010/policies.json",
+    "requests.jsonl": "use-cases/files/010/requests.jsonl"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "We trained a small systems-paper tokenizer and I want to verify our reference encoder output on the phrase \"caching zero-copy hashed sketches speeds retrieval across clusters\". Please list all resulting tokens and ids using the attached tokenizer.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "tokenizer.json": "use-cases/files/010/tokenizer.json"
+  }
+}

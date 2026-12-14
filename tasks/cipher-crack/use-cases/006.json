@@ -1,0 +1,7 @@
+{
+  "prompt": "We are playing an airport-themed escape room and transcribed the prop boarding pass into the attached file. The footer code is a Caesar shift. Could you crack the key and tell me what the footer code says?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "boarding_pass.txt": "use-cases/files/006/boarding_pass.txt"
+  }
+}

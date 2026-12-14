@@ -1,0 +1,30 @@
+{
+  "default_tier": "free",
+  "exempt_routes": [
+    "/healthz",
+    "/metrics"
+  ],
+  "route_costs": {
+    "/v1/search": 2,
+    "/v1/export": 5,
+    "/v1/embed": 3
+  },
+  "tiers": {
+    "free": {
+      "capacity": 5,
+      "refill_per_sec": "1"
+    },
+    "pro": {
+      "capacity": 10,
+      "refill_per_sec": "2.5"
+    },
+    "enterprise": {
+      "capacity": 20,
+      "refill_per_sec": "5"
+    }
+  },
+  "client_tiers": {
+    "acme": "pro",
+    "globex": "enterprise"
+  }
+}

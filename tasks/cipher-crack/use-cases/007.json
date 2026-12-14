@@ -1,0 +1,7 @@
+{
+  "prompt": "Our campus puzzle hunt bot saved the round five clue card in the attached text file. Everyone expected a Caesar shift, so could you tell me what key letter was used and what the message says?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "hunt_clue.txt": "use-cases/files/007/hunt_clue.txt"
+  }
+}

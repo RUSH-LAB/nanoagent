@@ -1,0 +1,3 @@
+window_id,start_utc,end_utc,reason
+leap-maint,2024-02-29T04:30:00Z,2024-02-29T06:00:00Z,leap_day_upgrade
+mar-maint,2024-03-01T23:40:00Z,2024-03-02T00:30:00Z,march_rollover

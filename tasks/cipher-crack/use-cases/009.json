@@ -1,0 +1,7 @@
+{
+  "prompt": "A prop postcard from our local history museum harbor tour had a coded message on the back, which I saved in the attached text file. Can you crack the shift key and transcribe the decoded message?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "postcard.txt": "use-cases/files/009/postcard.txt"
+  }
+}

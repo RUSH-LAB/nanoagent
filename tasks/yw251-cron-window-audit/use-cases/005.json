@@ -1,0 +1,8 @@
+{
+  "prompt": "Our jobs manifest still lists a couple of paused jobs and an exempt heartbeat monitor alongside active batch jobs. Please check which active non-exempt runs conflict with the attached maintenance calendar from midnight UTC on August 10, 2026 through midnight UTC on August 14, 2026.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "jobs.json": "use-cases/files/005/jobs.json",
+    "blackouts.csv": "use-cases/files/005/blackouts.csv"
+  }
+}

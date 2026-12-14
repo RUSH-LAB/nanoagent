@@ -1,0 +1,8 @@
+{"call_id": "t01", "model": "claude-3-5-haiku", "prompt_id": "p1", "temperature": 0.01, "output": "Au"}
+{"call_id": "t02", "model": "gemma-2-27b-it", "prompt_id": "p1", "temperature": 0.0001, "output": "Au."}
+{"call_id": "t03", "model": "deepseek-v3", "prompt_id": "p99", "temperature": 0, "output": "Au"}
+{"call_id": "t04", "model": "deepseek-v3", "prompt_id": "p1", "temperature": 0.0, "output": "Au"}
+{"call_id": "t05", "model": "gemma-2-27b-it", "prompt_id": "p2", "temperature": 0, "output": "2"}
+{"call_id": "t06", "model": "mystery-router-v1", "prompt_id": "p3", "temperature": 0.05, "output": "Mars"}
+{"call_id": "t07", "model": "mystery-router-v1", "prompt_id": "p3", "temperature": 0, "output": "Mars"}
+{"call_id": "t08", "model": "claude-3-5-haiku", "prompt_id": "custom-chat", "temperature": 0.0, "output": "399"}

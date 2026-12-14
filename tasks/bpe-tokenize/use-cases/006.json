@@ -1,0 +1,7 @@
+{
+  "prompt": "Our media player tokenizer uses a bracketed unknown marker and has no digits or punctuation in its vocabulary. What exact tokens and ids does the attached tokenizer produce for \"playful replayed playback 2026!\"?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "tokenizer.json": "use-cases/files/006/tokenizer.json"
+  }
+}

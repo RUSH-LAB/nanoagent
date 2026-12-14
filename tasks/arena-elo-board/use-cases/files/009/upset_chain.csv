@@ -1,0 +1,9 @@
+battle_id,timestamp,model_a,model_b,winner,voter
+u904,2025-07-01 11:40:00,nova-pro,command-r-plus,model_a,w3
+u902,2025-07-01 11:20:00,command-r-plus,jamba-1.5-large,model_a,w2
+u901,2025-07-01 11:10:00,nova-pro,command-r-plus,model_a,w1
+u901,2025-07-01 11:35:00,nova-pro,command-r-plus,model_b,w5
+u903,2025-07-01 11:30:00,jamba-1.5-large,nova-pro,model_a,w4
+u905,2025-07-01 11:45:00,jamba-1.5-large,command-r-plus,model_c,w6
+u901,2025-07-01 11:50:00,command-r-plus,nova-pro,tie,w7
+u906,2025-07-01 11:55:00,jamba-1.5-large,nova-pro,model_b,w8

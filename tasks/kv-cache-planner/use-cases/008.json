@@ -1,0 +1,7 @@
+{
+  "prompt": "A client asked whether we can host this 70B checkpoint on a single 80 GiB GPU if we reserve 4 GiB and target 16384-token sequences with a bfloat16 KV cache. Please compute the exact parameter count, byte figures, and batch capacity from the attached config.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "config.json": "use-cases/files/008/config.json"
+  }
+}

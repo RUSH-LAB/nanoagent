@@ -1,0 +1,19 @@
+Side A,Interface A,Side B,Interface B,OSPF cost
+site-src,Gi0/1,trap-1a,Gi0/1,5
+site-src,Gi0/2,hub-1b,Gi0/1,40
+trap-1a,Gi0/2,trap-2a,Gi0/1,10
+trap-1a,Gi0/3,hub-1b,Gi0/2,80
+trap-2a,Gi0/2,mid-join,Gi0/1,95
+hub-1b,Gi0/3,mid-join,Gi0/2,15
+mid-join,Gi0/3,trap-3a,Gi0/1,5
+mid-join,Gi0/4,bb-1,Gi0/1,35
+trap-3a,Gi0/2,trap-4a,Gi0/1,10
+trap-4a,Gi0/2,site-dst,Gi0/1,90
+trap-3a,Gi0/3,bb-2,Gi0/1,75
+bb-1,Gi0/2,bb-2,Gi0/2,10
+bb-2,Gi0/3,bb-3,Gi0/1,10
+bb-3,Gi0/2,site-dst,Gi0/2,10
+trap-2a,Gi0/3,trap-3a,Gi0/4,110
+hub-1b,Gi0/4,bb-1,Gi0/3,65
+bb-1,Gi0/4,site-dst,Gi0/3,85
+mid-join,Gi0/5,site-dst,Gi0/4,120

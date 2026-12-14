@@ -1,0 +1,5 @@
+incident_id,service,start_utc,end_utc,cause,planned_maintenance
+inc-601,cdn-edge,2026-06-02T01:00:00Z,2026-06-02T03:00:00Z,kernel_patch,TRUE
+inc-602,cdn-edge,2026-06-14T12:00:00Z,2026-06-14T12:08:00Z,bgp_flap,false
+inc-603,metrics-ingest,2026-06-19T17:00:00Z,2026-06-19T18:30:00Z,quota_exceeded,false
+inc-604,sql-primary,2026-06-28T04:00:00Z,2026-06-28T04:15:00Z,replica_lag,false

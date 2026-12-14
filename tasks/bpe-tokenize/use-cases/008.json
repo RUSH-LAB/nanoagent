@@ -1,0 +1,7 @@
+{
+  "prompt": "Someone on my team thinks our attached tokenizer matches whole words directly from the vocabulary table, so I want an exact trace to show how merge priority actually splits \"restate restated statement state states\". Can you give me the tokens and ids?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "tokenizer.json": "use-cases/files/008/tokenizer.json"
+  }
+}

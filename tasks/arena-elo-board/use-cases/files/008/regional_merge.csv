@@ -1,0 +1,9 @@
+battle_id,timestamp,model_a,model_b,winner,voter
+eu-02,2025-06-11 16:20:00,mistral-large-2,qwen3-32b,tie,eu_4
+eu-01,2025-06-11 16:05:00,llama-4-scout,mistral-large-2,model_a,eu_2
+ap-02,2025-06-11 16:30:00,canary-self,canary-self,tie,ap_1
+us-01,2025-06-11 16:00:00,claude-3-5-sonnet,llama-4-scout,tie,us_9
+ap-01,2025-06-11 16:12:00,qwen3-32b,claude-3-5-sonnet,model_b,ap_7
+us-02,2025-06-11 16:25:00,llama-4-scout,claude-3-5-sonnet,tie,us_3
+eu-03,2025-06-11 16:40:00,qwen3-32b,mistral-large-2,tie,eu_8
+ap-03,2025-06-11 16:15:00,canary-self,canary-self,model_b,ap_5

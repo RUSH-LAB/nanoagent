@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "job_id": "backup-early",
+      "schedule": "0 1 * * *",
+      "duration_minutes": 60,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "report-late",
+      "schedule": "0 6 * * *",
+      "duration_minutes": 30,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "exempt-ping",
+      "schedule": "0 3 * * *",
+      "duration_minutes": 30,
+      "enabled": true,
+      "allow_in_blackout": true
+    },
+    {
+      "job_id": "disabled-old",
+      "schedule": "30 2 * * *",
+      "duration_minutes": 60,
+      "enabled": false,
+      "allow_in_blackout": false
+    }
+  ]
+}
