@@ -6,4 +6,7 @@ tasks: [tonylexfi-budget-portfolio, tonylexfi-drift-plan, tonylexfi-evidence-aud
 # The models of our runs, as named in benchmark/config.yaml; the figure shows the first.
 models: [deepseek/deepseek-v4.1-flash-1017, qwen/qwen3.7-flash]
 # The harnesses of our runs: the reference harnesses for Task 0, then our own.
-harnesses: [claude, codex, hermes, pi, dsh]
+harnesses: [claude, codex, hermes, pi, dsh, claude-onepass]
+# The harness comparison: our variant and the reference harness it builds on.
+base: claude
+variant: claude-onepass

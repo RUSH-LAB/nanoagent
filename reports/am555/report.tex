@@ -14,6 +14,8 @@
 \newcommand{\pending}[1]{\textcolor{red}{\textbf{[Pending: #1]}}}
 \newcommand{\DS}{DeepSeek V4.1 Flash}
 \newcommand{\QW}{Qwen 3.7 Flash}
+% \D{X} is numbers.tex's \CmpDeepseekVFourOneFlashOneZeroOneSevenX, a DeepSeek comparison number.
+\newcommand{\D}[1]{\csname CmpDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
 
 \title{Fewer turns, same answers: where coding-agent harnesses spend their tokens on data-sourcing tasks}
 \author{Antonio Marrazzo (am555) \and Federico Shih (fs72)}
@@ -115,42 +117,140 @@ person has them, the prompt by hand, and a verifier that calls the shared solver
 codex pilot. \pending{fs72's tasks: how their validators were built and the prompts used.}
 
 \section*{3. Your Idea and Hypothesis}
-\pending{the team's choice of idea. The draft below is the proposal from Task 0.}
-
 Task 0 shows that a harness pays for a case in model calls, and that each call costs the whole conversation so far. The
 agent spends most of its calls exploring one thing at a time (the skill, the folder, each file) before it computes, and
 each of those calls re-sends everything before it. Our hypothesis is that telling the agent, in the harness's system
-prompt, to explore in one step and to solve with one script removes those turns: fewer model calls and fewer input
-tokens per case, with the same answers. The mechanism is the re-sent context: a run with $k$ calls reads its prefix
-$k$ times, so merging the exploration calls cuts input tokens more than in proportion to the calls removed, and the
-saving is largest on the harnesses with the largest context per call.
+prompt, to read every given file in one command, to compute the whole answer in one script and to reply as soon as that
+script answers the question removes those turns: fewer model calls and fewer input tokens per case, with the same
+answers. The mechanism is the re-sent context: a run with $k$ calls reads its prefix $k$ times, so each call removed
+saves the whole context at that point.
+
+The mechanism also predicts where the saving should vanish. Claude Code needs at least four calls for these tasks (load
+the skill, read the files, run the script, reply). On a case where the base harness already works at that minimum the
+instruction has nothing to remove, and may even add a call; the saving should grow with how many calls the base makes
+above it. We test the idea on \texttt{claude}, the reference harness that costs the most per case on \DS{} and makes the
+most model calls on \QW{}.
 
 \section*{4. Dataset Design and Variation}
-\pending{rewrite once the idea is fixed.} The tasks vary in input format, size and the kind of rule that decides them,
-and each has cases built around an easy-to-miss rule, so a change that saves calls by skipping work shows up as wrong
-answers. Every case keeps its prompt, files and verifier exactly as committed; the harness is the only thing that
-changes between the runs we compare.
+The comparison runs all \CmpDeepseekVFourOneFlashOneZeroOneSevenCases{} cases of am555's five tasks three times on each
+harness and each model. The tasks suit the hypothesis because they need the same kind of work (read attached files,
+compute in code) in different amounts: their inputs range from a message with the data in words to forty-record files
+and multi-file drafts with capture logs, so the base harness makes from about four calls on some tasks to six on others,
+which is the spread the mechanism needs to show where the saving appears and where it does not. Every task has cases
+built around an easy-to-miss rule, so a variant that saves calls by skipping a check shows up as wrong answers rather
+than as a saving. The prompts, files and verifiers are exactly as committed; only the harness changes. We wrote the
+variant's instruction by looking at four cases (\texttt{tonylexfi-evidence-audit} 002 and 009,
+\texttt{tonylexfi-facility-link} 003, \texttt{tonylexfi-vintage-guard} 006); those cases are part of the 50 the comparison
+counts, and dropping them does not change the direction of any result. \pending{fs72's five tasks.}
 
 \section*{5. Baseline and Fair Comparisons}
 The baselines are the benchmark's reference harnesses as pinned in \texttt{benchmark/harnesses-npm/} and
 \texttt{pyproject.toml} (\href{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark}{RUSH-LAB/nanoagent,
-\texttt{student-benchmark}}), whose Task 0 numbers are in section 0. A variant is compared with its base harness only on
-the same model, the same cases and the same settings: one provider per model, the same reasoning effort and output
-limit, the same sandbox, system prompt and skill installation, as the benchmark runs every harness. Results are compared
-within each model, never across models.
+\texttt{student-benchmark}}), whose Task 0 numbers are in section 0. Our variant, \texttt{claude-onepass}, is compared with
+its base, \texttt{claude} (Claude Code 2.1.332), on the same model, the same cases and the same settings: one provider
+per model, the same reasoning effort and output limit, the same sandbox, system prompt and skill installation, as the
+benchmark runs every harness. Both have three runs of every case on each model (the base's Task 0 run is its first).
+Results are compared within each model, never across models. The commands:
+\begin{quote}\small\begin{verbatim}
+./run.sh sweep 'tasks=[<am555 tasks>]' 'harnesses=[claude,claude-onepass]' repeats=3
+./run.sh sweep 'tasks=[<am555 tasks>]' 'harnesses=[claude,claude-onepass]' \
+    'models=[qwen/qwen3.7-flash]' repeats=3 max_parallel=3
+\end{verbatim}\end{quote}
 
 \section*{6. Harness Modifications}
-\pending{the variant's \texttt{harnesses/<name>/harness.yaml}: its base and the system-prompt text it adds, which the
-benchmark appends after its own system prompt. No code in \texttt{benchmark/} changes.}
+We added one folder, \texttt{harnesses/claude-onepass/}, holding only \texttt{harness.yaml}. It names \texttt{claude} as
+its base and adds three instructions, which the benchmark appends after its own system prompt (``You are a helpful
+assistant.''); no code in \texttt{benchmark/} changes, and the tools, skills, sandbox and model settings are Claude
+Code's own:
+\begin{quote}\small\begin{verbatim}
+base: claude
+system_prompt: |-
+  Every turn re-sends the whole conversation to the model, so use as few
+  tool calls as you can.
+  1. After loading your skill, read all the files you were given with one
+     shell command (for example ls -la followed by cat of every file),
+     never one file per call.
+  2. Then compute the complete answer with one script run inline
+     (python3 - <<'EOF' ... EOF) that reads the files itself. Do not write
+     files outside the working directory.
+  3. As soon as that script's output answers the question, write your final
+     reply. Do not re-read files or re-run checks whose results you already
+     have.
+\end{verbatim}\end{quote}
+The benchmark names a variant's version by its base's release and the hash of its folder, so the runs we count are of
+version \texttt{2.1.332+505affc0}. An earlier, vaguer wording (``read your skill's instructions and every file \ldots{}
+in one shell command'') left the agent reading files one by one and writing scripts to \texttt{/tmp}, which the sandbox
+refuses; its runs have another version and are not counted.
 
 \section*{7. Evaluation Metrics}
 Our primary metrics are model calls per case (the turns the idea removes), input tokens per case, cached ones included
 (where each removed turn saves its re-sent context), and runs right (the guard: a saving bought with wrong answers would
-show here). We also report cost, output tokens, cached tokens and latency, as Task 0 requires. \pending{stability over
-three repeats per case; other sources of variation (provider caching, model nondeterminism at a fixed reasoning effort).}
+show here). We also report cost, which counts cached input at its discount, and latency.
+
+\paragraph{Stability.} Each harness ran each case three times on each model. We average each case's runs and report the
+change between the harnesses with a 95\% bootstrap interval over the \CmpDeepseekVFourOneFlashOneZeroOneSevenCases{}
+cases (2,000 resamples of the cases, fixed seed, the same pooled change as the headline number), computed by
+\texttt{make\_numbers.py} from the runs.
+
+\paragraph{Other sources of variation.} The provider decides how much input it serves from cache, so cached tokens
+vary between identical runs; counting all input tokens keeps the primary metric independent of it, and cost shows its
+effect. The model is not deterministic at a fixed reasoning effort, which the repeats absorb. A run that ends in an error
+(on \QW{}, mostly 429s from its single provider) counts as a failure, and we report it. One \DS{} run of the variant
+ended with no result because the benchmark's runner could not time one of its model calls; a run with no result does
+not count, so the sweep made it again.
 
 \section*{8. Experimental Results}
-\pending{the variant against its base on both models, three repeats per case, with one to two paragraphs per task.}
+\paragraph{\DS{}, over all five tasks.} The variant made \CmpDeepseekVFourOneFlashOneZeroOneSevenVariantCalls{} model
+calls per case against the base's \CmpDeepseekVFourOneFlashOneZeroOneSevenBaseCalls{}
+(\CmpDeepseekVFourOneFlashOneZeroOneSevenCallsChange{}, 95\% interval \CmpDeepseekVFourOneFlashOneZeroOneSevenCallsLow{}
+to \CmpDeepseekVFourOneFlashOneZeroOneSevenCallsHigh{}) and changed its input tokens by
+\CmpDeepseekVFourOneFlashOneZeroOneSevenInputChange{}\% (\CmpDeepseekVFourOneFlashOneZeroOneSevenInputLow{}\% to
+\CmpDeepseekVFourOneFlashOneZeroOneSevenInputHigh{}\%), and its cost by \CmpDeepseekVFourOneFlashOneZeroOneSevenCostChange{}\%
+(\CmpDeepseekVFourOneFlashOneZeroOneSevenCostLow{}\% to \CmpDeepseekVFourOneFlashOneZeroOneSevenCostHigh{}\%) because
+much of the input removed was cached. It answered \CmpDeepseekVFourOneFlashOneZeroOneSevenVariantRight{} of
+\CmpDeepseekVFourOneFlashOneZeroOneSevenVariantRuns{} runs right, against
+\CmpDeepseekVFourOneFlashOneZeroOneSevenBaseRight{} of \CmpDeepseekVFourOneFlashOneZeroOneSevenBaseRuns{} for the base.
+The saving is not uniform. It appears on the three tasks where the base makes more than five calls, and there it
+comes from both kinds of call the instruction targets: fewer separate reads and fewer script runs. It reverses on
+the two tasks where the base works near the four-call minimum: there the base mostly reads the files and answers
+without running a script at all, and the instruction to compute in one script adds a call rather than merging two.
+
+\input{compare.tex}
+
+\paragraph{tonylexfi-budget-portfolio.} The base made \D{TonylexfiBudgetPortfolioBaseCalls} model calls per case and
+the variant \D{TonylexfiBudgetPortfolioVariantCalls}, with \D{TonylexfiBudgetPortfolioInputChange}\% input tokens and
+every run right in both (\D{TonylexfiBudgetPortfolioVariantRight} of \D{TonylexfiBudgetPortfolioRuns}). Most of the
+saving is in script runs: the base ran its search \D{TonylexfiBudgetPortfolioBaseScripts} times per case on average,
+often once more to check it, and the variant \D{TonylexfiBudgetPortfolioVariantScripts}.
+
+\paragraph{tonylexfi-drift-plan.} Here the base works near the minimum (\D{TonylexfiDriftPlanBaseCalls} calls): it reads
+the schema and the batch (\D{TonylexfiDriftPlanBaseReads} reads) and mostly writes the plan without a script
+(\D{TonylexfiDriftPlanBaseScripts} per case). The variant reads in fewer calls (\D{TonylexfiDriftPlanVariantReads}) but
+runs a script more often (\D{TonylexfiDriftPlanVariantScripts}), which nets out to more calls
+(\D{TonylexfiDriftPlanVariantCalls}) and \D{TonylexfiDriftPlanInputChange}\% input tokens. It also answered
+\D{TonylexfiDriftPlanVariantRight} of \D{TonylexfiDriftPlanRuns} right against the base's \D{TonylexfiDriftPlanBaseRight}:
+both misses are case 007, where the answer's lines must be sorted in plain character order and the variant's script put
+\texttt{Region} before \texttt{Email}.
+
+\paragraph{tonylexfi-evidence-audit.} The largest absolute saving: from \D{TonylexfiEvidenceAuditBaseCalls} to
+\D{TonylexfiEvidenceAuditVariantCalls} calls and \D{TonylexfiEvidenceAuditInputChange}\% input tokens, every run right in
+both. The base reads the draft and the capture log in separate calls (\D{TonylexfiEvidenceAuditBaseReads} reads) and runs
+\D{TonylexfiEvidenceAuditBaseScripts} scripts, often a second one to compare characters; the variant makes
+\D{TonylexfiEvidenceAuditVariantReads} reads and \D{TonylexfiEvidenceAuditVariantScripts} scripts.
+
+\paragraph{tonylexfi-facility-link.} Like drift-plan, the base works near the minimum
+(\D{TonylexfiFacilityLinkBaseCalls} calls) and rarely runs a script (\D{TonylexfiFacilityLinkBaseScripts} per case): it
+reads the two exports and links the few records itself. The variant runs one (\D{TonylexfiFacilityLinkVariantScripts})
+without saving a read to pay for it, so it made \D{TonylexfiFacilityLinkVariantCalls} calls and read
+\D{TonylexfiFacilityLinkInputChange}\% input tokens, with the same answers.
+
+\paragraph{tonylexfi-vintage-guard.} From \D{TonylexfiVintageGuardBaseCalls} to \D{TonylexfiVintageGuardVariantCalls}
+calls and \D{TonylexfiVintageGuardInputChange}\% input tokens, every run right in both. As on budget-portfolio, the saving
+is mostly script runs, \D{TonylexfiVintageGuardBaseScripts} for the base against \D{TonylexfiVintageGuardVariantScripts}:
+the base often reruns its vintage query to check a time zone or a revision.
+
+\paragraph{\QW{}.} \pending{the same comparison on \QW{}, whose sweep is still running.}
+
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{main_plot.pdf}
@@ -158,7 +258,16 @@ three repeats per case; other sources of variation (provider caching, model nond
 \end{figure}
 
 \section*{9. Conclusion}
-\pending{once section 8 has results.}
+On \DS{}, three lines of system prompt that ask Claude Code to read everything at once, compute in one script and stop
+when the script answers cut its input tokens by \CmpDeepseekVFourOneFlashOneZeroOneSevenInputChange{}\% and its cost by
+\CmpDeepseekVFourOneFlashOneZeroOneSevenCostChange{}\% over our 50 cases, with both intervals below zero, at
+\CmpDeepseekVFourOneFlashOneZeroOneSevenVariantRight{} of \CmpDeepseekVFourOneFlashOneZeroOneSevenVariantRuns{} runs
+right against \CmpDeepseekVFourOneFlashOneZeroOneSevenBaseRight{}. The evidence ties the saving to the mechanism, the
+re-sent context of exploratory turns: it appears exactly where the base makes calls above Claude Code's four-call minimum,
+as fewer separate reads and fewer repeated script runs, and reverses where the base answers without a script, which
+the instruction then adds; the only lost answers come from one case whose ordering rule the single script got wrong.
+The instruction is worth giving where an agent explores and re-checks a lot, and costs a little where it does not.
+\pending{\QW{} results.}
 
 \appendix
 \section*{Appendix: an earlier study on the NanoAgent plugins}

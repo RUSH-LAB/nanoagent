@@ -14,6 +14,7 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from random import Random
 from statistics import mean
 
 import matplotlib.pyplot as plt
@@ -34,6 +35,9 @@ class ReportConfig(Config):
     tasks: list[str] = MISSING
     models: list[str] = MISSING
     harnesses: list[str] = MISSING
+    # The harness comparison (sections 5-8): our variant and the harness it builds on, both among `harnesses`.
+    base: str | None = None
+    variant: str | None = None
 
 
 def macro(*parts: str) -> str:
@@ -51,14 +55,21 @@ def short(model: str) -> str:
 
 
 def runs(config: ReportConfig) -> dict[tuple[str, str, str], list[dict]]:
-    """Each (task, harness, model)'s current runs, failing unless every case of the task has one."""
+    """Each (task, harness, model)'s current runs, failing unless every case of the task has one. A run is current when
+    it is of its task's current code, the benchmark's version and its harness's current version (a variant's version
+    changes with every edit to its folder)."""
+    import run as benchmark_run  # benchmark/run.py, for each harness's current version
+
     version = plugins.benchmark_version()
     hashes = {task: plugins.task_code_hash(task) for task in config.tasks}
+    harness_versions = {harness: benchmark_run.harness_version(harness) for harness in config.harnesses}
     found: dict[tuple[str, str, str, str], list[dict]] = {}
     for path in sorted((ROOT / "outputs").glob("*/result.json")):
         result = json.loads(path.read_text(encoding="utf-8"))
         run = result["run"]
-        if run["benchmark_version"] == version and hashes.get(run["task"]) == run["task_code_hash"]:
+        if (run["benchmark_version"] == version and hashes.get(run["task"]) == run["task_code_hash"]
+                and harness_versions.get(run["harness"]) == run["harness_version"]):
+            result["folder"] = path.parent
             found.setdefault((run["task"], run["case"], run["harness"], run["model"]), []).append(result)
     grouped: dict[tuple[str, str, str], list[dict]] = {}
     for task in config.tasks:
@@ -189,9 +200,101 @@ def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]
     fig.savefig(HERE / "main_plot.pdf")
 
 
+def interval(pairs: list[tuple[float, float]], change, seed: int = 0, draws: int = 2000) -> tuple[float, float]:
+    """A 95% bootstrap interval of change(bases, variants) over the per-case (base mean, variant mean) pairs, resampling
+    cases with a fixed seed, so that it measures the same change the headline number states."""
+    rng = Random(seed)
+    values = []
+    for _ in range(draws):
+        drawn = [rng.choice(pairs) for _ in pairs]
+        values.append(change([b for b, _ in drawn], [v for _, v in drawn]))
+    values.sort()
+    return values[int(0.025 * draws)], values[int(0.975 * draws) - 1]
+
+
+def difference(bases: list[float], variants: list[float]) -> float:
+    return mean(variants) - mean(bases)
+
+
+def percent(bases: list[float], variants: list[float]) -> float:
+    return 100 * (sum(variants) - sum(bases)) / sum(bases)
+
+
+def tool_kinds(result: dict) -> tuple[int, int]:
+    """(read calls, script calls) of a Claude Code run, from its transcript: a Bash command that runs python is a
+    script; any other Bash command, and Read, Glob, Grep or LS, is a read (the Skill tool, loading the skill, is
+    neither)."""
+    entries = json.loads((result["folder"] / "transcript.json").read_text(encoding="utf-8"))["entries"]
+    reads = scripts = 0
+    for entry in entries:
+        if entry["type"] != "assistant_tool_call":
+            continue
+        name, arguments = entry["content"].get("name"), entry["content"].get("arguments") or {}
+        if name == "Bash" and "python" in str(arguments.get("command", "")):
+            scripts += 1
+        elif name in ("Bash", "Read", "Glob", "Grep", "LS"):
+            reads += 1
+    return reads, scripts
+
+
+def compare(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> tuple[str, str]:
+    """The variant against its base, per model over all tasks (macros such as \\CmpQwenThreeSevenFlashInputChange, a
+    percent change of the mean, with a 95% bootstrap interval over cases) and per task (compare.tex, one table per model)."""
+    lines, parts = [], []
+    for model in config.models:
+        name = "Cmp" + macro(short(model))
+        base = stats([r for task in config.tasks for r in grouped[task, config.base, model]])
+        var = stats([r for task in config.tasks for r in grouped[task, config.variant, model]])
+        diffs = {"calls": [], "input": [], "cost": []}
+        for task in config.tasks:
+            for case in plugins.use_cases(task):
+                b = [r for r in grouped[task, config.base, model] if r["run"]["case"] == case.id]
+                v = [r for r in grouped[task, config.variant, model] if r["run"]["case"] == case.id]
+                sb, sv = stats(b), stats(v)
+                diffs["calls"].append((sb["calls"], sv["calls"]))
+                diffs["input"].append((sb["input"], sv["input"]))
+                diffs["cost"].append((sb["cost"] / sb["runs"], sv["cost"] / sv["runs"]))
+        values = {"BaseRuns": base["runs"], "BaseRight": base["right"], "VariantRuns": var["runs"], "VariantRight": var["right"],
+                  "BaseCalls": f"{base['calls']:.1f}", "VariantCalls": f"{var['calls']:.1f}",
+                  "BaseInput": f"{base['input']:,.0f}", "VariantInput": f"{var['input']:,.0f}",
+                  "BaseCostPerRun": f"{1000 * base['cost'] / base['runs']:.2f}", "VariantCostPerRun": f"{1000 * var['cost'] / var['runs']:.2f}",
+                  "BaseSeconds": f"{base['seconds']:.1f}", "VariantSeconds": f"{var['seconds']:.1f}",
+                  "CallsChange": f"{var['calls'] - base['calls']:+.1f}", "InputChange": f"{100 * (var['input'] - base['input']) / base['input']:+.0f}",
+                  "CostChange": f"{100 * (var['cost'] / var['runs'] - base['cost'] / base['runs']) / (base['cost'] / base['runs']):+.0f}",
+                  "Cases": len(diffs["calls"])}
+        for key, fmt, change in (("calls", "{:+.1f}", difference), ("input", "{:+.0f}", percent), ("cost", "{:+.0f}", percent)):
+            low, high = interval(diffs[key], change)
+            values[f"{key.capitalize()}Low"], values[f"{key.capitalize()}High"] = fmt.format(low), fmt.format(high)
+        lines += [f"\\newcommand{{\\{name}{key}}}{{{value}}}" for key, value in values.items()]
+        rows = []
+        for task in config.tasks:
+            b, v = stats(grouped[task, config.base, model]), stats(grouped[task, config.variant, model])
+            per_task = {"BaseRight": b["right"], "VariantRight": v["right"], "Runs": b["runs"],
+                        "BaseCalls": f"{b['calls']:.1f}", "VariantCalls": f"{v['calls']:.1f}",
+                        "InputChange": f"{100 * (v['input'] - b['input']) / b['input']:+.0f}"}
+            for who, made in (("Base", grouped[task, config.base, model]), ("Variant", grouped[task, config.variant, model])):
+                kinds = [tool_kinds(r) for r in made]
+                per_task[f"{who}Reads"] = f"{mean(k[0] for k in kinds):.1f}"
+                per_task[f"{who}Scripts"] = f"{mean(k[1] for k in kinds):.1f}"
+            lines += [f"\\newcommand{{\\{name}{macro(task)}{key}}}{{{value}}}" for key, value in per_task.items()]
+            rows.append(f"{tex(task)} & {b['right']}/{b['runs']} $\\to$ {v['right']}/{v['runs']} & {b['calls']:.1f} $\\to$ {v['calls']:.1f} & "
+                        f"{b['input']:,.0f} $\\to$ {v['input']:,.0f} & {100 * (v['input'] - b['input']) / b['input']:+.0f}\\% & "
+                        f"{1000 * b['cost'] / b['runs']:.2f} $\\to$ {1000 * v['cost'] / v['runs']:.2f} \\\\")
+        parts += [f"\\paragraph{{{tex(short(model))}: {tex(config.base)} $\\to$ {tex(config.variant)}.}}",
+                  "\\begin{center}\\small", "\\begin{tabular}{lccrrc}\\toprule",
+                  "Task & Right & Model calls & Input tokens & Change & Cost (\\$/1000 runs) \\\\\\midrule", *rows,
+                  "\\bottomrule\\end{tabular}\\end{center}\n"]
+    return "\n".join(lines) + "\n", "\n".join(parts)
+
+
 def main(config: ReportConfig) -> None:
     grouped = runs(config)
-    (HERE / "numbers.tex").write_text(numbers(config, grouped), encoding="utf-8")
+    if config.base and config.variant:
+        macros, tables = compare(config, grouped)
+        (HERE / "compare.tex").write_text(tables, encoding="utf-8")
+    else:
+        macros = ""
+    (HERE / "numbers.tex").write_text(numbers(config, grouped) + macros, encoding="utf-8")
     (HERE / "task0.tex").write_text(task0(config, grouped), encoding="utf-8")
     figure(config, grouped)
     print(f"wrote numbers.tex, task0.tex and main_plot.pdf in {HERE}")
