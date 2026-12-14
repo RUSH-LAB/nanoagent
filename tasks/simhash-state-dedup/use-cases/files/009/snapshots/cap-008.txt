@@ -1,0 +1,21 @@
+banner
+	link "山海客運 首頁"
+	link "English"
+	link "會員登入"
+main
+	heading "選擇座位" [level=1]
+	StaticText "台北轉運站 → 花蓮站"
+	StaticText "08:30 發車 · 車程約 3 小時"
+	grid "座位表"
+		gridcell "1A 已售出"
+		gridcell "1B 可選"
+		gridcell "2A 可選"
+		gridcell "2B 已售出"
+	button "確認座位"
+	StaticText "剩餘時間 6:37"
+	StaticText "春節加班車開賣"
+	link "訂票紀錄" url=/orders?token=aacfc4403
+contentinfo
+	link "客服中心"
+	link "隱私權政策"
+	StaticText "© 山海客運股份有限公司"

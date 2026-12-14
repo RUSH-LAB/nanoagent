@@ -4,6 +4,7 @@ load) instead of the bundled data/crashes.json."""
 import csv
 import statistics
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 from contract import AnswerKeyOutput, AnswerKind, Column, Filter, Op, Question
@@ -95,3 +96,20 @@ def _answer(question):
         case Question.NIGHT_PERCENT:
             night = len(rows(_where(("lighting", "eq", "night"))))
             return _number(100 * night / len(ROWS), 0.05)
+        case Question.WEEKEND_NIGHT_INJURY_ROAD:
+            # A rate question: each road's weekend night crashes with an injury over all its weekend night crashes.
+            # Exact fractions, so a tie is a tie and not a rounding accident.
+            night = rows(_where(("lighting", "eq", "night")))
+            group = [row for row in night if row["weekday"] in ("Saturday", "Sunday")]
+            totals = Counter(row["road"] for row in group)
+            hurt = Counter(row["road"] for row in group if row["injuries"] >= 1)
+            shares = {road: Fraction(hurt[road], totals[road]) for road in totals}
+            best = max(shares.values())
+            return AnswerKeyOutput(kind=AnswerKind.CATEGORY, number=0.0, tolerance=0.0,
+                                   accepted=sorted(road for road, share in shares.items() if share == best))
+        case Question.BW8_FOG_BIG_INJURED:
+            conditions = (("road", "eq", "BW-8"), ("weather", "eq", "fog"), ("vehicles", "ge", 3))
+            return _number(sum(row["injuries"] for row in rows(_where(*conditions))))
+        case Question.I610_SERIOUS_MEDIAN_VEHICLES:
+            serious = [row for row in rows(_where(("road", "eq", "I-610"))) if row["severity"] in ("serious", "fatal")]
+            return _number(statistics.median(row["vehicles"] for row in serious), 0.01)

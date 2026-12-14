@@ -1,0 +1,7 @@
+{
+  "prompt": "We're making two-factor mandatory next quarter, so every screen needs a route to the two-factor authentication settings. Here's last night's link export of the app. Which pages reachable from the home page can't get there?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/009/all_outlinks.csv"
+  }
+}

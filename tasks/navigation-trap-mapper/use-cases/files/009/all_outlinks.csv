@@ -1,0 +1,38 @@
+Source,Destination,Anchor Text
+https://app.tallyrate.com/,https://app.tallyrate.com/account,Account
+https://app.tallyrate.com/,https://app.tallyrate.com/billing,Billing
+https://app.tallyrate.com/,https://app.tallyrate.com/reports,Reports
+https://app.tallyrate.com/,https://app.tallyrate.com/help,Help
+https://app.tallyrate.com/account/security?tab=sessions&revoke=all,https://app.tallyrate.com/login,Sign in again
+https://app.tallyrate.com/billing/invoices?status=unpaid,https://app.tallyrate.com/billing/invoices,All invoices
+https://app.tallyrate.com/billing/invoices?status=unpaid,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/billing,https://app.tallyrate.com/billing/invoices,Invoices
+https://app.tallyrate.com/billing,https://app.tallyrate.com/billing/,Billing (classic)
+https://app.tallyrate.com/billing,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/help/contact,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/help,https://app.tallyrate.com/help/articles/enable-2fa,Turn on two-factor
+https://app.tallyrate.com/help,https://app.tallyrate.com/help/contact,Contact us
+https://app.tallyrate.com/help,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/login,https://app.tallyrate.com/login?reset=1,Forgot password
+https://app.tallyrate.com/help/articles/enable-2fa,https://app.tallyrate.com/account/security?tab=2fa,Go to security settings
+https://app.tallyrate.com/help/articles/enable-2fa,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/account/security,https://app.tallyrate.com/account/security?tab=sessions,Active sessions
+https://app.tallyrate.com/account/security,https://app.tallyrate.com/account/security?tab=2fa,Two-factor authentication
+https://app.tallyrate.com/account/security,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/billing/,https://app.tallyrate.com/billing/?download=pdf,Download PDF
+https://app.tallyrate.com/reports/usage?range=90d,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/login?reset=1,https://app.tallyrate.com/login,Back to sign in
+https://app.tallyrate.com/account,https://app.tallyrate.com/account/profile,Profile
+https://app.tallyrate.com/account,https://app.tallyrate.com/account/security,Security
+https://app.tallyrate.com/account,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/reports,https://app.tallyrate.com/reports?view=print,Print view
+https://app.tallyrate.com/reports,https://app.tallyrate.com/reports/usage,Usage
+https://app.tallyrate.com/reports,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/account/security?tab=2fa,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/account/security?tab=sessions,https://app.tallyrate.com/account/security?tab=sessions&revoke=all,Sign out everywhere
+https://app.tallyrate.com/account/security?tab=sessions,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/billing/invoices,https://app.tallyrate.com/billing/invoices?status=unpaid,Unpaid
+https://app.tallyrate.com/billing/invoices,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/reports/usage,https://app.tallyrate.com/reports/usage?range=90d,Last 90 days
+https://app.tallyrate.com/reports/usage,https://app.tallyrate.com/,Home
+https://app.tallyrate.com/account/profile,https://app.tallyrate.com/,Home

@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding from my brother:\n\nCan you send two of my Harbor Lights Festival seats to Jess? Resell Tickets on the festival page traps you in the resale marketplace, Quick Transfer there errors, and Pick From Contacts on the recipient page is broken.\n\nThe ticket site is open on my laptop. Please finish at Seats Transferred and tell me the quickest way so he can do it himself next time.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/010/.portal/session.bin"
+  }
+}

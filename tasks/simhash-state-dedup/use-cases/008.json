@@ -1,0 +1,12 @@
+{
+  "prompt": "The crawler snapshotted the search results for travel novels on Pinecrest Books a few times while the list was still loading more books, and once with a sponsored result on top. How many distinct page states is that by our SimHash rule, and which captures go together?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "snapshots/cap-001.txt": "use-cases/files/008/snapshots/cap-001.txt",
+    "snapshots/cap-002.txt": "use-cases/files/008/snapshots/cap-002.txt",
+    "snapshots/cap-003.txt": "use-cases/files/008/snapshots/cap-003.txt",
+    "snapshots/cap-004.txt": "use-cases/files/008/snapshots/cap-004.txt",
+    "snapshots/cap-005.txt": "use-cases/files/008/snapshots/cap-005.txt",
+    "snapshots/cap-006.txt": "use-cases/files/008/snapshots/cap-006.txt"
+  }
+}

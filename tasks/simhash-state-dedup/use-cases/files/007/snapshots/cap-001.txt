@@ -1,0 +1,22 @@
+banner
+  link "Taskwell"
+  searchbox "Search tasks"
+  button "Notifications"
+  button "Account menu"
+navigation "Project settings"
+  link "General"
+  link "Members"
+  link "Notifications"
+  link "Labels"
+  link "Danger zone"
+main
+  heading "Notifications" [level=1]
+  checkbox "Email me when I'm assigned" [checked]
+  checkbox "Daily digest"
+  combobox "Default view" value="Board"
+  button "Save changes"
+  StaticText "Saved 33 min ago"
+contentinfo
+  link "Help"
+  link "Status"
+  StaticText "Taskwell v4.12"

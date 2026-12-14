@@ -35,4 +35,4 @@ cap-003
 </answer>
 ```
 
-Each line lists a state's snapshot ids A to Z, separated by `, `. Order the lines by their first id, A to Z.
+Each line lists a state's snapshot ids A to Z, separated by `, `. Order the lines by their first id, A to Z. A to Z means plain character order, comparing the ids as text character by character, not by the numbers inside them.

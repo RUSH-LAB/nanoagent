@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the trace from run 412 against the Tally Home staging site. I'm trying to work out whether the new retry logic is too eager. For each action it retried after a failure, how many retries were there?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "tallyhome-run-0412.jsonl": "use-cases/files/008/tallyhome-run-0412.jsonl"
+  }
+}

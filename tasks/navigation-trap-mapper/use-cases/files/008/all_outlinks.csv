@@ -1,0 +1,47 @@
+Source,Destination,Anchor Text
+https://learn.brightquill.edu/,https://learn.brightquill.edu/courses,My courses
+https://learn.brightquill.edu/,https://learn.brightquill.edu/calendar,Calendar
+https://learn.brightquill.edu/,https://learn.brightquill.edu/inbox,Inbox
+https://learn.brightquill.edu/,https://learn.brightquill.edu/grades,Grades
+https://learn.brightquill.edu/,https://learn.brightquill.edu/,Refresh
+https://learn.brightquill.edu/inbox,https://learn.brightquill.edu/inbox/compose,Compose
+https://learn.brightquill.edu/inbox,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses/stat-201/syllabus,https://learn.brightquill.edu/courses/stat-201/syllabus/print,Print
+https://learn.brightquill.edu/courses/stat-201/syllabus,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses/stat-201/syllabus,https://learn.brightquill.edu/courses/stat-201,STAT 201
+https://learn.brightquill.edu/calendar,https://learn.brightquill.edu/calendar/week,Week view
+https://learn.brightquill.edu/calendar,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses/bio-110/quiz-3/q2,https://learn.brightquill.edu/courses/bio-110/quiz-3/q3,Next question
+https://learn.brightquill.edu/courses/bio-110/quiz-3/q2,https://learn.brightquill.edu/courses/bio-110/quiz-3/q1,Previous question
+https://learn.brightquill.edu/grades,https://learn.brightquill.edu/grades/bio-110,BIO 110
+https://learn.brightquill.edu/courses/bio-110/quiz-3/q1,https://learn.brightquill.edu/courses/bio-110/quiz-3/q2,Next question
+https://learn.brightquill.edu/inbox/compose,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/inbox/compose,https://learn.brightquill.edu/inbox,Discard
+https://learn.brightquill.edu/courses/stat-201,https://learn.brightquill.edu/courses/stat-201/syllabus,Syllabus
+https://learn.brightquill.edu/courses/stat-201,https://learn.brightquill.edu/courses/stat-201/lab-portal,Lab portal
+https://learn.brightquill.edu/courses/stat-201,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses/bio-110/quiz-3/submitted,https://learn.brightquill.edu/courses/bio-110/quiz-3/q1,Retake
+https://learn.brightquill.edu/courses/bio-110/quiz-3/submitted,https://learn.brightquill.edu/courses/bio-110/quiz-3/submitted,Refresh
+https://learn.brightquill.edu/calendar/week,https://learn.brightquill.edu/calendar,Month view
+https://learn.brightquill.edu/calendar/week,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses/bio-110/modules,https://learn.brightquill.edu/courses/bio-110/modules/week-5,Week 5
+https://learn.brightquill.edu/courses/bio-110/modules,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses/bio-110,https://learn.brightquill.edu/courses/bio-110/modules,Modules
+https://learn.brightquill.edu/courses/bio-110,https://learn.brightquill.edu/courses/bio-110/quiz-3,Quiz 3
+https://learn.brightquill.edu/courses/bio-110,https://learn.brightquill.edu/courses/bio-110/quiz-3,Start Quiz 3
+https://learn.brightquill.edu/courses/bio-110,https://learn.brightquill.edu/grades,Course grades
+https://learn.brightquill.edu/courses/bio-110,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses,https://learn.brightquill.edu/courses/bio-110,BIO 110
+https://learn.brightquill.edu/courses,https://learn.brightquill.edu/courses/stat-201,STAT 201
+https://learn.brightquill.edu/courses,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/grades/bio-110,https://learn.brightquill.edu/grades,All grades
+https://learn.brightquill.edu/grades/bio-110,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses/bio-110/modules/week-5,https://learn.brightquill.edu/courses/bio-110/quiz-3,Take the quiz
+https://learn.brightquill.edu/courses/bio-110/modules/week-5,https://learn.brightquill.edu/courses/bio-110/modules/week-5/slides,Lecture slides
+https://learn.brightquill.edu/courses/bio-110/modules/week-5,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses/bio-110/quiz-3,https://learn.brightquill.edu/courses/bio-110/quiz-3/q1,Begin
+https://learn.brightquill.edu/courses/bio-110/quiz-3,https://learn.brightquill.edu/,Home
+https://learn.brightquill.edu/courses/stat-201/lab-portal/session,https://learn.brightquill.edu/courses/stat-201/lab-portal/session,Reconnect
+https://learn.brightquill.edu/courses/stat-201/lab-portal,https://learn.brightquill.edu/courses/stat-201/lab-portal/session,Launch
+https://learn.brightquill.edu/courses/bio-110/quiz-3/q3,https://learn.brightquill.edu/courses/bio-110/quiz-3/submitted,Submit
+https://learn.brightquill.edu/courses/bio-110/quiz-3/q3,https://learn.brightquill.edu/courses/bio-110/quiz-3/q2,Previous question

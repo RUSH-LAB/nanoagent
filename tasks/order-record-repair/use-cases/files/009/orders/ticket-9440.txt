@@ -1,0 +1,10 @@
+order_id: ORD-10818
+customer: Luca Moretti
+phone: 555 0142
+email: luca@morettilegno.fr
+quantity: 1
+unit_price: $640.00
+country: France
+ship_date: Jan 4, 2028
+express: no
+gift_wrap: yes

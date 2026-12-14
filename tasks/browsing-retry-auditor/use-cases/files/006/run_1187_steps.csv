@@ -1,0 +1,23 @@
+Step,Timestamp,Page URL,Action,Result,Duration (ms)
+7,2026-12-01T15:02:58.489Z,https://beta.cobaltcycles.com/bikes/218?size=m&sid=7e2875ce&ts=1796158978,click:add-to-cart,Failure,2152
+10,2026-12-01T15:03:18.786Z,https://beta.cobaltcycles.com/cart/?ts=1796158998&sid=7e2875ce,click:apply-promo,Failure,1780
+11,2026-12-01T15:03:28.688Z,https://beta.cobaltcycles.com/cart?sid=7e2875ce&ts=1796159008,click:apply-promo,Failure,2140
+18,2026-12-01T15:04:18.702Z,https://Beta.Cobaltcycles.Com/checkout/delivery/?ts=1796159058&utm_source=meta&sid=7e2875ce,submit:address,Failure,2455
+20,2026-12-01T15:04:33.252Z,https://beta.cobaltcycles.com/checkout/payment?sid=7e2875ce&ts=1796159073,submit:card,Failure,1007
+1,2026-12-01T15:02:13.562Z,https://beta.cobaltcycles.com/?ts=1796158933&sid=7e2875ce,click:shop-bikes,Success,551
+2,2026-12-01T15:02:16.693Z,https://beta.cobaltcycles.com/bikes?ts=1796158936&sid=7e2875ce,click:filter-gravel,Success,804
+3,2026-12-01T15:02:22.876Z,https://beta.cobaltcycles.com/bikes/?category=gravel&ad_id=52061&ts=1796158942&sid=7e2875ce&utm_source=newsletter,click:filter-size-m,Success,304
+4,2026-12-01T15:02:32.377Z,https://beta.cobaltcycles.com/bikes?utm_source=google&ts=1796158952&sid=7e2875ce&size=m&category=gravel,click:result-2,Success,2102
+5,2026-12-01T15:02:42.536Z,https://Beta.Cobaltcycles.Com/bikes/218?ts=1796158962&sid=7e2875ce,click:size-m,Success,738
+6,2026-12-01T15:02:51.491Z,https://beta.cobaltcycles.com/bikes/218?sid=7e2875ce&ts=1796158971&size=m,click:add-to-cart,Success,1248
+8,2026-12-01T15:03:05.754Z,https://beta.cobaltcycles.com/bikes/218?ts=1796158985&size=m&sid=7e2875ce&utm_source=google,click:add-to-cart,Success,1833
+9,2026-12-01T15:03:12.701Z,https://beta.cobaltcycles.com/bikes/218/?size=m&sid=7e2875ce&utm_source=newsletter&ad_id=39005&ts=1796158992,click:view-cart,Success,1388
+12,2026-12-01T15:03:32.682Z,https://beta.cobaltcycles.com/cart?sid=7e2875ce&ts=1796159012&utm_source=newsletter,click:apply-promo,Success,816
+13,2026-12-01T15:03:40.904Z,https://beta.cobaltcycles.com/cart?utm_source=newsletter&ts=1796159020&sid=7e2875ce,click:checkout,Success,502
+14,2026-12-01T15:03:50.663Z,https://beta.cobaltcycles.com/checkout/delivery?utm_source=meta&ts=1796159030&sid=7e2875ce,click:home-delivery,Success,985
+15,2026-12-01T15:03:55.111Z,https://beta.cobaltcycles.com/checkout/delivery?sid=7e2875ce&ts=1796159035,submit:address,Success,1563
+16,2026-12-01T15:04:02.571Z,https://beta.cobaltcycles.com/checkout/delivery?sid=7e2875ce&ad_id=32263&ts=1796159042,click:edit-address,Success,2022
+17,2026-12-01T15:04:10.093Z,https://beta.cobaltcycles.com/checkout/delivery?sid=7e2875ce&ts=1796159050&utm_source=newsletter,submit:address,Success,1896
+19,2026-12-01T15:04:28.832Z,https://Beta.Cobaltcycles.Com/checkout/delivery/?sid=7e2875ce&ts=1796159068,click:pickup-in-store,Success,2501
+21,2026-12-01T15:04:39.583Z,https://beta.cobaltcycles.com/checkout/payment?ts=1796159079&sid=7e2875ce,submit:card,Success,2010
+22,2026-12-01T15:04:48.413Z,https://beta.cobaltcycles.com/checkout/confirmation?sid=7e2875ce&ts=1796159088,click:track-order,Success,2452

@@ -1,0 +1,10 @@
+{
+  "prompt": "The explorer skipped a pile of actions overnight that I'm fairly sure it never got to, and one action it did try keeps coming back as new. Everything from the run is attached: our filter code, the snapshot, the log and the frontier. Which frontier actions is the filter wrong about, and is it actually broken or just being a Bloom filter?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "actions.log": "use-cases/files/008/actions.log",
+    "bloom.py": "use-cases/files/008/bloom.py",
+    "filter.bin": "use-cases/files/008/filter.bin",
+    "frontier.txt": "use-cases/files/008/frontier.txt"
+  }
+}

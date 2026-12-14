@@ -1,0 +1,7 @@
+{
+  "prompt": "Green Basket support gets a lot of calls from people who can't find their past orders online. The crawler's outlinks export of the shop is attached. Which pages can a shopper reach from the home page and then never get to Order history from?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/010/all_outlinks.csv"
+  }
+}

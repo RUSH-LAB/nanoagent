@@ -1,0 +1,7 @@
+order_id: ORD-10826
+email: ella.fischer@fischer-glas.de
+quantity: 3
+unit_price: $38.00
+country: Germany
+ship_date: January 7, 2028
+express: no

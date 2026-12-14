@@ -1,0 +1,7 @@
+{
+  "prompt": "I need my old number moved over to Northline, and the account portal is open. Last time Quick Transfer on the Lines page errored on me, Send Code by Text on the PIN screen didn't work either, and Chat With an Agent under Support put me in a queue I never got out of. Please get it to Number Ported and send me the quickest clicks.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/006/.portal/session.bin"
+  }
+}

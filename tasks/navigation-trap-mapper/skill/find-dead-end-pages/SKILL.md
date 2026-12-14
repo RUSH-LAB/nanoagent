@@ -10,6 +10,7 @@ You have a crawler's export of every internal link on a site (`all_outlinks.csv`
 ## Reading the export
 
 - Each row is a link from `Source` to `Destination`. Links go one way: a link from A to B lets a visitor go from A to B, not back.
+- A page is a URL exactly as the export writes it: two URLs that differ in any way, even only by a query string or a trailing slash, are two pages.
 - A page with no links of its own appears only as a `Destination`. It is still a page.
 - The crawl also picks up pages from the sitemap that nothing links to; they appear only as a `Source`.
 - The home page is the URL that is just the host with a trailing `/`. Find the target by its anchor text or URL.

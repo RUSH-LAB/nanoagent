@@ -1,0 +1,87 @@
+CRN,Subject,Course,Section,Title,Credits,Days,Time,Instructor,Room,Prerequisites
+20320,ANTH,200,001,Introduction to Archaeology,3,MWF,02:00PM-02:50PM,Ensor,KCK 100,
+23241,ARTS,225,001,Introductory Photography,3,TR,08:00AM-09:15AM,Ensor,KCK 100,
+23729,ARTS,225,002,Introductory Photography,3,TR,02:30PM-03:45PM,Okafor,SEW 301,
+26406,BIOS,201,001,Introductory Biology I,4,TR,01:00PM-02:15PM,Ostrowski,RUD 1064,
+25417,BIOS,201,002,Introductory Biology I,4,MWF,11:00AM-11:50AM,Mbeki,LOV 111,
+20110,BIOS,202,001,Introductory Biology II,4,MWF,03:00PM-03:50PM,Mayer,GRB W212,BIOS 201
+22049,BIOS,202,002,Introductory Biology II,4,MWF,12:00PM-12:50PM,Takahashi,SEW 301,BIOS 201
+20273,BIOS,341,001,Cell Biology,3,MWF,02:00PM-02:50PM,Delacroix,DCH 1055,BIOS 202
+22731,CAAM,210,001,Introduction to Engineering Computation,3,TR,08:00AM-09:15AM,Gallo,DCH 1055,
+21719,CAAM,210,002,Introduction to Engineering Computation,3,MWF,02:00PM-02:50PM,Durand,AND 110,
+22409,CAAM,334,001,Matrix Analysis for Data Science,3,MWF,11:00AM-11:50AM,Whitaker,DCH 1055,MATH 212
+21935,CHEM,121,001,General Chemistry I,3,MWF,04:00PM-04:50PM,Mbeki,KCK 100,
+21250,CHEM,121,002,General Chemistry I,3,TR,09:25AM-10:40AM,Lindqvist,DCH 1055,
+25401,CHEM,121,003,General Chemistry I,3,MWF,08:00AM-08:50AM,Ostrowski,BKR 205,
+26041,CHEM,122,001,General Chemistry II,3,MWF,03:00PM-03:50PM,Delacroix,MCH 105,CHEM 121
+20997,CHEM,122,002,General Chemistry II,3,TR,10:50AM-12:05PM,Feld,BRK 101,CHEM 121
+23327,CHEM,211,001,Organic Chemistry I,3,TR,01:00PM-02:15PM,Ensor,DCH 1070,CHEM 122
+29527,CHEM,211,002,Organic Chemistry I,3,TR,08:00AM-09:15AM,Feld,BKR 205,CHEM 122
+24209,COMP,140,001,Computational Thinking,4,MWF,01:00PM-01:50PM,Ramirez,LOV 111,
+26408,COMP,140,002,Computational Thinking,4,MWF,11:00AM-11:50AM,Moreno,DCH 1070,
+25280,COMP,140,003,Computational Thinking,4,MWF,12:00PM-12:50PM,Takahashi,AND 110,
+22810,COMP,182,001,Algorithmic Thinking,4,MWF,04:00PM-04:50PM,Sato,BKR 205,COMP 140
+24900,COMP,182,002,Algorithmic Thinking,4,MWF,01:00PM-01:50PM,Mayer,HRZ 212,COMP 140
+26710,COMP,215,001,Introduction to Program Design,4,MWF,11:00AM-11:50AM,Burns,HRZ 212,COMP 182
+20667,COMP,215,002,Introduction to Program Design,4,MWF,02:00PM-02:50PM,Moreno,LOV 111,COMP 182
+27640,COMP,301,001,Functional Programming,3,TR,01:00PM-02:15PM,Riedi,AND 110,COMP 215
+27297,COMP,310,001,Advanced Object-Oriented Programming,4,MWF,10:00AM-10:50AM,Sato,AND 110,COMP 215
+28787,COMP,321,001,Introduction to Computer Systems,4,TR,08:00AM-09:15AM,Okafor,GRB W212,COMP 215
+23995,COMP,321,002,Introduction to Computer Systems,4,MWF,09:00AM-09:50AM,Sarkar,GRB W212,COMP 215
+24232,COMP,382,001,Reasoning about Algorithms,4,TR,10:50AM-12:05PM,Henderson,HZC 112,COMP 182 and MATH 212
+22944,COMP,382,002,Reasoning about Algorithms,4,MWF,01:00PM-01:50PM,Sarkar,RUD 1064,COMP 182 and MATH 212
+29315,COMP,411,001,Principles of Programming Languages,4,TR,10:50AM-12:05PM,Gallo,DCH 1070,COMP 321
+20640,COMP,421,001,Operating Systems and Concurrent Programming,4,TR,09:25AM-10:40AM,Ensor,SEW 301,COMP 321
+21642,COMP,440,001,Artificial Intelligence,4,TR,01:00PM-02:15PM,Castillo,DCH 1055,COMP 182
+20627,DSCI,101,001,Tools and Models for Data Science,4,TR,10:50AM-12:05PM,Whitaker,DCH 1055,
+29793,DSCI,101,002,Tools and Models for Data Science,4,MWF,09:00AM-09:50AM,Iyer,HZC 112,
+22030,DSCI,301,001,Data Science Tools and Models,4,MWF,10:00AM-10:50AM,Pak,HZC 112,DSCI 101
+22674,ECON,100,001,Principles of Economics,3,MWF,10:00AM-10:50AM,Lindqvist,DCH 1055,
+24133,ECON,100,002,Principles of Economics,3,MWF,10:00AM-10:50AM,Kavraki,SEW 301,
+29200,ECON,200,001,Microeconomics,3,TR,08:00AM-09:15AM,Delacroix,HBH 227,ECON 100 and MATH 101
+26795,ECON,200,002,Microeconomics,3,MWF,01:00PM-01:50PM,Sarkar,AND 110,ECON 100 and MATH 101
+25601,ELEC,220,001,Fundamentals of Computer Engineering,4,TR,09:25AM-10:40AM,Rixner,MCH 105,COMP 140
+21181,ELEC,220,002,Fundamentals of Computer Engineering,4,MWF,10:00AM-10:50AM,Riedi,BRK 101,COMP 140
+25732,ELEC,305,001,Introduction to Physical Electronics,3,TR,01:00PM-02:15PM,Durand,DCH 1055,PHYS 102
+28872,ENGL,200,001,Topics in Literature,3,MWF,11:00AM-11:50AM,Ostrowski,GRB W212,
+23276,ENGL,200,002,Topics in Literature,3,MWF,10:00AM-10:50AM,Hollis,DCH 1055,
+21550,ENGL,272,001,Introduction to Creative Writing,3,MWF,03:00PM-03:50PM,Ramirez,DCH 1070,
+20671,HIST,117,001,Africa in World History,3,TR,02:30PM-03:45PM,Delacroix,DCH 1055,
+27552,HIST,118,001,History of the United States since 1848,3,TR,01:00PM-02:15PM,Adeyemi,SEW 301,
+28971,HIST,118,002,History of the United States since 1848,3,TR,01:00PM-02:15PM,Mayer,HRZ 212,
+27820,LING,200,001,Introduction to Linguistics,3,MWF,03:00PM-03:50PM,Durand,DCH 1055,
+22164,MATH,101,001,Single Variable Calculus I,3,MWF,08:00AM-08:50AM,Whitaker,MCH 105,
+23595,MATH,101,002,Single Variable Calculus I,3,TR,08:00AM-09:15AM,Ramirez,BRK 101,
+22434,MATH,101,003,Single Variable Calculus I,3,TR,02:30PM-03:45PM,Ayala,BKR 205,
+22938,MATH,102,001,Single Variable Calculus II,3,TR,02:30PM-03:45PM,Gallo,BKR 205,MATH 101
+28563,MATH,102,002,Single Variable Calculus II,3,TR,02:30PM-03:45PM,Mayer,BRK 101,MATH 101
+22991,MATH,102,003,Single Variable Calculus II,3,MWF,04:00PM-04:50PM,Ramirez,KCK 100,MATH 101
+20653,MATH,211,001,Ordinary Differential Equations and Linear Algebra,3,MWF,12:00PM-12:50PM,Sato,DCH 1055,MATH 102
+28815,MATH,211,002,Ordinary Differential Equations and Linear Algebra,3,TR,01:00PM-02:15PM,Mayer,AND 110,MATH 102
+26201,MATH,212,001,Multivariable Calculus,3,MWF,09:00AM-09:50AM,Ramirez,HZC 112,MATH 102
+20517,MATH,212,002,Multivariable Calculus,3,TR,01:00PM-02:15PM,Moreno,GRB W212,MATH 102
+22377,MATH,212,003,Multivariable Calculus,3,MWF,11:00AM-11:50AM,Feld,SEW 301,MATH 102
+27572,MATH,354,001,Honors Linear Algebra,3,MWF,04:00PM-04:50PM,Castillo,BKR 205,MATH 212
+22625,MATH,355,001,Linear Algebra,3,MWF,01:00PM-01:50PM,Takahashi,HBH 227,MATH 212
+23474,MATH,355,002,Linear Algebra,3,TR,10:50AM-12:05PM,Pak,HBH 227,MATH 212
+27246,MUSI,100,001,Fundamentals of Music,3,TR,08:00AM-09:15AM,Okafor,RUD 1064,
+21384,PHIL,101,001,Introduction to Philosophy,3,MWF,12:00PM-12:50PM,Okafor,HBH 227,
+21018,PHIL,101,002,Introduction to Philosophy,3,MWF,02:00PM-02:50PM,Gallo,AND 110,
+22523,PHYS,101,001,Mechanics,3,MWF,10:00AM-10:50AM,Whitaker,KCK 100,
+21176,PHYS,101,002,Mechanics,3,TR,09:25AM-10:40AM,Durand,BRK 101,
+20160,PHYS,102,001,Electricity and Magnetism,3,MWF,01:00PM-01:50PM,Gallo,AND 110,PHYS 101
+22119,PHYS,102,002,Electricity and Magnetism,3,TR,10:50AM-12:05PM,Chowdhury,SEW 301,PHYS 101
+23992,POLI,210,001,Introduction to Comparative Politics,3,MWF,04:00PM-04:50PM,Takahashi,LOV 111,
+22020,PSYC,101,001,Introduction to Psychology,3,MWF,10:00AM-10:50AM,Ayala,RUD 1064,
+21184,PSYC,101,002,Introduction to Psychology,3,TR,10:50AM-12:05PM,Castillo,GRB W212,
+27728,RELI,101,001,Introduction to Religion,3,MWF,12:00PM-12:50PM,Moreno,HBH 227,
+29197,SOCI,101,001,Introduction to Sociology,3,MWF,02:00PM-02:50PM,Lindqvist,DCH 1055,
+26847,SOCI,101,002,Introduction to Sociology,3,TR,02:30PM-03:45PM,Kavraki,AND 110,
+28968,SPAN,141,001,Elementary Spanish I,3,TR,02:30PM-03:45PM,Burns,HBH 227,
+27838,SPAN,141,002,Elementary Spanish I,3,TR,04:00PM-05:15PM,Castillo,KCK 100,
+28758,SPAN,141,003,Elementary Spanish I,3,MWF,11:00AM-11:50AM,Pak,HZC 112,
+23080,STAT,305,001,Introduction to Statistics for Biosciences,3,TR,09:25AM-10:40AM,Mayer,LOV 111,
+27069,STAT,310,001,Probability and Statistics,3,TR,02:30PM-03:45PM,Gallo,KCK 100,MATH 102
+25083,STAT,310,002,Probability and Statistics,3,MWF,09:00AM-09:50AM,Pak,DCH 1055,MATH 102
+20424,STAT,315,001,Statistical Programming,3,MWF,10:00AM-10:50AM,Iyer,MCH 105,
+20408,STAT,405,001,Statistical Computing and Graphics,3,TR,08:00AM-09:15AM,Pak,DCH 1070,STAT 310

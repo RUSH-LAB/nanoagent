@@ -1,0 +1,7 @@
+{
+  "prompt": "opsbot spent the morning working in Quillpay and I've got its log. Which actions did it retry after a failure, and how many retries did each get?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "quillpay-agent.log": "use-cases/files/009/quillpay-agent.log"
+  }
+}

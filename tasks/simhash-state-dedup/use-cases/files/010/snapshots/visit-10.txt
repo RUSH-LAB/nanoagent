@@ -1,0 +1,22 @@
+banner
+  link "Alder County Library"
+  searchbox "Search the catalog"
+  link "My account"
+navigation "Account"
+  link "Loans"
+  link "Holds"
+  link "Fines"
+main
+  heading "Loans" [level=1]
+  table "Checked out"
+    row "The Overstory, due in 6 days"
+    row "Braiding Sweetgrass, due in 13 days"
+    row "Station Eleven, due in 2 days"
+  button "Renew all"
+  link "Join our winter reading challenge"
+  StaticText "Session expires in 29 minutes"
+  link "Sign out" url=/logout?csrf=9e1846d424
+contentinfo
+  link "Hours and locations"
+  link "Ask a librarian"
+  StaticText "Alder County Library"
