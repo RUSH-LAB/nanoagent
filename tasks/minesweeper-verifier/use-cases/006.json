@@ -1,0 +1,7 @@
+{
+  "prompt": "My sweeper bot crashed right after it printed its plan, so I never found out how that game would have gone. I saved the console output here. Could you play the plan out on that board and tell me which clicks would actually have done something, and whether it would have won?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "console.txt": "use-cases/files/006/console.txt"
+  }
+}
