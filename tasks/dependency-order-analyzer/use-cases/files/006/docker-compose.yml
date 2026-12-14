@@ -1,0 +1,149 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: jobs
+      POSTGRES_PASSWORD: jobs
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    volumes:
+      - media:/data
+  minio-init:
+    image: minio/mc
+    entrypoint: >
+      sh -c "mc alias set local http://minio:9000 minioadmin minioadmin &&
+             mc mb -p local/uploads local/renditions"
+    depends_on:
+      - minio
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+  web:
+    build: ./web
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+  thumbs:
+    build: ./worker
+    command: python -m worker.thumbnails
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-1:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-2:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-3:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-4:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-5:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-6:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-7:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-8:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-9:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-10:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-11:
+    build: ./worker
+    command: python -m worker.transcode --queue cpu
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-gpu-1:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile.cuda
+    command: python -m worker.transcode --queue gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode-gpu-2:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile.cuda
+    command: python -m worker.transcode --queue gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+    depends_on:
+      - rabbitmq
+      - minio-init
+  transcode_legacy:
+    image: registry.internal/media/transcode-ffmpeg4:2021.3
+    command: /opt/transcode/run --queue legacy
+    depends_on:
+      - rabbitmq
+
+volumes:
+  pgdata:
+  media:

@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_PASSWORD: password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+
+  redis:
+    image: redis:7-alpine
+
+  migrate:
+    build: .
+    command: bin/rails db:prepare
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web-assets:
+    build: .
+    command: bin/rails assets:precompile
+    volumes:
+      - assets:/rails/public/assets
+    depends_on:
+      web-assets:
+        condition: service_completed_successfully
+
+  web:
+    build: .
+    command: bin/rails server -b 0.0.0.0
+    volumes:
+      - assets:/rails/public/assets
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      migrate:
+        condition: service_completed_successfully
+
+  sidekiq:
+    build: .
+    command: bundle exec sidekiq
+    depends_on:
+      - db
+      - redis
+      - migrate
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - assets:/srv/assets:ro
+    depends_on:
+      - web
+      - web-assets
+
+volumes:
+  assets:

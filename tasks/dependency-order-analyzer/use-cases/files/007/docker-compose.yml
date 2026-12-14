@@ -1,0 +1,81 @@
+version: "2.4"
+
+services:
+  db:
+    image: postgres:9.6
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+  cache:
+    image: memcached:1.5
+
+  search:
+    image: docker.elastic.co/elasticsearch/elasticsearch:6.8.23
+    environment:
+      - discovery.type=single-node
+
+  auth:
+    build: ./auth
+    links:
+      - db
+      - api
+    environment:
+      DATABASE_URL: postgres://shop:shop@db/auth
+      API_INTERNAL_URL: http://api:8080/internal
+    depends_on:
+      - db
+
+  api:
+    build: ./api
+    links:
+      - db
+      - cache
+      - auth
+      - search
+    environment:
+      DATABASE_URL: postgres://shop:shop@db/shop
+      MEMCACHED_HOST: cache:11211
+      AUTH_URL: http://auth:9000
+      ELASTICSEARCH_URL: http://search:9200
+    depends_on:
+      - db
+      - cache
+      - auth
+
+  web:
+    build: ./web
+    links:
+      - api
+    environment:
+      API_URL: http://api:8080
+    depends_on:
+      - api
+
+  cron:
+    build: ./api
+    command: ./bin/cron
+    links:
+      - db
+      - api
+    environment:
+      DATABASE_URL: postgres://shop:shop@db/shop
+      API_URL: http://api:8080
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:1.14
+    ports:
+      - "80:80"
+    links:
+      - web
+      - api
+      - auth
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+
+volumes:
+  dbdata:

@@ -1,0 +1,7 @@
+{
+  "prompt": "We're moving the transcoding farm off Compose onto plain systemd units on the new media server, and I need to know which order to enable them in. The compose file is in this folder. Can you give me the start order?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "docker-compose.yml": "use-cases/files/006/docker-compose.yml"
+  }
+}

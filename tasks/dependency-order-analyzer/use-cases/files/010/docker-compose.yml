@@ -1,0 +1,70 @@
+x-django: &django
+  build: .
+  image: clinic-portal:dev
+  env_file: .env
+  volumes:
+    - .:/app
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_started
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: portal
+      POSTGRES_PASSWORD: portal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+
+  redis:
+    image: redis:7
+
+  migrate:
+    <<: *django
+    command: python manage.py migrate --noinput
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  django:
+    <<: *django
+    command: python manage.py runserver 0.0.0.0:8000
+    ports:
+      - "8000:8000"
+
+  celery-worker:
+    <<: *django
+    command: celery -A portal worker -l info
+
+  celery-beat:
+    <<: *django
+    command: celery -A portal beat -l info
+
+  flower:
+    <<: *django
+    command: celery -A portal flower --port=5555
+    ports:
+      - "5555:5555"
+    depends_on:
+      - redis
+      - celery-worker
+
+  docs:
+    image: squidfunk/mkdocs-material
+    volumes:
+      - ./docs:/docs
+    ports:
+      - "8001:8000"
+
+  nginx:
+    image: nginx:1.27
+    ports:
+      - "80:80"
+    depends_on:
+      - django
