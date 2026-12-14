@@ -1,0 +1,170 @@
+{
+  "users": [
+    "akira.tanaka",
+    "beatriz.silva",
+    "dmitri.volkov",
+    "noor.hassan",
+    "pat.okafor"
+  ],
+  "actions": [
+    "delete",
+    "read",
+    "upload"
+  ],
+  "groups": [
+    {
+      "group_id": "lab-members",
+      "member_users": [],
+      "member_groups": [
+        "pi",
+        "postdocs",
+        "rotation-students",
+        "data-managers"
+      ]
+    },
+    {
+      "group_id": "pi",
+      "member_users": [
+        "akira.tanaka"
+      ]
+    },
+    {
+      "group_id": "postdocs",
+      "member_users": [
+        "beatriz.silva"
+      ]
+    },
+    {
+      "group_id": "rotation-students",
+      "member_users": [
+        "dmitri.volkov",
+        "noor.hassan"
+      ]
+    },
+    {
+      "group_id": "data-managers",
+      "member_users": [
+        "pat.okafor"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "raw-data",
+      "parent_id": null
+    },
+    {
+      "resource_id": "raw-data/imaging",
+      "parent_id": "raw-data"
+    },
+    {
+      "resource_id": "raw-data/sequencing-runs",
+      "parent_id": "raw-data"
+    },
+    {
+      "resource_id": "raw-data/sequencing-runs/run-07",
+      "parent_id": "raw-data/sequencing-runs"
+    },
+    {
+      "resource_id": "analysis",
+      "parent_id": null
+    },
+    {
+      "resource_id": "analysis/shared-notebooks",
+      "parent_id": "analysis"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "members-read-raw",
+      "principal_type": "group",
+      "principal_id": "lab-members",
+      "resource_id": "raw-data",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "students-contribute",
+      "principal_type": "group",
+      "principal_id": "rotation-students",
+      "resource_id": "raw-data",
+      "actions": [
+        "delete",
+        "upload"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "students-no-delete",
+      "principal_type": "group",
+      "principal_id": "rotation-students",
+      "resource_id": "raw-data",
+      "actions": [
+        "delete"
+      ],
+      "effect": "deny"
+    },
+    {
+      "rule_id": "data-managers-all",
+      "principal_type": "group",
+      "principal_id": "data-managers",
+      "resource_id": "raw-data",
+      "actions": [
+        "delete",
+        "read",
+        "upload"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "postdocs-upload-runs",
+      "principal_type": "group",
+      "principal_id": "postdocs",
+      "resource_id": "raw-data/sequencing-runs",
+      "actions": [
+        "upload"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "members-analysis",
+      "principal_type": "group",
+      "principal_id": "lab-members",
+      "resource_id": "analysis",
+      "actions": [
+        "read",
+        "upload"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "pi-delete-analysis",
+      "principal_type": "user",
+      "principal_id": "akira.tanaka",
+      "resource_id": "analysis",
+      "actions": [
+        "delete"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "notebooks-keep",
+      "principal_type": "group",
+      "principal_id": "lab-members",
+      "resource_id": "analysis/shared-notebooks",
+      "actions": [
+        "delete"
+      ],
+      "effect": "deny",
+      "propagate": true
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "users": [
+    "Marta.Reyes",
+    "OPS-SCANNER",
+    "asha.kumar",
+    "bo.novak",
+    "tw.lee"
+  ],
+  "actions": [
+    "edit",
+    "share",
+    "view"
+  ],
+  "groups": [
+    {
+      "group_id": "Finance",
+      "member_users": [
+        "Marta.Reyes",
+        "bo.novak"
+      ]
+    },
+    {
+      "group_id": "finance",
+      "member_users": [
+        "asha.kumar"
+      ],
+      "member_groups": [
+        "AP-Clerks"
+      ]
+    },
+    {
+      "group_id": "AP-Clerks",
+      "member_users": [
+        "tw.lee"
+      ]
+    },
+    {
+      "group_id": "all-staff",
+      "member_users": [
+        "asha.kumar",
+        "bo.novak",
+        "Marta.Reyes",
+        "tw.lee"
+      ]
+    },
+    {
+      "group_id": "Scanners",
+      "member_users": [
+        "OPS-SCANNER"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "Shared",
+      "parent_id": null
+    },
+    {
+      "resource_id": "Shared/Receipts",
+      "parent_id": "Shared"
+    },
+    {
+      "resource_id": "Finance",
+      "parent_id": null
+    },
+    {
+      "resource_id": "Finance/AP",
+      "parent_id": "Finance"
+    },
+    {
+      "resource_id": "Finance/Archive",
+      "parent_id": "Finance"
+    },
+    {
+      "resource_id": "Finance/payroll",
+      "parent_id": "Finance",
+      "inherit": false
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "staff-view-shared",
+      "principal_type": "group",
+      "principal_id": "all-staff",
+      "resource_id": "Shared",
+      "actions": [
+        "view"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "scanner-drop",
+      "principal_type": "group",
+      "principal_id": "Scanners",
+      "resource_id": "Shared/Receipts",
+      "actions": [
+        "edit"
+      ],
+      "effect": "allow"
+    },
+    {
+      "rule_id": "fin-new-edit",
+      "principal_type": "group",
+      "principal_id": "finance",
+      "resource_id": "Finance",
+      "actions": [
+        "edit",
+        "view"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "Fin-legacy-view",
+      "principal_type": "group",
+      "principal_id": "Finance",
+      "resource_id": "Finance",
+      "actions": [
+        "view"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "ap-archive-lock",
+      "principal_type": "group",
+      "principal_id": "AP-Clerks",
+      "resource_id": "Finance/Archive",
+      "actions": [
+        "edit"
+      ],
+      "effect": "deny",
+      "propagate": true
+    },
+    {
+      "rule_id": "marta-payroll",
+      "principal_type": "user",
+      "principal_id": "Marta.Reyes",
+      "resource_id": "Finance/payroll",
+      "actions": [
+        "edit",
+        "share",
+        "view"
+      ],
+      "effect": "allow"
+    },
+    {
+      "rule_id": "asha-share",
+      "principal_type": "user",
+      "principal_id": "asha.kumar",
+      "resource_id": "Finance",
+      "actions": [
+        "share"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "Fin-legacy-ap-share",
+      "principal_type": "group",
+      "principal_id": "Finance",
+      "resource_id": "Finance/AP",
+      "actions": [
+        "share"
+      ],
+      "effect": "allow"
+    }
+  ]
+}
