@@ -8,6 +8,7 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % lets lines with long code names break inside the margin
 \input{numbers.tex}
 
 % Short names for the generated macros: \cmp{<task>}{<model>}{<key>}, \rep{<harness>}{<model>}{<key>}, \ref0{...}.
@@ -103,7 +104,9 @@ Latency is reported alongside. Three repeats per case show how stable each arm i
 \section*{8. Experimental Results}
 \begin{table}[ht]
 \caption{pi against pi-already-tried on the same model and cases: runs right, mean input tokens and seconds per run, and the per-case difference in input tokens (variant minus pi) with its 95\% bootstrap interval.}\label{tab:cmp}
-\input{comparison.tex}
+% Scaled to the text width: with ten tasks the generated table is wider than the page.
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\renewenvironment{center}{}{}\input{comparison.tex}}
 \end{table}
 
 \paragraph{The memory almost never fired.} Across all runs of the variant without an error, the tool answered with its note \cmp{All}{\DS}{Notes} times on the default model and \cmp{All}{\GO}{Notes} times on gpt-oss-120b, although the agent sent \cmp{All}{\DS}{ToolRuns} and \cmp{All}{\GO}{ToolRuns} commands through it (and still \cmp{All}{\DS}{BashRuns} and \cmp{All}{\GO}{BashRuns} through \texttt{bash}). The notes are all on gpt-oss-120b and in cl330's tasks: a script run again in order-record-repair case 009 (that run was right) and a repeated \texttt{grep} in metro-route-planner case 002 (that run was wrong). Only those runs can differ because the Bloom filter skipped a command. It fired so rarely because of where the repeats are. Exact repeats of a call with the same result occur \cmp{All}{\DS}{RepeatedRuns} and \cmp{All}{\GO}{RepeatedRuns} times in the variant's runs. Those in cc365's tasks are all in dead-end-escape-route, and every one of them follows a portal click: the agent returns to the home page and runs \texttt{look} or clicks the same link again. The click rewrote the portal's session file, so the workspace was not the same, and the filter correctly did not skip the command; the repeat was necessary navigation, not wasted work. Those in cl330's tasks, all on gpt-oss-120b, did not go through our tool: a file read again with pi's \texttt{read} tool (flight-watch-alerts), a failed edit tried again with \texttt{edit} (order-record-repair) and commands sent through pi's own \texttt{bash} (metro-route-planner). Table~\ref{tab:rep} shows that the reference harnesses rarely repeat a tool call exactly, even before asking whether the workspace changed in between: on the default model at most \rep{Codex}{\DS}{Share}\% of codex's calls and \rep{Pi}{\DS}{Share}\% of pi's are exact repeats; on gpt-oss-120b, \rep{Pi}{\GO}{Share}\% of pi's and \rep{Codex}{\GO}{Share}\% of codex's, concentrated in a few runs (\rep{Codex}{\GO}{Runs} of codex's \rep{Codex}{\GO}{Of}).
