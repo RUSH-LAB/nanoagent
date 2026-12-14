@@ -1,0 +1,8 @@
+{
+  "prompt": "The lab and its operator are both needed for a 35 minute microscopy run on March 9, 2027. I've exported the lab booking calendar and our operator's rota. We can use the instrument from 7:50 in the morning through 3:50 in the afternoon, starting every 15 minutes from 7:50. Could you list what we can still book?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "microscopy-bookings.csv": "use-cases/files/007/microscopy-bookings.csv",
+    "operator-rota.csv": "use-cases/files/007/operator-rota.csv"
+  }
+}

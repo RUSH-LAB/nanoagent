@@ -1,0 +1,7 @@
+{
+  "prompt": "For the accessibility audit I have two days of reading activity from the help centre in one export. Please break it into visits per reader with the 40 minute timeout we use for this report.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "events.csv": "use-cases/files/009/events.csv"
+  }
+}

@@ -1,0 +1,8 @@
+Date,Entry No,Account,Reference,Memo,Amount
+{{-1m+1d}},JE-49031,Event deposits,DEP-1450,Book AV deposit to venue ref,-480.00
+{{-1m+1d}},JE-49032,Event deposits,DEP-1451,Book venue deposit to AV ref,-650.00
+{{-1m+4d}},JE-49033,Event refunds,RF-1638,Holland Hall refund,237.50
+{{-1m+7d}},JE-49034,Merchant clearing,SET-1626,Net card settlement,223.15
+{{-1m+13d}},JE-49035,Merchant clearing,SET-1638,Concessions receipts,742.05
+{{-1m+17d}},JE-49036,Catering,PAY-7870,Catering prepayment,-317.90
+{{-1m+21d}},JE-49037,Merchant clearing,SET-1638,Concession refund,-47.25

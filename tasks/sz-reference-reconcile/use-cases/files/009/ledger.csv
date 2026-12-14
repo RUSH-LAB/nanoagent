@@ -1,0 +1,9 @@
+Date,Entry No,Account,Reference,Memo,Amount
+{{-1m+1d}},JE-51721,Utilities,DD-5225,Elm Court debit,-104.28
+{{-1m+2d}},JE-51722,Accounts receivable,INV-6314,Central Farm payment,650.18
+{{-1m+10d}},JE-51723,Repairs,PAY-4151,Machine maintenance,-128.10
+{{-1m+11d}},JE-51724,Merchant clearing,SET-4260,Batch credited less adjustment,290.08
+{{-1m+17d}},JE-51725,Rent,DD-5261,Office rent,-1750.00
+{{-1m+23d}},JE-51726,Accounts payable,CHQ-922,Check issued to Morrow Press,-84.95
+{{-1m+25d}},JE-51727,Cash receipts,DEP-6025,Night deposit sales,84.95
+{{-1m+26d}},JE-51728,Merchant clearing,SET-4265,Final card batch taken to bank,141.07

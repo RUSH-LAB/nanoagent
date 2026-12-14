@@ -1,0 +1,9 @@
+{
+  "prompt": "Looking for a half hour for the translation review on April 20, 2027. It needs all three people whose calendar exports I sent. What can I offer between 9:05am and 4:30pm if the first possible start is 9:05 and the rest are every 25 minutes after that?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "editor.csv": "use-cases/files/008/editor.csv",
+    "interpreter.csv": "use-cases/files/008/interpreter.csv",
+    "reviewer.csv": "use-cases/files/008/reviewer.csv"
+  }
+}
