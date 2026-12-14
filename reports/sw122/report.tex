@@ -6,6 +6,8 @@
 \usepackage[margin=1in,headheight=14pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+% Times for the text and the maths; code and file names stay in Latin Modern's typewriter font.
+\usepackage{mathptmx}
 \linespread{1.05}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -21,16 +23,16 @@
 \makeatletter
 % Section and paragraph headings in the accent colour, a section with a thin rule under it.
 \renewcommand{\section}{\@ifstar\reportsection\reportsection}
-\newcommand{\reportsection}[1]{\par\addvspace{1.4em plus 0.4em}{\noindent\Large\sffamily\bfseries\color{accent}#1\par}\nobreak\vspace{0.1em}
+\newcommand{\reportsection}[1]{\par\addvspace{1.4em plus 0.4em}{\noindent\Large\bfseries\color{accent}#1\par}\nobreak\vspace{0.1em}
   {\noindent\color{accent!35}\rule{\linewidth}{0.6pt}\par}\nobreak\vspace{0.1em}\@afterheading}
-\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{1.2ex plus 0.4ex}{-0.8em}{\normalfont\normalsize\sffamily\bfseries\color{accent}}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{1.2ex plus 0.4ex}{-0.8em}{\normalfont\normalsize\bfseries\color{accent}}}
 % Captions: the label in bold, small, left-aligned.
 \setlength{\abovecaptionskip}{4pt}
 \setlength{\belowcaptionskip}{4pt}
 \long\def\@makecaption#1#2{\vskip\abovecaptionskip{\small\textbf{\color{accent}#1.}\ #2\par}\vskip\belowcaptionskip}
 \renewcommand{\thetable}{\arabic{table}}
 % The running header: the short title and the NetIDs, the page number at the foot.
-\def\ps@report{\def\@oddhead{\small\color{gray}\textsf{Lazy Tool Loading}\hfill sw122, csp8}\let\@evenhead\@oddhead
+\def\ps@report{\def\@oddhead{\small\color{gray}\textit{Lazy Tool Loading}\hfill sw122, csp8}\let\@evenhead\@oddhead
   \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{report}
@@ -52,7 +54,7 @@
 \thispagestyle{plain}
 \begin{center}
   {\color{accent}\rule{\linewidth}{1.2pt}}\par\vspace{0.9em}
-  {\LARGE\sffamily\bfseries\color{accent} Lazy Tool Loading}\par\vspace{0.4em}
+  {\LARGE\bfseries\color{accent} Lazy Tool Loading}\par\vspace{0.4em}
   {\Large Offering an Agent a Tool Catalog Without Paying for Its Schemas}\par\vspace{0.8em}
   {\color{accent}\rule{\linewidth}{0.4pt}}\par\vspace{0.5em}
   {\large Final report \quad\textperiodcentered\quad NetIDs: \textbf{sw122}, \textbf{csp8}}

@@ -202,7 +202,7 @@ def experiment(config: ReportConfig, grouped: dict[tuple[str, str, str], list[di
 
 def signed(percent: float) -> str:
     """A whole percentage, a negative one with a minus sign rather than a hyphen."""
-    return f"{percent:.0f}".replace("-", "\\ensuremath{-}")
+    return f"{percent:.0f}".replace("-", "\\textminus{}")
 
 
 def verifiers(config: ReportConfig) -> tuple[str, str]:
@@ -274,6 +274,7 @@ def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]
     bars = [("pi", "0.55")]
     bars += [(f"pi-eager-{n}", plt.cm.Oranges(shade)) for n, shade in zip(ns, shades)]
     bars += [(f"pi-lazy-{n}", plt.cm.Blues(shade)) for n, shade in zip(ns, shades)]
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman"]})
     fig, (top, bottom) = plt.subplots(2, 1, figsize=(7.5, 5.5), sharex=True)
     width = 0.85 / len(bars)
     for i, (harness, colour) in enumerate(bars):
