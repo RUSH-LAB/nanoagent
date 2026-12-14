@@ -1,4 +1,7 @@
 {
-  "prompt": "Someone pasted this shifted message in all lowercase into our trivia chat: pda xwygql cajanwpkn opwnpo wp 23:00 kj bhkkn 3.. Can you figure out the shift key and give me the decoded line?",
-  "verifier": "verifiers/verifier_010.py"
+  "prompt": "Someone dropped a lowercase shift-cipher line into our trivia chat, saved in the attached file. Can you find the key letter and decode the message?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "trivia_chat.txt": "use-cases/files/010/trivia_chat.txt"
+  }
 }

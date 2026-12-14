@@ -1,9 +1,13 @@
-"""Use case 010 of cipher-crack: key W (+22) with lowercase ciphertext input normalized to uppercase."""
+"""Use case 010 of cipher-crack: key W (+22) lowercase ciphertext inside attached chat transcript."""
+
+from pathlib import Path
 
 from cases import decipher
 from reply import check_reply
 
-CIPHERTEXT = "PDA XWYGQL CAJANWPKN OPWNPO WP 23:00 KJ BHKKN 3."
+SOURCE = Path(__file__).resolve().parent.parent / "use-cases/files/010/trivia_chat.txt"
+RAW = SOURCE.read_text(encoding="utf-8").strip().splitlines()[-1].removeprefix("").strip()
+CIPHERTEXT = RAW.upper()
 KEY = "W"
 EXPECTED = [f"Key: {KEY}", f"Message: {decipher(CIPHERTEXT, KEY)}"]
 

@@ -1,4 +1,7 @@
 {
-  "prompt": "We are playing an airport-themed escape room and the boarding pass has a Caesar-shifted line printed across the bottom: SYVTUG 408 QRCNEGF TNGR O-12 NG 07:45 FUNEC. Could you decode it and give me the key letter?",
-  "verifier": "verifiers/verifier_006.py"
+  "prompt": "We are playing an airport-themed escape room and transcribed the prop boarding pass into the attached file. The footer code is a Caesar shift. Could you crack the key and tell me what the footer code says?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "boarding_pass.txt": "use-cases/files/006/boarding_pass.txt"
+  }
 }

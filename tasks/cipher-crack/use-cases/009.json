@@ -1,4 +1,7 @@
 {
-  "prompt": "A prop postcard from our local history museum's harbor tour has a coded note on the back: RKGBK ZNK RKJMKX GZ VOKX 9 (TUXZN YNKJ), CGOZ LUX ZCU RGTZKXTY.. Can you crack the shift key and transcribe the plaintext?",
-  "verifier": "verifiers/verifier_009.py"
+  "prompt": "A prop postcard from our local history museum harbor tour had a coded message on the back, which I saved in the attached text file. Can you crack the shift key and transcribe the decoded message?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "postcard.txt": "use-cases/files/009/postcard.txt"
+  }
 }

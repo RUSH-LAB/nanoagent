@@ -1,4 +1,7 @@
 {
-  "prompt": "Found a sticky note in a mystery board game box with a shift cipher scribbled on it: UFE'K FGVE SFO 7 LEKZC WIZURP'J RLUZK ZJ UFEV!. What key enciphered it and what does it say?",
-  "verifier": "verifiers/verifier_008.py"
+  "prompt": "I typed up a sticky note from our mystery board game box into the attached file. Can you figure out the shift key that enciphered it and what the note says?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "boardgame_note.txt": "use-cases/files/008/boardgame_note.txt"
+  }
 }
