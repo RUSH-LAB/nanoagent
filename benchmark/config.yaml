@@ -63,3 +63,5 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}
+  comp580-full: {skills: .comp580/skills}
+  comp580-compact: {skills: .comp580/skills}

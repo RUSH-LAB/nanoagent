@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comp580-bench"
+version = "0.3.0"
+description = "COMP 580 lossless compact-vs-full JSON tool-result coding harness CLI (yw251, rl165)."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+comp580-bench = "comp580_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["comp580_bench*"]

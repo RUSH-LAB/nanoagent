@@ -242,6 +242,11 @@ wheels = [
 ]
 
 [[package]]
+name = "comp580-bench"
+version = "0.3.0"
+source = { directory = "harnesses/comp580-agent" }
+
+[[package]]
 name = "concurrent-log-handler"
 version = "0.9.29"
 source = { registry = "https://pypi.org/simple" }
@@ -1465,6 +1470,7 @@ name = "student-benchmark"
 version = "0.6.2"
 source = { virtual = "." }
 dependencies = [
+    { name = "comp580-bench" },
     { name = "hermes-agent", extra = ["mcp"] },
     { name = "omegaconf" },
     { name = "pyyaml" },
@@ -1478,6 +1484,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "comp580-bench", directory = "harnesses/comp580-agent" },
     { name = "hermes-agent", extras = ["mcp"], specifier = "==0.19.0" },
     { name = "omegaconf", specifier = ">=2.2" },
     { name = "pyyaml" },

@@ -97,6 +97,8 @@ class Harness(Enum):
     HERMES = "hermes"
     PI = "pi"
     DSH = "dsh"
+    COMP580_FULL = "comp580-full"
+    COMP580_COMPACT = "comp580-compact"
 
 
 def variant(harness: str) -> dict[str, Any] | None:
@@ -329,6 +331,8 @@ def harness_version(harness: str) -> str:
         return f"{harness_version(base(harness))}+{plugins.code_hash(HARNESSES / harness)}"
     if harness == "hermes":
         return importlib.metadata.version("hermes-agent")
+    if harness in ("comp580-full", "comp580-compact"):
+        return importlib.metadata.version("comp580-bench")
     if harness == "pi":
         return json.loads((HERE / "pi-runner/node_modules/@earendil-works/pi-coding-agent/package.json").read_text(encoding="utf-8"))["version"]
     return npm_version(harness)
