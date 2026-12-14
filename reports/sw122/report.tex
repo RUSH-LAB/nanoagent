@@ -1,0 +1,199 @@
+% The final report. From the repo's top:
+%   uv run --with matplotlib reports/sw122/make_numbers.py    (writes numbers.tex, task0.tex, experiment.tex, verifiers.tex, main_plot.pdf)
+%   cd reports/sw122 && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\linespread{1.05}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{framed}
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{shadecolor}{HTML}{F2F5F9}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Lazy Tool Loading},pdfauthor={sw122, csp8}]{hyperref}
+% Paragraphs set apart by space, not indented.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.2em}
+\makeatletter
+% Section and paragraph headings in the accent colour, a section with a thin rule under it.
+\renewcommand{\section}{\@ifstar\reportsection\reportsection}
+\newcommand{\reportsection}[1]{\par\addvspace{1.4em plus 0.4em}{\noindent\Large\sffamily\bfseries\color{accent}#1\par}\nobreak\vspace{0.1em}
+  {\noindent\color{accent!35}\rule{\linewidth}{0.6pt}\par}\nobreak\vspace{0.1em}\@afterheading}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{1.2ex plus 0.4ex}{-0.8em}{\normalfont\normalsize\sffamily\bfseries\color{accent}}}
+% Captions: the label in bold, small, left-aligned.
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{4pt}
+\long\def\@makecaption#1#2{\vskip\abovecaptionskip{\small\textbf{\color{accent}#1.}\ #2\par}\vskip\belowcaptionskip}
+\renewcommand{\thetable}{\arabic{table}}
+% The running header: the short title and the NetIDs, the page number at the foot.
+\def\ps@report{\def\@oddhead{\small\color{gray}\textsf{Lazy Tool Loading}\hfill sw122, csp8}\let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{report}
+% A shaded box for command lines, without the extra space verbatim leaves inside it.
+\newenvironment{command}{\setlength{\parskip}{0pt}\begin{shaded}\vspace{-0.9\baselineskip}}{\vspace{-0.9\baselineskip}\end{shaded}}
+% A boxed note for what is still to write; every one is removed before submission.
+\newcommand{\todo}[2][]{\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{TODO:} #2}}\par}
+\input{numbers.tex}
+% A harness's number on deepseek-v4.1-flash, by its macro prefix: \cost{PiEagerFiveZero} is pi-eager-50's mean cost per run.
+\newcommand{\ds}[2]{\csname #1DeepseekVFourOneFlashOneZeroOneSeven#2\endcsname}
+\newcommand{\cost}[1]{\$\ds{#1}{CostPerRun}}
+\newcommand{\acc}[1]{\ds{#1}{Accuracy}\%}
+\newcommand{\inp}[1]{\ds{#1}{Input}}
+% The same on gpt-oss-120b: \go{Claude}{Accuracy}.
+\newcommand{\go}[2]{\csname #1GptOssOneTwoZeroB#2\endcsname}
+
+\begin{document}
+\sloppy
+\thispagestyle{plain}
+\begin{center}
+  {\color{accent}\rule{\linewidth}{1.2pt}}\par\vspace{0.9em}
+  {\LARGE\sffamily\bfseries\color{accent} Lazy Tool Loading}\par\vspace{0.4em}
+  {\Large Offering an Agent a Tool Catalog Without Paying for Its Schemas}\par\vspace{0.8em}
+  {\color{accent}\rule{\linewidth}{0.4pt}}\par\vspace{0.5em}
+  {\large Final report \quad\textperiodcentered\quad NetIDs: \textbf{sw122}, \textbf{csp8}}
+\end{center}
+\vspace{0.5em}
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+We ran the benchmark's reference harnesses (\texttt{claude}, \texttt{codex}, \texttt{hermes}, \texttt{pi} and \texttt{dsh}) on all \NumCases{} use cases of our \NumTasks{} tasks on each of \NumModels{} models, \texttt{deepseek/deepseek-v4.1-flash-1017} and \texttt{openai/gpt-oss-120b}:
+\begin{command}\begin{verbatim}
+./run.sh sweep 'tasks=[<our tasks>]' 'harnesses=[claude,codex,hermes,pi,dsh]' \
+    'models=[<model>]' repeats=1
+\end{verbatim}\end{command}
+Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. All the runs this report counts, these and the experiment's, \TotalRuns{} in all, cost \$\TotalCost{}.
+
+On \texttt{deepseek-v4.1-flash}, every reference harness succeeds on nearly every case, from \ds{Codex}{Accuracy}\% of runs right on \texttt{codex} to \ds{Dsh}{Accuracy}\% on \texttt{dsh}. Its failures are scattered single cases with one wrong line (a wrong amount, a share written without its dollar sign, a guess marked unplayed where it was invalid), plus one run that \texttt{codex} lost to an outage at the provider. One case fails on every harness in the same way: \texttt{binge-watch-planner} case 007, where a Friday party ends at 22:30 and the person watches until 2am. The free time after the party, and the rule that an episode ending after midnight counts for the next day, decide the answer, and every harness answers that nothing is watched on Friday. We checked the expected answer against the skill's rules by hand, and it is right: this is a hard case, not a faulty one. The harnesses differ far more in cost than in success: \texttt{claude} and \texttt{hermes} send the most input per run (\ds{Claude}{Input} and \ds{Hermes}{Input} tokens), while \texttt{pi} sends the least (\ds{Pi}{Input}). Latency is similar across harnesses, from \ds{Pi}{Seconds} to \ds{Codex}{Seconds} seconds per run.
+
+On \texttt{gpt-oss-120b} the picture changes. \texttt{dsh} gets \go{Dsh}{Accuracy}\% of runs right, \texttt{pi} \go{Pi}{Accuracy}\% and \texttt{codex} \go{Codex}{Accuracy}\%, but \texttt{hermes} only \go{Hermes}{Accuracy}\% and \texttt{claude} \go{Claude}{Accuracy}\%. The failure lists show where execution fails: most often the model ends its turn without the final \texttt{<answer>} block the task's output format requires, so the work may be done but no answer is given, and this is far more common under \texttt{claude} and \texttt{hermes} than under \texttt{dsh} or \texttt{pi}. The rest are wrong values, a \texttt{grades.csv} with the wrong header, and a handful of runs the provider rate-limited. Its runs are also several times slower, \go{Claude}{Seconds} to \go{Hermes}{Seconds} seconds, and less of their input is served from the provider's cache. By task, \texttt{context-trimmer} and \texttt{thrift-markdown} go best on this model and \texttt{binge-watch-planner} worst, where it rarely plans the week correctly. So the choice of model matters more than the choice of harness for whether a task succeeds, while the harness decides how much each run costs; this is why our experiment holds the model fixed and varies only the harness.
+
+\input{task0.tex}
+
+\section*{1. Task Selection}
+Our \NumTasks{} tasks are each team member's own: Sara's \texttt{bill-split} (split a restaurant bill to the cent with shared dishes, a coupon, food and alcohol tax and a tip), \texttt{meal-plan-grocery} (a week's shopping list from a meal plan, a recipe book and the pantry, in consistent units), \texttt{schema-call-check} (check an agent's logged tool calls against the tools' JSON schemas), \texttt{tool-index} (build a one-line-per-tool index of a tool list under exact truncation and sort rules) and \texttt{word-guess} (referee a five-letter word game against an allowed-word list); and Chloe's \texttt{grade-calculator} (final percentages and letter grades from a syllabus and a gradebook export), \texttt{thrift-markdown} (price a charity shop's tagged items for one day under age markdowns and a colour of the week), \texttt{binge-watch-planner} (plan a week of TV around a calendar export), \texttt{context-trimmer} (apply a support bot's context-trimming policy to its session logs under a token budget) and \texttt{library-fines} (what a patron really owes, from a borrowing history and a library's fines page). Each has \CasesPerTask{} use cases, each a natural request with the files the person would really have: CSV exports, JSON and JSONL logs, an \texttt{.ics} calendar, an emailed receipt, or plain text.
+
+These tasks suit our question, which is what it costs an agent to be offered a catalog of general-purpose tools, and whether offering it lazily removes that cost. Every task is exact computation over the case's own data, the kind of work the catalog's tools (exact arithmetic, CSV queries, date math, JSON lookups, file search) could plausibly do, so the model has a real reason to look at the catalog and sometimes to use it. They also differ in how much they invite tool use: on \texttt{bill-split} and \texttt{meal-plan-grocery} the model calls the catalog's \texttt{calc} tool over and over, while on \texttt{tool-index}, \texttt{word-guess} and \texttt{schema-call-check} it hardly touches the catalog. So the set covers both sides of the trade-off: tasks where the catalog's schemas are pure overhead, and tasks where tools are used and must still be found and loaded.
+
+\section*{2. Task Validation}
+Every use case has a verifier, \texttt{verifiers/verifier\_NNN.py}, that decides the case with code alone and no model call. Each task's verifiers share a solver module in the same folder (for example \texttt{bill.py}, \texttt{groceries.py}, \texttt{calls.py}, \texttt{index.py}, \texttt{referee.py}, \texttt{grades.py}, \texttt{shop.py}, \texttt{week.py}, \texttt{trimming.py} and \texttt{library.py}) that implements the skill's rules once. A verifier reads the case's starting files itself (it never holds a pasted copy of their data), takes from the prompt only what the person said (who shared which dish, which tag colour is on sale), computes the expected answer with the solver, and checks the run's final \texttt{<answer>} block, or the files it must write, against it. Because the answer is computed from the files, editing a file changes the answer, and no expected value is typed by hand. Money and grades are computed in exact arithmetic (\texttt{Fraction}, \texttt{Decimal} or whole cents), so rounding is decided by the rules and not by floating-point error; \texttt{thrift-markdown}'s solver deliberately shares neither code nor number type with the original submission's implementation, so a bug in one is not copied into the other.
+
+How each task's verifier computes its answer, and the corner cases its rules cover:
+\begin{description}\small
+  \item[\texttt{bill-split}] reads the bill from the prompt, or from the emailed receipt (\texttt{.eml}) a case attaches, parsing its item lines by section, its tax rate and its promo, and splits it with the submission's rules in exact fractions: shared dishes split only among those who had them, at most one percent or dollar coupon (a dollar coupon never more than the items it names), food and alcohol taxed at their own rates after the coupon, the tip on each line before coupon and tax, a treated guest's share spread over the others, and rounding that makes the shares add up to the total.
+  \item[\texttt{meal-plan-grocery}] reads the recipe book (\texttt{recipes.txt}) and takes the plan and pantry from the message, scales each recipe to its servings (including a meal planned for zero), adds ingredients up in ml, g and count, subtracts the pantry, and flags ingredients whose units cannot be added up.
+  \item[\texttt{schema-call-check}] reads the tool definitions (\texttt{tools.json}) and the logged calls (\texttt{calls.jsonl}, arguments as the JSON text the model wrote) and judges each call by strict JSON typing with no coercion: missing required parameters, wrong types, enum values checked only when the type is right, and unknown, case-sensitive parameter names.
+  \item[\texttt{tool-index}] reads the tool list (\texttt{tools.json}) and builds the one-line index with the exact summary, truncation and sort rules, or reports the names that repeat.
+  \item[\texttt{word-guess}] replays the game against the attached allowed-word list with rules written again apart from the submission and sharing no code with it, so a wrong rule would have to be written wrong twice to pass: invalid and repeated guesses, case, and letters that appear more than once in the guess or the word.
+  \item[\texttt{grade-calculator}] reads the syllabus and the gradebook export and grades every student with its own reading of the files, sharing no code with the submission, in exact fractions: blank scores as zero, capped late penalties, dropped lowest scores, category percentages cut rather than rounded, the syllabus's own letter cutoffs, and incomplete students; it checks the \texttt{grades.csv} the run leaves, header included.
+  \item[\texttt{thrift-markdown}] reads the tagged-items export and prices each item for the run's date with arithmetic of its own in whole cents (the submission uses \texttt{Decimal}): age markdowns, the colour of the week, the larger discount and never both, half a cent rounding up, and the price floor. Tag dates move with the run's date, so no answer changes over time.
+  \item[\texttt{binge-watch-planner}] reads the calendar export (\texttt{.ics}) for the free slots inside the person's watching hours (cancelled and free events take no time, hours may run past midnight) and simulates the week: shows in order, episodes whole within one slot, unused time at a slot's end wasted, and a show's leaving time ending it.
+  \item[\texttt{context-trimmer}] reads the session log and applies the trimming policy one message at a time, checking the total after each, so that no more is evicted than the budget needs; system messages and the last user message are never evicted, and tool results go before other messages, oldest first.
+  \item[\texttt{library-fines}] reads the borrowing history and the library's fines page and works out each loan's charges in whole cents: due dates moved by renewals and closed days, grace periods, daily rates by item format, fine caps, and lost-item charges.
+\end{description}
+Several verifiers (\texttt{word-guess}, \texttt{grade-calculator}, \texttt{thrift-markdown}) are a second, independent implementation of the rules, so the answer key and the original submission's code would have to be wrong in the same way for a mistake to pass; the others use the submission's rules, pinned to the skill as written and computed in exact fractions.
+
+Each verifier must accept every answer the skill allows and catch a run with one value changed. The skill's \texttt{\#\# Output format} section states exactly what the answer must hold (its lines, their order, the number format, the files to write and their columns), and the verifier checks exactly that and nothing more, reporting the first line or column that differs. The cases are built so that common mistakes change the answer: a promo applied to the wrong section of a receipt, a tip taken after the promo instead of before it, a recipe scaled for the wrong number of servings, a tool call that is valid JSON but the wrong JSON type, a duplicate guess counted as an attempt, a grace period or a closed day missed.
+
+To check that every verifier does this, we ran the benchmark's own verifier check (\texttt{check\_verifier} in \texttt{benchmark/check.py}) on all \VerifiersChecked{} use cases; \texttt{./run.sh check} runs it on use cases 001--005 only, so this also covers every case we added. For each case it computes the expected answer in the task's own environment, builds a made-up run that gives it, and requires the verifier to say right for that run, both bare and with free text around the answer, and wrong for the same run with one value changed, naming the value. Every verifier passes (\texttt{make\_numbers.py} stops at the first that does not):
+
+\input{verifiers.tex}
+
+We wrote and checked the tasks with the benchmark's \texttt{/write-task} skill in Claude Code, which states every rule a task must follow and checks it while it is written. \texttt{./run.sh check task=<task>} checked each task's layout, skill, environment and first use cases; \texttt{./run.sh review} built a site showing every prompt with its computed expected answer, which we read against the files by hand; and the Codex harness on \texttt{deepseek-v4.1-flash} measured each task's difficulty by its average tool calls per run, as the announcement's Step 3 defines it: our tasks average between \MinCodexToolCalls{} and \MaxCodexToolCalls{}, so none is easy, and most are hard.
+Sara added use cases 006--010 to her tasks, verifiers included, with Claude Code, using this prompt:
+\begin{quote}\small
+Read README.md, announcement/final-project.md (Step 3) and .claude/skills/write-task/SKILL.md, especially section 6's checklist.
+
+My 5 tasks, all kept by course staff, are: bill-split, meal-plan-grocery, schema-call-check, tool-index, word-guess.
+
+For each task, one at a time:
+\begin{enumerate}
+  \item Read the whole task: the skill, use cases 001--005, their starting files and the verifier. Tell me in 2--3 lines what the task does and which rules decide the answer.
+  \item Run \texttt{./run.sh check task=<name>} while it still has only 001--005, and fix anything that fails before adding cases.
+  \item Add use cases 006--010, following /write-task \texttt{<name>}:
+  \begin{itemize}
+    \item each prompt is a natural, hand-written message a real person would send; it doesn't restate the skill's rules and has no file names or ids a person wouldn't type
+    \item starting files are realistic data
+    \item the 5 differ in substance from 001--005 and from each other; at least one turns on a rule in the skill that is easy to overlook
+    \item no answer changes over time
+    \item the verifier computes the answer with code from the case's own starting files (no LLM, no hand-typed answers), accepts every answer the skill allows, and catches a run with one value changed
+  \end{itemize}
+  \item Show me each new case's prompt and expected answer before moving to the next task.
+\end{enumerate}
+Don't change the skill's rules or the expected answers of 001--005 without asking me first. Don't run any sweeps yet. Ask me before any command that costs model calls.
+\end{quote}
+Chloe used the repository's \texttt{/write-task} skill directly, with no prompt of her own: she ran \texttt{/write-task <name>} for each of her tasks, adding use cases 006--010 to \texttt{grade-calculator}, \texttt{thrift-markdown}, \texttt{binge-watch-planner} and \texttt{context-trimmer} and writing \texttt{library-fines} with all its use cases, and followed the skill's instructions and checklist (\texttt{.claude/skills/write-task/SKILL.md}), which state every rule above.
+
+\section*{3. Your Idea and Hypothesis}
+An MCP server's tools reach the model as their full JSON schemas, and the harness sends those schemas with every model call of the run. A catalog of general-purpose tools therefore costs input tokens in proportion to its size, on every call, whether the model uses a tool or not. Our idea is \emph{lazy tool loading}: the same server offers only \texttt{load\_tool}, whose description is a compact index of the catalog (one name and one short line per tool), and \texttt{call\_tool}. A tool's full schema enters the context only when the model loads it, and it is then called through \texttt{call\_tool}. The same tool implementations run in both modes; only how they are presented changes.
+
+Our hypothesis is that with eager loading the input tokens and cost per run grow with the number of tools offered, $N$, while with lazy loading they stay nearly flat as $N$ grows, at no loss of accuracy. The mechanism is that a one-line index entry is much shorter than a JSON schema, so the per-call overhead of the catalog shrinks, and the full schemas are paid for only for the tools the model actually loads, which we expect to be few. Lazy loading adds model turns (a \texttt{load\_tool} before the first use of a tool), so the hypothesis also predicts that this extra turn costs less than the schemas it saves once $N$ is large. We test it by comparing eager and lazy variants of the same harness at $N$ of \ExperimentNs{} tools on the same model and cases, with plain \texttt{pi}, which offers no extra tools, as the baseline.
+
+\section*{4. Dataset Design and Variation}
+The dataset is \NumCases{} use cases (\NumTasks{} tasks of \CasesPerTask{} each), run \ExperimentRepeats{} times on each of the \NumExperimentHarnesses{} variants and the baseline. That is small, but the quantity we measure is mechanical: the catalog's schema overhead is paid on every model call of every run, so even a modest number of runs shows how cost scales with $N$, and the repeats show how stable each mean is. The tasks vary along the axes that could change the result: how much they invite tool use (across the runs, hundreds of \texttt{calc} calls on \texttt{bill-split} and \texttt{meal-plan-grocery}, almost none on \texttt{tool-index} and \texttt{word-guess}), how many model calls they take (and so how many times the schemas are resent), the input's form (numbers in the prompt, CSV, JSON, JSONL, \texttt{.ics}, email, text) and the output's form (an answer block or a file the run must write). An effect that holds across all of them is unlikely to be an artifact of one task's shape.
+
+Only the harness differs between the arms of a comparison: every variant builds on the same \texttt{pi} release, runs the same cases with the same prompts, files and verifiers, on the same model and provider, with the same reasoning effort, output limit and sandbox, and the eager and lazy servers run identical tool code. Two differences remain and we report them rather than hide them. First, the lazy variants' system prompt has one more sentence, explaining \texttt{load\_tool} and \texttt{call\_tool}. Second, each variant offers the \emph{first} $N$ tools of a fixed catalog of \CatalogSize{}, so a larger $N$ changes which tools are available as well as how many; the most task-specific tool, \texttt{split\_amount} for \texttt{bill-split}, is number \SplitAmountPosition{} in the catalog and so is offered by none of the variants. Comparing eager and lazy at the same $N$ controls for both, since both arms then offer exactly the same tools.
+
+\section*{5. Baseline and Fair Comparisons}
+Our baseline is the benchmark's reference \texttt{pi} harness, which offers no extra tools: the pi coding agent (\url{https://github.com/earendil-works/pi}, \texttt{packages/coding-agent}), at the release the benchmark pins and runs through its runner (\url{https://github.com/RUSH-LAB/nanoagent}, \texttt{benchmark/pi-runner/}). Our variants build on the same release. Every comparison uses \texttt{deepseek/deepseek-v4.1-flash-1017} on its one pinned provider, with the same reasoning effort, output limit, sandbox and benchmark version, on the same \NumCases{} unmodified cases, each run \ExperimentRepeats{} times on every harness:
+\begin{command}\begin{verbatim}
+./run.sh sweep 'tasks=[<our tasks>]' repeats=3 \
+    'harnesses=[pi,pi-eager-5,pi-lazy-5,pi-eager-10,pi-lazy-10,
+                pi-eager-20,pi-lazy-20,pi-eager-50,pi-lazy-50]'
+\end{verbatim}\end{command}
+Over all the tasks, the baseline \texttt{pi} gets \acc{Pi} of its runs right, with \inp{Pi} input tokens and \cost{Pi} per run. The table at the start of section~8 gives the same numbers for every variant. The fair comparison for our idea is eager against lazy at the same $N$, since those two arms offer exactly the same tools; \texttt{pi} shows what any catalog costs at all.
+
+\section*{6. Harness Modifications}
+We extended \texttt{pi} without changing it, as variants: \NumExperimentHarnesses{} folders \texttt{harnesses/pi-eager-$N$/} and \texttt{harnesses/pi-lazy-$N$/} for $N$ of \ExperimentNs{}. Each holds a \texttt{harness.yaml}, which names \texttt{pi} as its \texttt{base}, adds one sentence to the system prompt, and adds one MCP server, and the server itself, \texttt{tool\_server.py}. The server is standard-library Python that speaks MCP over stdio (JSON-RPC, one message per line) and holds a catalog of \CatalogSize{} general-purpose tools: exact arithmetic, CSV query, aggregate and join, date and time-zone math, JSON lookup, file search, statistics, unit conversion, money rounding, checksums and more. Its arguments choose the mode and $N$:
+\begin{itemize}
+  \item \texttt{--mode eager --n $N$} lists the first $N$ tools, each with its full JSON schema, so \texttt{pi} offers every one to the model as \texttt{mcp\_\_tools\_\_<name>};
+  \item \texttt{--mode lazy --n $N$} lists only \texttt{load\_tool}, whose description is the index of the same $N$ tools, and \texttt{call\_tool}. \texttt{load\_tool} returns a tool's full schema and marks it loaded; \texttt{call\_tool} runs a loaded tool and refuses one that was not loaded first.
+\end{itemize}
+A tool's error goes back to the model as the tool's result, never crashing the server. The harness starts the server inside the run's sandbox, so it sees only the run's workspace and reaches no network. The benchmark names each variant's version after \texttt{pi}'s release and a hash of its folder, so the variants' runs never mix with \texttt{pi}'s or with each other's, and any edit to a server starts its runs afresh.
+
+\section*{7. Evaluation Metrics}
+Our primary metrics are (1) mean input tokens per run, cached ones included, which is where the catalog's schemas show up; (2) mean cost per run as the provider reports it, which weighs cached input at its lower price and so shows what the overhead really costs; and (3) accuracy, the share of runs the verifier judges right, which shows whether saving tokens loses answers. We also watch the number of model calls per run, since lazy loading trades schema tokens for an extra turn.
+
+Every case runs \ExperimentRepeats{} times on every harness, and we report the spread of each harness's mean across repeats as well as the mean. The model's own sampling is the main source of variation; we hold everything else fixed: one pinned provider with no fallback, the same reasoning effort and output limit, and the same benchmark version, and each sweep interleaves the runs of all its harnesses so that time-of-day load affects them alike. Two sources of variation came from our setup, and we handled both by rule rather than by result. The laptop running the sweeps slept several times, which froze runs and inflated their latency, so we removed every run whose time overlapped a sleep, whatever its result, and ran it again with sleep prevented; likewise the few runs that failed because the laptop's disk was full. And a run that ended in a provider error (a rate limit or an outage) counts as a failure, with the error as its reason, rather than being run again until it succeeds. Prompt caching lowers the price of repeated input, so we report cost alongside tokens, and accuracy alongside both, so that neither a cheap but wrong harness nor a token count that ignores caching can carry the conclusion.
+
+\section*{8. Experimental Results}
+Over all \NumTasks{} tasks (first table below), the hypothesis holds. With eager loading, the mean cost per run grows by \EagerCostGrowth\% from the smallest catalog to the largest, from \cost{PiEagerFive} to \cost{PiEagerFiveZero}, as input tokens grow from \inp{PiEagerFive} to \inp{PiEagerFiveZero} per run. With lazy loading it grows by only \LazyCostGrowth\%, from \cost{PiLazyFive} to \cost{PiLazyFiveZero}, with input tokens nearly flat (\inp{PiLazyFive} to \inp{PiLazyFiveZero}). At the largest catalog, lazy loading costs \LazySavingAtMaxN\% less per run than eager loading. Accuracy does not move with either: every harness gets between \acc{PiLazyFiveZero} and \acc{PiEagerOneZero} of its runs right, and the number of model calls per run is about the same in both modes, so the extra \texttt{load\_tool} turn we expected is rare in practice: most lazy runs never load a tool. Both modes still cost more than plain \texttt{pi} (\cost{Pi}), even with the smallest catalog: offering tools at all is not free, and on these tasks it buys no accuracy.
+
+\input{experiment.tex}
+
+The rest of this section takes the tasks one at a time, reading each task's table above. In each, the eager change is the cost per run of \texttt{pi-eager-50} against \texttt{pi-eager-5}, the lazy change the same for the lazy variants, and the saving what \texttt{pi-lazy-50} costs less than \texttt{pi-eager-50}. Lazy loading's small remaining growth has a plain cause: its index still grows by one line per tool.
+
+\paragraph{\texttt{bill-split}.} Splitting a bill invites arithmetic, and in about a third of the variant runs the model calls the catalog's \texttt{calc} tool, often many times in a run. Eager loading's cost per run rises by \BillSplitEagerCostGrowth\%, while lazy loading's changes by \BillSplitLazyCostGrowth\%, so at the largest catalog lazy loading costs \BillSplitLazySavingAtMaxN\% less. Heavy tool use does not erode the saving, because a tool is loaded once and then called as often as needed. Runs right stay within two of each other across all harnesses.
+
+\paragraph{\texttt{meal-plan-grocery}.} This is the heaviest user of \texttt{calc}, in about half of the variant runs, to scale recipes and add up quantities. Eager loading's cost rises by \MealPlanGroceryEagerCostGrowth\% and lazy loading's by \MealPlanGroceryLazyCostGrowth\%, a saving of \MealPlanGroceryLazySavingAtMaxN\% at the largest catalog, with runs right again within two of each other.
+
+\paragraph{\texttt{schema-call-check}.} The model almost never touches the catalog here: checking calls against schemas is reading and comparing, which it does in the shell. So every schema that eager loading sends is pure overhead, and its cost rises by \SchemaCallCheckEagerCostGrowth\%. Lazy loading's rises by \SchemaCallCheckLazyCostGrowth\%, the most of any task, likely because with so little else in each call the growing index is a visible share; it still saves \SchemaCallCheckLazySavingAtMaxN\% at the largest catalog. Nearly every run is right on every harness.
+
+\paragraph{\texttt{tool-index}.} As on \texttt{schema-call-check}, the catalog goes almost unused, and the result is the same: eager loading's cost rises by \ToolIndexEagerCostGrowth\%, lazy loading's by \ToolIndexLazyCostGrowth\%, a saving of \ToolIndexLazySavingAtMaxN\%. \texttt{pi-lazy-10} gets the fewest runs right, but \texttt{pi-lazy-50} gets all of them right, so this is noise and not an effect of loading lazily.
+
+\paragraph{\texttt{word-guess}.} Refereeing the game needs no catalog tool, and the model uses none. Eager loading's cost grows the most of any task here, by \WordGuessEagerCostGrowth\%, while lazy loading's barely moves (\WordGuessLazyCostGrowth\%), for a saving of \WordGuessLazySavingAtMaxN\%. \texttt{pi-lazy-50} has the lowest runs right of any harness on this task, but \texttt{pi-lazy-5} and \texttt{pi-lazy-20} get every run right, so again we read it as noise.
+
+\paragraph{\texttt{grade-calculator}.} This is one of the two tasks with the most model calls per run, so the schemas are resent more often, and the model rarely uses the catalog. Eager loading's cost rises by \GradeCalculatorEagerCostGrowth\% and lazy loading's by \GradeCalculatorLazyCostGrowth\%, a saving of \GradeCalculatorLazySavingAtMaxN\%. Every harness gets all or all but one of its runs right.
+
+\paragraph{\texttt{thrift-markdown}.} Pricing items by their age makes the model lean on \texttt{date\_math} and \texttt{calc}, in about half of the variant runs. Eager loading's cost still rises by \ThriftMarkdownEagerCostGrowth\%, while lazy loading's changes by \ThriftMarkdownLazyCostGrowth\%: at the largest catalog lazy loading costs \ThriftMarkdownLazySavingAtMaxN\% less, the largest saving of any task, with every harness getting all or all but one run right.
+
+\paragraph{\texttt{binge-watch-planner}.} With \texttt{grade-calculator}, this is one of the two tasks with the most model calls per run, so it has much to lose from resent schemas, and eager loading's cost climbs by \BingeWatchPlannerEagerCostGrowth\%; lazy loading's climbs by \BingeWatchPlannerLazyCostGrowth\%, and its saving at the largest catalog, \BingeWatchPlannerLazySavingAtMaxN\%, is the smallest of any task. It is also the one place where the means mislead: one \texttt{pi-lazy-10} run looped through file searches and shell commands and used over a million input tokens, which lifts that variant's mean input above \texttt{pi-eager-10}'s, while its median run uses fewer input tokens than eager loading's, as at every other $N$. Both modes have such runaway runs, which is why we report the spread across repeats and read means with care. Runs right are level across harnesses.
+
+\paragraph{\texttt{context-trimmer}.} The model uses \texttt{calc} in about a quarter of the variant runs, to add up token counts. Eager loading's cost rises by \ContextTrimmerEagerCostGrowth\% and lazy loading's by \ContextTrimmerLazyCostGrowth\%, a saving of \ContextTrimmerLazySavingAtMaxN\%, and every harness gets every run right.
+
+\paragraph{\texttt{library-fines}.} Working out due dates and days overdue makes the model call \texttt{date\_math} often, in about two fifths of the variant runs. Eager loading's cost rises by \LibraryFinesEagerCostGrowth\%, while lazy loading's changes by \LibraryFinesLazyCostGrowth\%, a saving of \LibraryFinesLazySavingAtMaxN\% at the largest catalog, with runs right level across harnesses.
+
+Across the tasks, the figure below shows both effects at once: the share of runs right is level across harnesses within each task, while eager loading's input tokens grow with $N$ and lazy loading's do not.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task, for \texttt{pi} (grey) and each variant, eager in oranges and lazy in blues, darker as $N$ grows, on \texttt{deepseek-v4.1-flash} (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\section*{9. Conclusion}
+Offering an agent a catalog of tools eagerly, as MCP does by default, costs input tokens on every model call in proportion to the catalog's size: on our \NumTasks{} tasks and \NumCases{} cases, the eager variants' cost per run grew by \EagerCostGrowth\% as the catalog grew, with no gain in accuracy. Lazy tool loading, which replaces the schemas with a one-line index and a tool to load a schema on demand, removed almost all of that growth (\LazyCostGrowth\%) and cost \LazySavingAtMaxN\% less than eager loading at the largest catalog, again at the same accuracy. The evidence supports the conclusion because the two arms of each comparison differ only in how the same tools are presented, on the same model, cases and settings, and because the effect is consistent across every task and stable across repeats, whether the task used the tools heavily or not at all. What our experiment does not show is that a catalog helps: over all the tasks, plain \texttt{pi} was cheaper than either mode, so lazy loading is best seen as the way to offer a large catalog when one is needed, at close to the cost of offering none.
+
+\end{document}
