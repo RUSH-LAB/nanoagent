@@ -19,17 +19,26 @@ Head to head means points, goal difference and goals scored counted only in the 
 
 ## FIFA tiebreakers
 
-1. Points, 2. goal difference, 3. goals scored, all over every counted match.
-4. Teams still level on all three form one set, ranked by head-to-head points, then 5. head-to-head goal difference, then 6. head-to-head goals scored, computed once over the matches among that whole set. Never recompute them for a smaller part of the set.
+1. Points, over every counted match.
+2. Goal difference, over every counted match.
+3. Goals scored, over every counted match.
+4. Head-to-head points: the teams still level on 1 to 3 form one set, and this and the next two steps count only the matches among that whole set, computed once. Never recompute them for a smaller part of the set.
+5. Head-to-head goal difference.
+6. Head-to-head goals scored.
 7. Fair-play points.
 8. The better seed (the smaller number).
 
 ## UEFA tiebreakers
 
 1. Points.
-2. Teams level on points form a set, ranked by head-to-head points, then 3. head-to-head goal difference, then 4. head-to-head goals scored, over the matches among that set.
-5. If that separates some of them but leaves two or more still level, apply 2 to 4 again over the matches among only those still level, and repeat as long as it splits them.
-6. A set that 2 to 4 cannot split at all is ranked by goal difference, then 7. goals scored, over every counted match, then 8. fair-play points, then 9. the better seed.
+2. Head-to-head points: the teams level on points form a set, and this and the next two steps count only the matches among that set.
+3. Head-to-head goal difference.
+4. Head-to-head goals scored.
+5. If 2 to 4 separate some of them but leave two or more still level, apply 2 to 4 again over the matches among only those still level, and repeat as long as it splits them.
+6. A set that 2 to 4 cannot split at all is ranked by goal difference over every counted match,
+7. then goals scored over every counted match,
+8. then fair-play points,
+9. then the better seed.
 
 ## Output format
 
