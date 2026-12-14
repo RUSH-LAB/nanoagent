@@ -1,0 +1,7 @@
+{
+  "prompt": "We're doing a post-mortem on the wage growth call we made the morning of the February 2024 jobs report, which came out at 8:30am New York time on March 8, 2024. Our release log is attached. I need payrolls and average hourly earnings as they stood the moment that report hit.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "release_log.csv": "use-cases/files/009/release_log.csv"
+  }
+}
