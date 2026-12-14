@@ -1,0 +1,8 @@
+{
+  "prompt": "dialysis feed after key prep and our master are both attached. which master facility is each record?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "facility_master.csv": "use-cases/files/009/facility_master.csv",
+    "incoming_feed.csv": "use-cases/files/009/incoming_feed.csv"
+  }
+}

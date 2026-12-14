@@ -1,0 +1,8 @@
+{
+  "prompt": "Georgia's ambulatory surgery center roster just landed. It doesn't carry CCNs, but our prep step added the name and address keys like always. Please match each roster entry to our facility master, which is attached along with the roster, and tell me which ones you can't place.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "facility_master.csv": "use-cases/files/007/facility_master.csv",
+    "incoming_feed.csv": "use-cases/files/007/incoming_feed.csv"
+  }
+}

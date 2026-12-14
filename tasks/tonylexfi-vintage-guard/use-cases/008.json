@@ -1,0 +1,7 @@
+{
+  "prompt": "Our retail model went live on March 1, 2024, and its first run started at midnight UTC that morning. Using the attached release log, what retail sales data did it have for each month?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "release_log.csv": "use-cases/files/008/release_log.csv"
+  }
+}

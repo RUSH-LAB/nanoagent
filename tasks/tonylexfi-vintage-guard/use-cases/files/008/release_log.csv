@@ -1,0 +1,9 @@
+release_id,series,period,value,published_utc,revision
+L-201,ism_manufacturing_new_orders,2023-12,473,2024-01-03T15:00:00Z,0
+L-202,ism_manufacturing_new_orders,2024-01,522,2024-02-01T15:00:00Z,0
+L-203,ism_manufacturing_new_orders,2024-02,492,2024-03-01T15:00:00Z,0
+L-204,retail_sales,2024-02,700726,2024-03-14T12:30:00Z,0
+L-205,retail_sales,2024-01,697381,2024-03-14T12:30:00Z,1
+L-206,ism_manufacturing_new_orders,2024-03,514,2024-04-01T14:00:00Z,0
+L-207,retail_sales,2024-03,705431,2024-04-15T12:30:00Z,0
+L-208,retail_sales,2024-02,703121,2024-04-15T12:30:00Z,1

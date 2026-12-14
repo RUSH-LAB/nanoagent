@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm reviewing what the Bank of England could have seen when it announced its August 2024 rate decision at noon London time on August 1. From our release log, which is attached, can you give me payrolled employees and the claimant count as they stood at that moment?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "release_log.csv": "use-cases/files/006/release_log.csv"
+  }
+}
