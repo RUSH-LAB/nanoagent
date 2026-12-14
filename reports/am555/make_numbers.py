@@ -138,7 +138,7 @@ def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
         for task in config.tasks:
             lines.append(f"\\newcommand{{\\{macro(task)}ToolCalls}}{{{stats(grouped[task, 'codex', config.models[0]])['tools']:.1f}}}")
     for model in config.models:
-        made = [r for task in config.tasks for h in config.harnesses for r in grouped[task, h, model]]
+        made = [r for task in config.tasks for h in config.harnesses if h != config.variant for r in grouped[task, h, model]]
         failed = [r for r in made if not right(r)]
         errors = [r for r in failed if r["result"]["error"] is not None]
         no_block = [r for r in failed if r["result"]["error"] is None and "has no <answer>" in r["result"]["check"]["reason"]]
@@ -220,6 +220,14 @@ def percent(bases: list[float], variants: list[float]) -> float:
     return 100 * (sum(variants) - sum(bases)) / sum(bases)
 
 
+def outcomes(results: list[dict]) -> dict[str, int]:
+    """How many runs were right, ended in an error, ended with no <answer> block, or answered wrong."""
+    errors = sum(r["result"]["error"] is not None for r in results)
+    no_block = sum(r["result"]["error"] is None and "has no <answer>" in r["result"]["check"]["reason"] for r in results)
+    right_ = sum(map(right, results))
+    return {"Right": right_, "Errors": errors, "NoBlock": no_block, "Wrong": len(results) - right_ - errors - no_block}
+
+
 def tool_kinds(result: dict) -> tuple[int, int]:
     """(read calls, script calls) of a Claude Code run, from its transcript: a Bash command that runs python is a
     script; any other Bash command, and Read, Glob, Grep or LS, is a read (the Skill tool, loading the skill, is
@@ -262,6 +270,9 @@ def compare(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
                   "CallsChange": f"{var['calls'] - base['calls']:+.1f}", "InputChange": f"{100 * (var['input'] - base['input']) / base['input']:+.0f}",
                   "CostChange": f"{100 * (var['cost'] / var['runs'] - base['cost'] / base['runs']) / (base['cost'] / base['runs']):+.0f}",
                   "Cases": len(diffs["calls"])}
+        for who, harness in (("Base", config.base), ("Variant", config.variant)):
+            kinds = outcomes([r for task in config.tasks for r in grouped[task, harness, model]])
+            values |= {f"{who}{key}": value for key, value in kinds.items() if key != "Right"}
         for key, fmt, change in (("calls", "{:+.1f}", difference), ("input", "{:+.0f}", percent), ("cost", "{:+.0f}", percent)):
             low, high = interval(diffs[key], change)
             values[f"{key.capitalize()}Low"], values[f"{key.capitalize()}High"] = fmt.format(low), fmt.format(high)
@@ -273,6 +284,9 @@ def compare(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
                         "BaseCalls": f"{b['calls']:.1f}", "VariantCalls": f"{v['calls']:.1f}",
                         "InputChange": f"{100 * (v['input'] - b['input']) / b['input']:+.0f}"}
             for who, made in (("Base", grouped[task, config.base, model]), ("Variant", grouped[task, config.variant, model])):
+                per_task[f"{who}NoBlock"] = outcomes(made)["NoBlock"]
+                per_task[f"{who}MaxCalls"] = max(r["efficiency"]["model_calls"] for r in made)
+                per_task[f"{who}MaxInput"] = f"{max(r['efficiency']['tokens']['input'] for r in made):,}"
                 kinds = [tool_kinds(r) for r in made]
                 per_task[f"{who}Reads"] = f"{mean(k[0] for k in kinds):.1f}"
                 per_task[f"{who}Scripts"] = f"{mean(k[1] for k in kinds):.1f}"

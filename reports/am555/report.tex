@@ -16,8 +16,10 @@
 \newcommand{\QW}{Qwen 3.7 Flash}
 % \D{X} is numbers.tex's \CmpDeepseekVFourOneFlashOneZeroOneSevenX, a DeepSeek comparison number.
 \newcommand{\D}[1]{\csname CmpDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+% \Q{X} is the same for Qwen.
+\newcommand{\Q}[1]{\csname CmpQwenThreeSevenFlash#1\endcsname}
 
-\title{Fewer turns, same answers: where coding-agent harnesses spend their tokens on data-sourcing tasks}
+\title{Fewer turns by instruction: where coding-agent harnesses spend their tokens, and when a prompt cuts them}
 \author{Antonio Marrazzo (am555) \and Federico Shih (fs72)}
 \date{COMP 480/580 final project, December 2026}
 
@@ -39,10 +41,12 @@ Each table has one row per model and harness: the mean over its runs of cached, 
 and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{}
 runs cost \$\TotalCost{} in all.
 
-\paragraph{What the runs show.} On \DS{} every harness answered every case right: \ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight{},
-\CodexDeepseekVFourOneFlashOneZeroOneSevenRight{}, \HermesDeepseekVFourOneFlashOneZeroOneSevenRight{},
-\PiDeepseekVFourOneFlashOneZeroOneSevenRight{} and \DshDeepseekVFourOneFlashOneZeroOneSevenRight{} of
-\CodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} runs for claude, codex, hermes, pi and dsh. What separates the harnesses
+\paragraph{What the runs show.} The reference harnesses have one run of every case, except claude, which has three
+from the comparison of sections 5--8. On \DS{} every harness answered every case right: claude
+\ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight{} of \ClaudeDeepseekVFourOneFlashOneZeroOneSevenRuns{} runs, codex
+\CodexDeepseekVFourOneFlashOneZeroOneSevenRight{} of \CodexDeepseekVFourOneFlashOneZeroOneSevenRuns{}, hermes
+\HermesDeepseekVFourOneFlashOneZeroOneSevenRight{}, pi \PiDeepseekVFourOneFlashOneZeroOneSevenRight{} and dsh
+\DshDeepseekVFourOneFlashOneZeroOneSevenRight{}. What separates the harnesses
 is what a right answer costs. They take about the same number of model calls per case
 (\PiDeepseekVFourOneFlashOneZeroOneSevenModelCalls{} for pi to \ClaudeDeepseekVFourOneFlashOneZeroOneSevenModelCalls{}
 for claude), but every call re-sends the conversation, and the conversation each harness builds around the same task
@@ -55,9 +59,9 @@ calls are single-purpose exploration before any computing: read the skill, list 
 file, then run one script, and often check the result once more.
 
 On \QW{} the harnesses separate on answers too. dsh got \DshQwenThreeSevenFlashRight{} of
-\DshQwenThreeSevenFlashRuns{} runs right, codex \CodexQwenThreeSevenFlashRight{}, hermes \HermesQwenThreeSevenFlashRight{},
-pi \PiQwenThreeSevenFlashRight{} and claude \ClaudeQwenThreeSevenFlashRight{}. Of the \QwenThreeSevenFlashFailed{} failed
-runs, \QwenThreeSevenFlashNoAnswerBlock{} ended without the \texttt{<answer>} block the skill's output format asks for,
+\DshQwenThreeSevenFlashRuns{} runs right, codex \CodexQwenThreeSevenFlashRight{}, hermes \HermesQwenThreeSevenFlashRight{}
+and pi \PiQwenThreeSevenFlashRight{} of \PiQwenThreeSevenFlashRuns{}, and claude \ClaudeQwenThreeSevenFlashRight{} of
+\ClaudeQwenThreeSevenFlashRuns{}. Of the \QwenThreeSevenFlashFailed{} failed runs of the reference harnesses, \QwenThreeSevenFlashNoAnswerBlock{} ended without the \texttt{<answer>} block the skill's output format asks for,
 so the verifier had nothing to read; \QwenThreeSevenFlashWrongAnswer{} gave a wrong answer; and
 \QwenThreeSevenFlashErrors{} ended in an error, \QwenThreeSevenFlashRateLimited{} of them a 429 from the provider, which
 we count as failures like any other. The cost pattern is the one \DS{} shows, wider: input per call runs from
@@ -141,7 +145,7 @@ built around an easy-to-miss rule, so a variant that saves calls by skipping a c
 than as a saving. The prompts, files and verifiers are exactly as committed; only the harness changes. We wrote the
 variant's instruction by looking at four cases (\texttt{tonylexfi-evidence-audit} 002 and 009,
 \texttt{tonylexfi-facility-link} 003, \texttt{tonylexfi-vintage-guard} 006); those cases are part of the 50 the comparison
-counts, and dropping them does not change the direction of any result. \pending{fs72's five tasks.}
+counts, and dropping them changes the direction of no task's result on either model. \pending{fs72's five tasks.}
 
 \section*{5. Baseline and Fair Comparisons}
 The baselines are the benchmark's reference harnesses as pinned in \texttt{benchmark/harnesses-npm/} and
@@ -249,7 +253,31 @@ calls and \D{TonylexfiVintageGuardInputChange}\% input tokens, every run right i
 is mostly script runs, \D{TonylexfiVintageGuardBaseScripts} for the base against \D{TonylexfiVintageGuardVariantScripts}:
 the base often reruns its vintage query to check a time zone or a revision.
 
-\paragraph{\QW{}.} \pending{the same comparison on \QW{}, whose sweep is still running.}
+\paragraph{\QW{}, over all five tasks.} On \QW{} the instruction did not change how the agent works. The variant made
+\Q{VariantCalls} model calls per case against the base's \Q{BaseCalls} (\Q{CallsChange}, 95\% interval \Q{CallsLow} to
+\Q{CallsHigh}), and its input tokens changed by \Q{InputChange}\% (\Q{InputLow}\% to \Q{InputHigh}\%) and its cost by
+\Q{CostChange}\% (\Q{CostLow}\% to \Q{CostHigh}\%): no effect we can tell from noise. It answered \Q{VariantRight} of
+\Q{VariantRuns} runs right against the base's \Q{BaseRight}. Most failures of both are not wrong answers but replies
+without the \texttt{<answer>} block the skill asks for (\Q{BaseNoBlock} for the base, \Q{VariantNoBlock} for the
+variant); wrong answers were \Q{BaseWrong} and \Q{VariantWrong}, and errors \Q{BaseErrors} and \Q{VariantErrors}. Per
+task the input tokens moved in both directions, driven by a few long runs rather than by the instruction:
+
+\begin{itemize}
+\item \texttt{tonylexfi-evidence-audit}: \Q{TonylexfiEvidenceAuditInputChange}\% input tokens, because a few variant runs
+  went on for up to \Q{TonylexfiEvidenceAuditVariantMaxCalls} calls and \Q{TonylexfiEvidenceAuditVariantMaxInput} input
+  tokens, against the base's longest run of \Q{TonylexfiEvidenceAuditBaseMaxCalls} calls; the variant still answered
+  \Q{TonylexfiEvidenceAuditVariantRight} of \Q{TonylexfiEvidenceAuditRuns} right against
+  \Q{TonylexfiEvidenceAuditBaseRight}.
+\item \texttt{tonylexfi-vintage-guard}: \Q{TonylexfiVintageGuardInputChange}\% input tokens, but
+  \Q{TonylexfiVintageGuardVariantRight} of \Q{TonylexfiVintageGuardRuns} right against the base's
+  \Q{TonylexfiVintageGuardBaseRight}, and the loss is formatting: \Q{TonylexfiVintageGuardVariantNoBlock} replies without
+  the answer block against \Q{TonylexfiVintageGuardBaseNoBlock}.
+\item \texttt{tonylexfi-facility-link} (\Q{TonylexfiFacilityLinkInputChange}\%), \texttt{tonylexfi-drift-plan}
+  (\Q{TonylexfiDriftPlanInputChange}\%) and \texttt{tonylexfi-budget-portfolio} (\Q{TonylexfiBudgetPortfolioInputChange}\%)
+  saved some input at about the same number of right answers.
+\end{itemize}
+\QW{} follows a system-prompt instruction about how to work far less reliably than \DS{}, and its main weakness on these
+tasks, ending without the answer block, is one the instruction does not address and may worsen by ending the work sooner.
 
 \begin{figure}[ht]
   \centering
@@ -267,7 +295,9 @@ re-sent context of exploratory turns: it appears exactly where the base makes ca
 as fewer separate reads and fewer repeated script runs, and reverses where the base answers without a script, which
 the instruction then adds; the only lost answers come from one case whose ordering rule the single script got wrong.
 The instruction is worth giving where an agent explores and re-checks a lot, and costs a little where it does not.
-\pending{\QW{} results.}
+The effect is also model-dependent: on \QW{} the same three lines changed neither the calls nor the tokens beyond noise
+and cost a few answers, all of them replies that dropped the answer block. A prompt can remove turns only from a model that
+follows it; for a weaker model, the harness would have to enforce the workflow (or the answer format) itself.
 
 \appendix
 \section*{Appendix: an earlier study on the NanoAgent plugins}
