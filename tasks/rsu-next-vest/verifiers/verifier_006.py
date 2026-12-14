@@ -2,10 +2,10 @@
 an annual refresh vests the same day."""
 
 from rundate import today
-from vesting import check_answer, expected
+from vesting import CASES, check_answer, expected
 
 # The price and the withholding, as the message gives them.
-EXPECTED = expected("006", today, price="12.85", withholding="40")
+EXPECTED = expected(CASES / "006", today, price="12.85", withholding="40")
 
 
 def check(run):

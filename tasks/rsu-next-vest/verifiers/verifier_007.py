@@ -2,10 +2,10 @@
 together; an incentive stock option is left out."""
 
 from rundate import today
-from vesting import check_answer, expected
+from vesting import CASES, check_answer, expected
 
 # The price and the withholding, as the message gives them.
-EXPECTED = expected("007", today, price="96.33", withholding="22")
+EXPECTED = expected(CASES / "007", today, price="96.33", withholding="22")
 
 
 def check(run):

@@ -2,10 +2,10 @@
 withholding rounded up per grant differs from rounding the total."""
 
 from rundate import today
-from vesting import check_answer, expected
+from vesting import CASES, check_answer, expected
 
 # The price and the withholding, as the message gives them.
-EXPECTED = expected("008", today, price="57.20", withholding="35")
+EXPECTED = expected(CASES / "008", today, price="57.20", withholding="35")
 
 
 def check(run):

@@ -2,10 +2,10 @@
 one grant reaches its cliff that day."""
 
 from rundate import day, today
-from vesting import check_answer, expected
+from vesting import CASES, check_answer, expected
 
 # The price and the withholding, as the message gives them, and the last day it names.
-EXPECTED = expected("009", today, price="305.12", withholding="22", last_day=day("+2m>work", today))
+EXPECTED = expected(CASES / "009", today, price="305.12", withholding="22", last_day=day("+2m>work", today))
 
 
 def check(run):

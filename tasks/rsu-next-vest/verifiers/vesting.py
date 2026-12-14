@@ -1,5 +1,21 @@
 """The skill's rules as code: a case's grants read from its equity portal export (CSV) and award notices (text),
-rendered for the run's date, each grant's vests, the next vest's answer lines and the check of the final reply."""
+rendered for the run's date, each grant's vests, the next vest's answer lines and the check of the final reply.
+
+The grant files a scenario's folder may hold, each read after its date placeholders are rendered:
+
+- A ``.csv`` file is an equity portal export, one grant per row, read by these columns: ``Grant Number``,
+  ``Award Type`` (only ``RSU`` counts), ``Status`` (``Cancelled``, ``Canceled`` or ``Forfeited`` is left out),
+  ``Vest Start Date`` (``MM/DD/YYYY``), ``Shares Granted`` (a whole number, thousands separators allowed) and
+  ``Vesting Schedule``. Other columns (``Grant Date``, ``Exercise Price``) are not read.
+- Any other file is an award notice for one RSU grant, read from its lines ``Award Number: ...``,
+  ``Vesting Commencement Date: ...`` (like ``March 1, 2025``), ``Number of Restricted Stock Units: ...`` and
+  ``Vesting Schedule: ...``; the rest of the text is not read.
+
+A schedule is ``<N> years``, then optionally ``, <C> year cliff`` or ``, <C> month cliff``, then ``, monthly``,
+``, quarterly``, ``, semiannual`` or ``, annual``, then optionally ``, <p1>/<p2>/...``, one yearly percentage per year
+summing to 100 (``4 years, 1 year cliff, semiannual, 5/15/40/40``). The cliff is a whole number of periods. A grant
+number read twice counts once, as the file read first (files in name order) gives it. Anything else (a missing
+column or line, another date form, an unreadable schedule) raises ValueError."""
 
 import calendar
 import csv
@@ -83,10 +99,10 @@ def read_notice(text: str) -> list[Grant]:
                   int(field("Number of Restricted Stock Units").replace(",", "")), field("Vesting Schedule"))]
 
 
-def grants(case: str, today: date) -> list[Grant]:
-    """The case's grants, each file rendered for ``today``: a .csv is the portal export, a .txt an award notice."""
+def grants(folder: Path, today: date) -> list[Grant]:
+    """The grants in ``folder``, each file rendered for ``today``: a .csv is a portal export, a .txt an award notice."""
     found = []
-    for path in sorted((CASES / case).iterdir()):
+    for path in sorted(folder.iterdir()):
         text = render(path.read_text(encoding="utf-8"), today)
         found += read_export(text) if path.suffix == ".csv" else read_notice(text)
     return found
@@ -96,11 +112,12 @@ def cents(amount: Decimal) -> str:
     return str(amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
-def expected(case: str, today: date, price: str, withholding: str | None = None, last_day: date | None = None) -> list[str]:
-    """The answer lines of the next vest after ``today``: the price and withholding percentage as the message gives
-    them, and the last day, if the person is leaving."""
+def expected(folder: Path, today: date, price: str, withholding: str | None = None, last_day: date | None = None) -> list[str]:
+    """The answer lines of the next vest after ``today`` for the grant files in ``folder`` (any scenario's: a case's
+    starting files, or new ones): the price and withholding percentage as the message gives them, and the last day,
+    if the person is leaving."""
     counted = {}
-    for grant in grants(case, today):
+    for grant in grants(folder, today):
         if grant.kind.upper() == "RSU" and grant.status.lower() not in ("cancelled", "canceled", "forfeited"):
             counted.setdefault(grant.number, grant)
     upcoming = [(when, number, units) for number, grant in counted.items() for when, units in vests(grant)
