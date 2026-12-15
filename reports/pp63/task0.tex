@@ -1,0 +1,350 @@
+\paragraph{meeting-slot-finder.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 25,306 & 42,249 & 2,107 & 5.6 & 9/10 & 8.2 \\
+ & codex & 25,203 & 30,589 & 2,326 & 4.3 & 10/10 & 7.3 \\
+ & hermes & 30,950 & 43,443 & 1,410 & 5.2 & 10/10 & 8.6 \\
+ & pi & 4,497 & 10,778 & 1,529 & 4.0 & 30/30 & 4.5 \\
+ & dsh & 15,821 & 20,361 & 1,311 & 5.1 & 10/10 & 5.1 \\
+\midrule
+gemini-3.1-flash-lite & claude & 34,298 & 56,086 & 956 & 5.1 & 7/10 & 9.8 \\
+ & codex & 51,887 & 84,799 & 2,777 & 7.8 & 8/10 & 16.0 \\
+ & hermes & 98,579 & 128,304 & 2,590 & 9.4 & 8/10 & 20.0 \\
+ & pi & 25,701 & 49,849 & 2,777 & 8.0 & 20/30 & 13.8 \\
+ & dsh & 28,263 & 55,142 & 1,301 & 7.6 & 7/10 & 10.6 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+deepseek-v4.1-flash-1017 & claude & 005 & no answer block in the final reply \\
+\midrule
+gemini-3.1-flash-lite & claude & 003 & wrong: the answer is ['2026-01-06 09:00-10:30'],\allowbreak{} not ['2027-01-04 10:00-11:30\ldots \\
+ &  & 006 & wrong: the answer is ['2027-01-05 16:00-17:00'],\allowbreak{} not ['2027-01-05 09:30-10:30\ldots \\
+ &  & 008 & wrong: the answer is ['2026-01-06 10:30-13:30'],\allowbreak{} not ['2027-01-06 10:30-13:30\ldots \\
+ & codex & 003 & wrong: the answer is ['2027-01-04 09:30-11:00'],\allowbreak{} not ['2027-01-04 10:00-11:30\ldots \\
+ &  & 009 & no answer block in the final reply \\
+ & hermes & 007 & wrong: the answer is ['2027-01-04 08:30-10:30'],\allowbreak{} not ['2027-01-07 11:30-13:30\ldots \\
+ &  & 008 & wrong: the answer is ['2027-01-06 09:00-12:00'],\allowbreak{} not ['2027-01-06 10:30-13:30\ldots \\
+ & pi & 004, 006, 007, 009 (\texttimes3), 010 & no answer block in the final reply \\
+ &  & 006 & wrong: the answer is ['2027-01-05 09:00-10:00'],\allowbreak{} not ['2027-01-05 09:30-10:30\ldots \\
+ &  & 007 & wrong: the answer is ['2027-01-04 12:00-14:00'],\allowbreak{} not ['2027-01-07 11:30-13:30\ldots \\
+ &  & 007 & wrong: the answer is ['2027-01-05 09:00-11:00'],\allowbreak{} not ['2027-01-07 11:30-13:30\ldots \\
+ & dsh & 003 & wrong: the answer is ['2027-01-06 09:30-11:00'],\allowbreak{} not ['2027-01-04 10:00-11:30\ldots \\
+ &  & 004 & wrong: the answer is ['2026-12-23 15:30-17:30'],\allowbreak{} not ['2026-12-23 15:00-17:00\ldots \\
+ &  & 006 & wrong: the answer is ['2027-01-05 16:00-17:00'],\allowbreak{} not ['2027-01-05 09:30-10:30\ldots \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{memory-pressure-planner.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 17,818 & 31,723 & 1,525 & 3.6 & 10/10 & 6.2 \\
+ & codex & 15,885 & 18,896 & 1,674 & 3.3 & 10/10 & 7.9 \\
+ & hermes & 33,510 & 43,648 & 1,244 & 5.2 & 9/10 & 7.3 \\
+ & pi & 2,863 & 6,698 & 1,081 & 3.0 & 29/30 & 4.0 \\
+ & dsh & 17,600 & 19,867 & 1,002 & 4.5 & 10/10 & 4.8 \\
+\midrule
+gemini-3.1-flash-lite & claude & 28,811 & 49,626 & 1,468 & 4.8 & 9/10 & 9.0 \\
+ & codex & 12,214 & 35,876 & 1,319 & 6.5 & 8/10 & 9.0 \\
+ & hermes & 54,731 & 72,679 & 1,590 & 6.2 & 7/10 & 10.1 \\
+ & pi & 597 & 15,673 & 1,856 & 6.3 & 18/30 & 8.5 \\
+ & dsh & 19,340 & 46,472 & 1,886 & 7.6 & 10/10 & 9.7 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+deepseek-v4.1-flash-1017 & hermes & 002 & no answer block in the final reply \\
+ & pi & 002 & wrong: 'Close: Safari,\allowbreak{} Preview,\allowbreak{} Slack,\allowbreak{} Spotify' does not name distinct open a\ldots \\
+\midrule
+gemini-3.1-flash-lite & claude & 006 & wrong: the answer is ['Close: not possible'],\allowbreak{} not two lines like ['Close: Doc\ldots \\
+ & codex & 003, 004 & no answer block in the final reply \\
+ & hermes & 002, 007, 010 & no answer block in the final reply \\
+ & pi & 002 (\texttimes2), 003 (\texttimes2), 004, 005 (\texttimes2), 007, 008, 009 & no answer block in the final reply \\
+ &  & 006 & wrong: 'Close: Docker,\allowbreak{} Safari,\allowbreak{} Simulator,\allowbreak{} Spotify' costs 54 s of reopening,\allowbreak{} b\ldots \\
+ &  & 010 & wrong: 'Close: Blender,\allowbreak{} Chrome' costs 38 s of reopening,\allowbreak{} but 31 s is enough \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{netcode-delay-replay.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 47,731 & 63,226 & 3,997 & 7.0 & 10/10 & 12.4 \\
+ & codex & 20,723 & 24,570 & 3,101 & 3.6 & 9/10 & 6.9 \\
+ & hermes & 40,141 & 50,807 & 2,110 & 5.1 & 10/10 & 10.2 \\
+ & pi & 6,336 & 11,437 & 2,418 & 4.2 & 29/30 & 6.8 \\
+ & dsh & 25,190 & 27,915 & 2,379 & 5.7 & 10/10 & 7.9 \\
+\midrule
+gemini-3.1-flash-lite & claude & 41,574 & 67,559 & 2,568 & 6.6 & 7/10 & 12.3 \\
+ & codex & 45,443 & 84,187 & 4,011 & 10.7 & 3/10 & 17.7 \\
+ & hermes & 90,006 & 118,001 & 2,778 & 8.7 & 9/10 & 15.0 \\
+ & pi & 33,534 & 61,170 & 4,696 & 9.9 & 25/30 & 16.4 \\
+ & dsh & 40,490 & 73,833 & 4,764 & 9.8 & 7/10 & 16.4 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+deepseek-v4.1-flash-1017 & codex & 010 & wrong: the answer is ['Hits: 730550,\allowbreak{} 730551,\allowbreak{} 730552,\allowbreak{} 730554,\allowbreak{} 730555,\allowbreak{} 730558,\allowbreak{} \ldots \\
+ & pi & 007 & wrong: the answer is ['Hits: 4411,\allowbreak{} 4414,\allowbreak{} 4415,\allowbreak{} 4417',\allowbreak{} 'First hit: 4411'],\allowbreak{} not\ldots \\
+\midrule
+gemini-3.1-flash-lite & claude & 001 & wrong: the answer is ['Hits: 50212,\allowbreak{} 50213,\allowbreak{} 50214,\allowbreak{} 50218',\allowbreak{} 'First hit: 50212']\ldots \\
+ &  & 004 & wrong: the answer is ['Hits: 140379,\allowbreak{} 140377,\allowbreak{} 140378,\allowbreak{} 140380,\allowbreak{} 140381',\allowbreak{} 'First \ldots \\
+ &  & 009 & wrong: the answer is ['Hits: 5003,\allowbreak{} 5001,\allowbreak{} 5004,\allowbreak{} 5005,\allowbreak{} 5008,\allowbreak{} 5009',\allowbreak{} 'First hit:\ldots \\
+ & codex & 002 & wrong: the answer is ['Hits: 77805,\allowbreak{} 77806,\allowbreak{} 77808',\allowbreak{} 'First hit: 77806'],\allowbreak{} not [\ldots \\
+ &  & 003, 009 & no answer block in the final reply \\
+ &  & 004 & wrong: the answer is ['Hits: 140379,\allowbreak{} 140377,\allowbreak{} 140378,\allowbreak{} 140380,\allowbreak{} 140381',\allowbreak{} 'First \ldots \\
+ &  & 006 & wrong: the answer is ['Hits: 88312,\allowbreak{} 88310,\allowbreak{} 88315,\allowbreak{} 88314,\allowbreak{} 88317,\allowbreak{} 88318',\allowbreak{} 'Firs\ldots \\
+ &  & 007 & wrong: the answer is ['Hits: 4411,\allowbreak{} 4413,\allowbreak{} 4415,\allowbreak{} 4414,\allowbreak{} 4417',\allowbreak{} 'First hit: 4411'\ldots \\
+ &  & 010 & wrong: the answer is ['Hits: 730550,\allowbreak{} 730555,\allowbreak{} 730552,\allowbreak{} 730551,\allowbreak{} 730554,\allowbreak{} 730559,\allowbreak{} \ldots \\
+ & hermes & 004 & no answer block in the final reply \\
+ & pi & 004, 008, 009 & no answer block in the final reply \\
+ &  & 007 & wrong: the answer is ['Hits: 4411,\allowbreak{} 4413,\allowbreak{} 4415,\allowbreak{} 4414,\allowbreak{} 4417',\allowbreak{} 'First hit: 4411'\ldots \\
+ &  & 010 & wrong: the answer is ['Hits: 730550,\allowbreak{} 730555,\allowbreak{} 730552,\allowbreak{} 730551,\allowbreak{} 730554,\allowbreak{} 730556,\allowbreak{} \ldots \\
+ & dsh & 002 & wrong: the answer is ['Hits: 77804,\allowbreak{} 77806,\allowbreak{} 77805,\allowbreak{} 77808',\allowbreak{} 'First hit: 77804']\ldots \\
+ &  & 009 & wrong: the answer is ['Hits: 5003,\allowbreak{} 5002,\allowbreak{} 5008,\allowbreak{} 5004,\allowbreak{} 5001,\allowbreak{} 5005,\allowbreak{} 5007,\allowbreak{} 5009',\allowbreak{}\ldots \\
+ &  & 010 & wrong: the answer is ['Hits: 730550,\allowbreak{} 730555,\allowbreak{} 730552,\allowbreak{} 730551,\allowbreak{} 730554,\allowbreak{} 730556,\allowbreak{} \ldots \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{prereq-semester-planner.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 10,598 & 24,738 & 1,306 & 3.0 & 10/10 & 6.1 \\
+ & codex & 16,538 & 19,691 & 2,025 & 3.6 & 10/10 & 6.0 \\
+ & hermes & 27,507 & 37,401 & 1,024 & 3.5 & 10/10 & 7.1 \\
+ & pi & 2,927 & 6,569 & 1,263 & 3.1 & 30/30 & 4.0 \\
+ & dsh & 16,794 & 18,768 & 1,182 & 3.6 & 10/10 & 5.6 \\
+\midrule
+gemini-3.1-flash-lite & claude & 36,666 & 62,675 & 959 & 6.6 & 6/10 & 9.4 \\
+ & codex & 9,810 & 31,800 & 824 & 6.0 & 6/10 & 7.4 \\
+ & hermes & 75,960 & 102,201 & 1,140 & 8.0 & 3/10 & 19.8 \\
+ & pi & 787 & 11,503 & 1,774 & 4.7 & 17/30 & 7.4 \\
+ & dsh & 12,908 & 36,690 & 1,236 & 6.9 & 7/10 & 8.1 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+gemini-3.1-flash-lite & claude & 007 & wrong: 'Semester 2: STAT 200,\allowbreak{} LING 301,\allowbreak{} LING 310' should be 'Semester 2: LING\ldots \\
+ &  & 008 & wrong: 'Blocked: unknown prerequisite: PHYS 150' should be 'Blocked: unknown \ldots \\
+ &  & 009 & wrong: 'Blocked: prerequisite loop: ECE 310,\allowbreak{} ECE 313' should be 'Blocked: pre\ldots \\
+ &  & 010 & wrong: 'Semester 2: ACCT 202,\allowbreak{} FIN 300' should be 'Semester 2: ACCT 202,\allowbreak{} FIN 3\ldots \\
+ & codex & 002 & wrong: 'Semester 2: DSCI 201,\allowbreak{} DSCI 220,\allowbreak{} DSCI 210' should be 'Semester 2: DSCI\ldots \\
+ &  & 007 & wrong: 'Semester 3: CS 225,\allowbreak{} LING 406' should be 'Semester 3: CS 225' \\
+ &  & 008 & no answer block in the final reply \\
+ &  & 010 & wrong: 'Semester 3: MKTG 300,\allowbreak{} MGMT 310' should be 'Semester 3: MKTG 300,\allowbreak{} FIN \ldots \\
+ & hermes & 002 & wrong: 'Semester 1: CS101,\allowbreak{} MATH101' should be 'Semester 1: DSCI 101,\allowbreak{} STAT 280\ldots \\
+ &  & 004, 009 & no answer block in the final reply \\
+ &  & 005 & wrong: 'Semester 1: ECON 101,\allowbreak{} MATH 101' should be 'Semester 1: ECON 100,\allowbreak{} MATH\ldots \\
+ &  & 006 & wrong: 'Semester 1: BIOL 101,\allowbreak{} CHEM 101,\allowbreak{} PHYS 101' should be 'Semester 1: CHEM\ldots \\
+ &  & 007 & wrong: 'Semester 1: CS 101,\allowbreak{} LING 101' should be 'Semester 1: LING 200,\allowbreak{} CS 125\ldots \\
+ &  & 008 & wrong: 'Blocked: unknown prerequisite: PHYS 150' should be 'Blocked: unknown \ldots \\
+ & pi & 002 & wrong: 'Semester 2: DSCI 201,\allowbreak{} DSCI 220,\allowbreak{} DSCI 210' should be 'Semester 2: DSCI\ldots \\
+ &  & 003 (\texttimes2), 005 (\texttimes2), 006, 007 (\texttimes2), 009 (\texttimes2), 010 (\texttimes2) & no answer block in the final reply \\
+ &  & 010 & wrong: 'Semester 2: MKTG 300,\allowbreak{} MGMT 310,\allowbreak{} BUS 120' should be 'Semester 2: ACCT \ldots \\
+ & dsh & 008 & wrong: 'Blocked: unknown prerequisite: ARCH 330; prerequisite loop: ARCH 410,\allowbreak{}\ldots \\
+ &  & 009 & wrong: 'Blocked: prerequisite loop: ECE 310,\allowbreak{} ECE 313' should be 'Blocked: pre\ldots \\
+ &  & 010 & wrong: 'Semester 2: MKTG 300,\allowbreak{} MGMT 310,\allowbreak{} BUS 120' should be 'Semester 2: ACCT \ldots \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{timeclock-overtime-pay.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 56,282 & 72,650 & 4,577 & 7.2 & 10/10 & 16.3 \\
+ & codex & 30,502 & 36,168 & 4,847 & 5.4 & 10/10 & 10.8 \\
+ & hermes & 48,474 & 60,710 & 3,145 & 4.8 & 10/10 & 14.4 \\
+ & pi & 15,492 & 21,381 & 3,610 & 5.4 & 30/30 & 9.0 \\
+ & dsh & 34,778 & 38,822 & 3,045 & 6.0 & 10/10 & 11.5 \\
+\midrule
+gemini-3.1-flash-lite & claude & 156,631 & 210,363 & 4,421 & 15.2 & 10/10 & 22.4 \\
+ & codex & 69,244 & 111,690 & 4,655 & 12.4 & 7/10 & 19.9 \\
+ & hermes & 54,758 & 72,600 & 1,782 & 5.3 & 7/10 & 10.6 \\
+ & pi & 43,804 & 86,509 & 4,347 & 14.3 & 24/30 & 21.1 \\
+ & dsh & 101,055 & 154,094 & 5,324 & 16.1 & 9/10 & 22.6 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+gemini-3.1-flash-lite & codex & 005 & wrong: the answer has 2 lines,\allowbreak{} not 3 \\
+ &  & 006 & wrong: the answer says 'Wes Harlan: 72.25 regular,\allowbreak{} 8.25 overtime,\allowbreak{} \$1641.72',\allowbreak{} \ldots \\
+ &  & 010 & wrong: the answer says 'Dmitri Volkov: 46.25 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$705.32'\ldots \\
+ & hermes & 001 & wrong: the answer says 'Marcus Bell: 40.00 regular,\allowbreak{} 2.75 overtime,\allowbreak{} \$926.62',\allowbreak{} \ldots \\
+ &  & 002 & no answer block in the final reply \\
+ &  & 004 & wrong: the answer says 'Rosa Jimenez: 22.50 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$388.12',\allowbreak{}\ldots \\
+ & pi & 001 & wrong: the answer says 'Marcus Bell: 40.00 regular,\allowbreak{} 2.75 overtime,\allowbreak{} \$926.62',\allowbreak{} \ldots \\
+ &  & 005, 010 & no answer block in the final reply \\
+ &  & 007 & wrong: the answer says 'Carmen Ortiz: 18.25 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$296.57',\allowbreak{}\ldots \\
+ &  & 008 & wrong: the answer says 'Nadia Petrova: 72.00 regular,\allowbreak{} 7.75 overtime,\allowbreak{} \$1986.10\ldots \\
+ &  & 010 & wrong: the answer says 'Dmitri Volkov: 46.25 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$705.32'\ldots \\
+ & dsh & 002 & wrong: the answer says 'Hector Alvarez: 64.25 regular,\allowbreak{} 8.00 overtime,\allowbreak{} \$1647.0\ldots \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{word-search-coordinate-solver.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 45,453 & 60,565 & 4,195 & 6.3 & 10/10 & 37.2 \\
+ & codex & 24,794 & 30,152 & 3,710 & 5.0 & 10/10 & 28.5 \\
+ & hermes & 41,267 & 51,954 & 1,997 & 4.5 & 10/10 & 33.1 \\
+ & pi & 10,078 & 14,578 & 2,554 & 4.9 & 30/30 & 12.8 \\
+ & dsh & 33,946 & 38,789 & 3,269 & 6.4 & 9/10 & 13.6 \\
+\midrule
+gemini-3.1-flash-lite & claude & 101,710 & 145,276 & 3,683 & 12.4 & 8/10 & 20.5 \\
+ & codex & 36,871 & 73,609 & 2,928 & 10.1 & 6/10 & 18.8 \\
+ & hermes & 82,526 & 105,662 & 2,346 & 7.5 & 9/10 & 22.8 \\
+ & pi & 11,119 & 37,007 & 3,661 & 9.2 & 23/30 & 14.0 \\
+ & dsh & 64,525 & 109,753 & 4,233 & 13.5 & 8/10 & 21.2 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+deepseek-v4.1-flash-1017 & dsh & 010 & wrong: the answer key is ['HE: row 4 col 7 to row 3 col 8,\allowbreak{} NE',\allowbreak{} 'O: row 2 col\ldots \\
+\midrule
+gemini-3.1-flash-lite & claude & 003 & wrong: the answer key is ['LEVEL: row 4 col 4 to row 4 col 8,\allowbreak{} E',\allowbreak{} 'RADAR: row\ldots \\
+ &  & 007 & wrong: the answer key is ['TRAIL: not found',\allowbreak{} 'CAMP: row 1 col 1 to row 1 col\ldots \\
+ & codex & 003, 004, 005, 009 & no answer block in the final reply \\
+ & hermes & 001 & wrong: the answer key is ['WHALE: row 10 col 5 to row 10 col 9,\allowbreak{} E',\allowbreak{} 'OCTOPUS:\ldots \\
+ & pi & 001 (\texttimes2), 002, 003 (\texttimes2), 005 & no answer block in the final reply \\
+ &  & 006 & wrong: the answer key is ['HARP: row 7 col 7 to row 7 col 10,\allowbreak{} E',\allowbreak{} 'DRUM: row \ldots \\
+ & dsh & 007 & no answer block in the final reply \\
+ &  & 010 & wrong: the answer key is ['HE: row 4 col 7 to row 3 col 8,\allowbreak{} NE',\allowbreak{} 'O: row 2 col\ldots \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{archive-manifest-builder.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 64,909 & 82,489 & 3,965 & 8.7 & 10/10 & 32.4 \\
+ & codex & 51,776 & 58,282 & 4,681 & 7.6 & 10/10 & 31.6 \\
+ & hermes & 76,518 & 88,348 & 2,517 & 7.4 & 10/10 & 34.5 \\
+ & pi & 12,041 & 16,551 & 1,979 & 5.2 & 30/30 & 9.9 \\
+ & dsh & 44,058 & 48,373 & 2,240 & 7.4 & 10/10 & 10.5 \\
+\midrule
+gemini-3.1-flash-lite & claude & 92,293 & 138,441 & 2,620 & 12.8 & 6/10 & 19.8 \\
+ & codex & 34,407 & 77,371 & 1,893 & 12.2 & 6/10 & 20.0 \\
+ & hermes & 55,356 & 75,193 & 895 & 5.6 & 7/10 & 20.5 \\
+ & pi & 16,941 & 43,725 & 2,738 & 9.5 & 22/30 & 13.7 \\
+ & dsh & 76,887 & 128,080 & 3,546 & 15.3 & 9/10 & 22.1 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+gemini-3.1-flash-lite & claude & 001 & wrong: manifest.csv's row 3 is 'docs/api/gauge.md,\allowbreak{}103,\allowbreak{}5c8be824\allowbreak{}8a93651a\allowbreak{}fffb353\ldots \\
+ &  & 002 & wrong: manifest.csv's row 1 is '.editorconfig .github/workflows/build.yml arc\ldots \\
+ &  & 004 & wrong: manifest.csv's row 1 is 'paper/figures/fig1.pdf,\allowbreak{}1800,\allowbreak{}e1eea754\allowbreak{}9ee419d2\allowbreak{}3\ldots \\
+ &  & 009 & wrong: manifest.csv's row 1 is 'wayfinding/parks/index.csv,\allowbreak{}50,\allowbreak{}ee372ae07b94a3c\ldots \\
+ & codex & 001 & wrong: manifest.csv's row 3 is 'docs/api/gauge.md,\allowbreak{}103,\allowbreak{}5c8be824\allowbreak{}8a93651a\allowbreak{}fffb353\ldots \\
+ &  & 002 & wrong: manifest.csv has 9 files,\allowbreak{} not 10 \\
+ &  & 004 & wrong: there is no manifest.csv \\
+ &  & 009 & wrong: manifest.csv's row 1 is 'index.csv,\allowbreak{}50,\allowbreak{}ee372ae0\allowbreak{}7b94a3c5\allowbreak{}75425971\allowbreak{}c778adac\ldots \\
+ & hermes & 002 & wrong: manifest.csv's row 1 is '.DS\_Store,\allowbreak{}6148,\allowbreak{}eeef3bff\allowbreak{}13bc842d\allowbreak{}854e90c7\allowbreak{}492175\ldots \\
+ &  & 003 & wrong: manifest.csv's row 2 is 'data-raw/field\_sheets.xlsx,\allowbreak{}2311,\allowbreak{}baeee5dee5e01\ldots \\
+ &  & 004 & wrong: manifest.csv's row 6 is 'sections/appendix/proofs.tex,\allowbreak{}17,\allowbreak{}09e08626b74b1\ldots \\
+ & pi & 002 & wrong: manifest.csv's row 1 is 'field-notes/.editorconfig,\allowbreak{}62,\allowbreak{}e6cf001a\allowbreak{}5b4ed2ee\ldots \\
+ &  & 003 & wrong: manifest.csv's row 3 is 'data/site-A.csv,\allowbreak{}38,\allowbreak{}4cff8ac3\allowbreak{}ea0c2e2f\allowbreak{}ef370cad\allowbreak{}b8\ldots \\
+ &  & 004 & wrong: manifest.csv's row 1 is 'paper/figures/fig1.pdf,\allowbreak{}1800,\allowbreak{}e1eea754\allowbreak{}9ee419d2\allowbreak{}3\ldots \\
+ &  & 005 & wrong: manifest.csv's row 4 is 'public/uploads/README.txt,\allowbreak{}28,\allowbreak{}e8bff993\allowbreak{}b9812df3\ldots \\
+ &  & 005 & wrong: there is no manifest.csv \\
+ &  & 009 & wrong: manifest.csv's row 1 is 'wayfinding/parks/index.csv,\allowbreak{}50,\allowbreak{}ee372ae07b94a3c\ldots \\
+ &  & 009 (\texttimes2) & error: a model request timed out \\
+ & dsh & 007 & wrong: manifest.csv's row 1 is 'Reel [12] side A.txt,\allowbreak{}90,\allowbreak{}41adaa3b\allowbreak{}51568cfe\allowbreak{}70dd9\ldots \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{dns-zone-resolution-simulator.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 17,587 & 31,469 & 1,482 & 3.4 & 9/10 & 13.6 \\
+ & codex & 17,254 & 21,150 & 1,989 & 3.6 & 9/10 & 17.4 \\
+ & hermes & 30,310 & 40,606 & 989 & 3.5 & 9/10 & 20.6 \\
+ & pi & 3,977 & 7,755 & 1,137 & 3.1 & 27/30 & 5.5 \\
+ & dsh & 12,160 & 15,094 & 916 & 3.1 & 8/10 & 4.8 \\
+\midrule
+gemini-3.1-flash-lite & claude & 29,439 & 49,825 & 934 & 4.8 & 6/10 & 8.0 \\
+ & codex & 5,813 & 24,206 & 843 & 4.4 & 5/10 & 7.4 \\
+ & hermes & 51,890 & 70,033 & 738 & 5.2 & 7/10 & 17.3 \\
+ & pi & 67 & 6,876 & 1,183 & 3.3 & 5/30 & 5.6 \\
+ & dsh & 10,675 & 32,597 & 1,077 & 5.8 & 8/11 & 8.1 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+deepseek-v4.1-flash-1017 & claude & 002 & wrong: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.examp\ldots \\
+ & codex & 002 & wrong: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.examp\ldots \\
+ & hermes & 002 & wrong: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.examp\ldots \\
+ & pi & 002 (\texttimes3) & wrong: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.examp\ldots \\
+ & dsh & 002 & wrong: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.examp\ldots \\
+ &  & 007 & wrong: the answer says 'A dispatch.freight.example: NXDOMAIN queue.east.freig\ldots \\
+\midrule
+gemini-3.1-flash-lite & claude & 002 & wrong: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.examp\ldots \\
+ &  & 004 & wrong: the answer says 'AAAA edge.shop.example.com: CNAME\_LOOP front.shop.exa\ldots \\
+ &  & 009 & wrong: the answer says 'A captions.festival.example: ANSWER live 192.0.2.9 19\ldots \\
+ &  & 010 & wrong: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A str\ldots \\
+ & codex & 002 & wrong: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.examp\ldots \\
+ &  & 003, 007 & no answer block in the final reply \\
+ &  & 004 & wrong: the answer says 'A store.shop.example.com: CNAME\_LOOP front',\allowbreak{} not 'A s\ldots \\
+ &  & 010 & wrong: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A str\ldots \\
+ & hermes & 002 & wrong: the answer says 'A webmail.corp.example.net: ANSWER portal 10.20.1.10'\ldots \\
+ &  & 009 & wrong: the answer says 'A captions.festival.example: ANSWER live 192.0.2.9 19\ldots \\
+ &  & 010 & wrong: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A str\ldots \\
+ & pi & 001 (\texttimes3), 002 (\texttimes3), 003, 004 (\texttimes3), 005 (\texttimes2), 006, 007 (\texttimes2), 008, 009 (\texttimes2), 010 (\texttimes2) & no answer block in the final reply \\
+ &  & 005, 007 & error: a model request timed out \\
+ &  & 006 (\texttimes2) & error: the provider reset the connection \\
+ &  & 010 & wrong: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A str\ldots \\
+ & dsh & 002 & wrong: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.examp\ldots \\
+ &  & 010 & error: dsh ended with status 1, reason null: \\
+ &  & 010 & wrong: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A str\ldots \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{traffic-light-schedule-evaluator.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 21,338 & 36,637 & 1,773 & 3.8 & 9/10 & 16.2 \\
+ & codex & 17,408 & 20,595 & 2,127 & 3.2 & 10/10 & 15.6 \\
+ & hermes & 30,515 & 40,681 & 1,203 & 3.3 & 10/10 & 17.6 \\
+ & pi & 4,471 & 8,080 & 1,201 & 3.1 & 28/30 & 5.6 \\
+ & dsh & 17,203 & 19,506 & 1,270 & 3.6 & 9/10 & 6.2 \\
+\midrule
+gemini-3.1-flash-lite & claude & 75,352 & 107,234 & 3,463 & 8.5 & 8/10 & 15.2 \\
+ & codex & 13,433 & 38,422 & 1,792 & 6.2 & 7/10 & 10.9 \\
+ & hermes & 45,219 & 60,710 & 1,476 & 4.5 & 9/10 & 19.4 \\
+ & pi & 2,670 & 18,698 & 2,518 & 5.5 & 26/30 & 12.4 \\
+ & dsh & 21,318 & 48,352 & 2,030 & 7.6 & 10/10 & 11.7 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+deepseek-v4.1-flash-1017 & claude & 001 & wrong: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red\ldots \\
+ & pi & 001 (\texttimes2) & wrong: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red\ldots \\
+ & dsh & 001 & wrong: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red\ldots \\
+\midrule
+gemini-3.1-flash-lite & claude & 003 & wrong: got 'v1: red,\allowbreak{} cross at 8:16:20,\allowbreak{} wait 70 s',\allowbreak{} expected 'v1: red,\allowbreak{} cross a\ldots \\
+ &  & 010 & wrong: got 'gold: yellow,\allowbreak{} cross at 13:00:22,\allowbreak{} wait 32 s',\allowbreak{} expected 'Gold: yell\ldots \\
+ & codex & 001, 006, 008 & no answer block in the final reply \\
+ & hermes & 001 & wrong: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red\ldots \\
+ & pi & 001 & wrong: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red\ldots \\
+ &  & 003, 006 & no answer block in the final reply \\
+ &  & 007 & wrong: got 'van 22: yellow,\allowbreak{} cross at 0:00:09,\allowbreak{} wait 4 s',\allowbreak{} expected 'van 22: ye\ldots \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{daily-distinct-counter.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Tool calls & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 37,235 & 52,346 & 2,831 & 6.0 & 9/10 & 24.3 \\
+ & codex & 34,880 & 42,332 & 3,267 & 6.5 & 10/10 & 25.2 \\
+ & hermes & 28,026 & 33,368 & 1,041 & 2.9 & 10/20 & 22.8 \\
+ & pi & 7,821 & 12,989 & 1,605 & 4.9 & 30/30 & 8.9 \\
+ & dsh & 20,749 & 23,355 & 1,338 & 4.5 & 10/10 & 6.6 \\
+\midrule
+gemini-3.1-flash-lite & claude & 62,700 & 97,271 & 2,377 & 9.3 & 9/10 & 14.0 \\
+ & codex & 23,862 & 55,633 & 1,992 & 8.8 & 7/10 & 14.3 \\
+ & hermes & 56,164 & 74,357 & 1,529 & 5.6 & 8/10 & 18.9 \\
+ & pi & 4,148 & 29,813 & 2,385 & 9.6 & 29/30 & 12.7 \\
+ & dsh & 19,512 & 48,872 & 1,806 & 8.5 & 9/10 & 11.4 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llp{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}\toprule
+Model & Harness & Failed cases & Where and why \\\midrule
+deepseek-v4.1-flash-1017 & claude & 006 & wrong: Got '2026-06-08: 2',\allowbreak{} expected '2026-06-08: 4'. \\
+ & hermes & 001, 002, 003, 004, 005, 006, 007, 008, 009, 010 & error: OpenRouter refused for lack of credit (HTTP 402) \\
+\midrule
+gemini-3.1-flash-lite & claude & 001 & wrong: Got '2026-01-12: 3',\allowbreak{} expected '2026-01-12: 4'. \\
+ & codex & 002, 006 & no answer block in the final reply \\
+ &  & 004 & wrong: Got '2026-04-07: 1',\allowbreak{} expected '2026-04-07: 0'. \\
+ & hermes & 001, 010 & no answer block in the final reply \\
+ & pi & 009 & no answer block in the final reply \\
+ & dsh & 001 & no answer block in the final reply \\
+\bottomrule\end{tabular}\end{center}

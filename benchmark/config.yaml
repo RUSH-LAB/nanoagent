@@ -46,6 +46,14 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  # Google AI Studio: on 2026-12-13 OpenRouter listed it for gemini-3.1-flash-lite with tools, 100% uptime over the
+  # last day, the model's whole context and output (1048576, 65536), at its standard (not flex or priority) prices.
+  google/gemini-3.1-flash-lite:
+    provider: google-ai-studio
+    max_output_tokens: 65536
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.25, cached_input: 0.025, cache_write: 0.0833, output: 1.50}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.

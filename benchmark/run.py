@@ -156,6 +156,7 @@ class Model(Enum):
     """The models a run may use, by OpenRouter id: each needs its settings in the config's models (README.md)."""
 
     DEEPSEEK_V4_1_FLASH = "deepseek/deepseek-v4.1-flash-1017"
+    GEMINI_3_1_FLASH_LITE = "google/gemini-3.1-flash-lite"
 
 
 @dataclass

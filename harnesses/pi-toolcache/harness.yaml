@@ -1,0 +1,9 @@
+base: pi
+system_prompt: |-
+  This harness adds a cache for repeated tool calls, as the tools mcp__toolcache__read and mcp__toolcache__run.
+  Read files with mcp__toolcache__read instead of your own read tool, and run shell commands that only read or compute (cat, ls, grep, wc, head, python scripts that print a result) with mcp__toolcache__run instead of your own bash tool.
+  When a call repeats an earlier one and nothing it depends on has changed, the tool answers "[cached]" with the number of the earlier call instead of the same output again: that earlier output is still exactly right, so use it from your context and do not ask again.
+  Keep using your own tools to write or edit files, and for any command that changes files, installs packages or depends on the clock or randomness.
+  Write every file you need, scripts included, inside the working directory with your own write tool, never in /tmp or anywhere else outside it, and then run it with mcp__toolcache__run.
+mcp_servers:
+  toolcache: {command: python3, args: [./toolcache_server.py]}
