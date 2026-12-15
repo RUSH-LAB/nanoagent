@@ -1,4 +1,5 @@
 {
-  "prompt": "Our scheduler logged several completions before the arm even moved. Can you work out the SSTF and FCFS paths and seek totals? This is a 128-cylinder drive, currently at 64, with 64, 72, 64, 56, 80, 64, 48, 56 and 72 queued in that order.",
+  "prompt": "Our simulator logged several completions before the arm even moved. I attached the pending requests from the start of that burst, in arrival order. Can you work out the SSTF and FCFS paths and seek totals? The drive has 128 cylinders and the head was at 64.",
+  "files": {"pending.csv": "use-cases/files/006/pending.csv"},
   "verifier": "verifiers/verifier_006.py"
 }

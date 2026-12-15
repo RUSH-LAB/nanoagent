@@ -1,6 +1,6 @@
-from disk import check_lines, lines
+from disk import check_lines, lines, queue_file
 
-EXPECTED = lines(128, 64, [64, 72, 64, 56, 80, 64, 48, 56, 72], ["sstf", "fcfs"], "up")
+EXPECTED = lines(128, 64, queue_file("006", "pending.csv"), ["sstf", "fcfs"], "up")
 
 
 def check(run):

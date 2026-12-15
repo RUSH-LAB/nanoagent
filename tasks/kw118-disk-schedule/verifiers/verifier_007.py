@@ -1,6 +1,6 @@
-from disk import check_lines, lines
+from disk import check_lines, lines, queue_file
 
-EXPECTED = lines(160, 38, [110, 44, 120, 42, 77, 109], ["scan"], "down")
+EXPECTED = lines(160, 38, queue_file("007", "queue.csv"), ["scan", "sstf"], "down")
 
 
 def check(run):

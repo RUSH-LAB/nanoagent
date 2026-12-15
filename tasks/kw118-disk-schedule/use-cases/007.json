@@ -1,4 +1,5 @@
 {
-  "prompt": "I'm checking a SCAN example for a tutorial. The last two stops were 91 and then 38 on a drive with 160 cylinders. All that's waiting now is 110, 44, 120, 42, 77 and 109. Where does the head go from 38 and how far does it travel?",
+  "prompt": "I'm making a worked example for our OS tutorial from the attached queue snapshot. The last two stops were 91 and then 38 on a drive with 160 cylinders. Where would SCAN take the arm from 38 and how far would it travel? I'd also like the path and distance for SSTF so I can show the difference.",
+  "files": {"queue.csv": "use-cases/files/007/queue.csv"},
   "verifier": "verifiers/verifier_007.py"
 }

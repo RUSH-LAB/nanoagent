@@ -1,4 +1,5 @@
 {
-  "prompt": "We're replaying a burst of reads to two regions of a 4096-cylinder disk, starting on cylinder 2050. The previous read was at 2080. In arrival order the requests are 3090, 960, 3094, 964, 3100, 952, 3088, 948, 3104, 975, 3072, 947, 3076, 980, 3108, 944, 3070 and 983. I'd like to compare SSTF, SCAN and FCFS. Could you give the full route and total travel for each?",
+  "prompt": "We're replaying a burst of reads to two regions of a 4096-cylinder disk. The arm is on cylinder 2050 after coming from 2080. I exported the outstanding reads from both workers in arrival order. Could you compare SSTF, SCAN and FCFS on the combined queue, with the full route and total travel for each?",
+  "files": {"reads.csv": "use-cases/files/010/reads.csv"},
   "verifier": "verifiers/verifier_010.py"
 }

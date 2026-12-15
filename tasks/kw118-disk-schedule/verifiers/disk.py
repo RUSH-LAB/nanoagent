@@ -1,11 +1,18 @@
-"""A disk-scheduling question told in words, scheduled with the student's oracle.expected, and the check of an answer."""
+"""Schedule a pending queue with the student's oracle.expected and check the answer."""
 
+import csv
 import json
 import re
 from pathlib import Path
 
 from contract import ComputeInput, Direction, Policy
 from oracle import expected, input_problem
+
+
+def queue_file(case: str, name: str) -> list[int]:
+    path = Path(__file__).resolve().parent.parent / "use-cases/files" / case / name
+    with path.open(encoding="utf-8", newline="") as queue:
+        return [int(row["cylinder"]) for row in csv.DictReader(queue)]
 
 
 def lines(cylinders: int, head: int, requests: list[int], policies: list[str], direction: str) -> list[str]:
