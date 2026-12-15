@@ -1,0 +1,20 @@
+{
+  "prompt": "For the related work section of our WMT findings paper, my co-author wants a sentence on how the conference moved right after 2018. With the WMT proceedings from the Anthology and what our tagger made of them (all in the folder), which five concepts gained the most ground from 2018 to the 2019 and 2020 editions?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "2020.wmt-1.bib": "use-cases/files/003/2020.wmt-1.bib",
+    "2021.wmt-1.bib": "use-cases/files/003/2021.wmt-1.bib",
+    "2022.wmt-1.bib": "use-cases/files/003/2022.wmt-1.bib",
+    "2023.wmt-1.bib": "use-cases/files/003/2023.wmt-1.bib",
+    "2024.wmt-1.bib": "use-cases/files/003/2024.wmt-1.bib",
+    "W16-22.bib": "use-cases/files/003/W16-22.bib",
+    "W16-23.bib": "use-cases/files/003/W16-23.bib",
+    "W17-47.bib": "use-cases/files/003/W17-47.bib",
+    "W18-63.bib": "use-cases/files/003/W18-63.bib",
+    "W18-64.bib": "use-cases/files/003/W18-64.bib",
+    "W19-52.bib": "use-cases/files/003/W19-52.bib",
+    "W19-53.bib": "use-cases/files/003/W19-53.bib",
+    "W19-54.bib": "use-cases/files/003/W19-54.bib",
+    "concepts.jsonl": "use-cases/files/003/concepts.jsonl"
+  }
+}

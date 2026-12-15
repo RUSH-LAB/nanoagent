@@ -1,0 +1,8 @@
+{
+  "prompt": "Concepts for the clinical language model map please, merging plurals like always. Lena updated the synonym sheet last week so use the copy attached here, not the old one. Export is attached too. Save as concepts.csv.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "clinical_lm_export.csv": "use-cases/files/009/clinical_lm_export.csv",
+    "synonyms.csv": "use-cases/files/009/synonyms.csv"
+  }
+}

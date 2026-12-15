@@ -1,0 +1,24 @@
+% Appendix: the main instructions Yuri gave the coding agent (Claude Code, Claude Opus 5.5) while building and
+% revising Yuri's tasks, translated from Japanese and shortened; plain approvals ("please go ahead") are left out.
+\begin{enumerate}\itemsep2pt\small
+\item \emph{New task.} ``Design a task that would not be dropped for the reasons \texttt{lsh-similar-pairs} was and
+  that follows the GapMap theme, then do Step 3: each member has five tasks of their own, each at least medium; each
+  task has ten use cases, we add \texttt{006}--\texttt{010}; difficulty is the mean number of Codex tool calls on the
+  default model, and 2 or fewer is easy and must be revised.'' Then: ``\texttt{Midterm Milestone.pdf} is my
+  teammate's; make sure the task does not overlap with theirs.'' The agent proposed three designs; Yuri chose the
+  concept share shift (\texttt{concept-trend-shift}).
+\item \emph{Cases 006--010 of the four kept tasks}, from the same Step 3 instruction: five new cases per task from
+  the real Anthology data, each with a rule that changes its answer.
+\item \emph{Pilot.} ``Should we pilot on every harness before committing?'' (the README asks that a task solved by
+  every harness in every case go back for revision). On the result, ``revise \texttt{tfidf-keyword-extract} as
+  proposed'': cases \texttt{006}--\texttt{010} rebuilt from full reading-list exports; a sentence added to the skill
+  was removed again, so the skill is unchanged.
+\item \emph{Review of the new skill.} A review made with a chat model (``are the four rules natural for a
+  researcher; is the task defensible as mine'') was given to the agent: ``check these points''. The agent checked that
+  every rule changes the answer in the cases (Table~\ref{tab:trend-rules}).
+\item \emph{Review of the prompts.} A second review of all prompts (``periods come in only two patterns; $k$ cuts the
+  answer in only three cases; check the WMT shares; some prompts assume an earlier message'') was given to the agent
+  with ``fix these''. It led to the rebuilt \texttt{concept-trend-shift} cases (periods only in years with abstracts,
+  $k$ cutting the answer in eight cases) and reworded prompts in \texttt{gap-backtest} and
+  \texttt{concept-gap-detection}.
+\end{enumerate}

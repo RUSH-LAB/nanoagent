@@ -1,0 +1,8 @@
+{
+  "prompt": "A student in my course asked which topic combinations were common among the SemEval 2019 papers we tagged last term. Could you list the concept pairs that appear in at least 3 papers? The tagger output and the taxonomy are attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "semeval2019_concepts.csv": "use-cases/files/009/semeval2019_concepts.csv",
+    "taxonomy.csv": "use-cases/files/009/taxonomy.csv"
+  }
+}

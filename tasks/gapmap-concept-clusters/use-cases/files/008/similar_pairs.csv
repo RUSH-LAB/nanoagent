@@ -1,0 +1,13 @@
+concept_a,concept_b,similarity
+crop yield prediction,satellite imagery,83
+satellite imagery,ndvi,90
+ndvi,drought monitoring,75
+drought monitoring,soil moisture,81
+soil moisture,irrigation scheduling,75
+irrigation scheduling,precision agriculture,74
+precision agriculture,farm management software,78
+precision agriculture,pest detection,74
+pest detection,satellite imagery,74
+smallholder farmers,crop yield prediction,74
+farm management software,smallholder farmers,60
+crop yield prediction,drought monitoring,70

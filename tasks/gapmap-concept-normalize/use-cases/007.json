@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi! I'm helping our research office with the evidence gap map for the urban sensing program. Attached is the latest screening export, plus the synonym list the team keeps. We merge plurals on this map. Could you clean up the author keywords into concepts and put them in urban_concepts.csv? Thanks so much.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "urban_sensing_export.csv": "use-cases/files/007/urban_sensing_export.csv",
+    "synonyms.csv": "use-cases/files/007/synonyms.csv"
+  }
+}

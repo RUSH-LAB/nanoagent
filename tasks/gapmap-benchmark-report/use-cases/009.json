@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the benchmark log for the reviewer response, LSH vs naive at 500, 1000 and 2000 papers. They asked for the speedup at each size as a whole percentage, so please summarize it per corpus size. Every method had three runs and I'd count it with at least 2 ok.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "results.csv": "use-cases/files/009/results.csv"
+  }
+}

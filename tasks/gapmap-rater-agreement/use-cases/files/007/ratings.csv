@@ -1,0 +1,9 @@
+gap_id,concept_a,concept_b,R1,R2
+G01,speech emotion recognition,call center analytics,novel,not_novel
+G02,topic modeling,parliamentary debates,not_novel,novel
+G03,active learning,legal document review,novel,not_novel
+G04,graph neural network,power grid fault detection,novel,novel
+G05,sentiment analysis,earnings calls,not_novel,novel
+G06,optical character recognition,historical newspapers,novel,not_novel
+G07,machine translation,patent claims,not_novel,not_novel
+G08,few shot learning,rare disease diagnosis,novel,not_novel

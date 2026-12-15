@@ -1,0 +1,9 @@
+gap_id,concept_a,concept_b,R1,R2,R3
+G01,large language model,clinical trial matching,novel,novel,not_novel
+G02,federated learning,wearable sensors,not_novel,not_novel,not_novel
+G03,reinforcement learning,insulin dosing,novel,novel,novel
+G04,speech recognition,dysarthric speech,not_novel,novel,not_novel
+G05,knowledge graph,adverse drug events,not_novel,not_novel,not_novel
+G06,diffusion model,mri reconstruction,novel,partly_novel,
+G07,causal inference,electronic health records,not_novel,novel,not_novel
+G08,vision transformer,retinal imaging,novel,novel,novel

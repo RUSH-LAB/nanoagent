@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm pitching a project on private federated learning for hospitals to my advisor next week, and I'd like to show that nothing in our group's reading list puts all three together yet. The list is attached, it's the whole group's so most of it is about other things. Could you give me the Venn regions for federated learning, differential privacy and healthcare?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "papers.csv": "use-cases/files/008/papers.csv"
+  }
+}

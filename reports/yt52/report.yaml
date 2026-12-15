@@ -1,0 +1,12 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+tasks: [gapmap-concept-normalize, gapmap-concept-clusters, gapmap-venn-regions, gapmap-benchmark-report, gapmap-rater-agreement]
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [openai/gpt-oss-120b, deepseek/deepseek-v4.1-flash-1017]
+# The harnesses of your runs: the reference harnesses for Task 0, then your own.
+harnesses: [claude, codex, hermes, pi, dsh, claude-format, claude-lsh]
+
+
+
+

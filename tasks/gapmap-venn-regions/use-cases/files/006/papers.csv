@@ -1,0 +1,15 @@
+Paper,Title,Tags
+1810.04805,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,language model; pretraining
+2002.08909,REALM: Retrieval-Augmented Language Model Pre-Training,language model; retrieval
+2004.04906,Dense Passage Retrieval for Open-Domain Question Answering,question answering; retrieval
+2005.11401,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,large language model; retrieval
+2005.14165,Language Models are Few-Shot Learners,large language model; language model
+2112.04426,Improving language models by retrieving from trillions of tokens,language model; llm; retrieval
+2201.11903,Chain-of-Thought Prompting Elicits Reasoning in Large Language Models,llms; reasoning
+2203.02155,Training language models to follow instructions with human feedback,llm; rlhf
+2208.03299,Atlas: Few-shot Learning with Retrieval Augmented Language Models,language model; retrieval
+2302.13971,LLaMA: Open and Efficient Foundation Language Models,large language model
+2305.14314,QLoRA: Efficient Finetuning of Quantized LLMs,fine tuning; llms
+2307.03172,Lost in the Middle: How Language Models Use Long Contexts,language model; llm
+2310.11511,"Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",llm; retrieval
+2312.10997,Retrieval-Augmented Generation for Large Language Models: A Survey,llms; retrieval; survey

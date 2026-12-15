@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrr}
+\toprule
+method & right skill picked & skills compared per query & no candidate (fallback) & ms per query \\
+\midrule
+MinHash LSH, 128 hashes, 64 bands of 2 & 63.1\% & 27.1 (12\%) & 112 & 1.88 \\
+MinHash LSH, 256 hashes, 128 bands of 2 (used) & 69.6\% & 19.4 (9\%) & 49 & 3.59 \\
+MinHash LSH, 512 hashes, 256 bands of 2 & 73.8\% & 19.6 (9\%) & 9 & 7.12 \\
+MinHash LSH, 256 hashes, 256 bands of 1 & 77.0\% & 71.5 (33\%) & 0 & 3.87 \\
+Exact Jaccard, all pairs & 77.0\% & 219 (100\%) & -- & 0.41 \\
+\bottomrule
+\end{tabular}

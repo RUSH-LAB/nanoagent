@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the full digital humanities gap sheet. R2 and R4 were our summer interns and only rated whatever they had time for, so for the reliability numbers in the paper we're reporting R1, R3 and R5 only. Labels are novel, partly_novel and not_novel. Can you give me Fleiss' kappa and the majority label for every gap?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "ratings.csv": "use-cases/files/010/ratings.csv"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Our screening software didn't capture keywords for this batch, so I pulled them out of the PDFs with a scraping tool and the result is pretty messy, sorry about that. Can you turn them into concepts with our usual synonym list, merging plurals, and save it as scraped_concepts.csv?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "scraped_keywords.csv": "use-cases/files/008/scraped_keywords.csv",
+    "synonyms.csv": "use-cases/files/008/synonyms.csv"
+  }
+}

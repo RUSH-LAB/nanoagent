@@ -1,0 +1,13 @@
+{
+  "prompt": "The Clinical NLP workshop went from tiny to pretty big over the last few years. Using the attached Anthology bibs and tagger output, what are the five concepts that grew the most between the 2019 and 2020 editions and the 2023 and 2024 ones?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "2020.clinicalnlp-1.bib": "use-cases/files/008/2020.clinicalnlp-1.bib",
+    "2022.clinicalnlp-1.bib": "use-cases/files/008/2022.clinicalnlp-1.bib",
+    "2023.clinicalnlp-1.bib": "use-cases/files/008/2023.clinicalnlp-1.bib",
+    "2024.clinicalnlp-1.bib": "use-cases/files/008/2024.clinicalnlp-1.bib",
+    "W16-42.bib": "use-cases/files/008/W16-42.bib",
+    "W19-19.bib": "use-cases/files/008/W19-19.bib",
+    "concepts.jsonl": "use-cases/files/008/concepts.jsonl"
+  }
+}

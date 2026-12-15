@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm writing the related work for a survey on the energy transition and have thirty concepts I'd like grouped by GapMap's similarity. They are battery degradation, blade fatigue, carbon capture, demand response, electric vehicle charging, energy poverty, geothermal heat pumps, grid scale storage, hydrogen electrolysis, inverter control, life cycle assessment, lithium ion batteries, load forecasting, microgrids, net metering, nuclear fusion, offshore wind, perovskite solar cells, photovoltaics, pumped hydro, rooftop solar, second life batteries, smart meters, solar irradiance forecasting, solid state electrolytes, state of charge estimation, time of use pricing, vehicle to grid, wake modeling and wind turbines. The pairs export is attached. I'd like to see the clusters at a cutoff of 78, since anything lower starts lumping storage and the grid together.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "similar_pairs.csv": "use-cases/files/009/similar_pairs.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "My reading list export for dialogue and generation papers is attached, SIGDIAL and INLG going back to 2016. Could you give me the top 8 TF-IDF terms for the dialogue systems papers from 2016 to 2019?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/007/reading_list.csv"
+  }
+}

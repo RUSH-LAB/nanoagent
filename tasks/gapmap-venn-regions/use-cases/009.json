@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm TAing the LLM seminar this term and want one figure for the first lecture showing how the syllabus spreads across reasoning, evaluation and alignment, as a three-circle Venn with the circles in that order. The course sheet is attached, it's about forty papers with our tags in the last column. Which papers fall in each of the seven regions?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "papers.csv": "use-cases/files/009/papers.csv"
+  }
+}

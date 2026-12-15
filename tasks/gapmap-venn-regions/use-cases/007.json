@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm giving a talk on multimodal models next week and the figure has three circles that read speech, vision and nlp from left to right, because that's the order the talk goes in. My tagged reading list is attached. Can you tell me which papers sit in each region of that diagram?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "papers.csv": "use-cases/files/007/papers.csv"
+  }
+}

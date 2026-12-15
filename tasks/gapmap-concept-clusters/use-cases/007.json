@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, could you cluster the concepts for our assessment and learning review? They're academic integrity, dashboards, feedback literacy, formative assessment, gamification, learning analytics, metacognition, motivation, peer assessment and self regulated learning. The pairs file is two GapMap runs pasted together, since we reran it after adding a couple of concepts, so some rows show up twice. We agreed on a cutoff of 70.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "similar_pairs.csv": "use-cases/files/007/similar_pairs.csv"
+  }
+}

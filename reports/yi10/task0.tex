@@ -1,0 +1,114 @@
+\needspace{0.3\textheight}
+\paragraph{concept-cooccurrence-query.}
+\begin{center}\small\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrcrrrr}\toprule
+ & & & & & & \multicolumn{3}{c}{Failed runs} & \\\cmidrule(lr){7-9}
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & No answer & Wrong & Error & Latency (s) \\\midrule
+gpt-oss-120b & claude & 33,790 & 47,227 & 1,163 & 0/30 & 30 & 0 & 0 & 11.1 \\
+gpt-oss-120b & codex & 19,675 & 24,023 & 1,278 & 1/10 & 9 & 0 & 0 & 15.1 \\
+gpt-oss-120b & hermes & 167,896 & 191,266 & 2,723 & 0/10 & 10 & 0 & 0 & 59.5 \\
+gpt-oss-120b & pi & 50,453 & 59,182 & 1,397 & 4/10 & 6 & 0 & 0 & 15.4 \\
+gpt-oss-120b & dsh & 30,805 & 35,845 & 1,324 & 5/10 & 4 & 1 & 0 & 62.9 \\
+gpt-oss-120b & claude-format & 95,484 & 112,049 & 1,933 & 22/30 & 1 & 7 & 0 & 16.3 \\
+gpt-oss-120b & claude-lsh & 78,849 & 100,609 & 1,741 & 25/30 & 0 & 5 & 0 & 15.1 \\
+deepseek-v4.1-flash-1017 & claude & 82,304 & 99,515 & 3,749 & 30/30 & 0 & 0 & 0 & 17.7 \\
+deepseek-v4.1-flash-1017 & codex & 40,358 & 45,808 & 2,920 & 9/10 & 1 & 0 & 0 & 17.9 \\
+deepseek-v4.1-flash-1017 & hermes & 51,264 & 62,961 & 1,543 & 10/10 & 0 & 0 & 0 & 21.1 \\
+deepseek-v4.1-flash-1017 & pi & 14,080 & 19,354 & 1,914 & 10/10 & 0 & 0 & 0 & 13.1 \\
+deepseek-v4.1-flash-1017 & dsh & 41,754 & 45,586 & 2,039 & 10/10 & 0 & 0 & 0 & 26.8 \\
+deepseek-v4.1-flash-1017 & claude-format & 78,694 & 93,731 & 3,577 & 29/30 & 0 & 1 & 0 & 14.4 \\
+deepseek-v4.1-flash-1017 & claude-lsh & 91,657 & 108,614 & 3,699 & 30/30 & 0 & 0 & 0 & 14.8 \\
+\bottomrule\end{tabular}}\end{center}
+\noindent Commonest wrong answers: 8$\times$, e.g.\ \emph{got \textquotesingle{}Pairs: 4\textquotesingle{}, expected \textquotesingle{}Pairs: 3\textquotesingle{}}; 6$\times$, e.g.\ \emph{got \textquotesingle{}large language models \& natural language inference: 9\textquotesingle{}, expected \textquotesingle{}evaluation metrics \& human evaluation: 9\textquotesingle{}}. Every failed run is listed in the appendix.
+
+\needspace{0.3\textheight}
+\paragraph{tfidf-keyword-extract.}
+\begin{center}\small\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrcrrrr}\toprule
+ & & & & & & \multicolumn{3}{c}{Failed runs} & \\\cmidrule(lr){7-9}
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & No answer & Wrong & Error & Latency (s) \\\midrule
+gpt-oss-120b & claude & 144,065 & 163,850 & 2,555 & 9/30 & 15 & 5 & 1 & 50.5 \\
+gpt-oss-120b & codex & 48,395 & 58,796 & 2,370 & 5/10 & 5 & 0 & 0 & 16.2 \\
+gpt-oss-120b & hermes & 602,750 & 664,334 & 6,972 & 0/10 & 10 & 0 & 0 & 71.3 \\
+gpt-oss-120b & pi & 98,819 & 121,380 & 1,918 & 7/10 & 0 & 3 & 0 & 17.2 \\
+gpt-oss-120b & dsh & 81,680 & 98,680 & 1,925 & 10/10 & 0 & 0 & 0 & 45.1 \\
+gpt-oss-120b & claude-format & 93,671 & 105,891 & 2,230 & 26/30 & 0 & 4 & 0 & 17.8 \\
+gpt-oss-120b & claude-lsh & 102,495 & 121,683 & 2,567 & 25/30 & 0 & 5 & 0 & 18.6 \\
+deepseek-v4.1-flash-1017 & claude & 74,236 & 90,606 & 4,013 & 30/30 & 0 & 0 & 0 & 17.6 \\
+deepseek-v4.1-flash-1017 & codex & 40,525 & 45,685 & 3,228 & 10/10 & 0 & 0 & 0 & 21.8 \\
+deepseek-v4.1-flash-1017 & hermes & 50,330 & 61,746 & 1,784 & 10/10 & 0 & 0 & 0 & 23.8 \\
+deepseek-v4.1-flash-1017 & pi & 14,835 & 19,658 & 2,284 & 10/10 & 0 & 0 & 0 & 15.9 \\
+deepseek-v4.1-flash-1017 & dsh & 60,339 & 65,542 & 3,505 & 10/10 & 0 & 0 & 0 & 40.9 \\
+deepseek-v4.1-flash-1017 & claude-format & 102,438 & 119,498 & 5,118 & 30/30 & 0 & 0 & 0 & 17.2 \\
+deepseek-v4.1-flash-1017 & claude-lsh & 105,988 & 123,578 & 4,780 & 30/30 & 0 & 0 & 0 & 16.6 \\
+\bottomrule\end{tabular}}\end{center}
+\noindent Commonest wrong answers: 17$\times$, e.g.\ \emph{the answer is [\textquotesingle{}Papers: 13\textquotesingle{}, \textquotesingle{}Terms: augmentation, specaugment, synthetic, back-translation, robustness, transformer, ...}. Every failed run is listed in the appendix.
+
+\needspace{0.3\textheight}
+\paragraph{concept-gap-detection.}
+\begin{center}\small\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrcrrrr}\toprule
+ & & & & & & \multicolumn{3}{c}{Failed runs} & \\\cmidrule(lr){7-9}
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & No answer & Wrong & Error & Latency (s) \\\midrule
+gpt-oss-120b & claude & 100,222 & 128,871 & 1,980 & 2/30 & 22 & 5 & 1 & 49.8 \\
+gpt-oss-120b & codex & 51,654 & 73,344 & 1,789 & 1/10 & 8 & 1 & 0 & 12.2 \\
+gpt-oss-120b & hermes & 329,915 & 581,621 & 6,326 & 0/10 & 6 & 1 & 3 & 71.7 \\
+gpt-oss-120b & pi & 117,254 & 146,006 & 1,897 & 4/10 & 3 & 2 & 1 & 13.3 \\
+gpt-oss-120b & dsh & 85,413 & 100,788 & 1,782 & 6/10 & 4 & 0 & 0 & 32.6 \\
+gpt-oss-120b & claude-format & 98,941 & 121,465 & 1,971 & 21/30 & 3 & 6 & 0 & 15.0 \\
+gpt-oss-120b & claude-lsh & 71,447 & 97,399 & 2,305 & 26/30 & 0 & 4 & 0 & 15.8 \\
+deepseek-v4.1-flash-1017 & claude & 106,893 & 124,295 & 6,058 & 30/30 & 0 & 0 & 0 & 27.3 \\
+deepseek-v4.1-flash-1017 & codex & 66,419 & 73,401 & 5,242 & 10/10 & 0 & 0 & 0 & 40.3 \\
+deepseek-v4.1-flash-1017 & hermes & 91,469 & 103,880 & 3,416 & 10/10 & 0 & 0 & 0 & 56.8 \\
+deepseek-v4.1-flash-1017 & pi & 111,539 & 120,713 & 5,519 & 10/10 & 0 & 0 & 0 & 57.8 \\
+deepseek-v4.1-flash-1017 & dsh & 67,520 & 72,405 & 3,818 & 10/10 & 0 & 0 & 0 & 74.2 \\
+deepseek-v4.1-flash-1017 & claude-format & 119,228 & 136,891 & 6,786 & 30/30 & 0 & 0 & 0 & 20.8 \\
+deepseek-v4.1-flash-1017 & claude-lsh & 121,707 & 139,392 & 5,962 & 30/30 & 0 & 0 & 0 & 19.4 \\
+\bottomrule\end{tabular}}\end{center}
+\noindent Commonest wrong answers: 16$\times$, e.g.\ \emph{the answer lists \textquotesingle{}none\textquotesingle{}, which is not a gap}; 3$\times$, e.g.\ \emph{the answer misses \textquotesingle{}multi-document summarization \textbar{} text summarization\textquotesingle{}}. Every failed run is listed in the appendix.
+
+\needspace{0.3\textheight}
+\paragraph{gap-backtest.}
+\begin{center}\small\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrcrrrr}\toprule
+ & & & & & & \multicolumn{3}{c}{Failed runs} & \\\cmidrule(lr){7-9}
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & No answer & Wrong & Error & Latency (s) \\\midrule
+gpt-oss-120b & claude & 220,807 & 267,402 & 2,475 & 5/30 & 17 & 5 & 3 & 93.3 \\
+gpt-oss-120b & codex & 91,035 & 110,364 & 2,331 & 5/10 & 5 & 0 & 0 & 14.6 \\
+gpt-oss-120b & hermes & 559,477 & 769,525 & 10,054 & 0/10 & 6 & 1 & 3 & 85.4 \\
+gpt-oss-120b & pi & 94,590 & 125,567 & 2,403 & 7/10 & 0 & 2 & 1 & 15.8 \\
+gpt-oss-120b & dsh & 79,803 & 99,822 & 2,093 & 6/10 & 1 & 3 & 0 & 25.9 \\
+gpt-oss-120b & claude-format & 136,458 & 163,868 & 2,369 & 11/30 & 4 & 14 & 1 & 21.9 \\
+gpt-oss-120b & claude-lsh & 158,052 & 198,007 & 2,629 & 20/30 & 0 & 10 & 0 & 20.4 \\
+deepseek-v4.1-flash-1017 & claude & 125,901 & 145,225 & 7,377 & 29/30 & 0 & 1 & 0 & 30.4 \\
+deepseek-v4.1-flash-1017 & codex & 132,314 & 144,675 & 9,858 & 10/10 & 0 & 0 & 0 & 68.8 \\
+deepseek-v4.1-flash-1017 & hermes & 111,398 & 126,426 & 4,273 & 9/10 & 0 & 1 & 0 & 53.8 \\
+deepseek-v4.1-flash-1017 & pi & 48,909 & 54,721 & 5,576 & 10/10 & 0 & 0 & 0 & 39.2 \\
+deepseek-v4.1-flash-1017 & dsh & 131,866 & 140,362 & 6,961 & 10/10 & 0 & 0 & 0 & 89.9 \\
+deepseek-v4.1-flash-1017 & claude-format & 146,406 & 164,659 & 7,646 & 29/30 & 0 & 1 & 0 & 24.1 \\
+deepseek-v4.1-flash-1017 & claude-lsh & 162,253 & 180,435 & 8,107 & 30/30 & 0 & 0 & 0 & 26.1 \\
+\bottomrule\end{tabular}}\end{center}
+\noindent Commonest wrong answers: 34$\times$, e.g.\ \emph{the first line is [\textquotesingle{}Gaps: 0\textquotesingle{}], not [\textquotesingle{}Gaps: 8\textquotesingle{}]}; 4$\times$, e.g.\ \emph{the answer lists \textquotesingle{}neural machine translation \textbar{} low-resource machine translation\textquotesingle{}, which did not emerge}. Every failed run is listed in the appendix.
+
+\needspace{0.3\textheight}
+\paragraph{concept-trend-shift.}
+\begin{center}\small\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrcrrrr}\toprule
+ & & & & & & \multicolumn{3}{c}{Failed runs} & \\\cmidrule(lr){7-9}
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & No answer & Wrong & Error & Latency (s) \\\midrule
+gpt-oss-120b & claude & 61,961 & 78,214 & 2,346 & 0/30 & 29 & 0 & 1 & 17.1 \\
+gpt-oss-120b & codex & 140,648 & 152,721 & 5,615 & 3/10 & 2 & 5 & 0 & 43.0 \\
+gpt-oss-120b & hermes & 672,072 & 705,146 & 11,105 & 0/10 & 10 & 0 & 0 & 137.0 \\
+gpt-oss-120b & pi & 150,766 & 168,598 & 4,420 & 4/10 & 1 & 5 & 0 & 29.9 \\
+gpt-oss-120b & dsh & 174,442 & 191,110 & 3,409 & 1/10 & 1 & 8 & 0 & 60.1 \\
+gpt-oss-120b & claude-format & 136,145 & 151,026 & 3,296 & 7/30 & 5 & 18 & 0 & 22.9 \\
+gpt-oss-120b & claude-lsh & 155,127 & 173,878 & 3,382 & 14/30 & 1 & 15 & 0 & 23.6 \\
+deepseek-v4.1-flash-1017 & claude & 127,633 & 146,459 & 7,259 & 30/30 & 0 & 0 & 0 & 38.9 \\
+deepseek-v4.1-flash-1017 & codex & 348,083 & 364,488 & 11,872 & 10/10 & 0 & 0 & 0 & 132.0 \\
+deepseek-v4.1-flash-1017 & hermes & 138,176 & 153,192 & 5,771 & 10/10 & 0 & 0 & 0 & 66.5 \\
+deepseek-v4.1-flash-1017 & pi & 271,488 & 289,409 & 9,220 & 9/10 & 0 & 0 & 1 & 162.1 \\
+deepseek-v4.1-flash-1017 & dsh & 210,061 & 224,253 & 7,238 & 10/10 & 0 & 0 & 0 & 84.7 \\
+deepseek-v4.1-flash-1017 & claude-format & 176,388 & 195,630 & 8,776 & 30/30 & 0 & 0 & 0 & 38.8 \\
+deepseek-v4.1-flash-1017 & claude-lsh & 191,479 & 211,215 & 8,699 & 29/30 & 0 & 1 & 0 & 40.2 \\
+\bottomrule\end{tabular}}\end{center}
+\noindent Commonest wrong answers: 34$\times$, e.g.\ \emph{the first line is [\textquotesingle{}Papers: 100, 73\textquotesingle{}], not [\textquotesingle{}Papers: 102, 73\textquotesingle{}]}; 16$\times$, e.g.\ \emph{line 2 is \textquotesingle{}none\textquotesingle{}, not \textquotesingle{}human evaluation: +6.48\textquotesingle{}}; 2$\times$, e.g.\ \emph{the answer has 3 lines, not 5}. Every failed run is listed in the appendix.

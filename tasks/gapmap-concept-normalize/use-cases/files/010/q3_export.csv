@@ -1,0 +1,31 @@
+study_id,year,author_keywords
+A1,2018,Ontologies; Knowledge Representation; Semantic Web
+A2,2019,Case Studies; Digital Libraries; Metadata
+A3,2020,Text Corpus; Corpus Annotation; Inter-Annotator Agreement
+A4,2021,Social Networks; Weak Ties; Information Diffusion
+A5,2022,Class Hierarchies; Ontology Alignment; Ontologies
+A6,2017,Citation Analysis; Bibliometrics; Research Policies
+A7,2023,Linked Data; SPARQL; Knowledge Graphs; Knowledge Graph; KG
+A8,2019,User Studies; Search Interfaces; Usability
+A9,2020,Thesauri; Controlled Vocabularies; Subject Headings
+A10,2021,Open Access; Publishing Policies; Funders
+A11,2018,Topic Models; Corpus Analysis; Digital Humanities
+A12,2022,Entity Linking; Wikidata; Ontologies; ontology
+A13,2016,Library Catalogs; MARC; Metadata Quality
+A14,2023,Cities; Urban Ontologies; Smart Cities
+A15,2020,Strong Ties; Co-authorship Networks; Collaboration
+A16,2019,Data Curation; Research Data; Repositories
+A17,2021,Classification Schemes; Classes; Faceted Classification
+A18,2022,Corpus; Corpora; Language Resources
+A19,2017,Replication Studies; Systematic Reviews; Evidence Synthesis
+A20,2024,Large Language Models; Ontologies; Ontology Learning; LLMs
+A21,2018,Discourse Analysis; Genre; Academic Writing
+A22,2020,Metadata; Metadata; Interoperability; Crosswalks
+A23,2021,Museum Collections; Cultural Heritage; LOD; Linked Open Data
+A24,2019,Policies; Data Sharing; Data Sharing Policies
+A25,2022,Sentiment Analysis; Social Media; Emojis
+A26,2023,Taxonomies; Taxonomy; Product Categories; E-Commerce
+A27,2016,Folksonomies; Social Tagging; Tags
+A28,2020,Information Retrieval; Search Logs; Relevance
+A29,2024,Knowledge Organization Systems; KOS; Ontologies
+A30,2021,Research Ethics; Informed Consent; Pilot Studies

@@ -1,0 +1,8 @@
+{
+  "prompt": "This quarter's export is a lot bigger than usual, about thirty studies, so I'd rather not clean it by hand. Our synonym list is attached, and plurals get merged as usual. Could you write the cleaned concepts to q3_concepts.csv?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "q3_export.csv": "use-cases/files/010/q3_export.csv",
+    "synonyms.csv": "use-cases/files/010/synonyms.csv"
+  }
+}

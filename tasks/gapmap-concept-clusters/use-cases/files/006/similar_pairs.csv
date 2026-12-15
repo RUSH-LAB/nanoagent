@@ -1,0 +1,16 @@
+concept_a,concept_b,similarity
+sea surface temperature,marine heatwaves,84
+marine heatwaves,coral bleaching,81
+coral bleaching,reef fish decline,77
+reef fish decline,small scale fisheries,73
+small scale fisheries,food security,79
+food security,household nutrition,82
+sea surface temperature,household nutrition,15
+sea surface temperature,coral bleaching,66
+coral bleaching,food security,38
+marine heatwaves,small scale fisheries,44
+ocean acidification,coral bleaching,68
+ocean acidification,sea surface temperature,61
+plastic pollution,microplastics,88
+microplastics,small scale fisheries,47
+plastic pollution,household nutrition,22

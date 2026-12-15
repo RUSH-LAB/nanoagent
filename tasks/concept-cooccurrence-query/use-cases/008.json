@@ -1,0 +1,8 @@
+{
+  "prompt": "which concepts keep turning up together at WMT? the tagged WMT papers and the taxonomy are in the folder, give me every pair with 40 or more papers",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "wmt_concepts.csv": "use-cases/files/008/wmt_concepts.csv",
+    "taxonomy.csv": "use-cases/files/008/taxonomy.csv"
+  }
+}

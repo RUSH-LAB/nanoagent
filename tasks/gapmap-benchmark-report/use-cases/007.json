@@ -1,0 +1,7 @@
+{
+  "prompt": "Results from this afternoon's sweep are attached, LSH against the naive baseline from tiny corpora up to 5000 papers. My labmate thinks LSH is a clear win everywhere, I'm not so sure. Can you summarize each corpus size and say where LSH actually wins? Two ok runs per method is plenty.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "results.csv": "use-cases/files/007/results.csv"
+  }
+}
