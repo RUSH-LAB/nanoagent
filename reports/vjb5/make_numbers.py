@@ -89,15 +89,48 @@ def right(result: dict) -> bool:
     return result["result"]["error"] is None and result["result"]["check"]["correct"]
 
 
-def why(result: dict) -> str:
-    return result["result"]["error"] if result["result"]["error"] is not None else result["result"]["check"]["reason"]
+KINDS = [  # every kind of failure, in the order the summary lists them
+    "No <answer> block in the final reply",
+    "Dollar signs or commas lost (often the shell eating $ amounts)",
+    "A value off by less than $1 (rounding)",
+    "A wrong value",
+    "Answer lines missing or extra",
+    "The benchmark lost track of a tool call (proxy bookkeeping)",
+    "Provider rate limit or provider error",
+    "The harness reported incomplete token usage",
+    "Another harness error",
+]
 
 
-def breakable(text: str, limit: int = 300) -> str:
-    """A failure's reason for the page: cut at limit characters, with a line break allowed every 20 characters of a
-    word, so ids and API errors stay within the margins."""
-    text = text if len(text) <= limit else text[:limit] + " ..."
-    return tex(re.sub(r"(\S{20})", "\\1\0", text)).replace("\0", "\\allowbreak{}")
+def number(text: str) -> float | None:
+    found = re.search(r"-?[\d,]*\.?\d+", text)
+    return float(found.group().replace(",", "")) if found and re.search(r"\d", found.group()) else None
+
+
+def kind(result: dict) -> str:
+    """The kind of a failed run, read from its error or its verifier's reason."""
+    error = result["result"]["error"]
+    if error is not None:
+        if "never reported" in error or "no clock for" in error:
+            return KINDS[5]
+        if "OpenRouter answered" in error:
+            return KINDS[6]
+        if "reported no usage" in error:
+            return KINDS[7]
+        return KINDS[8]
+    reason = result["result"]["check"]["reason"]
+    if "no <answer>" in reason:
+        return KINDS[0]
+    pair = re.search(r"line \d+ is '(.*)', expected '(.*)'", reason) or re.search(r"has '(.*)' where '(.*)' belongs", reason)
+    if pair is None:
+        return KINDS[4]
+    got, want = pair.groups()
+    if ("$" in want and "$" not in got) or got.replace("$", "").replace(",", "") == want.replace("$", "").replace(",", ""):
+        return KINDS[1]
+    a, b = number(got.split(":", 1)[-1]), number(want.split(":", 1)[-1])
+    if a is not None and b is not None and a != b and abs(a - b) < 1:
+        return KINDS[2]
+    return KINDS[3]
 
 
 def stats(results: list[dict]) -> dict[str, float]:
@@ -188,17 +221,15 @@ def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
 
 
 def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
-    """One table per task: a row per model and harness with the mean of each measurement over its runs and the runs right,
-    then every failed run with the verifier's reason or the harness's error."""
+    """One table per task: a row per model and harness with the mean of each measurement over its runs and the runs right;
+    then, per model, how many runs of each task failed in each kind of way, and on which harnesses."""
     parts = []
     for task in config.tasks:
-        rows, failures = [], []
+        rows = []
         for model in config.models:
             for harness in config.harnesses:
-                made = grouped[task, harness, model]
-                s = stats(made)
+                s = stats(grouped[task, harness, model])
                 rows.append(f"{tex(short(model))} & {tex(harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & {s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
-                failures += [f"{tex(short(model))}, {tex(harness)}, case {r['run']['case']}: {breakable(why(r))}" for r in made if not right(r)]
         parts += [
             f"\\paragraph{{{tex(task)}.}}",
             "\\begin{center}\\small",
@@ -206,9 +237,29 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
             *rows,
             "\\bottomrule\\end{tabular}\\end{center}",
-            "\\noindent Failures: " + ("; ".join(failures) if failures else "none") + ".\n",
         ]
-    return "\n".join(parts)
+    heads = " & ".join(f"\\rotatebox{{90}}{{{tex(task)}}}" for task in config.tasks)
+    left = "@{}>{\\raggedright\\arraybackslash}p"
+    parts += ["\\par\\medskip\\noindent\\begin{minipage}{\\linewidth}",
+              "\\textbf{Why runs failed.} Each failed run counted by kind and task, with the harnesses it happened on.",
+              "\\begin{center}\\small", f"\\begin{{tabular}}{{{left}{{5cm}}{'r' * len(config.tasks)}r>{{\\raggedright\\arraybackslash}}p{{4.6cm}}@{{}}}}\\toprule",
+              f"Kind of failure & {heads} & All & Harnesses (runs) \\\\"]
+    for model in config.models:
+        parts.append(f"\\midrule\\multicolumn{{{len(config.tasks) + 3}}}{{l}}{{\\textit{{{tex(short(model))}}}}} \\\\")
+        counts = {(k, task, harness): 0 for k in KINDS for task in config.tasks for harness in config.harnesses}
+        for task in config.tasks:
+            for harness in config.harnesses:
+                for r in grouped[task, harness, model]:
+                    if not right(r):
+                        counts[kind(r), task, harness] += 1
+        for k in KINDS:
+            per_task = [sum(counts[k, task, h] for h in config.harnesses) for task in config.tasks]
+            if sum(per_task):
+                per_harness = [f"{tex(h)} {n}" for h in config.harnesses if (n := sum(counts[k, task, h] for task in config.tasks))]
+                cells = " & ".join(str(n) if n else "--" for n in per_task)
+                parts.append(f"{tex(k)} & {cells} & {sum(per_task)} & {', '.join(per_harness)} \\\\")
+    parts += ["\\bottomrule\\end{tabular}\\end{center}", "\\end{minipage}"]
+    return "\n".join(parts) + "\n"
 
 
 def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> None:

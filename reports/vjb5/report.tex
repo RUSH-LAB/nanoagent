@@ -4,6 +4,7 @@
 % Every number in the text is a macro from numbers.tex: never type one by hand.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{hyperref}
@@ -35,7 +36,8 @@ first call. The sweep was
 \end{verbatim}}
 
 Each table below has one row per model and harness: the mean over its runs of cached, input (cached included) and output
-tokens and latency, and the runs right; below it, every failed run with the verifier's reason or the harness's error.
+tokens and latency, and the runs right. After the tables, one summary counts the failed runs of each task by kind of
+failure (read from the verifier's reason or the harness's error) and names the harnesses they happened on.
 The tables also hold the runs of my harness, dsh-pyrun, and the extra repeats of dsh made for the comparison
 (Sections 5--8), which is why those rows count more runs. A run the benchmark stopped before it recorded a result
 or that ended in an error (\n{Hermes\GO Errors} hermes and \n{Dsh\GO Errors} dsh attempts on gpt-oss-120b, mostly
@@ -192,7 +194,7 @@ per run and input tokens from \n{Dsh\DS CollegeSavingsInput} to \n{DshPyrun\DS C
 saving, because dsh often wrote, edited and reran its search script several times. Accuracy was
 \n{Dsh\DS CollegeSavingsRight} against \n{DshPyrun\DS CollegeSavingsRight} of \n{Dsh\DS CollegeSavingsRuns}: both lose
 case 003 to the ambiguity of Section~2, and dsh-pyrun also lost runs of cases 002 and 006 with a wrong monthly contribution and a
-leftover balance off by cents (the verifier's reasons in the Task 0 table list them).
+leftover balance off by cents (counted in the failure summary after the Task 0 tables).
 
 \textbf{mortgage-payoff.} \n{Dsh\DS MortgagePayoffTools} against \n{DshPyrun\DS MortgagePayoffTools} tool calls and
 \n{Dsh\DS MortgagePayoffInput} against \n{DshPyrun\DS MortgagePayoffInput} input tokens, with equal accuracy
