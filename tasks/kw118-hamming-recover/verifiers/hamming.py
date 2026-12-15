@@ -7,6 +7,8 @@ import re
 from itertools import product
 from pathlib import Path
 
+FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
+
 
 def expected(codewords):
     """The student's oracle.expected, unchanged but for returning its lists instead of the contract's ComputeOutput:

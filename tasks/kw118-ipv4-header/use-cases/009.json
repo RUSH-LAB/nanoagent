@@ -1,0 +1,7 @@
+{
+  "prompt": "We lowered the capture size on the tunnel interface for a storage test. Can you run an IPv4 header check on the first packet in this sample?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "sample.pcap": "use-cases/files/009/sample.pcap"
+  }
+}

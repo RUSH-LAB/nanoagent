@@ -1,0 +1,4 @@
+{
+  "prompt": "My tiny VM has one physical frame and four virtual pages of 32 bytes each. Pages 0, 2 and 3 are all mapped into that frame but only page 2 is writable. Page 1 is swapped out. What happens if I write to 69, read 5, write to 101, read 101, write to 5, read 69 and finally read 37?",
+  "verifier": "verifiers/verifier_008.py"
+}

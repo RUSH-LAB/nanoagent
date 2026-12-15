@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you check the addresses around the top of a 32-bit process for me? The simulator uses 4 KiB pages, 1048576 virtual pages and 1024 frames. The only mappings are the read-only first page in frame 1023 and the writable last page in frame 0. I've attached the accesses from the stack test, including the probes just past the end. I'd like the translation or fault for each.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "stack.trace": "use-cases/files/010/stack.trace"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "I copied a packet from the console over a flaky serial connection and the end looks odd. Can you check the IPv4 header from what I got? 4500001c5c9e40004011b69cc000020ac633641403e827100008000",
+  "verifier": "verifiers/verifier_006.py"
+}

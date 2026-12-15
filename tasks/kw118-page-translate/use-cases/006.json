@@ -1,0 +1,4 @@
+{
+  "prompt": "A student asked whether the small virtual address space in our paging exercise matters when there is plenty of RAM. There are three 64-byte virtual pages and eight physical frames. Page 0 is writable in frame 7, page 1 is absent and page 2 is read only in frame 6. Can you translate a read at minus one, a write at 0, reads at 63 and 64, a write at 127, a read at 128, a write at 191 and reads at 192 and 511?",
+  "verifier": "verifiers/verifier_006.py"
+}

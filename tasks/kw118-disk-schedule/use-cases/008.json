@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you show the SCAN, FCFS and SSTF schedules with distances for this disk queue? The arm is at 204 and going up on a 256-cylinder disk. My trace has requests for 255, 14, 208, 204, 249, 35, 255, 0, 182 and 201 in arrival order. I’m getting a different number of stops from the simulator.",
+  "verifier": "verifiers/verifier_008.py"
+}

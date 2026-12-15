@@ -1,0 +1,4 @@
+{
+  "prompt": "The idle pattern on our Hamming(7,4) link looks like a walking one on the scope. I read 0000000, 1000000, 0100000, 0010000, 0001000, 0000100, 0000010, 0000001 and 0000000. Can you decode that burst and locate any bit errors?",
+  "verifier": "verifiers/verifier_006.py"
+}

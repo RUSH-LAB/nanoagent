@@ -1,8 +1,9 @@
-"""Use case 005 of kw118-hamming-recover: flips at [6, 3, 0, 4, 5, 1, 7, 2, 0, 3]."""
+"""Each UART frame follows its timestamp."""
 
-from hamming import answer, check_answer
+from hamming import FILES, answer, check_answer
 
-WORDS = ['1010111', '0111010', '0010110', '1101110', '1110100', '1000000', '1111110', '0001010', '0010110', '0010000']
+frames = (FILES / "005/frames.txt").read_text(encoding="utf-8").splitlines()
+WORDS = [line.split()[1] for line in frames]
 EXPECTED = answer(WORDS)
 
 

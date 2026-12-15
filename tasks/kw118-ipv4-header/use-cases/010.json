@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you read the first IPv4 header from this short multicast trace and check its checksum? The receiver is reporting a lot of drops and I want to compare the fields with what it logged.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "multicast.pcap": "use-cases/files/010/multicast.pcap"
+  }
+}

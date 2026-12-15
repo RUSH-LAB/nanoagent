@@ -1,0 +1,4 @@
+{
+  "prompt": "Our scheduler logged several completions before the arm even moved. Can you work out the SSTF and FCFS paths and seek totals? This is a 128-cylinder drive, currently at 64, with 64, 72, 64, 56, 80, 64, 48, 56 and 72 queued in that order.",
+  "verifier": "verifiers/verifier_006.py"
+}

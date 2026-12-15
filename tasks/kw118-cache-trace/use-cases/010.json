@@ -1,0 +1,4 @@
+{
+  "prompt": "My lab partner drew the cache contents in most recently used order and I’m struggling to check the physical slots. Please walk through byte addresses 8, 16, 24, 32, 40, 16, 8, 32, 24, 16, 48, 32, 56 and 8 with a fully associative five-line LRU cache and 8-byte blocks.",
+  "verifier": "verifiers/verifier_010.py"
+}

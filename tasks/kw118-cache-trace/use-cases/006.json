@@ -1,0 +1,4 @@
+{
+  "prompt": "My byte reader crosses a line boundary twice. Can you trace the cache for reads at 30, 31, 32, 33, 31, 63, 64 and 32? It's direct mapped with eight sets and 32 bytes per line.",
+  "verifier": "verifiers/verifier_006.py"
+}

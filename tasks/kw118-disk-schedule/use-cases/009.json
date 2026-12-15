@@ -1,0 +1,4 @@
+{
+  "prompt": "SSTF keeps picking a different side from my hand calculation after the first seek. Starting at 41 on a disk of 100 cylinders, what path and total movement do you get for 47, 58, 40, 33, 26, 19, 54, 12, 5 and 61?",
+  "verifier": "verifiers/verifier_009.py"
+}

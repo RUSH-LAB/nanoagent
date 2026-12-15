@@ -1,0 +1,4 @@
+{
+  "prompt": "I suspect a stuck data line on a Hamming(7,4) receiver. These are successive reads across several different inputs: 0010000, 1111001, 0111010, 1010011, 1011100, 0110101, 1110110, 0011111, 1110000, 0011001, 1011010 and 0110011. What bit, if any, needs correcting in each, and what data do they carry?",
+  "verifier": "verifiers/verifier_010.py"
+}

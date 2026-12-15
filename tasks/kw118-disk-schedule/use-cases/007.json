@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm checking a SCAN example for a tutorial. The last two stops were 91 and then 38 on a drive with 160 cylinders. All that's waiting now is 110, 44, 120, 42, 77 and 109. Where does the head go from 38 and how far does it travel?",
+  "verifier": "verifiers/verifier_007.py"
+}

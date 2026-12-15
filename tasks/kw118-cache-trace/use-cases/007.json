@@ -1,0 +1,7 @@
+{
+  "prompt": "I’m trying to work out why my matrix transpose keeps throwing out rows I just read. I saved the load addresses from one tile. Could you replay the trace for a four-way LRU cache with four sets and 64-byte lines and show me the evictions and final layout?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "tile.loads": "use-cases/files/007/tile.loads"
+  }
+}

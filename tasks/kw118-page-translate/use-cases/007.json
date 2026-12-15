@@ -1,0 +1,8 @@
+{
+  "prompt": "I've attached a snapshot from my paging lab with the log from a buffer copy. There are 32 virtual pages, eight frames and 4 KiB pages. Could you translate that trace? I'm particularly interested in where the destination becomes read only.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "mappings.csv": "use-cases/files/007/mappings.csv",
+    "copy.trace": "use-cases/files/007/copy.trace"
+  }
+}

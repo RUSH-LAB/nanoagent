@@ -1,0 +1,7 @@
+{
+  "prompt": "The lab decoder thinks the first record in this dual stack capture is IPv4. Can you check the IPv4 header of that record for me?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "dual-stack.pcap": "use-cases/files/007/dual-stack.pcap"
+  }
+}

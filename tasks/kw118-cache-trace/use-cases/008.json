@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you check the FIFO replacement in my emulator? The data cache has two sets of three ways, with eight bytes per block. I read byte addresses 0, 8, 16, 24, 32, 40, 7, 15, 48, 56, 23, 31, 64, 72, 0 and 8. I'd like the full trace.",
+  "verifier": "verifiers/verifier_008.py"
+}

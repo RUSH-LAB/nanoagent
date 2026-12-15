@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm looking at a broken packet from our serializer. The hex dump reads 440000180efa000040110000c0000201c63364020035003500080000. What do you get when you decode its IPv4 header?",
+  "verifier": "verifiers/verifier_008.py"
+}

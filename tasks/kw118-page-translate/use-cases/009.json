@@ -1,0 +1,8 @@
+{
+  "prompt": "A routine keeps retrying the same store. I've got the page table from just before the retries and the memory log. Please translate the log using that snapshot. The machine has 256 bytes per page, 16 virtual pages and four physical frames.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "snapshot.csv": "use-cases/files/009/snapshot.csv",
+    "retry.trace": "use-cases/files/009/retry.trace"
+  }
+}

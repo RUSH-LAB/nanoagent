@@ -1,0 +1,7 @@
+{
+  "prompt": "My test board sent a counter ramp through the Hamming(7,4) encoder with the noise source disconnected. Mind decoding the attached readout to see whether any bits got flipped?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "counter.txt": "use-cases/files/009/counter.txt"
+  }
+}

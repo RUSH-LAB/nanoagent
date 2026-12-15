@@ -1,8 +1,11 @@
-"""Use case 003 of kw118-hamming-recover: flips at [7, 7, 1, 3, 0, 6, 2, 5]."""
+"""Received words in packet export order."""
 
-from hamming import answer, check_answer
+import csv
 
-WORDS = ['1011011', '1001101', '1000000', '1110110', '1001100', '0111110', '0111001', '0101110']
+from hamming import FILES, answer, check_answer
+
+with (FILES / "003/packets.csv").open(encoding="utf-8", newline="") as packets:
+    WORDS = [row["bits"] for row in csv.DictReader(packets)]
 EXPECTED = answer(WORDS)
 
 

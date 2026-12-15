@@ -1,0 +1,7 @@
+{
+  "prompt": "Here are the fetches around a backwards branch from my instruction set simulator. What happens in a direct mapped instruction cache with four sets and 16-byte lines on this stretch?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "fetch.trace": "use-cases/files/009/fetch.trace"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "The timestamps wrapped halfway through the attached overnight Hamming(7,4) capture. Could you recover the nibbles and mark any flips in recording order?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "overnight.log": "use-cases/files/008/overnight.log"
+  }
+}
