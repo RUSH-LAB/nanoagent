@@ -1,0 +1,4 @@
+1. Fire A, Xu S, Montgomery MK, Kostas SA, Driver SE, Mello CC, et al. Potent and specific genetic interference by double-stranded RNA in Caenorhabditis elegans. Nature. 1998;391(6669):806-11. doi:10.1038/35888
+2. Hanahan D, Weinberg RA. Hallmarks of cancer: the next generation. Cell. 2011;144(5):646-74. doi:10.1016/j.cell.2011.02.013
+3. Lander ES, Linton LM, Birren B, et al. Initial sequencing and analysis of the human genome. Nature. 2001;409(6822):860-921. doi:10.1038/35057062
+4. Alexandrov LB, Nik-Zainal S, Wedge DC, et al. Signatures of mutational processes in human cancer. Nature Genetics. 2014;500(7463):415-21. doi:10.1038/nature12477

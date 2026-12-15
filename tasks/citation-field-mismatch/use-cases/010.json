@@ -1,0 +1,10 @@
+{
+  "prompt": "I wrote the vaccine journal the long way on purpose. Check the attached references against PubMed before I change anything.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "references.txt": "use-cases/files/010/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

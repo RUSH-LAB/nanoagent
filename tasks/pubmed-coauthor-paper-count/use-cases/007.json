@@ -1,0 +1,7 @@
+{
+  "prompt": "How many authors does PubMed list for Sanger's 1975 Croonian Lecture, Nucleotide sequences in DNA?",
+  "verifier": "verifiers/verifier_007.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

@@ -1,0 +1,5 @@
+1. Bradford MM. A rapid and sensitive method for the quantitation of microgram quantities of protein utilizing the principle of protein-dye binding. Anal Biochem. 1976;72:248-54. doi:10.1016/0003-2697(76)90527-4
+2. Okafor CN, Bello T. Response rates in mobile phone health surveys. Journal of Applied Survey Methods. 2019;12(2):44-58.
+3. Lowry OH, Rosebrough NJ, Farr AL, Randall RJ. Protein measurement with the Folin phenol reagent. J Biol Chem. 1951;193(1):265-75.
+4. Okafor CN, Bello T. Response rates in mobile phone health surveys. Journal  of Applied Survey Methods. 2019;12(2):44-58.
+5. LeCun Y, Bengio Y, Hinton G. Deep learning. Nature. 2015;521(7553):436-44. doi:10.1038/nature14539

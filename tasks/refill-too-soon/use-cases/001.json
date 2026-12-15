@@ -1,0 +1,7 @@
+{
+  "prompt": "Before I send the monthly log to the pharmacist, can you mark which fills in the attached file were too soon?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "dispensing.csv": "use-cases/files/001/dispensing.csv"
+  }
+}

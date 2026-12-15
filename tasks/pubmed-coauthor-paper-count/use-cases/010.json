@@ -1,0 +1,7 @@
+{
+  "prompt": "What's PubMed's author count for the BNT162b2 vaccine trial, doi 10.1056/NEJMoa2034577?",
+  "verifier": "verifiers/verifier_010.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

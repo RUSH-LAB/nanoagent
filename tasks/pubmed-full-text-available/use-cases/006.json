@@ -1,0 +1,7 @@
+{
+  "prompt": "Which of these can I download as free full text in PubMed? PMID 99999999, PMID 1234567, and PMID 31995857. One of those numbers may be a typo.",
+  "verifier": "verifiers/verifier_006.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "The citation manager swapped two authors, and I am not sure the last item is even a real paper. Check the list against PubMed?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "references.txt": "use-cases/files/006/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

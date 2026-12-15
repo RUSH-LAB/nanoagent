@@ -1,0 +1,7 @@
+{
+  "prompt": "A resident wants the full text of two GeneReviews chapters and an old paper. Which does PubMed mark as free full text? PMID 29595935, PMID 1234567, and PMID 29927566.",
+  "verifier": "verifiers/verifier_010.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

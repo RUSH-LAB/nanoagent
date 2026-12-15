@@ -1,0 +1,10 @@
+{
+  "prompt": "I retyped this bibliography for a lab meeting and I do not trust my initials. Would you check it against PubMed?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "references.txt": "use-cases/files/002/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

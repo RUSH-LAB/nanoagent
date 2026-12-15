@@ -1,0 +1,10 @@
+{
+  "prompt": "I am sending this to my advisor tonight. Can you look over the references against PubMed first?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "references.txt": "use-cases/files/005/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "The lab manager pasted the attached reference list into the supplement and I don't trust the DOIs. Which entries can PubMed not match?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "references.txt": "use-cases/files/006/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

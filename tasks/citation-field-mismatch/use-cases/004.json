@@ -1,0 +1,10 @@
+{
+  "prompt": "Please check this bibliography against PubMed.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "references.txt": "use-cases/files/004/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "The statistics paragraph of my thesis bibliography is attached. Which references can't be tied to a single PubMed record?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "references.txt": "use-cases/files/009/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

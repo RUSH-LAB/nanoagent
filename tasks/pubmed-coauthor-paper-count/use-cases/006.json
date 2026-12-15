@@ -1,0 +1,7 @@
+{
+  "prompt": "For the methods section, how many authors does PubMed list on Bradford's protein-dye paper, doi 10.1016/0003-2697(76)90527-3?",
+  "verifier": "verifiers/verifier_006.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

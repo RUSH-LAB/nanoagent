@@ -1,0 +1,7 @@
+{
+  "prompt": "Please check this dispensing log for early refills.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "dispensing.csv": "use-cases/files/004/dispensing.csv"
+  }
+}

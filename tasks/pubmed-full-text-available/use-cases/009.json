@@ -1,0 +1,7 @@
+{
+  "prompt": "Which of these DOIs have free full text in PubMed? 10.1038/227680a0, 10.1126/science.1225829, and 10.1038/227680A0.",
+  "verifier": "verifiers/verifier_009.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "A student asked how many authors PubMed lists on the 1953 Nature letter that described the double helix. What's the number?",
+  "verifier": "verifiers/verifier_008.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

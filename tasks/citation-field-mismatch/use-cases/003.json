@@ -1,0 +1,10 @@
+{
+  "prompt": "I wrote one journal out in full and I may have shortened another. The references are in the folder. Can you check the list against PubMed?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "references.txt": "use-cases/files/003/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

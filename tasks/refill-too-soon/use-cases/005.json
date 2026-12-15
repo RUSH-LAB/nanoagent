@@ -1,0 +1,7 @@
+{
+  "prompt": "Alice and Bob both picked up blood pressure medicine the same week. Can you check the attached log?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "dispensing.csv": "use-cases/files/005/dispensing.csv"
+  }
+}

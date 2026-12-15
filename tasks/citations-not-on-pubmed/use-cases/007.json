@@ -1,0 +1,10 @@
+{
+  "prompt": "Three citations from a survey-methods paragraph I'm reviewing are attached. Which of them doesn't PubMed have a single record for?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "references.txt": "use-cases/files/007/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

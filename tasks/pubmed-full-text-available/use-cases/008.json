@@ -1,0 +1,7 @@
+{
+  "prompt": "For a reading group, which of these does PubMed mark as free full text? LeCun, Bengio and Hinton's 2015 Nature review Deep learning, and Esteva's 2017 Nature paper on dermatologist-level classification of skin cancer.",
+  "verifier": "verifiers/verifier_008.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

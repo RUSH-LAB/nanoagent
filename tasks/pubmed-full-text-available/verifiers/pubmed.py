@@ -1,6 +1,6 @@
-"""PubMed's answers to the E-utilities searches selection.select_papers makes for the five cases, saved on
-2026-12-06 from the live service by ~/Code/nanoagent-taskgen/pubmed-full-text-available/gen.py: each
-search term with its hit count and PMIDs. The agent queries PubMed itself; the verifier replays these."""
+"""PubMed's answers to the E-utilities searches selection.select_papers makes, saved from the live
+service: each search term with its hit count and PMIDs. Cases 001-005 were saved on 2026-12-06.
+Cases 006-010 were saved on 2026-12-09. The agent queries PubMed itself; the verifier replays these."""
 
 ESEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 ESUMMARY_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
@@ -36,6 +36,22 @@ SEARCHES = {
     '31995857[uid]': (1, ['31995857']),
     '32108495[uid]': (1, ['32108495']),
     '34491661[uid]': (1, ['34491661']),
+    '"10.1038/227680a0"[doi]': (1, ['5432063']),
+    '"10.1126/science.1225829"[doi]': (1, ['22745249']),
+    '1234567[uid]': (1, ['1234567']),
+    '13054692[uid]': (1, ['13054692']),
+    '26017442[uid]': (1, ['26017442']),
+    '28117445[uid]': (1, ['28117445']),
+    '29595935[uid]': (1, ['29595935']),
+    '29927566[uid]': (1, ['29927566']),
+    '5432063[uid]': (1, ['5432063']),
+    '9486653[uid]': (1, ['9486653']),
+    '99999999[uid]': (0, []),
+    '(1234567[uid] OR 31995857[uid]) AND free full text[sb]': (1, ['31995857']),
+    '(13054692[uid] OR 9486653[uid] OR 5432063[uid]) AND free full text[sb]': (0, []),
+    '(26017442[uid] OR 28117445[uid]) AND free full text[sb]': (1, ['28117445']),
+    '(29595935[uid] OR 1234567[uid] OR 29927566[uid]) AND free full text[sb]': (2, ['29595935', '29927566']),
+    '(5432063[uid] OR 22745249[uid]) AND free full text[sb]': (1, ['22745249']),
 }
 
 

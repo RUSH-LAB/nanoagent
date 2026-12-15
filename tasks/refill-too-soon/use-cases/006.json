@@ -1,0 +1,7 @@
+{
+  "prompt": "The pharmacy system dropped a days supply on one row and left the bottle count instead. Can you check this log?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "dispensing.csv": "use-cases/files/006/dispensing.csv"
+  }
+}
