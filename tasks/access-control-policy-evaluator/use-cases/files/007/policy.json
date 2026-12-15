@@ -1,0 +1,151 @@
+{
+  "users": [
+    "deploy",
+    "farah.nasser",
+    "jonas.meyer",
+    "lena.ortiz",
+    "wei.chen"
+  ],
+  "actions": [
+    "deploy",
+    "read",
+    "restart"
+  ],
+  "groups": [
+    {
+      "group_id": "deploy",
+      "member_users": [
+        "farah.nasser",
+        "wei.chen"
+      ]
+    },
+    {
+      "group_id": "engineering",
+      "member_users": [
+        "jonas.meyer"
+      ],
+      "member_groups": [
+        "deploy"
+      ]
+    },
+    {
+      "group_id": "everyone",
+      "member_users": [
+        "deploy",
+        "farah.nasser",
+        "jonas.meyer",
+        "wei.chen"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "prod",
+      "parent_id": null
+    },
+    {
+      "resource_id": "prod/api",
+      "parent_id": "prod"
+    },
+    {
+      "resource_id": "prod/web",
+      "parent_id": "prod"
+    },
+    {
+      "resource_id": "staging",
+      "parent_id": null
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "bot-deploy-prod",
+      "principal_type": "user",
+      "principal_id": "deploy",
+      "resource_id": "prod",
+      "actions": [
+        "deploy"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "bot-no-restart",
+      "principal_type": "user",
+      "principal_id": "deploy",
+      "resource_id": "prod",
+      "actions": [
+        "restart"
+      ],
+      "effect": "deny",
+      "propagate": true
+    },
+    {
+      "rule_id": "deployers-staging",
+      "principal_type": "group",
+      "principal_id": "deploy",
+      "resource_id": "staging",
+      "actions": [
+        "deploy",
+        "restart"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "deployers-prod",
+      "principal_type": "group",
+      "principal_id": "deploy",
+      "resource_id": "prod",
+      "actions": [
+        "deploy",
+        "restart"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "api-freeze",
+      "principal_type": "group",
+      "principal_id": "deploy",
+      "resource_id": "prod/api",
+      "actions": [
+        "deploy"
+      ],
+      "effect": "deny",
+      "propagate": false
+    },
+    {
+      "rule_id": "eng-read-prod",
+      "principal_type": "group",
+      "principal_id": "engineering",
+      "resource_id": "prod",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "everyone-read-staging",
+      "principal_type": "group",
+      "principal_id": "everyone",
+      "resource_id": "staging",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "lena-api-read",
+      "principal_type": "user",
+      "principal_id": "lena.ortiz",
+      "resource_id": "prod/api",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": false
+    }
+  ]
+}

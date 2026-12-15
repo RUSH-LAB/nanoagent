@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you pull a follow-up list from the music workshop scan? The scanner beeped twice on a couple of cases, so I'm sending the raw export.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "Catalog shelf list.csv": "use-cases/files/005/Catalog shelf list.csv",
+    "Shelf scan 01.csv": "use-cases/files/005/Shelf scan 01.csv"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "I finished scanning the community cookbook shelf before opening. Could you make me an exceptions sheet from the scan and the catalog list so I know whether I can sign off on it?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "Catalog shelf list.csv": "use-cases/files/001/Catalog shelf list.csv",
+    "Shelf scan 01.csv": "use-cases/files/001/Shelf scan 01.csv"
+  }
+}

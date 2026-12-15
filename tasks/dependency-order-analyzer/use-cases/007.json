@@ -1,0 +1,7 @@
+{
+  "prompt": "Our shop still runs on an ancient compose file from the Docker 1.x days, links and all. I'm about to start everything by hand on the new hosts, and since auth calls the api and the api calls auth, I'm worried we've got a circular dependency hiding in there. Do we? And if not, what order should I bring things up in?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "docker-compose.yml": "use-cases/files/007/docker-compose.yml"
+  }
+}

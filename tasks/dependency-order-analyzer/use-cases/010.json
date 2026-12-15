@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you work out the order our containers come up in from docker-compose.yml? I'm writing the onboarding doc for the new devs and want to list them in the order they actually start.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "docker-compose.yml": "use-cases/files/010/docker-compose.yml"
+  }
+}

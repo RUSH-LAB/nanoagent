@@ -9,6 +9,8 @@ The person gives a Docker Compose file. Every service under `services:` must be 
 
 ## Reading dependencies
 
+Resolve YAML aliases and merge keys before reading `depends_on`. If a service defines its own `depends_on`, that value replaces the inherited one in full.
+
 A service's dependencies are the services named under its `depends_on`, in either form Compose allows:
 
 - the short form, a list: `depends_on: [db, redis]`;
