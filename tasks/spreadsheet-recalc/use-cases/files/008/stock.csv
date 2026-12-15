@@ -1,0 +1,6 @@
+Item,On hand,Reorder at,Supplier,Flag,Check
+Bolts,140,100,Acme,"=IF(B2<C2,""order"",""ok"")","=D2=""ACME"""
+Washers,,50,acme,"=IF(B3<C3,""order"",""ok"")",=D3=D2
+Nuts,=B9,25,,"=IF(B4<C4,""order"",""ok"")","=D4="""""
+Rivets,none,40,=D8,"=IF(B5<C5,""order"",""ok"")","=D5="""""
+Summary,=COUNT(B2:B5),=SUM(C2:C5),,=B4=B3,=B5>1000000

@@ -1,0 +1,8 @@
+{
+  "prompt": "Deli counter here. We're going to start selling our tzatziki in small tubs, and the label printer wants the Nutrition Facts values typed in. Recipe and ingredient data attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "ingredients.csv": "use-cases/files/010/ingredients.csv",
+    "tzatziki.txt": "use-cases/files/010/tzatziki.txt"
+  }
+}

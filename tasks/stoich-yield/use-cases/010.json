@@ -1,0 +1,7 @@
+{
+  "prompt": "For the pigment workshop I run, I want to tell people how much Prussian blue a batch can give if nothing is lost on the filter. Our batch card is attached. What is the balanced equation, which ingredient limits the batch, and what is the most pigment we could get in grams?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "prussian_blue_batch.txt": "use-cases/files/010/prussian_blue_batch.txt"
+  }
+}

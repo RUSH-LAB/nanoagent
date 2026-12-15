@@ -1,0 +1,11 @@
+matchday,home,away,status,home_goals,away_goals,home_yellow,home_second_yellow,home_red,home_yellow_red,away_yellow,away_second_yellow,away_red,away_yellow_red
+1,Maple Grove,Birchwood High,played,2,0,1,0,0,0,2,0,0,0
+1,Cedar Heights,St Dunstan's,played,3,0,3,0,0,0,3,0,0,0
+2,Eastfield,Maple Grove,played,2,1,1,0,0,0,0,0,0,0
+2,Birchwood High,Cedar Heights,played,3,0,1,0,0,0,1,0,0,0
+3,St Dunstan's,Eastfield,played,1,3,1,0,0,0,3,1,0,0
+3,Maple Grove,Cedar Heights,played,1,2,1,0,0,0,2,0,0,0
+4,Birchwood High,St Dunstan's,played,2,2,2,1,0,0,2,1,0,0
+4,Cedar Heights,Eastfield,played,3,2,2,0,0,0,0,0,1,0
+5,Maple Grove,St Dunstan's,played,1,1,2,0,0,0,1,0,0,0
+5,Birchwood High,Eastfield,played,1,1,4,0,0,0,2,0,0,0

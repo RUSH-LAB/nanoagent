@@ -1,0 +1,7 @@
+{
+  "prompt": "One match in our under-12 pool was rained off and there is no date left to replay it, so the organisers have ruled that the table stands on the games that were played. They use FIFA's tiebreakers. The pool was seeded Thornfield, Mossley Vale, Ainsdale, Greenbank. The results sheet is attached, can you give me the final table?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "results.csv": "use-cases/files/010/results.csv"
+  }
+}

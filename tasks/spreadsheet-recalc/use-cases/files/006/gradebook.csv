@@ -1,0 +1,6 @@
+Student,Quiz 1,Quiz 2,Quiz 3,Total,Average,Passed
+Amira,8,9,,=B2+C2+D2,=AVERAGE(B2:D2),"=IF(F2>=7,""yes"",""no"")"
+Ben,6,absent,7,=B3+C3+D3,=AVERAGE(B3:D3),"=IF(F3>=7,""yes"",""no"")"
+Chloe,,,,=B4+C4+D4,=AVERAGE(B4:D4),"=IF(F4>=7,""yes"",""no"")"
+Dev,7,7,6,=SUM(B5:D5),=AVERAGE(B5:D5),"=IF(F5>=7,""yes"",""no"")"
+Class,=AVERAGE(B2:B5),=AVERAGE(C2:C5),=COUNT(D2:D5),,=AVERAGE(F2:F5),"=AND(F2>=7,F5>=7)"

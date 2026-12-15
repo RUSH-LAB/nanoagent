@@ -9,6 +9,8 @@ from pathlib import Path
 from formula import molar_mass, parse
 from solver import balance
 
+FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
+
 
 def answer(reactants, products, given, target):
     """`Coefficients: ...` in the equation's order, `Limiting: ...` (every tied reactant, in the equation's order) and
@@ -23,6 +25,20 @@ def answer(reactants, products, given, target):
     return [f"Coefficients: {', '.join(map(str, coefficients))}",
             f"Limiting: {', '.join(name for name in reactants if extents.get(name) == smallest)}",
             f"Yield: {float(grams):.2f} g"]
+
+
+def from_page(case, name, target):
+    """A case's answer from the page the person attached: the reaction is its line holding `->`, the formulas on each
+    side joined by ` + `, and a reactant's grams are on the line that starts with its formula, then a number and `g`."""
+    text = (FILES / case / name).read_text(encoding="utf-8").splitlines()
+    left, right = next(line for line in text if "->" in line).split("->")
+    reactants, products = ([formula.strip() for formula in side.split(" + ")] for side in (left, right))
+    given = {}
+    for line in text:
+        found = re.match(r"\s*(\S+)\s+(\d+(?:\.\d+)?)\s*g\b", line)
+        if found and found[1] in reactants:
+            given[found[1]] = found[2]
+    return answer(reactants, products, given, target)
 
 
 def answer_lines(run):

@@ -1,0 +1,7 @@
+matchday,home,away,status,home_goals,away_goals,home_yellow,home_second_yellow,home_red,home_yellow_red,away_yellow,away_second_yellow,away_red,away_yellow_red
+1,Thornfield,Mossley Vale,played,1,1,1,0,0,0,1,0,0,0
+1,Greenbank,Ainsdale,played,0,1,0,0,0,0,1,0,0,0
+2,Ainsdale,Thornfield,postponed,,,,,,,,,,
+2,Mossley Vale,Greenbank,played,0,0,3,1,0,0,3,0,0,0
+3,Thornfield,Greenbank,played,1,0,2,0,0,0,2,1,0,0
+3,Mossley Vale,Ainsdale,played,1,1,4,1,0,0,2,0,0,0

@@ -1,0 +1,7 @@
+{
+  "prompt": "I sell granola at the Saturday market and the organisers now want Nutrition Facts on every bag. One batch is 1 kg rolled oats, 400 g almonds, 250 g pumpkin seeds, 12 oz dried cranberries, 300 g maple syrup, 150 g coconut oil and 8 g salt, and I split a batch into 40 snack bags, one bag being a serving. The nutrient sheet I keep for everything in my pantry is attached.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "ingredients.csv": "use-cases/files/007/ingredients.csv"
+  }
+}

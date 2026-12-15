@@ -1,0 +1,7 @@
+matchday,home,away,status,home_goals,away_goals,home_yellow,home_second_yellow,home_red,home_yellow_red,away_yellow,away_second_yellow,away_red,away_yellow_red
+1,Silver Foxes,Old Boys United,played,1,2,1,0,0,0,3,1,1,0
+1,Slow Motion FC,Grey Wanderers,played,1,0,2,0,0,0,2,0,0,1
+2,Grey Wanderers,Silver Foxes,played,0,2,2,0,0,0,2,0,0,0
+2,Old Boys United,Slow Motion FC,played,1,2,0,0,0,0,2,0,0,0
+3,Silver Foxes,Slow Motion FC,played,2,1,0,0,0,0,2,0,0,0
+3,Old Boys United,Grey Wanderers,played,2,1,2,0,1,0,1,0,0,0

@@ -1,0 +1,8 @@
+{
+  "prompt": "My brother and I bottle a hot sauce for a couple of local shops, and one of them won't stock it any longer without a Nutrition Facts panel. A serving is tiny, a couple of teaspoons, and the recipe card says how many of those a batch makes. The card and the nutrient numbers for our ingredients are attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "ingredients.csv": "use-cases/files/008/ingredients.csv",
+    "hot_sauce.txt": "use-cases/files/008/hot_sauce.txt"
+  }
+}

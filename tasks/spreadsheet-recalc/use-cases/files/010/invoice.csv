@@ -1,0 +1,8 @@
+Item,Qty,Price,Line
+Cable,3,4.995,"=ROUND(B2*C2,2)"
+Adapter,2,12.475,"=ROUND(B3*C3,1.9)"
+Case,1,14.6,"=ROUND(B4*C4,-0.5)"
+Subtotal,=SUM(B2:D4),,=SUM(D2:D4)
+Discount,"=ROUND(D2:D4,2)",,"=IF(D5>50,D5*0.1)"
+Shipping,"=COUNT(D2:D4,""x"")","=IF(D5>100,0)",=D5-D6+C7
+Total,"=MIN(D2:D4,-1)","=IF(AND(B2>1,NOT(C7)),""bulk"",""single"")","=ROUND(D7,0)"

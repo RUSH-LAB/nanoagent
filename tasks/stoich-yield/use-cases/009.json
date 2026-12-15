@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you check my alum prep before I hand in the notebook? The page with the reaction and what I weighed out is attached. I need the balanced equation, the limiting reagent and the theoretical yield of the alum crystals.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "alum_notebook.txt": "use-cases/files/009/alum_notebook.txt"
+  }
+}

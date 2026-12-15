@@ -1,0 +1,4 @@
+{
+  "prompt": "Scoring by hand after our Thursday teaching game, and board 30 has me stuck because of the sacrifices. Six tables played it. At table 1 South was in six hearts and took twelve tricks. At table 2 West went to seven clubs, got doubled and took eight tricks. Table 3, North in six no-trump with twelve tricks. Table 4, South stopped in four hearts and made twelve tricks. Table 5, North in six hearts but only eleven tricks. Table 6, East in seven clubs doubled, nine tricks. What does N-S score at each table, and what are the matchpoints for both sides?",
+  "verifier": "verifiers/verifier_009.py"
+}

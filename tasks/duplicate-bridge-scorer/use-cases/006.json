@@ -1,0 +1,7 @@
+{
+  "prompt": "Board 7 on Tuesday was a strange one: two tables threw it in and one table ran out of time and never played it. I still have to put it on the recap sheet, so could you give me the N-S score and both sides' matchpoints for every table that did play it? The results export is attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "riverside-2026-10-06.csv": "use-cases/files/006/riverside-2026-10-06.csv"
+  }
+}

@@ -1,0 +1,13 @@
+matchday,home,away,status,home_goals,away_goals,home_yellow,home_second_yellow,home_red,home_yellow_red,away_yellow,away_second_yellow,away_red,away_yellow_red
+1,Ashby Villa,Brackley Dynamo,played,1,0,1,0,1,1,1,0,0,0
+1,Cotswold Rangers,Dunmore Athletic,played,0,1,0,0,0,0,3,0,0,0
+2,Dunmore Athletic,Ashby Villa,played,0,2,1,0,0,0,2,0,1,0
+2,Brackley Dynamo,Cotswold Rangers,played,1,1,1,0,0,0,1,0,0,0
+3,Ashby Villa,Cotswold Rangers,played,0,1,1,0,0,0,1,0,0,0
+3,Dunmore Athletic,Brackley Dynamo,played,2,0,4,0,0,0,2,0,0,0
+4,Brackley Dynamo,Ashby Villa,played,2,0,3,0,0,0,1,0,0,0
+4,Dunmore Athletic,Cotswold Rangers,played,0,0,0,0,0,0,2,0,0,0
+5,Ashby Villa,Dunmore Athletic,played,1,2,1,0,0,0,1,0,0,0
+5,Cotswold Rangers,Brackley Dynamo,played,0,3,1,0,1,0,0,1,0,0
+6,Cotswold Rangers,Ashby Villa,played,1,0,1,0,0,0,1,0,0,0
+6,Brackley Dynamo,Dunmore Athletic,played,1,0,1,0,1,0,1,0,0,0
