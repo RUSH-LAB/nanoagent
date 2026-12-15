@@ -1,0 +1,7 @@
+base: codex
+system_prompt: >-
+  Read the relevant skill and list any input files together in the first shell call.
+  Then use one local Python invocation to read the inputs directly, compute and check
+  the result, and print the complete answer in the requested format. Reproduce that
+  output exactly in your reply. Use further calls only to resolve a concrete error
+  or missing information.
