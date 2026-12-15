@@ -1,0 +1,96 @@
+% Section 8, Yuri's tasks: goes in place of "% YURI: the same paragraph for Yuri's tasks."
+% Needs \input{yi10/numbers.tex} in the preamble (every macro there starts with \Yuri, so none clashes with
+% yt52/numbers.tex). Numbers from yi10/make_numbers.py over the same outputs/ (yi10/report.yaml).
+\paragraph{Yuri's tasks, overall (gpt-oss-120b, three repeats of every case).}
+Unmodified Claude Code got \YuriClaudeGptOssOneTwoZeroBRight{} of \YuriClaudeGptOssOneTwoZeroBRuns{} runs right,
+\texttt{claude-format} \YuriClaudeFormatGptOssOneTwoZeroBRight{} and \texttt{claude-lsh}
+\YuriClaudeLshGptOssOneTwoZeroBRight{} (\YuriClaudeGptOssOneTwoZeroBAccuracy\%, \YuriClaudeFormatGptOssOneTwoZeroBAccuracy\%
+and \YuriClaudeLshGptOssOneTwoZeroBAccuracy\%). Per repeat (each case once, 50 runs) the three got
+\YuriClaudeGptOssOneTwoZeroBRepeatOneRight, \YuriClaudeGptOssOneTwoZeroBRepeatTwoRight{} and
+\YuriClaudeGptOssOneTwoZeroBRepeatThreeRight; \YuriClaudeFormatGptOssOneTwoZeroBRepeatOneRight,
+\YuriClaudeFormatGptOssOneTwoZeroBRepeatTwoRight{} and \YuriClaudeFormatGptOssOneTwoZeroBRepeatThreeRight; and
+\YuriClaudeLshGptOssOneTwoZeroBRepeatOneRight, \YuriClaudeLshGptOssOneTwoZeroBRepeatTwoRight{} and
+\YuriClaudeLshGptOssOneTwoZeroBRepeatThreeRight{} right, so every gap between harnesses is larger than the spread
+between repeats. The runs cost \$\YuriClaudeGptOssOneTwoZeroBCost, \$\YuriClaudeFormatGptOssOneTwoZeroBCost{} and
+\$\YuriClaudeLshGptOssOneTwoZeroBCost{} in all, or \$\YuriClaudeGptOssOneTwoZeroBCostPerRight,
+\$\YuriClaudeFormatGptOssOneTwoZeroBCostPerRight{} and \$\YuriClaudeLshGptOssOneTwoZeroBCostPerRight{} per right run.
+
+\textbf{What the difference between the two variants does and does not show.} A benchmark run installs only the
+task's own skill, so \texttt{find\_skill} can only return that skill, and \texttt{claude-format} reads the same
+\texttt{SKILL.md}. The gap between them on Yuri's tasks (\YuriClaudeLshGptOssOneTwoZeroBAccuracy\% against
+\YuriClaudeFormatGptOssOneTwoZeroBAccuracy\%) is therefore not an effect of retrieval; the live runs do not test
+retrieval at all, which is measured only offline (Table~\ref{tab:lsh}). It is an effect of how the skill reaches the
+model. The transcripts show it: \texttt{claude-lsh} read the skill through \texttt{find\_skill} in
+\YuriClaudeLshGptOssOneTwoZeroBFindSkillRuns{} of its \YuriClaudeLshGptOssOneTwoZeroBRuns{} runs (the built-in Skill
+tool in \YuriClaudeLshGptOssOneTwoZeroBSkillToolRuns, neither in \YuriClaudeLshGptOssOneTwoZeroBNoSkillRuns), where the
+skill comes back as the result of a dedicated tool call; \texttt{claude-format} read it with a shell command in
+\YuriClaudeFormatGptOssOneTwoZeroBCatSkillRuns{} runs and through the Skill tool in
+\YuriClaudeFormatGptOssOneTwoZeroBSkillToolRuns, and did not read it in \YuriClaudeFormatGptOssOneTwoZeroBNoSkillRuns.
+For comparison, unmodified Claude Code called the Skill tool in only \YuriClaudeGptOssOneTwoZeroBSkillToolRuns{} of
+its runs. Likewise the input tokens per run (\YuriClaudeLshGptOssOneTwoZeroBInput{} for \texttt{claude-lsh},
+\YuriClaudeFormatGptOssOneTwoZeroBInput{} for \texttt{claude-format}, \YuriClaudeGptOssOneTwoZeroBInput{} for Claude
+Code) differ by the course each run takes, not by how many skills were read: both variants read one.
+
+\textbf{The cost with DeepSeek.} With DeepSeek, which loads the skill on its own (Skill tool in
+\YuriClaudeDeepseekVFourOneFlashOneZeroOneSevenSkillToolRuns{} of \YuriClaudeDeepseekVFourOneFlashOneZeroOneSevenRuns{}
+Claude Code runs), the three are level on accuracy (\YuriClaudeDeepseekVFourOneFlashOneZeroOneSevenRight,
+\YuriClaudeFormatDeepseekVFourOneFlashOneZeroOneSevenRight{} and \YuriClaudeLshDeepseekVFourOneFlashOneZeroOneSevenRight{}
+of 150 right), but the variants are not free: mean input tokens per run rise from
+\YuriClaudeDeepseekVFourOneFlashOneZeroOneSevenInput{} (Claude Code) to
+\YuriClaudeFormatDeepseekVFourOneFlashOneZeroOneSevenInput{} (\texttt{claude-format}) and
+\YuriClaudeLshDeepseekVFourOneFlashOneZeroOneSevenInput{} (\texttt{claude-lsh}), and the cost from
+\$\YuriClaudeDeepseekVFourOneFlashOneZeroOneSevenCost{} to \$\YuriClaudeFormatDeepseekVFourOneFlashOneZeroOneSevenCost{}
+and \$\YuriClaudeLshDeepseekVFourOneFlashOneZeroOneSevenCost{} for the 150 runs. Mean latency per run was
+\YuriClaudeDeepseekVFourOneFlashOneZeroOneSevenSeconds, \YuriClaudeFormatDeepseekVFourOneFlashOneZeroOneSevenSeconds{}
+and \YuriClaudeLshDeepseekVFourOneFlashOneZeroOneSevenSeconds{} s. For a model that already loads skills, the extra
+instructions only add tokens.
+
+\paragraph{\texttt{concept-cooccurrence-query}.}
+Claude Code \YuriConceptCooccurrenceQueryClaudeGptOssOneTwoZeroBRight, \texttt{claude-format}
+\YuriConceptCooccurrenceQueryClaudeFormatGptOssOneTwoZeroBRight{} and \texttt{claude-lsh}
+\YuriConceptCooccurrenceQueryClaudeLshGptOssOneTwoZeroBRight{} of 30 right. Every Claude Code run failed the same way:
+no answer block, the model reported counts in prose. With the skill read, the misses are counting slips: a
+number of pairs off by one (\texttt{Pairs: 4} for 3 in case \texttt{005}, \texttt{Pairs: 10} for 9 in case
+\texttt{004}), or no pair found in a case that has 5 to 8. This task shows the hypothesis most cleanly: the whole gain
+comes from delivering an answer in the required form.
+
+\paragraph{\texttt{tfidf-keyword-extract}.}
+Claude Code \YuriTfidfKeywordExtractClaudeGptOssOneTwoZeroBRight, \texttt{claude-format}
+\YuriTfidfKeywordExtractClaudeFormatGptOssOneTwoZeroBRight{} and \texttt{claude-lsh}
+\YuriTfidfKeywordExtractClaudeLshGptOssOneTwoZeroBRight{} of 30 right, the highest baseline of the five, since some
+Claude Code runs answered in the right form without the skill. Their wrong answers show what the skill's rules are
+for, for example \texttt{Papers: 27} for 71 with terms like \texttt{dialog} (another tokenization) in case
+\texttt{007}. With the skill read, one miss falls into the trap the case was built for: \texttt{Papers: 52} for 81 in
+case \texttt{006}, exactly the count without the papers that have no abstract. The two variants
+are level here, so this task gives no sign of a difference in how the skill is delivered.
+
+\paragraph{\texttt{concept-gap-detection}.}
+Claude Code \YuriConceptGapDetectionClaudeGptOssOneTwoZeroBRight, \texttt{claude-format}
+\YuriConceptGapDetectionClaudeFormatGptOssOneTwoZeroBRight{} and \texttt{claude-lsh}
+\YuriConceptGapDetectionClaudeLshGptOssOneTwoZeroBRight{} of 30 right. Most misses with the skill read answer
+\texttt{none} where there are one to several gaps, or miss one gap
+(\texttt{multi-document summarization | text summarization}): the agent's own cosine or Jaccard test dropped pairs
+that the exact rule keeps. One Claude Code run listed \texttt{machine translation | neural machine translation}, the
+nested pair the skill excludes.
+
+\paragraph{\texttt{gap-backtest}.}
+Claude Code \YuriGapBacktestClaudeGptOssOneTwoZeroBRight, \texttt{claude-format}
+\YuriGapBacktestClaudeFormatGptOssOneTwoZeroBRight{} and \texttt{claude-lsh}
+\YuriGapBacktestClaudeLshGptOssOneTwoZeroBRight{} of 30 right, the second hardest task. The two
+steps (gaps up to the cutoff, then which closed) leave more room for slips: most wrong runs report \texttt{Gaps: 0}
+where there are 2 to 9, that is, no gap survived the agent's filter of the earlier period. Here \texttt{claude-format}
+also ended 4 runs without an answer block, against none for \texttt{claude-lsh}.
+
+\paragraph{\texttt{concept-trend-shift}.}
+Claude Code \YuriConceptTrendShiftClaudeGptOssOneTwoZeroBRight, \texttt{claude-format}
+\YuriConceptTrendShiftClaudeFormatGptOssOneTwoZeroBRight{} and \texttt{claude-lsh}
+\YuriConceptTrendShiftClaudeLshGptOssOneTwoZeroBRight{} of 30 right, the hardest task. Most wrong runs have the wrong
+paper totals on the first line, most of them too small: \texttt{Papers: 83, 108} for \texttt{113, 108} in case
+\texttt{005} is the earlier period's tagged papers only (the denominator rule broken), and smaller shortfalls such as
+\texttt{100, 73} for \texttt{102, 73} or \texttt{132, 38} for \texttt{162, 38} most likely come from entries lost while parsing
+the BibTeX files; one run counted every paper twice (\texttt{294, 326} for \texttt{147, 163}). Others put \texttt{none} or the wrong concept on the second line. The task separates the
+harnesses most because its answer needs both files (BibTeX for the totals, JSONL for the tags) handled exactly.
+
+\paragraph{Errors.} Six unmodified Claude Code runs ended in an error (three timed out after 900 s, three got HTTP
+429 or 504 from the provider) and one \texttt{claude-format} run got a 504; as the benchmark does, we count them as
+failures and did not re-run them.

@@ -1,0 +1,20 @@
+% Section 1, Yuri's tasks: goes right after Yin Min's list, in place of "% YURI: one item per task ...".
+Yuri's five tasks work on the ACL Anthology (repository pinned at commit \texttt{c7e7c44}) and the output of
+GapMap's concept tagger over it; every input file is real data, exported the way our pipeline exports it:
+\begin{itemize}\itemsep0pt
+\item \texttt{concept-cooccurrence-query}: count the papers each pair of concepts shares and list the pairs at or
+  above a threshold, counting a paper once even when the tagger lists a concept twice, and leaving out a topic paired
+  with its own subtopic in the taxonomy.
+\item \texttt{tfidf-keyword-extract}: rank the words most distinctive of one topic's papers in a reading list by
+  TF-IDF, with the lab's tokenization (NFKC, lowercase, a final plural \emph{s} stripped, stopwords) and document
+  frequencies over the whole list, papers without an abstract included.
+\item \texttt{concept-gap-detection}: find research gaps, pairs of well-covered concepts that are close in embedding
+  space (exact integer cosine) but share few papers (Jaccard), leaving out pairs whose names nest as whole words.
+\item \texttt{gap-backtest}: the same gaps found with only the papers up to a cutoff year, then which of them were
+  later studied together in at least a given number of papers.
+\item \texttt{concept-trend-shift} (skill \texttt{concept-share-shift}): which concepts grew or shrank most at a venue
+  between two periods, as a share of all the venue's papers. The papers come from the venue's Anthology BibTeX
+  files and the tags from a separate JSONL file, so the agent joins two formats over many files; front matter
+  (\texttt{@proceedings}) is not a paper even when tagged, the denominator includes untagged papers, periods are pooled,
+  and a concept needs a minimum number of papers.
+\end{itemize}

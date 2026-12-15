@@ -1,0 +1,65 @@
+% Section 2, Yuri's tasks: goes in place of "% YURI: the same checks for Yuri's tasks."
+\paragraph{Yuri's tasks.} Each task has one solver shared by its ten verifiers (\texttt{cooccur.py},
+\texttt{keywords.py}, \texttt{gaps.py} with \texttt{rule.py}, \texttt{backtest.py}, \texttt{trend.py}). A verifier
+names only its case's settings (threshold, years, $k$, \ldots); the solver reads the case's own input files and
+computes the expected answer, so no answer is typed by hand. Arithmetic is exact: cosine is compared as integer
+dot products squared against the threshold, Jaccard and shares as Python \texttt{Fraction}s, and a value is rounded
+only for display (half away from zero), never for ranking. Ties are broken by Python string order, which the skill
+states. The verifier then takes the last \texttt{<answer>} block of the final reply and compares it line by line,
+with a reason that names the first wrong line. Each skill was read against its solver so that following the skill
+exactly gives the solver's answer. The benchmark's checker (\texttt{./run.sh check}, \texttt{benchmark/check.py})
+accepts only cases \texttt{001}--\texttt{005}, so for all ten cases we ran the same checks through a short
+wrapper that imports \texttt{check.py} unchanged and sets its case list to \texttt{001}--\texttt{010}: layout, lint,
+the prompt's characters, the expected answer computed in under 30 seconds, a right answer accepted and a copy with
+one value changed rejected. All five tasks passed; the unchanged \texttt{./run.sh check} had also passed on the four kept
+tasks before cases \texttt{006}--\texttt{010} were added.
+
+Corner cases come from real data, not invented rows. For each case we added (\texttt{006}--\texttt{010} of the four
+existing tasks, and all ten of \texttt{concept-trend-shift}) we computed, besides the right answer, the answer of an
+agent that skips one rule, and kept the case only if the skipped rule changes the answer. Examples:
+the tagger lists a concept twice when it is in both title and abstract (\texttt{concept-cooccurrence-query});
+a taxonomy pair (machine translation and neural machine translation) that tops the counts; a reading list in
+which papers without an abstract still count in $N$ and in the topic's papers (\texttt{tfidf-keyword-extract},
+cases \texttt{006}--\texttt{009}); a minimum-papers threshold equal to a concept's count and a Jaccard limit of 0
+(\texttt{concept-gap-detection}); a cutoff year that belongs to the earlier period (\texttt{gap-backtest}).
+For \texttt{concept-trend-shift} the check is complete (Table~\ref{tab:trend-rules}): every one of its four rules
+changes the answer in at least nine of the ten cases. Counting front matter changes every case because it adds the
+volumes' \texttt{@proceedings} entries to the totals on the \texttt{Papers} line; beyond that, the tagger also tags a
+volume's front matter when its title names a concept, which happens in six of the ten cases and can move a concept's
+share as well.
+
+\begin{table}[ht]\centering\small
+\caption{\texttt{concept-trend-shift}: in how many of the ten cases an agent that breaks one rule gets a different
+answer.}
+\label{tab:trend-rules}
+\begin{tabular}{lc}\toprule
+Rule broken & Cases whose answer changes \\\midrule
+Counting front matter (\texttt{@proceedings}) as papers & 10/10 \\
+Dividing by tagged papers only, not all papers & 10/10 \\
+Averaging yearly shares instead of pooling the period & 9/10 \\
+Ignoring the minimum number of papers & 10/10 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Two problems were found and fixed in the data before the tasks were frozen, never in a verifier after a run.
+First, the Anthology has no abstracts for most 2016 workshops (and WMT 2017, AMTA 2018 and 2020), so the tagger,
+seeing titles only, tags far fewer of those papers (WMT: 38\% in 2016 against 83 to 90\% from 2018); a period
+containing those years would show concepts ``growing'' only because the data improved. Every period of
+\texttt{concept-trend-shift} therefore lies in years where every paper (at least 95\% for EAMT) has an abstract.
+Second, a pilot of every case on all five reference harnesses showed that every harness solved every case of the
+first version of \texttt{tfidf-keyword-extract}; its cases \texttt{006}--\texttt{010} were rebuilt from full
+reading-list exports that keep the papers without an abstract (the skill was not changed). It is still solved by
+every harness with DeepSeek, and so is \texttt{concept-gap-detection} in its final version, which we report rather
+than hide: these two separate harnesses only with the weaker model (Task 0 with gpt-oss-120b: from 0 to 10 of 10
+right, depending on the harness).
+Before freezing, each task's ten cases were piloted on Codex with DeepSeek: the mean number of tool calls per case
+was between 6.3 (\texttt{tfidf-keyword-extract}) and 14.9 (\texttt{concept-trend-shift}), above the limit of 2 for an
+easy task. No LLM was used to judge any answer.
+
+\textbf{How the tasks were made, and the prompts.} The skill of \texttt{concept-trend-shift}, the shared solvers'
+additions, every verifier of cases \texttt{006}--\texttt{010}, the case data (generated by deterministic scripts from
+the pinned Anthology) and the prompts were written by a coding agent, Claude Code with Claude Opus 5.5, working from
+Yuri's instructions; Yuri read and approved every task, prompt and expected answer, and two rounds of review of the
+prompts and rules were made with a chat model. No LLM is part of any verifier: an LLM only wrote code and text that a
+person then checked, and every expected answer is computed by code. The main instructions given to the agent are in
+the appendix (Prompts used to build Yuri's tasks).
