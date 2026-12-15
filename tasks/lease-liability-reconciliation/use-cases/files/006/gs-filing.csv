@@ -1,0 +1,27 @@
+the table below presents information about operating lease liabilities
+item,operating_lease_liabilities
+$_in_millions,
+as_of_december_2024,
+2025,$295
+2026,315
+2027,278
+2028,252
+2029,225
+2030_-_thereafter,"1,298"
+total_undiscounted_lease_payments,"2,663"
+imputed_interest,(601)
+total_operating_lease_liabilities,"$2,062"
+weighted_average_remaining_lease_term,12_years
+weighted_average_discount_rate,4.25%
+as_of_december_2023,
+2024,$325
+2025,325
+2026,288
+2027,256
+2028,231
+2029_-_thereafter,"1,462"
+total_undiscounted_lease_payments,"2,887"
+imputed_interest,(655)
+total_operating_lease_liabilities,"$2,232"
+weighted_average_remaining_lease_term,12_years
+weighted_average_discount_rate,4.13%

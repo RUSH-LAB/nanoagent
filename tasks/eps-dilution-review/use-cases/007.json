@@ -1,0 +1,7 @@
+{
+  "prompt": "Using the rounded 2024 earnings and diluted share inputs, estimate diluted EPS and subtract the published diluted EPS. Give the signed difference in dollars per share rounded only at the end.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "fedex-filing.csv": "use-cases/files/007/fedex-filing.csv"
+  }
+}

@@ -1,0 +1,5 @@
+source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
+0001830114-23-000017,Plover Instruments,FY2022,2023-02-28,original,67900,USD,thousand
+0001830114-24-000016,Plover Instruments,FY2023,2024-02-23,original,71800,USD,thousand
+0001830114-25-000011,Plover Instruments,FY2023,2025-02-26,amended,70900,USD,thousand
+0001830114-25-000014,Plover Instruments,FY2024,2025-02-28,original,80400,USD,thousand

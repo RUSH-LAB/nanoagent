@@ -1,0 +1,74 @@
+Rivian Automotive, Inc.
+FORM 10-K, fiscal year ended December 31, 2024
+
+CONSOLIDATED STATEMENTS OF OPERATIONS
+(in millions, except per share amounts)
+                                                                                    Year ended December 31
+                                                                          2024          2023          2022
+Total revenues (Note 4)                                                  4,970         4,434         1,658
+Total cost of revenues (Note 4)                                          6,170         6,464         4,781
+Gross profit                                                           (1,200)       (2,030)       (3,123)
+Operating expenses
+Research and development (Note 2)                                        1,613         1,995         1,944
+Selling, general, and administrative (Note 2)                            1,876         1,714         1,789
+Total operating expenses                                                 3,489         3,709         3,733
+Loss from operations                                                   (4,689)       (5,739)       (6,856)
+Interest income                                                            385           522           193
+Interest expense (Note 10)                                               (318)         (220)         (103)
+Loss on convertible notes, net (Note 10)                                 (112)             0             0
+Other income (expense), net                                                (7)             6            18
+Loss before income taxes                                               (4,741)       (5,431)       (6,748)
+Provision for income taxes                                                 (5)           (1)           (4)
+Net loss                                                               (4,746)       (5,432)       (6,752)
+Net Income (Loss) Attributable to Noncontrolling Interest                    1             0             0
+Net loss attributable to common stockholders                           (4,747)       (5,432)       (6,752)
+Net loss attributable to common stockholders, basic                    (4,747)       (5,432)       (6,752)
+Net loss attributable to common stockholders, diluted                  (4,747)       (5,432)       (6,752)
+Net loss per share attributable to Class A and Class B
+common stockholders, basic (in dollars per share)                       (4.69)        (5.74)        (7.40)
+Net loss per share attributable to Class A and Class B
+common stockholders, diluted (in dollars per share)                     (4.69)        (5.74)        (7.40)
+Weighted-average common shares outstanding, basic (in
+shares)                                                                  1,013           947           913
+Weighted-average common shares outstanding, diluted (in
+shares)                                                                  1,013           947           913
+
+CONSOLIDATED BALANCE SHEETS
+(in millions, except per share amounts)
+                                                                                 December 31
+                                                                          2024          2023
+Current assets:
+Cash and cash equivalents (Note 6)                                       5,294         7,857
+Short-term investments (Note 6)                                          2,406         1,511
+Accounts receivable, net (Note 2)                                          443           161
+Inventory (Note 7)                                                       2,248         2,620
+Other current assets                                                       192           164
+Total current assets                                                    10,583        12,313
+Property, plant, and equipment, net (Note 8)                             3,965         3,874
+Operating lease assets, net (Note 9)                                       416           356
+Other non-current assets                                                   446           235
+Total assets                                                            15,410        16,778
+Current liabilities:
+Accounts payable                                                           499           981
+Accrued liabilities (Note 11)                                              835         1,145
+Current portion of deferred revenues, lease liabilities, and
+other liabilities                                                          917           361
+Total current liabilities                                                2,251         2,487
+Long-term debt (Note 10)                                                 4,441         4,431
+Non-current lease liabilities (Note 9)                                     379           324
+Other non-current liabilities                                            1,777           395
+Total liabilities                                                        8,848         7,637
+Commitments and contingencies (Note 16)
+Stockholders' equity:
+Preferred stock, $0.001 par value; 10 shares authorized and
+0 shares issued and outstanding as of December 31, 2023 and
+2024                                                                         0             0
+Common stock, $0.001 par value; 3,508 and 3,508 shares
+authorized and 968 and 1,131 shares issued and outstanding
+as of December 31, 2023 and 2024, respectively (Note 15)                     1             1
+Additional paid-in capital                                              29,866        27,695
+Accumulated deficit                                                   (23,305)      (18,558)
+Accumulated other comprehensive income (loss)                              (4)             3
+Noncontrolling interest                                                      4             0
+Total stockholders' equity                                               6,562         9,141
+Total liabilities and stockholders' equity                              15,410        16,778

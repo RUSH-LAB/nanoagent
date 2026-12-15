@@ -1,0 +1,13 @@
+"the calculation of basic and diluted earnings per common share for the years ended may 31 was as follows (in millions, except per share amounts):"
+category,2024,2023,2022
+basic_earnings_per_common_share,,,
+net_earnings_allocable_to_common_shares_(1),"$4,325","$3,966","$3,819"
+weighted-average_common_shares,248,254,263
+basic_earnings_per_common_share,$17.41,$15.60,$14.54
+diluted_earnings_per_common_share:,,,
+net_earnings_allocable_to_common_shares_(1),"$4,325","$3,966","$3,819"
+weighted-average_common_shares,248,254,263
+dilutive_effect_of_share-based_awards,3,2,3
+weighted-average_diluted_shares,251,256,266
+diluted_earnings_per_common_share,$17.21,$15.48,$14.33
+anti-dilutive_options_excluded_from_diluted_earnings_per_common_share,5.8,7.4,4.0

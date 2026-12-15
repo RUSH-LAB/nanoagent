@@ -1,0 +1,7 @@
+{
+  "prompt": "For Apple\u2019s finance leases, what liability remains after interest is removed from undiscounted payments? Answer in millions.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "apple-filing.csv": "use-cases/files/001/apple-filing.csv"
+  }
+}

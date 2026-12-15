@@ -1,0 +1,7 @@
+{
+  "prompt": "For 2024 how far above revenue from customer contracts was total segment revenue in the disclosed units?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "boeing-filing.csv": "use-cases/files/009/boeing-filing.csv"
+  }
+}

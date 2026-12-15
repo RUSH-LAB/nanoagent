@@ -1,0 +1,7 @@
+{
+  "prompt": "Reconcile the movement in the diluted weighted share base from 2023 to 2024. How much of the signed change came from the RSU effect alone, in millions?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "meta-filing.csv": "use-cases/files/009/meta-filing.csv"
+  }
+}

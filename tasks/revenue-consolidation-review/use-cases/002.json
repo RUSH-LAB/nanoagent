@@ -1,0 +1,7 @@
+{
+  "prompt": "How much of 2024 Family of Apps revenue came from sources other than advertising? Reconcile the segment subtotal.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "meta-filing.csv": "use-cases/files/002/meta-filing.csv"
+  }
+}

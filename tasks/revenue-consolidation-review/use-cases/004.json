@@ -1,0 +1,7 @@
+{
+  "prompt": "How much did hedging change 2024 reported revenue relative to Services, Cloud and Other Bets combined? Give the signed adjustment.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "alphabet-filing.csv": "use-cases/files/004/alphabet-filing.csv"
+  }
+}

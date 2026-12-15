@@ -1,0 +1,7 @@
+{
+  "prompt": "Rebuild the combined current lease liability at year end from the operating and financing portions.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "meta-filing.csv": "use-cases/files/002/meta-filing.csv"
+  }
+}

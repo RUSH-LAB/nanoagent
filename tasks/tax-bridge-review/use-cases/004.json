@@ -1,0 +1,7 @@
+{
+  "prompt": "How many basis points did stock compensation and the research credit together shave off the 2024 rate? Give the reduction as positive.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "microsoft-filing.csv": "use-cases/files/004/microsoft-filing.csv"
+  }
+}

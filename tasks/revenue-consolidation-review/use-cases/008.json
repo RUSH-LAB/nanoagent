@@ -1,0 +1,7 @@
+{
+  "prompt": "How much did non-services net sales change from 2023 to 2024?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "apple-filing.csv": "use-cases/files/008/apple-filing.csv"
+  }
+}

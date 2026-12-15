@@ -1,0 +1,10 @@
+{
+  "prompt": "Do these pages give the operating income of Sealed Air's Food segment for FY2024? I need it for a segment margin check.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "sealed-air-10k-2025.txt": "use-cases/files/009/sealed-air-10k-2025.txt",
+    "sealed-air-10q-2025-q1.txt": "use-cases/files/009/sealed-air-10q-2025-q1.txt",
+    "sealed-air-10q-2025-q2.txt": "use-cases/files/009/sealed-air-10q-2025-q2.txt",
+    "sealed-air-10k-2024.txt": "use-cases/files/009/sealed-air-10k-2024.txt"
+  }
+}

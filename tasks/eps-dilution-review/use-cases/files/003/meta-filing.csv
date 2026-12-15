@@ -1,0 +1,12 @@
+"the numerators and denominators of the basic and diluted eps computations for our common stock are calculated as follows (in millions, except per share amounts)"
+item,2024,2023,2022
+basic_eps:_numerator_distributed_earnings,"$5,072",$—,$—
+basic_eps:_numerator_undistributed_earnings,"57,288","39,098","23,200"
+basic_eps:_numerator_net_income,"$62,360","$39,098","$23,200"
+basic_eps:_denominator_shares_used_in_computation_of_basic_eps(1),"2,534","2,574","2,687"
+basic_eps:_basic_eps,$24.61,$15.19,$8.63
+diluted_eps:_numerator_net_income_for_diluted_eps,"$62,360","$39,098","$23,200"
+diluted_eps:_denominator_shares_used_in_computation_of_basic_eps(1),"2,534","2,574","2,687"
+diluted_eps:_denominator_effect_of_dilutive_rsus,80,55,15
+diluted_eps:_denominator_shares_used_in_computation_of_diluted_eps,"2,614","2,629","2,702"
+diluted_eps:_diluted_eps,$23.86,$14.87,$8.59
