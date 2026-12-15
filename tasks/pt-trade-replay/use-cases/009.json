@@ -1,0 +1,7 @@
+{
+  "prompt": "The trading simulator exported some cancelled rows along with the orders. Run the ledger from $2,500 and give me the account summary using $98 for DIS and $73 for KO.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "trades.csv": "use-cases/files/009/trades.csv"
+  }
+}

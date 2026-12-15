@@ -1,0 +1,7 @@
+{
+  "prompt": "We rebalance every three sessions. Map out the rolling folds for this shortened quarter with a 24-session fit, 8-session validation and 3-session test. Our labels span one session and compliance wants a four-session embargo.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "q1_2025.csv": "use-cases/files/008/q1_2025.csv"
+  }
+}

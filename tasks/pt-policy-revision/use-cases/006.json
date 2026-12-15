@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm reconciling our September 2026 review with the summer archive. As of Sep 10 at 16:00 UTC, how do 35, 55, 70 and 90 compare against one another? We're currently at 65. Include costs, evidence and your pick.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "feedback.csv": "use-cases/files/006/feedback.csv"
+  }
+}

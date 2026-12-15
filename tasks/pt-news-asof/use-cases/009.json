@@ -1,0 +1,7 @@
+{
+  "prompt": "Replaying my retail watchlist from March 9 2026 at 16:00 UTC. Pull the four-hour feed for COST and TGT from this file.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "news_snapshot.csv": "use-cases/files/009/news_snapshot.csv"
+  }
+}

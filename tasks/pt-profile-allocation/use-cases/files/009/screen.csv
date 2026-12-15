@@ -1,0 +1,7 @@
+Ticker,Company,Sector,Score
+T,AT&T,Telecom,0
+SO,Southern Company,Utilities,-1.8
+WMT,Walmart,Staples,0.01
+HD,Home Depot,Discretionary,-0.02
+CAT,Caterpillar,Industrials,1.8
+DE,Deere,Industrials,0

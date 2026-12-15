@@ -1,0 +1,7 @@
+{
+  "prompt": "We used to run at 75. For the May 6 2026 review at noon UTC, would you choose 75, 45 or 101? Please show the loss sheet and which signals went into it.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "feedback.csv": "use-cases/files/007/feedback.csv"
+  }
+}
