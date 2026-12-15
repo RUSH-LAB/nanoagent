@@ -278,4 +278,4 @@ Mean tool calls and wall time per run:
 
 ## Outputs
 
-The run folders are not committed (`outputs/` is git-ignored): OUTPUTS_LINK
+The run folders are not committed (`outputs/` is git-ignored): https://github.com/Federico-Shih/nanoagent/releases/download/fs72-outputs-2026-12-15/fs72-claude-onepass-2026-12-15.tar.gz (600 runs, 209 MB)
