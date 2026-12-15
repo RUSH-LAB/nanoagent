@@ -1,0 +1,13 @@
+service,depends_on
+admin-ui,invoices-svc
+cart-svc,redis-cart
+checkout-api,cart-svc
+checkout-api,orders-svc
+invoices-svc,orders-db
+mobile-api,cart-svc
+mobile-api,wishlist-svc
+orders-svc,orders-db
+search-svc,search-db
+web-app,checkout-api
+web-app,search-svc
+wishlist-svc,redis-cart

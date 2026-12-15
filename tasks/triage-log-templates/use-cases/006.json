@@ -1,0 +1,7 @@
+{
+  "prompt": "The payments alarm fired just after 2pm UTC and the card processor's status page says everything is green. I've attached the payments service log from around then. Which error went up the most from the first half of the log to the second, and how many times does it appear in each half?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "payments.log": "use-cases/files/006/payments.log"
+  }
+}

@@ -1,0 +1,700 @@
+2026-04-06T10:02:45.524Z INFO gateway POST /api/cart/items 200 135ms
+2026-04-06T10:02:47.024Z INFO cart Cart 678a8e71-8772-4a86-bd2e-5ef5313d28df updated with 1 items
+2026-04-06T10:02:49.004Z INFO gateway POST /api/cart/items 201 140ms
+2026-04-06T10:02:50.417Z INFO gateway POST /api/cart/items 201 161ms
+2026-04-06T10:02:52.242Z INFO gateway POST /api/cart/items 200 20ms
+2026-04-06T10:02:52.426Z INFO billing Invoice 548395 issued for 797.04 USD
+2026-04-06T10:02:53.364Z INFO cart Cart cb869d1d-1af0-4c26-8bff-12683a640554 updated with 2 items
+2026-04-06T10:02:55.461Z INFO gateway POST /api/cart/items 200 113ms
+2026-04-06T10:02:57.420Z INFO billing Invoice 617745 issued for 888.91 USD
+2026-04-06T10:02:57.876Z INFO cart Cart 42766c89-8dbb-43dd-87f0-8870ccf5c271 updated with 5 items
+2026-04-06T10:02:58.231Z INFO cart Cart 14952d0b-59eb-41b4-ada7-11cd8d6850dc updated with 5 items
+2026-04-06T10:02:59.885Z INFO cart Cart 76c85c6e-4eb8-4b2d-9b59-9ad98136ed84 updated with 9 items
+2026-04-06T10:03:00.991Z INFO gateway POST /api/cart/items 200 51ms
+2026-04-06T10:03:01.432Z INFO billing Invoice 337638 issued for 455.39 USD
+2026-04-06T10:03:01.780Z WARN billing Tax provider latency 1370ms
+2026-04-06T10:03:03.706Z INFO cart Cart 43454a55-e6cf-4f10-8d74-4ebde392b2da updated with 7 items
+2026-04-06T10:03:04.324Z INFO billing Invoice 244604 issued for 722.96 USD
+2026-04-06T10:03:05.757Z ERROR checkout Payment session expired for cart b85afabe-af77-4491-ab02-5873d8cf0307
+2026-04-06T10:03:07.336Z INFO cart Cart 7cdd3fa7-6067-433f-bd27-bad2cb86053c updated with 8 items
+2026-04-06T10:03:09.581Z INFO gateway POST /api/cart/items 200 220ms
+2026-04-06T10:03:11.128Z INFO billing Invoice 498426 issued for 338.53 USD
+2026-04-06T10:03:12.538Z INFO gateway POST /api/cart/items 201 261ms
+2026-04-06T10:03:14.525Z WARN billing Tax provider latency 901ms
+2026-04-06T10:03:15.688Z INFO gateway POST /api/cart/items 200 155ms
+2026-04-06T10:03:16.146Z ERROR cart Price mismatch for SKU 92680 in cart 0cd8e514-93e8-49c6-aa7e-a0be88fa0505
+2026-04-06T10:03:16.860Z INFO gateway POST /api/cart/items 200 24ms
+2026-04-06T10:03:17.454Z INFO billing Invoice 737080 issued for 225.67 USD
+2026-04-06T10:03:19.626Z ERROR cart Price mismatch for SKU 68563 in cart 49e8de24-1654-4f53-b49e-3db54b4672c6
+2026-04-06T10:03:22.073Z INFO gateway POST /api/cart/items 201 175ms
+2026-04-06T10:03:24.217Z INFO gateway POST /api/cart/items 200 250ms
+2026-04-06T10:03:25.805Z ERROR cart Price mismatch for SKU 44328 in cart f89ce981-2e80-4353-a2df-5c7f4aef3610
+2026-04-06T10:03:27.603Z INFO billing Invoice 918540 issued for 309.03 USD
+2026-04-06T10:03:28.247Z INFO billing Invoice 118572 issued for 745.28 USD
+2026-04-06T10:03:30.069Z INFO gateway POST /api/cart/items 200 94ms
+2026-04-06T10:03:30.788Z ERROR billing Tax lookup failed for invoice 744140: provider returned 500
+2026-04-06T10:03:31.660Z ERROR cart Price mismatch for SKU 43865 in cart dd772923-e1d5-42a3-b2d2-d94c75cb1914
+2026-04-06T10:03:32.544Z INFO billing Invoice 712313 issued for 258.87 USD
+2026-04-06T10:03:34.254Z INFO billing Invoice 421209 issued for 423.78 USD
+2026-04-06T10:03:36.108Z ERROR cart Price mismatch for SKU 13811 in cart c7f3c4b2-007f-4bdd-9c28-2ee5285910c1
+2026-04-06T10:03:38.120Z INFO gateway POST /api/cart/items 200 89ms
+2026-04-06T10:03:39.725Z INFO cart Cart 6eabcc7e-1ed4-411e-b39b-bd21bfd36480 updated with 5 items
+2026-04-06T10:03:40.261Z INFO cart Cart a345f90e-48e2-418a-924b-210609676aa0 updated with 3 items
+2026-04-06T10:03:42.103Z ERROR cart Price mismatch for SKU 52747 in cart 0abf66d7-55cb-4e06-ab00-bb650ffeb8a9
+2026-04-06T10:03:44.301Z INFO gateway POST /api/cart/items 200 91ms
+2026-04-06T10:03:46.393Z INFO cart Cart bb748769-2139-4c16-9017-7e0fa2caddbc updated with 8 items
+2026-04-06T10:03:47.075Z INFO gateway POST /api/cart/items 201 260ms
+2026-04-06T10:03:49.343Z INFO cart Cart 44e9166c-632b-46f3-aaba-0a32bffa1a2c updated with 6 items
+2026-04-06T10:03:50.804Z INFO gateway POST /api/cart/items 201 195ms
+2026-04-06T10:03:51.018Z INFO cart Cart 644b007a-29e6-42eb-ba12-ccf1364cdd3e updated with 5 items
+2026-04-06T10:03:51.934Z ERROR checkout Payment session expired for cart 0a864efd-4c52-4f39-8f9c-9abb170ad582
+2026-04-06T10:03:52.757Z INFO billing Invoice 593025 issued for 272.74 USD
+2026-04-06T10:03:53.464Z INFO cart Cart 6dcc172a-71da-4156-9e64-19739f042a89 updated with 3 items
+2026-04-06T10:03:54.418Z INFO billing Invoice 688773 issued for 882.52 USD
+2026-04-06T10:03:55.856Z INFO cart Cart 4795ecfc-b9ad-4b2d-8aaf-09e74d9af152 updated with 9 items
+2026-04-06T10:03:56.826Z INFO gateway POST /api/cart/items 201 282ms
+2026-04-06T10:03:57.638Z INFO gateway POST /api/cart/items 201 60ms
+2026-04-06T10:03:58.639Z ERROR cart Price mismatch for SKU 21657 in cart 4479ef30-2060-4d69-9d83-f62c03607e1c
+2026-04-06T10:04:01.065Z INFO billing Invoice 799552 issued for 805.26 USD
+2026-04-06T10:04:01.358Z INFO cart Cart 2789a94c-f30b-4e2c-ab56-20f5f306c173 updated with 8 items
+2026-04-06T10:04:02.921Z INFO cart Cart 34b66805-682c-4b0e-8d6e-3bf091898ce1 updated with 1 items
+2026-04-06T10:04:04.704Z INFO cart Cart cde380e2-855d-4008-ab31-edb76f5df01d updated with 5 items
+2026-04-06T10:04:04.936Z ERROR checkout Payment session expired for cart ffa4c82f-f14e-49de-baca-08dc68775566
+2026-04-06T10:04:06.611Z INFO gateway POST /api/cart/items 201 154ms
+2026-04-06T10:04:07.083Z INFO billing Invoice 562620 issued for 130.05 USD
+2026-04-06T10:04:09.144Z INFO cart Cart 875e697a-f6d0-4fcd-bd3d-9304c5389698 updated with 3 items
+2026-04-06T10:04:10.595Z ERROR cart Price mismatch for SKU 38655 in cart 2079118d-b122-473e-9579-82a45516c409
+2026-04-06T10:04:11.285Z INFO cart Cart b14b20ea-40f4-4c53-b35b-18c05dc2b601 updated with 3 items
+2026-04-06T10:04:11.774Z ERROR cart Price mismatch for SKU 12320 in cart 77a1d32e-c87a-423d-9214-f85385ec83c1
+2026-04-06T10:04:12.231Z INFO billing Invoice 653857 issued for 855.79 USD
+2026-04-06T10:04:12.524Z INFO gateway POST /api/cart/items 201 42ms
+2026-04-06T10:04:13.295Z WARN billing Tax provider latency 2917ms
+2026-04-06T10:04:14.206Z INFO billing Invoice 758932 issued for 134.91 USD
+2026-04-06T10:04:15.916Z ERROR billing Tax lookup failed for invoice 761988: provider returned 500
+2026-04-06T10:04:18.360Z INFO billing Invoice 469667 issued for 805.16 USD
+2026-04-06T10:04:19.939Z INFO billing Invoice 484977 issued for 48.70 USD
+2026-04-06T10:04:21.465Z ERROR cart Price mismatch for SKU 18919 in cart 7dff5660-7bb6-444f-964a-f6e634440a2d
+2026-04-06T10:04:22.968Z INFO cart Cart c3512cbe-bfd4-49df-a939-ce8484d79aa6 updated with 3 items
+2026-04-06T10:04:25.513Z INFO gateway POST /api/cart/items 201 273ms
+2026-04-06T10:04:26.576Z INFO gateway POST /api/cart/items 201 21ms
+2026-04-06T10:04:29.159Z INFO gateway POST /api/cart/items 201 203ms
+2026-04-06T10:04:29.932Z WARN billing Tax provider latency 1368ms
+2026-04-06T10:04:32.185Z WARN billing Tax provider latency 3198ms
+2026-04-06T10:04:32.835Z INFO cart Cart f9a1f049-6dcd-4325-a5c2-e5cbbe011583 updated with 2 items
+2026-04-06T10:04:33.863Z ERROR checkout Payment session expired for cart 236d3a2f-2e23-44e4-ae5c-83680a1e2ede
+2026-04-06T10:04:35.608Z INFO gateway POST /api/cart/items 200 171ms
+2026-04-06T10:04:36.252Z INFO cart Cart 018e6bfc-fe09-4dfc-929a-0f569303c148 updated with 9 items
+2026-04-06T10:04:36.573Z INFO cart Cart 21f73d3a-e8c9-473c-be5c-a581cbba7c7e updated with 5 items
+2026-04-06T10:04:39.069Z INFO cart Cart f3e8a520-aa30-4e4d-8346-0d19caf45226 updated with 2 items
+2026-04-06T10:04:41.080Z INFO gateway POST /api/cart/items 200 232ms
+2026-04-06T10:04:42.506Z INFO gateway POST /api/cart/items 201 267ms
+2026-04-06T10:04:44.346Z INFO cart Cart 507a62a4-9f16-4437-b7bd-3ddcd3b2a5b4 updated with 6 items
+2026-04-06T10:04:44.765Z INFO cart Cart 79e84700-fccc-4231-8d7d-fff5d24b8129 updated with 3 items
+2026-04-06T10:04:46.375Z INFO billing Invoice 985183 issued for 417.52 USD
+2026-04-06T10:04:48.725Z INFO billing Invoice 245045 issued for 65.09 USD
+2026-04-06T10:04:50.671Z INFO gateway POST /api/cart/items 201 139ms
+2026-04-06T10:04:52.458Z INFO billing Invoice 648624 issued for 336.67 USD
+2026-04-06T10:04:53.361Z INFO gateway POST /api/cart/items 200 91ms
+2026-04-06T10:04:54.114Z INFO cart Cart 198c856c-89a1-466e-9126-90dff6f6c05e updated with 5 items
+2026-04-06T10:04:54.399Z INFO gateway POST /api/cart/items 201 54ms
+2026-04-06T10:04:56.651Z INFO gateway POST /api/cart/items 200 295ms
+2026-04-06T10:04:58.696Z INFO gateway POST /api/cart/items 200 207ms
+2026-04-06T10:04:59.053Z INFO cart Cart cc590c5c-c653-4d9a-887d-cb3fa33172e9 updated with 4 items
+2026-04-06T10:05:00.180Z WARN billing Tax provider latency 1796ms
+2026-04-06T10:05:02.430Z INFO cart Cart 5aba131b-4e24-4da6-b7e5-76c8d22a84d0 updated with 4 items
+2026-04-06T10:05:03.275Z INFO cart Cart 2cd5bb8b-596e-4af3-90b5-c25260800264 updated with 9 items
+2026-04-06T10:05:04.857Z ERROR billing Tax lookup failed for invoice 201276: provider returned 503
+2026-04-06T10:05:06.643Z INFO gateway POST /api/cart/items 200 47ms
+2026-04-06T10:05:08.484Z INFO gateway POST /api/cart/items 200 132ms
+2026-04-06T10:05:09.726Z INFO billing Invoice 926787 issued for 756.17 USD
+2026-04-06T10:05:11.298Z INFO gateway POST /api/cart/items 200 212ms
+2026-04-06T10:05:13.225Z INFO billing Invoice 185175 issued for 113.81 USD
+2026-04-06T10:05:14.417Z INFO cart Cart 641e24a5-a55b-4b96-89b0-3d8ce3735a34 updated with 8 items
+2026-04-06T10:05:15.535Z ERROR checkout Payment session expired for cart f2423f42-91e5-45f6-8871-409926c1d1c3
+2026-04-06T10:05:17.203Z INFO gateway POST /api/cart/items 200 22ms
+2026-04-06T10:05:18.620Z ERROR cart Price mismatch for SKU 45037 in cart 78b2c7b7-9156-43f5-a0a8-cfe304c407c4
+2026-04-06T10:05:20.725Z INFO cart Cart dd63c9d7-b4b0-476e-9c14-cf5e6121017e updated with 5 items
+2026-04-06T10:05:22.688Z INFO cart Cart 8640d22c-fff3-49dd-a5f2-d1e5e1f9d894 updated with 3 items
+2026-04-06T10:05:25.176Z INFO gateway POST /api/cart/items 201 26ms
+2026-04-06T10:05:26.382Z ERROR cart Price mismatch for SKU 30352 in cart 4e7a94d2-9395-47d8-a69b-30b53a7fcf9e
+2026-04-06T10:05:26.803Z INFO cart Cart dd0d67fa-d9ca-4507-a982-316bceda6f7b updated with 2 items
+2026-04-06T10:05:29.246Z ERROR cart Price mismatch for SKU 13264 in cart 82908431-7b5a-4a44-898c-05f17ebac277
+2026-04-06T10:05:30.957Z WARN billing Tax provider latency 1562ms
+2026-04-06T10:05:32.958Z INFO gateway POST /api/cart/items 201 129ms
+2026-04-06T10:05:35.263Z INFO gateway POST /api/cart/items 201 262ms
+2026-04-06T10:05:36.908Z WARN billing Tax provider latency 3660ms
+2026-04-06T10:05:39.039Z ERROR checkout Payment session expired for cart 0118a132-a9b1-46e8-a3db-bcc29ba4d6de
+2026-04-06T10:05:39.791Z WARN billing Tax provider latency 1959ms
+2026-04-06T10:05:41.163Z INFO gateway POST /api/cart/items 201 288ms
+2026-04-06T10:05:41.941Z INFO cart Cart af4bb0f8-d550-45df-9a0a-170db3b961ac updated with 5 items
+2026-04-06T10:05:43.280Z INFO cart Cart 18d3d49d-bd8c-45b1-88c6-b341bd95bdf8 updated with 4 items
+2026-04-06T10:05:44.257Z INFO billing Invoice 294477 issued for 322.52 USD
+2026-04-06T10:05:46.643Z INFO cart Cart b6473ef9-427f-4109-95a9-a5d9e38e1885 updated with 2 items
+2026-04-06T10:05:47.118Z ERROR cart Price mismatch for SKU 98107 in cart 670aabe8-7931-466a-9cb1-88dd2fa0a802
+2026-04-06T10:05:47.523Z INFO gateway POST /api/cart/items 200 220ms
+2026-04-06T10:05:48.079Z INFO cart Cart 3c453101-e73c-4876-9cc9-ed2596832155 updated with 2 items
+2026-04-06T10:05:49.247Z INFO billing Invoice 654744 issued for 430.20 USD
+2026-04-06T10:05:49.949Z INFO cart Cart 30b67fa1-c64f-4180-827a-9a5270e220bd updated with 5 items
+2026-04-06T10:05:50.217Z INFO cart Cart e9afc667-ce38-418b-87dc-3a2f5749e2a4 updated with 1 items
+2026-04-06T10:05:51.720Z INFO billing Invoice 873698 issued for 486.35 USD
+2026-04-06T10:05:54.142Z WARN billing Tax provider latency 3576ms
+2026-04-06T10:05:55.403Z INFO cart Cart 0be1f1e6-2f07-4e7c-9dbc-33a8f7dc7a4b updated with 1 items
+2026-04-06T10:05:57.847Z INFO billing Invoice 413069 issued for 198.90 USD
+2026-04-06T10:05:59.197Z ERROR cart Price mismatch for SKU 40281 in cart fb508244-b3cf-4260-92cf-ba15dffe0dfb
+2026-04-06T10:05:59.650Z INFO gateway POST /api/cart/items 200 178ms
+2026-04-06T10:06:00.430Z INFO gateway POST /api/cart/items 200 276ms
+2026-04-06T10:06:02.998Z INFO billing Invoice 783991 issued for 76.88 USD
+2026-04-06T10:06:04.741Z INFO cart Cart 3d01d90c-b631-47e9-b6ad-f42b29ce13e0 updated with 3 items
+2026-04-06T10:06:06.373Z ERROR cart Price mismatch for SKU 70437 in cart bf966597-16f7-4395-bff9-0f9557cde6e1
+2026-04-06T10:06:06.596Z INFO gateway POST /api/cart/items 201 55ms
+2026-04-06T10:06:08.407Z INFO cart Cart b039de5c-4aad-4634-8b20-3c95d5e0f599 updated with 2 items
+2026-04-06T10:06:10.224Z INFO billing Invoice 126012 issued for 897.78 USD
+2026-04-06T10:06:12.270Z INFO billing Invoice 683889 issued for 382.73 USD
+2026-04-06T10:06:13.695Z INFO gateway POST /api/cart/items 201 296ms
+2026-04-06T10:06:14.761Z INFO cart Cart 1a0cc163-b829-42ed-86fd-950fb001758e updated with 2 items
+2026-04-06T10:06:17.203Z INFO billing Invoice 333106 issued for 319.75 USD
+2026-04-06T10:06:18.107Z INFO gateway POST /api/cart/items 200 151ms
+2026-04-06T10:06:19.043Z INFO billing Invoice 783452 issued for 521.86 USD
+2026-04-06T10:06:20.949Z INFO gateway POST /api/cart/items 201 237ms
+2026-04-06T10:06:21.692Z ERROR cart Price mismatch for SKU 24399 in cart e7f92d00-2564-420d-bf3f-b0a01761d47d
+2026-04-06T10:06:23.910Z ERROR cart Price mismatch for SKU 85058 in cart c08494d7-f21f-4552-bacd-4c57242a2254
+2026-04-06T10:06:24.108Z ERROR billing Tax lookup failed for invoice 721322: provider returned 503
+2026-04-06T10:06:26.217Z INFO cart Cart 997f5ff7-0f2a-40f2-a37f-a35a42e86354 updated with 5 items
+2026-04-06T10:06:28.652Z ERROR cart Price mismatch for SKU 39249 in cart c7dedd63-9ccb-4d29-87f2-ffe46759853a
+2026-04-06T10:06:30.327Z INFO cart Cart 6a5495ba-883f-4dd7-bb0c-bbb254f9e8c0 updated with 7 items
+2026-04-06T10:06:31.882Z INFO billing Invoice 766951 issued for 284.96 USD
+2026-04-06T10:06:32.491Z INFO gateway POST /api/cart/items 200 40ms
+2026-04-06T10:06:33.516Z INFO cart Cart 2bc10e92-29db-4bc9-90a6-8e68a911e752 updated with 1 items
+2026-04-06T10:06:35.735Z INFO cart Cart b185b774-0541-41b8-8fb2-0742816ef937 updated with 3 items
+2026-04-06T10:06:36.874Z INFO billing Invoice 990221 issued for 545.25 USD
+2026-04-06T10:06:37.642Z ERROR cart Price mismatch for SKU 61988 in cart a83b2198-83f2-4f46-93c9-da9b653356f4
+2026-04-06T10:06:39.275Z INFO gateway POST /api/cart/items 200 179ms
+2026-04-06T10:06:41.671Z INFO billing Invoice 847504 issued for 88.69 USD
+2026-04-06T10:06:44.094Z ERROR billing Tax lookup failed for invoice 552371: provider returned 500
+2026-04-06T10:06:45.445Z INFO cart Cart eb94b987-6cd4-4df1-88fb-d18f4786e69d updated with 3 items
+2026-04-06T10:06:47.680Z INFO gateway POST /api/cart/items 201 178ms
+2026-04-06T10:06:49.726Z INFO gateway POST /api/cart/items 200 171ms
+2026-04-06T10:06:50.846Z INFO gateway POST /api/cart/items 201 62ms
+2026-04-06T10:06:52.956Z INFO billing Invoice 213451 issued for 792.31 USD
+2026-04-06T10:06:55.096Z INFO gateway POST /api/cart/items 200 29ms
+2026-04-06T10:06:56.865Z INFO cart Cart 1647f656-755f-42c2-bc4c-4398dbec858b updated with 9 items
+2026-04-06T10:06:57.067Z INFO billing Invoice 999720 issued for 224.79 USD
+2026-04-06T10:06:59.275Z WARN billing Tax provider latency 3359ms
+2026-04-06T10:06:59.564Z INFO billing Invoice 910754 issued for 229.11 USD
+2026-04-06T10:07:01.094Z INFO gateway POST /api/cart/items 200 203ms
+2026-04-06T10:07:02.153Z INFO billing Invoice 957185 issued for 857.94 USD
+2026-04-06T10:07:03.136Z INFO billing Invoice 425400 issued for 838.18 USD
+2026-04-06T10:07:04.653Z INFO billing Invoice 363926 issued for 625.56 USD
+2026-04-06T10:07:05.166Z INFO billing Invoice 488624 issued for 81.33 USD
+2026-04-06T10:07:06.986Z ERROR billing Tax lookup failed for invoice 290527: provider returned 502
+2026-04-06T10:07:07.715Z INFO billing Invoice 515436 issued for 224.23 USD
+2026-04-06T10:07:08.421Z INFO billing Invoice 887867 issued for 25.12 USD
+2026-04-06T10:07:10.907Z WARN billing Tax provider latency 3351ms
+2026-04-06T10:07:11.754Z INFO cart Cart ff20fb05-55fc-4874-86f7-985e53c151c9 updated with 1 items
+2026-04-06T10:07:12.339Z INFO cart Cart 410f06ee-7754-494d-be96-7f22c01401a7 updated with 3 items
+2026-04-06T10:07:14.814Z INFO gateway POST /api/cart/items 200 25ms
+2026-04-06T10:07:15.907Z INFO cart Cart 6ceb0fc3-583d-44dd-96ae-fcba43292d15 updated with 9 items
+2026-04-06T10:07:17.272Z INFO cart Cart 80b68e4b-b313-4b11-af65-eaa1e6b0d21c updated with 5 items
+2026-04-06T10:07:17.768Z INFO cart Cart 3c86d641-341c-4808-9fd5-deca16ad8f73 updated with 7 items
+2026-04-06T10:07:18.091Z INFO gateway POST /api/cart/items 201 143ms
+2026-04-06T10:07:19.793Z INFO billing Invoice 900160 issued for 6.08 USD
+2026-04-06T10:07:20.088Z INFO cart Cart 36c1bd78-6c6c-4ab2-bafa-c91c6437feec updated with 3 items
+2026-04-06T10:07:20.607Z INFO cart Cart 7f96108c-f496-4ed0-9d4c-58f0d498927b updated with 6 items
+2026-04-06T10:07:21.478Z INFO billing Invoice 887187 issued for 212.85 USD
+2026-04-06T10:07:21.726Z INFO gateway POST /api/cart/items 200 257ms
+2026-04-06T10:07:23.205Z INFO gateway POST /api/cart/items 200 173ms
+2026-04-06T10:07:23.698Z INFO billing Invoice 251646 issued for 568.12 USD
+2026-04-06T10:07:25.984Z INFO cart Cart 2ab370b3-fd39-4756-aa34-4b4b833a49cd updated with 1 items
+2026-04-06T10:07:27.747Z WARN billing Tax provider latency 3201ms
+2026-04-06T10:07:29.181Z INFO billing Invoice 362654 issued for 310.20 USD
+2026-04-06T10:07:30.730Z INFO billing Invoice 332000 issued for 803.15 USD
+2026-04-06T10:07:32.246Z INFO cart Cart 73af5075-8963-42cb-b4b6-c676159e94ac updated with 8 items
+2026-04-06T10:07:34.288Z INFO cart Cart 1871bde9-1482-4c04-9dfd-d704ab57b8bc updated with 6 items
+2026-04-06T10:07:35.733Z INFO gateway POST /api/cart/items 201 178ms
+2026-04-06T10:07:37.227Z ERROR cart Price mismatch for SKU 20562 in cart a5b18bbd-c47b-4750-9e97-4fffb5afd971
+2026-04-06T10:07:39.677Z INFO gateway POST /api/cart/items 201 178ms
+2026-04-06T10:07:41.856Z INFO billing Invoice 338386 issued for 293.95 USD
+2026-04-06T10:07:44.000Z ERROR billing Tax lookup failed for invoice 352014: provider returned 500
+2026-04-06T10:07:46.399Z INFO billing Invoice 348960 issued for 114.46 USD
+2026-04-06T10:07:48.764Z INFO cart Cart 35d72fbd-6683-4cdf-81b1-302285397d4f updated with 7 items
+2026-04-06T10:07:49.829Z INFO gateway POST /api/cart/items 200 36ms
+2026-04-06T10:07:51.984Z ERROR checkout Payment session expired for cart d7769d7b-fea1-4874-b561-ad5ff8a95c7e
+2026-04-06T10:07:54.557Z INFO gateway POST /api/cart/items 201 121ms
+2026-04-06T10:07:55.697Z INFO cart Cart 309578fc-8022-4009-8270-2184de7070ab updated with 4 items
+2026-04-06T10:07:56.792Z INFO billing Invoice 385896 issued for 393.57 USD
+2026-04-06T10:07:57.851Z INFO billing Invoice 957141 issued for 170.08 USD
+2026-04-06T10:08:00.044Z INFO gateway POST /api/cart/items 200 75ms
+2026-04-06T10:08:01.159Z ERROR cart Price mismatch for SKU 18688 in cart 5ebafff9-4c60-40e1-a174-5f09a3dbdb7f
+2026-04-06T10:08:02.211Z INFO billing Invoice 134626 issued for 696.41 USD
+2026-04-06T10:08:04.752Z INFO gateway POST /api/cart/items 200 157ms
+2026-04-06T10:08:06.932Z ERROR cart Price mismatch for SKU 48409 in cart 81a42ccb-49f2-4fc0-93e5-cc72d5906297
+2026-04-06T10:08:07.870Z INFO gateway POST /api/cart/items 200 66ms
+2026-04-06T10:08:10.387Z INFO billing Invoice 317774 issued for 873.62 USD
+2026-04-06T10:08:12.090Z INFO gateway POST /api/cart/items 201 235ms
+2026-04-06T10:08:12.560Z WARN billing Tax provider latency 3252ms
+2026-04-06T10:08:14.906Z INFO billing Invoice 697760 issued for 11.21 USD
+2026-04-06T10:08:17.182Z INFO billing Invoice 695756 issued for 123.30 USD
+2026-04-06T10:08:19.053Z INFO billing Invoice 660859 issued for 278.36 USD
+2026-04-06T10:08:21.273Z INFO billing Invoice 927183 issued for 132.95 USD
+2026-04-06T10:08:21.904Z INFO billing Invoice 813376 issued for 385.60 USD
+2026-04-06T10:08:22.694Z INFO gateway POST /api/cart/items 200 223ms
+2026-04-06T10:08:25.075Z INFO cart Cart 94a0ccdd-25f5-4dbc-af5b-650de6b268d8 updated with 2 items
+2026-04-06T10:08:25.400Z INFO billing Invoice 694940 issued for 56.06 USD
+2026-04-06T10:08:26.873Z INFO billing Invoice 826807 issued for 810.61 USD
+2026-04-06T10:08:28.116Z INFO gateway POST /api/cart/items 200 143ms
+2026-04-06T10:08:28.771Z INFO cart Cart 905cf278-4a70-4ab0-9894-d95b7509d611 updated with 6 items
+2026-04-06T10:08:30.907Z ERROR cart Price mismatch for SKU 71811 in cart 2e7cf103-23ec-4f9a-8e7f-884bfd81bd5f
+2026-04-06T10:08:33.225Z ERROR cart Price mismatch for SKU 95648 in cart c8af5c49-15f3-4ffd-a70a-50dc7180a30d
+2026-04-06T10:08:34.172Z INFO billing Invoice 258971 issued for 570.84 USD
+2026-04-06T10:08:36.086Z ERROR cart Price mismatch for SKU 47318 in cart b4a478e0-2208-495a-9066-5f9aa281d037
+2026-04-06T10:08:37.450Z ERROR checkout Payment session expired for cart 3ac06f5d-27ae-4623-bde4-5cbde43a0d59
+2026-04-06T10:08:39.242Z INFO billing Invoice 385167 issued for 523.92 USD
+2026-04-06T10:08:39.974Z INFO gateway POST /api/cart/items 200 187ms
+2026-04-06T10:08:41.798Z ERROR checkout Payment session expired for cart 811e9099-0ae0-43e5-b19d-e19c0abd7f84
+2026-04-06T10:08:44.317Z INFO gateway POST /api/cart/items 201 161ms
+2026-04-06T10:08:46.538Z WARN billing Tax provider latency 3012ms
+2026-04-06T10:08:47.803Z INFO gateway POST /api/cart/items 201 252ms
+2026-04-06T10:08:50.055Z INFO cart Cart 040f8f5d-6b95-4463-bc81-80aaaf7bd127 updated with 1 items
+2026-04-06T10:08:50.859Z ERROR checkout Payment session expired for cart 4d1942bd-b772-4bdf-a0d8-44be9977a97b
+2026-04-06T10:08:53.445Z INFO gateway POST /api/cart/items 200 212ms
+2026-04-06T10:08:53.610Z INFO gateway POST /api/cart/items 201 62ms
+2026-04-06T10:08:55.310Z WARN billing Tax provider latency 2487ms
+2026-04-06T10:08:57.618Z INFO cart Cart 1fd78504-ed2d-4bfe-ad0e-94afeddf1068 updated with 9 items
+2026-04-06T10:08:59.224Z INFO gateway POST /api/cart/items 200 281ms
+2026-04-06T10:09:00.533Z INFO cart Cart 00785803-d68f-4381-881f-744e1b127d26 updated with 6 items
+2026-04-06T10:09:02.805Z INFO gateway POST /api/cart/items 200 249ms
+2026-04-06T10:09:03.239Z INFO billing Invoice 537000 issued for 229.56 USD
+2026-04-06T10:09:04.160Z INFO gateway POST /api/cart/items 201 284ms
+2026-04-06T10:09:05.989Z ERROR checkout Payment session expired for cart 09a2ce51-028e-4e7e-a2a8-bf376892218c
+2026-04-06T10:09:06.536Z INFO cart Cart 5602b5a9-2d35-49c6-972e-da5772651c24 updated with 5 items
+2026-04-06T10:09:08.885Z INFO billing Invoice 351924 issued for 724.69 USD
+2026-04-06T10:09:11.412Z INFO billing Invoice 229407 issued for 302.94 USD
+2026-04-06T10:09:12.735Z INFO cart Cart 43bdbd3c-23fb-4a6e-a73d-7716a4ddcdd8 updated with 5 items
+2026-04-06T10:09:13.951Z INFO gateway POST /api/cart/items 201 265ms
+2026-04-06T10:09:14.172Z INFO billing Invoice 839554 issued for 9.19 USD
+2026-04-06T10:09:14.926Z INFO cart Cart 421bc6ff-8a42-478e-b95e-cacddbd0861a updated with 1 items
+2026-04-06T10:09:15.625Z ERROR cart Price mismatch for SKU 80513 in cart 74abde0e-d752-46b1-806c-a2d0056942fc
+2026-04-06T10:09:15.782Z INFO billing Invoice 491970 issued for 196.63 USD
+2026-04-06T10:09:17.471Z ERROR billing Tax lookup failed for invoice 230435: provider returned 500
+2026-04-06T10:09:17.963Z INFO cart Cart b12e3ffa-6025-4616-872f-194c1e9af33e updated with 2 items
+2026-04-06T10:09:19.946Z INFO billing Invoice 879895 issued for 269.55 USD
+2026-04-06T10:09:21.242Z ERROR checkout Payment session expired for cart c4579761-37d1-4657-a304-86ea7d9314ff
+2026-04-06T10:09:23.765Z ERROR cart Price mismatch for SKU 13348 in cart 2944b9d4-6116-42f8-9eb9-85efe3aacf3c
+2026-04-06T10:09:25.535Z INFO gateway POST /api/cart/items 201 156ms
+2026-04-06T10:09:25.765Z ERROR billing Tax lookup failed for invoice 400351: provider returned 502
+2026-04-06T10:09:26.763Z INFO gateway POST /api/cart/items 201 264ms
+2026-04-06T10:09:26.926Z WARN billing Tax provider latency 1438ms
+2026-04-06T10:09:28.546Z ERROR checkout Payment session expired for cart 941689a3-7e84-4abc-9d08-eb3b11a6a30d
+2026-04-06T10:09:29.743Z INFO billing Invoice 439238 issued for 472.08 USD
+2026-04-06T10:09:32.106Z INFO gateway POST /api/cart/items 201 88ms
+2026-04-06T10:09:34.684Z INFO gateway POST /api/cart/items 200 50ms
+2026-04-06T10:09:37.089Z ERROR checkout Payment session expired for cart dc828ed6-c0fd-4067-b670-dedf6911e3e9
+2026-04-06T10:09:37.356Z ERROR checkout Payment session expired for cart c634b092-8495-474f-a9fc-b51d10779cb8
+2026-04-06T10:09:37.971Z INFO billing Invoice 759820 issued for 471.97 USD
+2026-04-06T10:09:39.220Z INFO cart Cart d877bf35-a6eb-44e9-a494-5c387e0a9db6 updated with 8 items
+2026-04-06T10:09:40.144Z ERROR cart Price mismatch for SKU 50652 in cart 909c4792-fdd8-4cb3-8bd6-f5b08a63f951
+2026-04-06T10:09:41.537Z WARN billing Tax provider latency 3417ms
+2026-04-06T10:09:43.654Z ERROR cart Price mismatch for SKU 79066 in cart 25cf0f05-4f31-450e-a597-3efe654c2c79
+2026-04-06T10:09:44.903Z INFO billing Invoice 737403 issued for 677.96 USD
+2026-04-06T10:09:47.226Z INFO gateway POST /api/cart/items 201 150ms
+2026-04-06T10:09:49.613Z INFO gateway POST /api/cart/items 201 33ms
+2026-04-06T10:09:50.021Z ERROR checkout Payment session expired for cart 0bd683d5-d141-4753-830c-851322e2c67b
+2026-04-06T10:09:51.400Z INFO gateway POST /api/cart/items 200 166ms
+2026-04-06T10:09:52.042Z ERROR checkout Payment session expired for cart d512001d-4a5f-4aca-a344-c278d8377dcc
+2026-04-06T10:09:53.091Z ERROR checkout Payment session expired for cart 97506787-7047-444d-9708-512e6848f68b
+2026-04-06T10:09:53.711Z INFO billing Invoice 721282 issued for 173.52 USD
+2026-04-06T10:09:54.952Z INFO billing Invoice 592587 issued for 274.32 USD
+2026-04-06T10:09:55.574Z INFO cart Cart 9baba754-c829-4c0e-82ca-8c49ba44c757 updated with 5 items
+2026-04-06T10:09:57.213Z INFO cart Cart 2faf0e96-7d75-465b-8348-dbe378ee0b70 updated with 1 items
+2026-04-06T10:09:58.977Z INFO gateway POST /api/cart/items 200 200ms
+2026-04-06T10:10:00.602Z INFO cart Cart ea3ddb35-3e90-4941-a837-b37517a893c9 updated with 2 items
+2026-04-06T10:10:01.814Z INFO cart Cart 510a69d7-086d-43f6-a3a0-c54c2a46106f updated with 8 items
+2026-04-06T10:10:02.274Z INFO gateway POST /api/cart/items 201 160ms
+2026-04-06T10:10:03.581Z INFO gateway POST /api/cart/items 200 225ms
+2026-04-06T10:10:03.937Z INFO gateway POST /api/cart/items 200 157ms
+2026-04-06T10:10:04.148Z INFO cart Cart 9e270a22-e24d-4e00-a315-641e265f8913 updated with 3 items
+2026-04-06T10:10:06.091Z INFO cart Cart 0fe6666b-9009-4fd2-8fcb-cf907409e505 updated with 8 items
+2026-04-06T10:10:08.066Z INFO billing Invoice 174847 issued for 506.91 USD
+2026-04-06T10:10:08.417Z INFO billing Invoice 553061 issued for 496.58 USD
+2026-04-06T10:10:10.255Z INFO billing Invoice 749054 issued for 185.29 USD
+2026-04-06T10:10:10.551Z INFO cart Cart f69a07cf-ffd2-4742-9c05-be46e46ca9d3 updated with 2 items
+2026-04-06T10:10:10.760Z INFO cart Cart e83cb889-9228-4894-a419-bed55a891ff1 updated with 3 items
+2026-04-06T10:10:13.358Z INFO billing Invoice 692020 issued for 523.55 USD
+2026-04-06T10:10:14.660Z INFO cart Cart 6f43a2ac-9f82-4bdf-907f-6d0e1739f2d5 updated with 7 items
+2026-04-06T10:10:16.590Z INFO gateway POST /api/cart/items 201 273ms
+2026-04-06T10:10:18.068Z INFO billing Invoice 847923 issued for 878.09 USD
+2026-04-06T10:10:18.499Z ERROR checkout Payment session expired for cart 4d2cc24b-3a14-45c4-a803-6e746e2354c6
+2026-04-06T10:10:20.933Z INFO gateway POST /api/cart/items 201 64ms
+2026-04-06T10:10:21.788Z INFO billing Invoice 554869 issued for 205.42 USD
+2026-04-06T10:10:22.925Z INFO gateway POST /api/cart/items 200 186ms
+2026-04-06T10:10:24.581Z ERROR billing Tax lookup failed for invoice 356927: provider returned 503
+2026-04-06T10:10:26.196Z INFO billing Invoice 738931 issued for 196.85 USD
+2026-04-06T10:10:28.662Z INFO cart Cart 75cb4cfa-3d49-4a6c-9ed9-fc5c27eeb235 updated with 1 items
+2026-04-06T10:10:28.961Z ERROR checkout Payment session expired for cart 90106179-5ccf-40e1-b1cf-a4747e028d58
+2026-04-06T10:10:31.039Z INFO cart Cart f32d5670-6d8d-4937-ae69-31177b588c4b updated with 5 items
+2026-04-06T10:10:32.743Z INFO gateway POST /api/cart/items 200 22ms
+2026-04-06T10:10:33.758Z INFO gateway POST /api/cart/items 200 269ms
+2026-04-06T10:10:34.387Z INFO cart Cart abebf3d2-92b8-4987-b4be-924027162588 updated with 4 items
+2026-04-06T10:10:34.599Z INFO billing Invoice 476834 issued for 792.49 USD
+2026-04-06T10:10:35.715Z INFO cart Cart 92cdf6e3-1409-4b82-8947-f5045b613212 updated with 2 items
+2026-04-06T10:10:36.195Z INFO cart Cart 8a28673b-59cc-4a4d-8e45-7aa0dbec3140 updated with 3 items
+2026-04-06T10:10:37.951Z INFO billing Invoice 832397 issued for 662.17 USD
+2026-04-06T10:10:39.505Z INFO cart Cart 774c761b-04eb-44ff-8ef8-68dda937a93c updated with 3 items
+2026-04-06T10:10:40.336Z INFO cart Cart a87bcd08-8895-4a32-8680-9d2dd1c2977d updated with 9 items
+2026-04-06T10:10:42.251Z INFO gateway POST /api/cart/items 200 195ms
+2026-04-06T10:10:43.645Z INFO gateway POST /api/cart/items 201 136ms
+2026-04-06T10:10:45.991Z INFO cart Cart a4e132f7-318b-495e-94bc-c6688b6a0cc9 updated with 3 items
+2026-04-06T10:10:47.615Z INFO cart Cart 523457d0-3834-4fe5-9505-a23e8d55d012 updated with 5 items
+2026-04-06T10:10:47.860Z INFO billing Invoice 871446 issued for 581.51 USD
+2026-04-06T10:10:48.390Z INFO billing Invoice 943637 issued for 578.96 USD
+2026-04-06T10:10:49.949Z INFO billing Invoice 495459 issued for 502.10 USD
+2026-04-06T10:10:50.619Z ERROR checkout Payment session expired for cart ba3bb113-79bd-4237-bac3-d77dabd04765
+2026-04-06T10:10:52.967Z INFO gateway POST /api/cart/items 200 99ms
+2026-04-06T10:10:54.160Z INFO billing Invoice 663272 issued for 760.02 USD
+2026-04-06T10:10:54.461Z WARN billing Tax provider latency 3519ms
+2026-04-06T10:10:54.625Z ERROR cart Price mismatch for SKU 46581 in cart 3509c299-4520-4284-8fe8-ca65cb66c4e5
+2026-04-06T10:10:55.756Z ERROR cart Price mismatch for SKU 94879 in cart 120100ea-f2ce-491b-97e9-e08ef4ec5e94
+2026-04-06T10:10:57.917Z ERROR cart Price mismatch for SKU 71437 in cart bb65cfca-a2cc-4cf5-86ec-adb1fe712aea
+2026-04-06T10:10:59.138Z ERROR cart Price mismatch for SKU 66521 in cart 70d72719-f4e4-4b8e-8861-3d035cb48a1a
+2026-04-06T10:11:00.258Z ERROR billing Tax lookup failed for invoice 577369: provider returned 503
+2026-04-06T10:11:02.047Z INFO gateway POST /api/cart/items 201 269ms
+2026-04-06T10:11:02.671Z WARN billing Tax provider latency 1700ms
+2026-04-06T10:11:04.969Z INFO billing Invoice 798043 issued for 281.14 USD
+2026-04-06T10:11:07.195Z INFO gateway POST /api/cart/items 200 28ms
+2026-04-06T10:11:07.897Z INFO cart Cart c018ec0e-9901-4647-ae69-9a2bdddcb9be updated with 6 items
+2026-04-06T10:11:09.290Z INFO billing Invoice 163039 issued for 145.84 USD
+2026-04-06T10:11:11.229Z INFO gateway POST /api/cart/items 200 167ms
+2026-04-06T10:11:13.147Z ERROR checkout Payment session expired for cart 2ff444b6-1bda-4b96-9553-48a68084ca5b
+2026-04-06T10:11:14.314Z INFO gateway POST /api/cart/items 201 298ms
+2026-04-06T10:11:15.213Z INFO gateway POST /api/cart/items 200 189ms
+2026-04-06T10:11:16.864Z ERROR checkout Payment session expired for cart da4638d1-ea76-4493-990b-138cbaba7031
+2026-04-06T10:11:17.739Z INFO gateway POST /api/cart/items 201 77ms
+2026-04-06T10:11:18.864Z ERROR billing Tax lookup failed for invoice 868081: provider returned 502
+2026-04-06T10:11:19.120Z ERROR billing Tax lookup failed for invoice 604292: provider returned 503
+2026-04-06T10:11:21.566Z INFO cart Cart 6b3a58c9-280b-41d3-828e-0c4612f0769d updated with 1 items
+2026-04-06T10:11:22.418Z INFO cart Cart 494eb09a-3813-482d-85da-4c847363dc0d updated with 8 items
+2026-04-06T10:11:23.242Z INFO gateway POST /api/cart/items 201 46ms
+2026-04-06T10:11:23.920Z ERROR checkout Payment session expired for cart c4eb146e-17a4-43a6-96e1-9e1f3845d4aa
+2026-04-06T10:11:25.567Z INFO cart Cart c2ecbfb4-9b88-4e54-8516-5c3ea6a7a552 updated with 7 items
+2026-04-06T10:11:26.440Z INFO billing Invoice 395989 issued for 567.38 USD
+2026-04-06T10:11:28.759Z INFO billing Invoice 162783 issued for 758.44 USD
+2026-04-06T10:11:30.741Z INFO cart Cart 66d1b060-1dc9-43d3-bd20-0d67ef3b59bf updated with 8 items
+2026-04-06T10:11:30.894Z INFO cart Cart 7444c3d1-cad1-41f0-9ac1-ae597a584159 updated with 4 items
+2026-04-06T10:11:32.597Z INFO cart Cart ccf66de7-aa39-47f4-8179-9d09cbada617 updated with 4 items
+2026-04-06T10:11:33.497Z INFO gateway POST /api/cart/items 201 93ms
+2026-04-06T10:11:35.928Z WARN billing Tax provider latency 1243ms
+2026-04-06T10:11:37.454Z ERROR checkout Payment session expired for cart 68afa89c-84e3-4364-93ba-99e96fb91761
+2026-04-06T10:11:38.730Z INFO billing Invoice 205969 issued for 247.14 USD
+2026-04-06T10:11:40.686Z ERROR cart Price mismatch for SKU 34190 in cart 8d561e38-07d5-4a84-983e-69984a004d9f
+2026-04-06T10:11:42.713Z ERROR billing Tax lookup failed for invoice 169634: provider returned 502
+2026-04-06T10:11:43.958Z INFO cart Cart 65bb3863-2186-442a-a277-0596b99d6dab updated with 8 items
+2026-04-06T10:11:46.341Z ERROR cart Price mismatch for SKU 72690 in cart 6cd7ecf9-0838-4748-9886-f53459893108
+2026-04-06T10:11:47.114Z INFO gateway POST /api/cart/items 201 203ms
+2026-04-06T10:11:47.839Z ERROR cart Price mismatch for SKU 47262 in cart 136bfb76-68c9-49a2-b014-43b69040c798
+2026-04-06T10:11:49.735Z INFO gateway POST /api/cart/items 201 196ms
+2026-04-06T10:11:50.049Z INFO billing Invoice 339983 issued for 831.23 USD
+2026-04-06T10:11:52.133Z INFO gateway POST /api/cart/items 201 211ms
+2026-04-06T10:11:53.046Z ERROR cart Price mismatch for SKU 58844 in cart 68de9735-00fd-4015-900c-4c26243be120
+2026-04-06T10:11:54.432Z ERROR cart Price mismatch for SKU 31566 in cart 23b44822-3ce6-4620-bfe0-081b6b344a3b
+2026-04-06T10:11:54.612Z ERROR cart Price mismatch for SKU 62451 in cart c4193217-6a3d-41bd-ad5d-ec11cffeb5dc
+2026-04-06T10:11:55.644Z INFO cart Cart 7eb50e9b-5351-43f3-8750-18a5c407f433 updated with 2 items
+2026-04-06T10:11:57.899Z ERROR billing Tax lookup failed for invoice 272167: provider returned 500
+2026-04-06T10:11:58.277Z ERROR cart Price mismatch for SKU 48021 in cart df63163b-eabe-4528-a5fd-b11a58db427e
+2026-04-06T10:11:58.606Z INFO cart Cart 30f655c9-6f37-46f3-b67d-e67225026cb6 updated with 4 items
+2026-04-06T10:12:00.088Z INFO billing Invoice 719839 issued for 451.70 USD
+2026-04-06T10:12:02.373Z INFO cart Cart 312dd7e9-a135-4559-aeee-71bdeff9c5a1 updated with 7 items
+2026-04-06T10:12:03.869Z INFO billing Invoice 833858 issued for 192.18 USD
+2026-04-06T10:12:05.054Z INFO gateway POST /api/cart/items 201 215ms
+2026-04-06T10:12:06.866Z ERROR checkout Payment session expired for cart a9a25037-5ff4-4256-9704-24281e0a3c09
+2026-04-06T10:12:07.717Z WARN billing Tax provider latency 1625ms
+2026-04-06T10:12:08.073Z ERROR checkout Payment session expired for cart fa848ae2-bd05-437e-9057-4a6148cb89ac
+2026-04-06T10:12:09.479Z ERROR billing Tax lookup failed for invoice 321202: provider returned 502
+2026-04-06T10:12:09.841Z WARN billing Tax provider latency 1856ms
+2026-04-06T10:12:11.414Z INFO gateway POST /api/cart/items 200 280ms
+2026-04-06T10:12:13.665Z ERROR cart Price mismatch for SKU 51989 in cart 6f353230-1584-4a37-bdbb-a759e0d6b998
+2026-04-06T10:12:15.058Z WARN billing Tax provider latency 1859ms
+2026-04-06T10:12:16.467Z ERROR checkout Payment session expired for cart ba54eecd-0077-46ef-bcf3-c96880465c3f
+2026-04-06T10:12:17.089Z WARN billing Tax provider latency 2676ms
+2026-04-06T10:12:17.528Z INFO cart Cart 878e6067-7a7c-45b6-bdda-3283cc12a398 updated with 4 items
+2026-04-06T10:12:18.635Z INFO billing Invoice 802246 issued for 602.33 USD
+2026-04-06T10:12:20.673Z INFO cart Cart d9ef0100-45ce-45f7-a2cb-487b1df71103 updated with 5 items
+2026-04-06T10:12:22.975Z ERROR checkout Payment session expired for cart 9028f332-f66f-450d-9360-fcfe58bba6ec
+2026-04-06T10:12:23.960Z INFO billing Invoice 531804 issued for 292.73 USD
+2026-04-06T10:12:25.043Z ERROR cart Price mismatch for SKU 84352 in cart 2138cf8c-b02f-4897-9245-1e839901c397
+2026-04-06T10:12:26.636Z INFO cart Cart a134064c-9387-47db-b4ba-94b4269c0f61 updated with 2 items
+2026-04-06T10:12:26.952Z INFO billing Invoice 937731 issued for 115.37 USD
+2026-04-06T10:12:29.533Z INFO gateway POST /api/cart/items 200 43ms
+2026-04-06T10:12:30.765Z ERROR cart Price mismatch for SKU 54291 in cart b018bb80-2000-4ee3-9afb-b0c15ba0f03d
+2026-04-06T10:12:33.242Z WARN billing Tax provider latency 3547ms
+2026-04-06T10:12:34.959Z ERROR cart Price mismatch for SKU 78573 in cart 60757119-fd46-4ad9-bba6-c956d5b80bb5
+2026-04-06T10:12:35.826Z INFO gateway POST /api/cart/items 201 105ms
+2026-04-06T10:12:37.517Z ERROR cart Price mismatch for SKU 35785 in cart 30ce85f5-9f4d-4cb5-abdc-41fe251f6311
+2026-04-06T10:12:38.860Z INFO gateway POST /api/cart/items 200 225ms
+2026-04-06T10:12:39.932Z ERROR cart Price mismatch for SKU 31434 in cart be546c6f-30c8-4596-b560-c6a3efe1b5d4
+2026-04-06T10:12:41.998Z ERROR billing Tax lookup failed for invoice 744122: provider returned 503
+2026-04-06T10:12:42.168Z INFO billing Invoice 756861 issued for 742.29 USD
+2026-04-06T10:12:43.052Z ERROR cart Price mismatch for SKU 60256 in cart dcccd658-03f7-4a6b-bd01-ebd7043bae39
+2026-04-06T10:12:44.863Z INFO cart Cart 86d13c1b-9b1d-45ab-9292-3a218d8d0e5a updated with 4 items
+2026-04-06T10:12:45.956Z INFO billing Invoice 258771 issued for 248.79 USD
+2026-04-06T10:12:46.689Z INFO billing Invoice 616226 issued for 875.53 USD
+2026-04-06T10:12:47.906Z INFO gateway POST /api/cart/items 200 177ms
+2026-04-06T10:12:48.589Z INFO gateway POST /api/cart/items 200 127ms
+2026-04-06T10:12:50.970Z INFO cart Cart e1b6a563-3f9e-4a6c-972d-b1079908fd50 updated with 2 items
+2026-04-06T10:12:53.389Z INFO gateway POST /api/cart/items 200 199ms
+2026-04-06T10:12:55.717Z ERROR checkout Payment session expired for cart 76763d6c-a3b9-4b62-85d0-3b5c4fd3b9cd
+2026-04-06T10:12:57.571Z INFO billing Invoice 286320 issued for 536.72 USD
+2026-04-06T10:12:59.189Z INFO gateway POST /api/cart/items 200 297ms
+2026-04-06T10:13:00.165Z INFO billing Invoice 316902 issued for 143.30 USD
+2026-04-06T10:13:01.462Z INFO billing Invoice 801025 issued for 406.94 USD
+2026-04-06T10:13:03.825Z ERROR checkout Payment session expired for cart 5409f77e-e91d-4678-b6e9-df8706627eae
+2026-04-06T10:13:04.728Z WARN billing Tax provider latency 1233ms
+2026-04-06T10:13:05.503Z INFO gateway POST /api/cart/items 200 36ms
+2026-04-06T10:13:07.084Z ERROR checkout Payment session expired for cart 405a8391-75e6-467c-9905-80df76e3afd5
+2026-04-06T10:13:08.866Z INFO gateway POST /api/cart/items 200 242ms
+2026-04-06T10:13:09.065Z ERROR billing Tax lookup failed for invoice 195899: provider returned 503
+2026-04-06T10:13:11.201Z INFO gateway POST /api/cart/items 200 193ms
+2026-04-06T10:13:12.461Z INFO billing Invoice 473658 issued for 575.25 USD
+2026-04-06T10:13:13.635Z ERROR checkout Payment session expired for cart 2afa0a2f-a6a1-4037-8915-879f8ca04d43
+2026-04-06T10:13:15.036Z ERROR checkout Payment session expired for cart 9afc550c-ee07-4eb5-98b6-409cb057cb79
+2026-04-06T10:13:16.035Z INFO cart Cart 7855be1c-abc0-46c1-9653-686e2f4bf643 updated with 6 items
+2026-04-06T10:13:18.369Z ERROR checkout Payment session expired for cart e8740e82-8ec2-43a0-977a-d4f3996589f9
+2026-04-06T10:13:19.776Z INFO billing Invoice 953288 issued for 67.58 USD
+2026-04-06T10:13:21.340Z ERROR checkout Payment session expired for cart ca5fdd53-0e58-4f0c-8390-95087c7639ee
+2026-04-06T10:13:22.154Z ERROR billing Tax lookup failed for invoice 467191: provider returned 500
+2026-04-06T10:13:22.598Z INFO gateway POST /api/cart/items 201 115ms
+2026-04-06T10:13:24.718Z ERROR checkout Payment session expired for cart a91845b5-d29a-4926-b265-ced3140d7d87
+2026-04-06T10:13:24.950Z INFO billing Invoice 119607 issued for 575.96 USD
+2026-04-06T10:13:26.722Z WARN billing Tax provider latency 1718ms
+2026-04-06T10:13:29.171Z INFO gateway POST /api/cart/items 200 205ms
+2026-04-06T10:13:29.924Z ERROR checkout Payment session expired for cart 3a6f5fb4-233c-4835-a102-36bc72c86f2d
+2026-04-06T10:13:31.196Z INFO gateway POST /api/cart/items 201 276ms
+2026-04-06T10:13:33.536Z ERROR billing Tax lookup failed for invoice 795203: provider returned 500
+2026-04-06T10:13:34.696Z ERROR cart Price mismatch for SKU 95437 in cart 6f692122-9c82-418e-9d53-ad79b2c91ae4
+2026-04-06T10:13:36.603Z INFO billing Invoice 674722 issued for 179.38 USD
+2026-04-06T10:13:36.842Z ERROR billing Tax lookup failed for invoice 259820: provider returned 502
+2026-04-06T10:13:37.653Z INFO cart Cart f2cec953-b339-42a0-90b9-66f66022f91d updated with 4 items
+2026-04-06T10:13:38.647Z INFO cart Cart 28a07e8a-74d2-43ef-ad78-0e4ddae4fe8b updated with 9 items
+2026-04-06T10:13:40.045Z ERROR checkout Payment session expired for cart c2537650-f4f5-458a-8cae-2605b8c7841b
+2026-04-06T10:13:41.773Z INFO cart Cart 885da226-17a2-4cb9-8c68-4d0c7bce1bfa updated with 1 items
+2026-04-06T10:13:42.986Z WARN billing Tax provider latency 1137ms
+2026-04-06T10:13:45.302Z ERROR billing Tax lookup failed for invoice 878539: provider returned 500
+2026-04-06T10:13:47.869Z ERROR cart Price mismatch for SKU 31554 in cart 53770d28-2e86-48be-b8cd-4a6f3939bc3f
+2026-04-06T10:13:49.877Z ERROR cart Price mismatch for SKU 88235 in cart dc16655c-88e2-4058-bf39-3aced8a8c22a
+2026-04-06T10:13:50.805Z WARN billing Tax provider latency 3844ms
+2026-04-06T10:13:52.351Z WARN billing Tax provider latency 3754ms
+2026-04-06T10:13:53.577Z INFO gateway POST /api/cart/items 200 186ms
+2026-04-06T10:13:55.113Z INFO cart Cart fed6893c-33d9-4d89-8822-4abafa1609ad updated with 5 items
+2026-04-06T10:13:56.457Z INFO cart Cart 1254ed47-5aa8-4bde-8432-4da1597f0af6 updated with 1 items
+2026-04-06T10:13:57.420Z INFO gateway POST /api/cart/items 201 107ms
+2026-04-06T10:13:59.207Z WARN billing Tax provider latency 2901ms
+2026-04-06T10:14:00.419Z ERROR cart Price mismatch for SKU 87458 in cart 147e586e-3a08-469e-8dca-46cdd236a119
+2026-04-06T10:14:01.458Z INFO gateway POST /api/cart/items 200 212ms
+2026-04-06T10:14:03.533Z ERROR cart Price mismatch for SKU 54261 in cart 316f7a16-6018-4f72-8c99-f1858628de40
+2026-04-06T10:14:04.419Z WARN billing Tax provider latency 991ms
+2026-04-06T10:14:04.634Z ERROR billing Tax lookup failed for invoice 201185: provider returned 502
+2026-04-06T10:14:06.290Z ERROR billing Tax lookup failed for invoice 234454: provider returned 502
+2026-04-06T10:14:07.596Z INFO billing Invoice 447969 issued for 503.28 USD
+2026-04-06T10:14:07.991Z WARN billing Tax provider latency 1016ms
+2026-04-06T10:14:10.345Z INFO cart Cart 7eb4276e-8506-4add-a941-fe019c25b0c7 updated with 7 items
+2026-04-06T10:14:12.512Z WARN billing Tax provider latency 2768ms
+2026-04-06T10:14:15.111Z INFO cart Cart 5c6ab5ea-472e-4dee-aa5e-830cee58bd19 updated with 8 items
+2026-04-06T10:14:16.044Z INFO cart Cart 2c205909-d799-4a68-81cf-a563bb114fd3 updated with 7 items
+2026-04-06T10:14:17.975Z INFO gateway POST /api/cart/items 201 272ms
+2026-04-06T10:14:18.639Z WARN billing Tax provider latency 1164ms
+2026-04-06T10:14:20.538Z ERROR billing Tax lookup failed for invoice 212321: provider returned 502
+2026-04-06T10:14:21.425Z INFO billing Invoice 836743 issued for 809.12 USD
+2026-04-06T10:14:23.186Z ERROR checkout Payment session expired for cart 408a6a3f-9acd-4e20-9885-779207336053
+2026-04-06T10:14:23.460Z INFO gateway POST /api/cart/items 200 245ms
+2026-04-06T10:14:24.692Z ERROR cart Price mismatch for SKU 29711 in cart c3b37227-d234-4249-a371-a25eedc662c1
+2026-04-06T10:14:26.051Z INFO billing Invoice 575552 issued for 777.87 USD
+2026-04-06T10:14:27.662Z ERROR checkout Payment session expired for cart a949c57a-99fc-4dfc-9c0d-cb7aea9ea9a4
+2026-04-06T10:14:28.899Z INFO gateway POST /api/cart/items 200 117ms
+2026-04-06T10:14:30.116Z INFO gateway POST /api/cart/items 201 252ms
+2026-04-06T10:14:30.936Z INFO billing Invoice 396596 issued for 183.63 USD
+2026-04-06T10:14:32.643Z INFO billing Invoice 586859 issued for 70.00 USD
+2026-04-06T10:14:32.981Z INFO billing Invoice 526983 issued for 845.94 USD
+2026-04-06T10:14:34.872Z WARN billing Tax provider latency 2492ms
+2026-04-06T10:14:36.565Z WARN billing Tax provider latency 1273ms
+2026-04-06T10:14:38.062Z INFO billing Invoice 745669 issued for 868.99 USD
+2026-04-06T10:14:38.872Z INFO cart Cart 3987eb86-009b-4402-9596-09fed568effa updated with 7 items
+2026-04-06T10:14:39.956Z INFO gateway POST /api/cart/items 201 254ms
+2026-04-06T10:14:40.612Z INFO cart Cart 723db158-84b7-4bee-893f-92914fc474f4 updated with 3 items
+2026-04-06T10:14:42.194Z INFO billing Invoice 436334 issued for 518.29 USD
+2026-04-06T10:14:42.449Z INFO cart Cart a4d1aca2-2f2c-48a2-8321-20262b6f9df9 updated with 1 items
+2026-04-06T10:14:44.140Z INFO billing Invoice 359025 issued for 115.03 USD
+2026-04-06T10:14:45.108Z ERROR cart Price mismatch for SKU 85936 in cart a7237c9e-d565-461c-b007-19b5e94966bd
+2026-04-06T10:14:47.558Z INFO billing Invoice 562850 issued for 698.37 USD
+2026-04-06T10:14:48.864Z INFO cart Cart 3037b2e4-d0b8-4a18-9e4b-2877f5540c06 updated with 1 items
+2026-04-06T10:14:49.668Z INFO gateway POST /api/cart/items 201 20ms
+2026-04-06T10:14:51.831Z INFO billing Invoice 773930 issued for 797.07 USD
+2026-04-06T10:14:53.539Z ERROR cart Price mismatch for SKU 84608 in cart 46aace80-41bf-4594-8682-80498c79853f
+2026-04-06T10:14:53.854Z INFO billing Invoice 196340 issued for 420.42 USD
+2026-04-06T10:14:55.582Z INFO gateway POST /api/cart/items 201 40ms
+2026-04-06T10:14:57.006Z INFO billing Invoice 924188 issued for 731.54 USD
+2026-04-06T10:14:57.804Z INFO billing Invoice 923277 issued for 115.21 USD
+2026-04-06T10:14:58.865Z INFO cart Cart e63b48b1-4a51-4e12-84e6-8775e9c1d749 updated with 5 items
+2026-04-06T10:15:00.607Z ERROR cart Price mismatch for SKU 47361 in cart 297b34d8-3dff-43e1-a83d-557913c545bd
+2026-04-06T10:15:02.172Z ERROR billing Tax lookup failed for invoice 899324: provider returned 502
+2026-04-06T10:15:03.042Z INFO billing Invoice 292583 issued for 309.12 USD
+2026-04-06T10:15:04.406Z INFO billing Invoice 316053 issued for 722.27 USD
+2026-04-06T10:15:05.031Z INFO billing Invoice 567124 issued for 27.74 USD
+2026-04-06T10:15:05.478Z ERROR billing Tax lookup failed for invoice 581377: provider returned 500
+2026-04-06T10:15:06.243Z INFO gateway POST /api/cart/items 201 188ms
+2026-04-06T10:15:08.270Z ERROR cart Price mismatch for SKU 50132 in cart 732bffd7-cb19-4757-8be8-1425533bd3c1
+2026-04-06T10:15:10.774Z WARN billing Tax provider latency 2155ms
+2026-04-06T10:15:13.255Z ERROR checkout Payment session expired for cart 700c155a-0ef4-4bda-a766-42ed4d8c9c1c
+2026-04-06T10:15:14.138Z WARN billing Tax provider latency 3774ms
+2026-04-06T10:15:16.607Z INFO cart Cart b9827862-837d-460e-8d2e-a39041dd8792 updated with 8 items
+2026-04-06T10:15:17.126Z ERROR billing Tax lookup failed for invoice 702605: provider returned 502
+2026-04-06T10:15:18.018Z INFO billing Invoice 647305 issued for 566.74 USD
+2026-04-06T10:15:18.773Z ERROR billing Tax lookup failed for invoice 957453: provider returned 500
+2026-04-06T10:15:21.209Z ERROR billing Tax lookup failed for invoice 106493: provider returned 503
+2026-04-06T10:15:22.435Z INFO cart Cart a211029c-0934-48e2-bc53-7960d9812765 updated with 2 items
+2026-04-06T10:15:23.566Z INFO billing Invoice 792374 issued for 619.30 USD
+2026-04-06T10:15:25.158Z ERROR billing Tax lookup failed for invoice 340056: provider returned 503
+2026-04-06T10:15:26.953Z ERROR checkout Payment session expired for cart f8b20526-bc12-4cd4-9984-01a49c5cfc91
+2026-04-06T10:15:29.068Z INFO billing Invoice 667814 issued for 57.24 USD
+2026-04-06T10:15:31.403Z ERROR cart Price mismatch for SKU 59479 in cart eb7836d1-b0d0-4bf6-8155-c2a1d8dc3abf
+2026-04-06T10:15:32.376Z ERROR cart Price mismatch for SKU 64844 in cart 118613ad-d056-43ed-9c6a-49e697132b75
+2026-04-06T10:15:33.656Z ERROR cart Price mismatch for SKU 97422 in cart ab1aa675-6267-40ac-bb5c-3402fdc03b2b
+2026-04-06T10:15:36.178Z ERROR cart Price mismatch for SKU 16685 in cart a7d21907-3d6b-4fca-8cf4-5c43a617dd18
+2026-04-06T10:15:37.813Z ERROR checkout Payment session expired for cart 38881b57-9344-4a76-b678-d5dc3e522c13
+2026-04-06T10:15:37.983Z INFO cart Cart f1aa0bb3-7971-4a49-a1c5-527d69dfef46 updated with 6 items
+2026-04-06T10:15:38.669Z INFO billing Invoice 922686 issued for 667.67 USD
+2026-04-06T10:15:39.262Z ERROR billing Tax lookup failed for invoice 683992: provider returned 502
+2026-04-06T10:15:40.923Z INFO gateway POST /api/cart/items 200 23ms
+2026-04-06T10:15:42.498Z INFO gateway POST /api/cart/items 200 293ms
+2026-04-06T10:15:44.680Z INFO gateway POST /api/cart/items 200 110ms
+2026-04-06T10:15:47.210Z INFO gateway POST /api/cart/items 201 41ms
+2026-04-06T10:15:49.378Z INFO cart Cart 6b5f0463-63a4-406b-9c7c-582c2e7c704d updated with 3 items
+2026-04-06T10:15:49.627Z ERROR cart Price mismatch for SKU 47678 in cart dabdeddf-b315-4a9d-93c7-1891de71429e
+2026-04-06T10:15:50.734Z INFO gateway POST /api/cart/items 201 259ms
+2026-04-06T10:15:51.346Z ERROR checkout Payment session expired for cart e295131c-4f1a-4ba6-bc5a-2d0f8b39e8c3
+2026-04-06T10:15:52.364Z WARN billing Tax provider latency 2479ms
+2026-04-06T10:15:54.704Z INFO gateway POST /api/cart/items 200 25ms
+2026-04-06T10:15:56.478Z INFO billing Invoice 545762 issued for 40.81 USD
+2026-04-06T10:15:57.540Z INFO gateway POST /api/cart/items 201 223ms
+2026-04-06T10:15:59.910Z ERROR checkout Payment session expired for cart 2bae8380-f48b-434d-abec-e28c018d9059
+2026-04-06T10:16:00.725Z INFO billing Invoice 375373 issued for 849.04 USD
+2026-04-06T10:16:02.975Z INFO billing Invoice 155765 issued for 760.85 USD
+2026-04-06T10:16:05.091Z ERROR checkout Payment session expired for cart 54ea59ef-68ea-45c7-b435-45afe134e6eb
+2026-04-06T10:16:06.843Z INFO cart Cart a4f6f6fd-a9b7-4ad7-b35f-5ed201f185a6 updated with 7 items
+2026-04-06T10:16:08.477Z ERROR billing Tax lookup failed for invoice 109246: provider returned 502
+2026-04-06T10:16:10.615Z ERROR cart Price mismatch for SKU 44339 in cart c50e0cf0-d928-41f1-a1f4-f7ae25328144
+2026-04-06T10:16:12.396Z INFO cart Cart e7df9468-3be5-4e71-9e41-f234321a0522 updated with 8 items
+2026-04-06T10:16:14.845Z ERROR cart Price mismatch for SKU 49382 in cart df155a6a-6595-49fd-a42a-f148b2e920f7
+2026-04-06T10:16:15.362Z INFO billing Invoice 483822 issued for 564.56 USD
+2026-04-06T10:16:15.869Z INFO billing Invoice 798724 issued for 49.90 USD
+2026-04-06T10:16:16.433Z INFO billing Invoice 746836 issued for 267.10 USD
+2026-04-06T10:16:17.142Z ERROR cart Price mismatch for SKU 71511 in cart a5770ff9-fd35-4ea7-b046-8ce0ff646f55
+2026-04-06T10:16:18.178Z WARN billing Tax provider latency 3865ms
+2026-04-06T10:16:20.538Z ERROR cart Price mismatch for SKU 80642 in cart 0b034450-c485-4894-88b8-33ff78a583a1
+2026-04-06T10:16:20.924Z INFO billing Invoice 811594 issued for 644.01 USD
+2026-04-06T10:16:22.522Z ERROR checkout Payment session expired for cart f473955f-69e6-4fd5-b58a-0eb49c777109
+2026-04-06T10:16:23.499Z WARN billing Tax provider latency 1856ms
+2026-04-06T10:16:25.995Z ERROR cart Price mismatch for SKU 25958 in cart dbd67c1b-83e2-4f02-81a5-9b26e2d1741b
+2026-04-06T10:16:27.045Z INFO gateway POST /api/cart/items 200 101ms
+2026-04-06T10:16:27.786Z INFO billing Invoice 312733 issued for 410.16 USD
+2026-04-06T10:16:27.988Z INFO billing Invoice 493612 issued for 193.00 USD
+2026-04-06T10:16:29.409Z INFO gateway POST /api/cart/items 200 28ms
+2026-04-06T10:16:30.051Z INFO billing Invoice 239170 issued for 659.01 USD
+2026-04-06T10:16:31.658Z ERROR checkout Payment session expired for cart 39f7e36a-8962-4511-ac17-5d761dda2481
+2026-04-06T10:16:33.039Z INFO billing Invoice 711295 issued for 768.60 USD
+2026-04-06T10:16:35.484Z INFO billing Invoice 102616 issued for 74.98 USD
+2026-04-06T10:16:37.954Z INFO cart Cart da970834-a071-4d52-9306-4a51bd39fd7e updated with 5 items
+2026-04-06T10:16:39.631Z INFO gateway POST /api/cart/items 201 216ms
+2026-04-06T10:16:41.692Z INFO billing Invoice 650522 issued for 127.98 USD
+2026-04-06T10:16:42.860Z INFO billing Invoice 339788 issued for 821.11 USD
+2026-04-06T10:16:44.752Z INFO gateway POST /api/cart/items 200 248ms
+2026-04-06T10:16:47.274Z ERROR cart Price mismatch for SKU 21135 in cart f463b06a-dde6-4d75-a28f-7fe1fd7826bf
+2026-04-06T10:16:48.915Z ERROR cart Price mismatch for SKU 91721 in cart bc02a7c5-6de3-4670-92f0-af852dbfc2b6
+2026-04-06T10:16:50.059Z ERROR cart Price mismatch for SKU 84701 in cart 2479e99c-c168-4751-95dd-09de5ca7661e
+2026-04-06T10:16:50.579Z INFO cart Cart d16db0dd-3101-4be5-ae23-b925adec2635 updated with 6 items
+2026-04-06T10:16:51.022Z ERROR checkout Payment session expired for cart d007ee51-c10e-4fef-93a9-e73676633712
+2026-04-06T10:16:51.543Z INFO billing Invoice 703086 issued for 219.25 USD
+2026-04-06T10:16:53.017Z INFO cart Cart e0a236db-7888-4d57-8b7d-7d4dd8123745 updated with 3 items
+2026-04-06T10:16:55.484Z INFO gateway POST /api/cart/items 200 209ms
+2026-04-06T10:16:57.919Z INFO cart Cart 3f8708b6-4432-4c1f-818b-e44099dd0ff2 updated with 8 items
+2026-04-06T10:16:59.368Z INFO billing Invoice 270770 issued for 297.34 USD
+2026-04-06T10:17:00.930Z INFO gateway POST /api/cart/items 201 121ms
+2026-04-06T10:17:01.632Z ERROR cart Price mismatch for SKU 87700 in cart 99dd806e-1559-4c95-a3a1-fc09ba68d2dc
+2026-04-06T10:17:03.233Z INFO billing Invoice 102430 issued for 842.04 USD
+2026-04-06T10:17:04.693Z INFO cart Cart 9ffa3f3c-664a-4314-a3e1-3d2c68fe90e8 updated with 1 items
+2026-04-06T10:17:06.472Z ERROR cart Price mismatch for SKU 10961 in cart ce9a8f4e-de42-48f0-9dcf-af2db4bb17f2
+2026-04-06T10:17:06.836Z INFO cart Cart cb0bfbc0-d493-4d73-b587-1f2f87c1c4d2 updated with 4 items
+2026-04-06T10:17:08.160Z WARN billing Tax provider latency 3026ms
+2026-04-06T10:17:09.310Z INFO cart Cart d951dfad-7ed8-4efa-b9d9-e85beecb31b8 updated with 3 items
+2026-04-06T10:17:09.568Z ERROR billing Tax lookup failed for invoice 366145: provider returned 503
+2026-04-06T10:17:11.730Z ERROR billing Tax lookup failed for invoice 278312: provider returned 503
+2026-04-06T10:17:12.287Z ERROR cart Price mismatch for SKU 70409 in cart bbe34443-a8a6-4af8-8a3e-3922d5f84342
+2026-04-06T10:17:12.519Z ERROR checkout Payment session expired for cart 29eb2abe-fa4d-492f-b5d6-7d039c9e4eba
+2026-04-06T10:17:14.323Z ERROR billing Tax lookup failed for invoice 778265: provider returned 503
+2026-04-06T10:17:16.833Z INFO cart Cart 2906f9db-b3c2-43b4-a968-5858122327a1 updated with 2 items
+2026-04-06T10:17:17.064Z ERROR cart Price mismatch for SKU 32010 in cart f5fee9ea-54e5-4b9d-8643-1f43afaa3813
+2026-04-06T10:17:17.767Z INFO cart Cart 564e0bb6-bc1a-4bff-b3a2-459a73b93a58 updated with 3 items
+2026-04-06T10:17:19.669Z ERROR checkout Payment session expired for cart a6f43b7e-3bfe-49de-8301-28d52ca94231
+2026-04-06T10:17:21.327Z ERROR billing Tax lookup failed for invoice 902312: provider returned 503
+2026-04-06T10:17:23.096Z WARN billing Tax provider latency 3975ms
+2026-04-06T10:17:23.392Z INFO cart Cart d6a93d78-8d3c-4626-aa62-730ad2306303 updated with 2 items
+2026-04-06T10:17:24.073Z INFO cart Cart bf477b86-cebe-4b0e-9ef3-4abfc31f9511 updated with 8 items
+2026-04-06T10:17:25.168Z INFO billing Invoice 101168 issued for 451.91 USD
+2026-04-06T10:17:26.097Z INFO gateway POST /api/cart/items 200 117ms
+2026-04-06T10:17:27.491Z ERROR billing Tax lookup failed for invoice 556296: provider returned 500
+2026-04-06T10:17:29.479Z ERROR cart Price mismatch for SKU 22915 in cart 7262e86c-8d39-4afd-a558-3b5ef06a5085
+2026-04-06T10:17:30.492Z INFO billing Invoice 312705 issued for 882.43 USD
+2026-04-06T10:17:31.326Z INFO cart Cart 95c9d420-11a4-4191-aec0-3af90006517f updated with 1 items
+2026-04-06T10:17:32.308Z ERROR cart Price mismatch for SKU 31362 in cart 5653abe7-d053-4824-84b1-603032c4354e
+2026-04-06T10:17:33.594Z INFO cart Cart a20473a2-cd00-4946-8310-c0aee5c73a16 updated with 7 items
+2026-04-06T10:17:35.703Z ERROR checkout Payment session expired for cart 78781466-03cf-4b46-a8be-8da86da95a43
+2026-04-06T10:17:36.008Z ERROR billing Tax lookup failed for invoice 734695: provider returned 502
+2026-04-06T10:17:36.615Z INFO cart Cart ea90f50a-df7c-48d8-890c-ef873478cb1e updated with 6 items
+2026-04-06T10:17:39.103Z WARN billing Tax provider latency 3161ms
+2026-04-06T10:17:40.306Z ERROR checkout Payment session expired for cart a8d1b909-32af-4324-93ff-c70988757549
+2026-04-06T10:17:42.634Z INFO billing Invoice 515175 issued for 263.64 USD
+2026-04-06T10:17:44.892Z ERROR checkout Payment session expired for cart 309afefc-7341-4810-8eac-e477e6567294
+2026-04-06T10:17:45.782Z ERROR checkout Payment session expired for cart 5575abdb-47c6-4344-b540-26b3e34b9623
+2026-04-06T10:17:46.196Z ERROR cart Price mismatch for SKU 96318 in cart ff92910d-4227-4016-9ea2-b0e97dd49705
+2026-04-06T10:17:47.088Z INFO billing Invoice 131892 issued for 271.33 USD
+2026-04-06T10:17:47.926Z INFO billing Invoice 402959 issued for 204.41 USD
+2026-04-06T10:17:48.303Z INFO billing Invoice 780379 issued for 271.11 USD
+2026-04-06T10:17:48.892Z INFO gateway POST /api/cart/items 201 63ms
+2026-04-06T10:17:49.243Z ERROR billing Tax lookup failed for invoice 755356: provider returned 500
+2026-04-06T10:17:51.570Z INFO cart Cart c4c955e3-5fc3-4d5c-825d-33ae2dcda0fe updated with 4 items
+2026-04-06T10:17:52.412Z INFO billing Invoice 538474 issued for 49.66 USD
+2026-04-06T10:17:53.271Z INFO gateway POST /api/cart/items 200 165ms
+2026-04-06T10:17:55.067Z INFO billing Invoice 438293 issued for 875.16 USD
+2026-04-06T10:17:57.629Z INFO cart Cart d93654f6-ef3d-4dc2-8d88-6a5471f413f0 updated with 3 items
+2026-04-06T10:17:59.063Z INFO billing Invoice 960698 issued for 135.05 USD
+2026-04-06T10:17:59.666Z ERROR billing Tax lookup failed for invoice 143418: provider returned 500
+2026-04-06T10:18:00.962Z INFO cart Cart de1ae6b8-7179-4cf6-bcc4-c4b8a36c55b2 updated with 3 items
+2026-04-06T10:18:02.285Z ERROR cart Price mismatch for SKU 84299 in cart 6f8457db-79da-4154-aa92-321aacb6eba7
+2026-04-06T10:18:03.080Z ERROR billing Tax lookup failed for invoice 349036: provider returned 503
+2026-04-06T10:18:05.005Z ERROR cart Price mismatch for SKU 91803 in cart 4802236e-907e-4868-a85a-f312ea520dab
+2026-04-06T10:18:07.288Z INFO billing Invoice 921696 issued for 17.56 USD
+2026-04-06T10:18:09.138Z INFO cart Cart dd6d6d3e-a9e0-42f2-b5d1-b27081f43811 updated with 9 items
+2026-04-06T10:18:10.089Z INFO cart Cart 6147d241-8642-4e65-95b5-3d5797edc5f3 updated with 6 items
+2026-04-06T10:18:11.075Z INFO billing Invoice 776186 issued for 331.36 USD
+2026-04-06T10:18:11.422Z INFO cart Cart 23b9a49d-b15f-45a2-acb7-e9cf00645e01 updated with 7 items
+2026-04-06T10:18:13.694Z ERROR cart Price mismatch for SKU 83423 in cart 8baecbc1-d578-4df8-ad03-df9562804551
+2026-04-06T10:18:14.628Z ERROR billing Tax lookup failed for invoice 512046: provider returned 502
+2026-04-06T10:18:17.065Z INFO cart Cart ef23a12b-daf3-4dd7-830a-6d84ff0d04f2 updated with 7 items
+2026-04-06T10:18:18.657Z WARN billing Tax provider latency 2321ms
+2026-04-06T10:18:21.001Z INFO cart Cart 7e353c54-44f3-4650-b1de-61638ec07d1f updated with 9 items
+2026-04-06T10:18:23.016Z INFO billing Invoice 590510 issued for 546.35 USD
+2026-04-06T10:18:23.281Z ERROR cart Price mismatch for SKU 98674 in cart 0adcaa04-949f-4a39-9d0b-f63bd1736e3d
+2026-04-06T10:18:24.365Z INFO gateway POST /api/cart/items 200 107ms
+2026-04-06T10:18:25.219Z ERROR cart Price mismatch for SKU 23273 in cart ef51f015-652a-4f6b-8456-c91656c2ba1f
+2026-04-06T10:18:26.927Z INFO gateway POST /api/cart/items 201 267ms
+2026-04-06T10:18:28.958Z INFO gateway POST /api/cart/items 200 276ms
+2026-04-06T10:18:29.342Z INFO cart Cart 256c21c1-961e-41bb-a2d4-e6db08b65fd7 updated with 3 items
+2026-04-06T10:18:29.515Z INFO billing Invoice 334262 issued for 210.37 USD
+2026-04-06T10:18:30.847Z ERROR billing Tax lookup failed for invoice 966983: provider returned 503
+2026-04-06T10:18:32.715Z INFO billing Invoice 941458 issued for 106.92 USD
+2026-04-06T10:18:33.182Z INFO billing Invoice 145379 issued for 752.50 USD
+2026-04-06T10:18:34.919Z INFO billing Invoice 462264 issued for 800.17 USD
+2026-04-06T10:18:36.398Z ERROR cart Price mismatch for SKU 29995 in cart fd8e1b12-5ffe-47bc-952d-36b03c7cbf21
+2026-04-06T10:18:37.490Z INFO gateway POST /api/cart/items 200 66ms
+2026-04-06T10:18:39.432Z WARN billing Tax provider latency 1383ms
+2026-04-06T10:18:39.694Z INFO gateway POST /api/cart/items 200 187ms
+2026-04-06T10:18:40.212Z ERROR checkout Payment session expired for cart dfbf6d3e-0d2c-4d2b-abfd-f75f5f2476e5
+2026-04-06T10:18:41.317Z ERROR checkout Payment session expired for cart fa125c51-6fb9-4847-a63c-7df8435cef53

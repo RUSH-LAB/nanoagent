@@ -1,0 +1,7 @@
+{
+  "prompt": "uploads proxy was acting up on nov 14, afternoon into the evening. access log attached, noon to midnight UTC. blast radius please, widest endpoint by users hit, its count, and total users hit",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "uploads-proxy-access.csv": "use-cases/files/009/traffic/traffic-439-11000.csv"
+  }
+}

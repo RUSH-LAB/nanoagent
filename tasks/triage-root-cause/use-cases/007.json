@@ -1,0 +1,8 @@
+{
+  "prompt": "Warehouse and storefront both lit up around noon. I've attached what fired and the dependency export. Which service is the actual root, how many of the alerting services does it account for, and which other failures are separate?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "dependencies.csv": "use-cases/files/007/dependencies.csv",
+    "alerts.csv": "use-cases/files/007/alerts.csv"
+  }
+}

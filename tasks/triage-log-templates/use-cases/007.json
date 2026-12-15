@@ -1,0 +1,7 @@
+{
+  "prompt": "search got slow and flaky last night around 10pm. log attached, what error spiked?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "search.log": "use-cases/files/007/search.log"
+  }
+}

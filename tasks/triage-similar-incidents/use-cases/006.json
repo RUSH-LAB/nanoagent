@@ -1,0 +1,7 @@
+{
+  "prompt": "search-api is paging. The notes: \"search-api p99 latency above 2 seconds since 09:40. The products-v4 index has 3 replicas stuck in INITIALIZING after the node rotation, and queries are falling back to the primary shards only.\" This feels familiar. Which past incident does it match? Our incident history is attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "incident-history.jsonl": "use-cases/files/006/incident-history.jsonl"
+  }
+}

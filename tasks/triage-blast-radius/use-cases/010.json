@@ -1,0 +1,7 @@
+{
+  "prompt": "The mobile team says the outage on December 8th only hit a few dozen people, support thinks it was hundreds. Here's the access log for the day. Who's right? I need the endpoint whose 5xx reached the most users and that count, plus the total number of users who got a 5xx.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "lb-export-dec8.csv": "use-cases/files/010/traffic/traffic-510-13000.csv"
+  }
+}

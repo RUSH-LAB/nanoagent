@@ -1,0 +1,7 @@
+{
+  "prompt": "Got a cache alert, the notes say \"us-east-1 read-only replica cache-27 out of sync with the primary. read-after-write checks failing on user-profile pages, sessions served stale data.\" History attached, have we seen this one before?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "incident-history.jsonl": "use-cases/files/009/incident-history.jsonl"
+  }
+}

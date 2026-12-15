@@ -1,0 +1,7 @@
+{
+  "prompt": "Players couldn't cash out for a while this morning and I'm trying to decide whether it's worth waking the platform lead. Here's the gateway access log from 6am to noon UTC. What's the endpoint behind most of the 5xx, how many did it serve and how many were there in total, and does it get at least one request in every twenty?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "access_log.csv": "use-cases/files/010/access_log.csv"
+  }
+}

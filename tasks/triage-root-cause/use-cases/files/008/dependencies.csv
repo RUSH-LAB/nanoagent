@@ -1,0 +1,15 @@
+service,depends_on
+admin-portal,api-gateway
+api-gateway,rate-limiter
+api-gateway,token-svc
+catalog-svc,catalog-db
+orders-api,api-gateway
+orders-api,orders-db
+profile-web,user-svc
+reports-svc,orders-db
+search-api,catalog-svc
+search-api,search-cache
+storefront,orders-api
+storefront,search-api
+token-svc,auth-db
+user-svc,auth-db
