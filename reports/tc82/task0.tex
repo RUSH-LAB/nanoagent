@@ -1,0 +1,44 @@
+\paragraph{tc82-dialect-corpus-filter.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 55,287 & 62,116 & 6,349 & 30/30 & 19.1 \\
+deepseek-v4.1-flash-1017 & codex-tc82 & 45,005 & 54,652 & 3,420 & 30/30 & 13.0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{tc82-habitual-be-tabulator.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 85,978 & 96,158 & 12,602 & 30/30 & 34.3 \\
+deepseek-v4.1-flash-1017 & codex-tc82 & 70,814 & 80,818 & 7,851 & 30/30 & 27.0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{tc82-transcript-normalizer.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 120,649 & 132,643 & 13,599 & 30/30 & 43.5 \\
+deepseek-v4.1-flash-1017 & codex-tc82 & 65,109 & 76,282 & 7,171 & 29/30 & 24.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, codex-tc82, case 005: line 8 of merged.jsonl is \{"time": "2026-02-21T18:31:00Z", "speaker": "P23", "source": "WhatsApp Chat with Third Ward Stories.txt", "text": "Deandre is in the waiting room on Dee's phone, can somebody let him in"\} but should be \{"time": "2026-02-21T18:31:00Z", "speaker": "P25", "source": "Third Ward Stories - zoom-chat [1196640832118980608].csv", "text": "waiting room"\}.
+
+\paragraph{tc82-cms-error-auditor.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 81,830 & 91,178 & 9,627 & 29/30 & 25.8 \\
+deepseek-v4.1-flash-1017 & codex-tc82 & 64,956 & 74,279 & 5,629 & 29/30 & 18.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, codex, case 008: answer line 1 is '`', expected 'Tokens: 118'; deepseek-v4.1-flash-1017, codex-tc82, case 001: answer line 1 is '`', expected 'Tokens: 250'.
+
+\paragraph{tc82-text-stream-cleaner.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 102,579 & 112,528 & 12,209 & 30/30 & 31.0 \\
+deepseek-v4.1-flash-1017 & codex-tc82 & 68,544 & 76,631 & 6,729 & 30/30 & 21.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
