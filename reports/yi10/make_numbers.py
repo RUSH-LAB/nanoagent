@@ -101,9 +101,33 @@ def right(result: dict) -> bool:
     return result["result"]["error"] is None and result["result"]["check"]["correct"]
 
 
+def provider_error(text: str) -> str:
+    """An OpenRouter error as its status, provider and the provider's own message, without the raw JSON (which has no
+    spaces, so it would run off the page) and without request or account ids."""
+    m = re.match(r"OpenRouter answered \S+ \S+ with (\d+): (\{.*\})\s*$", text, re.S)
+    if not m:
+        return text
+    try:
+        body = json.loads(m.group(2))
+    except ValueError:
+        return f"OpenRouter answered with HTTP {m.group(1)}"
+    meta = body.get("metadata") or body.get("error", {}).get("metadata") or {}
+    raw = meta.get("raw") or body.get("error", {}).get("message") or ""
+    try:
+        raw = json.loads(raw)["error"]["message"]
+    except (ValueError, TypeError, KeyError):
+        pass
+    raw = re.sub(r"\s+", " ", re.sub(r"https?://\S+", "", str(raw))).strip()
+    raw = re.split(r"(?<=\.) ", raw)[0].rstrip(".:, ")
+    provider = meta.get("provider_name")
+    return f"OpenRouter answered with HTTP {m.group(1)}" + (f" from {provider}" if provider else "") + (f": {raw}" if raw else "")
+
+
 def why(result: dict) -> str:
-    """The verifier's reason or the harness's error; an OpenRouter account id in an error ("user_id") is removed."""
+    """The verifier's reason or the harness's error; a provider's raw error is shortened (provider_error), which also
+    leaves out the OpenRouter account id ("user_id") and request ids."""
     text = result["result"]["error"] if result["result"]["error"] is not None else result["result"]["check"]["reason"]
+    text = provider_error(text)
     return re.sub(r'\\*"user_id\\*"\s*:\s*\\*"[^"\\]*\\*"\s*,?', "", text)
 
 
