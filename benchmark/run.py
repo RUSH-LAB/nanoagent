@@ -65,7 +65,7 @@ from slimconfig import Config, Layout, Output, Workspace, load_config, write_out
 from slimconfig.layouts import close_layout, open_layout
 
 import plugins
-from harnesses import RunnerResult, SubprocessRunner, coding_environment, npm_version
+from harnesses import RunnerResult, SubprocessRunner, coding_environment, npm_version, waveform_version
 from profiler import accumulate_usage
 from proxy import Proxy, spent
 
@@ -97,6 +97,7 @@ class Harness(Enum):
     HERMES = "hermes"
     PI = "pi"
     DSH = "dsh"
+    WAVEFORM_BASE = "waveform-base"
 
 
 def variant(harness: str) -> dict[str, Any] | None:
@@ -112,10 +113,14 @@ def variant(harness: str) -> dict[str, Any] | None:
     if "--" in harness or not file.is_file():
         raise ValueError(f"there is no harness {harness}: it is neither one of {', '.join(provided)} nor harnesses/{harness}/harness.yaml")
     spec = yaml.safe_load(file.read_text(encoding="utf-8"))
-    if not isinstance(spec, dict) or "base" not in spec or not set(spec) <= {"base", "system_prompt", "mcp_servers"}:
-        raise ValueError(f"{file} must hold base and maybe system_prompt and mcp_servers, not {spec!r}")
+    if not isinstance(spec, dict) or "base" not in spec or not set(spec) <= {"base", "system_prompt", "mcp_servers", "dsh_patch"}:
+        raise ValueError(f"{file} must hold base and maybe system_prompt, mcp_servers and dsh_patch, not {spec!r}")
     if spec["base"] not in provided:
         raise ValueError(f"{file}'s base must be one of {', '.join(provided)}, not {spec['base']!r}")
+    # dsh_patch: entries of dsh's --patch file, the fork's plugins switched on and configured; dsh checks them (they
+    # use its !!js tag, which plain YAML cannot read) and fails the run on a malformed one.
+    if "dsh_patch" in spec and (spec["base"] != "waveform-base" or not isinstance(spec["dsh_patch"], str) or not spec["dsh_patch"].strip()):
+        raise ValueError(f"{file}'s dsh_patch must be text, entries of dsh's --patch file, on base waveform-base")
     if "system_prompt" in spec and (not isinstance(spec["system_prompt"], str) or not spec["system_prompt"].strip()):
         raise ValueError(f"{file}'s system_prompt must be text")
     servers = spec.get("mcp_servers", {})
@@ -156,6 +161,7 @@ class Model(Enum):
     """The models a run may use, by OpenRouter id: each needs its settings in the config's models (README.md)."""
 
     DEEPSEEK_V4_1_FLASH = "deepseek/deepseek-v4.1-flash-1017"
+    GLM_5_3_FLASH = "z-ai/glm-5.3-flash"
 
 
 @dataclass
@@ -331,6 +337,8 @@ def harness_version(harness: str) -> str:
         return importlib.metadata.version("hermes-agent")
     if harness == "pi":
         return json.loads((HERE / "pi-runner/node_modules/@earendil-works/pi-coding-agent/package.json").read_text(encoding="utf-8"))["version"]
+    if harness == "waveform-base":
+        return waveform_version()
     return npm_version(harness)
 
 
@@ -414,6 +422,10 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": system_prompt(config), "raw": str(raw / runner_name), "context_window": str(config.models[Model(model)].context_window), "input_modalities": ",".join(config.models[Model(model)].input_modalities), **given}
     if servers := mcp_servers(harness):
         options["mcp_servers"] = json.dumps(servers)
+    if runner_name == "waveform-base":
+        options["version"] = harness_version("waveform-base")
+    if "dsh_patch" in (spec := variant(harness) or {}):
+        options["dsh_patch"] = spec["dsh_patch"]
     (raw / runner_name).mkdir()
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if runner_name == "pi" else [sys.executable, "-P", "-c", RUNNER, str(HERE / "profiler.py"), str(HERE / "harnesses.py"), runner_name]
     timeline: list[dict[str, Any]] = []

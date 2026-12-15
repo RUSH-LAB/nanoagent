@@ -67,6 +67,9 @@ HERE = Path(__file__).resolve().parent
 # The npm harnesses, as install.sh installs them from harnesses-npm/package-lock.json: each one's package, by its bin.
 NPM = HERE / "harnesses-npm/node_modules"
 NPM_PACKAGES = {"claude": "@anthropic-ai/claude-code", "codex": "@openai/codex", "dsh": "@deepseek-ai/dsh"}
+# waveform: dsh with token-saving plugins from a fork of its repository (github.com/hosung-k1m/waveform), at the
+# commit install.sh pins, whose plugins a waveform variant's dsh_patch loads by path ($WAVEFORM_FORK/...).
+WAVEFORM_FORK = HERE / "waveform-fork"
 PROTOCOL = "taskbench.runner.v1"
 STDERR_LIMIT = 64 * 1024
 STREAM_LIMIT = 1024 * 1024
@@ -265,7 +268,7 @@ def coding_environment(workspace: Path, private: Path, *, credentials: dict[str,
     # The runners and their runtimes: of benchmark/, only the files and folders they read (run.RUNNER).
     readable = {
         *reads, Path(sys.base_prefix), Path(sys.prefix), Path(sys._base_executable).parent.parent,
-        HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json", NPM,
+        HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json", NPM, WAVEFORM_FORK,
     }
     search = [*([] if venv is None else [venv / "bin"]), bin_folder, Path(sys.executable).parent, Path(sys.base_prefix) / "bin"]
     if venv is not None:
@@ -464,6 +467,15 @@ def mcp_servers(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
 def npm_version(harness: str) -> str:
     """The release of an npm harness installed in harnesses-npm/, from its package.json."""
     return json.loads((NPM / NPM_PACKAGES[harness] / "package.json").read_text(encoding="utf-8"))["version"]
+
+
+def waveform_version() -> str:
+    """waveform-base's version: the dsh release it runs and the fork's commit, which holds its plugins, <release>+<8 hex>.
+    Fails while the fork has uncommitted changes, which its commit does not name."""
+    if changed := subprocess.run(["git", "-C", str(WAVEFORM_FORK), "status", "--porcelain"], capture_output=True, text=True, check=True).stdout:
+        raise RuntimeError(f"the dsh fork at {WAVEFORM_FORK.resolve()} has uncommitted changes, so no commit names its build:\n{changed}")
+    commit = subprocess.run(["git", "-C", str(WAVEFORM_FORK), "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    return f"{npm_version('dsh')}+{commit}"
 
 
 def keep(source: Path, raw: Path) -> None:
@@ -1876,9 +1888,17 @@ def dsh_trace(session: Path, subagent: str | None = None) -> list[tuple[str, str
 
 
 def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
+    return dsh(workspace, prompt, options, NPM / ".bin/dsh", npm_version("dsh"))
+
+
+def run_waveform(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
+    # The release dsh runs, with the plugins a variant's dsh_patch loads; its version is run.py's, which reads the fork's git.
+    return dsh(workspace, prompt, options, NPM / ".bin/dsh", required(options, "version"))
+
+
+def dsh(workspace: Path, prompt: str, options: dict[str, Any], binary: Path, version: str) -> dict[str, Any]:
     model, provider = required(options, "model"), required(options, "provider")
     key, base_url = required(options, "api_key_env"), required(options, "base_url")
-    version = npm_version("dsh")
     # A patch over the headless profile: no title call, the system prompt (dsh's persona prefix in place of
     # its own, and no harness identity line; its tool guidance and runtime context stay), and the route
     # and model fresh agents start on.
@@ -1899,6 +1919,8 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
             + json.dumps({"serverName": name, "transport": "stdio", **server, "failOnStartupError": True}) + "\n"
             for name, server in mcp_servers(options).items()
         )
+        # A waveform variant's own patch entries: its plugins, switched on and configured.
+        + (option(options, "dsh_patch") or "").replace("$WAVEFORM_FORK", str(WAVEFORM_FORK.resolve()))
     )
     final: dict[str, Any] | None = None
 
@@ -1921,7 +1943,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
             relay = DshRelay(tap)
             # Headless has no one to approve a call: a call that needs approval is refused, not left waiting.
             emit({"type": "prompt", "text": prompt})
-            command = [str(NPM / ".bin/dsh"), "--profile", "headless", "--patch", str(home / "run.patch.yml"), "--json", "--approval-policy", "never", "-"]
+            command = [str(binary), "--profile", "headless", "--patch", str(home / "run.patch.yml"), "--json", "--approval-policy", "never", "-"]
             env = {
                 "DSH_HOME": folder, "TASKBENCH_DSH_USAGE": str(tap), "TASKBENCH_DSH_TOP": str(home.parent),
                 "NODE_OPTIONS": f"--require={home / 'usage_tap.cjs'} --require={home / 'sandbox_sync.cjs'} {os.environ.get('NODE_OPTIONS', '')}".strip(),
@@ -1932,6 +1954,9 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
                 raise RuntimeError(diagnostics or f"dsh exited with status {status} and no final event")
             # dsh's own records: its sessions, the run's and each subagent's (whose id is its session's).
             keep(home / "sessions", raw)
+            # A waveform variant's plugins' stats, one JSON line per decision, in $DSH_HOME/waveform (their statsFile).
+            if (home / "waveform").is_dir():
+                keep(home / "waveform", raw)
             subagents = [(*item, None) for item in dsh_trace(dsh_session(home, final["sessionId"]))]
             for subagent, call, task, parent in subagents:
                 session = dsh_session(home, subagent)
@@ -1948,7 +1973,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
     return done(version, final["text"], relay.profiler.finish(), "; ".join(problems) or None, None)
 
 
-RUNNERS = {"claude": run_claude, "codex": run_codex, "hermes": run_hermes, "dsh": run_dsh}
+RUNNERS = {"claude": run_claude, "codex": run_codex, "hermes": run_hermes, "dsh": run_dsh, "waveform-base": run_waveform}
 
 
 def main(name: str) -> int:
@@ -1959,7 +1984,7 @@ def main(name: str) -> int:
             raise ValueError("unsupported runner protocol")
         request, options = payload["request"], payload["options"]
         workspace = Path(request["workspace"]).resolve(strict=True)
-        if dsh_sandbox := options.pop("sandbox", None) if name == "dsh" else None:
+        if dsh_sandbox := options.pop("sandbox", None) if name in ("dsh", "waveform-base") else None:
             # dsh uses the benchmark's outer sandbox, so it does not start a second one.
             os.environ["DSH_PERMISSION_MODE"] = dsh_sandbox
         emit(RUNNERS[name](workspace, request["input"], options))

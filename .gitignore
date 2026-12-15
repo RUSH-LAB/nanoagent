@@ -231,6 +231,8 @@ KEY
 outputs/
 node_modules/
 benchmark/pi-runner/dist/
+# waveform's plugins, the dsh fork at its pinned commit, which install.sh fetches (harnesses.WAVEFORM_FORK).
+benchmark/waveform-fork
 
 # The paper's build.
 research/paper/paper.bbl
