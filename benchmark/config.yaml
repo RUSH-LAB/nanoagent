@@ -46,6 +46,12 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  deepseek/deepseek-v4-flash-0731:
+    provider: cohere/fp8
+    max_output_tokens: 384000
+    context_window: 1048576
+    input_modalities: [text]
+    prices > run.Prices: {input: 0.08, cached_input: 0.035, cache_write: 0.08, output: 0.27}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
