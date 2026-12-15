@@ -1,0 +1,12 @@
+{
+  "prompt": "Need the Chicago shards from Saturday through Monday cleaned with my usual config before I run frequencies tonight. Heads up, the capture got rate limited most of Saturday so at least one of them is going to be pretty thin. Save the cleaned files and tell me the before and after token counts per shard and in total.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "pipeline_config.json": "use-cases/files/004/pipeline_config.json",
+    "protected_terms.txt": "use-cases/files/004/protected_terms.txt",
+    "stopwords.txt": "use-cases/files/004/stopwords.txt",
+    "stream-chi-2026-11-21.txt": "use-cases/files/004/stream-chi-2026-11-21.txt",
+    "stream-chi-2026-11-22.txt": "use-cases/files/004/stream-chi-2026-11-22.txt",
+    "stream-chi-2026-11-23.txt": "use-cases/files/004/stream-chi-2026-11-23.txt"
+  }
+}
