@@ -18,6 +18,11 @@
 \newcommand{\D}[1]{\csname CmpDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
 % \Q{X} is the same for Qwen.
 \newcommand{\Q}[1]{\csname CmpQwenThreeSevenFlash#1\endcsname}
+% \BD{X} and \BQ{X} are the concentration bounds (\Bound...X), \MD{X} and \MQ{X} where the base's input goes (\Mix...X).
+\newcommand{\BD}[1]{\csname BoundDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\BQ}[1]{\csname BoundQwenThreeSevenFlash#1\endcsname}
+\newcommand{\MD}[1]{\csname MixDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\MQ}[1]{\csname MixQwenThreeSevenFlash#1\endcsname}
 
 \title{Fewer turns by instruction: where coding-agent harnesses spend their tokens, and when a prompt cuts them}
 \author{Antonio Marrazzo (am555) \and Federico Shih (fs72)}
@@ -196,6 +201,18 @@ change between the harnesses with a 95\% bootstrap interval over the \CmpDeepsee
 cases (2,000 resamples of the cases, fixed seed, the same pooled change as the headline number), computed by
 \texttt{make\_numbers.py} from the runs.
 
+\paragraph{Concentration bounds.} The bootstrap asks how a change would vary over other cases like ours. A concentration
+bound asks how far the share of runs right can be from its mean over these very cases, assuming nothing about its
+distribution. Each run is right or not, independently of the others, so Hoeffding's inequality applies: with
+$n = \D{BaseRuns}$ runs, a harness's share of runs right lies within $\pm\BD{Single}$ points of its mean with probability
+\BD{Confidence}\%, and the difference between two harnesses with $n$ and $m$ runs within
+$\pm\sqrt{\ln(2/\delta)\,(1/n + 1/m)/2}$, here $\pm\BD{Diff}$ points. The differences in runs right we observe are far
+smaller (\BD{Observed} points on \DS{}, \BQ{Observed} on \QW{}); narrowing the band to them would take about \BD{Needed}
+and \BQ{Needed} runs per harness. Runs right is therefore a guard against large losses, not a measure of small ones.
+Near zero failures the multiplicative (Chernoff) form is far tighter than Hoeffding's additive one: the base's
+\D{BaseRight} right of \D{BaseRuns} on \DS{} bounds its failure rate on these cases at $\ln(1/\delta)/n = \BD{ZeroFail}\%$,
+since $(1-p)^n \le e^{-pn}$, where Hoeffding's one-sided bound gives only \BD{OneSided}\%.
+
 \paragraph{Other sources of variation.} The provider decides how much input it serves from cache, so cached tokens
 vary between identical runs; counting all input tokens keeps the primary metric independent of it, and cost shows its
 effect. The model is not deterministic at a fixed reasoning effort, which the repeats absorb. A run that ends in an error
@@ -262,7 +279,7 @@ without the \texttt{<answer>} block the skill asks for (\Q{BaseNoBlock} for the 
 variant); wrong answers were \Q{BaseWrong} and \Q{VariantWrong}, and errors \Q{BaseErrors} and \Q{VariantErrors}. Per
 task the input tokens moved in both directions, driven by a few long runs rather than by the instruction:
 
-\begin{itemize}
+{\sloppy\begin{itemize}
 \item \texttt{tonylexfi-evidence-audit}: \Q{TonylexfiEvidenceAuditInputChange}\% input tokens, because a few variant runs
   went on for up to \Q{TonylexfiEvidenceAuditVariantMaxCalls} calls and \Q{TonylexfiEvidenceAuditVariantMaxInput} input
   tokens, against the base's longest run of \Q{TonylexfiEvidenceAuditBaseMaxCalls} calls; the variant still answered
@@ -275,9 +292,28 @@ task the input tokens moved in both directions, driven by a few long runs rather
 \item \texttt{tonylexfi-facility-link} (\Q{TonylexfiFacilityLinkInputChange}\%), \texttt{tonylexfi-drift-plan}
   (\Q{TonylexfiDriftPlanInputChange}\%) and \texttt{tonylexfi-budget-portfolio} (\Q{TonylexfiBudgetPortfolioInputChange}\%)
   saved some input at about the same number of right answers.
-\end{itemize}
+\end{itemize}\par}
 \QW{} follows a system-prompt instruction about how to work far less reliably than \DS{}, and its main weakness on these
 tasks, ending without the answer block, is one the instruction does not address and may worsen by ending the work sooner.
+Nor is that weakness only a matter of format: of the \RescueQwenThreeSevenFlashRuns{} replies of either harness without
+the block, we put whatever answer each held elsewhere (in a misclosed tag, a code block or its last ``Label: value''
+lines) alone in the block and judged it with the case's own verifier, and only \RescueQwenThreeSevenFlashRight{} were
+right. Most are prose reports in place of the answer the skill asks for.
+
+\paragraph{Where the base's input goes.} To see what any change to the harness could save, we split the characters of
+every model request the base sent (its \MD{Runs} runs on each model, about \MD{CharsPerRun} and \MQ{CharsPerRun} thousand
+characters per run) by their source. Tool definitions are the largest part: \MD{Tools}\% on \DS{} and \MQ{Tools}\% on
+\QW{}. The prompt (the system prompt, the user's request, the skill and Claude Code's reminders) is \MD{Prompt}\% and
+\MQ{Prompt}\%, the model's own earlier turns \MD{Turns}\% and \MQ{Turns}\%, and tool results, the files read and the
+scripts' output, only \MD{Results}\% and \MQ{Results}\%. The context also barely repeats itself: in each run's last
+request, the prompt and tool-result blocks that nearly repeat an earlier one (Jaccard similarity of 8-word shingles of
+at least 0.8, the quantity MinHash estimates) are \MD{Repeated}\% and \MQ{Repeated}\% of their characters. The course's
+tools for large or repetitive inputs, sketches and samples of big files (Count-Min, HyperLogLog, reservoir sampling) or
+deduplication by MinHash and LSH, would thus save a few percent at most on these tasks, whose files are small; they
+would matter on tasks with large files or long logs. What the requests do repeat is the harness's fixed part: on \DS{},
+\MD{Unused}\% of the tool definitions by size are tools no run called (\MD{UnusedNames}), and on \QW{}, whose runs called
+\texttt{ToolSearch} \MQ{Searches} times per run and so loaded more tool definitions into every later call,
+\MQ{Unused}\% are.
 
 \begin{figure}[ht]
   \centering
@@ -297,7 +333,10 @@ the instruction then adds; the only lost answers come from one case whose orderi
 The instruction is worth giving where an agent explores and re-checks a lot, and costs a little where it does not.
 The effect is also model-dependent: on \QW{} the same three lines changed neither the calls nor the tokens beyond noise
 and cost a few answers, all of them replies that dropped the answer block. A prompt can remove turns only from a model that
-follows it; for a weaker model, the harness would have to enforce the workflow (or the answer format) itself.
+follows it, and enforcing the answer format would not rescue \QW{}, whose replies without the block rarely hold a right
+answer at all. Where the input goes points to a change that needs no obedience: most of every request is Claude Code's
+own tool definitions, many of them for tools these tasks never call. Dropping them changes the harness's settings rather
+than its prompt, which the benchmark treats as a new harness (its path A), and is the next step we would take.
 
 \appendix
 \section*{Appendix: an earlier study on the NanoAgent plugins}

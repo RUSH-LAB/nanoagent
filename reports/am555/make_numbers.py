@@ -9,10 +9,14 @@ run on every harness and model listed, or the script fails naming the first miss
 (a 429 from the provider, say) is a failure, with its error as the reason.
 """
 
+import importlib.util
 import json
 import re
+import shutil
 import sys
+import tempfile
 from dataclasses import dataclass
+from math import log, sqrt
 from pathlib import Path
 from random import Random
 from statistics import mean
@@ -301,10 +305,146 @@ def compare(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
     return "\n".join(lines) + "\n", "\n".join(parts)
 
 
+CONFIDENCE = 0.95
+SHINGLE = 8
+
+
+def bounds(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
+    """Hoeffding's and Chernoff's bounds on the share of runs right, per model (macros such as \\BoundQwenThreeSevenFlashDiff,
+    in points): how far one harness's share can be from its mean over these cases (Single), how far the base-to-variant
+    difference can be (Diff, the two-sample bound sqrt(ln(2/delta)(1/n + 1/m)/2)), the runs per harness that would make Diff
+    as narrow as the difference observed (Needed), and, for a harness with no failure in n runs, the failure rate above
+    which that would happen less than 1 - CONFIDENCE of the time: ln(1/delta)/n by Chernoff, since (1-p)^n <= e^(-pn)
+    (ZeroFail), against Hoeffding's one-sided sqrt(ln(1/delta)/(2n)) (OneSided)."""
+    delta = 1 - CONFIDENCE
+    lines = []
+    for model in config.models:
+        base = [r for task in config.tasks for r in grouped[task, config.base, model]]
+        var = [r for task in config.tasks for r in grouped[task, config.variant, model]]
+        n, m = len(base), len(var)
+        observed = sum(map(right, var)) / m - sum(map(right, base)) / n
+        values = {"Confidence": f"{100 * CONFIDENCE:.0f}", "Single": f"{100 * sqrt(log(2 / delta) / (2 * n)):.0f}",
+                  "Diff": f"{100 * sqrt(log(2 / delta) * (1 / n + 1 / m) / 2):.0f}", "Observed": f"{100 * observed:+.1f}",
+                  "Needed": f"{round(log(2 / delta) / observed ** 2, -2):,.0f}" if observed else "--",
+                  "OneSided": f"{100 * sqrt(log(1 / delta) / (2 * n)):.0f}", "ZeroFail": f"{100 * log(1 / delta) / n:.1f}"}
+        lines += [f"\\newcommand{{\\Bound{macro(short(model))}{key}}}{{{value}}}" for key, value in values.items()]
+    return "\n".join(lines) + "\n"
+
+
+def shingles(text: str) -> set[str]:
+    words = text.split()
+    return {" ".join(words[i:i + SHINGLE]) for i in range(max(1, len(words) - SHINGLE + 1))}
+
+
+def jaccard(a: set[str], b: set[str]) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def input_mix(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
+    """Where the base harness's input comes from, per model (macros such as \\MixQwenThreeSevenFlashTools, in percent of
+    the characters of all its runs' model requests): tool definitions (Tools), the prompt (the system prompt, the user's
+    prompt, the skill and the harness's reminders: Prompt), the model's own earlier turns (Turns) and tool results
+    (Results). Also the share of tool-definition characters that belong to tools no run on the model called (Unused,
+    named in UnusedNames), the ToolSearch calls per run (Searches), and the share of the prompt and tool-result characters
+    in each run's last request that nearly repeat an earlier block of it (Repeated: Jaccard similarity of 8-word shingles
+    of at least 0.8, the similarity MinHash estimates; with a few blocks per request it is computed exactly). Reads the
+    requests as Claude Code sends them (Anthropic's format)."""
+    lines = []
+    for model in config.models:
+        made = [r for task in config.tasks for r in grouped[task, config.base, model]]
+        chars = {"Tools": 0, "Prompt": 0, "Turns": 0, "Results": 0}
+        called, searches, repeated, blocks, definitions = set(), 0, 0, 0, {}
+        for r in made:
+            for entry in json.loads((r["folder"] / "transcript.json").read_text(encoding="utf-8"))["entries"]:
+                if entry["type"] == "assistant_tool_call":
+                    called.add(entry["content"].get("name"))
+                    searches += entry["content"].get("name") == "ToolSearch"
+            requests = sorted((r["folder"] / "raw" / "model").glob("*.request.json"))
+            for path in requests:
+                request = json.loads(path.read_text(encoding="utf-8"))
+                definitions |= {tool["name"]: len(json.dumps(tool)) for tool in request.get("tools") or []}
+                chars["Tools"] += len(json.dumps(request.get("tools") or []))
+                chars["Prompt"] += len(json.dumps(request.get("system") or ""))
+                for message in request["messages"]:
+                    for block in message["content"] if isinstance(message["content"], list) else [{"type": "text", "text": message["content"]}]:
+                        size = len(json.dumps(block, ensure_ascii=False))
+                        kind = "Results" if block["type"] == "tool_result" else "Turns" if message["role"] == "assistant" else "Prompt"
+                        chars[kind] += size
+            seen = []
+            for message in json.loads(requests[-1].read_text(encoding="utf-8"))["messages"]:
+                for block in message["content"] if isinstance(message["content"], list) else [{"type": "text", "text": message["content"]}]:
+                    if message["role"] != "user":
+                        continue
+                    text = json.dumps(block.get("content"), ensure_ascii=False) if block["type"] == "tool_result" else block.get("text", "")
+                    marks = shingles(text)
+                    blocks += len(text)
+                    repeated += len(text) * any(jaccard(marks, earlier) >= 0.8 for earlier in seen)
+                    seen.append(marks)
+        total, unused = sum(chars.values()), sorted(set(definitions) - called)
+        values = {key: f"{100 * value / total:.0f}" for key, value in chars.items()}
+        values |= {"Unused": f"{100 * sum(definitions[name] for name in unused) / sum(definitions.values()):.0f}",
+                   "UnusedNames": ", ".join(f"\\texttt{{{name}}}" for name in unused), "Searches": f"{searches / len(made):.2f}",
+                   "Repeated": f"{100 * repeated / blocks:.1f}", "Runs": len(made), "CharsPerRun": f"{total / len(made) / 1000:.0f}"}
+        lines += [f"\\newcommand{{\\Mix{macro(short(model))}{key}}}{{{value}}}" for key, value in values.items()]
+    return "\n".join(lines) + "\n"
+
+
+def candidate(reply: str) -> str | None:
+    """The answer a reply without an <answer> block may hold elsewhere: inside a tag opened as <answer> but closed as
+    something else, else in its last fenced code block, else in its last run of "Label: value" lines."""
+    found = re.findall(r"<answer>(.*?)(?:</\w+>|$)", reply, re.S) or re.findall(r"```[^\n]*\n(.*?)```", reply, re.S)
+    if found:
+        return found[-1].strip()
+    groups, current = [], []
+    for line in reply.splitlines():
+        if re.match(r"^\s*[-*]?\s*\**[A-Za-z][\w ()/.-]{0,40}\**\s*:\s*\S", line):
+            current.append(re.sub(r"\*\*|^\s*[-*]\s*", "", line))
+        elif current:
+            groups, current = [*groups, current], []
+    groups += [current] if current else []
+    return "\n".join(groups[-1]) if groups else None
+
+
+def rescued(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
+    """Of the base's and the variant's runs that failed only for lacking the <answer> block, per model, how many held a
+    right answer elsewhere in the reply (macros such as \\RescueQwenThreeSevenFlashRight): each such answer is put alone in
+    the block, in a copy of the run's folder, and judged by the case's own verifier, imported here. This bounds what a
+    harness that only enforced the answer format could win back."""
+    lines = []
+    for model in config.models:
+        failed = [r for task in config.tasks for harness in (config.base, config.variant) for r in grouped[task, harness, model]
+                  if r["result"]["error"] is None and "has no <answer>" in r["result"]["check"]["reason"]]
+        won = 0
+        for r in failed:
+            transcript = json.loads((r["folder"] / "transcript.json").read_text(encoding="utf-8"))
+            last = [entry for entry in transcript["entries"] if entry["type"] == "assistant_message"][-1]
+            answer = candidate(last["content"])
+            if answer is None:
+                continue
+            last["content"] = f"<answer>\n{answer}\n</answer>"
+            verifiers = ROOT / "tasks" / r["run"]["task"] / "verifiers"
+            with tempfile.TemporaryDirectory() as scratch:
+                copy = Path(scratch) / "run"
+                shutil.copytree(r["folder"], copy, ignore=shutil.ignore_patterns("raw"))
+                (copy / "transcript.json").write_text(json.dumps(transcript), encoding="utf-8")
+                for name, module in list(sys.modules.items()):  # each task's verifiers have their own helper modules
+                    if str(getattr(module, "__file__", "") or "").startswith(str(ROOT / "tasks")):
+                        del sys.modules[name]
+                sys.path.insert(0, str(verifiers))
+                spec = importlib.util.spec_from_file_location("verifier", verifiers / f"verifier_{r['run']['case']}.py")
+                verifier = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(verifier)
+                sys.path.remove(str(verifiers))
+                won += verifier.check(str(copy))["correct"]
+        lines += [f"\\newcommand{{\\Rescue{macro(short(model))}{key}}}{{{value}}}" for key, value in (("Runs", len(failed)), ("Right", won))]
+    return "\n".join(lines) + "\n"
+
+
 def main(config: ReportConfig) -> None:
     grouped = runs(config)
     if config.base and config.variant:
         macros, tables = compare(config, grouped)
+        macros += bounds(config, grouped) + input_mix(config, grouped) + rescued(config, grouped)
         (HERE / "compare.tex").write_text(tables, encoding="utf-8")
     else:
         macros = ""
