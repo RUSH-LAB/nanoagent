@@ -1,7 +1,8 @@
 _ > make_numbers.ReportConfig:
 
-# Our tasks, as named in tasks/.
-tasks: [sportsbrief-budget, sportsbrief-dedup, sportsbrief-factcheck, sportsbrief-schedule, sportsbrief-standings]
+# Our tasks, as named in tasks/: the five of hx50, then the five of sz128.
+tasks: [sportsbrief-budget, sportsbrief-dedup, sportsbrief-factcheck, sportsbrief-schedule, sportsbrief-standings,
+        sz-dependency-timeline, sz-event-session-groups, sz-fefo-allocation, sz-free-slot-grid, sz-reference-reconcile]
 # The models of our runs, as named in benchmark/config.yaml; the main figure shows the first.
 models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b]
 # The reference harnesses of Task 0.

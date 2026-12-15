@@ -65,8 +65,8 @@ def short(model: str) -> str:
 
 
 def brief(task: str) -> str:
-    """A task's name without the prefix all of ours share."""
-    return task.removeprefix("sportsbrief-")
+    """A task's name without its owner's prefix."""
+    return task.removeprefix("sportsbrief-").removeprefix("sz-")
 
 
 def runs(config: ReportConfig) -> dict[tuple[str, str, str], list[dict]]:
@@ -275,8 +275,16 @@ def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
         put(macro(brief(task)) + "SmallestStart", f"{min(sizes):,}")
         put(macro(brief(task)) + "LargestStart", f"{max(sizes):,}")
         put(macro(brief(task)) + "WithFiles", sum(size > 0 for size in sizes))
+        put(macro(brief(task)) + "WithoutFiles", sum(size == 0 for size in sizes))
         put(macro(brief(task)) + "Relative", sum(case.relative for case in plugins.use_cases(task)))
         put(macro(brief(task)) + "SkillChars", f"{len(next((plugins.TASKS / task / 'skill').glob('*/SKILL.md')).read_text(encoding='utf-8')):,}")
+    skills = [len(next((plugins.TASKS / task / "skill").glob("*/SKILL.md")).read_text(encoding="utf-8")) for task in config.tasks]
+    put("SmallestSkillChars", f"{min(skills):,}")
+    put("LargestSkillChars", f"{max(skills):,}")
+    cases = [case for task in config.tasks for case in plugins.use_cases(task)]
+    put("CasesWithoutFiles", sum(not case.files for case in cases))
+    put("CasesWithSeveralFiles", sum(len(case.files) > 1 for case in cases))
+    put("CasesRelative", sum(case.relative for case in cases))
     put("TotalTasks", len(config.tasks))
     put("TotalCases", sum(len(plugins.use_cases(task)) for task in config.tasks))
     put("TotalRuns", f"{len(every):,}")
@@ -293,8 +301,18 @@ def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
         put(macro("TaskZero", nick[model]) + "Failed", len(failed))
         put(macro("TaskZero", nick[model]) + "NoAnswer", sum(r["result"]["error"] is None and "<answer>" in why(r) for r in failed))
         put(macro("TaskZero", nick[model]) + "Errors", sum(r["result"]["error"] is not None for r in failed))
+        put(macro("TaskZero", nick[model]) + "RateLimited", sum("with 429:" in str(r["result"]["error"]) for r in failed))
+        put(macro("TaskZero", nick[model]) + "TimedOut", sum("timed out" in str(r["result"]["error"]) for r in failed))
         put(macro("TaskZero", nick[model]) + "FailedWithoutSkill", sum(r["efficiency"] is not None and not loads_skill(r) for r in failed))
         put(macro("TaskZero", nick[model]) + "LoadsSkill", sum(r["efficiency"] is not None and loads_skill(r) for r in made))
+    # What a baseline run took by how it ended: right, or with no answer block in its reply.
+    for model in config.models:
+        made = [r for r in over(config.baseline, model, None) if r["efficiency"] is not None]
+        ended = {"Right": [r for r in made if right(r)], "NoAnswer": [r for r in made if r["result"]["error"] is None and not right(r) and "<answer>" in why(r)]}
+        for how, those in ended.items():
+            if those:
+                put(macro(config.baseline, nick[model]) + how + "MeanInput", f"{mean(measured(r, 'input') for r in those):,.0f}")
+                put(macro(config.baseline, nick[model]) + how + "MeanRequests", f"{mean(measured(r, 'requests') for r in those):.1f}")
     put("BenchmarkVersion", plugins.benchmark_version())
     # What the variants' tool server and the benchmark's config state.
     server = (ROOT / "harnesses" / config.variants[-1] / "case_server.py").read_text(encoding="utf-8")
@@ -325,6 +343,8 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                     if not right(r):
                         # The verifiers word a reply with no answer block in two ways: one line for both.
                         reason = "the final reply has no <answer> block" if r["result"]["error"] is None and "<answer>" in why(r) else why(r)
+                        # A refused request's error ends in the provider's JSON body: its status says enough.
+                        reason = re.sub(r"(answered POST \S+ with \d+): \{.*", r"\1", reason, flags=re.S)
                         reasons.setdefault(reason if len(reason) <= 150 else reason[:150] + " ...", []).append(r["run"]["case"])
                 listed = []
                 for reason, cases in reasons.items():
@@ -334,13 +354,16 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                     failures.append(f"\\item \\textbf{{{tex(short(model))}, {tex(harness)}}} ({s['runs'] - s['right']} of {s['runs']} runs failed). " + "; ".join(listed) + ".")
             rows.append("\\midrule")
         parts += [
+            # The heading and its table stay on one page.
+            "\\par\\bigskip\\noindent\\begin{minipage}{\\linewidth}",
             f"\\paragraph{{{tex(task)}.}}",
             "\\begin{center}\\small",
             "\\begin{tabular}{llrrrcr}\\toprule",
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
             *rows[:-1],
             "\\bottomrule\\end{tabular}\\end{center}",
-            *(["{\\footnotesize\\noindent Failed runs, by model and harness:", "\\begin{itemize}\\setlength{\\itemsep}{1pt}\\setlength{\\parskip}{0pt}\\setlength{\\topsep}{2pt}", *failures, "\\end{itemize}}\n"]
+            "\\end{minipage}\\par\\smallskip",
+            *(["{\\footnotesize\\sloppy\\noindent Failed runs, by model and harness:", "\\begin{itemize}\\setlength{\\itemsep}{1pt}\\setlength{\\parskip}{0pt}\\setlength{\\topsep}{2pt}", *failures, "\\end{itemize}}\n"]
               if failures else ["{\\footnotesize\\noindent Failed runs: none.\\par}\n"]),
         ]
     return "\n".join(parts)
@@ -360,12 +383,14 @@ def results(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
                 rows.append(f"{tex(brief(task)) if task else 'all tasks'} & {tex(harness)} & {s['right']}/{s['runs']} & {s['requests']:.1f} & {s['input']:,.0f} & {against[0]} & {s['output']:,.0f} & {s['seconds']:.1f} & {against[1]} & {100 * s['cost'] / s['runs']:.2f} \\\\")
             rows.append("\\midrule")
         parts += [
+            "\\par\\bigskip\\noindent\\begin{minipage}{\\linewidth}",
             f"\\paragraph{{{tex(short(model))}.}}",
-            "\\begin{center}\\small\\setlength{\\tabcolsep}{4.5pt}",
+            "\\begin{center}\\footnotesize\\setlength{\\tabcolsep}{3.5pt}",
             "\\begin{tabular}{llcrrrrrrr}\\toprule",
             "Task & Harness & Right & Requests & Input & vs.\\ base & Output & Latency (s) & vs.\\ base & Cost (\\textcent) \\\\\\midrule",
             *rows[:-1],
-            "\\bottomrule\\end{tabular}\\end{center}\n",
+            "\\bottomrule\\end{tabular}\\end{center}",
+            "\\end{minipage}\\par\\smallskip\n",
         ]
     return "\n".join(parts)
 
@@ -381,7 +406,7 @@ def figures(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
         return [t + (i - (len(compared) - 1) / 2) * width for t in range(len(config.tasks))]
 
     model = config.models[0]
-    fig, axes = plt.subplots(3, 1, figsize=(7, 6.2), sharex=True)
+    fig, axes = plt.subplots(3, 1, figsize=(7.4, 6.6), sharex=True)
     for axis, (label, measure) in zip(axes, (("Model requests per run", "requests"), ("Input tokens per run", "input"), ("Latency per run (s)", "seconds"))):
         for i, harness in enumerate(compared):
             made = [[measured(r, measure) for r in grouped[task, harness, model]] for task in config.tasks]
@@ -390,21 +415,20 @@ def figures(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
             axis.bar(places(i), middle, width, yerr=[[m - q[0] for m, q in zip(middle, quarters)], [q[2] - m for m, q in zip(middle, quarters)]], capsize=2, error_kw={"linewidth": 0.7}, label=harness)
         axis.set_ylabel(label, fontsize=8)
         axis.tick_params(labelsize=8)
-    axes[-1].set_xticks(range(len(config.tasks)), [brief(task) for task in config.tasks], fontsize=8)
+    axes[-1].set_xticks(range(len(config.tasks)), [brief(task) for task in config.tasks], fontsize=7, rotation=25, ha="right")
     axes[0].legend(fontsize=8, ncol=len(compared), loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
     fig.tight_layout()
     fig.savefig(HERE / "main_plot.pdf")
     plt.close(fig)
 
-    fig, axes = plt.subplots(1, len(config.models), figsize=(7, 2.7), sharey=True, squeeze=False)
-    for axis, model in zip(axes[0], config.models):
+    fig, axes = plt.subplots(len(config.models), 1, figsize=(7.4, 4.6), sharex=True, squeeze=False)
+    for (axis,), model in zip(axes, config.models):
         for i, harness in enumerate(compared):
             made = [stats(grouped[task, harness, model]) for task in config.tasks]
             axis.bar(places(i), [100 * s["right"] / s["runs"] for s in made], width, label=harness)
-        axis.set_xticks(range(len(config.tasks)), [brief(task) for task in config.tasks], fontsize=7, rotation=20, ha="right")
-        axis.set_title(short(model), fontsize=9)
+        axis.set_ylabel(f"Runs right (%)\n{short(model)}", fontsize=8)
         axis.tick_params(labelsize=8)
-    axes[0][0].set_ylabel("Runs right (%)", fontsize=8)
+    axes[-1][0].set_xticks(range(len(config.tasks)), [brief(task) for task in config.tasks], fontsize=7, rotation=25, ha="right")
     handles, labels = axes[0][0].get_legend_handles_labels()
     fig.legend(handles, labels, fontsize=8, ncol=len(compared), loc="upper center", frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.93))

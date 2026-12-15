@@ -1,3 +1,4 @@
+\par\bigskip\noindent\begin{minipage}{\linewidth}
 \paragraph{sportsbrief-budget.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -14,7 +15,8 @@ gpt-oss-120b & hermes & 2,874 & 10,420 & 1,837 & 0/10 & 52.9 \\
 gpt-oss-120b & pi & 481 & 1,767 & 2,079 & 8/30 & 45.0 \\
 gpt-oss-120b & dsh & 2,461 & 9,628 & 1,956 & 6/10 & 51.5 \\
 \bottomrule\end{tabular}\end{center}
-{\footnotesize\noindent Failed runs, by model and harness:
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
 \item \textbf{gpt-oss-120b, claude} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
 \item \textbf{gpt-oss-120b, codex} (9 of 10 runs failed). cases 001, 002, 003, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
@@ -23,6 +25,7 @@ gpt-oss-120b & dsh & 2,461 & 9,628 & 1,956 & 6/10 & 51.5 \\
 \item \textbf{gpt-oss-120b, dsh} (4 of 10 runs failed). cases 004, 005, 008, 010: the final reply has no \textless{}answer\textgreater{} block.
 \end{itemize}}
 
+\par\bigskip\noindent\begin{minipage}{\linewidth}
 \paragraph{sportsbrief-dedup.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -39,7 +42,8 @@ gpt-oss-120b & hermes & 9,242 & 90,161 & 3,510 & 0/10 & 91.8 \\
 gpt-oss-120b & pi & 2,190 & 12,053 & 1,558 & 28/30 & 39.8 \\
 gpt-oss-120b & dsh & 4,346 & 25,018 & 1,412 & 7/10 & 37.8 \\
 \bottomrule\end{tabular}\end{center}
-{\footnotesize\noindent Failed runs, by model and harness:
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
 \item \textbf{gpt-oss-120b, claude} (7 of 10 runs failed). cases 001, 004, 006, 010: the final reply has no \textless{}answer\textgreater{} block; case 002: 'r05: duplicate of r03' should be 'r07: duplicate of r05'; case 005: 'r03: duplicate of r01' should be 'r03: duplicate of r02'; case 007: 'r06: duplicate of r04' should be 'Duplicates: none'.
 \item \textbf{gpt-oss-120b, codex} (2 of 10 runs failed). cases 006, 010: the final reply has no \textless{}answer\textgreater{} block.
@@ -48,6 +52,7 @@ gpt-oss-120b & dsh & 4,346 & 25,018 & 1,412 & 7/10 & 37.8 \\
 \item \textbf{gpt-oss-120b, dsh} (3 of 10 runs failed). cases 004, 006, 008: the final reply has no \textless{}answer\textgreater{} block.
 \end{itemize}}
 
+\par\bigskip\noindent\begin{minipage}{\linewidth}
 \paragraph{sportsbrief-factcheck.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -64,7 +69,8 @@ gpt-oss-120b & hermes & 4,693 & 71,009 & 3,695 & 0/10 & 102.8 \\
 gpt-oss-120b & pi & 1,430 & 5,902 & 936 & 4/30 & 19.3 \\
 gpt-oss-120b & dsh & 3,744 & 26,483 & 1,125 & 4/10 & 32.5 \\
 \bottomrule\end{tabular}\end{center}
-{\footnotesize\noindent Failed runs, by model and harness:
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
 \item \textbf{gpt-oss-120b, claude} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
 \item \textbf{gpt-oss-120b, codex} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
@@ -73,6 +79,7 @@ gpt-oss-120b & dsh & 3,744 & 26,483 & 1,125 & 4/10 & 32.5 \\
 \item \textbf{gpt-oss-120b, dsh} (6 of 10 runs failed). case 002: answer line 10 is 'Claim 10: supported (52)', expected 'Claim 10: not found'; cases 003, 004, 009: the final reply has no \textless{}answer\textgreater{} block; case 005: answer line 2 is 'Claim 2: supported (27)', expected 'Claim 2: not found'; case 007: answer line 6 is 'Claim 6: supported (41)', expected 'Claim 6: not found'.
 \end{itemize}}
 
+\par\bigskip\noindent\begin{minipage}{\linewidth}
 \paragraph{sportsbrief-schedule.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -89,7 +96,8 @@ gpt-oss-120b & hermes & 14,819 & 157,242 & 6,980 & 0/10 & 183.5 \\
 gpt-oss-120b & pi & 3,245 & 20,336 & 2,201 & 3/30 & 56.7 \\
 gpt-oss-120b & dsh & 7,891 & 46,452 & 2,201 & 1/10 & 59.4 \\
 \bottomrule\end{tabular}\end{center}
-{\footnotesize\noindent Failed runs, by model and harness:
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
 \item \textbf{gpt-oss-120b, claude} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
 \item \textbf{gpt-oss-120b, codex} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 007, 008: the final reply has no \textless{}answer\textgreater{} block; case 006: the answer has 'Games: 13 (6 home, 7 away)' where 'Games: 14 (6 home, 8 away)' belongs; case 009: the answer has 'Games: 14 (7 home, 7 away)' where 'Games: 15 (8 home, 7 away)' belongs; case 010: the answer has 'Games: 14 (5 home, 9 away)' where 'Games: 13 (4 home, 9 away)' belongs.
@@ -98,6 +106,7 @@ gpt-oss-120b & dsh & 7,891 & 46,452 & 2,201 & 1/10 & 59.4 \\
 \item \textbf{gpt-oss-120b, dsh} (9 of 10 runs failed). cases 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
 \end{itemize}}
 
+\par\bigskip\noindent\begin{minipage}{\linewidth}
 \paragraph{sportsbrief-standings.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -114,11 +123,153 @@ gpt-oss-120b & hermes & 10,390 & 51,590 & 1,986 & 0/10 & 44.5 \\
 gpt-oss-120b & pi & 1,412 & 7,560 & 2,380 & 7/30 & 62.3 \\
 gpt-oss-120b & dsh & 3,091 & 24,359 & 2,375 & 3/10 & 58.7 \\
 \bottomrule\end{tabular}\end{center}
-{\footnotesize\noindent Failed runs, by model and harness:
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
 \item \textbf{gpt-oss-120b, claude} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
 \item \textbf{gpt-oss-120b, codex} (9 of 10 runs failed). cases 001, 002, 003, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} block; case 007: the answer has '1. Glenhaven: 13-3, 0.812, GB 0.0, +90' where '1. Glenhaven: 13-3, 0.813, GB 0.0, +90' belongs; case 010: the answer has '5. Juniper Flats: 0-0, 0.000, GB 0.5, +0' where '5. Juniper Flats: 0-0, 0.000, GB 0.5, 0' belongs.
 \item \textbf{gpt-oss-120b, hermes} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
 \item \textbf{gpt-oss-120b, pi} (23 of 30 runs failed). cases 001 (3 runs), 002, 003 (2 runs), 004, 005 (3 runs), 006, 007 (2 runs), 008 (2 runs), 009 (2 runs), 010 (2 runs): the final reply has no \textless{}answer\textgreater{} block; case 004: the answer has '1. Cobalt Dental: 6-1, 0.857, GB 0.0, +49' where '1. Birchwood Legal: 4-0, 1.000, GB 0.0, +50' belongs; case 004: the answer has '3. Dune Analytics: 1-4, 0.200, GB 3.5, -46' where '3. Everline Bank: 1-3, 0.250, GB 3.0, -37' belongs; case 006: the answer has '1. Ballard Bulldogs: 0-0, 0.000, GB 0.0, +0' where '1. Ballard Bulldogs: 0-0, 0.000, GB 0.0, 0' belongs; case 008: the answer has '3. Net Results: 3-3, 0.500, GB 2.5, -5' where '3. Fast Break Club: 3-3, 0.500, GB 2.5, +7' belongs.
 \item \textbf{gpt-oss-120b, dsh} (7 of 10 runs failed). cases 001, 002, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} block; case 003: the answer has '5. Brick City: 0-3, 0.000, GB 2.5, -39' where '5. Dunk Tank: 0-0, 0.000, GB 1.0, 0' belongs.
+\end{itemize}}
+
+\par\bigskip\noindent\begin{minipage}{\linewidth}
+\paragraph{sz-dependency-timeline.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 8,845 & 23,469 & 1,473 & 10/10 & 4.6 \\
+deepseek-v4.1-flash-1017 & codex & 15,206 & 20,362 & 1,879 & 10/10 & 6.5 \\
+deepseek-v4.1-flash-1017 & hermes & 28,070 & 38,648 & 1,355 & 8/10 & 8.5 \\
+deepseek-v4.1-flash-1017 & pi & 2,500 & 6,355 & 1,177 & 29/30 & 4.6 \\
+deepseek-v4.1-flash-1017 & dsh & 14,835 & 16,933 & 1,130 & 9/10 & 5.3 \\
+\midrule
+gpt-oss-120b & claude & 1,971 & 16,192 & 1,802 & 0/10 & 34.3 \\
+gpt-oss-120b & codex & 2,602 & 17,694 & 2,049 & 0/10 & 39.8 \\
+gpt-oss-120b & hermes & 7,283 & 80,645 & 3,958 & 0/10 & 81.8 \\
+gpt-oss-120b & pi & 727 & 3,355 & 1,569 & 1/30 & 31.2 \\
+gpt-oss-120b & dsh & 2,560 & 14,640 & 1,687 & 5/10 & 33.0 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{deepseek-v4.1-flash-1017, hermes} (2 of 10 runs failed). case 005: the schedule is ['Roast the chicken: start 120, finish 195', 'Gravy: start 210, finish 220', 'Serve: start 220, finish 220', 'Total: 220'], not ['Roas ...; case 009: the schedule is ['Proof Approval: start 11, finish 11', 'Badge Pickup: start 13, finish 14', 'Doors Open: start 15, finish 15', 'Total: 17'], not ['Pr ....
+\item \textbf{deepseek-v4.1-flash-1017, pi} (1 of 30 runs failed). case 004: the schedule is ['Movers: start 8, finish 9', 'Working from the new place: start 10, finish 10', 'Total: 13'], not ['Movers: start 8, finish 9', 'Firs ....
+\item \textbf{deepseek-v4.1-flash-1017, dsh} (1 of 10 runs failed). case 004: the schedule is ['Movers: start 8, finish 9', 'Working from the new place: start 10, finish 10', 'Total: 13'], not ['Movers: start 8, finish 9', 'Firs ....
+\item \textbf{gpt-oss-120b, claude} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, codex} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, hermes} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, pi} (29 of 30 runs failed). cases 001 (3 runs), 002 (3 runs), 003 (3 runs), 004, 005, 006 (3 runs), 007 (3 runs), 008 (3 runs), 009 (3 runs), 010 (2 runs): the final reply has no \textless{}answer\textgreater{} block; case 004: the schedule is ['Movers: start 8, finish 9', 'Working from the new place: start 10, finish 10', 'Total: 13'], not ['Movers: start 8, finish 9', 'Work ...; case 004: the schedule is ['Movers: start 8, finish 9', 'Working from the new place: start 10, finish 10', 'Total: 13'], not ['Movers: start 8, finish 9', 'Firs ...; case 005 (2 runs): OpenRouter answered POST /api/v1/chat/completions with 429.
+\item \textbf{gpt-oss-120b, dsh} (5 of 10 runs failed). case 004: the schedule is ['Movers: start 8, finish 9', 'Working from the new place: start 10, finish 10', 'Total: 13'], not ['Movers: start 8, finish 9', 'Firs ...; cases 006, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\end{itemize}}
+
+\par\bigskip\noindent\begin{minipage}{\linewidth}
+\paragraph{sz-event-session-groups.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 26,509 & 41,244 & 2,079 & 10/10 & 6.4 \\
+deepseek-v4.1-flash-1017 & codex & 17,830 & 21,868 & 1,505 & 10/10 & 6.1 \\
+deepseek-v4.1-flash-1017 & hermes & 36,557 & 46,722 & 977 & 10/10 & 8.2 \\
+deepseek-v4.1-flash-1017 & pi & 3,345 & 9,385 & 1,299 & 30/30 & 4.7 \\
+deepseek-v4.1-flash-1017 & dsh & 18,470 & 20,693 & 1,035 & 10/10 & 5.8 \\
+\midrule
+gpt-oss-120b & claude & 5,600 & 34,297 & 1,768 & 0/10 & 34.4 \\
+gpt-oss-120b & codex & 4,250 & 24,685 & 1,690 & 7/10 & 37.0 \\
+gpt-oss-120b & hermes & 12,102 & 94,554 & 4,183 & 1/10 & 87.0 \\
+gpt-oss-120b & pi & 1,300 & 6,809 & 1,491 & 18/30 & 30.7 \\
+gpt-oss-120b & dsh & 3,184 & 18,074 & 1,482 & 8/10 & 34.1 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{gpt-oss-120b, claude} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, codex} (3 of 10 runs failed). cases 003, 005, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, hermes} (9 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, pi} (12 of 30 runs failed). cases 002 (2 runs), 003 (3 runs), 004, 005 (3 runs), 010 (3 runs): the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, dsh} (2 of 10 runs failed). case 001: u\_1842's session ['ev456430', 'ev484537', 'ev375401', 'ev955398'] is not one of the right sessions, in order; case 008: OpenRouter answered POST /api/v1/chat/completions with 429.
+\end{itemize}}
+
+\par\bigskip\noindent\begin{minipage}{\linewidth}
+\paragraph{sz-fefo-allocation.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 9,229 & 24,253 & 932 & 10/10 & 3.6 \\
+deepseek-v4.1-flash-1017 & codex & 13,158 & 16,968 & 1,032 & 10/10 & 4.8 \\
+deepseek-v4.1-flash-1017 & hermes & 27,430 & 37,562 & 642 & 9/10 & 7.1 \\
+deepseek-v4.1-flash-1017 & pi & 2,167 & 6,933 & 711 & 28/30 & 3.6 \\
+deepseek-v4.1-flash-1017 & dsh & 12,928 & 15,011 & 603 & 10/10 & 4.4 \\
+\midrule
+gpt-oss-120b & claude & 4,675 & 16,455 & 961 & 0/10 & 19.4 \\
+gpt-oss-120b & codex & 2,618 & 14,727 & 1,076 & 3/10 & 23.8 \\
+gpt-oss-120b & hermes & 7,958 & 35,889 & 1,016 & 0/10 & 23.6 \\
+gpt-oss-120b & pi & 938 & 4,135 & 934 & 10/30 & 19.2 \\
+gpt-oss-120b & dsh & 3,245 & 15,681 & 1,040 & 5/10 & 23.6 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{deepseek-v4.1-flash-1017, hermes} (1 of 10 runs failed). case 010: line 3 of the answer is C1154 14 where the pick is C1154 24.
+\item \textbf{deepseek-v4.1-flash-1017, pi} (2 of 30 runs failed). case 004: line 2 of the answer is P5530 50 where the pick is P5528 25; case 009: line 1 of the answer is T3046 9 where the pick is T3038 13.
+\item \textbf{gpt-oss-120b, claude} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, codex} (7 of 10 runs failed). cases 002, 003, 004, 007, 009: the final reply has no \textless{}answer\textgreater{} block; cases 005, 006: OpenRouter answered POST /api/v1/responses with 429.
+\item \textbf{gpt-oss-120b, hermes} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, pi} (20 of 30 runs failed). cases 001 (3 runs), 002, 003 (2 runs), 004, 005 (2 runs), 006 (2 runs), 007 (2 runs), 009 (3 runs), 010: the final reply has no \textless{}answer\textgreater{} block; case 002: line 1 of the answer is Y115 20 where the pick is Y121 10; case 006: line 1 of the answer is A9814 17 where the pick is A9809 16; case 010: line 1 of the answer is C1057 12 where the pick is C1103 16.
+\item \textbf{gpt-oss-120b, dsh} (5 of 10 runs failed). cases 004, 005, 007, 008: the final reply has no \textless{}answer\textgreater{} block; case 006: OpenRouter answered POST /api/v1/chat/completions with 429.
+\end{itemize}}
+
+\par\bigskip\noindent\begin{minipage}{\linewidth}
+\paragraph{sz-free-slot-grid.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 23,424 & 38,962 & 2,307 & 10/10 & 6.2 \\
+deepseek-v4.1-flash-1017 & codex & 18,125 & 22,626 & 2,132 & 10/10 & 7.6 \\
+deepseek-v4.1-flash-1017 & hermes & 34,394 & 45,004 & 1,235 & 10/10 & 8.1 \\
+deepseek-v4.1-flash-1017 & pi & 5,666 & 11,725 & 1,568 & 29/30 & 5.6 \\
+deepseek-v4.1-flash-1017 & dsh & 22,848 & 25,627 & 1,619 & 10/10 & 6.4 \\
+\midrule
+gpt-oss-120b & claude & 2,042 & 14,717 & 2,089 & 0/10 & 38.7 \\
+gpt-oss-120b & codex & 2,637 & 16,027 & 2,701 & 0/10 & 53.2 \\
+gpt-oss-120b & hermes & 8,621 & 39,422 & 2,800 & 0/10 & 58.3 \\
+gpt-oss-120b & pi & 905 & 3,938 & 2,008 & 8/30 & 37.5 \\
+gpt-oss-120b & dsh & 3,258 & 13,375 & 2,347 & 5/10 & 45.5 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{deepseek-v4.1-flash-1017, pi} (1 of 30 runs failed). case 001: the answer is ['09:00-09:45', '11:00-11:45', '11:30-12:15', '12:30-13:15', '13:00-13:45', 'Total: 5'], not ['09:00-09:45', '11:00-11:45', '11:30-12:15 ....
+\item \textbf{gpt-oss-120b, claude} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 009, 010: the final reply has no \textless{}answer\textgreater{} block; case 008: OpenRouter answered POST /api/v1/messages?beta=true with 429.
+\item \textbf{gpt-oss-120b, codex} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, hermes} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009: the final reply has no \textless{}answer\textgreater{} block; case 010: the answer is ['10:45-11:05', 'Total: 1'], not ['Total: 0'].
+\item \textbf{gpt-oss-120b, pi} (22 of 30 runs failed). cases 001, 002 (2 runs), 003 (3 runs), 004 (3 runs), 005 (2 runs), 006 (2 runs), 007, 008 (2 runs), 009 (3 runs), 010 (2 runs): the final reply has no \textless{}answer\textgreater{} block; case 007: OpenRouter answered POST /api/v1/chat/completions with 429.
+\item \textbf{gpt-oss-120b, dsh} (5 of 10 runs failed). case 002: the answer is ['02:10-02:50', '03:30-04:10', '04:50-05:30', 'Total: 3'], not ['14:10-14:50', '15:30-16:10', '16:50-17:30', 'Total: 3']; cases 003, 006, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\end{itemize}}
+
+\par\bigskip\noindent\begin{minipage}{\linewidth}
+\paragraph{sz-reference-reconcile.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 18,970 & 34,454 & 1,898 & 10/10 & 5.5 \\
+deepseek-v4.1-flash-1017 & codex & 18,432 & 22,026 & 1,778 & 10/10 & 6.1 \\
+deepseek-v4.1-flash-1017 & hermes & 34,035 & 44,466 & 1,200 & 10/10 & 8.9 \\
+deepseek-v4.1-flash-1017 & pi & 4,617 & 8,923 & 1,316 & 30/30 & 5.0 \\
+deepseek-v4.1-flash-1017 & dsh & 17,677 & 20,250 & 1,169 & 10/10 & 5.4 \\
+\midrule
+gpt-oss-120b & claude & 6,221 & 27,019 & 1,386 & 2/10 & 29.5 \\
+gpt-oss-120b & codex & 3,690 & 24,782 & 1,448 & 9/10 & 32.8 \\
+gpt-oss-120b & hermes & 10,381 & 102,221 & 3,678 & 0/10 & 84.8 \\
+gpt-oss-120b & pi & 1,454 & 6,146 & 1,219 & 11/30 & 57.5 \\
+gpt-oss-120b & dsh & 3,421 & 18,616 & 1,214 & 8/10 & 27.7 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\smallskip
+{\footnotesize\sloppy\noindent Failed runs, by model and harness:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{gpt-oss-120b, claude} (8 of 10 runs failed). cases 001, 003, 004, 005, 006, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, codex} (1 of 10 runs failed). case 006: line 2 of the answer is DEP-9201 198.67 198.67 0.00 where it should be DD-6345 -37.25 -37.52 0.27.
+\item \textbf{gpt-oss-120b, hermes} (10 of 10 runs failed). cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} block.
+\item \textbf{gpt-oss-120b, pi} (19 of 30 runs failed). cases 001 (2 runs), 004 (2 runs), 005 (3 runs), 006, 007 (3 runs), 010 (2 runs): the final reply has no \textless{}answer\textgreater{} block; case 003: timed out after 900 s; case 006 (2 runs): line 2 of the answer is DEP-9201 198.67 198.67 0.00 where it should be DD-6345 -37.25 -37.52 0.27; case 009 (3 runs): line 2 of the answer is DEP-6025 84.95 84.95 0.00 where it should be DD-5225 -104.28 -104.28 0.00.
+\item \textbf{gpt-oss-120b, dsh} (2 of 10 runs failed). case 001: the final reply has no \textless{}answer\textgreater{} block; case 006: line 2 of the answer is DEP-9201 198.67 198.67 0.00 where it should be DD-6345 -37.25 -37.52 0.27.
 \end{itemize}}
