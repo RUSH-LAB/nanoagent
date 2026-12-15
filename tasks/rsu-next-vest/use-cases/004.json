@@ -1,0 +1,8 @@
+{
+  "prompt": "whats my next vest worth after taxes? stock is 178.90, they keep 30%. export attached",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Awards_Export.csv": "use-cases/files/004/Awards_Export.csv"
+  },
+  "dates": "relative"
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Left my minesweeper bot running overnight and it logged five games. Can you replay the third one for me? I want to know exactly which of its clicks went through, how it ended, and how much of the board was open by then.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "overnight_games.jsonl": "use-cases/files/007/overnight_games.jsonl"
+  }
+}

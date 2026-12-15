@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm adding a regression test for the replay function in my minesweeper project. The board and the bot's click order are already in the test, I just haven't worked out what the asserts should expect. Which clicks count as reveals, does the bot win or lose, and how many safe squares are open at the end?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "test_replay.py": "use-cases/files/009/test_replay.py"
+  }
+}

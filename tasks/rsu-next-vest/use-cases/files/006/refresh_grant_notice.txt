@@ -1,0 +1,23 @@
+From: Equity Plan Administrator <equity@brightwater-analytics.example>
+Subject: Your annual refresh award
+
+Hello Daniel,
+
+In recognition of your contributions this year, you have been granted an additional restricted stock unit award
+under the Brightwater Analytics 2019 Stock Plan. The details are below; please accept the award in the equity
+portal within 45 days.
+
+NOTICE OF RESTRICTED STOCK UNIT AWARD
+
+  Participant: Daniel Okafor
+  Award Number: BWA-2240
+  Grant Date: {{-35m+20d|%B %-d, %Y}}
+  Vesting Commencement Date: {{-35m|%B %-d, %Y}}
+  Number of Restricted Stock Units: 1,800
+  Vesting Schedule: 4 years, 1 year cliff, annual
+
+Vesting is subject to your continued service with the Company through each vesting date. Shares are delivered
+after each vesting date, net of any shares withheld to satisfy tax withholding.
+
+Equity Plan Administrator
+Brightwater Analytics
