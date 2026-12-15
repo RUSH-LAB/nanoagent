@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm backtesting the gap finder on the workshop papers with my advisor's settings: concepts need 18 papers through 2019, cosine 0.7, Jaccard up to 0.025, and 5 joint papers afterwards is enough to call a gap closed. How many gaps does that give, and which of them closed? The tagger output and the paper years are attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "concepts.jsonl": "use-cases/files/009/concepts.jsonl",
+    "papers.csv": "use-cases/files/009/papers.csv"
+  }
+}

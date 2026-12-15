@@ -1,0 +1,23 @@
+{
+  "prompt": "I downloaded the CoNLL volumes from the Anthology and tagged them with our pipeline. I'm reviewing for CoNLL this year and I'm curious what the conference has lost interest in since 2019. Taking 2019 on its own against 2022 through 2024, which 6 concepts fell the most? Count a concept once it has 5 papers over the two periods.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "2020.conll-1.bib": "use-cases/files/005/2020.conll-1.bib",
+    "2020.conll-shared.bib": "use-cases/files/005/2020.conll-shared.bib",
+    "2021.conll-1.bib": "use-cases/files/005/2021.conll-1.bib",
+    "2022.conll-1.bib": "use-cases/files/005/2022.conll-1.bib",
+    "2023.conll-1.bib": "use-cases/files/005/2023.conll-1.bib",
+    "2024.conll-1.bib": "use-cases/files/005/2024.conll-1.bib",
+    "K16-1.bib": "use-cases/files/005/K16-1.bib",
+    "K16-2.bib": "use-cases/files/005/K16-2.bib",
+    "K17-1.bib": "use-cases/files/005/K17-1.bib",
+    "K17-2.bib": "use-cases/files/005/K17-2.bib",
+    "K17-3.bib": "use-cases/files/005/K17-3.bib",
+    "K18-1.bib": "use-cases/files/005/K18-1.bib",
+    "K18-2.bib": "use-cases/files/005/K18-2.bib",
+    "K18-3.bib": "use-cases/files/005/K18-3.bib",
+    "K19-1.bib": "use-cases/files/005/K19-1.bib",
+    "K19-2.bib": "use-cases/files/005/K19-2.bib",
+    "concepts.jsonl": "use-cases/files/005/concepts.jsonl"
+  }
+}

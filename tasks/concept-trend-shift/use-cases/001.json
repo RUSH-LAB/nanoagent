@@ -1,0 +1,16 @@
+{
+  "prompt": "BEA files are in this folder: every volume's bib from the Anthology, plus our concept tagger's output. I'm writing a short history of the workshop and want to see what took off right before the pandemic. Which 4 concepts grew the most from 2017 and 2018 to 2019 and 2020? A concept needs at least 6 papers across those years to count.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "2020.bea-1.bib": "use-cases/files/001/2020.bea-1.bib",
+    "2021.bea-1.bib": "use-cases/files/001/2021.bea-1.bib",
+    "2022.bea-1.bib": "use-cases/files/001/2022.bea-1.bib",
+    "2023.bea-1.bib": "use-cases/files/001/2023.bea-1.bib",
+    "2024.bea-1.bib": "use-cases/files/001/2024.bea-1.bib",
+    "W16-05.bib": "use-cases/files/001/W16-05.bib",
+    "W17-50.bib": "use-cases/files/001/W17-50.bib",
+    "W18-05.bib": "use-cases/files/001/W18-05.bib",
+    "W19-44.bib": "use-cases/files/001/W19-44.bib",
+    "concepts.jsonl": "use-cases/files/001/concepts.jsonl"
+  }
+}

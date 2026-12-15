@@ -1,0 +1,86 @@
+{"concept": "abstractive summarization", "papers": ["2022.wassa-1.32"]}
+{"concept": "active learning", "papers": ["2023.wassa-1.22"]}
+{"concept": "adversarial examples", "papers": ["2024.wassa-1.11"]}
+{"concept": "adversarial training", "papers": ["2021.wassa-1.6", "2024.wassa-1.39"]}
+{"concept": "annotation tools", "papers": ["2021.wassa-1.20"]}
+{"concept": "aspect-based sentiment analysis", "papers": ["2022.wassa-1.5", "2023.wassa-1.3", "2024.wassa-1.3", "2024.wassa-1.6", "W17-5218", "W17-5224", "W18-6217"]}
+{"concept": "author profiling", "papers": ["2022.wassa-1.35"]}
+{"concept": "back-translation", "papers": ["2023.wassa-1.45", "2024.wassa-1.53"]}
+{"concept": "beam search", "papers": ["2024.wassa-1.22"]}
+{"concept": "benchmark datasets", "papers": ["2021.wassa-1.8", "2022.wassa-1.17", "2022.wassa-1.7", "2023.wassa-1.22", "2023.wassa-1.27", "2023.wassa-1.3", "W17-5202", "W18-6220", "W19-1301"]}
+{"concept": "calibration", "papers": ["2024.wassa-1.27", "2024.wassa-1.32"]}
+{"concept": "catastrophic forgetting", "papers": ["2021.wassa-1.13"]}
+{"concept": "chatbots", "papers": ["2024.wassa-1.22"]}
+{"concept": "citation recommendation", "papers": ["2022.wassa-1.32"]}
+{"concept": "code-switching", "papers": ["2023.wassa-1.61", "2024.wassa-1.19"]}
+{"concept": "computational argumentation", "papers": ["W17-5208"]}
+{"concept": "contextual embeddings", "papers": ["2022.wassa-1.9", "2023.wassa-1.55"]}
+{"concept": "contrastive learning", "papers": ["2023.wassa-1.37", "2023.wassa-1.59"]}
+{"concept": "controllable text generation", "papers": ["2023.wassa-1.30"]}
+{"concept": "cross-lingual transfer", "papers": ["2024.wassa-1.12"]}
+{"concept": "crowdsourcing", "papers": ["2022.wassa-1.4"]}
+{"concept": "curriculum learning", "papers": ["2021.wassa-1.13"]}
+{"concept": "data augmentation", "papers": ["2022.wassa-1.22", "2022.wassa-1.28", "2022.wassa-1.35", "2023.wassa-1.1", "2023.wassa-1.23", "2023.wassa-1.54", "2023.wassa-1.60", "2024.wassa-1.39", "2024.wassa-1.40", "2024.wassa-1.48", "2024.wassa-1.53"]}
+{"concept": "distant supervision", "papers": ["W18-6215"]}
+{"concept": "domain adaptation", "papers": ["2022.wassa-1.11", "2023.wassa-1.17", "2024.wassa-1.23", "W16-0422", "W17-5213", "W18-6238"]}
+{"concept": "domain generalization", "papers": ["2023.wassa-1.5"]}
+{"concept": "efficient transformers", "papers": ["2021.wassa-1.14"]}
+{"concept": "emotion recognition", "papers": ["2021.wassa-1.21", "2023.wassa-1.21", "2024.wassa-1.2", "W17-5223", "W18-6225", "W18-6231"]}
+{"concept": "evaluation metrics", "papers": ["2024.wassa-1.32"]}
+{"concept": "fake news detection", "papers": ["2024.wassa-1.20"]}
+{"concept": "few-shot learning", "papers": ["2022.wassa-1.12", "2022.wassa-1.14", "2023.wassa-1.3", "2023.wassa-1.53", "2023.wassa-1.61", "2024.wassa-1.49"]}
+{"concept": "figurative language", "papers": ["2024.wassa-1.41", "2024.wassa-1.53"]}
+{"concept": "hate speech detection", "papers": ["2021.wassa-1.16", "2023.wassa-1.25", "2024.wassa-1.5"]}
+{"concept": "human evaluation", "papers": ["2022.wassa-1.34", "2023.wassa-1.20", "W19-1311"]}
+{"concept": "in-context learning", "papers": ["2024.wassa-1.14", "2024.wassa-1.17", "2024.wassa-1.27", "2024.wassa-1.51"]}
+{"concept": "information retrieval", "papers": ["2023.wassa-1.6"]}
+{"concept": "instruction tuning", "papers": ["2023.wassa-1.3"]}
+{"concept": "interpretability", "papers": ["2021.wassa-1.1", "2021.wassa-1.4", "2023.wassa-1.13", "2024.wassa-1.45", "W18-6246"]}
+{"concept": "knowledge distillation", "papers": ["2024.wassa-1.45"]}
+{"concept": "knowledge graphs", "papers": ["2024.wassa-1.36"]}
+{"concept": "language identification", "papers": ["W18-6218"]}
+{"concept": "language modeling", "papers": ["2023.wassa-1.22", "2024.wassa-1.26"]}
+{"concept": "large language models", "papers": ["2022.wassa-1.29", "2022.wassa-1.31", "2023.wassa-1.19", "2023.wassa-1.23", "2023.wassa-1.26", "2023.wassa-1.29", "2023.wassa-1.34", "2023.wassa-1.45", "2023.wassa-1.58", "2024.wassa-1.1", "2024.wassa-1.10", "2024.wassa-1.12", "2024.wassa-1.14", "2024.wassa-1.17", "2024.wassa-1.22", "2024.wassa-1.35", "2024.wassa-1.41", "2024.wassa-1.44", "2024.wassa-1.47", "2024.wassa-1.49", "2024.wassa-1.50", "2024.wassa-1.6", "2024.wassa-1.9"]}
+{"concept": "learning to rank", "papers": ["W19-1310"]}
+{"concept": "long short-term memory", "papers": ["2022.wassa-1.17", "2023.wassa-1.55", "W17-5226", "W17-5227", "W17-5229", "W18-6230", "W18-6232", "W19-1307"]}
+{"concept": "low-rank adaptation", "papers": ["2023.wassa-1.45"]}
+{"concept": "low-resource languages", "papers": ["2021.wassa-1.20", "2021.wassa-1.7", "2022.wassa-1.18", "2022.wassa-1.19", "2023.wassa-1.59", "2024.wassa-1.15", "2024.wassa-1.19"]}
+{"concept": "machine translation", "papers": ["2022.wassa-1.12", "2024.wassa-1.47", "W17-5219"]}
+{"concept": "masked language modeling", "papers": ["2023.wassa-1.22"]}
+{"concept": "meta-learning", "papers": ["2021.wassa-1.27"]}
+{"concept": "multi-task learning", "papers": ["2021.wassa-1.12", "2021.wassa-1.29", "2022.wassa-1.29", "2022.wassa-1.8", "2023.wassa-1.3", "2023.wassa-1.54", "2023.wassa-1.9", "2024.wassa-1.46", "W18-6243", "W18-6244", "W19-1301"]}
+{"concept": "multilingual language models", "papers": ["2023.wassa-1.19", "2024.wassa-1.12"]}
+{"concept": "multimodal sentiment analysis", "papers": ["2021.wassa-1.14"]}
+{"concept": "named entity recognition", "papers": ["2024.wassa-1.5"]}
+{"concept": "natural language inference", "papers": ["2022.wassa-1.23"]}
+{"concept": "nucleus sampling", "papers": ["2024.wassa-1.22"]}
+{"concept": "opinion mining", "papers": ["2023.wassa-1.12", "2023.wassa-1.20", "W17-5210", "W17-5213", "W19-1310"]}
+{"concept": "parameter-efficient fine-tuning", "papers": ["2023.wassa-1.45"]}
+{"concept": "paraphrase generation", "papers": ["2023.wassa-1.7"]}
+{"concept": "personality detection", "papers": ["2021.wassa-1.26", "2022.wassa-1.17", "2022.wassa-1.23", "2022.wassa-1.26", "2022.wassa-1.30", "2023.wassa-1.44", "2023.wassa-1.46", "2023.wassa-1.54", "2024.wassa-1.30", "2024.wassa-1.31", "2024.wassa-1.39"]}
+{"concept": "pragmatics", "papers": ["2022.wassa-1.14"]}
+{"concept": "prompt engineering", "papers": ["2023.wassa-1.33", "2023.wassa-1.53"]}
+{"concept": "prompt tuning", "papers": ["2023.wassa-1.57"]}
+{"concept": "psycholinguistics", "papers": ["2022.wassa-1.17", "W17-5225"]}
+{"concept": "question answering", "papers": ["2023.wassa-1.6"]}
+{"concept": "recurrent neural networks", "papers": ["2021.wassa-1.2", "2021.wassa-1.20", "W17-5217", "W17-5221", "W17-5222", "W18-6204", "W18-6224", "W18-6227", "W18-6237"]}
+{"concept": "reproducibility", "papers": ["2024.wassa-1.9"]}
+{"concept": "response generation", "papers": ["2023.wassa-1.16"]}
+{"concept": "robustness", "papers": ["2023.wassa-1.1", "2023.wassa-1.28", "2024.wassa-1.11", "2024.wassa-1.9", "W18-6217"]}
+{"concept": "sarcasm detection", "papers": ["2021.wassa-1.4", "W17-5201", "W18-6201", "W19-1309"]}
+{"concept": "self-attention", "papers": ["2021.wassa-1.4", "2023.wassa-1.1", "2023.wassa-1.48", "W18-6209", "W18-6219"]}
+{"concept": "sentence embeddings", "papers": ["W17-5229", "W17-5232", "W18-6231"]}
+{"concept": "sentiment analysis", "papers": ["2021.wassa-1.13", "2021.wassa-1.14", "2021.wassa-1.15", "2021.wassa-1.20", "2021.wassa-1.23", "2021.wassa-1.25", "2021.wassa-1.8", "2022.wassa-1.13", "2022.wassa-1.2", "2022.wassa-1.29", "2022.wassa-1.5", "2023.wassa-1.12", "2023.wassa-1.13", "2023.wassa-1.2", "2023.wassa-1.20", "2023.wassa-1.27", "2023.wassa-1.3", "2023.wassa-1.32", "2024.wassa-1.1", "2024.wassa-1.12", "2024.wassa-1.13", "2024.wassa-1.15", "2024.wassa-1.19", "2024.wassa-1.21", "2024.wassa-1.27", "2024.wassa-1.28", "2024.wassa-1.3", "2024.wassa-1.6", "2024.wassa-1.8", "W16-0401", "W16-0408", "W16-0411", "W16-0420", "W16-0426", "W16-0427", "W17-5201", "W17-5202", "W17-5203", "W17-5212", "W17-5216", "W17-5218", "W17-5219", "W17-5220", "W17-5221", "W17-5224", "W17-5233", "W18-6204", "W18-6205", "W18-6209", "W18-6210", "W18-6212", "W18-6213", "W18-6215", "W18-6217", "W18-6219", "W18-6220", "W18-6222", "W18-6243", "W18-6249", "W19-1306", "W19-1310"]}
+{"concept": "social media analysis", "papers": ["2021.wassa-1.0", "2021.wassa-1.6", "2022.wassa-1.0", "2022.wassa-1.22", "2022.wassa-1.28", "2022.wassa-1.30", "2023.wassa-1.0", "2024.wassa-1.0", "2024.wassa-1.48", "W16-0400", "W17-5200", "W17-5223", "W18-6200", "W19-1300"]}
+{"concept": "soft prompts", "papers": ["2023.wassa-1.57"]}
+{"concept": "stance detection", "papers": ["2021.wassa-1.18", "2021.wassa-1.19", "2022.wassa-1.7", "2023.wassa-1.37", "2024.wassa-1.16", "W19-1301"]}
+{"concept": "suicide risk assessment", "papers": ["2023.wassa-1.16"]}
+{"concept": "text classification", "papers": ["2021.wassa-1.6", "2022.wassa-1.8", "2023.wassa-1.18", "W16-0416", "W18-6223"]}
+{"concept": "text style transfer", "papers": ["2023.wassa-1.15"]}
+{"concept": "topic modeling", "papers": ["2023.wassa-1.42"]}
+{"concept": "transfer learning", "papers": ["2022.wassa-1.3", "2022.wassa-1.34", "2023.wassa-1.32", "W18-6204", "W18-6207", "W18-6209", "W18-6238"]}
+{"concept": "transformer architecture", "papers": ["2023.wassa-1.1", "2023.wassa-1.48"]}
+{"concept": "transliteration", "papers": ["W18-6249"]}
+{"concept": "word embeddings", "papers": ["2021.wassa-1.21", "2022.wassa-1.12", "2022.wassa-1.9", "2023.wassa-1.25", "2023.wassa-1.55", "W17-5201", "W17-5202", "W17-5220", "W17-5223", "W17-5230", "W17-5235", "W17-5237", "W18-6203", "W18-6204", "W18-6209", "W18-6215", "W18-6221", "W18-6228", "W18-6230", "W18-6231", "W18-6232", "W18-6233", "W18-6237", "W18-6243", "W18-6247", "W19-1307"]}
+{"concept": "word sense disambiguation", "papers": ["W18-6225"]}
+{"concept": "zero-shot learning", "papers": ["2021.wassa-1.7", "2022.wassa-1.12", "2022.wassa-1.23", "2024.wassa-1.49"]}

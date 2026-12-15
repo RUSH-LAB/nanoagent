@@ -1,0 +1,7 @@
+{
+  "prompt": "I exported my reading list of SemEval system papers from 2016 and 2017, it's attached. For the shared task overview I'm drafting, what are the 10 most distinctive TF-IDF terms of the sentiment analysis papers?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/006/reading_list.csv"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Is there any pair of concepts that shows up together in three or more of the WNUT 2020 papers? I'd like one as an example for a talk. Tagged papers and taxonomy attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "wnut2020_concepts.csv": "use-cases/files/010/wnut2020_concepts.csv",
+    "taxonomy.csv": "use-cases/files/010/taxonomy.csv"
+  }
+}

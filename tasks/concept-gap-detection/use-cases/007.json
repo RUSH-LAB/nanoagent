@@ -1,0 +1,7 @@
+{
+  "prompt": "I want to run the gap finder on EMNLP papers alone, and the tagger output for all of them is attached. Settings are 40 papers minimum per concept, cosine at least 0.7 and Jaccard at most 0.005. Which pairs come out?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "concepts.jsonl": "use-cases/files/007/concepts.jsonl"
+  }
+}
