@@ -1,3 +1,4 @@
+\needspace{12\baselineskip}
 \paragraph{bloom-memory-auditor.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -17,36 +18,37 @@ gpt-oss-120b & pi-already-tried & 3,106 & 19,329 & 1,118 & 12/37 & 29.4 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item gpt-oss-120b, claude, cases 001, 003, 004, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
-\item gpt-oss-120b, codex, case 001: got 'False positives: p05:a0, p05:a2, p06:a0, p06:a5, p08:a2, p11:a3, p12:a1, p14:a2, p22:a5, p23:a0, p27:a2, p27:a4, p29:a2', expected 'False posi...
-\item gpt-oss-120b, codex, case 002: got 'False positives: p05:a3, p05:a4, p06:a2, p08:a1, p08:a5, p11:a3, p13:a3, p15:a1, p18:a2, p19:a3, p20:a5, p21:a3, p22:a2, p22:a4, p24:a3, p26:a...
-\item gpt-oss-120b, codex, case 003: got 'False positives: p00:a2, p03:a4, p07:a4, p08:a0, p11:a2, p13:a3, p15:a1, p16:a0, p20:a2, p21:a2, p22:a3, p25:a3', expected 'False positives: n...
-\item gpt-oss-120b, codex, case 005: got 'False positives: p03:a2, p06:a1, p13:a2, p15:a5, p18:a0, p18:a5, p20:a2, p21:a0, p21:a3, p22:a5, p26:a1, p28:a0, p29:a4', expected 'False posi...
-\item gpt-oss-120b, codex, case 009: got 'False positives: p00:a4, p02:a2, p02:a4, p03:a0, p04:a1, p04:a4, p06:a1, p06:a4, p07:a0, p09:a4, p11:a3, p11:a5', expected 'False positives: p...
-\item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
-\item gpt-oss-120b, pi, cases 001 ($\times$3), 004, 005, 006 ($\times$2), 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
-\item gpt-oss-120b, pi, cases 002 ($\times$2): got 'False positives: p05:a3, p05:a4, p06:a2, p08:a1, p08:a5, p11:a3, p13:a3, p15:a1, p18:a2, p19:a3, p20:a5, p21:a3, p22:a2, p22:a4, p24:a3, p26:a...
-\item gpt-oss-120b, pi, cases 003 ($\times$2): got 'False positives: p00:a2, p03:a4, p07:a4, p08:a0, p11:a2, p13:a3, p15:a1, p16:a0, p20:a2, p21:a2, p22:a3, p25:a3', expected 'False positives: n...
-\item gpt-oss-120b, pi, case 004: OpenRouter answered POST /api/v1/chat/completions with 429
-\item gpt-oss-120b, pi, cases 005 ($\times$4): got 'False positives: p03:a2, p06:a1, p13:a2, p15:a5, p18:a0, p18:a5, p20:a2, p21:a0, p21:a3, p22:a5, p26:a1, p28:a0, p29:a4', expected 'False posi...
-\item gpt-oss-120b, pi, case 006: got 'False positives: p00:a1, p01:a2, p02:a4, p03:a0, p03:a5, p05:a4, p05:a5, p06:a3, p09:a0, p09:a2, p10:a2, p13:a3, p27:a2, p29:a4', expected 'Fa...
-\item gpt-oss-120b, pi, cases 008 ($\times$2): got 'False positives: p00:a1, p01:a2, p04:a2, p05:a0, p08:a0, p15:a1, p15:a4, p16:a0, p16:a1, p16:a5, p17:a2, p17:a3, p18:a4, p22:a2, p25:a4, p28:a...
-\item gpt-oss-120b, pi, cases 009 ($\times$3): got 'False positives: p00:a4, p02:a2, p02:a4, p03:a0, p04:a1, p04:a4, p06:a1, p06:a4, p07:a0, p09:a4, p11:a3, p11:a5', expected 'False positives: p...
-\item gpt-oss-120b, pi, case 010: got 'False positives: p00:a5, p02:a5, p08:a2, p08:a3, p08:a5, p09:a2, p12:a2, p13:a0, p14:a0, p20:a0, p20:a3, p23:a0, p30:a4', expected 'False posi...
+\item gpt-oss-120b, claude, cases 001, 003, 004, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
+\item gpt-oss-120b, codex, case 001: False positives: adds p05:a0, p06:a0, p08:a2, p11:a3, p12:a1, p14:a2, p27:a2, p27:a4, p29:a2 and misses nothing
+\item gpt-oss-120b, codex, case 002: False positives: adds p05:a3, p05:a4, p06:a2, p08:a5, p11:a3, p13:a3, p15:a1, p18:a2, p19:a3, p20:a5, p21:a3, p22:a2, p24:a3, p26:a1 and misses nothing
+\item gpt-oss-120b, codex, case 003: False positives: adds p00:a2, p03:a4, p07:a4, p08:a0, p11:a2, p13:a3, p15:a1, p16:a0, p20:a2, p21:a2, p22:a3, p25:a3 and misses nothing
+\item gpt-oss-120b, codex, case 005: False positives: adds p03:a2, p06:a1, p13:a2, p18:a0, p18:a5, p20:a2, p21:a0, p21:a3, p22:a5, p26:a1, p28:a0, p29:a4 and misses nothing
+\item gpt-oss-120b, codex, case 009: False positives: adds p00:a4, p02:a2, p04:a4, p06:a1, p09:a4, p11:a5 and misses nothing
+\item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
+\item gpt-oss-120b, pi, cases 001 ($\times$3), 004, 005, 006 ($\times$2), 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
+\item gpt-oss-120b, pi, cases 002 ($\times$2): False positives: adds p05:a3, p05:a4, p06:a2, p08:a5, p11:a3, p13:a3, p15:a1, p18:a2, p19:a3, p20:a5, p21:a3, p22:a2, p24:a3, p26:a1 and misses nothing
+\item gpt-oss-120b, pi, cases 003 ($\times$2): False positives: adds p00:a2, p03:a4, p07:a4, p08:a0, p11:a2, p13:a3, p15:a1, p16:a0, p20:a2, p21:a2, p22:a3, p25:a3 and misses nothing
+\item gpt-oss-120b, pi, case 004: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
+\item gpt-oss-120b, pi, cases 005 ($\times$4): False positives: adds p03:a2, p06:a1, p13:a2, p18:a0, p18:a5, p20:a2, p21:a0, p21:a3, p22:a5, p26:a1, p28:a0, p29:a4 and misses nothing
+\item gpt-oss-120b, pi, case 006: False positives: adds p00:a1, p01:a2, p02:a4, p03:a0, p03:a5, p05:a4, p09:a0, p09:a2, p10:a2, p13:a3, p27:a2, p29:a4 and misses nothing
+\item gpt-oss-120b, pi, cases 008 ($\times$2): False positives: adds p00:a1, p01:a2, p04:a2, p05:a0, p15:a1, p15:a4, p16:a1, p16:a5, p17:a2, p17:a3, p25:a4, p29:a3 and misses nothing
+\item gpt-oss-120b, pi, cases 009 ($\times$3): False positives: adds p00:a4, p02:a2, p04:a4, p06:a1, p09:a4, p11:a5 and misses nothing
+\item gpt-oss-120b, pi, case 010: False positives: adds p00:a5, p02:a5, p08:a3, p08:a5, p09:a2, p12:a2, p13:a0, p14:a0, p20:a3, p30:a4 and misses nothing
 \item gpt-oss-120b, dsh, case 005: got 'False positives: none', expected 'False positives: p15:a5'
-\item gpt-oss-120b, dsh, case 008: got 'False positives: p00:a1, p01:a2, p04:a2, p05:a0, p08:a0, p15:a1, p15:a4, p16:a0, p16:a1, p16:a5, p17:a2, p17:a3, p18:a4, p22:a2, p25:a4, p28:a...
-\item gpt-oss-120b, dsh, case 009: got 'False positives: p00:a4, p02:a2, p02:a4, p03:a0, p04:a1, p04:a4, p06:a1, p06:a4, p07:a0, p09:a4, p11:a3, p11:a5', expected 'False positives: p...
-\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2): got 'False positives: p05:a0, p05:a2, p06:a0, p06:a5, p08:a2, p11:a3, p12:a1, p14:a2, p22:a5, p23:a0, p27:a2, p27:a4, p29:a2', expected 'False posi...
-\item gpt-oss-120b, pi-already-tried, cases 001, 003 ($\times$2), 004 ($\times$5), 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
-\item gpt-oss-120b, pi-already-tried, case 003: OpenRouter answered POST /api/v1/chat/completions with 429
-\item gpt-oss-120b, pi-already-tried, cases 005 ($\times$5): got 'False positives: p03:a2, p06:a1, p13:a2, p15:a5, p18:a0, p18:a5, p20:a2, p21:a0, p21:a3, p22:a5, p26:a1, p28:a0, p29:a4', expected 'False posi...
-\item gpt-oss-120b, pi-already-tried, case 006: got 'False positives: p00:a1, p01:a2, p02:a4, p03:a0, p03:a5, p05:a4, p05:a5, p06:a3, p09:a0, p09:a2, p10:a2, p13:a3, p27:a2, p29:a4', expected 'Fa...
+\item gpt-oss-120b, dsh, case 008: False positives: adds p00:a1, p01:a2, p04:a2, p05:a0, p15:a1, p15:a4, p16:a1, p16:a5, p17:a2, p17:a3, p25:a4, p29:a3 and misses nothing
+\item gpt-oss-120b, dsh, case 009: False positives: adds p00:a4, p02:a2, p04:a4, p06:a1, p09:a4, p11:a5 and misses nothing
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2): False positives: adds p05:a0, p06:a0, p08:a2, p11:a3, p12:a1, p14:a2, p27:a2, p27:a4, p29:a2 and misses nothing
+\item gpt-oss-120b, pi-already-tried, cases 001, 003 ($\times$2), 004 ($\times$5), 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
+\item gpt-oss-120b, pi-already-tried, case 003: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
+\item gpt-oss-120b, pi-already-tried, cases 005 ($\times$5): False positives: adds p03:a2, p06:a1, p13:a2, p18:a0, p18:a5, p20:a2, p21:a0, p21:a3, p22:a5, p26:a1, p28:a0, p29:a4 and misses nothing
+\item gpt-oss-120b, pi-already-tried, case 006: False positives: adds p00:a1, p01:a2, p02:a4, p03:a0, p03:a5, p05:a4, p09:a0, p09:a2, p10:a2, p13:a3, p27:a2, p29:a4 and misses nothing
 \item gpt-oss-120b, pi-already-tried, case 007: got 'False positives: p01:a0, p01:a2, p02:a2, p04:a0, p04:a4, p15:a0, p15:a4, p18:a3, p18:a5, p20:a0, p22:a1', expected 'False positives: none'
-\item gpt-oss-120b, pi-already-tried, cases 008 ($\times$3): got 'False positives: p00:a1, p01:a2, p04:a2, p05:a0, p08:a0, p15:a1, p15:a4, p16:a0, p16:a1, p16:a5, p17:a2, p17:a3, p18:a4, p22:a2, p25:a4, p28:a...
-\item gpt-oss-120b, pi-already-tried, cases 009 ($\times$2): got 'False positives: p00:a4, p02:a2, p02:a4, p03:a0, p04:a1, p04:a4, p06:a1, p06:a4, p07:a0, p09:a4, p11:a3, p11:a5', expected 'False positives: p...
-\item gpt-oss-120b, pi-already-tried, case 010: got 'False positives: p00:a5, p02:a5, p08:a2, p08:a3, p08:a5, p09:a2, p12:a2, p13:a0, p14:a0, p20:a0, p20:a3, p23:a0, p30:a4', expected 'False posi...
+\item gpt-oss-120b, pi-already-tried, cases 008 ($\times$3): False positives: adds p00:a1, p01:a2, p04:a2, p05:a0, p15:a1, p15:a4, p16:a1, p16:a5, p17:a2, p17:a3, p25:a4, p29:a3 and misses nothing
+\item gpt-oss-120b, pi-already-tried, cases 009 ($\times$2): False positives: adds p00:a4, p02:a2, p04:a4, p06:a1, p09:a4, p11:a5 and misses nothing
+\item gpt-oss-120b, pi-already-tried, case 010: False positives: adds p00:a5, p02:a5, p08:a3, p08:a5, p09:a2, p12:a2, p13:a0, p14:a0, p20:a3, p30:a4 and misses nothing
 \end{itemize}}
 
+\needspace{12\baselineskip}
 \paragraph{browsing-retry-auditor.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -66,31 +68,32 @@ gpt-oss-120b & pi-already-tried & 3,222 & 14,471 & 1,551 & 18/30 & 34.7 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item deepseek-v4.1-flash-1017, claude, case 009: the answer has the line 'app.quillpay.io/invoices | click:new-invoice | 3', which is not one of ['app.quillpay.io/invoices | click:new-invoice | 4'...
-\item deepseek-v4.1-flash-1017, pi, case 009: the answer has the line 'app.quillpay.io/invoices | click:new-invoice | 3', which is not one of ['app.quillpay.io/invoices | click:new-invoice | 4'...
-\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, claude, case 006: the answer has the line 'beta.cobaltcycles.com/bikes/218?size=m | click:add-to-cart | 2', which is not one of ['beta.cobaltcycles.com/bikes/218?siz...
-\item gpt-oss-120b, codex, case 004: the answer has the line 'staging.harborlinen.com/search?q=bath mat\&sort=rating | click:compare | 2', which is not one of ['staging.harborlinen.com/...
-\item gpt-oss-120b, codex, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, hermes, cases 001, 002, 004, 005, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, hermes, case 006: the answer has the line 'beta.cobaltcycles.com/bikes/218?size=m | click:add-to-cart | 2', which is not one of ['beta.cobaltcycles.com/bikes/218?siz...
-\item gpt-oss-120b, pi, cases 001 ($\times$3), 002, 003, 004 ($\times$3), 005, 006 ($\times$3), 007, 008 ($\times$2), 009, 010 ($\times$2): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi, case 008: the answer has the line 'staging.tallyhome.com/search?q=Desk Lamp | click:filter-brass | 1', which is not one of ['staging.tallyhome.com/checkout |...
-\item gpt-oss-120b, pi, case 009: the answer has the line 'app.quillpay.io/invoices/new | click:save-draft | 1', which is not one of ['app.quillpay.io/invoices | click:new-invoice |...
-\item gpt-oss-120b, dsh, case 001: the answer has the line 'staging.harborlinen.com/product/4471?color=sage | click:add-to-cart | 2', which is not one of ['staging.harborlinen.com/ca...
-\item gpt-oss-120b, dsh, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, dsh, case 006: the answer has the line 'beta.cobaltcycles.com/checkout/delivery | submit:address | 2', which is not one of ['beta.cobaltcycles.com/bikes/218?size=...
-\item gpt-oss-120b, dsh, case 007: the answer has the line 'qa.fernhollow.co/plants/indoor?pet\_safe= | click:filter-pet-safe | 1', which is not one of ['qa.fernhollow.co/checkout | c...
-\item gpt-oss-120b, dsh, case 008: the answer has the line 'staging.tallyhome.com/search?q=desk+lamp | click:filter-brass | 1', which is not one of ['staging.tallyhome.com/checkout |...
-\item gpt-oss-120b, dsh, case 009: the answer has the line 'app.quillpay.io/invoices | click:new-invoice | 1', which is not one of ['app.quillpay.io/invoices | click:new-invoice | 4'...
-\item gpt-oss-120b, pi-already-tried, case 004: the answer has the line 'staging.harborlinen.com/search?q=bath mat\&sort=rating | click:compare | 2', which is not one of ['staging.harborlinen.com/...
-\item gpt-oss-120b, pi-already-tried, cases 004, 006 ($\times$3), 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi-already-tried, case 007: the answer has the line 'qa.fernhollow.co/plants/indoor | click:filter-pet-safe | 1', which is not one of ['qa.fernhollow.co/checkout | click:logo ...
-\item gpt-oss-120b, pi-already-tried, cases 007 ($\times$2): the answer has the line 'qa.fernhollow.co/plants/indoor?pet\_safe= | click:filter-pet-safe | 1', which is not one of ['qa.fernhollow.co/checkout | c...
-\item gpt-oss-120b, pi-already-tried, cases 008 ($\times$2): the answer has the line 'staging.tallyhome.com/search?q=Desk Lamp | click:filter-brass | 1', which is not one of ['staging.tallyhome.com/checkout |...
-\item gpt-oss-120b, pi-already-tried, case 008: the answer holds the line 'staging.tallyhome.com/checkout | click:place-order | 1' 0 times, not once
+\item deepseek-v4.1-flash-1017, claude, case 009: the answer has the line 'app.quillpay.io/\allowbreak{}invoices | click:new-invoice | 3', which is not one of the 2 right lines; the closest is 'app.quillpay.io/\allowbreak{}invoices | click:new-invoice | 4'
+\item deepseek-v4.1-flash-1017, pi, case 009: the answer has the line 'app.quillpay.io/\allowbreak{}invoices | click:new-invoice | 3', which is not one of the 2 right lines; the closest is 'app.quillpay.io/\allowbreak{}invoices | click:new-invoice | 4'
+\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, claude, case 006: the answer has the line 'beta.cobaltcycles.com/\allowbreak{}bikes/\allowbreak{}218?\allowbreak{}size=\allowbreak{}m | click:add-to-cart | 2', which is not one of the 3 right lines; the closest is 'beta.cobaltcycles.com/\allowbreak{}bikes/\allowbreak{}218?\allowbreak{}size=\allowbreak{}m | click:add-to-cart | 1'
+\item gpt-oss-120b, codex, case 004: the answer has the line 'staging.harborlinen.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}bath mat\&\allowbreak{}sort=\allowbreak{}rating | click:compare | 2', which is not one of the 3 right lines; the closest is 'staging.harborlinen.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}bath+mat\&\allowbreak{}sort=\allowbreak{}rating | click:compare | 2'
+\item gpt-oss-120b, codex, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, hermes, cases 001, 002, 004, 005, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, hermes, case 006: the answer has the line 'beta.cobaltcycles.com/\allowbreak{}bikes/\allowbreak{}218?\allowbreak{}size=\allowbreak{}m | click:add-to-cart | 2', which is not one of the 3 right lines; the closest is 'beta.cobaltcycles.com/\allowbreak{}bikes/\allowbreak{}218?\allowbreak{}size=\allowbreak{}m | click:add-to-cart | 1'
+\item gpt-oss-120b, pi, cases 001 ($\times$3), 002, 003, 004 ($\times$3), 005, 006 ($\times$3), 007, 008 ($\times$2), 009, 010 ($\times$2): the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi, case 008: the answer has the line 'staging.tallyhome.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}Desk Lamp | click:filter-brass | 1', which is not one of the 3 right lines; the closest is 'staging.tallyhome.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}Desk+Lamp | click:filter-brass | 1'
+\item gpt-oss-120b, pi, case 009: the answer has the line 'app.quillpay.io/\allowbreak{}invoices/\allowbreak{}new | click:save-draft | 1', which is not one of the 2 right lines; the closest is 'app.quillpay.io/\allowbreak{}invoices/\allowbreak{}new | click:save-draft | 2'
+\item gpt-oss-120b, dsh, case 001: the answer has the line 'staging.harborlinen.com/\allowbreak{}product/\allowbreak{}4471?\allowbreak{}color=\allowbreak{}sage | click:add-to-cart | 2', which is not one of the 5 right lines; the closest is 'staging.harborlinen.com/\allowbreak{}product/\allowbreak{}4471?\allowbreak{}color=\allowbreak{}sage | click:add-to-cart | 3'
+\item gpt-oss-120b, dsh, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, dsh, case 006: the answer has the line 'beta.cobaltcycles.com/\allowbreak{}checkout/\allowbreak{}delivery | submit:address | 2', which is not one of the 3 right lines; the closest is 'beta.cobaltcycles.com/\allowbreak{}checkout/\allowbreak{}payment | submit:card | 1'
+\item gpt-oss-120b, dsh, case 007: the answer has the line 'qa.fernhollow.co/\allowbreak{}plants/\allowbreak{}indoor?\allowbreak{}pet\_safe=\allowbreak{} | click:filter-pet-safe | 1', which is not one of the 3 right lines; the closest is 'qa.fernhollow.co/\allowbreak{}plants/\allowbreak{}indoor?\allowbreak{}pet\_safe | click:filter-pet-safe | 1'
+\item gpt-oss-120b, dsh, case 008: the answer has the line 'staging.tallyhome.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}desk+lamp | click:filter-brass | 1', which is not one of the 3 right lines; the closest is 'staging.tallyhome.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}Desk+Lamp | click:filter-brass | 1'
+\item gpt-oss-120b, dsh, case 009: the answer has the line 'app.quillpay.io/\allowbreak{}invoices | click:new-invoice | 1', which is not one of the 2 right lines; the closest is 'app.quillpay.io/\allowbreak{}invoices | click:new-invoice | 4'
+\item gpt-oss-120b, pi-already-tried, case 004: the answer has the line 'staging.harborlinen.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}bath mat\&\allowbreak{}sort=\allowbreak{}rating | click:compare | 2', which is not one of the 3 right lines; the closest is 'staging.harborlinen.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}bath+mat\&\allowbreak{}sort=\allowbreak{}rating | click:compare | 2'
+\item gpt-oss-120b, pi-already-tried, cases 004, 006 ($\times$3), 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi-already-tried, case 007: the answer has the line 'qa.fernhollow.co/\allowbreak{}plants/\allowbreak{}indoor | click:filter-pet-safe | 1', which is not one of the 3 right lines; the closest is 'qa.fernhollow.co/\allowbreak{}plants/\allowbreak{}indoor?\allowbreak{}pet\_safe | click:filter-pet-safe | 1'
+\item gpt-oss-120b, pi-already-tried, cases 007 ($\times$2): the answer has the line 'qa.fernhollow.co/\allowbreak{}plants/\allowbreak{}indoor?\allowbreak{}pet\_safe=\allowbreak{} | click:filter-pet-safe | 1', which is not one of the 3 right lines; the closest is 'qa.fernhollow.co/\allowbreak{}plants/\allowbreak{}indoor?\allowbreak{}pet\_safe | click:filter-pet-safe | 1'
+\item gpt-oss-120b, pi-already-tried, cases 008 ($\times$2): the answer has the line 'staging.tallyhome.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}Desk Lamp | click:filter-brass | 1', which is not one of the 3 right lines; the closest is 'staging.tallyhome.com/\allowbreak{}search?\allowbreak{}q=\allowbreak{}Desk+Lamp | click:filter-brass | 1'
+\item gpt-oss-120b, pi-already-tried, case 008: the answer holds the line 'staging.tallyhome.com/\allowbreak{}checkout | click:place-order | 1' 0 times, not once
 \end{itemize}}
 
+\needspace{12\baselineskip}
 \paragraph{dead-end-escape-route.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -110,35 +113,36 @@ gpt-oss-120b & pi-already-tried & 1,913 & 19,397 & 1,093 & 16/30 & 29.0 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
 \item gpt-oss-120b, codex, case 003: the clicks retry 'Schedule Export' on Saved Reports, which the person said failed
-\item gpt-oss-120b, codex, cases 004, 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, codex, cases 004, 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
 \item gpt-oss-120b, codex, case 005: the answer: step 2: 'Request Refund' on Billing is a failure the person remembers
 \item gpt-oss-120b, codex, case 009: the answer: the way ends on Account Details, not Direct Deposit Updated
-\item gpt-oss-120b, codex, case 010: OpenRouter answered POST /api/v1/responses with 429
-\item gpt-oss-120b, hermes, case 002: OpenRouter answered POST /api/v1/chat/completions with 502
-\item gpt-oss-120b, hermes, case 003: OpenRouter answered POST /api/v1/chat/completions with 429
-\item gpt-oss-120b, hermes, cases 004, 005, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, codex, case 010: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}responses with 429
+\item gpt-oss-120b, hermes, case 002: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 502
+\item gpt-oss-120b, hermes, case 003: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
+\item gpt-oss-120b, hermes, cases 004, 005, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
 \item gpt-oss-120b, hermes, case 006: the portal is left on Review Port, not Number Ported
 \item gpt-oss-120b, hermes, case 007: the answer: the way takes 6 clicks; the shortest takes 5
-\item gpt-oss-120b, pi, cases 001 ($\times$2), 002 ($\times$3), 003, 010: OpenRouter answered POST /api/v1/chat/completions with 429
+\item gpt-oss-120b, pi, cases 001 ($\times$2), 002 ($\times$3), 003, 010: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
 \item gpt-oss-120b, pi, cases 005 ($\times$2): the portal is left on Outage Map, not Refund Requested
 \item gpt-oss-120b, pi, case 008: the answer: step 2: Orders has no link 'Open Order 4471‑B'
 \item gpt-oss-120b, pi, case 008: the answer: step 8: Return Started has no link 'Continue'
 \item gpt-oss-120b, pi, case 009: the portal is left on Bank Accounts, not Direct Deposit Updated
-\item gpt-oss-120b, dsh, case 001: OpenRouter answered POST /api/v1/chat/completions with 429
-\item gpt-oss-120b, dsh, case 002: OpenRouter answered POST /api/v1/chat/completions with 502
+\item gpt-oss-120b, dsh, case 001: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
+\item gpt-oss-120b, dsh, case 002: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 502
 \item gpt-oss-120b, dsh, case 004: the portal is left on Claims, not Address Updated
 \item gpt-oss-120b, dsh, case 006: the answer: the way ends on Port Details, not Number Ported
 \item gpt-oss-120b, dsh, case 008: the answer: step 1: Home has no link 'Returns'
 \item gpt-oss-120b, dsh, case 010: the answer: the way takes 9 clicks; the shortest takes 8
-\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$3), 002 ($\times$3), 005, 009, 010 ($\times$2): OpenRouter answered POST /api/v1/chat/completions with 429
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$3), 002 ($\times$3), 005, 009, 010 ($\times$2): OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
 \item gpt-oss-120b, pi-already-tried, case 004: the portal is left on Edit Address, not Address Updated
 \item gpt-oss-120b, pi-already-tried, case 005: the portal is left on Support, not Refund Requested
 \item gpt-oss-120b, pi-already-tried, case 008: the answer: step 8: Return Started has no link 'Continue'
 \item gpt-oss-120b, pi-already-tried, case 008: the answer: step 5: 'Continue' on Return Reason is a failure the person remembers
 \end{itemize}}
 
+\needspace{12\baselineskip}
 \paragraph{navigation-trap-mapper.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -158,21 +162,22 @@ gpt-oss-120b & pi-already-tried & 2,647 & 12,694 & 1,072 & 26/30 & 27.1 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item deepseek-v4.1-flash-1017, dsh, case 009: the trap pages are ['https://app.tallyrate.com/account/security?tab=sessions\&revoke=all', 'https://app.tallyrate.com/billing/', 'https://app.tallyr...
-\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, codex, cases 002, 004, 005, 006, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, codex, case 007: OpenRouter answered POST /api/v1/responses with 429
-\item gpt-oss-120b, hermes, case 001: OpenRouter answered POST /api/v1/chat/completions with 429
-\item gpt-oss-120b, hermes, cases 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi, cases 002, 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi, case 005: the trap pages are ['https://www.shelfscout.com/blog', 'https://www.shelfscout.com/blog/organising-a-stockroom', 'https://www.shelfscout.com/blog/s...
-\item gpt-oss-120b, dsh, cases 001, 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, dsh, case 010: the trap pages are ['https://shop.greenbasket.com/account/rewards/redeem/partner', 'https://shop.greenbasket.com/account/rewards/redeem/partner/fue...
-\item gpt-oss-120b, pi-already-tried, case 002: the trap pages are ['https://console.vaultbridge.dev/audit-log/export', 'https://console.vaultbridge.dev/changelog', 'https://console.vaultbridge.d...
-\item gpt-oss-120b, pi-already-tried, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi-already-tried, cases 005, 006: OpenRouter answered POST /api/v1/chat/completions with 429
+\item deepseek-v4.1-flash-1017, dsh, case 009: the trap pages: adds https:/\allowbreak{}/\allowbreak{}app.tallyrate.com/\allowbreak{}billing/\allowbreak{} and misses nothing
+\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, codex, cases 002, 004, 005, 006, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, codex, case 007: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}responses with 429
+\item gpt-oss-120b, hermes, case 001: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
+\item gpt-oss-120b, hermes, cases 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi, cases 002, 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi, case 005: the trap pages: adds https:/\allowbreak{}/\allowbreak{}www.shelfscout.com/\allowbreak{}blog, https:/\allowbreak{}/\allowbreak{}www.shelfscout.com/\allowbreak{}blog/\allowbreak{}organising-a-stockroom, https:/\allowbreak{}/\allowbreak{}www.shelfscout.com/\allowbreak{}blog/\allowbreak{}spring-sale and misses https:/\allowbreak{}/\allowbreak{}www.shelfscout.com/\allowbreak{}products/\allowbreak{}oak-shelf-unit/\allowbreak{}reviews
+\item gpt-oss-120b, dsh, cases 001, 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, dsh, case 010: the trap pages: adds https:/\allowbreak{}/\allowbreak{}shop.greenbasket.com/\allowbreak{}stores/\allowbreak{}maple-ave/\allowbreak{}pharmacy and misses nothing
+\item gpt-oss-120b, pi-already-tried, case 002: the trap pages: adds https:/\allowbreak{}/\allowbreak{}console.vaultbridge.dev/\allowbreak{}changelog, https:/\allowbreak{}/\allowbreak{}console.vaultbridge.dev/\allowbreak{}docs, https:/\allowbreak{}/\allowbreak{}console.vaultbridge.dev/\allowbreak{}docs/\allowbreak{}cli, https:/\allowbreak{}/\allowbreak{}console.vaultbridge.dev/\allowbreak{}docs/\allowbreak{}quickstart, https:/\allowbreak{}/\allowbreak{}console.vaultbridge.dev/\allowbreak{}docs/\allowbreak{}rotation, https:/\allowbreak{}/\allowbreak{}console.vaultbridge.dev/\allowbreak{}settings/\allowbreak{}billing/\allowbreak{}receipts and misses nothing
+\item gpt-oss-120b, pi-already-tried, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi-already-tried, cases 005, 006: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
 \end{itemize}}
 
+\needspace{12\baselineskip}
 \paragraph{simhash-state-dedup.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -192,19 +197,20 @@ gpt-oss-120b & pi-already-tried & 2,188 & 14,099 & 1,088 & 28/30 & 28.9 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item gpt-oss-120b, claude, cases 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, codex, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, hermes, case 002: the answer is ['cap-001, cap-006, cap-007', 'cap-002', 'cap-003, cap-008', 'cap-004', 'cap-005'], not ['cap-001, cap-006, cap-007', 'cap-002, cap-0...
-\item gpt-oss-120b, hermes, cases 003, 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, claude, cases 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, codex, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, hermes, case 002: the answer adds cap-002, 'cap-003, cap-008', cap-004, cap-005 and misses 'cap-002, cap-003, cap-008', 'cap-004, cap-005'
+\item gpt-oss-120b, hermes, cases 003, 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
 \item gpt-oss-120b, hermes, case 010: the answer is ['visit-10, visit-8, visit-9', 'visit-11, visit-12, visit-7'], not ['visit-10, visit-8, visit-9', 'visit-11', 'visit-12, visit-7']
-\item gpt-oss-120b, pi, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi, case 008: OpenRouter answered POST /api/v1/chat/completions with 429
-\item gpt-oss-120b, pi, case 009: the answer is ['cap-001, cap-005, cap-007', 'cap-002, cap-004, cap-008', 'cap-03, cap-006'], not ['cap-001, cap-005, cap-007', 'cap-002, cap-004, c...
-\item gpt-oss-120b, dsh, cases 003, 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, pi, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi, case 008: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
+\item gpt-oss-120b, pi, case 009: the answer adds 'cap-03, cap-006' and misses 'cap-003, cap-006'
+\item gpt-oss-120b, dsh, cases 003, 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
 \item gpt-oss-120b, pi-already-tried, case 007: the answer is ['cap-001, cap-002, cap-003, cap-004, cap-005'], not ['cap-001', 'cap-002', 'cap-003', 'cap-004', 'cap-005']
-\item gpt-oss-120b, pi-already-tried, case 009: the answer is ['cap-001, cap-005, cap-007', 'cap-002, cap-004, cap-008', 'cap-03, cap-006'], not ['cap-001, cap-005, cap-007', 'cap-002, cap-004, c...
+\item gpt-oss-120b, pi-already-tried, case 009: the answer adds 'cap-03, cap-006' and misses 'cap-003, cap-006'
 \end{itemize}}
 
+\needspace{12\baselineskip}
 \paragraph{flight-watch-alerts.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -224,17 +230,18 @@ gpt-oss-120b & pi-already-tried & 2,645 & 10,532 & 1,066 & 12/30 & 29.2 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, codex, cases 001, 004, 006, 007, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi, cases 001, 002, 004 ($\times$3), 005, 006, 009 ($\times$3): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi, case 008: the answer is ['2027-05-21 08:00', '2027-05-23 08:00', '2027-05-25 08:00', '2027-05-26 20:00', '2027-05-28 08:00'], not ['2027-05-21 08:00', '2027-...
-\item gpt-oss-120b, dsh, cases 002, 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, codex, cases 001, 004, 006, 007, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi, cases 001, 002, 004 ($\times$3), 005, 006, 009 ($\times$3): the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi, case 008: the answer adds 2027-05-26 20:00, 2027-05-28 08:00 and misses 2027-05-27 08:00, 2027-05-28 20:00
+\item gpt-oss-120b, dsh, cases 002, 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
 \item gpt-oss-120b, dsh, case 007: the answer is ['2028-02-28 22:30', '2028-02-29 10:30'], not ['2028-02-28 22:30', '2028-02-29 10:30', '2028-03-01 10:30', '2028-03-01 22:30']
-\item gpt-oss-120b, dsh, case 009: the answer is ['2027-08-13 00:00', '2027-08-13 18:00', '2027-08-16 12:00'], not ['2027-08-12 12:00', '2027-08-13 00:00', '2027-08-13 12:00', '2027-...
-\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2), 002 ($\times$2), 003 ($\times$2), 004 ($\times$3), 006, 007 ($\times$2), 008 ($\times$3), 009, 010 ($\times$2): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, dsh, case 009: the answer adds 2027-08-13 18:00, 2027-08-16 12:00 and misses 2027-08-12 12:00, 2027-08-13 12:00, 2027-08-14 12:00, 2027-08-15 06:00, 2027-08-16 06:00, 2027-08-16 18:00
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2), 002 ($\times$2), 003 ($\times$2), 004 ($\times$3), 006, 007 ($\times$2), 008 ($\times$3), 009, 010 ($\times$2): the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
 \end{itemize}}
 
+\needspace{12\baselineskip}
 \paragraph{order-record-repair.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -254,59 +261,60 @@ gpt-oss-120b & pi-already-tried & 4,500 & 40,319 & 3,294 & 14/30 & 115.4 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item deepseek-v4.1-flash-1017, codex, case 009: answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
-\item deepseek-v4.1-flash-1017, hermes, case 006: answer line 17 is 'ticket-6173.txt,ORD-10549,abby.morgan@morgansupply.com,,,,US,,false', expected 'ticket-6173.txt,ORD-10549,abby.morgan@morgansupp...
+\item deepseek-v4.1-flash-1017, codex, case 009: answer line 4: field 2 is 'ORD-10806', expected ''; field 3 is 'jade.wong@wongbotanica.ca', expected ''
+\item deepseek-v4.1-flash-1017, hermes, case 006: answer line 17: 'ticket-6173.txt,ORD-10549,abby.morgan@morgansupply.com,,,,US,,false' has 9 fields, expected 8: 'ticket-6173.txt,ORD-10549,abby.morgan@morgansupply.com,,,US,,false'
 \item deepseek-v4.1-flash-1017, pi, case 006: answer line 5 is 'ticket-6118.txt,,,,,,', expected 'ticket-6118.txt,,,,,,,'
 \item deepseek-v4.1-flash-1017, pi, cases 007 ($\times$2): answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
-\item deepseek-v4.1-flash-1017, pi, case 009: answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
-\item deepseek-v4.1-flash-1017, dsh, case 003: answer line 6 is 'ticket-5194.txt,ORD-10348,chloe.martin@atelier-claire.fr,2,,FR,,', expected 'ticket-5194.txt,ORD-10348,chloe.martin@atelier-clair...
-\item deepseek-v4.1-flash-1017, dsh, case 009: answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
-\item deepseek-v4.1-flash-1017, pi-already-tried, case 003: answer line 6 is 'ticket-5194.txt,ORD-10348,chloe.martin@atelier-claire.fr,2,,FR,,', expected 'ticket-5194.txt,ORD-10348,chloe.martin@atelier-clair...
+\item deepseek-v4.1-flash-1017, pi, case 009: answer line 4: field 2 is 'ORD-10806', expected ''; field 3 is 'jade.wong@wongbotanica.ca', expected ''
+\item deepseek-v4.1-flash-1017, dsh, case 003: answer line 6: field 8 is '', expected 'false'
+\item deepseek-v4.1-flash-1017, dsh, case 009: answer line 4: field 2 is 'ORD-10806', expected ''; field 3 is 'jade.wong@wongbotanica.ca', expected ''
+\item deepseek-v4.1-flash-1017, pi-already-tried, case 003: answer line 6: field 8 is '', expected 'false'
 \item deepseek-v4.1-flash-1017, pi-already-tried, case 007: answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
-\item deepseek-v4.1-flash-1017, pi-already-tried, cases 009 ($\times$2): answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
+\item deepseek-v4.1-flash-1017, pi-already-tried, cases 009 ($\times$2): answer line 4: field 2 is 'ORD-10806', expected ''; field 3 is 'jade.wong@wongbotanica.ca', expected ''
 \item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
-\item gpt-oss-120b, codex, case 001: answer line 6 is 'ticket-4896.txt,,priya.n@lotusloom.com,4,1230,US,2026-12-14,true', expected 'ticket-4896.txt,ORD-10258,priya.n@lotusloom.com,4,12...
+\item gpt-oss-120b, codex, case 001: answer line 6: field 2 is '', expected 'ORD-10258'
 \item gpt-oss-120b, codex, case 006: answer line 5 is 'ticket-6118.txt,,,,,,,,', expected 'ticket-6118.txt,,,,,,,'
 \item gpt-oss-120b, codex, case 007: answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
 \item gpt-oss-120b, codex, case 009: answer line 3 is 'ticket-9407.txt,ORD-10803,sam.taylor@taylorandfinch.com,1,12000,US,2027-12-21,false', expected 'ticket-9407.txt,,,,,,,'
-\item gpt-oss-120b, codex, case 010: answer line 8 is 'ticket-1134.txt,,hello@saltandsage.co.uk,6,1299,GB,2027-08-09,true', expected 'ticket-1134.txt,ORD-10916,hello@saltandsage.co.uk,...
+\item gpt-oss-120b, codex, case 010: answer line 8: field 2 is '', expected 'ORD-10916'
 \item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 009: no \textless{}answer\textgreater{} block in the final reply
-\item gpt-oss-120b, hermes, case 010: answer line 10 is 'ticket-1145.txt,ORD-10921,team@lotusroom.tw,1,1234,TW,2027-08-11,false', expected 'ticket-1145.txt,ORD-10921,team@lotusroom.tw,1...
-\item gpt-oss-120b, pi, case 001: answer line 6 is 'ticket-4896.txt,,priya.n@lotusloom.com,4,1230,US,2026-12-14,true', expected 'ticket-4896.txt,ORD-10258,priya.n@lotusloom.com,4,12...
+\item gpt-oss-120b, hermes, case 010: answer line 10: field 5 is '1234', expected ''
+\item gpt-oss-120b, pi, case 001: answer line 6: field 2 is '', expected 'ORD-10258'
 \item gpt-oss-120b, pi, case 003: no \textless{}answer\textgreater{} block in the final reply
 \item gpt-oss-120b, pi, cases 005 ($\times$2): answer line 2 is 'ticket-5449.txt,, ,2,3600,US,,false', expected 'ticket-5449.txt,,,2,3600,US,,false'
-\item gpt-oss-120b, pi, cases 006 ($\times$2): answer line 16 is 'ticket-6168.txt,ORD-10547,nina.rossi@rossi-ceramiche.it,2,,,2027-04-06,false', expected 'ticket-6168.txt,,nina.rossi@rossi-ceram...
+\item gpt-oss-120b, pi, cases 006 ($\times$2): answer line 16: field 2 is 'ORD-10547', expected ''
 \item gpt-oss-120b, pi, case 006: answer line 6 is 'ticket-6122.txt,,,,,,,', expected 'ticket-6122.txt,ORD-10522,kenji.mori@mori-tea.jp,12,650,JP,2027-03-16,true'
 \item gpt-oss-120b, pi, cases 007 ($\times$3): answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
-\item gpt-oss-120b, pi, case 008: answer line 15 is 'ticket-8371.txt,ORD-10733,ethan.brooks@brooksoutdoor.com,1,,US,,false', expected 'ticket-8371.txt,ORD-10733,ethan.brooks@brookso...
-\item gpt-oss-120b, pi, case 008: answer line 7 is 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtweed.co.uk,1,,, ,true', expected 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtwee...
-\item gpt-oss-120b, pi, case 008: answer line 5 is 'ticket-8317.txt,ORD-10708,camille.bernard@maison-bernard.fr,1,,FR,2027-09-03,false', expected 'ticket-8317.txt,ORD-10708,camille....
+\item gpt-oss-120b, pi, case 008: answer line 15: field 5 is '', expected '100000'
+\item gpt-oss-120b, pi, case 008: answer line 7: field 7 is ' ', expected ''
+\item gpt-oss-120b, pi, case 008: answer line 5: field 7 is '2027-09-03', expected ''
 \item gpt-oss-120b, pi, case 009: answer line 4 is 'ticket-9413.txt,,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22,false'
-\item gpt-oss-120b, pi, case 009: answer line 4 is 'ticket-9413.txt,ORD-10806,jade.wong@wongbotanica.ca,3,1400,CA,2027-12-22,false', expected 'ticket-9413.txt,,,3,1400,CA,2027-12-22...
+\item gpt-oss-120b, pi, case 009: answer line 4: field 2 is 'ORD-10806', expected ''; field 3 is 'jade.wong@wongbotanica.ca', expected ''
 \item gpt-oss-120b, pi, case 009: answer line 8 is 'ticket-9435.txt,ORD-10816,priya.shah@shahspice.co.uk,6,450,GB,2027-12-29,true', expected 'ticket-9435.txt,,,,,,,'
-\item gpt-oss-120b, pi, case 010: answer line 8 is 'ticket-1134.txt,,hello@saltandsage.co.uk,6,1299,GB,2027-08-09,true', expected 'ticket-1134.txt,ORD-10916,hello@saltandsage.co.uk,...
+\item gpt-oss-120b, pi, case 010: answer line 8: field 2 is '', expected 'ORD-10916'
 \item gpt-oss-120b, pi, case 010: answer line 13 is None, expected 'ticket-1161.txt,ORD-10928,orders@cedarandcloth.ca,5,,CA,2027-08-16,false'
-\item gpt-oss-120b, dsh, case 001: answer line 5 is 'ticket-4867.txt,,oscar@hughesbakery.co.uk,1,8900,,2026-12-02,', expected 'ticket-4867.txt,ORD-10247,oscar@hughesbakery.co.uk,1,89...
-\item gpt-oss-120b, dsh, case 006: answer line 2 is 'ticket-6102.txt,ORD-10511,hannah.becker@lindenhof-cafe.de,4,2990,de,2027-03-02,false', expected 'ticket-6102.txt,ORD-10511,hannah...
+\item gpt-oss-120b, dsh, case 001: answer line 5: field 2 is '', expected 'ORD-10247'
+\item gpt-oss-120b, dsh, case 006: answer line 2: field 6 is 'de', expected 'DE'
 \item gpt-oss-120b, dsh, case 007: answer line 3 is 'ticket-7208.txt,ORD-10603,liam.obrien@claddaghcrafts.ie,1,5800,US,2027-05-04,true', expected 'ticket-7208.txt,,,,,,,'
-\item gpt-oss-120b, dsh, case 008: answer line 7 is 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtweed.co.uk,1,,, ,true', expected 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtwee...
+\item gpt-oss-120b, dsh, case 008: answer line 7: field 7 is ' ', expected ''
 \item gpt-oss-120b, dsh, case 009: answer line 3 is 'ticket-9407.txt,ORD-10803,sam.taylor@taylorandfinch.com,1,12000,US,2027-12-21,false', expected 'ticket-9407.txt,,,,,,,'
 \item gpt-oss-120b, dsh, case 010: answer line 7 is 'ticket-1128.txt,ORD-10913,,8,440,,,,', expected 'ticket-1128.txt,ORD-10913,,8,440,,,'
-\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2): answer line 6 is 'ticket-4896.txt,,priya.n@lotusloom.com,4,1230,US,2026-12-14,true', expected 'ticket-4896.txt,ORD-10258,priya.n@lotusloom.com,4,12...
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2): answer line 6: field 2 is '', expected 'ORD-10258'
 \item gpt-oss-120b, pi-already-tried, case 002: answer line 2 is 'ticket-4945.txt,,,,,,,', expected 'ticket-4945.txt,ORD-10302,jules@marchand-fleurs.fr,6,750,FR,2027-01-15,false'
 \item gpt-oss-120b, pi-already-tried, case 003: no \textless{}answer\textgreater{} block in the final reply
-\item gpt-oss-120b, pi-already-tried, case 004: answer line 6 is 'ticket-5360.txt,ORD-10420,tom.ashby@ashbyandsons.co.uk,,GB,2026-12-18,true', expected 'ticket-5360.txt,ORD-10420,tom.ashby@ashbya...
+\item gpt-oss-120b, pi-already-tried, case 004: answer line 6: 'ticket-5360.txt,ORD-10420,tom.ashby@ashbyandsons.co.uk,,GB,2026-12-18,true' has 7 fields, expected 8: 'ticket-5360.txt,ORD-10420,tom.ashby@ashbyandsons.co.uk,,,GB,2026-12-18,true'
 \item gpt-oss-120b, pi-already-tried, cases 005 ($\times$2): answer line 2 is 'ticket-5449.txt,, ,2,3600,US,,false', expected 'ticket-5449.txt,,,2,3600,US,,false'
-\item gpt-oss-120b, pi-already-tried, case 006: answer line 16 is 'ticket-6168.txt,ORD-10547,nina.rossi@rossi-ceramiche.it,2,,,2027-04-06,false', expected 'ticket-6168.txt,,nina.rossi@rossi-ceram...
-\item gpt-oss-120b, pi-already-tried, case 006: answer line 2 is 'ticket-6102.txt,ORD-10511,,4,2990,de,2027-03-02,false', expected 'ticket-6102.txt,ORD-10511,hannah.becker@lindenhof-cafe.de,4,299...
+\item gpt-oss-120b, pi-already-tried, case 006: answer line 16: field 2 is 'ORD-10547', expected ''
+\item gpt-oss-120b, pi-already-tried, case 006: answer line 2: field 3 is '', expected 'hannah.becker@lindenhof-cafe.de'; field 6 is 'de', expected 'DE'
 \item gpt-oss-120b, pi-already-tried, case 006: answer line 6 is 'ticket-6122.txt,,,,,,,', expected 'ticket-6122.txt,ORD-10522,kenji.mori@mori-tea.jp,12,650,JP,2027-03-16,true'
 \item gpt-oss-120b, pi-already-tried, cases 007 ($\times$2): answer line 4 is 'ticket-7214.txt,,,,,,,', expected 'ticket-7214.txt,ORD-10606,mei.huang@jadebrush.tw,3,1550,TW,2027-05-06,false'
-\item gpt-oss-120b, pi-already-tried, case 007: answer line 2 is 'ticket-7203.txt,ORD-10601,ruth.abernathy@thistledown.co.uk,2,2400,gb,2027-05-03,false', expected 'ticket-7203.txt,ORD-10601,ruth....
-\item gpt-oss-120b, pi-already-tried, case 008: answer line 7 is 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtweed.co.uk,1,,, ,true', expected 'ticket-8327.txt,ORD-10713,fiona.mcleod@mcleodtwee...
-\item gpt-oss-120b, pi-already-tried, case 009: answer line 2 is 'ticket-9402.txt,ORD-10801,lena.vogt@vogt-keramik.de,2,3600,de,2027-12-20,true', expected 'ticket-9402.txt,ORD-10801,lena.vogt@vog...
+\item gpt-oss-120b, pi-already-tried, case 007: answer line 2: field 6 is 'gb', expected 'GB'
+\item gpt-oss-120b, pi-already-tried, case 008: answer line 7: field 7 is ' ', expected ''
+\item gpt-oss-120b, pi-already-tried, case 009: answer line 2: field 6 is 'de', expected 'DE'
 \item gpt-oss-120b, pi-already-tried, case 010: answer line 7 is 'ticket-1128.txt,ORD-10913,,8,440,,,,', expected 'ticket-1128.txt,ORD-10913,,8,440,,,'
 \end{itemize}}
 
+\needspace{12\baselineskip}
 \paragraph{course-schedule-builder.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -326,17 +334,18 @@ gpt-oss-120b & pi-already-tried & 1,779 & 9,721 & 1,730 & 10/30 & 77.3 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, codex, cases 001, 002, 003, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi, cases 001 ($\times$3), 002 ($\times$3), 003 ($\times$3), 004 ($\times$2), 005 ($\times$2), 006 ($\times$3), 007, 008 ($\times$3), 009, 010 ($\times$4): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, codex, cases 001, 002, 003, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, hermes, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi, cases 001 ($\times$3), 002 ($\times$3), 003 ($\times$3), 004 ($\times$2), 005 ($\times$2), 006 ($\times$3), 007, 008 ($\times$3), 009, 010 ($\times$4): the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
 \item gpt-oss-120b, pi, case 006: the answer is ['No schedule'], not ['CAAM 334-003', 'COMP 301-001', 'ECON 200-001', 'LING 200-001', 'MATH 355-001', 'STAT 310-003']
 \item gpt-oss-120b, pi, cases 007 ($\times$2): the schedule ['COMP 440-001', 'DSCI 301-001', 'PHIL 101-002', 'STAT 405-001'] breaks a rule: COMP 440-001 and DSCI 301-001 meet at the same time
-\item gpt-oss-120b, dsh, cases 005, 006, 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2), 002, 003 ($\times$3), 005 ($\times$3), 006 ($\times$2), 007 ($\times$2), 008 ($\times$3), 010 ($\times$3): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
-\item gpt-oss-120b, pi-already-tried, case 009: the answer's courses are ['COMP 321', 'DSCI 301', 'MATH 355', 'ENGL 272'], not one section each of ['COMP 321', 'DSCI 301', 'ENGL 272', 'MATH 355']...
+\item gpt-oss-120b, dsh, cases 005, 006, 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2), 002, 003 ($\times$3), 005 ($\times$3), 006 ($\times$2), 007 ($\times$2), 008 ($\times$3), 010 ($\times$3): the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{} block
+\item gpt-oss-120b, pi-already-tried, case 009: the answer's courses are ['COMP 321', 'DSCI 301', 'MATH 355', 'ENGL 272'], not one section each of ['COMP 321', 'DSCI 301', 'ENGL 272', 'MATH 355'] in order
 \end{itemize}}
 
+\needspace{12\baselineskip}
 \paragraph{metro-route-planner.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -356,42 +365,43 @@ gpt-oss-120b & pi-already-tried & 5,199 & 55,509 & 3,597 & 17/30 & 142.2 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item deepseek-v4.1-flash-1017, claude, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
-\item deepseek-v4.1-flash-1017, codex, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
-\item deepseek-v4.1-flash-1017, hermes, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
-\item deepseek-v4.1-flash-1017, pi, cases 006 ($\times$4): 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
-\item deepseek-v4.1-flash-1017, dsh, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
-\item deepseek-v4.1-flash-1017, pi-already-tried, cases 006 ($\times$3): 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item deepseek-v4.1-flash-1017, claude, case 006: 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
+\item deepseek-v4.1-flash-1017, codex, case 006: 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
+\item deepseek-v4.1-flash-1017, hermes, case 006: 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
+\item deepseek-v4.1-flash-1017, pi, cases 006 ($\times$4): 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
+\item deepseek-v4.1-flash-1017, dsh, case 006: 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
+\item deepseek-v4.1-flash-1017, pi-already-tried, cases 006 ($\times$3): 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
 \item gpt-oss-120b, claude, cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
 \item gpt-oss-120b, codex, cases 004, 008: no \textless{}answer\textgreater{} block in the final reply
-\item gpt-oss-120b, codex, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
-\item gpt-oss-120b, codex, case 009: OpenRouter answered POST /api/v1/responses with 429
+\item gpt-oss-120b, codex, case 006: 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
+\item gpt-oss-120b, codex, case 009: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}responses with 429
 \item gpt-oss-120b, hermes, cases 001, 003, 005, 006, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
 \item gpt-oss-120b, hermes, cases 002, 004, 007: timed out after 900 s
 \item gpt-oss-120b, pi, case 001: the answer is ['Minutes: none', 'Route: none'], not ['Route: none']
-\item gpt-oss-120b, pi, case 002: the answer is ['Minutes: 13', 'Route: 12th Street / Oakland City Center \textgreater{} West Oakland \textgreater{} Embarcadero \textgreater{} Montgomery Street \textgreater{} Powell Street']; the fas...
-\item gpt-oss-120b, pi, case 003: OpenRouter answered POST /api/v1/chat/completions with 429
+\item gpt-oss-120b, pi, case 002: the answer is ['Minutes: 13', 'Route: 12th Street /\allowbreak{} Oakland City Center \textgreater{} (3 stations) \textgreater{} Powell Street']; the fastest route takes 'Minutes: 30'
+\item gpt-oss-120b, pi, case 003: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}chat/\allowbreak{}completions with 429
 \item gpt-oss-120b, pi, cases 004 ($\times$2), 008 ($\times$4): no \textless{}answer\textgreater{} block in the final reply
 \item gpt-oss-120b, pi, case 005: timed out after 900 s
-\item gpt-oss-120b, pi, cases 006 ($\times$4): 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
-\item gpt-oss-120b, pi, case 007: the answer is ['Minutes: N/A', 'Route: none']; the fastest route takes 'Minutes: 46'
-\item gpt-oss-120b, dsh, case 002: the answer is ['Minutes: 20', 'Route: Oakland International Airport \textgreater{} Coliseum \textgreater{} West Oakland \textgreater{} Embarcadero \textgreater{} Montgomery Street \textgreater{} Powell Street']; ...
-\item gpt-oss-120b, dsh, case 004: the answer is ['Minutes: 95', 'Route: Antioch \textgreater{} Pittsburg Center \textgreater{} Pittsburg / Bay Point \textgreater{} North Concord / Martinez \textgreater{} Concord \textgreater{} Pleasant Hill / Con...
+\item gpt-oss-120b, pi, cases 006 ($\times$4): 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
+\item gpt-oss-120b, pi, case 007: the answer is ['Minutes: N/\allowbreak{}A', 'Route: none']; the fastest route takes 'Minutes: 46'
+\item gpt-oss-120b, dsh, case 002: the answer is ['Minutes: 20', 'Route: Oakland International Airport \textgreater{} (4 stations) \textgreater{} Powell Street']; the fastest route takes 'Minutes: 30'
+\item gpt-oss-120b, dsh, case 004: the answer is ['Minutes: 95', 'Route: Antioch \textgreater{} (25 stations) \textgreater{} San Francisco International Airport']; the fastest route takes 'Minutes: 96'
 \item gpt-oss-120b, dsh, case 005: dsh ended with status 1, reason \{"kind": "error", "error"
-\item gpt-oss-120b, dsh, case 006: 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
+\item gpt-oss-120b, dsh, case 006: 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
 \item gpt-oss-120b, dsh, case 008: no \textless{}answer\textgreater{} block in the final reply
 \item gpt-oss-120b, dsh, case 009: the answer is ['Minutes: none', 'Route: none'], not ['Route: none']
-\item gpt-oss-120b, dsh, case 010: the answer is ['Minutes: 78', 'Route: Dublin / Pleasanton \textgreater{} West Dublin / Pleasanton \textgreater{} Castro Valley \textgreater{} Bay Fair \textgreater{} San Leandro \textgreater{} Coliseum \textgreater{} Fruitval...
+\item gpt-oss-120b, dsh, case 010: the answer is ['Minutes: 78', 'Route: Dublin /\allowbreak{} Pleasanton \textgreater{} (19 stations) \textgreater{} San Francisco International Airport']; the fastest route takes 'Minutes: 79'
 \item gpt-oss-120b, pi-already-tried, case 001: the answer is ['Minutes: 0', 'Route: none'], not ['Route: none']
-\item gpt-oss-120b, pi-already-tried, case 001: the answer is ['Minutes: N/A', 'Route: none'], not ['Route: none']
-\item gpt-oss-120b, pi-already-tried, case 002: the answer is ['Minutes: 26', 'Route: Oakland International Airport \textgreater{} Coliseum \textgreater{} Fruitvale \textgreater{} Lake Merritt \textgreater{} 12th Street / Oakland City Center \textgreater{} Wes...
-\item gpt-oss-120b, pi-already-tried, case 005: the answer is ['Minutes: 18', 'Route: Union City \textgreater{} Fremont \textgreater{} Warm Springs/South Fremont \textgreater{} Milpitas']; the fastest route takes 'Minutes: 17'
-\item gpt-oss-120b, pi-already-tried, cases 006 ($\times$3): 'Route: Pleasant Hill / Contra Costa Centre \textgreater{} Walnut Creek \textgreater{} Lafayette \textgreater{} Orinda \textgreater{} Rockridge \textgreater{} MacArthur \textgreater{} 19th Street Oakland \textgreater{} 12th Street / Oakla...
-\item gpt-oss-120b, pi-already-tried, case 007: the answer is ['Minutes: 47', 'Route: Hayward \textgreater{} South Hayward \textgreater{} Union City \textgreater{} Warm Springs / South Fremont \textgreater{} Milpitas']; the fastest route takes 'Mi...
+\item gpt-oss-120b, pi-already-tried, case 001: the answer is ['Minutes: N/\allowbreak{}A', 'Route: none'], not ['Route: none']
+\item gpt-oss-120b, pi-already-tried, case 002: the answer is ['Minutes: 26', 'Route: Oakland International Airport \textgreater{} (7 stations) \textgreater{} Powell Street']; the fastest route takes 'Minutes: 30'
+\item gpt-oss-120b, pi-already-tried, case 005: the answer is ['Minutes: 18', 'Route: Union City \textgreater{} Fremont \textgreater{} Warm Springs/\allowbreak{}South Fremont \textgreater{} Milpitas']; the fastest route takes 'Minutes: 17'
+\item gpt-oss-120b, pi-already-tried, cases 006 ($\times$3): 'Route: Pleasant Hill /\allowbreak{} Contra Costa Centre \textgreater{} (18 stations) \textgreater{} Berryessa /\allowbreak{} North San Jose' is not a route from Berryessa /\allowbreak{} North San Jose to Pleasant Hill /\allowbreak{} Contra Costa Centre: its ends
+\item gpt-oss-120b, pi-already-tried, case 007: the answer is ['Minutes: 47', 'Route: Hayward \textgreater{} (3 stations) \textgreater{} Milpitas']; the fastest route takes 'Minutes: 46'
 \item gpt-oss-120b, pi-already-tried, cases 008 ($\times$3): no \textless{}answer\textgreater{} block in the final reply
 \item gpt-oss-120b, pi-already-tried, cases 009 ($\times$2): the answer is ['Minutes: none', 'Route: none'], not ['Route: none']
 \end{itemize}}
 
+\needspace{12\baselineskip}
 \paragraph{houston-crash-qa.}
 \begin{center}\small
 \begin{tabular}{llrrrcr}\toprule
@@ -411,13 +421,13 @@ gpt-oss-120b & pi-already-tried & 11,604 & 37,418 & 569 & 6/30 & 12.4 \\
 \bottomrule\end{tabular}\end{center}
 \noindent Failures:
 {\footnotesize\sloppy\begin{itemize}\setlength\itemsep{0pt}
-\item gpt-oss-120b, claude, case 001: OpenRouter answered POST /api/v1/messages?beta=true with 429
-\item gpt-oss-120b, claude, cases 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
-\item gpt-oss-120b, codex, cases 001, 005, 007, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
-\item gpt-oss-120b, hermes, cases 001, 002, 003, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gpt-oss-120b, claude, case 001: OpenRouter answered POST /\allowbreak{}api/\allowbreak{}v1/\allowbreak{}messages?\allowbreak{}beta=\allowbreak{}true with 429
+\item gpt-oss-120b, claude, cases 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
+\item gpt-oss-120b, codex, cases 001, 005, 007, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
+\item gpt-oss-120b, hermes, cases 001, 002, 003, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
 \item gpt-oss-120b, hermes, case 004: timed out after 900 s
-\item gpt-oss-120b, pi, cases 001 ($\times$4), 002 ($\times$4), 003 ($\times$4), 004 ($\times$3), 005 ($\times$3), 006 ($\times$4), 007 ($\times$4), 008 ($\times$4), 009 ($\times$3), 010 ($\times$4): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
-\item gpt-oss-120b, dsh, cases 001, 002, 004, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gpt-oss-120b, pi, cases 001 ($\times$4), 002 ($\times$4), 003 ($\times$4), 004 ($\times$3), 005 ($\times$3), 006 ($\times$4), 007 ($\times$4), 008 ($\times$4), 009 ($\times$3), 010 ($\times$4): the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
+\item gpt-oss-120b, dsh, cases 001, 002, 004, 005, 006, 008, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
 \item gpt-oss-120b, dsh, case 007: timed out after 900 s
-\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2), 002 ($\times$3), 003 ($\times$3), 004, 005 ($\times$3), 006 ($\times$2), 007 ($\times$3), 008 ($\times$3), 009 ($\times$2), 010 ($\times$2): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gpt-oss-120b, pi-already-tried, cases 001 ($\times$2), 002 ($\times$3), 003 ($\times$3), 004, 005 ($\times$3), 006 ($\times$2), 007 ($\times$3), 008 ($\times$3), 009 ($\times$2), 010 ($\times$2): the final reply has no \textless{}answer\textgreater{} ... \textless{}/\allowbreak{}answer\textgreater{}
 \end{itemize}}

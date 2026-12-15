@@ -10,6 +10,8 @@ run on every harness and model listed, or the script fails naming the first miss
 (a 429 from the provider, say) is a failure, with its error as the reason.
 """
 
+import ast
+import difflib
 import json
 import math
 import random
@@ -136,13 +138,91 @@ def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
     return "\n".join(lines) + "\n"
 
 
+def literals(text: str) -> list[tuple[int, int, object]]:
+    """The quoted strings and [lists] a verifier wrote into its reason with repr, as (start, end, value), outermost only."""
+    found, i = [], 0
+    while i < len(text):
+        if text[i] in "'\"[":
+            for j in range(len(text), i, -1):  # the longest literal starting here
+                if text[j - 1] != ("]" if text[i] == "[" else text[i]):
+                    continue
+                try:
+                    value = ast.literal_eval(text[i:j])
+                except (ValueError, SyntaxError, MemoryError, RecursionError):
+                    continue
+                if isinstance(value, (str, list)):
+                    found.append((i, j, value))
+                    i = j - 1
+                    break
+        i += 1
+    return found
+
+
+def listed(items: list) -> str:
+    return ", ".join(repr(x) if "," in x else x for x in map(str, items)) or "nothing"
+
+
+def route(stops: str) -> str:
+    """A long route by its ends: 'Route: A > (18 stations) > B'."""
+    label, _, path = stops.rpartition("Route: ")
+    hops = [s.strip() for s in path.split(">")]
+    return f"{label}Route: {hops[0]} > ({len(hops) - 2} stations) > {hops[-1]}" if len(hops) > 4 else stops
+
+
+def difference(got: object, want: object) -> str:
+    """Where an answer and the expected one differ: the items one has and the other lacks, the fields that differ in a
+    comma-separated line, or else both values, a long route shown by its ends."""
+    label = ""
+    if isinstance(got, str) and isinstance(want, str):
+        if ": " in got and got.split(": ", 1)[0] == want.split(": ", 1)[0]:
+            label = got.split(": ", 1)[0] + ": "
+            got, want = got.split(": ", 1)[1], want.split(": ", 1)[1]
+        if label and (", " in got or ", " in want):
+            got, want = ([x for x in v.split(", ") if x != "none"] for v in (got, want))
+        elif "," in got or "," in want:
+            g, w = got.split(","), want.split(",")
+            if len(g) != len(w):
+                return f"{label}{got!r} has {len(g)} fields, expected {len(w)}: {want!r}"
+            return label + "; ".join(f"field {n} is {a!r}, expected {b!r}" for n, (a, b) in enumerate(zip(g, w), 1) if a != b)
+    if isinstance(got, list) and isinstance(want, list):
+        extra, missing = [x for x in got if x not in want], [x for x in want if x not in got]
+        if not extra and not missing:
+            return f"{label}the right items in another order: {listed(got)}"
+        return f"{label}adds {listed(extra)} and misses {listed(missing)}"
+    return f"{route(str(got))!r}, expected {route(str(want))!r}"
+
+
 def brief(result: dict) -> str:
-    """A failed run's reason, short enough for a table note: a provider error up to its JSON body, a verifier's reason
-    cut at 150 characters."""
+    """A failed run's reason, short enough for a table note but still saying what was wrong: a provider error up to its
+    JSON body; a verifier's reason that gives the answer and the expected value with the two replaced by where they
+    differ; a line that is not among the right ones with the closest right one; any other long route by its ends."""
     text = why(result)
     if result["result"]["error"] is not None:
-        text = text.split(": {", 1)[0]
-    return text if len(text) <= 150 else text[:147] + "..."
+        return text.split(": {", 1)[0]
+    if len(text) <= 150:
+        return text
+    spans = literals(text)
+    if len(spans) >= 2:
+        (a0, a1, got), (b0, b1, want) = spans[:2]
+        between = text[a1:b0].strip(" ,")
+        if between in ("expected", "not"):
+            lead = re.sub(r"\s*(got|is|are)\s*$", "", text[:a0]).strip()
+            rest = text[b1:] if not text[b1:].startswith(": missing") else ""
+            return (lead + (" " if lead == "the answer" else ": ") if lead else "") + difference(got, want) + rest
+        if between.endswith("not one of") and isinstance(want, list):
+            closest = difflib.get_close_matches(got, want, n=1, cutoff=0) or want[:1]
+            return f"{text[:b0].rstrip()} the {len(want)} right lines; the closest is {closest[0]!r}" + text[b1:]
+    for a0, a1, value in reversed(spans):
+        if isinstance(value, str) and " > " in value:
+            text = text[:a0] + repr(route(value)) + text[a1:]
+        elif isinstance(value, list):
+            text = text[:a0] + repr([route(v) if isinstance(v, str) else v for v in value]) + text[a1:]
+    return text
+
+
+def breakable(text: str) -> str:
+    """Lets LaTeX break a long URL after a slash, ?, & or =, so no failure note runs into the margin."""
+    return re.sub(r"(/|\?|\\&|=)", r"\1\\allowbreak{}", text)
 
 
 def counted(cases: list[str]) -> str:
@@ -164,9 +244,10 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                 for r in made:
                     if not right(r):
                         failures.setdefault((short(model), harness, brief(r)), []).append(r["run"]["case"])
-        notes = [f"\\item {tex(model)}, {tex(harness)}, case{'s' if len(cases) > 1 else ''} {counted(cases)}: {tex(reason)}"
+        notes = [f"\\item {tex(model)}, {tex(harness)}, case{'s' if len(cases) > 1 else ''} {counted(cases)}: {breakable(tex(reason))}"
                  for (model, harness, reason), cases in failures.items()]
         parts += [
+            "\\needspace{12\\baselineskip}",  # a task's name stays on the page of its table
             f"\\paragraph{{{tex(task)}.}}",
             "\\begin{center}\\small",
             "\\begin{tabular}{llrrrcr}\\toprule",
