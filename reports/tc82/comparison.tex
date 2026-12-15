@@ -1,0 +1,50 @@
+\begin{tabular}{lrrr}\toprule
+Measure (mean per run) & codex & codex-tc82 & Change \\\midrule
+\multicolumn{4}{l}{\textbf{All 5 tasks} (150 + 150 runs)} \\
+\quad Pass rate (\%) & 99.3 & 98.7 & $-$0.7 pp \\
+\quad Tool calls & 8.49 & 7.35 & $-$13.4\% \\
+\quad Input tokens & 98,924 & 72,532 & $-$26.7\% \\
+\quad Output tokens & 10,877 & 6,160 & $-$43.4\% \\
+\quad Cost per run (USD) & 0.0165 & 0.0107 & $-$35.3\% \\
+\quad Latency (s) & 30.7 & 20.8 & $-$32.3\% \\
+\addlinespace
+\multicolumn{4}{l}{\textbf{tc82-dialect-corpus-filter} (30 + 30 runs)} \\
+\quad Pass rate (\%) & 100.0 & 100.0 & +0.0 pp \\
+\quad Tool calls & 6.83 & 6.53 & $-$4.4\% \\
+\quad Input tokens & 62,116 & 54,652 & $-$12.0\% \\
+\quad Output tokens & 6,349 & 3,420 & $-$46.1\% \\
+\quad Cost per run (USD) & 0.0100 & 0.0073 & $-$27.3\% \\
+\quad Latency (s) & 19.1 & 13.0 & $-$31.6\% \\
+\addlinespace
+\multicolumn{4}{l}{\textbf{tc82-habitual-be-tabulator} (30 + 30 runs)} \\
+\quad Pass rate (\%) & 100.0 & 100.0 & +0.0 pp \\
+\quad Tool calls & 7.87 & 7.63 & $-$3.0\% \\
+\quad Input tokens & 96,158 & 80,818 & $-$16.0\% \\
+\quad Output tokens & 12,602 & 7,851 & $-$37.7\% \\
+\quad Cost per run (USD) & 0.0187 & 0.0128 & $-$31.3\% \\
+\quad Latency (s) & 34.3 & 27.0 & $-$21.4\% \\
+\addlinespace
+\multicolumn{4}{l}{\textbf{tc82-transcript-normalizer} (30 + 30 runs)} \\
+\quad Pass rate (\%) & 100.0 & 96.7 & $-$3.3 pp \\
+\quad Tool calls & 9.97 & 7.23 & $-$27.4\% \\
+\quad Input tokens & 132,643 & 76,282 & $-$42.5\% \\
+\quad Output tokens & 13,599 & 7,171 & $-$47.3\% \\
+\quad Cost per run (USD) & 0.0206 & 0.0123 & $-$40.2\% \\
+\quad Latency (s) & 43.5 & 24.2 & $-$44.4\% \\
+\addlinespace
+\multicolumn{4}{l}{\textbf{tc82-cms-error-auditor} (30 + 30 runs)} \\
+\quad Pass rate (\%) & 96.7 & 96.7 & +0.0 pp \\
+\quad Tool calls & 8.20 & 7.57 & $-$7.7\% \\
+\quad Input tokens & 91,178 & 74,279 & $-$18.5\% \\
+\quad Output tokens & 9,627 & 5,629 & $-$41.5\% \\
+\quad Cost per run (USD) & 0.0148 & 0.0099 & $-$33.0\% \\
+\quad Latency (s) & 25.8 & 18.2 & $-$29.4\% \\
+\addlinespace
+\multicolumn{4}{l}{\textbf{tc82-text-stream-cleaner} (30 + 30 runs)} \\
+\quad Pass rate (\%) & 100.0 & 100.0 & +0.0 pp \\
+\quad Tool calls & 9.60 & 7.80 & $-$18.7\% \\
+\quad Input tokens & 112,528 & 76,631 & $-$31.9\% \\
+\quad Output tokens & 12,209 & 6,729 & $-$44.9\% \\
+\quad Cost per run (USD) & 0.0183 & 0.0109 & $-$40.2\% \\
+\quad Latency (s) & 31.0 & 21.7 & $-$30.2\% \\
+\bottomrule\end{tabular}
