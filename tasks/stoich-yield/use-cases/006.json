@@ -1,0 +1,4 @@
+{
+  "prompt": "We make chlorine for the gas prep demo by dripping hydrochloric acid onto potassium permanganate: KMnO4 and HCl give KCl, MnCl2, Cl2 and H2O. Next week's run uses 15.8 g of KMnO4 and enough acid to contain 25.0 g of HCl. I need the balanced equation, which reagent limits it, and the most Cl2 that can form, in grams.",
+  "verifier": "verifiers/verifier_006.py"
+}

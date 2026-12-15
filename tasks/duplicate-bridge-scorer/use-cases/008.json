@@ -1,0 +1,7 @@
+{
+  "prompt": "Jim sat West at table 2 on board 22 last week and insists that making his doubled diamond contract should have counted as game. Carol's side made a doubled diamond contract at table 4 and nobody thinks that one is game. I've attached the export from that night. What are the correct N-S scores and the matchpoints for both directions on that board?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "riverside-2026-10-13.csv": "use-cases/files/008/riverside-2026-10-13.csv"
+  }
+}

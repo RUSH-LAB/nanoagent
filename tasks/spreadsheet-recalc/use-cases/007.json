@@ -1,0 +1,7 @@
+{
+  "prompt": "This is the commission sheet I inherited, exported with its formulas, attached. It was built in a different program years ago and half the cells show errors now. Before I start repairing anything I want to know exactly what each of these gives as it stands: F2, E3, F3, E4, F4, B5, D5, E5, F5 and G5.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "commission.csv": "use-cases/files/007/commission.csv"
+  }
+}

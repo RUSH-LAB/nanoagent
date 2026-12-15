@@ -1,0 +1,7 @@
+{
+  "prompt": "I keep my quiz gradebook in a spreadsheet and exported it with the formulas showing, it's attached. Chloe hasn't sat anything yet and Ben was absent for one quiz, and I suspect that's why a few cells look odd. What do E2, E3, F3, F4, G4, F5, C6, D6, F6 and G6 come out to?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "gradebook.csv": "use-cases/files/006/gradebook.csv"
+  }
+}

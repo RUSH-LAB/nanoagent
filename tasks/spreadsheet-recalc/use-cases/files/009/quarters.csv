@@ -1,0 +1,7 @@
+Quarter,Revenue,Costs,Profit
+Q1,1200,800,=B2-C2
+Q2,1500,=B3*0.6,=B3-C3
+Q3,=B5/4,900,=B4-C4
+Total,=SUM(B2:B5),=SUM(C2:C4),=SUM(D2:D4)
+Margin,=D5/B5,"=IFERROR(D5/B5,0)","=IF(B2>0,D2,B5)"
+Best,=MAX(D2:D3),=C5+0,=D7

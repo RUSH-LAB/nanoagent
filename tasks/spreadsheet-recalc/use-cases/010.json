@@ -1,0 +1,7 @@
+{
+  "prompt": "Before we switch invoicing tools I'm checking how the new one treats our old invoice template, because some of its formulas were written sloppily over the years. The template with sample numbers is attached, exported with the formulas. What should D2, D3, D4, B5, B6, D6, B7, C7, D7, B8, C8 and D8 show?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "invoice.csv": "use-cases/files/010/invoice.csv"
+  }
+}

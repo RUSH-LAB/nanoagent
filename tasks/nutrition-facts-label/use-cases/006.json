@@ -1,0 +1,8 @@
+{
+  "prompt": "We're adding a honey lemon iced tea to the drinks fridge at the co-op, and every bottle has to carry a Nutrition Facts panel. One bottle is one serving. The batch recipe and the nutrient sheet for what goes in it are attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "ingredients.csv": "use-cases/files/006/ingredients.csv",
+    "iced_tea.txt": "use-cases/files/006/iced_tea.txt"
+  }
+}

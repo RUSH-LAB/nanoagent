@@ -1,0 +1,5 @@
+Rep,Sales,Target,Ratio,Bonus,Note
+Okafor,12500,10000,=B2/C2,"=IF(D2>=1,ROUND(B2*0.05,0),0)","=VLOOKUP(A2,A1:C5,2)"
+Lindqvist,8200,0,=B3/C3,"=IF(D3>=1,ROUND(B3*0.05,0),0)","=IFERROR(D3,""no target"")"
+Marsh,n/a,9000,=B4/C4,"=IFERROR(IF(D4>=1,ROUND(B4*0.05,0),0),-1)",=ROUND(D3)
+Total,=SUM(B2:B4),=SUM(C2:C4),=B5/C5,=SUM(E2:E4),=D3+D4,=D4+D3

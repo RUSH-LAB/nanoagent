@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm stuck on pre-lab question 3 on the attached handout. Could you work it out for me?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "prelab8.txt": "use-cases/files/007/prelab8.txt"
+  }
+}

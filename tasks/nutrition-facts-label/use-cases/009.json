@@ -1,0 +1,8 @@
+{
+  "prompt": "For the school fundraiser I have to put Nutrition Facts on the cupcake boxes. The recipe is written in two parts, the cake and the frosting, and one frosted cupcake counts as a serving. I've attached the recipe and the ingredient sheet from our kitchen binder.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "ingredients.csv": "use-cases/files/009/ingredients.csv",
+    "cupcakes.txt": "use-cases/files/009/cupcakes.txt"
+  }
+}

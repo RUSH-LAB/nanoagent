@@ -1,0 +1,7 @@
+{
+  "prompt": "Stock sheet from the workshop, exported with the formulas, attached. A few rows have gaps or a word where a number should be, and I want to understand how those rows behave before I tidy up the data. What are E3, B4, E4, F4, D5, E5, F5, B6, E6 and F6?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "stock.csv": "use-cases/files/008/stock.csv"
+  }
+}

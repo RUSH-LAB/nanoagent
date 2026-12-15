@@ -1,0 +1,13 @@
+Lab notebook, 14 Nov
+Alum from aluminium foil
+
+Reaction (not balanced yet):
+Al + KOH + H2SO4 + H2O -> KAl(SO4)2·12H2O + H2
+
+Weighed out
+Al       1.05 g   foil, cut small
+KOH      2.00 g   pellets
+H2SO4    9.00 g   acid in the 9 M solution I added
+H2O      plenty, from the solutions
+
+Still to do: limiting reagent and theoretical yield of the alum

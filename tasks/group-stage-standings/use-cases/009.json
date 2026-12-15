@@ -1,0 +1,7 @@
+{
+  "prompt": "Help me settle an argument in our walking football league. Three of the four teams in the group finished on six points and each of them beat one of the others and lost to the other, so everyone thinks they've won it. The league rules say UEFA tiebreakers. From the draw the seeds were Silver Foxes, Old Boys United, Grey Wanderers and Slow Motion FC. I've attached the results sheet from the league secretary. What's the final table?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "results.csv": "use-cases/files/009/results.csv"
+  }
+}

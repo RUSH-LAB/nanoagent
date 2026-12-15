@@ -1,0 +1,7 @@
+{
+  "prompt": "Our Sunday league plays its cup group home and away, so six matchdays, and it settles ties the UEFA way. The draw seeded the group Ashby Villa, Brackley Dynamo, Cotswold Rangers, Dunmore Athletic, in that order. All twelve results and the bookings are in the attached sheet. Two clubs are both claiming top spot, so what is the final table?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "results.csv": "use-cases/files/006/results.csv"
+  }
+}

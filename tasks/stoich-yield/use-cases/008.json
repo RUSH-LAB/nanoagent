@@ -1,0 +1,4 @@
+{
+  "prompt": "Glaze prep question. I'm making cobalt carbonate by mixing a solution of cobalt chloride hexahydrate, CoCl2·6H2O, with washing soda, Na2CO3. It should come out as CoCO3, NaCl and H2O. I dissolved 23.8 g of the cobalt salt and 10.0 g of the Na2CO3. What is the balanced equation, which of the two runs out first, and how many grams of CoCO3 can I expect at best?",
+  "verifier": "verifiers/verifier_008.py"
+}

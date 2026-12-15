@@ -1,0 +1,13 @@
+CHEM 102  Lab 8: Copper and nitric acid
+Work in the fume hood. Goggles and gloves at all times.
+
+Net ionic equation (not balanced):
+Cu + NO3^- + H^+ -> Cu^2+ + NO + H2O
+
+Your bench sample
+Cu      5.00 g   (turnings)
+Nitric acid, 6 M: use in excess
+
+Pre-lab question 3
+Balance the net ionic equation, name the limiting reagent and calculate
+the theoretical yield of NO in grams.

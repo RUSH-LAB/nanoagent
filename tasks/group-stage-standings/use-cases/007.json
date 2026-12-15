@@ -1,0 +1,7 @@
+{
+  "prompt": "Staff five-a-side, group B. Ties go by the FIFA rules. Seeds in order were Accounts, Loading Bay, IT Support, Night Shift. Results sheet attached. Only the top two go through to the semi-finals, so I need the final order.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "results.csv": "use-cases/files/007/results.csv"
+  }
+}

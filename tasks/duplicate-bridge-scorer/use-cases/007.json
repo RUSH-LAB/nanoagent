@@ -1,0 +1,7 @@
+{
+  "prompt": "There was a big grand slam swing on board 23 last week and half the room is still arguing about who got the top. The export from that session is attached. Please score that board at each table and matchpoint it.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "riverside-2026-10-13.csv": "use-cases/files/007/riverside-2026-10-13.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Our district's winter futsal tournament has five schools in the one group, so somebody sits out every matchday. All five rounds are finished now, but the local paper is running a look back and has asked me for the table as it stood after matchday 3. We follow the UEFA tiebreakers. The seeding from the draw was Maple Grove first, then Birchwood High, Cedar Heights, St Dunstan's and Eastfield. The full results sheet is attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "results.csv": "use-cases/files/008/results.csv"
+  }
+}

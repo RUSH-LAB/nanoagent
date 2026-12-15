@@ -1,0 +1,7 @@
+{
+  "prompt": "First time I've run a Howell movement, and the export from the scoring program is laid out differently from what I'm used to. Could you score board 6 from last Thursday for me and matchpoint it, table by table? The file is attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "hilltop-howell-2026-11-19.csv": "use-cases/files/010/hilltop-howell-2026-11-19.csv"
+  }
+}
