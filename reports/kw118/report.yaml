@@ -1,7 +1,7 @@
 _ > make_numbers.ReportConfig:
 
 # Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
-tasks: [kw118-cache-trace, kw118-disk-schedule, kw118-hamming-recover, kw118-ipv4-header, kw118-page-translate]
+tasks: [kw118-cache-trace, kw118-disk-schedule, kw118-hamming-recover, kw118-ipv4-header, kw118-page-translate, duplicate-bridge-scorer, group-stage-standings, nutrition-facts-label, spreadsheet-recalc, stoich-yield]
 # The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
 models: [deepseek/deepseek-v4.1-flash-1017, deepseek/deepseek-v4-flash-0731]
 # The harnesses of your runs: the reference harnesses for Task 0, then your own.

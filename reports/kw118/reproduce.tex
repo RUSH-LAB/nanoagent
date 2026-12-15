@@ -2,19 +2,25 @@
 Use both contributions on the course \texttt{student-benchmark} branch at \texttt{ddce1dbcb}. Install the pinned toolchain, configure OpenRouter locally and start in a clean checkout with no prior outputs. Run from the repository root. The model registration is in \texttt{benchmark/run.py} and \texttt{benchmark/config.yaml}. Only the exploration uses model 0731.
 
 \subsection*{Pilot and exploration}
-The pilot preceded registration of the second model. These commands use the final task hashes. If a provider error produces a nonzero exit, inspect and retain the saved result.
+On the kw118 set the pilot preceded registration of the second model and the exploration preceded the instruction. On the fy27 set the instruction already existed, and the order was pilot, fresh comparison, then the rest of the exploration. These commands use the final task hashes. If a provider error produces a nonzero exit, inspect and retain the saved result.
 
 {\footnotesize
 \begin{verbatim}
 bash install.sh
-tasks=kw118-cache-trace,kw118-disk-schedule,kw118-hamming-recover
-tasks=$tasks,kw118-ipv4-header,kw118-page-translate
+kw=kw118-cache-trace,kw118-disk-schedule,kw118-hamming-recover
+kw=$kw,kw118-ipv4-header,kw118-page-translate
+fy=duplicate-bridge-scorer,group-stage-standings,nutrition-facts-label
+fy=$fy,spreadsheet-recalc,stoich-yield
 model=deepseek/deepseek-v4.1-flash-1017
 second=deepseek/deepseek-v4-flash-0731
-./run.sh sweep "tasks=[$tasks]" 'harnesses=[codex]'
-./run.sh sweep "tasks=[$tasks]" "models=[$model,$second]"
+for tasks in $kw $fy; do
+  ./run.sh sweep "tasks=[$tasks]" 'harnesses=[codex]'
+  ./run.sh sweep "tasks=[$tasks]" "models=[$model,$second]"
+done
 \end{verbatim}
 }
+On the fy27 set the key's remaining credit could not reserve the default eight calls in flight, so its sweeps set \texttt{max\_parallel}: six for the pilot, three for the other four reference harnesses on model 1017 and six for the five harnesses on model 0731. The last two were run as separate sweeps, one per model, each naming the five reference harnesses. The records are the same ones the single command above requests.
+
 \subsection*{Fresh runs and report}
 The sweep counts existing observations toward the requested repetitions. Move the exploration outside the results directory first. The two initial checks of the new instruction, cache 005 and Hamming 006, are separate from both sweeps. Cache 005 misreported the initial access despite a correct intermediate trace. Hamming 006 passed. The instruction remained fixed.
 
@@ -22,8 +28,10 @@ The sweep counts existing observations toward the requested repetitions. Move th
 \begin{verbatim}
 archive=$(mktemp -d)
 mv outputs "$archive/exploration"
-./run.sh sweep "tasks=[$tasks]" 'harnesses=[codex,kw118-batch]' \
+./run.sh sweep "tasks=[$kw]" 'harnesses=[codex,kw118-batch]' \
     "models=[$model]" repeats=3 max_parallel=6
+./run.sh sweep "tasks=[$fy]" 'harnesses=[codex,kw118-batch]' \
+    "models=[$model]" repeats=3 max_parallel=4
 mv "$archive"/exploration/task-* outputs/
 uv run --with matplotlib reports/kw118/make_numbers.py
 cd reports/kw118
@@ -31,10 +39,15 @@ latexmk -pdf report.tex
 \end{verbatim}
 }
 
+\subsection*{The Linux container}
+The fy27 runs were made on a shared Linux server (AMD EPYC 9455, kernel 6.8) where the benchmark's sandbox cannot start directly: bubblewrap is not installed and the kernel refuses user namespaces to unprivileged programs. The benchmark therefore ran inside a Docker container (Ubuntu 24.04, bubblewrap 0.9.0, Node 26.12.1, uv 0.13.10, Python 3.13.17) as the container's root, with \texttt{bwrap} wrapped to add \texttt{-{}-uid 1002 -{}-gid 1002} so that each harness still runs as an unprivileged user inside the benchmark's own sandbox. The benchmark's code, settings and harness releases were not changed.
+
+\paragraph{A discarded attempt.} The first attempt at the fy27 comparison was stopped after 100 runs. A maintenance command of ours on the same machine changed the owner of the files of four Bridge 007 runs while they were in flight, three Codex and one Batch, and all four ended in a runner error (\texttt{Operation not permitted} on the run's temporary directory). The cause was the operator and not either arm, so we set the whole attempt aside whatever its results, fixed the command and ran the comparison again from the start. The tables contain only the second attempt. The first attempt's 100 records, including the four errors, are kept outside the results directory.
+
 \subsection*{Reading the records}
 The script checks task hashes, benchmark version, harness releases and case counts. For default Codex, each case's first start belongs to Task 0 and subsequent starts to the comparison. Extra current observations cause an error.
 
 Inspect \texttt{result.json} for scores and measurements, \texttt{transcript.json} for tool calls and \texttt{raw/model/} for provider settings. Repeating model calls can produce different answers.
 
 \subsection*{Assistance}
-I used OpenAI Codex with the course \href{https://github.com/RUSH-LAB/nanoagent/blob/ddce1dbcbdfa271242b5c5665d86098f406f3bd0/.claude/skills/write-task/SKILL.md}{task-writing instructions} to extend cases, check the validators against the milestone, implement the variant, run experiments and prepare this report.
+Wang used OpenAI Codex and Ye used Claude Code, both with the course \href{https://github.com/RUSH-LAB/nanoagent/blob/ddce1dbcbdfa271242b5c5665d86098f406f3bd0/.claude/skills/write-task/SKILL.md}{task-writing instructions}, to extend cases, check the validators against the milestone, implement the variant, run experiments and prepare this report.

@@ -1,14 +1,15 @@
 \section*{7. Evaluation Metrics}
-I count \textbf{tool calls} to measure how often the agent acts, \textbf{input tokens} including cache reads to capture the context sent over all requests, and \textbf{accepted answers} to detect lost correctness. A run passes only when it ends without an error and the verifier accepts the final reply. Output tokens, API requests, charges and elapsed time show where work might have shifted.
+We count \textbf{tool calls} to measure how often the agent acts, \textbf{input tokens} including cache reads to capture the context sent over all requests, and \textbf{accepted answers} to detect lost correctness. A run passes only when it ends without an error and the verifier accepts the final reply. Output tokens, API requests, charges and elapsed time show where work might have shifted.
 
-Each arm ran each case \Trials{} times for \FormalRuns{} fresh runs in all. I sorted starts separately within each case and arm. Each repeat column counts the accepted answers at that rank, using every case once. Tool SD and Input SD are sample standard deviations of the repeat means. Concurrent starts make these descriptive checks of variability. They are neither matched seeds nor independent sequential trials.
+Each arm ran each case \Trials{} times for \FormalRuns{} fresh runs in all. We sorted starts separately within each case and arm. Each repeat column counts the accepted answers at that rank, using every case once. Tool SD and Input SD are sample standard deviations of the repeat means. Concurrent starts make these descriptive checks of variability. They are neither matched seeds nor independent sequential trials. The two sets were measured a few hours apart on different machines, so we read each set's subtotal on its own before the total.
 
+\clearpage
 \section*{8. Experimental Results}
 \input{comparison.tex}
 
-{\footnotesize Both tables use model 1017. Counts of correct answers and USD are row totals. The remaining measurements are per-run means except for the stated SDs. The time table reports model requests, elapsed seconds, the sample SD of elapsed seconds across runs, API seconds, tool seconds and residual seconds.\par}
+{\footnotesize Both tables use model 1017. Counts of correct answers and USD are row totals. The remaining measurements are per-run means except for the stated SDs. The time table reports model requests, elapsed seconds, the sample SD of elapsed seconds across runs, API seconds, tool seconds and residual seconds. The first five tasks ran on the Mac and the last five in the Linux container, so times are comparable between arms of a task and not between sets.\par}
 
-\clearpage
+\medskip
 \includegraphics[width=\linewidth]{main_plot.pdf}
 {\small\color{slate}Each marker shows an arm's mean. Each segment spans the smallest and largest of its repeat means. A segment can be hidden by the marker when the means are close.\par}
 \input{findings.tex}

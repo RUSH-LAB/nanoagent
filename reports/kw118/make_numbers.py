@@ -5,6 +5,8 @@
 It reads report.yaml beside it (overrides as key=value after the script) and writes, beside it, numbers.tex (a macro for
 each reported count), task0.tex, pilot.tex, comparison.tex and main_plot.pdf. Task 0 uses the first observation
 of each case on each reference and model. The comparison uses three fresh observations per arm on model one.
+The tasks named kw118-* were run on one member's machine and the others on the second member's, so every table
+and macro is given per task and per member's set as well as over all tasks.
 """
 
 import json
@@ -53,6 +55,19 @@ def short(model: str) -> str:
 
 Groups = dict[tuple[str, str, str], list[dict]]
 REPEATS = 3
+# How each task is named in the comparison's rows, the figure and the macros.
+NAMES = {
+    "kw118-cache-trace": "Cache", "kw118-disk-schedule": "Disk", "kw118-hamming-recover": "Hamming",
+    "kw118-ipv4-header": "IPv4", "kw118-page-translate": "Page", "duplicate-bridge-scorer": "Bridge",
+    "group-stage-standings": "Standings", "nutrition-facts-label": "Nutrition", "spreadsheet-recalc": "Spreadsheet",
+    "stoich-yield": "Stoichiometry",
+}
+# The members' sets, each run on its member's own machine: (row label, macro prefix, whether a task belongs).
+SETS = [
+    ("kw118 set", "SetKw", lambda task: task.startswith("kw118-")),
+    ("fy27 set", "SetFy", lambda task: not task.startswith("kw118-")),
+    ("All", "All", lambda task: True),
+]
 
 
 def runs(config: ReportConfig) -> tuple[Groups, Groups]:
@@ -99,9 +114,12 @@ def why(result: dict) -> str:
         api = re.fullmatch(r"OpenRouter answered POST (\S+) with (\d+): (.*)", outcome["error"])
         if api:
             path, status, body = api.groups()
-            payload = json.loads(body)
-            return f"OpenRouter POST {path} returned HTTP {status} ({payload['metadata']['provider_name']}, {payload['error']['error_type']})."
-        return outcome["error"]
+            try:
+                payload = json.loads(body)
+                return f"OpenRouter POST {path} returned HTTP {status} ({payload['metadata']['provider_name']}, {payload['error']['error_type']})."
+            except (ValueError, KeyError, TypeError):
+                return f"OpenRouter POST {path} returned HTTP {status}."
+        return outcome["error"] if len(outcome["error"]) <= 300 else outcome["error"][:300] + " ..."
     reason = outcome["check"]["reason"]
     # For long disk paths, show the first differing stop and both lengths.
     paths = re.fullmatch(r"the answer says '(\w+) path: ([\d, ]+)', not '(\w+) path: ([\d, ]+)'", reason)
@@ -139,13 +157,18 @@ def stats(results: list[dict]) -> dict[str, float]:
 
 
 def arms(config: ReportConfig, paired: Groups):
-    """Each task, then all tasks equally weighted, keeping repetitions of each case together."""
-    for task in [*config.tasks, None]:
-        tasks = [task] if task else config.tasks
-        name = task.split("-")[1].capitalize() if task else "All"
+    """Each task, then each member's set and all tasks, equally weighted, keeping repetitions of each case
+    together: (row label, macro prefix, arm label, its runs)."""
+    rows = [(NAMES[task], macro(NAMES[task]), [task]) for task in config.tasks]
+    rows += [(name, prefix, [task for task in config.tasks if belongs(task)]) for name, prefix, belongs in SETS]
+    for name, prefix, tasks in rows:
         for harness, label in [("codex", "Codex"), (config.harnesses[-1], "Batch")]:
             made = [r for t in tasks for r in paired[t, harness, config.models[0]]]
-            yield name.replace("Ipv4", "IPv4"), label, made
+            yield name, prefix, label, made
+
+
+def is_set(name: str) -> bool:
+    return any(name == row for row, _, _ in SETS)
 
 
 def numbers(config: ReportConfig, grouped: Groups, paired: Groups) -> str:
@@ -157,7 +180,7 @@ def numbers(config: ReportConfig, grouped: Groups, paired: Groups) -> str:
         tag = short(model).split("-")[-1]
         models.append(f"{tag} & {tex(model)} & {tex(route.provider)} & {route.max_output_tokens:,} " + r"\\")
     values = {
-        "ReferenceRuns": len(ref),
+        "ReferenceRuns": f"{len(ref):,}",
         "ReferenceRight": sum(map(right, ref)),
         "ReferenceErrors": sum(r["result"]["error"] is not None for r in ref),
         "ReferenceCost": f"{sum(r['efficiency']['cost_usd'] for r in ref):.4f}",
@@ -170,18 +193,28 @@ def numbers(config: ReportConfig, grouped: Groups, paired: Groups) -> str:
         "CodexVersion": harness_version("codex"),
         "BatchVersion": harness_version(config.harnesses[-1]),
     }
+    for _, prefix, belongs in SETS[:2]:
+        mine = [r for (task, _, _), group in grouped.items() if belongs(task) for r in group]
+        values[prefix + "ReferenceRuns"] = len(mine)
+        values[prefix + "ReferenceRight"] = sum(map(right, mine))
+        values[prefix + "ReferenceCost"] = f"{sum(r['efficiency']['cost_usd'] for r in mine):.4f}"
+        values[prefix + "Cases"] = sum(len(plugins.use_cases(t)) for t in config.tasks if belongs(t))
     largest = max((r for (_, h, _), group in paired.items() if h == "codex" for r in group),
                   key=lambda r: r["efficiency"]["tokens"]["input"])
+    values["PeakTask"] = NAMES[largest["run"]["task"]]
     values["PeakCase"] = largest["run"]["case"]
     values["PeakTools"] = largest["efficiency"]["tool_calls"]
     values["PeakInput"] = f"{largest['efficiency']['tokens']['input']:,}"
-    for name, label, made in arms(config, paired):
+    for name, prefix, label, made in arms(config, paired):
         s = stats(made)
-        prefix = macro(name, label)
+        prefix += label
         values[prefix + "Pass"] = f"{s['right']}/{s['runs']}"
         values[prefix + "Tools"] = f"{s['tool_calls']:.2f}"
         values[prefix + "Input"] = f"{s['input']:,.0f}"
-        if name == "All":
+        values[prefix + "Output"] = f"{s['output']:,.0f}"
+        values[prefix + "Cost"] = f"{s['cost']:.4f}"
+        values[prefix + "Seconds"] = f"{s['seconds']:.2f}"
+        if is_set(name):
             values[prefix + "Uncached"] = f"{s['input'] - s['cached']:,.0f}"
             subset = [r for r in made if any(r["run"][k] != largest["run"][k] for k in ("task", "case"))]
             values[prefix + "Subset"] = f"{stats(subset)['input']:,.0f}"
@@ -262,10 +295,10 @@ def comparison(config: ReportConfig, paired: Groups) -> str:
         r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule",
         r"Task & Arm & Requests & Total & SD & API & Tools & Other & USD \\\midrule",
     ]
-    for name, label, made in arms(config, paired):
+    for name, _, label, made in arms(config, paired):
         s = stats(made)
         trials = [stats(made[i::REPEATS]) for i in range(REPEATS)]
-        if label == "Codex" and name == "All":
+        if label == "Codex" and name == SETS[0][0]:
             primary.append(r"\midrule")
             timing.append(r"\midrule")
         counts = ", ".join(str(t["right"]) for t in trials)
@@ -288,10 +321,10 @@ def comparison(config: ReportConfig, paired: Groups) -> str:
 
 def figure(config: ReportConfig, paired: Groups) -> None:
     """Show the range of the three repeat means for every task and arm."""
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.4), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 0.7 + 0.235 * len(config.tasks)), sharey=True, layout="constrained")
     tasks = []
-    for name, label, made in arms(config, paired):
-        if name == "All":
+    for name, _, label, made in arms(config, paired):
+        if is_set(name):
             continue
         if label == "Codex":
             tasks.append(name)
