@@ -1,0 +1,8 @@
+{
+  "prompt": "Our part time lab staff work short shifts and I never know when the meal break kicks in. Can you calculate their hours and pay from the attached punches?",
+  "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
+  "files": {
+    "lab_punches.csv": "use-cases/files/005/lab_punches.csv"
+  }
+}

@@ -5,7 +5,7 @@ description: Choose which open apps to close to bring a machine's used memory to
 
 # Freeing memory by closing apps
 
-The person gives the target for used memory, what the operating system itself uses, and the open apps: each one's memory and how long it takes to reopen, which one they're working in, and which have unsaved work. Those are the only open apps.
+The person gives the target for used memory, what the operating system itself uses, which app they're working in, and which have unsaved work. The open apps come from a process list they exported, a CSV with one row per process: the process, the app it belongs to, and its memory in MB. An app's memory is the sum of the memory of all its processes, helpers included; name each app as its App column does. How long each app takes to reopen is in their notes, one app per line. Those are the only open apps.
 
 ## Rules
 

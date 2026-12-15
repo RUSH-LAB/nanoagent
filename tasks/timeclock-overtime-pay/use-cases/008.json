@@ -1,0 +1,8 @@
+{
+  "prompt": "My mom's home aide clocks in through an app and I pay her myself. Attached is her timesheet for the last two weeks. She makes 23.75 an hour and gets time and a half for overtime. How many regular and overtime hours is that, and how much do I owe her?",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "nadia_timesheet.csv": "use-cases/files/008/nadia_timesheet.csv"
+  }
+}

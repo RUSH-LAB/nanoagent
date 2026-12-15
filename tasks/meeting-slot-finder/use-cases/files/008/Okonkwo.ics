@@ -1,0 +1,73 @@
+BEGIN:VCALENDAR
+PRODID:-//Microsoft Corporation//Outlook 16.0 MIMEDIR//EN
+VERSION:2.0
+METHOD:PUBLISH
+X-WR-CALNAME:Okonkwo
+BEGIN:VTIMEZONE
+TZID:Pacific Standard Time
+BEGIN:STANDARD
+DTSTART:16011104T020000
+RRULE:FREQ=YEARLY;BYDAY=1SU;BYMONTH=11
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:16010311T020000
+RRULE:FREQ=YEARLY;BYDAY=2SU;BYMONTH=3
+TZOFFSETFROM:-0800
+TZOFFSETTO:-0700
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T090000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T100000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E008000000E46B923881D68281DC4EBE6604
+STATUS:CONFIRMED
+SUMMARY:Weekly 1:1 with Lena
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T153000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T163000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E0080000009489BB2254BF83BA5C2D4C46FE
+STATUS:CONFIRMED
+SUMMARY:Recruiting sync
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%Y%m%d}}T143000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%Y%m%d}}T153000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E008000000B2989BC5A2E7702C68EC48D6CD
+STATUS:CONFIRMED
+SUMMARY:Product review
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+4d|%Y%m%d}}T090000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+4d|%Y%m%d}}T093000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E0080000008659678B33089C88A783ACC2E3
+STATUS:CONFIRMED
+SUMMARY:Standup
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+END:VCALENDAR

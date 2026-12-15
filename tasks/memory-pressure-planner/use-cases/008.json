@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm cutting a video in Premiere Pro, and After Effects is open too with a comp I haven't saved. Windows is using about 3500 MB on its own. Task Manager's process list is in task_manager.csv and the reopen times are in reopen_times.txt. Is there a way to get down to 8000 MB used, and if so what's the quickest set to close?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "task_manager.csv": "use-cases/files/008/task_manager.csv",
+    "reopen_times.txt": "use-cases/files/008/reopen_times.txt"
+  }
+}

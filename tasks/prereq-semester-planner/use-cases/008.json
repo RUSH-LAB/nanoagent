@@ -1,0 +1,7 @@
+{
+  "prompt": "Architecture student here, I take up to 15 credits a term. Can you lay out the rest of my degree from the attached export, term by term?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/008/remaining_courses.csv"
+  }
+}

@@ -1,0 +1,11 @@
+Course,Title,Credits,Prerequisites
+ARCH 101,Design Studio I,5,
+ARCH 102,Design Studio II,5,ARCH 101
+ARCH 201,Design Studio III,6,ARCH 102
+ARCH 230,Building Technology,3,ARCH 101
+ARCH 250,History of Architecture,3,
+ARCH 330,Structures I,4,ARCH 230; PHYS 150
+ARCH 301,Design Studio IV,6,ARCH 201; ARCH 330
+ARCH 360,Environmental Systems,3,ARCH 330
+ARCH 410,Comprehensive Studio,8,ARCH 301; ARCH 360; ARCH 412
+ARCH 412,Professional Practice,3,ARCH 410

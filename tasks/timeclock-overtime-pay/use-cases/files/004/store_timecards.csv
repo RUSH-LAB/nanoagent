@@ -1,0 +1,13 @@
+Employee,Department,Date,Clock In,Clock Out,Wage Rate
+Quentin Doyle,Sales,{{-13d>sun|%m/%d/%Y}},11:06 AM,7:05 PM,16.00
+Rosa Jimenez,Stock,{{-13d>sun+1d|%m/%d/%Y}},5:59 AM,1:59 PM,17.25
+Priya Raman,Sales,{{-13d>sun+1d|%m/%d/%Y}},9:01 AM,5:05 PM,16.00
+Priya Raman,Sales,{{-13d>sun+2d|%m/%d/%Y}},8:57 AM,5:08 PM,16.00
+Quentin Doyle,Sales,{{-13d>sun+2d|%m/%d/%Y}},11:55 AM,8:03 PM,16.00
+Rosa Jimenez,Stock,{{-13d>sun+3d|%m/%d/%Y}},6:02 AM,2:02 PM,17.25
+Priya Raman,Sales,{{-13d>sun+3d|%m/%d/%Y}},9:09 AM,,16.00
+Priya Raman,Sales,{{-13d>sun+4d|%m/%d/%Y}},8:58 AM,4:58 PM,16.00
+Rosa Jimenez,Stock,{{-13d>sun+5d|%m/%d/%Y}},5:54 AM,2:04 PM,17.25
+Priya Raman,Sales,{{-13d>sun+5d|%m/%d/%Y}},8:56 AM,4:56 PM,16.00
+Quentin Doyle,Sales,{{-13d>sun+6d|%m/%d/%Y}},10:05 AM,6:04 PM,16.00
+Sam Whitaker,Sales,{{-13d>sun+6d|%m/%d/%Y}},12:02 PM,,15.75

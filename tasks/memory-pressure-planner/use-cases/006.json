@@ -1,0 +1,8 @@
+{
+  "prompt": "My MacBook keeps beachballing while I build. Activity Monitor says macOS itself is using 4200 MB and I want total used memory down to 12000 MB. I'm working in Xcode, and Figma has a frame I haven't saved yet. Everything else is fair game. I exported the process list to activity_monitor.csv and wrote down relaunch times in reopen_times.txt. Which should I quit so I spend the least time waiting for stuff to come back?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "activity_monitor.csv": "use-cases/files/006/activity_monitor.csv",
+    "reopen_times.txt": "use-cases/files/006/reopen_times.txt"
+  }
+}

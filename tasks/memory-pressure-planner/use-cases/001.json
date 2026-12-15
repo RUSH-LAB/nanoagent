@@ -1,4 +1,8 @@
 {
-  "prompt": "Premiere keeps choking halfway through exports, and Activity Monitor says 18.7 GB used. I'd like to be at 12000 MB or under before I start tonight's render. macOS itself takes about 1500 MB. Premiere Pro is the one I'm working in (4000 MB, about 10 s to reopen), and Numbers has a budget open I haven't saved (1500 MB, 12 s). Here's the rest of what's open, with how long each takes to come back:\n\nLightroom - 3000 MB, 20 s\nSafari - 2600 MB, 15 s\nDocker Desktop - 2200 MB, 25 s (ugh)\nSlack - 1200 MB, 8 s\nMail - 900 MB, 6 s\nMusic - 800 MB, 5 s\nMaps - 600 MB, 4 s\nNotes - 400 MB, 2 s\n\nWhat should I quit so I lose the least time reopening stuff?",
-  "verifier": "verifiers/verifier_001.py"
+  "prompt": "Premiere keeps choking halfway through exports, and Activity Monitor says 18.7 GB used. I'd like to be at 12000 MB or under before I start tonight's render. macOS itself takes about 1500 MB. Premiere Pro is the one I'm working in, and Numbers has a budget open I haven't saved. I saved Activity Monitor's memory list as activity_monitor.csv (one line per process, with the app it belongs to), and reopen_times.txt is my note of how long each app takes to come back.\n\nWhat should I quit so I lose the least time reopening stuff?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "activity_monitor.csv": "use-cases/files/001/activity_monitor.csv",
+    "reopen_times.txt": "use-cases/files/001/reopen_times.txt"
+  }
 }

@@ -1,0 +1,24 @@
+Process,App,Memory (MB)
+Adobe Premiere Pro 2025,Premiere Pro,2130
+Safari,Safari,1800
+Adobe Lightroom Classic,Lightroom,1690
+Numbers,Numbers,1500
+Docker Desktop,Docker Desktop,1480
+Lightroom Helper,Lightroom,1310
+Adobe Premiere Pro Helper (Renderer),Premiere Pro,950
+dynamiclinkmanager,Premiere Pro,920
+Slack,Slack,790
+Mail,Mail,510
+Music,Music,440
+Safari Web Content,Safari,420
+com.docker.backend,Docker Desktop,410
+Notes,Notes,400
+com.apple.MailServiceAgent,Mail,390
+MusicCacheExtension,Music,360
+Maps,Maps,350
+Slack Helper (Renderer),Slack,310
+com.docker.virtualization,Docker Desktop,310
+Maps Web Content,Maps,250
+Safari Networking,Safari,190
+Safari Web Content,Safari,190
+Slack Helper (GPU),Slack,100

@@ -1,0 +1,16 @@
+Employee,Department,Date,Clock In,Clock Out
+Jess Moreau,Bar,{{-13d>sun|%m/%d/%Y}},4:01 PM,11:00 PM
+Kofi Mensah,Bar,{{-13d>sun+1d|%m/%d/%Y}},5:06 PM,11:30 PM
+Lena Fischer,Floor,{{-13d>sun+2d|%m/%d/%Y}},4:55 PM,11:05 PM
+Jess Moreau,Bar,{{-13d>sun+2d|%m/%d/%Y}},6:05 PM,11:11 PM
+Jess Moreau,Bar,{{-13d>sun+3d|%m/%d/%Y}},5:56 PM,2:26 AM
+Jess Moreau,Bar,{{-13d>sun+4d|%m/%d/%Y}},6:09 PM,2:34 AM
+Kofi Mensah,Bar,{{-13d>sun+4d|%m/%d/%Y}},8:01 PM,3:00 AM
+Jess Moreau,Bar,{{-13d>sun+5d|%m/%d/%Y}},6:01 PM,3:02 AM
+Lena Fischer,Floor,{{-13d>sun+5d|%m/%d/%Y}},6:54 PM,1:04 AM
+Kofi Mensah,Bar,{{-13d>sun+5d|%m/%d/%Y}},8:06 PM,3:26 AM
+Omar Haddad,Door,{{-13d>sun+5d|%m/%d/%Y}},9:07 PM,3:08 AM
+Jess Moreau,Bar,{{-13d>sun+6d|%m/%d/%Y}},6:09 PM,3:11 AM
+Lena Fischer,Floor,{{-13d>sun+6d|%m/%d/%Y}},7:09 PM,1:38 AM
+Kofi Mensah,Bar,{{-13d>sun+6d|%m/%d/%Y}},7:56 PM,3:31 AM
+Omar Haddad,Door,{{-13d>sun+6d|%m/%d/%Y}},9:08 PM,3:00 AM

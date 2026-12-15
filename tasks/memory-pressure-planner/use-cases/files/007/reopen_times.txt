@@ -1,0 +1,4 @@
+Chrome: 9 s
+VS Code: 6 s
+Zoom: 5 s
+Postman: 4 s

@@ -1,0 +1,11 @@
+Employee,Department,Date,Clock In,Clock Out,Wage Rate
+Nadia Petrova,Home care,{{-20d>sun+1d|%m/%d/%Y}},7:01 AM,3:37 PM,23.75
+Nadia Petrova,Home care,{{-20d>sun+2d|%m/%d/%Y}},7:06 AM,3:30 PM,23.75
+Nadia Petrova,Home care,{{-20d>sun+3d|%m/%d/%Y}},7:00 AM,3:27 PM,23.75
+Nadia Petrova,Home care,{{-20d>sun+4d|%m/%d/%Y}},6:56 AM,3:30 PM,23.75
+Nadia Petrova,Home care,{{-20d>sun+7d|%m/%d/%Y}},7:01 AM,3:32 PM,23.75
+Nadia Petrova,Home care,{{-20d>sun+8d|%m/%d/%Y}},7:06 AM,3:26 PM,23.75
+Nadia Petrova,Home care,{{-20d>sun+9d|%m/%d/%Y}},7:08 AM,3:41 PM,23.75
+Nadia Petrova,Home care,{{-20d>sun+10d|%m/%d/%Y}},7:08 AM,3:38 PM,23.75
+Nadia Petrova,Home care,{{-20d>sun+11d|%m/%d/%Y}},7:09 AM,3:32 PM,23.75
+Nadia Petrova,Home care,{{-20d>sun+12d|%m/%d/%Y}},7:06 AM,3:28 PM,23.75
