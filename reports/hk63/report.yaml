@@ -1,0 +1,21 @@
+_ > make_numbers.ReportConfig:
+
+# Our tasks, each team member's own (Step 3 of the announcement), as named in tasks/.
+tasks: [dinner-plan-verifier, minesweeper-verifier, pogo-calculate-verifier, rsu-next-vest, tetris-verifier,
+  access-control-policy-evaluator, dependency-order-analyzer, grocery-basket-optimizer, schedule-change-reconciler,
+  baseball-elimination-proof, chord-chart-transpose, crossword-grid-numbering, degree-audit-checker, secret-santa-matcher]
+# The models of our runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, z-ai/glm-5.3-flash]
+# The harnesses of our runs: the reference harnesses for Task 0, then our own.
+harnesses: [claude, codex, hermes, pi, dsh, waveform]
+# The comparison of sections 5, 7 and 8: our harness against the harness it builds on, on each model.
+baseline: dsh
+method: waveform
+# Earlier variants (one plugin or a partial stack each), compared with the baseline on the cases they ran (section 6).
+ablations: [waveform-dedup-exact, waveform-dedup-minhash, waveform-tool-select, waveform-hashline, waveform-allowlist,
+  waveform-skill-preload, waveform-schema-trim, waveform-workspace-preview, waveform-hints, waveform-final, waveform-final-wp,
+  waveform-final-wp-prob]
+# Held-out tasks from other teams, which our plugins were never designed or tuned on (section 8).
+heldout: [arxiv-source, metro-route-planner]
+# The tasks' task_code_hash before cases 006-010, in the order of tasks (rsu-next-vest already had 10).
+earlier: ['9b1f5474', 'a8dadc7e', '1bb17dc6', '03bc8efb', '200e3b4e', 'a846f452', '7f0283e9', '1114d009', '365672eb', '948aa4e7', '34059986', '346238a5', 'edf0c157']
