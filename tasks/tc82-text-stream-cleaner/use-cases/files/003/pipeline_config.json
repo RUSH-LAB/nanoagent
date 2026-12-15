@@ -1,0 +1,15 @@
+{
+  "shards": ["stream-phl-south-2026-11-16.txt", "stream-phl-north-2026-11-16.txt", "stream-phl-west-2026-11-16.txt"],
+  "output_dir": "cleaned",
+  "stopwords": "stopwords.txt",
+  "protected_terms": "protected_terms.txt",
+  "drop_reposts": true,
+  "steps": ["lowercase", "strip_punctuation", "strip_urls", "strip_mentions", "unhash", "remove_stopwords"],
+  "contractions": {
+    "don't": "do not",
+    "can't": "can not",
+    "it's": "it is",
+    "that's": "that is",
+    "i'm": "i am"
+  }
+}

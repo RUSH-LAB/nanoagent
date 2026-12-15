@@ -1,0 +1,4 @@
+# autono-linguist capture | stream chi-geo | started 2026-11-21 00:00 UTC
+# rate limited 2026-11-21 00:04 UTC, backing off
+# rate limited 2026-11-21 06:30 UTC, backing off
+# capture stopped 2026-11-21 23:59 UTC, 0 posts written

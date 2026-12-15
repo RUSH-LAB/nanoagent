@@ -1,0 +1,12 @@
+{
+  "prompt": "Can you run this week's Pittsburgh shards through my cleaning setup? Everything's in the folder. I want the cleaned versions saved and a quick rundown of tokens before and after for each one plus the total.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "pipeline_config.json": "use-cases/files/002/pipeline_config.json",
+    "protected_terms.txt": "use-cases/files/002/protected_terms.txt",
+    "stopwords.txt": "use-cases/files/002/stopwords.txt",
+    "stream-2026-10-28.txt": "use-cases/files/002/stream-2026-10-28.txt",
+    "stream-2026-11-09.txt": "use-cases/files/002/stream-2026-11-09.txt",
+    "stream-2026-11-10.txt": "use-cases/files/002/stream-2026-11-10.txt"
+  }
+}

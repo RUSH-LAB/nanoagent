@@ -1,0 +1,11 @@
+{
+  "prompt": "For the NYC run I turned lowercasing off on purpose. I want to see how often people write deadass in all caps or at the start of a sentence versus in the middle of one. Before I read anything into those numbers, can you check the sketch's estimates against the exact counts from the three days of captures?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "cms_config.json": "use-cases/files/008/cms_config.json",
+    "estimates.csv": "use-cases/files/008/estimates.csv",
+    "nyc-2026-12-08.txt": "use-cases/files/008/nyc-2026-12-08.txt",
+    "nyc-2026-12-09.txt": "use-cases/files/008/nyc-2026-12-09.txt",
+    "nyc-2026-12-10.txt": "use-cases/files/008/nyc-2026-12-10.txt"
+  }
+}

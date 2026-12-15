@@ -1,0 +1,3 @@
+# autono-linguist capture | stream bos-geo | started 2026-12-06 00:00 UTC
+# capture restarted 2026-12-06 03:12 UTC after a connection timeout
+# capture restarted 2026-12-06 09:40 UTC after a connection timeout

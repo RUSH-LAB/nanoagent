@@ -1,0 +1,11 @@
+{
+  "prompt": "Can you audit the Atlanta pilot sketch before I send the numbers to the group? I pasted my usual list of query terms in when I ran the estimates.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "atl-2026-11-23.txt": "use-cases/files/005/atl-2026-11-23.txt",
+    "atl-2026-11-24.txt": "use-cases/files/005/atl-2026-11-24.txt",
+    "atl-2026-11-25.txt": "use-cases/files/005/atl-2026-11-25.txt",
+    "cms_config.yaml": "use-cases/files/005/cms_config.yaml",
+    "estimates.csv": "use-cases/files/005/estimates.csv"
+  }
+}

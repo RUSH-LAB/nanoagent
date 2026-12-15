@@ -1,0 +1,6 @@
+[project]
+name = "tc82-text-stream-cleaner"
+version = "0.1.0"
+description = "The Python environment of every run of the tc82-text-stream-cleaner task."
+requires-python = ">=3.13"
+dependencies = []

@@ -1,0 +1,15 @@
+{
+  "shards": ["stream-bos-2026-12-12.txt", "stream-bos-2026-12-11.txt"],
+  "output_dir": "cleaned",
+  "stopwords": "stopwords.txt",
+  "protected_terms": "protected_terms.txt",
+  "drop_reposts": true,
+  "steps": ["strip_urls", "strip_mentions", "strip_hashtags", "normalize_quotes", "strip_punctuation", "expand_contractions", "remove_stopwords"],
+  "contractions": {
+    "can't": "cannot",
+    "won't": "will not",
+    "i'm": "i am",
+    "we're": "we are",
+    "you're": "you are"
+  }
+}

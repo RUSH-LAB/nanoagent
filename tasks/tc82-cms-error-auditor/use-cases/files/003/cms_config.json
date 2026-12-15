@@ -1,0 +1,43 @@
+{
+  "sketch": "philly-dialect-pilot",
+  "built_at": "2026-11-13T02:05:51Z",
+  "delta": 0.05,
+  "width": 40,
+  "depth": 3,
+  "hash_seed": 1113,
+  "normalization": {
+    "lowercase": true,
+    "strip_urls": true,
+    "strip_mentions": true,
+    "skip_reposts": true,
+    "min_token_length": 2,
+    "stopwords": [
+      "the",
+      "a",
+      "an",
+      "and",
+      "or",
+      "of",
+      "to",
+      "in",
+      "on",
+      "at",
+      "is",
+      "it",
+      "for",
+      "my",
+      "me",
+      "you",
+      "so",
+      "this",
+      "that",
+      "with",
+      "just"
+    ]
+  },
+  "shards": [
+    "philly-2026-11-10.txt",
+    "philly-2026-11-11.txt",
+    "philly-2026-11-12.txt"
+  ]
+}

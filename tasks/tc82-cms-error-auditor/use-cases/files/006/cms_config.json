@@ -1,0 +1,44 @@
+{
+  "sketch": "greatlakes-raw",
+  "built_at": "2026-12-04T02:22:10Z",
+  "epsilon": 0.02,
+  "delta": 0.01,
+  "width": 136,
+  "depth": 5,
+  "hash_seed": 1203,
+  "normalization": {
+    "lowercase": true,
+    "strip_urls": true,
+    "strip_mentions": false,
+    "skip_reposts": false,
+    "min_token_length": 2,
+    "stopwords": [
+      "the",
+      "a",
+      "an",
+      "and",
+      "or",
+      "of",
+      "to",
+      "in",
+      "on",
+      "at",
+      "is",
+      "it",
+      "for",
+      "my",
+      "me",
+      "you",
+      "so",
+      "this",
+      "that",
+      "with",
+      "just"
+    ]
+  },
+  "shards": [
+    "greatlakes-2026-12-01.txt",
+    "greatlakes-2026-12-02.txt",
+    "greatlakes-2026-12-03.txt"
+  ]
+}

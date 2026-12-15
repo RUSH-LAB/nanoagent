@@ -1,0 +1,10 @@
+# Southern / AAE terms the frequency pass needs. Never drop, never expand.
+y'all
+ain't
+finna
+fixin
+be
+done
+them
+might
+could

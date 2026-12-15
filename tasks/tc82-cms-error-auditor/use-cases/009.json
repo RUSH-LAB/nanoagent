@@ -1,0 +1,12 @@
+{
+  "prompt": "Weekly check on the national sketch, same as always. Compare what it reports with the real counts and flag anything that's off.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "cms_config.json": "use-cases/files/009/cms_config.json",
+    "estimates.csv": "use-cases/files/009/estimates.csv",
+    "national-2026-12-12.txt": "use-cases/files/009/national-2026-12-12.txt",
+    "national-2026-12-13.txt": "use-cases/files/009/national-2026-12-13.txt",
+    "national-2026-12-14.txt": "use-cases/files/009/national-2026-12-14.txt",
+    "national-2026-12-15.txt": "use-cases/files/009/national-2026-12-15.txt"
+  }
+}
