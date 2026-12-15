@@ -1,0 +1,10 @@
+{
+  "prompt": "which of these posts use our new york terms",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "lexicon.csv": "use-cases/files/008/lexicon.csv",
+    "nyc-2026-12-08.txt": "use-cases/files/008/nyc-2026-12-08.txt",
+    "nyc-2026-12-09.txt": "use-cases/files/008/nyc-2026-12-09.txt",
+    "nyc-2026-12-10.txt": "use-cases/files/008/nyc-2026-12-10.txt"
+  }
+}
