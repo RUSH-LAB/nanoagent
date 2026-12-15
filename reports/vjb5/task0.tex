@@ -1,0 +1,104 @@
+\paragraph{college-savings.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 36,416 & 50,494 & 4,322 & 6/10 & 18.3 \\
+deepseek-v4.1-flash-1017 & codex & 39,885 & 45,032 & 5,052 & 9/10 & 19.9 \\
+deepseek-v4.1-flash-1017 & hermes & 31,053 & 41,465 & 1,848 & 10/10 & 17.6 \\
+deepseek-v4.1-flash-1017 & pi & 14,515 & 18,636 & 2,852 & 10/10 & 16.6 \\
+deepseek-v4.1-flash-1017 & dsh & 37,427 & 39,985 & 3,510 & 27/30 & 28.6 \\
+deepseek-v4.1-flash-1017 & dsh-pyrun & 19,021 & 22,729 & 2,087 & 25/30 & 28.7 \\
+gpt-oss-120b & claude & 787 & 7,186 & 1,618 & 0/10 & 37.4 \\
+gpt-oss-120b & codex & 4,976 & 32,983 & 2,645 & 3/10 & 63.0 \\
+gpt-oss-120b & hermes & 6,154 & 23,699 & 1,418 & 0/10 & 44.4 \\
+gpt-oss-120b & pi & 2,394 & 14,744 & 2,168 & 3/10 & 49.7 \\
+gpt-oss-120b & dsh & 4,230 & 18,203 & 2,550 & 8/30 & 93.5 \\
+gpt-oss-120b & dsh-pyrun & 3,842 & 14,547 & 2,055 & 9/30 & 83.4 \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{mortgage-payoff.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 28,838 & 43,498 & 2,397 & 6/10 & 10.0 \\
+deepseek-v4.1-flash-1017 & codex & 23,949 & 26,978 & 2,289 & 10/10 & 10.2 \\
+deepseek-v4.1-flash-1017 & hermes & 28,390 & 38,324 & 1,208 & 10/10 & 16.7 \\
+deepseek-v4.1-flash-1017 & pi & 2,010 & 7,320 & 1,098 & 9/10 & 5.5 \\
+deepseek-v4.1-flash-1017 & dsh & 25,148 & 26,998 & 1,887 & 29/30 & 15.1 \\
+deepseek-v4.1-flash-1017 & dsh-pyrun & 17,344 & 19,802 & 1,286 & 29/30 & 13.0 \\
+gpt-oss-120b & claude & 2,070 & 14,918 & 1,565 & 2/10 & 35.4 \\
+gpt-oss-120b & codex & 4,099 & 14,904 & 1,053 & 8/10 & 26.4 \\
+gpt-oss-120b & hermes & 5,110 & 22,513 & 953 & 0/10 & 33.8 \\
+gpt-oss-120b & pi & 1,818 & 6,605 & 1,097 & 8/10 & 25.9 \\
+gpt-oss-120b & dsh & 2,861 & 10,816 & 1,151 & 22/30 & 59.2 \\
+gpt-oss-120b & dsh-pyrun & 3,396 & 11,485 & 1,280 & 20/30 & 86.8 \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{retirement-planner.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 23,936 & 37,915 & 2,355 & 9/10 & 8.1 \\
+deepseek-v4.1-flash-1017 & codex & 24,768 & 28,171 & 2,648 & 10/10 & 11.2 \\
+deepseek-v4.1-flash-1017 & hermes & 32,128 & 42,295 & 1,221 & 9/10 & 13.6 \\
+deepseek-v4.1-flash-1017 & pi & 31,859 & 39,928 & 2,343 & 10/10 & 12.2 \\
+deepseek-v4.1-flash-1017 & dsh & 24,644 & 26,843 & 1,949 & 30/30 & 12.1 \\
+deepseek-v4.1-flash-1017 & dsh-pyrun & 18,146 & 19,852 & 1,336 & 28/30 & 12.7 \\
+gpt-oss-120b & claude & 2,464 & 10,170 & 1,878 & 0/10 & 43.3 \\
+gpt-oss-120b & codex & 3,894 & 11,969 & 1,535 & 4/10 & 35.8 \\
+gpt-oss-120b & hermes & 6,352 & 38,221 & 1,968 & 0/10 & 50.9 \\
+gpt-oss-120b & pi & 1,558 & 6,464 & 1,555 & 4/10 & 34.7 \\
+gpt-oss-120b & dsh & 3,216 & 11,595 & 2,240 & 21/30 & 75.6 \\
+gpt-oss-120b & dsh-pyrun & 3,670 & 12,027 & 1,493 & 13/30 & 64.8 \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{debt-payoff-plan.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 56,346 & 72,344 & 3,869 & 10/10 & 18.4 \\
+deepseek-v4.1-flash-1017 & codex & 38,259 & 43,206 & 3,644 & 10/10 & 15.6 \\
+deepseek-v4.1-flash-1017 & hermes & 45,965 & 56,716 & 1,942 & 10/10 & 21.4 \\
+deepseek-v4.1-flash-1017 & pi & 16,550 & 21,097 & 2,786 & 10/10 & 12.5 \\
+deepseek-v4.1-flash-1017 & dsh & 47,505 & 50,949 & 3,060 & 30/30 & 22.0 \\
+deepseek-v4.1-flash-1017 & dsh-pyrun & 30,340 & 34,098 & 2,416 & 30/30 & 18.4 \\
+gpt-oss-120b & claude & 5,584 & 26,102 & 2,088 & 1/10 & 48.6 \\
+gpt-oss-120b & codex & 4,154 & 19,302 & 1,731 & 2/10 & 44.1 \\
+gpt-oss-120b & hermes & 7,600 & 65,277 & 2,732 & 0/11 & 76.7 \\
+gpt-oss-120b & pi & 1,622 & 7,111 & 1,403 & 2/10 & 33.8 \\
+gpt-oss-120b & dsh & 3,331 & 22,332 & 1,865 & 10/30 & 92.2 \\
+gpt-oss-120b & dsh-pyrun & 4,245 & 23,521 & 1,628 & 9/30 & 90.3 \\
+\bottomrule\end{tabular}\end{center}
+\paragraph{tax-refund-estimate.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 34,816 & 49,885 & 2,856 & 10/10 & 12.1 \\
+deepseek-v4.1-flash-1017 & codex & 17,728 & 21,408 & 2,261 & 10/10 & 8.1 \\
+deepseek-v4.1-flash-1017 & hermes & 24,282 & 34,734 & 1,055 & 10/10 & 15.5 \\
+deepseek-v4.1-flash-1017 & pi & 4,237 & 7,694 & 1,191 & 9/10 & 5.2 \\
+deepseek-v4.1-flash-1017 & dsh & 16,346 & 18,616 & 1,240 & 30/30 & 13.1 \\
+deepseek-v4.1-flash-1017 & dsh-pyrun & 15,279 & 17,320 & 1,196 & 30/30 & 11.7 \\
+gpt-oss-120b & claude & 5,155 & 20,353 & 1,365 & 3/10 & 52.5 \\
+gpt-oss-120b & codex & 3,360 & 9,427 & 1,125 & 9/10 & 44.1 \\
+gpt-oss-120b & hermes & 9,271 & 65,157 & 2,244 & 4/19 & 114.6 \\
+gpt-oss-120b & pi & 861 & 2,966 & 964 & 8/10 & 36.2 \\
+gpt-oss-120b & dsh & 2,497 & 6,696 & 1,018 & 27/30 & 55.8 \\
+gpt-oss-120b & dsh-pyrun & 2,779 & 7,745 & 1,047 & 22/30 & 72.7 \\
+\bottomrule\end{tabular}\end{center}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Why runs failed.} Each failed run counted by kind and task, with the harnesses it happened on.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5cm}rrrrrr>{\raggedright\arraybackslash}p{4.6cm}@{}}\toprule
+Kind of failure & \rotatebox{90}{college-savings} & \rotatebox{90}{mortgage-payoff} & \rotatebox{90}{retirement-planner} & \rotatebox{90}{debt-payoff-plan} & \rotatebox{90}{tax-refund-estimate} & All & Harnesses (runs) \\
+\midrule\multicolumn{8}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+Dollar signs or commas left out or garbled & 2 & 4 & -- & -- & -- & 6 & claude 6 \\
+A value off by less than \$1 (rounding) & 2 & 2 & -- & -- & -- & 4 & pi 1, dsh-pyrun 3 \\
+A wrong value & 9 & 1 & 4 & -- & 1 & 15 & claude 3, codex 1, hermes 1, pi 1, dsh 4, dsh-pyrun 5 \\
+\midrule\multicolumn{8}{l}{\textit{gpt-oss-120b}} \\
+No \textless{}answer\textgreater{} block in the final reply & 38 & 34 & 32 & 57 & 5 & 166 & claude 38, codex 13, hermes 41, pi 9, dsh 31, dsh-pyrun 34 \\
+Dollar signs or commas left out or garbled & 6 & -- & 2 & -- & -- & 8 & codex 2, dsh 2, dsh-pyrun 4 \\
+A value off by less than \$1 (rounding) & 9 & 5 & 4 & -- & -- & 18 & codex 2, pi 4, dsh 5, dsh-pyrun 7 \\
+A wrong value & 23 & 1 & 20 & 16 & 17 & 77 & claude 6, codex 7, hermes 1, pi 12, dsh 22, dsh-pyrun 29 \\
+The benchmark lost track of a tool call (proxy bookkeeping) & -- & -- & -- & 2 & 12 & 14 & hermes 13, dsh 1 \\
+Provider rate limit or provider error & 1 & -- & -- & 1 & 1 & 3 & hermes 1, dsh-pyrun 2 \\
+The harness reported incomplete token usage & -- & -- & -- & 1 & 1 & 2 & dsh 1, dsh-pyrun 1 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}

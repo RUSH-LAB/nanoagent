@@ -1,0 +1,7 @@
+{
+  "prompt": "Just the car loan left! Balance and rate are in the file. If I pay $700 a month instead of the regular $489, when is it paid off and how much interest do I pay?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "car.csv": "use-cases/files/007/car.csv"
+  }
+}
