@@ -14,14 +14,12 @@ CALL_NUMBER = re.compile(r"(\d+(?:\.\d+)?) ([A-Za-z]{3}) (\d{4})(?: v\. (\d+))?(
 
 def rows(path):
     with path.open(encoding="utf-8-sig", newline="") as source:
-        for row in csv.reader(source, strict=True):
-            fields = tuple(field.strip() for field in row)
-            if any(fields):
-                yield fields
+        yield from csv.reader(source, strict=True)
 
 
 def records(path):
-    lines = rows(path)
+    normalized_rows = (tuple(field.strip() for field in row) for row in rows(path))
+    lines = (row for row in normalized_rows if any(row))
     header = next(lines)
     for row in lines:
         yield dict(zip(header, row, strict=True))
@@ -101,9 +99,9 @@ def check_report(run, case_folder, expected):
             return {"correct": False, "reason": f"Row {index} is missing: expected {csv_text([target]).rstrip()!r}."}
         if target is None:
             return {"correct": False, "reason": f"Unexpected row {index}: {csv_text([found]).rstrip()!r}."}
-        if found != tuple(target):
+        if found != target:
             return {
                 "correct": False,
-                "reason": f"Row {index}: found {csv_text([found]).rstrip()!r}, expected {csv_text([target]).rstrip()!r}.",
+                "reason": f"Row {index}: found {csv_text([found]).removesuffix('\n')!r}, expected {csv_text([target]).removesuffix('\n')!r}.",
             }
     return {"correct": True, "reason": "The shelf audit matches the catalog and scan exports."}
