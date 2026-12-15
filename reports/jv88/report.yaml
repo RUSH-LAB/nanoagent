@@ -1,0 +1,42 @@
+_ > make_numbers.ReportConfig:
+
+# Task 0: the first run of every case of these tasks on every reference harness and model, one each.
+tasks: [sql-query-repair, invoice-reconciliation, json-schema-migration, dependency-ordering, log-failure-detection]
+models: [deepseek/deepseek-v4.1-flash-1017, qwen/qwen3-coder-next]
+harnesses: [claude, codex, hermes, pi, dsh]
+# The Task 0 runs a suspension of the computer interrupted that left no result.json. They are still in outputs/, unscored, and
+# each was made again once; the interrupted runs that left one are in outputs/superseded/.
+unrecorded: [log-failure-detection 001 codex qwen/qwen3-coder-next]
+
+# The comparison, on one model only and apart from Task 0. The baseline's first trial is its Task 0 run.
+comparison > make_numbers.Comparison:
+  model: deepseek/deepseek-v4.1-flash-1017
+  baseline: pi
+  prompt: pi-prompt
+  tool: pi-briefing
+  # The tool the last configuration adds, as its transcripts name it.
+  tool_name: mcp__workspace__briefing
+  trials: 3
+  # The 95% intervals: paired resamplings of whole cases.
+  resamples: 10000
+  seed: 580
+  # The practical tolerance: this many fewer right runs, of all runs of a configuration.
+  tolerance: 3
+  # Left out in one sensitivity analysis: their Task 0 runs searched outside the workspace.
+  searched: [sql-query-repair 001, sql-query-repair 003]
+  # Post hoc: a run above this many input tokens is called long.
+  long_run: 500000
+
+# The supplemental numbers assembly.py writes.
+assembly > make_numbers.Assembly:
+  # The difficulty pilots: the course measures a task's difficulty with Codex on the default model, in Task 0's runs.
+  pilot_harness: codex
+  pilot_model: deepseek/deepseek-v4.1-flash-1017
+  # The smoke runs: each modified configuration's first run of these cases, made before its sweep, which counts as its first
+  # trial.
+  smoke: [sql-query-repair 009, log-failure-detection 010]
+  # The cases Section 8 describes one by one, by the tool's configuration in each trial.
+  described: [sql-query-repair 009, dependency-ordering 009]
+  # The folder of the JSON Schema Migration validation of 2026-12-14. It is private evidence outside the repository, so it
+  # isn't named here: give it to assembly.py as assembly.validation=<folder>. The other scripts don't read it.
+  validation: null

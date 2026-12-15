@@ -1,0 +1,99 @@
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Planned sensitivity analyses.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrcrcr@{}}\toprule
+ & Calls & 95\% interval & Input & 95\% interval & Median \\\midrule
+\addlinespace\multicolumn{6}{@{}l}{\textit{All runs (primary): 450 runs}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.38 & \ensuremath{-}1.79 to \ensuremath{-}1.07 & \ensuremath{-}13,957 & \ensuremath{-}30,886 to \ensuremath{-}2,830 & \ensuremath{-}3,242.2 \\
+pi-prompt $-$ pi & \ensuremath{-}0.55 & \ensuremath{-}1.03 to \ensuremath{-}0.23 & \ensuremath{-}11,180 & \ensuremath{-}30,250 to \ensuremath{-}856 & \ensuremath{-}762.7 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.83 & \ensuremath{-}1.11 to \ensuremath{-}0.56 & \ensuremath{-}2,776 & \ensuremath{-}16,690 to \ensuremath{+}10,066 & \ensuremath{-}2,646.8 \\
+\addlinespace\multicolumn{6}{@{}l}{\textit{Without runs that ended in an error: the same 450 runs, so as above}}\\
+\addlinespace\multicolumn{6}{@{}l}{\textit{Right runs only: the same 450 runs, so as above}}\\
+\addlinespace\multicolumn{6}{@{}l}{\textit{Trials 2 and 3 only: 300 runs}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.09 & \ensuremath{-}1.37 to \ensuremath{-}0.76 & \ensuremath{+}2,202 & \ensuremath{-}4,878 to \ensuremath{+}15,011 & \ensuremath{-}3,285.8 \\
+pi-prompt $-$ pi & \ensuremath{-}0.13 & \ensuremath{-}0.35 to \ensuremath{+}0.13 & \ensuremath{+}6,035 & \ensuremath{-}1,979 to \ensuremath{+}20,734 & \ensuremath{-}778.8 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.96 & \ensuremath{-}1.37 to \ensuremath{-}0.56 & \ensuremath{-}3,833 & \ensuremath{-}24,910 to \ensuremath{+}15,647 & \ensuremath{-}2,592.2 \\
+\addlinespace\multicolumn{6}{@{}l}{\textit{Without sql-query-repair 001 and sql-query-repair 003: 432 runs}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.13 & \ensuremath{-}1.28 to \ensuremath{-}0.99 & \ensuremath{-}3,207 & \ensuremath{-}4,065 to \ensuremath{-}2,400 & \ensuremath{-}2,962.5 \\
+pi-prompt $-$ pi & \ensuremath{-}0.31 & \ensuremath{-}0.45 to \ensuremath{-}0.17 & \ensuremath{-}1,290 & \ensuremath{-}2,379 to \ensuremath{-}304 & \ensuremath{-}674.2 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.83 & \ensuremath{-}0.99 to \ensuremath{-}0.67 & \ensuremath{-}1,917 & \ensuremath{-}2,891 to \ensuremath{-}942 & \ensuremath{-}2,646.8 \\
+\addlinespace\multicolumn{6}{@{}l}{\textit{Without each configuration's largest run by input tokens: 447 runs}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.35 & \ensuremath{-}1.72 to \ensuremath{-}1.07 & \ensuremath{-}10,658 & \ensuremath{-}24,495 to \ensuremath{-}2,830 & \ensuremath{-}3,242.2 \\
+pi-prompt $-$ pi & \ensuremath{-}0.48 & \ensuremath{-}0.84 to \ensuremath{-}0.23 & \ensuremath{-}8,171 & \ensuremath{-}21,623 to \ensuremath{-}812 & \ensuremath{-}762.7 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.87 & \ensuremath{-}1.07 to \ensuremath{-}0.69 & \ensuremath{-}2,487 & \ensuremath{-}4,330 to \ensuremath{-}1,062 & \ensuremath{-}2,646.8 \\
+\addlinespace\multicolumn{6}{@{}l}{\textit{pi-briefing only where its first call used the tool (those runs chose themselves): 446 runs}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.42 & \ensuremath{-}1.82 to \ensuremath{-}1.11 & \ensuremath{-}14,070 & \ensuremath{-}31,007 to \ensuremath{-}2,966 & \ensuremath{-}3,264.8 \\
+pi-prompt $-$ pi & \ensuremath{-}0.55 & \ensuremath{-}1.03 to \ensuremath{-}0.23 & \ensuremath{-}11,180 & \ensuremath{-}30,250 to \ensuremath{-}856 & \ensuremath{-}762.7 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.87 & \ensuremath{-}1.14 to \ensuremath{-}0.60 & \ensuremath{-}2,890 & \ensuremath{-}16,747 to \ensuremath{+}9,944 & \ensuremath{-}2,682.0 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Prediction 4: saved per run by pi-briefing against pi, by the number of starting files.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrcl@{}}\toprule
+ & Several files & One file & Gap & 95\% interval & Reading \\\midrule
+\addlinespace\multicolumn{6}{@{}l}{\textit{Primary, the frozen analysis: all runs}}\\
+Cases & 28 & 22 &  &  &  \\
+Model calls & \ensuremath{+}1.63 & \ensuremath{+}1.06 & \ensuremath{+}0.57 & \ensuremath{+}0.01 to \ensuremath{+}1.28 & statistically supported improvement \\
+\quad in percent & \ensuremath{+}30.2\% & \ensuremath{+}26.0\% &  &  & descriptive \\
+Input tokens & \ensuremath{+}22,787 & \ensuremath{+}2,718 & \ensuremath{+}20,070 & \ensuremath{+}193 to \ensuremath{+}49,831 & statistically supported improvement \\
+\quad in percent & \ensuremath{+}51.0\% & \ensuremath{+}20.6\% &  &  & descriptive \\
+\addlinespace\multicolumn{6}{@{}l}{\textit{Sensitivity check, written before these trials were run: trials 2 and 3 only}}\\
+Cases & 28 & 22 &  &  &  \\
+Model calls & \ensuremath{+}1.05 & \ensuremath{+}1.14 & \ensuremath{-}0.08 & \ensuremath{-}0.69 to \ensuremath{+}0.44 & inconclusive \\
+Input tokens & \ensuremath{-}6,344 & \ensuremath{+}3,068 & \ensuremath{-}9,412 & \ensuremath{-}32,117 to \ensuremath{+}3,290 & inconclusive \\
+\addlinespace\multicolumn{6}{@{}l}{\textit{Post hoc check: without sql-query-repair 001 and sql-query-repair 003}}\\
+Cases & 26 & 22 &  &  &  \\
+Model calls & \ensuremath{+}1.19 & \ensuremath{+}1.06 & \ensuremath{+}0.13 & \ensuremath{-}0.14 to \ensuremath{+}0.40 & inconclusive \\
+Input tokens & \ensuremath{+}3,622 & \ensuremath{+}2,718 & \ensuremath{+}904 & \ensuremath{-}654 to \ensuremath{+}2,480 & inconclusive \\
+\addlinespace\multicolumn{6}{@{}l}{\textit{Post hoc check: without the 4 runs above 500,000 input tokens}}\\
+Cases & 28 & 22 &  &  &  \\
+Model calls & \ensuremath{+}1.42 & \ensuremath{+}1.06 & \ensuremath{+}0.36 & \ensuremath{-}0.02 to \ensuremath{+}0.81 & inconclusive \\
+Input tokens & \ensuremath{+}6,539 & \ensuremath{+}2,718 & \ensuremath{+}3,821 & \ensuremath{+}133 to \ensuremath{+}9,139 & statistically supported improvement \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+{\footnotesize\noindent In percent: of the group's model calls or input tokens with pi, from the case means. The readings rest on the gap between the savings per run and its interval.\par}
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Post hoc: the runs above 500,000 input tokens.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcrrl@{}}\toprule
+Configuration & Case & Trial & Input & Calls & Outcome \\\midrule
+pi & sql-query-repair 001 & 1 & 1,289,563 & 34 & right \\
+pi & sql-query-repair 003 & 1 & 921,508 & 21 & right \\
+pi-prompt & sql-query-repair 003 & 3 & 774,465 & 19 & right \\
+pi-briefing & sql-query-repair 001 & 3 & 731,356 & 24 & right \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Post hoc: the part of sql-query-repair 001 and sql-query-repair 003 in the mean difference in input tokens.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Contrast & Mean difference & From these cases & From the others \\\midrule
+pi-briefing $-$ pi & \ensuremath{-}13,957 & \ensuremath{-}10,878 (78\%) & \ensuremath{-}3,079 (22\%) \\
+pi-prompt $-$ pi & \ensuremath{-}11,180 & \ensuremath{-}9,942 (89\%) & \ensuremath{-}1,239 (11\%) \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}2,776 & \ensuremath{-}936 (34\%) & \ensuremath{-}1,840 (66\%) \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Post hoc: the typical case, the geometric mean of the cases' ratios.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrcrc@{}}\toprule
+ & All trials & 95\% interval & Trials 2 and 3 & 95\% interval \\\midrule
+\addlinespace\multicolumn{5}{@{}l}{\textit{Model calls}}\\
+pi-briefing $-$ pi & \ensuremath{-}27.8\% & \ensuremath{-}31.2\% to \ensuremath{-}24.4\% & \ensuremath{-}26.9\% & \ensuremath{-}31.2\% to \ensuremath{-}22.0\% \\
+pi-prompt $-$ pi & \ensuremath{-}8.5\% & \ensuremath{-}12.7\% to \ensuremath{-}4.6\% & \ensuremath{-}3.7\% & \ensuremath{-}7.9\% to \ensuremath{+}0.5\% \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}21.1\% & \ensuremath{-}25.4\% to \ensuremath{-}16.7\% & \ensuremath{-}24.0\% & \ensuremath{-}29.0\% to \ensuremath{-}18.7\% \\
+\addlinespace\multicolumn{5}{@{}l}{\textit{Input tokens}}\\
+pi-briefing $-$ pi & \ensuremath{-}27.9\% & \ensuremath{-}36.0\% to \ensuremath{-}20.9\% & \ensuremath{-}23.2\% & \ensuremath{-}31.0\% to \ensuremath{-}13.5\% \\
+pi-prompt $-$ pi & \ensuremath{-}10.7\% & \ensuremath{-}20.0\% to \ensuremath{-}2.9\% & \ensuremath{+}0.6\% & \ensuremath{-}8.5\% to \ensuremath{+}13.0\% \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}19.2\% & \ensuremath{-}29.5\% to \ensuremath{-}8.2\% & \ensuremath{-}23.7\% & \ensuremath{-}34.9\% to \ensuremath{-}11.3\% \\
+\addlinespace\multicolumn{5}{@{}l}{\textit{Cost}}\\
+pi-briefing $-$ pi & \ensuremath{-}10.4\% & \ensuremath{-}16.1\% to \ensuremath{-}5.7\% & \ensuremath{-}6.9\% & \ensuremath{-}11.7\% to \ensuremath{-}1.5\% \\
+pi-prompt $-$ pi & \ensuremath{-}5.7\% & \ensuremath{-}10.7\% to \ensuremath{-}1.4\% & \ensuremath{+}0.1\% & \ensuremath{-}4.9\% to \ensuremath{+}6.2\% \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}5.0\% & \ensuremath{-}10.6\% to \ensuremath{+}0.5\% & \ensuremath{-}7.0\% & \ensuremath{-}14.5\% to \ensuremath{+}0.1\% \\
+\addlinespace\multicolumn{5}{@{}l}{\textit{Latency (s)}}\\
+pi-briefing $-$ pi & \ensuremath{-}21.2\% & \ensuremath{-}26.7\% to \ensuremath{-}15.7\% & \ensuremath{-}13.9\% & \ensuremath{-}19.9\% to \ensuremath{-}7.1\% \\
+pi-prompt $-$ pi & \ensuremath{-}10.2\% & \ensuremath{-}18.4\% to \ensuremath{-}3.4\% & \ensuremath{+}0.8\% & \ensuremath{-}5.4\% to \ensuremath{+}8.1\% \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}12.2\% & \ensuremath{-}18.6\% to \ensuremath{-}4.8\% & \ensuremath{-}14.6\% & \ensuremath{-}22.6\% to \ensuremath{-}5.7\% \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip

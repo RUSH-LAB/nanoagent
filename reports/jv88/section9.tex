@@ -1,0 +1,8 @@
+% Include once in place of the template's sample conclusion.
+% The text states reductions as magnitudes of signed differences from numbers.tex.
+\section*{9. Conclusion}
+\begingroup
+\def\SecNineDropSign\ensuremath#1{}
+\newcommand{\SecNineMagnitude}[1]{\expandafter\SecNineDropSign#1}
+Across the five tasks I tested with DeepSeek V4.1 Flash, combining workspace inspections reduced the number of model calls without any observed loss in accuracy. All \ComparisonRuns{} runs passed verification. The briefing saved an average of \SecNineMagnitude{\PiBriefingVsPiCallsDifference} model calls per run compared with unmodified Pi. Most of that reduction came from the initial inspection. Mean input fell by \SecNineMagnitude{\PiBriefingVsPiInputChange}, but \NumberWord{\SearchedCases} SQL cases accounted for \PostHocPiBriefingVsPiInputFromSearchedShare{} of that reduction. When I analyzed trials 2 and 3 alone, the briefing still saved calls, but I could no longer establish that it reduced mean input or that cases with several files benefited more. Compared with the instruction alone, offering the briefing tool saved \SecNineMagnitude{\PiBriefingVsPiPromptCallsDifference} calls per run on average. Its additional effect on input tokens and cost remained inconclusive.\par
+\endgroup

@@ -1,0 +1,61 @@
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Effect sizes, per run.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrc@{}}\toprule
+ & Mean difference & Change & Median difference & Cases fewer/same/more \\\midrule
+\addlinespace\multicolumn{5}{@{}l}{\textit{Cached input tokens}}\\
+pi-briefing $-$ pi & \ensuremath{-}13,249 & \ensuremath{-}54.8\% & \ensuremath{-}3,242.7 & 45 / 0 / 5 \\
+pi-prompt $-$ pi & \ensuremath{-}10,481 & \ensuremath{-}43.3\% & \ensuremath{-}618.7 & 35 / 2 / 13 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}2,767 & \ensuremath{-}20.2\% & \ensuremath{-}2,730.7 & 40 / 0 / 10 \\
+\addlinespace\multicolumn{5}{@{}l}{\textit{Uncached input tokens}}\\
+pi-briefing $-$ pi & \ensuremath{-}708 & \ensuremath{-}10.7\% & \ensuremath{+}17.5 & 24 / 0 / 26 \\
+pi-prompt $-$ pi & \ensuremath{-}699 & \ensuremath{-}10.5\% & \ensuremath{-}83.7 & 28 / 0 / 22 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}9 & \ensuremath{-}0.2\% & \ensuremath{+}43.2 & 22 / 0 / 28 \\
+\addlinespace\multicolumn{5}{@{}l}{\textit{Output tokens}}\\
+pi-briefing $-$ pi & \ensuremath{-}376 & \ensuremath{-}19.3\% & \ensuremath{-}232 & 40 / 0 / 10 \\
+pi-prompt $-$ pi & \ensuremath{-}244 & \ensuremath{-}12.5\% & \ensuremath{-}59 & 32 / 0 / 18 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}132 & \ensuremath{-}7.8\% & \ensuremath{-}143 & 33 / 0 / 17 \\
+\addlinespace\multicolumn{5}{@{}l}{\textit{Cost}}\\
+pi-briefing $-$ pi & \ensuremath{-}\$0.00074 & \ensuremath{-}16.6\% & \ensuremath{-}\$0.00031 & 37 / 0 / 13 \\
+pi-prompt $-$ pi & \ensuremath{-}\$0.00057 & \ensuremath{-}12.6\% & \ensuremath{-}\$0.00008 & 29 / 0 / 21 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}\$0.00018 & \ensuremath{-}4.6\% & \ensuremath{-}\$0.00013 & 29 / 0 / 21 \\
+\addlinespace\multicolumn{5}{@{}l}{\textit{Latency (s)}}\\
+pi-briefing $-$ pi & \ensuremath{-}3.31 & \ensuremath{-}28.2\% & \ensuremath{-}1.58 & 44 / 0 / 6 \\
+pi-prompt $-$ pi & \ensuremath{-}2.53 & \ensuremath{-}21.6\% & \ensuremath{-}0.49 & 32 / 0 / 18 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.77 & \ensuremath{-}8.4\% & \ensuremath{-}1.02 & 39 / 0 / 11 \\
+\addlinespace\multicolumn{5}{@{}l}{\textit{Tool calls}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.57 & \ensuremath{-}30.8\% & \ensuremath{-}1.17 & 46 / 1 / 3 \\
+pi-prompt $-$ pi & \ensuremath{-}0.38 & \ensuremath{-}7.5\% & 0.00 & 21 / 11 / 18 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}1.19 & \ensuremath{-}25.3\% & \ensuremath{-}1.00 & 44 / 3 / 3 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{95\% intervals, per run.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccl@{}}\toprule
+ & Of the mean difference & Of the change & Reading \\\midrule
+\addlinespace\multicolumn{4}{@{}l}{\textit{Cached input tokens}}\\
+pi-briefing $-$ pi & \ensuremath{-}28,756 to \ensuremath{-}2,950 & \ensuremath{-}74.2\% to \ensuremath{-}32.5\% & less \\
+pi-prompt $-$ pi & \ensuremath{-}28,685 to \ensuremath{-}728 & \ensuremath{-}70.3\% to \ensuremath{-}8.0\% & less \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}15,714 to \ensuremath{+}9,393 & \ensuremath{-}68.9\% to \ensuremath{+}85.4\% & inconclusive \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Uncached input tokens}}\\
+pi-briefing $-$ pi & \ensuremath{-}2,203 to \ensuremath{+}173 & \ensuremath{-}26.8\% to \ensuremath{+}3.1\% & inconclusive \\
+pi-prompt $-$ pi & \ensuremath{-}1,550 to \ensuremath{-}77 & \ensuremath{-}19.0\% to \ensuremath{-}1.4\% & less \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}1,001 to \ensuremath{+}703 & \ensuremath{-}14.7\% to \ensuremath{+}12.5\% & inconclusive \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Output tokens}}\\
+pi-briefing $-$ pi & \ensuremath{-}657 to \ensuremath{-}176 & \ensuremath{-}27.3\% to \ensuremath{-}10.5\% & less \\
+pi-prompt $-$ pi & \ensuremath{-}602 to \ensuremath{-}19 & \ensuremath{-}25.0\% to \ensuremath{-}1.1\% & less \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}276 to \ensuremath{+}18 & \ensuremath{-}15.9\% to \ensuremath{+}1.0\% & inconclusive \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Cost}}\\
+pi-briefing $-$ pi & \ensuremath{-}\$0.00154 to \ensuremath{-}\$0.00020 & \ensuremath{-}27.9\% to \ensuremath{-}5.5\% & less \\
+pi-prompt $-$ pi & \ensuremath{-}\$0.00133 to \ensuremath{-}\$0.00009 & \ensuremath{-}23.8\% to \ensuremath{-}2.3\% & less \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}\$0.00070 to \ensuremath{+}\$0.00025 & \ensuremath{-}16.4\% to \ensuremath{+}6.5\% & inconclusive \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Latency (s)}}\\
+pi-briefing $-$ pi & \ensuremath{-}6.50 to \ensuremath{-}1.34 & \ensuremath{-}39.6\% to \ensuremath{-}14.6\% & less \\
+pi-prompt $-$ pi & \ensuremath{-}6.63 to \ensuremath{-}0.23 & \ensuremath{-}41.8\% to \ensuremath{-}2.5\% & less \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}1.99 to \ensuremath{+}0.75 & \ensuremath{-}20.6\% to \ensuremath{+}8.1\% & inconclusive \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Tool calls}}\\
+pi-briefing $-$ pi & \ensuremath{-}2.25 to \ensuremath{-}1.05 & \ensuremath{-}37.5\% to \ensuremath{-}23.7\% & less \\
+pi-prompt $-$ pi & \ensuremath{-}1.09 to \ensuremath{+}0.07 & \ensuremath{-}18.0\% to \ensuremath{+}1.4\% & inconclusive \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}1.55 to \ensuremath{-}0.87 & \ensuremath{-}31.2\% to \ensuremath{-}18.7\% & less \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
