@@ -3,15 +3,24 @@
 %   cd reports/<NetID> && latexmk -pdf report.tex               (writes report.pdf)
 % Every number in the text is a macro from numbers.tex: never type one by hand.
 %
-% DRAFT NOTES (delete before submitting):
-%   % YURI   = to fill in once Yuri's tasks are merged.
+% TEAM REPORT: reports/yt52/report.tex (reports/yi10/report.tex is the one line \input{../yt52/report.tex}).
+% \input@path below also tries one folder up, so it compiles from reports/, reports/yt52/ or reports/yi10/.
+% Yin Min's numbers: yt52/numbers.tex (\Claude...); Yuri's: yi10/numbers.tex (\Yuri...).
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage[htt]{hyphenat}   % lets long \texttt names break at the margin
+\usepackage{xurl}
+\usepackage{placeins}       % \FloatBarrier keeps the figure in Section 8
 \usepackage{hyperref}
-\input{numbers.tex}
-\input{lsh_numbers.tex}
+\emergencystretch=3em
+\makeatletter\def\input@path{{./}{../}}\makeatother
+\graphicspath{{./}{../}}
+\input{yt52/numbers.tex}
+\input{yt52/lsh_numbers.tex}
+\input{yt52/pertask.tex}
+\input{yi10/numbers.tex}
 
 \title{Retrieving the Right Skill with MinHash LSH: Making gpt-oss-120b Deliver Its Answers on GapMap
 Literature-Analysis Tasks\\[0.4em]\large COMP580 Final Group Project}
@@ -23,57 +32,72 @@ Literature-Analysis Tasks\\[0.4em]\large COMP580 Final Group Project}
 
 \begin{abstract}
 On our GapMap tasks (building evidence gap maps from research papers) in the course benchmark, gpt-oss-120b fails
-almost every case on Claude Code although it often computes a plausible result: it never loads the task's skill,
-so it never sees the task's rules or the required output format. We added to Claude Code a \texttt{find\_skill}
+almost every case on Claude Code although it often computes a plausible result: it rarely loads the task's skill,
+so it seldom sees the task's rules or the required output format. We added to Claude Code a \texttt{find\_skill}
 tool backed by a MinHash LSH index of the installed skills (harness \texttt{claude-lsh}): the agent sends the
 user's request, the index compares it only with the skills in matching LSH buckets, and returns the one skill that
-fits. With gpt-oss-120b, runs right rose from \ClaudeGptOssOneTwoZeroBAccuracy\% (unmodified Claude Code) to
-\ClaudeLshGptOssOneTwoZeroBAccuracy\% over three repeats of every case, level with an ablation that makes the agent read
-every installed skill (\ClaudeFormatGptOssOneTwoZeroBAccuracy\%) but with fewer input tokens per run
-(\ClaudeLshGptOssOneTwoZeroBInput{} against \ClaudeFormatGptOssOneTwoZeroBInput{}). Offline, over all \SkillCount{}
+fits. With gpt-oss-120b, over three repeats of every case of our ten tasks, runs right rose from
+\ClaudeGptOssOneTwoZeroBAccuracy\% to \ClaudeLshGptOssOneTwoZeroBAccuracy\% on Yin Min's five tasks and from
+\YuriClaudeGptOssOneTwoZeroBAccuracy\% to \YuriClaudeLshGptOssOneTwoZeroBAccuracy\% on Yuri's five. Against an ablation
+that makes the agent read every installed skill, \texttt{claude-lsh} was level on Yin Min's tasks
+(\ClaudeLshGptOssOneTwoZeroBAccuracy\% against \ClaudeFormatGptOssOneTwoZeroBAccuracy\%) and ahead on Yuri's
+(\YuriClaudeLshGptOssOneTwoZeroBAccuracy\% against \YuriClaudeFormatGptOssOneTwoZeroBAccuracy\%). A benchmark run installs only the task's own skill, so both variants read that one skill: these live
+differences in accuracy and input tokens reflect how the skill reaches the model, not retrieval, which we measure
+offline. Offline, over all \SkillCount{}
 benchmark skills and \CaseCount{} case prompts, the index compares \LshComparedPct\% of the skills per query and picks
 the right one for \LshRecall\% of prompts (exact all-pairs Jaccard: \ExactRecall\%), while reading every skill
 would cost about \AllSkillTimes{} times the instructions of one. With DeepSeek, which already loads the skill,
-the change costs nothing.
+accuracy is unchanged but each run reads more input tokens (Section~8).
 \end{abstract}
 
 \section*{0. Explore and Evaluate the Benchmark (Task 0)}
 
 We ran the five unmodified reference harnesses of the benchmark (RUSH-LAB/nanoagent, branch
-\texttt{student-benchmark}, version 0.6.2): Claude Code, Codex, Hermes, pi and dsh, on every case of our tasks
+\texttt{student-benchmark}, version 0.6.2): Claude Code, Codex, Hermes, pi and dsh, on every case of our ten tasks
 with two models. The first is the benchmark's default, \texttt{deepseek/deepseek-v4.1-flash-1017} (provider
 Nebius). The second is \texttt{openai/gpt-oss-120b} (provider Crusoe, the provider our team used in its earlier
 experiments). Settings are the benchmark's own for every harness: the system prompt ``You are a helpful
 assistant.'', reasoning effort medium, each model's full output limit, one provider per model with no fallback,
 and every run in its own sandbox from a fresh workspace. Each run is judged by the task's verifier, with no
 LLM involved. The runs were made with
+{\small
 \begin{verbatim}
 ./run.sh sweep 'tasks=[<our tasks>]' 'models=[openai/gpt-oss-120b]'
-./run.sh sweep 'tasks=[<our tasks>]' 'models=[deepseek/deepseek-v4.1-flash-1017]' max_parallel=4
-\end{verbatim}
+./run.sh sweep 'tasks=[<our tasks>]' \
+  'models=[deepseek/deepseek-v4.1-flash-1017]' max_parallel=4
+\end{verbatim}}
+One gpt-oss-120b run of Yin Min's tasks on pi ended in a provider error; we deleted and reran it. No other run was
+repeated, and every other run that ended in an error is counted as a failure.
 
-DeepSeek solved almost every case on every harness (for example Codex \CodexDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%,
+On Yin Min's five tasks, DeepSeek solved almost every case on every harness (for example Codex \CodexDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%,
 pi \PiDeepseekVFourOneFlashOneZeroOneSevenAccuracy\%). gpt-oss-120b was much weaker and depended strongly on the
 harness: pi \PiGptOssOneTwoZeroBAccuracy\%, dsh \DshGptOssOneTwoZeroBAccuracy\%, Codex \CodexGptOssOneTwoZeroBAccuracy\%,
 Hermes \HermesGptOssOneTwoZeroBAccuracy\% and Claude Code \ClaudeGptOssOneTwoZeroBAccuracy\% of its runs right.
 Most of gpt-oss's failed runs have the same verifier reason, that the final reply has no \texttt{<answer>} block
-(the lists below the tables). Their final replies hold a plausible analysis in free prose and tables, not the
-format the skill asks for. On Claude Code the transcripts show the cause: the model lists the files and reads
-the data but never calls the Skill tool, so it never sees the skill's rules or its output format. Codex names
-the skill's file in its instructions, and gpt-oss does read it there. This observation led to our idea
-(Section 3).
+(listed in the appendices). Their final replies hold a plausible analysis in free prose and tables, not the
+format the skill asks for. On Claude Code the transcripts show the cause: in most runs the model lists the files and
+reads the data but never calls the Skill tool (on Yuri's tasks it called it in only
+\YuriClaudeGptOssOneTwoZeroBSkillToolRuns{} of \YuriClaudeGptOssOneTwoZeroBRuns{} runs), so it never sees the skill's rules or its output format. Codex names
+the skill's file in its instructions, and gpt-oss does read it there. Yuri's five tasks show the same picture:
+DeepSeek is right in nearly every run on every harness, while gpt-oss-120b gets pi \YuriPiGptOssOneTwoZeroBAccuracy\%,
+dsh \YuriDshGptOssOneTwoZeroBAccuracy\%, Codex \YuriCodexGptOssOneTwoZeroBAccuracy\%, Hermes
+\YuriHermesGptOssOneTwoZeroBAccuracy\% and Claude Code \YuriClaudeGptOssOneTwoZeroBAccuracy\% right, again mostly for a
+missing \texttt{<answer>} block. This observation led to our idea (Section 3).
 
 Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and
-latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error.
-These \TotalRuns{} runs cost \$\TotalCost{} in all.
+latency, and the runs right. Every failed run, with the verifier's reason or the harness's error, is listed in the
+appendices.
+The tables of Yin Min's tasks come first, then Yuri's; they include the two variants of Section 6. The runs of
+Yin Min's tasks cost \$\TotalCost{} and those of Yuri's \$\YuriTotalCost{}.
 
-\input{task0.tex}
+\input{yt52/task0_tables.tex}
+\input{yi10/task0.tex}
 
 \section*{1. Task Selection}
-Our tasks come from GapMap, our earlier project, which builds \emph{evidence gap maps} from a set of research papers:
+Our tasks come from our project, GapMap, which builds \emph{evidence gap maps} from a set of research papers:
 it extracts the concepts each paper studies, groups them, finds the combinations of concepts no paper covers yet,
-and asks human raters whether those gaps are new. Each step is a small, exact computation over CSV files that a
-person can check by hand, but it has rules that are easy to get slightly wrong (how to normalize a concept name, how
+and asks human raters whether those gaps are new. Each step is a small, exact computation over CSV, JSONL or
+BibTeX files that a person can check by hand, but it has rules that are easy to get slightly wrong (how to normalize a concept name, how
 to order ids, how to report a failed run, how to give agreement as a fraction). That is what makes the tasks test our
 hypothesis: an agent that computes a plausible result without the skill's rules and output format fails, and one
 that loads the right skill can succeed. Yin Min's five tasks:
@@ -87,12 +111,11 @@ that loads the right skill can succeed. Yin Min's five tasks:
 \item \texttt{gapmap-rater-agreement}: from the raters' votes on candidate gaps, count the complete gaps and the votes
   per label and compute the raters' agreement (kappa) as an exact fraction.
 \end{itemize}
-% YURI: one item per task of Yuri's (concept-cooccurrence-query, concept-gap-detection, gap-backtest,
-% tfidf-keyword-extract, and the fifth), same style.
+\input{yi10/tasks.tex}
 
 \section*{2. Task Validation}
-Every verifier is code only, with no LLM. Each task's \texttt{verifiers/rules.py} is byte-identical to the
-\texttt{rules.py} of GapMap's own plugin, so the verifier computes the expected answer from the case's input files
+Every verifier is code only, with no LLM. \paragraph{Yin Min's tasks.} Each task's \texttt{verifiers/rules.py} is byte-identical to the
+\texttt{rules.py} of our project's GapMap plugin, so the verifier computes the expected answer from the case's input files
 exactly as our tool does, then parses the agent's \texttt{<answer>} block (or, for \texttt{concept-normalize}, the
 saved \texttt{concepts.csv}) and compares field by field. A reply with no answer block, a missing file, a wrong
 count or a wrong id fails with a reason that names it. Each skill restates the rules of its \texttt{rules.py} in
@@ -105,12 +128,14 @@ skill lists ids in sheet order while the solver sorts them, so every \texttt{pap
 and the benchmark report's failed runs must carry integer metrics. Before freezing the tasks we ran every case once on
 Codex with DeepSeek: every run was right, and each task took only a handful of tool calls on average, so no task
 needs an unreasonable number of steps.
-We wrote no LLM verifier prompts and changed no verifier after the runs began.
-% YURI: the same checks for Yuri's tasks.
+We wrote no LLM verifier prompts and changed no verifier after the runs began. The two harness variants, the
+analysis scripts and drafts of this report were written with an AI assistant (Claude); Yin Min ran every command,
+traced the cases by hand and checked every task, number and claim.
+\input{yi10/validation.tex}
 
 \section*{3. Your Idea and Hypothesis}
-Task 0 showed that gpt-oss-120b on Claude Code fails mostly because the agent never reads the skill installed for
-the task: Claude Code offers skills only through its Skill tool, the model never calls it, and so it answers in free
+Task 0 showed that gpt-oss-120b on Claude Code fails mostly because the agent does not read the skill installed for
+the task: Claude Code offers skills only through its Skill tool, the model rarely calls it, and so it answers in free
 prose without the rules or the \texttt{<answer>} block that the verifier requires. The cheap fix, telling the agent
 to read every installed skill, works on the benchmark, where one skill is installed per run, but it does not scale:
 a real agent has a library of skills, and reading all of them spends tokens on instructions that do not apply,
@@ -132,10 +157,12 @@ benchmark against an exact all-pairs scan.
 
 \section*{4. Dataset Design and Variation}
 Every task has ten cases (\texttt{001}--\texttt{010}). A case is a prompt, worded as a user would write it, plus a
-small set of input files (CSV tables of papers, concepts, runs or ratings); the expected answer is computed by the
+set of input files (CSV tables of papers, concepts, runs or ratings; for Yuri's tasks, real ACL Anthology data:
+concept tags as CSV or JSONL with embeddings, reading lists with abstracts, and a venue's BibTeX volumes); the expected answer is computed by the
 verifier from those files, not stored by hand. Cases vary in size and in the corner cases they contain (ties, empty
-regions, failed runs, missing ratings), so that an agent that skips a rule fails some of them, and the five tasks
-vary in output: a saved file, id lists, counts, a report table and an exact fraction. Ten cases per task, run three
+regions, failed runs, missing ratings, duplicate tags, taxonomy pairs, papers without an abstract, tagged front
+matter), so that an agent that skips a rule fails some of them, and the ten tasks vary in output: a saved file, id
+lists, counts, a report table, an exact fraction, ranked terms, gap lists and signed percentage-point changes. Ten cases per task, run three
 times per harness, is enough to separate a harness that loads the skill from one that does not, which is the effect
 we test; the per-repeat counts (Section 8) show the noise is far smaller than that effect.
 
@@ -144,22 +171,27 @@ the harness variant. Model, provider, cases, sandbox, reasoning effort and the b
 same, and the DeepSeek runs act as a control: a model that already loads the skill should gain nothing, so a gain
 there would point to the prompt rather than to loading the skill. The offline evaluation uses every case prompt of
 the whole benchmark, not only ours, so the retrieval is tested against many unrelated skills.
-% YURI: add Yuri's cases; update "ten cases" if theirs differ.
 
 \section*{5. Baseline and Fair Comparisons}
 The baseline is the benchmark's unmodified Claude Code harness
 (\url{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark}), the harness of our method, on the same
 model (gpt-oss-120b on Crusoe), the same cases, three repeats, and the same settings as in Task~0. With gpt-oss-120b
-it gets \ClaudeGptOssOneTwoZeroBRight{} of \ClaudeGptOssOneTwoZeroBRuns{} runs right; with DeepSeek,
-\ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight{} of \ClaudeDeepseekVFourOneFlashOneZeroOneSevenRuns{}. Both variants
+it gets \ClaudeGptOssOneTwoZeroBRight{} of \ClaudeGptOssOneTwoZeroBRuns{} runs right on Yin Min's tasks and
+\YuriClaudeGptOssOneTwoZeroBRight{} of \YuriClaudeGptOssOneTwoZeroBRuns{} on Yuri's; with DeepSeek,
+\ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight{} of \ClaudeDeepseekVFourOneFlashOneZeroOneSevenRuns{} and
+\YuriClaudeDeepseekVFourOneFlashOneZeroOneSevenRight{} of \YuriClaudeDeepseekVFourOneFlashOneZeroOneSevenRuns{}. Both variants
 were run with the same command as the baseline, changing only the harness list:
+{\small
 \begin{verbatim}
-./run.sh sweep 'tasks=[<our tasks>]' 'harnesses=[claude,claude-format,claude-lsh]' \
-  'models=[openai/gpt-oss-120b,deepseek/deepseek-v4.1-flash-1017]' repeats=3 max_parallel=4
-\end{verbatim}
+./run.sh sweep 'tasks=[<our tasks>]' \
+  'harnesses=[claude,claude-format,claude-lsh]' \
+  'models=[openai/gpt-oss-120b,deepseek/deepseek-v4.1-flash-1017]' \
+  repeats=3 max_parallel=4
+\end{verbatim}}
 The ablation, \texttt{claude-format}, makes the comparison fair in a second way: it has the same instructions as
-\texttt{claude-lsh} but reads every skill instead of retrieving one, so any difference between the two comes from
-the retrieval and not from the wording of the prompt.
+\texttt{claude-lsh} but reads every skill instead of retrieving one, so a difference between the two cannot come from
+the wording of the prompt. Because a run installs only one skill, it comes from how that skill is delivered (a
+tool result against a shell command); retrieval itself is evaluated offline (Table~\ref{tab:lsh}).
 
 \section*{6. Harness Modifications}
 Both changes are benchmark harness variants of Claude Code (\texttt{harnesses/<name>/harness.yaml} with
@@ -191,25 +223,44 @@ Primary metrics: (1) runs right, judged by each task's verifier, since a run tha
 the required form is wasted whatever it cost; (2) input tokens per run, which is where loading instructions costs;
 (3) cost per run and per right answer, from the provider's reported charges. For the retrieval itself, offline:
 the share of prompts for which the right skill is picked, and the number of skills compared per query.
-Stability: every case ran three times per harness; we report the runs right of each repeat separately, and the
-comparison claims only differences larger than the spread between repeats. Other sources of variation: provider load
+Stability: every case ran three times per harness; for Yuri's tasks we report the runs right of each repeat
+separately, and the comparison claims only differences larger than the spread between repeats. Other sources of variation: provider load
 (latency only), and the model's choice of tool (in \texttt{claude-lsh}, a few runs used the built-in Skill tool instead
 of \texttt{find\_skill}; we report how many). The DeepSeek runs serve as a control where the skill is already loaded.
 
 \section*{8. Experimental Results}
-\begin{figure}[ht]
+\begin{figure}[!t]
   \centering
-  \includegraphics[width=\linewidth]{main_plot.pdf}
-  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+  \includegraphics[width=\linewidth]{yt52/main_plot.pdf}
+  \includegraphics[width=\linewidth]{yi10/main_plot.pdf}
+  \caption{Runs right and mean input tokens per run with gpt-oss-120b, by task and harness: Yin Min's tasks (top) and
+  Yuri's (bottom) (\texttt{make\_numbers.py}).}
+  \label{fig:main}
 \end{figure}
 
 \begin{table}[ht]\centering\small
 \caption{Skill retrieval offline: each of the \CaseCount{} case prompts of the benchmark is a query, and its task's skill,
 among all \SkillCount{} skills, the right answer (\texttt{reports/yt52/eval\_skill\_lsh.py}).}
-\input{lsh_table.tex}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{yt52/lsh_table.tex}}
+\label{tab:lsh}
 \end{table}
 
-With gpt-oss-120b, unmodified Claude Code got \ClaudeGptOssOneTwoZeroBRight{} of \ClaudeGptOssOneTwoZeroBRuns{} runs
+\begin{table}[ht]\centering\small
+\caption{Runs right with each model, three repeats of every case (150 runs per cell).}
+\label{tab:summary}
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{2}{c}{gpt-oss-120b} & \multicolumn{2}{c}{DeepSeek} \\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Harness & Yin Min's & Yuri's & Yin Min's & Yuri's \\\midrule
+claude (baseline) & \ClaudeGptOssOneTwoZeroBRight & \YuriClaudeGptOssOneTwoZeroBRight & \ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight & \YuriClaudeDeepseekVFourOneFlashOneZeroOneSevenRight \\
+claude-format (ablation) & \ClaudeFormatGptOssOneTwoZeroBRight & \YuriClaudeFormatGptOssOneTwoZeroBRight & \ClaudeFormatDeepseekVFourOneFlashOneZeroOneSevenRight & \YuriClaudeFormatDeepseekVFourOneFlashOneZeroOneSevenRight \\
+claude-lsh (ours) & \ClaudeLshGptOssOneTwoZeroBRight & \YuriClaudeLshGptOssOneTwoZeroBRight & \ClaudeLshDeepseekVFourOneFlashOneZeroOneSevenRight & \YuriClaudeLshDeepseekVFourOneFlashOneZeroOneSevenRight \\
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:summary} gives the overall result; the paragraphs below take each half in turn.
+
+\paragraph{Yin Min's tasks.} With gpt-oss-120b, unmodified Claude Code got \ClaudeGptOssOneTwoZeroBRight{} of \ClaudeGptOssOneTwoZeroBRuns{} runs
 right, \texttt{claude-format} \ClaudeFormatGptOssOneTwoZeroBRight{} and \texttt{claude-lsh}
 \ClaudeLshGptOssOneTwoZeroBRight{}. Mean input tokens per run were \ClaudeGptOssOneTwoZeroBInput{},
 \ClaudeFormatGptOssOneTwoZeroBInput{} and \ClaudeLshGptOssOneTwoZeroBInput{}, and the runs cost
@@ -217,35 +268,88 @@ right, \texttt{claude-format} \ClaudeFormatGptOssOneTwoZeroBRight{} and \texttt{
 With DeepSeek the three are level: \ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight{},
 \ClaudeFormatDeepseekVFourOneFlashOneZeroOneSevenRight{} and \ClaudeLshDeepseekVFourOneFlashOneZeroOneSevenRight{} runs
 right. Between the three repeats, the runs right of \texttt{claude-lsh} and of \texttt{claude-format} each moved by
-only a few runs, less than the gap between them and the baseline, so the two variants are level on accuracy and
-differ in tokens. In \texttt{claude-lsh} the agent called \texttt{find\_skill} in all but a few runs; in those it used
+only a few runs, less than the gap between them and the baseline, so the two variants are level on accuracy. As on Yuri's
+tasks, both read the same single skill, so their difference in input tokens reflects the course each run takes,
+not retrieval. In \texttt{claude-lsh} the agent called \texttt{find\_skill} in all but a few runs; in those it used
 the built-in Skill tool despite the instruction, which still loads the skill.
 
-\paragraph{Per task (gpt-oss-120b, \texttt{claude-lsh} against Claude Code; the figure above).}
-\texttt{concept-clusters} and \texttt{venn-regions} gain the most: with the skill loaded, nearly every run is right,
-where the baseline answered in prose. \texttt{benchmark-report} gains nearly as much.
-\texttt{concept-normalize} gains less, and \texttt{rater-agreement} least, though both are far above the baseline.
-The verifier's reasons show that the remaining misses are rule slips, not missing answers: every wrong run now
-delivers an answer, and none fails for a missing answer block. In \texttt{concept-normalize} most misses strip a final \emph{s} that is
-not a plural (``bias'' becomes ``bia'', ``corpus linguistics'' becomes ``corpus linguistic'', ``internet of things''
-becomes ``internet of thing''); the rest map a synonym to the wrong canonical concept or drop one. In
-\texttt{rater-agreement} most misses list a vote label with a count of zero, which the output format leaves out
-(``partly\_novel 0''); the others miscount the complete gaps by one or give a label to a gap with no majority. In
-\texttt{benchmark-report} and \texttt{venn-regions} the few misses are one wrong value in one row or region.
-These are errors of the model following the rules, which retrieval cannot fix; a stronger model, or a skill that
-states these cases more plainly, would be the next step.
-% YURI: the same paragraph for Yuri's tasks.
+\paragraph{Yin Min's tasks, per task (gpt-oss-120b; Figure~\ref{fig:main}).} Across the five tasks the remaining
+misses with the skill read are rule slips, not missing answers: they are errors of the model following the rules,
+which retrieval cannot fix.
 
+\paragraph{\texttt{concept-normalize}.}
+Claude Code \YtConceptNormalizeClaudeGptOssRight, \texttt{claude-format}
+\YtConceptNormalizeClaudeFormatGptOssRight{} and \texttt{claude-lsh}
+\YtConceptNormalizeClaudeLshGptOssRight{} of \YtConceptNormalizeClaudeLshGptOssRuns{} right. The baseline's misses are the file-format version of a missing answer
+block: the model saved \texttt{concepts.csv} in a layout of its own (a header such as \texttt{concept} or
+\texttt{study\_id, year, concepts}) or not at all. With the skill read, both variants slip on the same rules: most
+misses strip a final \emph{s} that is not a plural (``bias'' becomes ``bia'', ``corpus linguistics'' becomes ``corpus
+linguistic'', ``internet of things'' becomes ``internet of thing''); others map a term to the wrong canonical concept or
+drop one, and one run wrote its Python script into the CSV file. The two variants are level here.
+
+\paragraph{\texttt{concept-clusters}.}
+Claude Code \YtConceptClustersClaudeGptOssRight, \texttt{claude-format}
+\YtConceptClustersClaudeFormatGptOssRight{} and \texttt{claude-lsh}
+\YtConceptClustersClaudeLshGptOssRight{} of \YtConceptClustersClaudeLshGptOssRuns{} right. Almost every baseline run ended without an answer block. With the skill read,
+the clustering rule is followed nearly every time; the one \texttt{claude-lsh} miss left a single concept
+(\texttt{net metering}) out of its cluster in case \texttt{009}. This task shows the hypothesis most cleanly on Yin
+Min's side: the gain is almost entirely delivering the answer in the required form.
+
+\paragraph{\texttt{venn-regions}.}
+Claude Code \YtVennRegionsClaudeGptOssRight, \texttt{claude-format}
+\YtVennRegionsClaudeFormatGptOssRight{} and \texttt{claude-lsh}
+\YtVennRegionsClaudeLshGptOssRight{} of \YtVennRegionsClaudeLshGptOssRuns{} right. The baseline mostly gave no answer block; of its answers, one wrote the region
+names in capitals where the skill asks for lower case, and one left a paper out of a region. With the skill read, the
+few misses (cases \texttt{006} and \texttt{009}) give a list of regions that differs from the expected one.
+
+\paragraph{\texttt{benchmark-report}.}
+Claude Code \YtBenchmarkReportClaudeGptOssRight, \texttt{claude-format}
+\YtBenchmarkReportClaudeFormatGptOssRight{} and \texttt{claude-lsh}
+\YtBenchmarkReportClaudeLshGptOssRight{} of \YtBenchmarkReportClaudeLshGptOssRuns{} right. Every baseline run ended without an answer block. With the skill read, each
+miss is one wrong value in one row of the report: a run count off by one, a percentage rounded the wrong way
+(\texttt{1643\%} for \texttt{1644\%}), or a method reported as failed when it had valid runs. \texttt{claude-format}
+also ended several runs without an answer block, against none for \texttt{claude-lsh}.
+
+\paragraph{\texttt{rater-agreement}.}
+Claude Code \YtRaterAgreementClaudeGptOssRight, \texttt{claude-format}
+\YtRaterAgreementClaudeFormatGptOssRight{} and \texttt{claude-lsh}
+\YtRaterAgreementClaudeLshGptOssRight{} of \YtRaterAgreementClaudeLshGptOssRuns{} right, the only one of Yin Min's tasks where \texttt{claude-lsh} is behind
+\texttt{claude-format}. Every baseline run ended without an answer block. With the skill read, most misses in both
+variants list a vote label with a count of zero (\texttt{partly\_novel 0}), which the output format leaves out; the
+rest miscount the complete gaps by one or give a label to a gap with no majority. These are slips in following the
+skill's output rules, and a skill that states the zero-count case more plainly, or a stronger model, would be the
+next step.
+\input{yi10/results.tex}
+
+\FloatBarrier
 \section*{9. Conclusion}
 A weaker open model on Claude Code fails our GapMap tasks not because it cannot do the computation but because it
-never loads the skill that says how. Making it load the skill raises gpt-oss-120b from
-\ClaudeGptOssOneTwoZeroBAccuracy\% to \ClaudeLshGptOssOneTwoZeroBAccuracy\% of runs right, and doing so by MinHash LSH
-retrieval of one skill, instead of reading every skill, gives the same accuracy with fewer input tokens per run;
-with DeepSeek, which already loads skills, neither change costs accuracy. A limitation: in a benchmark run only the
+rarely loads the skill that says how. Making it load the skill through the \texttt{find\_skill} tool raises gpt-oss-120b from
+\ClaudeGptOssOneTwoZeroBAccuracy\% to \ClaudeLshGptOssOneTwoZeroBAccuracy\% of runs right on Yin Min's tasks and from
+\YuriClaudeGptOssOneTwoZeroBAccuracy\% to \YuriClaudeLshGptOssOneTwoZeroBAccuracy\% on Yuri's. Against reading every
+installed skill, delivering the skill through \texttt{find\_skill} is level on Yin Min's tasks and ahead on Yuri's;
+with one skill per run, neither this gap nor the differences in input tokens measure retrieval. With DeepSeek, which
+already loads skills, neither change costs accuracy, but both add input tokens. A limitation: in a benchmark run only the
 task's own skill is installed, so in the live runs \texttt{find\_skill} can only return that skill. The live runs show
-the value of loading one skill through a tool and its token saving; the retrieval's accuracy is measured offline over
+the value of loading the skill through a tool; the token saving of retrieval and its accuracy are measured offline over
 all \SkillCount{} skills, where LSH picks the right one for \LshRecall\% of prompts against \ExactRecall\% for an exact
 scan while comparing only \LshComparedPct\% of the library. Next steps are a live test with a full skill library,
 returning the top few candidates instead of one, and indexing each skill's body as well as its description.
+
+\section*{Appendix: Prompts Used to Build Yuri's Tasks}
+\input{yi10/prompts.tex}
+
+\section*{Appendix: Every Failed Run of Yin Min's Tasks}
+Each list gives one task's failed runs with the verifier's reason or the harness's error (\texttt{yt52/make\_numbers.py};
+split from the Task~0 tables by \texttt{yt52/split\_task0.py}).
+
+\input{yt52/task0_failures.tex}
+
+\section*{Appendix: Every Failed Run of Yuri's Tasks}
+Each line is one model and harness and one failure reason, with how many runs failed for it and in which cases
+(\texttt{yi10/make\_numbers.py}). A run that ended in an error (a timeout, or HTTP 429 or 504 from the provider) is
+listed with that error.
+
+\input{yi10/failures.tex}
 
 \end{document}
