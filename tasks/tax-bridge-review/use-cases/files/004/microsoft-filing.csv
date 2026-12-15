@@ -1,0 +1,13 @@
+the items accounting for the difference between income taxes computed at the u.s. federal statutory rate and our effective rate were as follows
+item,2024,2023,2022
+federal_statutory_rate,21.0%,21.0%,21.0%
+effect_of:,,,
+foreign_earnings_taxed_at_lower_rates,(1.4)%,(1.8)%,(1.3)%
+impact_of_intangible_property_transfers,0%,0%,(3.9)%
+foreign_derived_intangible_income_deduction,(1.1)%,(1.3)%,(1.1)%
+state_income_taxes_net_of_federal_benefit,1.5%,1.6%,1.4%
+research_and_development_credit,(1.1)%,(1.1)%,(0.9)%
+excess_tax_benefits_relating_to_stock_based_compensation,(1.1)%,(0.7)%,(1.9)%
+interest_net,1.1%,0.8%,0.5%
+other_reconciling_items_net,(0.7)%,0.5%,(0.7)%
+effective_rate,18.2%,19.0%,13.1%

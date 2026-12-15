@@ -1,0 +1,7 @@
+{
+  "prompt": "How much of the effective-rate movement from 2023 to 2024 remains after removing the change in state and local taxes? Give percentage points.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "gs-filing.csv": "use-cases/files/006/gs-filing.csv"
+  }
+}

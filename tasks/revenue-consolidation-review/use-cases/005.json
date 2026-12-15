@@ -1,0 +1,7 @@
+{
+  "prompt": "For Construction Industries in 2024, what percentage of segment sales came from other segments?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "caterpillar-filing.csv": "use-cases/files/005/caterpillar-filing.csv"
+  }
+}

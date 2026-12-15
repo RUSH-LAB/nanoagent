@@ -1,0 +1,6 @@
+source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
+0001874103-24-000033,Bracken Devices Group,FY2023,2024-03-07,original,39,USD,million
+0001874102-24-000019,Bracken Devices,FY2023,2024-03-05,original,2,USD,million
+0001874102-25-000018,Bracken Devices,FY2024,2025-03-06,original,0,USD,thousand
+0001874103-25-000022,Bracken Devices Group,FY2024,2025-03-07,original,38,USD,million
+0001874102-25-000028,Bracken Devices,FY2024,2025-04-25,amended,-24900,USD,units

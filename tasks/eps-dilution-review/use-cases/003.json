@@ -1,0 +1,7 @@
+{
+  "prompt": "For 2024 what fraction of basic earnings was undistributed? Express it as a percentage using the two components of the numerator.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "meta-filing.csv": "use-cases/files/003/meta-filing.csv"
+  }
+}

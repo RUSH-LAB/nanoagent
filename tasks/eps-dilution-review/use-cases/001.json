@@ -1,0 +1,7 @@
+{
+  "prompt": "Reconstruct fiscal 2024 diluted earnings per share using net income and the basic count plus dilutive awards. Watch the income and share scales.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "apple-filing.csv": "use-cases/files/001/apple-filing.csv"
+  }
+}

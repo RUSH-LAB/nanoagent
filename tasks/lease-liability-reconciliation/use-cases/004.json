@@ -1,0 +1,7 @@
+{
+  "prompt": "What percentage of all undiscounted Apple lease payments falls after 2029?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "apple-filing.csv": "use-cases/files/004/apple-filing.csv"
+  }
+}

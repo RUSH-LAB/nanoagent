@@ -1,0 +1,8 @@
+the components of basic and diluted eps were as follows
+component,2024,2023,2022
+net_income_available_for_common_shareholders_(a),"$88,136","$72,361","$72,738"
+weighted_average_outstanding_shares_of_common_stock_(b),"7,431","7,446","7,496"
+dilutive_effect_of_stock-based_awards,38,26,44
+common_stock_and_common_stock_equivalents_(c),"7,469","7,472","7,540"
+basic_(a/b),$11.86,$9.72,$9.70
+diluted_(a/c),$11.80,$9.68,$9.65

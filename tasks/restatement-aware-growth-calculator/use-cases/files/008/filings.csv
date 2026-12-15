@@ -1,0 +1,5 @@
+source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
+0001893421-24-000012,Mistral Royalties,FY2023,2024-03-01,original,630,USD,thousand
+0001893421-25-000010,Mistral Royalties,FY2023,2025-02-12,amended,-47500,USD,units
+0001893421-25-000021,Mistral Royalties,FY2024,2025-03-13,original,310,USD,thousand
+0001893421-25-000032,Mistral Royalties,FY2023,2025-04-22,amended,25,USD,thousand

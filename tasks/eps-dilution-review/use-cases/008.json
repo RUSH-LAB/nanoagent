@@ -1,0 +1,7 @@
+{
+  "prompt": "For 2024, estimate EPS if dilution were ignored, then subtract the diluted estimate. Use the unrounded quotients and give the difference in cents.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "ford-filing.csv": "use-cases/files/008/ford-filing.csv"
+  }
+}
