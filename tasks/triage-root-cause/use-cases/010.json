@@ -1,0 +1,8 @@
+{
+  "prompt": "two things went red at the same moment and now half the platform is alerting. alert export and the dependency list are attached. root cause? how many alerting services did it take down? anything else failing on its own?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "dependencies.csv": "use-cases/files/010/dependencies.csv",
+    "alerts.csv": "use-cases/files/010/alerts.csv"
+  }
+}

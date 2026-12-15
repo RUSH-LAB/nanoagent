@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! Customers say they haven't been getting our emails since about 7am, shipping updates, password resets, all of it. I grabbed the notification service log and attached it. Which error is ramping up, and how many times does it show up in the first half of the log versus the second?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "notify.log": "use-cases/files/009/notify.log"
+  }
+}

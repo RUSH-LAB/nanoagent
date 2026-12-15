@@ -1,0 +1,7 @@
+{
+  "prompt": "users say exports and search both felt broken this afternoon. access log from 2 to 6pm UTC attached. which endpoint served the most server errors, how many, how many 5xx in total across the log, and is that endpoint 10% or more of our traffic",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "access_log.csv": "use-cases/files/007/access_log.csv"
+  }
+}

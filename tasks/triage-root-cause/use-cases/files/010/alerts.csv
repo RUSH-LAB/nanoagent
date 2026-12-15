@@ -1,0 +1,11 @@
+fired_at,service,alert,severity
+2026-11-24T12:14:00Z,orders-db,HighCPU,warning
+2026-11-24T12:14:00Z,redis-cart,MemoryHigh,warning
+2026-11-24T12:14:30Z,cart-svc,HighLatency,warning
+2026-11-24T12:14:30Z,orders-svc,HighLatency,warning
+2026-11-24T12:15:00Z,invoices-svc,HighErrorRate,critical
+2026-11-24T12:15:00Z,wishlist-svc,HighErrorRate,critical
+2026-11-24T12:15:30Z,admin-ui,HealthCheckFailing,critical
+2026-11-24T12:15:30Z,mobile-api,HighErrorRate,critical
+2026-11-24T12:16:00Z,orders-db,HealthCheckFailing,critical
+2026-11-24T12:16:30Z,redis-cart,HealthCheckFailing,critical

@@ -1,0 +1,7 @@
+{
+  "prompt": "Thumbnails are broken on about half the gallery pages. Media pipeline log for the last hour or so is attached. Which error grew the most between the two halves of it, and what are the counts?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "media.log": "use-cases/files/010/media.log"
+  }
+}

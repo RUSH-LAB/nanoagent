@@ -1,0 +1,1001 @@
+2026-05-19T13:58:02.809Z INFO gateway POST /api/charges 201 377ms
+2026-05-19T13:58:05.074Z INFO ledger Batch 598967 committed with 38 entries
+2026-05-19T13:58:07.063Z INFO payments Charge 2b71215c-735d-4d9b-962d-23d57b9eef53 captured amount 369.13 EUR
+2026-05-19T13:58:09.650Z INFO payments Charge 754aa96d-77e5-4e4c-ab7d-e6a212dbcb06 captured amount 359.42 EUR
+2026-05-19T13:58:11.262Z INFO gateway POST /api/charges 201 160ms
+2026-05-19T13:58:13.146Z INFO gateway POST /api/charges 201 297ms
+2026-05-19T13:58:15.613Z ERROR ledger Ledger write retry 4 for batch 676570
+2026-05-19T13:58:17.483Z INFO ledger Batch 299160 committed with 17 entries
+2026-05-19T13:58:18.228Z INFO gateway POST /api/charges 201 213ms
+2026-05-19T13:58:19.948Z INFO gateway POST /api/charges 201 399ms
+2026-05-19T13:58:22.019Z INFO payments Charge db3e9eac-0f86-4613-b720-38d51dad00a9 captured amount 73.60 EUR
+2026-05-19T13:58:23.061Z INFO payments Charge aae40952-02ea-4420-a145-cd31278f1f2a captured amount 159.34 EUR
+2026-05-19T13:58:24.563Z INFO ledger Batch 101771 committed with 37 entries
+2026-05-19T13:58:26.261Z INFO gateway POST /api/charges 201 353ms
+2026-05-19T13:58:27.007Z INFO ledger Batch 418280 committed with 23 entries
+2026-05-19T13:58:28.590Z INFO payments Charge 93eba699-1217-4f37-b55b-19a7d4500d31 captured amount 159.26 EUR
+2026-05-19T13:58:30.724Z INFO ledger Batch 185699 committed with 10 entries
+2026-05-19T13:58:31.754Z INFO gateway POST /api/charges 201 251ms
+2026-05-19T13:58:32.756Z INFO payments Charge ac80e02f-0de1-4a7e-ad83-9416301d9e54 captured amount 369.03 EUR
+2026-05-19T13:58:32.975Z ERROR payments Card mastercard rejected: insufficient funds
+2026-05-19T13:58:35.362Z INFO ledger Batch 300777 committed with 20 entries
+2026-05-19T13:58:37.415Z INFO gateway POST /api/charges 201 171ms
+2026-05-19T13:58:37.580Z INFO ledger Batch 467860 committed with 5 entries
+2026-05-19T13:58:38.415Z INFO payments Charge 776e1824-7331-4975-8994-a7de10262a11 captured amount 35.27 EUR
+2026-05-19T13:58:39.211Z INFO ledger Batch 744657 committed with 25 entries
+2026-05-19T13:58:39.433Z INFO ledger Batch 636353 committed with 26 entries
+2026-05-19T13:58:40.512Z INFO ledger Batch 318983 committed with 6 entries
+2026-05-19T13:58:42.978Z INFO gateway POST /api/charges 201 261ms
+2026-05-19T13:58:43.810Z INFO gateway POST /api/charges 201 90ms
+2026-05-19T13:58:45.231Z INFO ledger Batch 191562 committed with 22 entries
+2026-05-19T13:58:47.181Z INFO ledger Batch 812929 committed with 14 entries
+2026-05-19T13:58:48.067Z INFO payments Charge 60e51f5a-87a1-4e07-9c61-ed9a2d0e9cd4 captured amount 104.92 EUR
+2026-05-19T13:58:48.619Z INFO gateway POST /api/charges 201 126ms
+2026-05-19T13:58:50.609Z INFO gateway POST /api/charges 201 46ms
+2026-05-19T13:58:51.225Z INFO ledger Batch 642160 committed with 4 entries
+2026-05-19T13:58:52.213Z INFO ledger Batch 533482 committed with 5 entries
+2026-05-19T13:58:54.269Z INFO payments Charge 5eaa758c-2511-4034-8ece-1eeb50012e2e captured amount 322.45 EUR
+2026-05-19T13:58:55.102Z INFO ledger Batch 954155 committed with 30 entries
+2026-05-19T13:58:57.334Z INFO payments Charge 574f0270-132e-4ff3-9f89-52cf22f20cc6 captured amount 352.38 EUR
+2026-05-19T13:58:58.796Z INFO gateway POST /api/charges 201 376ms
+2026-05-19T13:59:00.153Z INFO payments Charge 9a02cf0d-16ce-49c5-9aa4-ff87c09940a2 captured amount 222.12 EUR
+2026-05-19T13:59:02.287Z INFO gateway POST /api/charges 201 224ms
+2026-05-19T13:59:04.230Z INFO payments Charge 3db65083-62d1-412b-ba8e-743d9f698bc7 captured amount 398.15 EUR
+2026-05-19T13:59:05.204Z INFO gateway POST /api/charges 201 333ms
+2026-05-19T13:59:07.122Z INFO payments Charge aa8b0b3a-63d5-4e58-abfb-487f2c1fe79e captured amount 305.73 EUR
+2026-05-19T13:59:08.150Z INFO gateway POST /api/charges 201 54ms
+2026-05-19T13:59:10.036Z INFO ledger Batch 139797 committed with 6 entries
+2026-05-19T13:59:10.428Z INFO gateway POST /api/charges 201 268ms
+2026-05-19T13:59:11.889Z INFO ledger Batch 834558 committed with 5 entries
+2026-05-19T13:59:12.492Z ERROR ledger Ledger write retry 2 for batch 141348
+2026-05-19T13:59:14.742Z ERROR ledger Ledger write retry 5 for batch 905344
+2026-05-19T13:59:15.308Z INFO ledger Batch 411395 committed with 1 entries
+2026-05-19T13:59:15.466Z INFO ledger Batch 785640 committed with 34 entries
+2026-05-19T13:59:16.410Z WARN payments Processor latency 3900ms above threshold
+2026-05-19T13:59:17.258Z INFO payments Charge ad558b1e-00de-43dc-9746-e31e97b81899 captured amount 316.93 EUR
+2026-05-19T13:59:18.078Z INFO payments Charge ece33654-b83b-4bc7-95de-a2977ff9a326 captured amount 384.06 EUR
+2026-05-19T13:59:19.331Z INFO ledger Batch 359263 committed with 15 entries
+2026-05-19T13:59:19.495Z INFO payments Charge 74f480d9-e048-4620-a7bc-a4bd74642ba6 captured amount 277.30 EUR
+2026-05-19T13:59:19.958Z INFO payments Charge b97376b3-0755-49f0-a1a2-433b58c601f6 captured amount 322.15 EUR
+2026-05-19T13:59:21.215Z INFO ledger Batch 560003 committed with 13 entries
+2026-05-19T13:59:22.544Z INFO ledger Batch 630844 committed with 23 entries
+2026-05-19T13:59:24.355Z INFO gateway POST /api/charges 201 392ms
+2026-05-19T13:59:25.944Z INFO gateway POST /api/charges 201 214ms
+2026-05-19T13:59:28.431Z INFO gateway POST /api/charges 201 374ms
+2026-05-19T13:59:28.693Z ERROR payments Processor timeout for charge 3e0dc826-2f85-46ea-8f9c-53469f9ec520 after 15000ms
+2026-05-19T13:59:29.809Z INFO gateway POST /api/charges 201 310ms
+2026-05-19T13:59:30.426Z INFO payments Charge c00843c7-7d69-401d-aa41-c4a2b24399b2 captured amount 141.64 EUR
+2026-05-19T13:59:31.379Z INFO ledger Batch 473015 committed with 5 entries
+2026-05-19T13:59:31.635Z INFO ledger Batch 364477 committed with 17 entries
+2026-05-19T13:59:32.704Z INFO ledger Batch 914303 committed with 32 entries
+2026-05-19T13:59:34.133Z INFO payments Charge 7e3b73b0-fc38-4288-b91c-7d9fc9b1e05e captured amount 84.08 EUR
+2026-05-19T13:59:36.533Z INFO payments Charge 0551e069-91a7-4f51-b0f3-0f5a2353c1d9 captured amount 342.43 EUR
+2026-05-19T13:59:38.780Z INFO gateway POST /api/charges 201 121ms
+2026-05-19T13:59:40.996Z INFO gateway POST /api/charges 201 316ms
+2026-05-19T13:59:43.105Z INFO gateway POST /api/charges 201 393ms
+2026-05-19T13:59:45.124Z INFO gateway POST /api/charges 201 122ms
+2026-05-19T13:59:45.867Z INFO ledger Batch 535402 committed with 30 entries
+2026-05-19T13:59:47.011Z INFO ledger Batch 845892 committed with 33 entries
+2026-05-19T13:59:49.453Z INFO ledger Batch 305820 committed with 26 entries
+2026-05-19T13:59:51.696Z INFO payments Charge d4a252c1-cfa0-4ca2-b49c-d75e56e36d83 captured amount 11.97 EUR
+2026-05-19T13:59:53.918Z INFO gateway POST /api/charges 201 40ms
+2026-05-19T13:59:55.889Z INFO gateway POST /api/charges 201 339ms
+2026-05-19T13:59:57.375Z INFO ledger Batch 939128 committed with 33 entries
+2026-05-19T13:59:58.746Z WARN payments Processor latency 1996ms above threshold
+2026-05-19T13:59:59.918Z INFO ledger Batch 618048 committed with 27 entries
+2026-05-19T14:00:00.383Z INFO ledger Batch 897183 committed with 23 entries
+2026-05-19T14:00:01.725Z INFO gateway POST /api/charges 201 205ms
+2026-05-19T14:00:02.511Z INFO payments Charge cd58adf7-56b5-4f23-949a-e66bc1ffca8d captured amount 294.86 EUR
+2026-05-19T14:00:03.152Z INFO gateway POST /api/charges 201 64ms
+2026-05-19T14:00:04.813Z INFO gateway POST /api/charges 201 59ms
+2026-05-19T14:00:06.417Z INFO ledger Batch 495915 committed with 14 entries
+2026-05-19T14:00:08.445Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:00:10.763Z INFO payments Charge ecba9f68-9b2a-4c55-bece-74426967b6e5 captured amount 277.34 EUR
+2026-05-19T14:00:11.090Z INFO ledger Batch 966505 committed with 7 entries
+2026-05-19T14:00:12.825Z INFO gateway POST /api/charges 201 127ms
+2026-05-19T14:00:14.450Z INFO gateway POST /api/charges 201 109ms
+2026-05-19T14:00:15.452Z WARN payments Processor latency 8676ms above threshold
+2026-05-19T14:00:16.946Z ERROR payments Card amex rejected: insufficient funds
+2026-05-19T14:00:17.149Z INFO ledger Batch 889579 committed with 15 entries
+2026-05-19T14:00:17.685Z WARN payments Processor latency 3899ms above threshold
+2026-05-19T14:00:19.423Z INFO payments Charge 661f2042-a290-42cd-b0cb-089c8a434da3 captured amount 10.24 EUR
+2026-05-19T14:00:21.282Z INFO gateway POST /api/charges 201 91ms
+2026-05-19T14:00:22.091Z INFO gateway POST /api/charges 201 320ms
+2026-05-19T14:00:22.737Z INFO payments Charge ea8e035f-977a-4fbb-ae81-18ffea3eddb2 captured amount 377.05 EUR
+2026-05-19T14:00:24.607Z WARN payments Processor latency 4549ms above threshold
+2026-05-19T14:00:26.422Z ERROR payments Processor timeout for charge c9fc8038-e939-46a8-a1f0-0f2c142ea79b after 10000ms
+2026-05-19T14:00:27.415Z INFO payments Charge 642827ab-cbbf-4d5c-8e0a-a631c7c2f862 captured amount 327.11 EUR
+2026-05-19T14:00:28.935Z INFO payments Charge 563bb1f2-3209-4c9f-b822-2e07a4351c50 captured amount 34.34 EUR
+2026-05-19T14:00:31.178Z INFO ledger Batch 474990 committed with 27 entries
+2026-05-19T14:00:31.875Z INFO payments Charge c885bfde-7156-4eec-b429-7f4aa37d1bf5 captured amount 223.36 EUR
+2026-05-19T14:00:34.347Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:00:36.311Z INFO ledger Batch 942566 committed with 30 entries
+2026-05-19T14:00:36.751Z INFO ledger Batch 448532 committed with 18 entries
+2026-05-19T14:00:37.600Z INFO ledger Batch 680652 committed with 13 entries
+2026-05-19T14:00:39.681Z INFO payments Charge 803d78ab-9583-4e84-8ea7-d7a38c8ec6ac captured amount 175.52 EUR
+2026-05-19T14:00:40.128Z INFO payments Charge ef5f66c3-7efc-4dfb-b7a3-b9df6fee4186 captured amount 348.62 EUR
+2026-05-19T14:00:40.882Z INFO ledger Batch 594772 committed with 17 entries
+2026-05-19T14:00:43.402Z INFO ledger Batch 795387 committed with 3 entries
+2026-05-19T14:00:43.995Z INFO payments Charge 47b227bc-d48e-459b-b461-1cca4d4ff5fa captured amount 239.00 EUR
+2026-05-19T14:00:45.388Z INFO ledger Batch 204046 committed with 39 entries
+2026-05-19T14:00:46.741Z INFO payments Charge 0cfd3765-4f13-4f64-a544-eb78caf0346d captured amount 189.13 EUR
+2026-05-19T14:00:49.188Z INFO gateway POST /api/charges 201 95ms
+2026-05-19T14:00:49.718Z INFO ledger Batch 422501 committed with 40 entries
+2026-05-19T14:00:50.836Z INFO ledger Batch 497373 committed with 29 entries
+2026-05-19T14:00:53.001Z INFO payments Charge 1761433c-fe93-4a27-b013-69edf63ccc96 captured amount 349.44 EUR
+2026-05-19T14:00:54.558Z INFO ledger Batch 685145 committed with 15 entries
+2026-05-19T14:00:56.219Z INFO ledger Batch 266094 committed with 22 entries
+2026-05-19T14:00:56.423Z INFO payments Charge c1be8732-5448-42df-9df7-da3367886b5d captured amount 171.46 EUR
+2026-05-19T14:00:58.396Z INFO ledger Batch 552888 committed with 9 entries
+2026-05-19T14:00:58.767Z INFO payments Charge 2d5fe838-e3eb-4e0f-aaaf-4e05404c45ac captured amount 273.15 EUR
+2026-05-19T14:00:59.769Z INFO ledger Batch 651704 committed with 38 entries
+2026-05-19T14:01:00.286Z WARN payments Processor latency 3125ms above threshold
+2026-05-19T14:01:02.169Z INFO gateway POST /api/charges 201 193ms
+2026-05-19T14:01:02.877Z INFO ledger Batch 440989 committed with 29 entries
+2026-05-19T14:01:03.279Z INFO gateway POST /api/charges 201 176ms
+2026-05-19T14:01:04.246Z ERROR payments Card amex rejected: insufficient funds
+2026-05-19T14:01:06.683Z INFO payments Charge 8d451d0f-11e8-4b93-9525-d8a928135736 captured amount 273.00 EUR
+2026-05-19T14:01:07.592Z INFO ledger Batch 324424 committed with 32 entries
+2026-05-19T14:01:08.517Z INFO gateway POST /api/charges 201 396ms
+2026-05-19T14:01:11.016Z INFO ledger Batch 190573 committed with 40 entries
+2026-05-19T14:01:12.424Z INFO gateway POST /api/charges 201 325ms
+2026-05-19T14:01:13.594Z INFO gateway POST /api/charges 201 151ms
+2026-05-19T14:01:15.676Z INFO payments Charge afc87291-2324-4dc5-8159-5b6b61dc3156 captured amount 374.34 EUR
+2026-05-19T14:01:16.555Z INFO gateway POST /api/charges 201 233ms
+2026-05-19T14:01:18.717Z INFO ledger Batch 911380 committed with 25 entries
+2026-05-19T14:01:19.263Z INFO gateway POST /api/charges 201 319ms
+2026-05-19T14:01:20.321Z INFO payments Charge e78f155c-26e9-4a28-ac15-2e34e12ccf4a captured amount 33.39 EUR
+2026-05-19T14:01:21.866Z INFO payments Charge 1499c8e3-e375-471a-81d4-603bdd8a197c captured amount 231.80 EUR
+2026-05-19T14:01:23.455Z INFO ledger Batch 419204 committed with 31 entries
+2026-05-19T14:01:26.018Z INFO ledger Batch 998912 committed with 19 entries
+2026-05-19T14:01:28.237Z ERROR ledger Ledger write retry 2 for batch 984546
+2026-05-19T14:01:28.667Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:01:29.520Z INFO gateway POST /api/charges 201 166ms
+2026-05-19T14:01:30.702Z INFO gateway POST /api/charges 201 133ms
+2026-05-19T14:01:31.012Z INFO gateway POST /api/charges 201 104ms
+2026-05-19T14:01:32.628Z INFO payments Charge 4f969286-e536-4d33-af98-3e9b41b83e4f captured amount 83.76 EUR
+2026-05-19T14:01:33.027Z WARN payments Processor latency 6845ms above threshold
+2026-05-19T14:01:33.235Z INFO ledger Batch 787228 committed with 15 entries
+2026-05-19T14:01:35.192Z INFO gateway POST /api/charges 201 68ms
+2026-05-19T14:01:37.788Z INFO ledger Batch 603556 committed with 8 entries
+2026-05-19T14:01:38.914Z WARN payments Processor latency 8533ms above threshold
+2026-05-19T14:01:39.137Z INFO payments Charge 261e179b-3a34-4a48-b4f1-f455ea4283bd captured amount 102.16 EUR
+2026-05-19T14:01:39.454Z INFO gateway POST /api/charges 201 174ms
+2026-05-19T14:01:41.903Z INFO gateway POST /api/charges 201 133ms
+2026-05-19T14:01:42.728Z WARN payments Processor latency 6053ms above threshold
+2026-05-19T14:01:43.054Z INFO payments Charge 71afa463-3dbe-40d7-a420-3a927c0714be captured amount 252.80 EUR
+2026-05-19T14:01:45.258Z INFO gateway POST /api/charges 201 384ms
+2026-05-19T14:01:46.001Z INFO ledger Batch 370790 committed with 34 entries
+2026-05-19T14:01:47.581Z INFO gateway POST /api/charges 201 152ms
+2026-05-19T14:01:49.406Z ERROR payments Processor timeout for charge 54dfccbb-1bbd-4c4d-a6a4-1c632482b7e5 after 10000ms
+2026-05-19T14:01:50.432Z INFO gateway POST /api/charges 201 387ms
+2026-05-19T14:01:50.920Z INFO ledger Batch 995186 committed with 16 entries
+2026-05-19T14:01:52.286Z INFO gateway POST /api/charges 201 283ms
+2026-05-19T14:01:53.024Z INFO ledger Batch 428585 committed with 39 entries
+2026-05-19T14:01:53.666Z INFO ledger Batch 835951 committed with 9 entries
+2026-05-19T14:01:55.179Z INFO payments Charge 2725092e-45e0-4773-92ca-9c3db6cd1a35 captured amount 95.82 EUR
+2026-05-19T14:01:57.056Z INFO ledger Batch 585819 committed with 11 entries
+2026-05-19T14:01:58.455Z ERROR ledger Ledger write retry 1 for batch 850397
+2026-05-19T14:02:00.593Z INFO ledger Batch 876508 committed with 35 entries
+2026-05-19T14:02:01.161Z INFO ledger Batch 226383 committed with 32 entries
+2026-05-19T14:02:01.750Z INFO ledger Batch 443702 committed with 16 entries
+2026-05-19T14:02:01.974Z INFO payments Charge 0648e686-f884-4523-b99c-3bb69785f4d2 captured amount 306.24 EUR
+2026-05-19T14:02:03.201Z INFO gateway POST /api/charges 201 368ms
+2026-05-19T14:02:04.429Z INFO ledger Batch 235813 committed with 8 entries
+2026-05-19T14:02:06.246Z INFO payments Charge 80fe0c18-7ef3-49d9-9ef8-177d356b89fa captured amount 149.94 EUR
+2026-05-19T14:02:06.945Z INFO gateway POST /api/charges 201 148ms
+2026-05-19T14:02:09.002Z INFO payments Charge 163cbcce-e5da-450b-8e34-f7ee6484c971 captured amount 10.83 EUR
+2026-05-19T14:02:10.062Z INFO payments Charge 6d1994fe-478d-4c6b-930b-336f30b07990 captured amount 396.11 EUR
+2026-05-19T14:02:11.543Z INFO ledger Batch 138424 committed with 22 entries
+2026-05-19T14:02:11.866Z INFO payments Charge ec7f647f-bfe1-47de-b9b5-347292943079 captured amount 166.15 EUR
+2026-05-19T14:02:13.161Z INFO ledger Batch 233378 committed with 23 entries
+2026-05-19T14:02:15.727Z INFO ledger Batch 726032 committed with 20 entries
+2026-05-19T14:02:16.848Z INFO payments Charge 95289f70-be87-43a9-afa3-5f67ec02a29a captured amount 161.06 EUR
+2026-05-19T14:02:17.085Z INFO gateway POST /api/charges 201 187ms
+2026-05-19T14:02:19.360Z INFO payments Charge d7f86ec3-ac20-411d-a956-b3a3583a90dc captured amount 232.50 EUR
+2026-05-19T14:02:21.919Z INFO payments Charge 8fbb3dae-85e1-4994-acd2-4e0061645bc8 captured amount 385.46 EUR
+2026-05-19T14:02:22.456Z WARN payments Processor latency 8029ms above threshold
+2026-05-19T14:02:24.588Z INFO gateway POST /api/charges 201 60ms
+2026-05-19T14:02:25.224Z ERROR ledger Ledger write retry 2 for batch 342710
+2026-05-19T14:02:25.838Z INFO payments Charge b355bc08-4ad3-41a9-b9c1-90e40c6fb20a captured amount 169.24 EUR
+2026-05-19T14:02:26.454Z INFO ledger Batch 301301 committed with 3 entries
+2026-05-19T14:02:27.653Z INFO ledger Batch 715925 committed with 1 entries
+2026-05-19T14:02:28.326Z INFO payments Charge 388f17b9-57fb-4983-8bc7-4f009a2e024e captured amount 282.84 EUR
+2026-05-19T14:02:29.429Z INFO gateway POST /api/charges 201 54ms
+2026-05-19T14:02:31.648Z INFO ledger Batch 533732 committed with 33 entries
+2026-05-19T14:02:31.852Z INFO payments Charge 189d0c10-bd49-44b2-a1b3-a559b9bb5f64 captured amount 24.07 EUR
+2026-05-19T14:02:33.141Z INFO ledger Batch 540377 committed with 12 entries
+2026-05-19T14:02:33.526Z ERROR payments Card amex rejected: insufficient funds
+2026-05-19T14:02:35.689Z INFO payments Charge 9aa2f637-b1ff-4514-b7f2-1a79bf59aaff captured amount 232.05 EUR
+2026-05-19T14:02:36.303Z INFO payments Charge cb06db00-9c8c-43a1-9bf2-b0dfa822f36d captured amount 198.76 EUR
+2026-05-19T14:02:37.960Z INFO payments Charge 4d89b2d0-45ac-4394-93df-48bbbd3907a5 captured amount 321.15 EUR
+2026-05-19T14:02:39.407Z INFO gateway POST /api/charges 201 227ms
+2026-05-19T14:02:40.556Z WARN payments Processor latency 4059ms above threshold
+2026-05-19T14:02:41.004Z INFO gateway POST /api/charges 201 387ms
+2026-05-19T14:02:42.307Z INFO payments Charge eed115b5-00a8-4442-98c4-7f87c3095a31 captured amount 170.16 EUR
+2026-05-19T14:02:42.991Z INFO ledger Batch 338745 committed with 28 entries
+2026-05-19T14:02:44.202Z INFO ledger Batch 153190 committed with 17 entries
+2026-05-19T14:02:45.662Z INFO ledger Batch 389552 committed with 30 entries
+2026-05-19T14:02:47.048Z INFO payments Charge f1c138b0-6c2b-43cb-8c62-972ad6679fbe captured amount 173.52 EUR
+2026-05-19T14:02:48.741Z INFO payments Charge 1d270901-321d-42cc-a6b6-bbeb14de5786 captured amount 105.11 EUR
+2026-05-19T14:02:50.145Z INFO ledger Batch 863504 committed with 29 entries
+2026-05-19T14:02:51.362Z INFO ledger Batch 384563 committed with 6 entries
+2026-05-19T14:02:53.817Z INFO gateway POST /api/charges 201 56ms
+2026-05-19T14:02:54.589Z INFO ledger Batch 296643 committed with 8 entries
+2026-05-19T14:02:55.660Z INFO ledger Batch 992393 committed with 15 entries
+2026-05-19T14:02:56.773Z INFO payments Charge ba89d166-4ed4-4149-9259-2de5affd0d16 captured amount 5.52 EUR
+2026-05-19T14:02:57.925Z INFO ledger Batch 965941 committed with 35 entries
+2026-05-19T14:02:58.624Z INFO payments Charge 74c62133-7b20-4788-9d72-29eea0dfa158 captured amount 287.00 EUR
+2026-05-19T14:02:58.995Z INFO gateway POST /api/charges 201 51ms
+2026-05-19T14:02:59.542Z INFO ledger Batch 182974 committed with 12 entries
+2026-05-19T14:03:01.875Z INFO ledger Batch 401718 committed with 15 entries
+2026-05-19T14:03:02.485Z INFO ledger Batch 361284 committed with 35 entries
+2026-05-19T14:03:04.333Z INFO ledger Batch 363273 committed with 10 entries
+2026-05-19T14:03:06.090Z INFO ledger Batch 211326 committed with 12 entries
+2026-05-19T14:03:07.985Z INFO payments Charge 6051a158-691e-4da5-b5e5-14905915f43b captured amount 389.91 EUR
+2026-05-19T14:03:09.718Z INFO ledger Batch 842351 committed with 20 entries
+2026-05-19T14:03:10.866Z INFO payments Charge 1a685217-4ab1-4a4d-81cc-cb4a2488acc2 captured amount 317.25 EUR
+2026-05-19T14:03:11.896Z INFO ledger Batch 487641 committed with 10 entries
+2026-05-19T14:03:13.376Z INFO payments Charge 969b7b57-767a-4ef6-bc04-d771988e6c60 captured amount 356.67 EUR
+2026-05-19T14:03:14.527Z ERROR ledger Ledger write retry 3 for batch 288987
+2026-05-19T14:03:16.300Z INFO ledger Batch 185785 committed with 26 entries
+2026-05-19T14:03:17.247Z WARN payments Processor latency 2591ms above threshold
+2026-05-19T14:03:19.703Z INFO ledger Batch 892707 committed with 14 entries
+2026-05-19T14:03:21.866Z INFO ledger Batch 236986 committed with 28 entries
+2026-05-19T14:03:23.882Z INFO gateway POST /api/charges 201 147ms
+2026-05-19T14:03:24.315Z INFO payments Charge 30bb6cf1-b633-4869-b7ba-4b4df0a64f7c captured amount 174.16 EUR
+2026-05-19T14:03:25.526Z INFO payments Charge 930f2aa0-7703-4567-8595-07583e6414af captured amount 327.48 EUR
+2026-05-19T14:03:25.692Z INFO payments Charge 50e6628f-0b14-49f5-b228-c50361d78483 captured amount 347.73 EUR
+2026-05-19T14:03:27.135Z INFO ledger Batch 981587 committed with 38 entries
+2026-05-19T14:03:28.033Z INFO payments Charge abba1e5e-cefe-4f75-b6f2-69b9a8e5798b captured amount 50.22 EUR
+2026-05-19T14:03:28.251Z INFO payments Charge 7675df69-f1b7-4133-b379-3a571e182c15 captured amount 271.40 EUR
+2026-05-19T14:03:30.230Z INFO gateway POST /api/charges 201 265ms
+2026-05-19T14:03:32.031Z INFO gateway POST /api/charges 201 64ms
+2026-05-19T14:03:32.537Z INFO payments Charge 7c392d87-985c-4343-9194-c3a897514a67 captured amount 124.85 EUR
+2026-05-19T14:03:33.751Z INFO ledger Batch 810896 committed with 26 entries
+2026-05-19T14:03:35.535Z INFO ledger Batch 394704 committed with 22 entries
+2026-05-19T14:03:36.945Z INFO ledger Batch 789424 committed with 33 entries
+2026-05-19T14:03:38.625Z INFO payments Charge 41fcb322-c160-4c6b-a727-65971598b32a captured amount 55.17 EUR
+2026-05-19T14:03:38.889Z INFO payments Charge dd0b56a6-df87-497c-aa89-9f3189d0ded5 captured amount 312.71 EUR
+2026-05-19T14:03:39.599Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:03:40.054Z INFO ledger Batch 642973 committed with 35 entries
+2026-05-19T14:03:40.446Z INFO gateway POST /api/charges 201 265ms
+2026-05-19T14:03:42.261Z INFO ledger Batch 626880 committed with 8 entries
+2026-05-19T14:03:44.568Z INFO gateway POST /api/charges 201 97ms
+2026-05-19T14:03:46.422Z INFO payments Charge 954b2827-9efe-45d2-8e4a-04a723a1faf4 captured amount 211.69 EUR
+2026-05-19T14:03:48.648Z INFO ledger Batch 315505 committed with 28 entries
+2026-05-19T14:03:50.446Z WARN payments Processor latency 4475ms above threshold
+2026-05-19T14:03:52.219Z INFO ledger Batch 146423 committed with 2 entries
+2026-05-19T14:03:54.268Z INFO gateway POST /api/charges 201 309ms
+2026-05-19T14:03:55.872Z INFO gateway POST /api/charges 201 362ms
+2026-05-19T14:03:58.389Z INFO payments Charge ebfd0e44-b697-466d-bb1f-f543ff8a997b captured amount 322.44 EUR
+2026-05-19T14:04:00.034Z INFO payments Charge 00905727-1e41-491f-8ed3-26576e0be915 captured amount 304.27 EUR
+2026-05-19T14:04:01.869Z ERROR payments Processor timeout for charge cd912441-f1b3-41a8-9d77-3cd8d29baa91 after 10000ms
+2026-05-19T14:04:03.180Z INFO gateway POST /api/charges 201 83ms
+2026-05-19T14:04:04.428Z ERROR ledger Ledger write retry 1 for batch 402832
+2026-05-19T14:04:06.409Z INFO payments Charge 9423c964-8162-4542-94da-0d3e1db01d01 captured amount 11.48 EUR
+2026-05-19T14:04:07.366Z INFO ledger Batch 217883 committed with 29 entries
+2026-05-19T14:04:08.523Z INFO ledger Batch 359567 committed with 22 entries
+2026-05-19T14:04:09.591Z INFO payments Charge f0bc69ac-bf36-4d1e-9df4-22bcef2a852e captured amount 229.65 EUR
+2026-05-19T14:04:11.635Z INFO gateway POST /api/charges 201 86ms
+2026-05-19T14:04:12.867Z INFO gateway POST /api/charges 201 50ms
+2026-05-19T14:04:15.255Z INFO ledger Batch 537966 committed with 13 entries
+2026-05-19T14:04:16.969Z INFO ledger Batch 178710 committed with 14 entries
+2026-05-19T14:04:17.290Z WARN payments Processor latency 3239ms above threshold
+2026-05-19T14:04:18.900Z INFO gateway POST /api/charges 201 195ms
+2026-05-19T14:04:20.240Z INFO ledger Batch 739807 committed with 16 entries
+2026-05-19T14:04:21.648Z INFO ledger Batch 623223 committed with 29 entries
+2026-05-19T14:04:22.423Z INFO gateway POST /api/charges 201 398ms
+2026-05-19T14:04:23.535Z INFO ledger Batch 738313 committed with 38 entries
+2026-05-19T14:04:24.198Z INFO payments Charge 222b04e4-dd86-4e15-a656-af09c048a311 captured amount 287.00 EUR
+2026-05-19T14:04:25.742Z INFO gateway POST /api/charges 201 361ms
+2026-05-19T14:04:28.307Z INFO ledger Batch 197251 committed with 4 entries
+2026-05-19T14:04:29.776Z INFO gateway POST /api/charges 201 126ms
+2026-05-19T14:04:30.862Z INFO payments Charge 90cab741-abe9-42e8-b10f-d02cb4f675ce captured amount 61.68 EUR
+2026-05-19T14:04:31.876Z INFO gateway POST /api/charges 201 123ms
+2026-05-19T14:04:32.708Z INFO gateway POST /api/charges 201 155ms
+2026-05-19T14:04:34.023Z INFO gateway POST /api/charges 201 335ms
+2026-05-19T14:04:34.585Z INFO payments Charge 8afa47ba-6a41-4506-b59d-5142b1964ac9 captured amount 79.41 EUR
+2026-05-19T14:04:35.692Z INFO payments Charge b7c4ad45-22c6-4452-83cb-034634bc3823 captured amount 275.00 EUR
+2026-05-19T14:04:37.033Z INFO payments Charge 0fc39be3-7be9-4072-b3aa-e46eb00f63e7 captured amount 72.54 EUR
+2026-05-19T14:04:38.377Z WARN payments Processor latency 6197ms above threshold
+2026-05-19T14:04:40.717Z INFO ledger Batch 448612 committed with 30 entries
+2026-05-19T14:04:42.461Z INFO gateway POST /api/charges 201 386ms
+2026-05-19T14:04:44.080Z INFO gateway POST /api/charges 201 315ms
+2026-05-19T14:04:46.546Z INFO ledger Batch 644427 committed with 18 entries
+2026-05-19T14:04:48.530Z ERROR payments Processor timeout for charge 04195383-b4da-487a-9999-cc5e954b850b after 15000ms
+2026-05-19T14:04:51.029Z INFO gateway POST /api/charges 201 263ms
+2026-05-19T14:04:52.873Z INFO gateway POST /api/charges 201 244ms
+2026-05-19T14:04:53.802Z INFO ledger Batch 132556 committed with 14 entries
+2026-05-19T14:04:55.833Z INFO ledger Batch 132320 committed with 13 entries
+2026-05-19T14:04:58.247Z INFO gateway POST /api/charges 201 94ms
+2026-05-19T14:05:00.397Z ERROR ledger Ledger write retry 1 for batch 736014
+2026-05-19T14:05:01.388Z INFO payments Charge c7401d58-8cf0-47aa-adb5-39c9fcf4ad55 captured amount 244.47 EUR
+2026-05-19T14:05:03.420Z INFO ledger Batch 789927 committed with 3 entries
+2026-05-19T14:05:05.546Z INFO gateway POST /api/charges 201 363ms
+2026-05-19T14:05:08.005Z INFO gateway POST /api/charges 201 154ms
+2026-05-19T14:05:09.892Z INFO ledger Batch 957534 committed with 36 entries
+2026-05-19T14:05:11.035Z INFO payments Charge 1d1fd9c3-0808-470f-9ca0-74dcc591d1bd captured amount 119.09 EUR
+2026-05-19T14:05:13.119Z ERROR payments Card mastercard rejected: insufficient funds
+2026-05-19T14:05:15.111Z INFO ledger Batch 200673 committed with 33 entries
+2026-05-19T14:05:16.839Z INFO gateway POST /api/charges 201 57ms
+2026-05-19T14:05:18.076Z INFO ledger Batch 291793 committed with 18 entries
+2026-05-19T14:05:20.013Z ERROR payments Card mastercard rejected: insufficient funds
+2026-05-19T14:05:21.679Z INFO payments Charge d7eae207-18c0-4cc0-910e-e44342f4eeef captured amount 238.14 EUR
+2026-05-19T14:05:22.161Z INFO gateway POST /api/charges 201 44ms
+2026-05-19T14:05:23.178Z INFO payments Charge 15e83049-8c71-4976-aec5-56b3ddb035ab captured amount 372.51 EUR
+2026-05-19T14:05:25.125Z INFO payments Charge 86f656d8-2d3d-46a0-adeb-820c7a91a494 captured amount 277.40 EUR
+2026-05-19T14:05:26.859Z INFO ledger Batch 273601 committed with 6 entries
+2026-05-19T14:05:28.872Z INFO payments Charge 4818d391-896a-4e94-9758-4bbea178fec9 captured amount 68.49 EUR
+2026-05-19T14:05:30.728Z INFO gateway POST /api/charges 201 102ms
+2026-05-19T14:05:33.218Z INFO ledger Batch 640399 committed with 3 entries
+2026-05-19T14:05:35.586Z WARN payments Processor latency 6167ms above threshold
+2026-05-19T14:05:37.106Z ERROR payments Processor timeout for charge b6c643d6-1cd2-4474-aec4-393fd825d9fa after 10000ms
+2026-05-19T14:05:39.008Z INFO ledger Batch 451593 committed with 24 entries
+2026-05-19T14:05:39.906Z INFO gateway POST /api/charges 201 299ms
+2026-05-19T14:05:41.519Z INFO ledger Batch 472301 committed with 2 entries
+2026-05-19T14:05:42.293Z INFO gateway POST /api/charges 201 345ms
+2026-05-19T14:05:43.256Z INFO payments Charge 05d75f7a-affe-4265-98c2-d22824730097 captured amount 302.08 EUR
+2026-05-19T14:05:45.465Z INFO ledger Batch 415805 committed with 29 entries
+2026-05-19T14:05:48.015Z INFO payments Charge 21ca0858-c315-4c4b-a443-1c7076548e8b captured amount 267.55 EUR
+2026-05-19T14:05:50.303Z INFO gateway POST /api/charges 201 309ms
+2026-05-19T14:05:52.389Z INFO payments Charge 89088e6a-2ea3-4d04-901c-bf3140f52aec captured amount 241.50 EUR
+2026-05-19T14:05:54.424Z INFO payments Charge c04fba89-60bd-43dd-b99c-730c44c59d51 captured amount 98.45 EUR
+2026-05-19T14:05:56.062Z INFO payments Charge 8d615c3d-68b2-4545-9d87-43c5728490cc captured amount 222.30 EUR
+2026-05-19T14:05:58.445Z INFO ledger Batch 676442 committed with 18 entries
+2026-05-19T14:05:59.588Z INFO gateway POST /api/charges 201 296ms
+2026-05-19T14:06:02.110Z INFO payments Charge 89a01d17-ade0-483e-bf45-a19025833850 captured amount 219.76 EUR
+2026-05-19T14:06:04.030Z INFO gateway POST /api/charges 201 366ms
+2026-05-19T14:06:05.268Z INFO ledger Batch 597839 committed with 17 entries
+2026-05-19T14:06:06.757Z INFO gateway POST /api/charges 201 228ms
+2026-05-19T14:06:09.200Z INFO payments Charge 87845651-5c89-4046-a973-41765e691f27 captured amount 61.76 EUR
+2026-05-19T14:06:11.618Z INFO ledger Batch 215528 committed with 16 entries
+2026-05-19T14:06:13.978Z INFO payments Charge f7206dea-114a-4a49-84b7-69a8c1f878d6 captured amount 198.45 EUR
+2026-05-19T14:06:15.813Z INFO payments Charge 6f206c95-d975-4144-bf5a-9f80a8efec76 captured amount 207.13 EUR
+2026-05-19T14:06:16.238Z INFO ledger Batch 994395 committed with 20 entries
+2026-05-19T14:06:18.194Z INFO ledger Batch 356240 committed with 3 entries
+2026-05-19T14:06:20.631Z INFO ledger Batch 705963 committed with 10 entries
+2026-05-19T14:06:21.873Z INFO ledger Batch 326092 committed with 21 entries
+2026-05-19T14:06:22.508Z INFO payments Charge 289f386e-d424-49c0-8aee-3d52af6b15d7 captured amount 225.07 EUR
+2026-05-19T14:06:23.951Z INFO ledger Batch 407788 committed with 20 entries
+2026-05-19T14:06:24.520Z INFO gateway POST /api/charges 201 42ms
+2026-05-19T14:06:26.064Z INFO gateway POST /api/charges 201 97ms
+2026-05-19T14:06:27.140Z INFO ledger Batch 502035 committed with 20 entries
+2026-05-19T14:06:29.123Z INFO ledger Batch 723133 committed with 16 entries
+2026-05-19T14:06:31.294Z INFO payments Charge b634b70a-7d08-499d-b1f1-c28e01631a6b captured amount 198.55 EUR
+2026-05-19T14:06:31.537Z INFO gateway POST /api/charges 201 371ms
+2026-05-19T14:06:33.896Z INFO gateway POST /api/charges 201 75ms
+2026-05-19T14:06:35.856Z INFO ledger Batch 169806 committed with 19 entries
+2026-05-19T14:06:36.559Z INFO gateway POST /api/charges 201 63ms
+2026-05-19T14:06:38.873Z INFO payments Charge ca7a8b0b-1403-4677-9962-7bef989ef65b captured amount 84.80 EUR
+2026-05-19T14:06:40.137Z INFO gateway POST /api/charges 201 384ms
+2026-05-19T14:06:41.357Z INFO ledger Batch 769995 committed with 24 entries
+2026-05-19T14:06:41.541Z INFO gateway POST /api/charges 201 134ms
+2026-05-19T14:06:43.114Z WARN payments Processor latency 7328ms above threshold
+2026-05-19T14:06:43.868Z INFO payments Charge 88fbabb3-1882-4529-91c4-13087b4b39ec captured amount 154.32 EUR
+2026-05-19T14:06:46.190Z INFO payments Charge 9118117a-5fb5-4400-8fab-f5e98e7e25f4 captured amount 193.07 EUR
+2026-05-19T14:06:48.241Z INFO payments Charge 657b96dc-ab26-447a-8f08-a01b80869780 captured amount 173.15 EUR
+2026-05-19T14:06:49.196Z INFO gateway POST /api/charges 201 124ms
+2026-05-19T14:06:50.686Z INFO payments Charge 1769b292-14d8-444f-83cb-4ff175f05cf8 captured amount 321.93 EUR
+2026-05-19T14:06:52.650Z INFO payments Charge 9156e7cc-894d-4e41-ba10-f5c259fe6965 captured amount 366.39 EUR
+2026-05-19T14:06:54.740Z INFO ledger Batch 971025 committed with 5 entries
+2026-05-19T14:06:56.521Z INFO gateway POST /api/charges 201 143ms
+2026-05-19T14:06:57.430Z INFO ledger Batch 182925 committed with 24 entries
+2026-05-19T14:06:57.867Z INFO payments Charge 28ea8ebf-a7ff-4c14-a8ba-a6fcd8f03af9 captured amount 218.88 EUR
+2026-05-19T14:06:58.572Z INFO gateway POST /api/charges 201 180ms
+2026-05-19T14:06:59.819Z INFO ledger Batch 775165 committed with 9 entries
+2026-05-19T14:07:00.140Z INFO gateway POST /api/charges 201 173ms
+2026-05-19T14:07:01.745Z INFO gateway POST /api/charges 201 247ms
+2026-05-19T14:07:03.519Z WARN payments Processor latency 1664ms above threshold
+2026-05-19T14:07:05.629Z INFO gateway POST /api/charges 201 193ms
+2026-05-19T14:07:07.840Z INFO ledger Batch 703897 committed with 24 entries
+2026-05-19T14:07:09.829Z INFO gateway POST /api/charges 201 314ms
+2026-05-19T14:07:10.318Z INFO ledger Batch 305047 committed with 15 entries
+2026-05-19T14:07:11.411Z INFO ledger Batch 541668 committed with 21 entries
+2026-05-19T14:07:12.335Z INFO gateway POST /api/charges 201 372ms
+2026-05-19T14:07:13.112Z INFO ledger Batch 488100 committed with 5 entries
+2026-05-19T14:07:15.057Z ERROR payments Card amex rejected: insufficient funds
+2026-05-19T14:07:17.009Z INFO payments Charge 6e9e072e-78c3-43a7-baa3-951188059159 captured amount 307.52 EUR
+2026-05-19T14:07:19.406Z INFO ledger Batch 863228 committed with 25 entries
+2026-05-19T14:07:21.916Z INFO payments Charge 23b3dac7-76f6-4d26-9caa-58ddcd679a1a captured amount 219.63 EUR
+2026-05-19T14:07:23.686Z INFO ledger Batch 242963 committed with 12 entries
+2026-05-19T14:07:23.973Z INFO ledger Batch 603398 committed with 22 entries
+2026-05-19T14:07:24.551Z INFO payments Charge a89072ab-0720-431a-80eb-9df279327fd7 captured amount 53.71 EUR
+2026-05-19T14:07:26.212Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:07:28.266Z INFO gateway POST /api/charges 201 97ms
+2026-05-19T14:07:28.960Z INFO payments Charge 33eff762-c317-4285-b090-bb9793f88b1b captured amount 360.00 EUR
+2026-05-19T14:07:30.034Z INFO payments Charge 1df5acea-bb31-41e7-850d-d60712fd32b2 captured amount 254.17 EUR
+2026-05-19T14:07:30.504Z ERROR payments Processor timeout for charge e1b6a73f-7ef0-4168-822c-375eadf11df9 after 10000ms
+2026-05-19T14:07:30.816Z INFO gateway POST /api/charges 201 306ms
+2026-05-19T14:07:31.147Z INFO gateway POST /api/charges 201 75ms
+2026-05-19T14:07:31.862Z INFO payments Charge a04983e5-09d5-41d4-be15-2a162b2bd1ef captured amount 216.82 EUR
+2026-05-19T14:07:34.368Z INFO payments Charge 778e2a89-d830-4688-817e-d1fbdc18fdeb captured amount 271.01 EUR
+2026-05-19T14:07:35.370Z INFO payments Charge 7fdab42d-134a-46a5-8ab7-1c6a3cf62355 captured amount 226.03 EUR
+2026-05-19T14:07:36.048Z INFO gateway POST /api/charges 201 400ms
+2026-05-19T14:07:37.888Z INFO gateway POST /api/charges 201 319ms
+2026-05-19T14:07:38.859Z INFO gateway POST /api/charges 201 323ms
+2026-05-19T14:07:39.161Z INFO gateway POST /api/charges 201 114ms
+2026-05-19T14:07:40.397Z INFO ledger Batch 145592 committed with 31 entries
+2026-05-19T14:07:41.877Z INFO ledger Batch 531819 committed with 37 entries
+2026-05-19T14:07:42.526Z INFO ledger Batch 223661 committed with 20 entries
+2026-05-19T14:07:44.700Z INFO payments Charge ac1f1874-58ff-4911-a907-9055df4cbb60 captured amount 387.14 EUR
+2026-05-19T14:07:45.423Z INFO gateway POST /api/charges 201 52ms
+2026-05-19T14:07:47.921Z INFO ledger Batch 138634 committed with 4 entries
+2026-05-19T14:07:49.234Z INFO payments Charge e99e31d6-3e3c-4771-b5a1-308f3a969b94 captured amount 30.37 EUR
+2026-05-19T14:07:49.974Z INFO payments Charge 06814791-8f77-4cee-ad4f-80b3632aff7f captured amount 133.03 EUR
+2026-05-19T14:07:51.952Z INFO ledger Batch 520994 committed with 35 entries
+2026-05-19T14:07:53.582Z INFO payments Charge 12826a31-fb9e-4f5f-98ff-e16271ff2b03 captured amount 341.03 EUR
+2026-05-19T14:07:53.913Z INFO ledger Batch 635911 committed with 14 entries
+2026-05-19T14:07:55.659Z INFO ledger Batch 795722 committed with 19 entries
+2026-05-19T14:07:57.643Z INFO payments Charge 482a8ef1-efff-4ea6-bdc7-a590803f67f7 captured amount 338.83 EUR
+2026-05-19T14:07:59.806Z INFO gateway POST /api/charges 201 373ms
+2026-05-19T14:08:02.114Z INFO gateway POST /api/charges 201 101ms
+2026-05-19T14:08:04.016Z INFO payments Charge eb8549d3-b244-4aa6-8811-0a4fd72a6dd8 captured amount 49.31 EUR
+2026-05-19T14:08:06.541Z INFO gateway POST /api/charges 201 337ms
+2026-05-19T14:08:08.208Z INFO gateway POST /api/charges 201 219ms
+2026-05-19T14:08:09.643Z INFO gateway POST /api/charges 201 91ms
+2026-05-19T14:08:10.808Z INFO payments Charge a7dc742e-b3df-4327-8f1e-83d05a1fbcda captured amount 170.11 EUR
+2026-05-19T14:08:12.317Z INFO gateway POST /api/charges 201 300ms
+2026-05-19T14:08:13.629Z INFO gateway POST /api/charges 201 57ms
+2026-05-19T14:08:14.989Z INFO ledger Batch 905605 committed with 38 entries
+2026-05-19T14:08:15.233Z INFO gateway POST /api/charges 201 287ms
+2026-05-19T14:08:17.722Z INFO ledger Batch 140904 committed with 13 entries
+2026-05-19T14:08:18.109Z INFO ledger Batch 957752 committed with 33 entries
+2026-05-19T14:08:18.710Z INFO ledger Batch 956568 committed with 23 entries
+2026-05-19T14:08:20.344Z INFO ledger Batch 746707 committed with 27 entries
+2026-05-19T14:08:21.250Z INFO gateway POST /api/charges 201 128ms
+2026-05-19T14:08:21.523Z INFO ledger Batch 666034 committed with 33 entries
+2026-05-19T14:08:23.574Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:08:26.162Z INFO ledger Batch 428736 committed with 7 entries
+2026-05-19T14:08:28.521Z INFO ledger Batch 969186 committed with 34 entries
+2026-05-19T14:08:30.716Z INFO ledger Batch 266935 committed with 29 entries
+2026-05-19T14:08:32.431Z ERROR ledger Ledger write retry 1 for batch 924083
+2026-05-19T14:08:33.552Z INFO ledger Batch 779341 committed with 19 entries
+2026-05-19T14:08:34.707Z INFO payments Charge a22407c2-5f34-4b8b-b088-2cc498007ed8 captured amount 261.99 EUR
+2026-05-19T14:08:35.459Z INFO gateway POST /api/charges 201 94ms
+2026-05-19T14:08:36.017Z INFO gateway POST /api/charges 201 250ms
+2026-05-19T14:08:36.483Z INFO gateway POST /api/charges 201 128ms
+2026-05-19T14:08:38.653Z INFO payments Charge de64ffc3-1850-4479-9709-1c4c7e4e56d0 captured amount 111.63 EUR
+2026-05-19T14:08:40.825Z INFO payments Charge dae7ed23-7b5e-4516-ae4f-ac21d7d905c6 captured amount 121.37 EUR
+2026-05-19T14:08:41.512Z INFO ledger Batch 120839 committed with 4 entries
+2026-05-19T14:08:43.464Z INFO payments Charge 89e1eabd-4744-4065-8197-25dbbccda267 captured amount 280.78 EUR
+2026-05-19T14:08:43.960Z INFO ledger Batch 731684 committed with 12 entries
+2026-05-19T14:08:44.195Z INFO payments Charge 6595dea1-1f94-4e57-aa90-0572e2c5f835 captured amount 166.58 EUR
+2026-05-19T14:08:45.326Z INFO ledger Batch 478883 committed with 38 entries
+2026-05-19T14:08:45.694Z INFO ledger Batch 976644 committed with 25 entries
+2026-05-19T14:08:46.704Z INFO gateway POST /api/charges 201 143ms
+2026-05-19T14:08:47.550Z INFO payments Charge 1052e3ff-ce18-44d8-ad30-69d6db58b6a6 captured amount 43.90 EUR
+2026-05-19T14:08:48.581Z INFO gateway POST /api/charges 201 176ms
+2026-05-19T14:08:49.190Z INFO payments Charge 5dd547f6-474f-4d8c-9928-51b94e634b59 captured amount 278.10 EUR
+2026-05-19T14:08:49.415Z INFO payments Charge 4faf4ded-a6c2-4176-98a3-1e9e16dd9fb5 captured amount 207.79 EUR
+2026-05-19T14:08:49.571Z INFO payments Charge e0ca952d-756a-4f9e-86ea-7f9bf2814461 captured amount 32.86 EUR
+2026-05-19T14:08:50.587Z INFO gateway POST /api/charges 201 368ms
+2026-05-19T14:08:52.051Z INFO gateway POST /api/charges 201 101ms
+2026-05-19T14:08:53.712Z INFO payments Charge 94d64aba-9700-43b7-8310-d92549b1fb23 captured amount 64.20 EUR
+2026-05-19T14:08:55.601Z INFO ledger Batch 184689 committed with 29 entries
+2026-05-19T14:08:57.990Z INFO payments Charge b6bf0ef6-6f95-4e2d-991c-aefc5e434d83 captured amount 159.97 EUR
+2026-05-19T14:08:58.612Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:08:59.612Z INFO gateway POST /api/charges 201 232ms
+2026-05-19T14:09:01.013Z INFO gateway POST /api/charges 201 311ms
+2026-05-19T14:09:01.731Z INFO payments Charge 4c4825d2-7c25-4a38-ab68-72d50ba10296 captured amount 121.90 EUR
+2026-05-19T14:09:02.465Z ERROR payments Processor timeout for charge b920f60b-68de-4435-aa6a-895fad472724 after 30000ms
+2026-05-19T14:09:03.987Z INFO ledger Batch 419736 committed with 16 entries
+2026-05-19T14:09:06.352Z WARN payments Processor latency 4490ms above threshold
+2026-05-19T14:09:06.574Z INFO gateway POST /api/charges 201 87ms
+2026-05-19T14:09:06.781Z ERROR payments Processor timeout for charge 26bc8362-997c-4921-a3f3-ac104bc76f1d after 10000ms
+2026-05-19T14:09:08.482Z ERROR ledger Ledger write retry 3 for batch 393722
+2026-05-19T14:09:09.292Z INFO gateway POST /api/charges 201 294ms
+2026-05-19T14:09:09.919Z INFO payments Charge eb0c3e60-aace-443d-87a7-f9e0723b20e5 captured amount 172.73 EUR
+2026-05-19T14:09:11.737Z WARN payments Processor latency 5891ms above threshold
+2026-05-19T14:09:13.758Z INFO gateway POST /api/charges 201 199ms
+2026-05-19T14:09:15.250Z INFO gateway POST /api/charges 201 217ms
+2026-05-19T14:09:15.839Z INFO ledger Batch 575652 committed with 39 entries
+2026-05-19T14:09:16.760Z INFO ledger Batch 259873 committed with 39 entries
+2026-05-19T14:09:17.122Z INFO gateway POST /api/charges 201 365ms
+2026-05-19T14:09:18.117Z INFO payments Charge cd5c383e-1649-434f-86ac-2f07f821a40c captured amount 298.45 EUR
+2026-05-19T14:09:18.709Z INFO payments Charge 8b64924f-98c9-4560-9f85-ec10ee001ce0 captured amount 155.67 EUR
+2026-05-19T14:09:20.888Z INFO payments Charge 8c354384-7db5-4704-b4bc-0c15db54f614 captured amount 263.25 EUR
+2026-05-19T14:09:22.618Z ERROR ledger Ledger write retry 5 for batch 837156
+2026-05-19T14:09:24.618Z INFO payments Charge 6666596a-e8ac-4dc0-a18e-5d485fc7092c captured amount 150.70 EUR
+2026-05-19T14:09:26.160Z INFO ledger Batch 820982 committed with 7 entries
+2026-05-19T14:09:27.684Z ERROR payments Processor timeout for charge 3e5e4a05-4bb4-4acb-b13e-37660bf5fa25 after 30000ms
+2026-05-19T14:09:28.829Z INFO ledger Batch 782953 committed with 31 entries
+2026-05-19T14:09:29.137Z INFO payments Charge 822c8389-c1fe-45fa-9a98-b410df5d6515 captured amount 53.55 EUR
+2026-05-19T14:09:29.544Z INFO ledger Batch 509099 committed with 35 entries
+2026-05-19T14:09:30.977Z INFO payments Charge 8efd1072-4615-4df4-9df2-4f3348c400b2 captured amount 303.95 EUR
+2026-05-19T14:09:33.123Z INFO gateway POST /api/charges 201 263ms
+2026-05-19T14:09:34.485Z INFO ledger Batch 140850 committed with 3 entries
+2026-05-19T14:09:36.849Z INFO payments Charge 831109ff-4d70-4e4c-b760-e4341ffc1e59 captured amount 223.15 EUR
+2026-05-19T14:09:37.203Z INFO gateway POST /api/charges 201 77ms
+2026-05-19T14:09:37.390Z INFO payments Charge c92d3b76-d3b9-4452-8b35-f26fdfd660ed captured amount 30.56 EUR
+2026-05-19T14:09:39.373Z INFO gateway POST /api/charges 201 247ms
+2026-05-19T14:09:40.395Z INFO payments Charge 7c14d83e-bf6d-4c00-ad8b-e0420c9fb369 captured amount 270.11 EUR
+2026-05-19T14:09:41.650Z INFO payments Charge e9896e80-37f6-4802-96a5-bd1cbff7a099 captured amount 243.66 EUR
+2026-05-19T14:09:43.862Z INFO ledger Batch 649812 committed with 40 entries
+2026-05-19T14:09:45.077Z INFO ledger Batch 858023 committed with 15 entries
+2026-05-19T14:09:46.212Z INFO payments Charge bdad5eec-620b-471a-b951-bd1c1de5bd66 captured amount 17.47 EUR
+2026-05-19T14:09:46.414Z INFO ledger Batch 941771 committed with 16 entries
+2026-05-19T14:09:48.084Z INFO payments Charge 22116c2d-b837-45f3-963a-59bd94867ed3 captured amount 13.72 EUR
+2026-05-19T14:09:50.021Z INFO ledger Batch 563325 committed with 26 entries
+2026-05-19T14:09:50.918Z INFO ledger Batch 114276 committed with 18 entries
+2026-05-19T14:09:52.348Z INFO ledger Batch 720003 committed with 18 entries
+2026-05-19T14:09:53.540Z INFO payments Charge c8de875a-2681-4566-97d7-52656e0f9807 captured amount 202.24 EUR
+2026-05-19T14:09:55.099Z INFO ledger Batch 211775 committed with 35 entries
+2026-05-19T14:09:56.491Z INFO ledger Batch 755091 committed with 4 entries
+2026-05-19T14:09:58.199Z WARN payments Processor latency 1810ms above threshold
+2026-05-19T14:09:59.476Z INFO gateway POST /api/charges 201 201ms
+2026-05-19T14:10:01.408Z INFO ledger Batch 691829 committed with 13 entries
+2026-05-19T14:10:01.776Z INFO payments Charge 160e046d-a8be-4a43-986b-dfbc0552c250 captured amount 331.84 EUR
+2026-05-19T14:10:03.294Z INFO payments Charge 0a05fc48-4372-45b2-a816-daba85974997 captured amount 65.29 EUR
+2026-05-19T14:10:04.841Z INFO ledger Batch 519922 committed with 15 entries
+2026-05-19T14:10:05.778Z INFO payments Charge 6027922c-dbab-4e45-afff-5e5e2164046c captured amount 281.44 EUR
+2026-05-19T14:10:05.954Z ERROR payments Processor timeout for charge a72769a8-483a-4c56-a94f-eeb8c0217422 after 15000ms
+2026-05-19T14:10:07.559Z ERROR ledger Ledger write retry 4 for batch 294184
+2026-05-19T14:10:09.580Z INFO ledger Batch 701787 committed with 32 entries
+2026-05-19T14:10:11.661Z INFO payments Charge 8181dc30-8108-4225-84dd-7c87c14c7d21 captured amount 223.48 EUR
+2026-05-19T14:10:13.561Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:10:15.646Z WARN payments Processor latency 4775ms above threshold
+2026-05-19T14:10:17.235Z INFO ledger Batch 110309 committed with 19 entries
+2026-05-19T14:10:17.691Z INFO gateway POST /api/charges 201 386ms
+2026-05-19T14:10:19.972Z ERROR payments Processor timeout for charge f2a28fcf-83e4-4781-9047-67fc0118061c after 15000ms
+2026-05-19T14:10:20.930Z INFO payments Charge a64ccdf4-45fd-4575-81da-1bbe2f3cd623 captured amount 354.37 EUR
+2026-05-19T14:10:23.406Z INFO gateway POST /api/charges 201 74ms
+2026-05-19T14:10:25.517Z INFO ledger Batch 145292 committed with 29 entries
+2026-05-19T14:10:27.732Z ERROR payments Processor timeout for charge ee6cd7f1-b23d-4544-9fa7-9270e7aa8567 after 30000ms
+2026-05-19T14:10:28.669Z INFO ledger Batch 494035 committed with 19 entries
+2026-05-19T14:10:30.720Z INFO gateway POST /api/charges 201 249ms
+2026-05-19T14:10:32.187Z WARN payments Processor latency 8032ms above threshold
+2026-05-19T14:10:34.516Z INFO ledger Batch 576738 committed with 16 entries
+2026-05-19T14:10:35.966Z ERROR payments Processor timeout for charge a00791d7-066a-43c1-93c9-6d16b4db0b2b after 10000ms
+2026-05-19T14:10:36.985Z INFO ledger Batch 474367 committed with 34 entries
+2026-05-19T14:10:38.746Z INFO gateway POST /api/charges 201 207ms
+2026-05-19T14:10:38.911Z ERROR ledger Ledger write retry 4 for batch 817407
+2026-05-19T14:10:40.504Z INFO ledger Batch 926822 committed with 36 entries
+2026-05-19T14:10:40.838Z INFO gateway POST /api/charges 201 99ms
+2026-05-19T14:10:41.677Z WARN payments Processor latency 1617ms above threshold
+2026-05-19T14:10:43.944Z INFO gateway POST /api/charges 201 194ms
+2026-05-19T14:10:46.351Z INFO payments Charge 034bae23-022f-401a-8372-fdb57c7bf9d8 captured amount 16.32 EUR
+2026-05-19T14:10:46.605Z WARN payments Processor latency 7883ms above threshold
+2026-05-19T14:10:48.306Z INFO payments Charge 1b50e39a-57f6-4d8c-ad33-fbe1eb0f1d9e captured amount 327.41 EUR
+2026-05-19T14:10:49.071Z INFO ledger Batch 775268 committed with 23 entries
+2026-05-19T14:10:49.366Z WARN payments Processor latency 4912ms above threshold
+2026-05-19T14:10:51.261Z ERROR payments Processor timeout for charge 09ff03ca-cd32-4f81-9987-8772185fdb0e after 10000ms
+2026-05-19T14:10:52.396Z INFO ledger Batch 664192 committed with 11 entries
+2026-05-19T14:10:53.713Z ERROR payments Processor timeout for charge d0264fc7-0006-4b60-aa20-1030585d6291 after 10000ms
+2026-05-19T14:10:54.391Z INFO payments Charge 50ac89c0-1052-448e-a854-09fbf4b49b2c captured amount 373.41 EUR
+2026-05-19T14:10:55.814Z INFO payments Charge 974e6f7e-bb76-4f5c-95ba-7b3de45c15b7 captured amount 98.31 EUR
+2026-05-19T14:10:57.947Z WARN payments Processor latency 7371ms above threshold
+2026-05-19T14:10:58.391Z INFO gateway POST /api/charges 201 296ms
+2026-05-19T14:11:00.438Z ERROR payments Processor timeout for charge b510a728-3cbc-4c3b-91d8-d2784f64088f after 10000ms
+2026-05-19T14:11:02.115Z INFO ledger Batch 336444 committed with 20 entries
+2026-05-19T14:11:02.619Z INFO gateway POST /api/charges 201 364ms
+2026-05-19T14:11:04.724Z INFO payments Charge 69b03ccf-b741-4da4-9fee-5f251969da52 captured amount 233.92 EUR
+2026-05-19T14:11:06.129Z INFO ledger Batch 351254 committed with 33 entries
+2026-05-19T14:11:06.373Z INFO gateway POST /api/charges 201 266ms
+2026-05-19T14:11:06.659Z WARN payments Processor latency 1812ms above threshold
+2026-05-19T14:11:07.616Z INFO ledger Batch 936238 committed with 38 entries
+2026-05-19T14:11:08.600Z ERROR payments Processor timeout for charge b2cb0926-e171-46cf-9e0e-b17427372b37 after 15000ms
+2026-05-19T14:11:10.806Z INFO ledger Batch 210152 committed with 31 entries
+2026-05-19T14:11:12.551Z ERROR payments Processor timeout for charge 27be84db-8c53-4717-a543-8e58a4e3ec5e after 10000ms
+2026-05-19T14:11:12.779Z INFO payments Charge 337b4576-cd10-4376-85fd-991eddc4540e captured amount 282.68 EUR
+2026-05-19T14:11:13.760Z ERROR payments Processor timeout for charge 65dafd91-d853-409a-971a-fb101339e43d after 15000ms
+2026-05-19T14:11:16.224Z ERROR ledger Ledger write retry 2 for batch 326522
+2026-05-19T14:11:17.225Z INFO gateway POST /api/charges 201 318ms
+2026-05-19T14:11:19.466Z INFO gateway POST /api/charges 201 101ms
+2026-05-19T14:11:20.328Z INFO gateway POST /api/charges 201 74ms
+2026-05-19T14:11:21.348Z INFO payments Charge b00966c0-37f8-4ff2-a1ce-03d95d5408a0 captured amount 114.73 EUR
+2026-05-19T14:11:23.109Z INFO ledger Batch 993095 committed with 21 entries
+2026-05-19T14:11:25.559Z ERROR payments Processor timeout for charge 6c37c893-94c0-4a0f-bd1b-5ba37fa0fd7f after 30000ms
+2026-05-19T14:11:27.918Z INFO payments Charge f44b47cc-212e-4d22-aebf-600d9f890c0c captured amount 9.57 EUR
+2026-05-19T14:11:29.197Z INFO gateway POST /api/charges 201 198ms
+2026-05-19T14:11:29.470Z INFO gateway POST /api/charges 201 400ms
+2026-05-19T14:11:31.781Z INFO ledger Batch 541449 committed with 16 entries
+2026-05-19T14:11:33.479Z INFO ledger Batch 912535 committed with 37 entries
+2026-05-19T14:11:35.318Z INFO ledger Batch 522917 committed with 2 entries
+2026-05-19T14:11:37.064Z INFO payments Charge b1996b0a-a7dd-4e19-996e-ca130c329a09 captured amount 246.06 EUR
+2026-05-19T14:11:38.698Z INFO gateway POST /api/charges 201 149ms
+2026-05-19T14:11:38.892Z INFO gateway POST /api/charges 201 277ms
+2026-05-19T14:11:41.344Z ERROR payments Card mastercard rejected: insufficient funds
+2026-05-19T14:11:42.038Z INFO payments Charge fbbe56e9-232d-4040-9ae3-2990e1417393 captured amount 83.82 EUR
+2026-05-19T14:11:44.377Z INFO ledger Batch 935217 committed with 5 entries
+2026-05-19T14:11:45.017Z INFO gateway POST /api/charges 201 101ms
+2026-05-19T14:11:46.501Z ERROR payments Processor timeout for charge cf7483d6-bac1-4b34-a264-1633adb072e1 after 10000ms
+2026-05-19T14:11:47.366Z INFO ledger Batch 770572 committed with 27 entries
+2026-05-19T14:11:47.785Z INFO payments Charge af0bccf9-50bc-43c1-a0ed-671ce29a80f9 captured amount 250.30 EUR
+2026-05-19T14:11:50.146Z WARN payments Processor latency 4832ms above threshold
+2026-05-19T14:11:51.093Z ERROR payments Processor timeout for charge edd8959e-1395-415b-bbcd-fcffcc12021d after 15000ms
+2026-05-19T14:11:51.790Z WARN payments Processor latency 3192ms above threshold
+2026-05-19T14:11:54.070Z INFO payments Charge e06fa7aa-b85b-45dc-a3bf-ece815c3ffbf captured amount 116.61 EUR
+2026-05-19T14:11:55.271Z INFO gateway POST /api/charges 201 380ms
+2026-05-19T14:11:57.136Z WARN payments Processor latency 3656ms above threshold
+2026-05-19T14:11:57.694Z INFO ledger Batch 779243 committed with 18 entries
+2026-05-19T14:11:58.427Z ERROR payments Processor timeout for charge e0ed10e9-f818-4bed-99ba-4b4b7d406b0c after 15000ms
+2026-05-19T14:11:59.380Z INFO payments Charge 08bb73bf-55d0-4ee6-8723-08d1c698551f captured amount 389.43 EUR
+2026-05-19T14:12:00.077Z WARN payments Processor latency 4319ms above threshold
+2026-05-19T14:12:01.875Z INFO payments Charge 4b393fa0-4edd-40af-9c0d-7d389bb66d62 captured amount 126.03 EUR
+2026-05-19T14:12:02.806Z INFO ledger Batch 364543 committed with 17 entries
+2026-05-19T14:12:04.903Z INFO ledger Batch 811711 committed with 10 entries
+2026-05-19T14:12:06.236Z INFO gateway POST /api/charges 201 302ms
+2026-05-19T14:12:07.212Z INFO ledger Batch 122110 committed with 18 entries
+2026-05-19T14:12:07.413Z INFO gateway POST /api/charges 201 117ms
+2026-05-19T14:12:07.992Z ERROR payments Processor timeout for charge 73f96982-ecd4-4d1e-9cfd-faa345d119fe after 15000ms
+2026-05-19T14:12:10.356Z INFO gateway POST /api/charges 201 54ms
+2026-05-19T14:12:11.427Z INFO payments Charge 1fda1b82-2254-49d2-8721-667ae6a7c824 captured amount 295.27 EUR
+2026-05-19T14:12:11.617Z ERROR payments Processor timeout for charge 51c6f0fa-23b1-4b96-9102-58bac3a91dbb after 30000ms
+2026-05-19T14:12:14.037Z INFO ledger Batch 680268 committed with 28 entries
+2026-05-19T14:12:14.678Z INFO ledger Batch 472362 committed with 2 entries
+2026-05-19T14:12:16.223Z INFO ledger Batch 781598 committed with 29 entries
+2026-05-19T14:12:18.296Z INFO payments Charge bbf33dc4-0476-41a4-b1cc-5aac627b12b5 captured amount 90.62 EUR
+2026-05-19T14:12:18.747Z INFO ledger Batch 345362 committed with 18 entries
+2026-05-19T14:12:20.418Z INFO ledger Batch 388866 committed with 1 entries
+2026-05-19T14:12:20.650Z WARN payments Processor latency 2778ms above threshold
+2026-05-19T14:12:21.723Z WARN payments Processor latency 8695ms above threshold
+2026-05-19T14:12:22.524Z INFO ledger Batch 153582 committed with 37 entries
+2026-05-19T14:12:24.856Z INFO payments Charge aa723874-7869-4a77-9230-828b09d22541 captured amount 93.65 EUR
+2026-05-19T14:12:26.393Z INFO ledger Batch 880427 committed with 11 entries
+2026-05-19T14:12:27.673Z INFO gateway POST /api/charges 201 389ms
+2026-05-19T14:12:28.515Z INFO payments Charge 723bf000-9407-4823-b688-dcdc9574a929 captured amount 72.19 EUR
+2026-05-19T14:12:29.502Z INFO gateway POST /api/charges 201 279ms
+2026-05-19T14:12:32.036Z INFO payments Charge f69fa2f0-e06a-4089-896b-be48173a2358 captured amount 72.97 EUR
+2026-05-19T14:12:32.796Z INFO payments Charge 166ba3a8-8df6-4000-b4f6-a20face2d2c9 captured amount 355.01 EUR
+2026-05-19T14:12:33.477Z INFO ledger Batch 554736 committed with 31 entries
+2026-05-19T14:12:35.863Z INFO gateway POST /api/charges 201 196ms
+2026-05-19T14:12:36.329Z INFO gateway POST /api/charges 201 224ms
+2026-05-19T14:12:37.389Z INFO gateway POST /api/charges 201 321ms
+2026-05-19T14:12:37.912Z INFO payments Charge 3a6f40e7-eaf2-415a-ae89-aafa96525e59 captured amount 19.60 EUR
+2026-05-19T14:12:40.297Z INFO payments Charge e4594c56-0965-4c07-93ab-7d2d2b0c3134 captured amount 356.57 EUR
+2026-05-19T14:12:42.856Z INFO ledger Batch 735693 committed with 6 entries
+2026-05-19T14:12:43.529Z ERROR payments Processor timeout for charge 38c06729-24cd-4a40-8706-4df36c737ac8 after 15000ms
+2026-05-19T14:12:45.251Z INFO ledger Batch 160570 committed with 31 entries
+2026-05-19T14:12:47.137Z INFO gateway POST /api/charges 201 113ms
+2026-05-19T14:12:49.119Z INFO payments Charge 2681e6c1-e8b0-4c99-b90a-09ba3248db07 captured amount 44.36 EUR
+2026-05-19T14:12:51.050Z INFO ledger Batch 378742 committed with 22 entries
+2026-05-19T14:12:52.351Z INFO payments Charge 85314803-baa6-49e6-bb27-a635062999b6 captured amount 215.66 EUR
+2026-05-19T14:12:54.365Z WARN payments Processor latency 5139ms above threshold
+2026-05-19T14:12:55.294Z INFO gateway POST /api/charges 201 71ms
+2026-05-19T14:12:57.455Z INFO ledger Batch 786913 committed with 22 entries
+2026-05-19T14:12:57.655Z INFO ledger Batch 989452 committed with 16 entries
+2026-05-19T14:12:58.552Z WARN payments Processor latency 7661ms above threshold
+2026-05-19T14:12:59.133Z WARN payments Processor latency 2746ms above threshold
+2026-05-19T14:12:59.317Z INFO ledger Batch 171010 committed with 23 entries
+2026-05-19T14:12:59.983Z INFO gateway POST /api/charges 201 72ms
+2026-05-19T14:13:01.267Z INFO gateway POST /api/charges 201 88ms
+2026-05-19T14:13:02.603Z ERROR payments Card amex rejected: insufficient funds
+2026-05-19T14:13:04.233Z INFO gateway POST /api/charges 201 133ms
+2026-05-19T14:13:04.669Z INFO ledger Batch 319041 committed with 17 entries
+2026-05-19T14:13:06.327Z ERROR ledger Ledger write retry 5 for batch 817460
+2026-05-19T14:13:07.471Z INFO payments Charge d99dab23-b219-4ec7-ba1c-f11b0031bb21 captured amount 312.30 EUR
+2026-05-19T14:13:09.009Z INFO gateway POST /api/charges 201 71ms
+2026-05-19T14:13:11.436Z INFO payments Charge 6f21d3bd-c590-4966-8109-33e65712903d captured amount 343.11 EUR
+2026-05-19T14:13:11.968Z INFO gateway POST /api/charges 201 96ms
+2026-05-19T14:13:13.775Z INFO gateway POST /api/charges 201 263ms
+2026-05-19T14:13:14.890Z INFO payments Charge 90e3a32b-c147-41f9-8fbf-a1492644ea00 captured amount 356.14 EUR
+2026-05-19T14:13:15.076Z ERROR payments Processor timeout for charge 44d7032f-894a-4984-9807-0b7c6dbec3e6 after 10000ms
+2026-05-19T14:13:16.223Z INFO gateway POST /api/charges 201 56ms
+2026-05-19T14:13:17.482Z INFO payments Charge a0c25b84-5f1e-4930-8219-b90b3744995d captured amount 355.25 EUR
+2026-05-19T14:13:17.887Z INFO gateway POST /api/charges 201 87ms
+2026-05-19T14:13:20.149Z INFO ledger Batch 201372 committed with 9 entries
+2026-05-19T14:13:21.174Z INFO gateway POST /api/charges 201 108ms
+2026-05-19T14:13:23.650Z INFO gateway POST /api/charges 201 106ms
+2026-05-19T14:13:23.925Z INFO gateway POST /api/charges 201 392ms
+2026-05-19T14:13:25.982Z ERROR ledger Ledger write retry 2 for batch 578373
+2026-05-19T14:13:26.495Z INFO ledger Batch 730219 committed with 25 entries
+2026-05-19T14:13:28.405Z INFO payments Charge 8d389a95-e6eb-43f0-bca0-9c7671ea259f captured amount 267.84 EUR
+2026-05-19T14:13:29.927Z INFO gateway POST /api/charges 201 374ms
+2026-05-19T14:13:31.787Z INFO payments Charge 2cbf23d2-c35f-4d2a-8a0f-285f077c7692 captured amount 192.67 EUR
+2026-05-19T14:13:34.231Z ERROR payments Processor timeout for charge 1e0ca157-1aa3-4834-8de1-5897049ef1f8 after 30000ms
+2026-05-19T14:13:35.959Z ERROR ledger Ledger write retry 2 for batch 443594
+2026-05-19T14:13:37.531Z INFO payments Charge 4734a416-8cc5-4f41-a93b-ef6e49c61546 captured amount 226.80 EUR
+2026-05-19T14:13:40.005Z INFO payments Charge 9194d000-5696-41c8-909e-10244773c6f7 captured amount 333.79 EUR
+2026-05-19T14:13:42.037Z INFO ledger Batch 613195 committed with 15 entries
+2026-05-19T14:13:44.043Z INFO ledger Batch 184804 committed with 31 entries
+2026-05-19T14:13:46.040Z INFO ledger Batch 117305 committed with 9 entries
+2026-05-19T14:13:47.621Z INFO ledger Batch 968111 committed with 14 entries
+2026-05-19T14:13:47.957Z ERROR ledger Ledger write retry 2 for batch 349779
+2026-05-19T14:13:49.911Z INFO gateway POST /api/charges 201 87ms
+2026-05-19T14:13:50.126Z INFO ledger Batch 686908 committed with 34 entries
+2026-05-19T14:13:50.999Z INFO ledger Batch 422082 committed with 26 entries
+2026-05-19T14:13:52.648Z INFO ledger Batch 630196 committed with 11 entries
+2026-05-19T14:13:53.247Z ERROR payments Processor timeout for charge 5b9664fb-aad6-49f5-8a51-e306d3c4a712 after 15000ms
+2026-05-19T14:13:55.434Z INFO payments Charge fe4029f2-da87-495a-a4b0-e7900b63fa43 captured amount 333.45 EUR
+2026-05-19T14:13:56.306Z INFO gateway POST /api/charges 201 331ms
+2026-05-19T14:13:57.120Z INFO gateway POST /api/charges 201 71ms
+2026-05-19T14:13:58.594Z INFO payments Charge 375c1ef8-033f-44ae-a817-b570c6d7a9bd captured amount 279.76 EUR
+2026-05-19T14:14:00.879Z INFO gateway POST /api/charges 201 284ms
+2026-05-19T14:14:01.458Z INFO gateway POST /api/charges 201 355ms
+2026-05-19T14:14:01.635Z INFO ledger Batch 817600 committed with 8 entries
+2026-05-19T14:14:02.198Z INFO ledger Batch 773244 committed with 25 entries
+2026-05-19T14:14:04.405Z INFO payments Charge b27f1de4-db7c-4124-8bf7-471038cae427 captured amount 20.99 EUR
+2026-05-19T14:14:06.403Z ERROR payments Processor timeout for charge ae5d1756-c4bf-4d5a-97d0-1bf794f6eba1 after 30000ms
+2026-05-19T14:14:08.535Z INFO payments Charge aa7f8217-3d7c-49ca-8ca6-66b447fb96f2 captured amount 69.36 EUR
+2026-05-19T14:14:09.698Z INFO gateway POST /api/charges 201 185ms
+2026-05-19T14:14:11.857Z INFO ledger Batch 469860 committed with 3 entries
+2026-05-19T14:14:12.496Z INFO payments Charge a7d9ce33-5af9-4644-b984-0f5c87b65855 captured amount 130.48 EUR
+2026-05-19T14:14:12.872Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:14:15.148Z INFO gateway POST /api/charges 201 342ms
+2026-05-19T14:14:17.513Z INFO gateway POST /api/charges 201 373ms
+2026-05-19T14:14:20.049Z INFO payments Charge 03eecea8-2d09-4d97-9100-6786f07c0e2b captured amount 278.21 EUR
+2026-05-19T14:14:21.575Z INFO gateway POST /api/charges 201 295ms
+2026-05-19T14:14:23.411Z ERROR payments Processor timeout for charge a852b6f1-28db-4c98-a4a4-98e2b8dd093e after 10000ms
+2026-05-19T14:14:24.233Z ERROR payments Processor timeout for charge d480c581-a276-4dfe-92e3-cb91e567f6d1 after 15000ms
+2026-05-19T14:14:26.357Z INFO payments Charge 7ebd3118-4e4c-4ea2-a535-4729da0709f7 captured amount 246.01 EUR
+2026-05-19T14:14:27.543Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:14:28.754Z WARN payments Processor latency 2320ms above threshold
+2026-05-19T14:14:29.001Z INFO gateway POST /api/charges 201 322ms
+2026-05-19T14:14:29.713Z INFO payments Charge 9db04e08-9d2c-4f11-a17f-a0176b15dfdb captured amount 387.03 EUR
+2026-05-19T14:14:32.153Z INFO ledger Batch 699964 committed with 6 entries
+2026-05-19T14:14:32.891Z WARN payments Processor latency 1584ms above threshold
+2026-05-19T14:14:34.681Z INFO gateway POST /api/charges 201 376ms
+2026-05-19T14:14:35.192Z INFO gateway POST /api/charges 201 121ms
+2026-05-19T14:14:35.371Z INFO payments Charge 67105417-dbd0-438d-868b-b939593754e0 captured amount 394.11 EUR
+2026-05-19T14:14:36.542Z INFO ledger Batch 467218 committed with 34 entries
+2026-05-19T14:14:38.120Z INFO payments Charge 115000b4-bbb5-4bcd-a864-b743b7ebd70c captured amount 233.95 EUR
+2026-05-19T14:14:38.403Z INFO gateway POST /api/charges 201 312ms
+2026-05-19T14:14:40.740Z ERROR payments Card mastercard rejected: insufficient funds
+2026-05-19T14:14:41.216Z INFO payments Charge fb6f0ed0-9c01-46cd-91f2-7a4ad825a6f0 captured amount 200.34 EUR
+2026-05-19T14:14:41.584Z INFO payments Charge 145abb7b-50e7-4940-964d-d30455328bcd captured amount 152.25 EUR
+2026-05-19T14:14:42.604Z INFO ledger Batch 222265 committed with 20 entries
+2026-05-19T14:14:43.006Z INFO gateway POST /api/charges 201 384ms
+2026-05-19T14:14:43.378Z INFO ledger Batch 657416 committed with 35 entries
+2026-05-19T14:14:44.678Z INFO payments Charge 751eb9b8-15e5-46d5-8b36-5cd7a360803f captured amount 55.48 EUR
+2026-05-19T14:14:45.412Z INFO gateway POST /api/charges 201 302ms
+2026-05-19T14:14:46.343Z INFO ledger Batch 368681 committed with 26 entries
+2026-05-19T14:14:47.059Z INFO gateway POST /api/charges 201 242ms
+2026-05-19T14:14:49.046Z INFO ledger Batch 517509 committed with 29 entries
+2026-05-19T14:14:49.612Z INFO payments Charge a786d736-9519-41d9-868c-bdeb4b42dc87 captured amount 166.24 EUR
+2026-05-19T14:14:50.426Z ERROR payments Processor timeout for charge 4ceae139-3ace-463c-b8c6-2b5c7f4cc23b after 30000ms
+2026-05-19T14:14:51.588Z INFO payments Charge 79330f9e-47fd-4776-95ed-3e90e34ca253 captured amount 132.09 EUR
+2026-05-19T14:14:52.384Z WARN payments Processor latency 8179ms above threshold
+2026-05-19T14:14:52.542Z INFO ledger Batch 863595 committed with 12 entries
+2026-05-19T14:14:54.780Z ERROR payments Processor timeout for charge 38696349-fb0d-4566-8ff4-b47993cae6ea after 10000ms
+2026-05-19T14:14:55.433Z INFO gateway POST /api/charges 201 303ms
+2026-05-19T14:14:57.394Z WARN payments Processor latency 8158ms above threshold
+2026-05-19T14:14:58.579Z ERROR ledger Ledger write retry 4 for batch 125544
+2026-05-19T14:15:00.287Z INFO payments Charge 45f143a3-379f-41b5-b310-049dbe05a20b captured amount 294.23 EUR
+2026-05-19T14:15:01.450Z INFO ledger Batch 950384 committed with 25 entries
+2026-05-19T14:15:02.081Z WARN payments Processor latency 7160ms above threshold
+2026-05-19T14:15:04.478Z INFO ledger Batch 111148 committed with 40 entries
+2026-05-19T14:15:06.866Z INFO gateway POST /api/charges 201 111ms
+2026-05-19T14:15:08.053Z INFO gateway POST /api/charges 201 150ms
+2026-05-19T14:15:08.974Z INFO gateway POST /api/charges 201 113ms
+2026-05-19T14:15:10.091Z INFO payments Charge 1122c0c3-5198-42c5-ad8b-550f08daed1d captured amount 236.72 EUR
+2026-05-19T14:15:12.353Z INFO payments Charge 4488fe12-ba8a-4252-861a-a254e4015ea5 captured amount 57.95 EUR
+2026-05-19T14:15:13.722Z INFO ledger Batch 428287 committed with 35 entries
+2026-05-19T14:15:14.939Z INFO gateway POST /api/charges 201 186ms
+2026-05-19T14:15:17.367Z INFO ledger Batch 128553 committed with 37 entries
+2026-05-19T14:15:19.532Z INFO gateway POST /api/charges 201 315ms
+2026-05-19T14:15:21.047Z INFO ledger Batch 317658 committed with 4 entries
+2026-05-19T14:15:21.466Z INFO gateway POST /api/charges 201 138ms
+2026-05-19T14:15:23.154Z INFO gateway POST /api/charges 201 170ms
+2026-05-19T14:15:25.098Z INFO payments Charge 5b2be84c-a2a5-49c2-9fe3-9b28a6bd33cf captured amount 76.29 EUR
+2026-05-19T14:15:27.207Z ERROR payments Processor timeout for charge 05348a43-9240-477c-913a-77e315f8990e after 30000ms
+2026-05-19T14:15:28.119Z INFO payments Charge 68daa035-df44-4742-b7be-8ba6b73121e1 captured amount 356.93 EUR
+2026-05-19T14:15:28.878Z INFO gateway POST /api/charges 201 117ms
+2026-05-19T14:15:29.823Z INFO ledger Batch 471900 committed with 27 entries
+2026-05-19T14:15:31.716Z ERROR ledger Ledger write retry 3 for batch 664654
+2026-05-19T14:15:34.109Z ERROR payments Processor timeout for charge 4f7e253d-9b4b-4b2e-a7ce-72c2d6af3ca5 after 30000ms
+2026-05-19T14:15:36.147Z INFO gateway POST /api/charges 201 108ms
+2026-05-19T14:15:38.656Z ERROR payments Processor timeout for charge e0ff3892-381e-416a-b8c2-22486bc582db after 10000ms
+2026-05-19T14:15:40.318Z WARN payments Processor latency 1476ms above threshold
+2026-05-19T14:15:40.513Z ERROR payments Processor timeout for charge 71cc8a27-c06f-4064-b96f-334df19b7bf6 after 15000ms
+2026-05-19T14:15:41.266Z WARN payments Processor latency 8664ms above threshold
+2026-05-19T14:15:42.969Z INFO ledger Batch 375833 committed with 29 entries
+2026-05-19T14:15:45.356Z INFO payments Charge bded461b-24d4-473b-ad0d-6692411e5e06 captured amount 357.59 EUR
+2026-05-19T14:15:45.962Z INFO ledger Batch 587533 committed with 32 entries
+2026-05-19T14:15:47.987Z INFO gateway POST /api/charges 201 120ms
+2026-05-19T14:15:48.522Z INFO ledger Batch 137484 committed with 10 entries
+2026-05-19T14:15:50.186Z ERROR payments Processor timeout for charge a369525b-c1d4-4346-813d-156847681693 after 15000ms
+2026-05-19T14:15:51.775Z INFO ledger Batch 897910 committed with 37 entries
+2026-05-19T14:15:53.217Z ERROR payments Processor timeout for charge e6509bf6-9aa7-4068-bdb0-f31203da1db8 after 15000ms
+2026-05-19T14:15:53.763Z ERROR ledger Ledger write retry 2 for batch 227377
+2026-05-19T14:15:56.001Z INFO payments Charge 06141cf8-f6d4-4dec-9157-a9a2bbd946f6 captured amount 86.26 EUR
+2026-05-19T14:15:57.305Z INFO payments Charge 5fd12538-ea17-41c4-b7e1-54df64f0bfb9 captured amount 239.35 EUR
+2026-05-19T14:15:59.763Z INFO ledger Batch 127768 committed with 12 entries
+2026-05-19T14:16:00.709Z INFO payments Charge 74e97436-8114-4967-b999-52f9fb7405bd captured amount 104.60 EUR
+2026-05-19T14:16:01.833Z ERROR payments Processor timeout for charge 353588ac-d015-4008-a8f0-d884e5378453 after 10000ms
+2026-05-19T14:16:02.989Z INFO payments Charge 4c066b73-2e9d-491a-96bb-0c1007a56234 captured amount 374.95 EUR
+2026-05-19T14:16:05.439Z INFO payments Charge d6c65e8e-6c94-4879-a8a1-e056c885299f captured amount 268.92 EUR
+2026-05-19T14:16:06.025Z ERROR payments Processor timeout for charge 56d8d646-e46f-447b-be77-7e6a5d742100 after 10000ms
+2026-05-19T14:16:08.054Z INFO payments Charge 95dc2cab-008e-4a94-b89b-40be8065f466 captured amount 332.28 EUR
+2026-05-19T14:16:09.311Z WARN payments Processor latency 5248ms above threshold
+2026-05-19T14:16:10.989Z ERROR payments Processor timeout for charge 73652a34-b435-4fff-97a7-3398fc8f469d after 15000ms
+2026-05-19T14:16:13.506Z INFO gateway POST /api/charges 201 217ms
+2026-05-19T14:16:15.861Z WARN payments Processor latency 4951ms above threshold
+2026-05-19T14:16:17.186Z ERROR payments Card amex rejected: insufficient funds
+2026-05-19T14:16:17.451Z INFO ledger Batch 449759 committed with 28 entries
+2026-05-19T14:16:18.270Z INFO ledger Batch 937875 committed with 5 entries
+2026-05-19T14:16:18.939Z INFO ledger Batch 406692 committed with 23 entries
+2026-05-19T14:16:20.217Z WARN payments Processor latency 1382ms above threshold
+2026-05-19T14:16:20.418Z WARN payments Processor latency 2212ms above threshold
+2026-05-19T14:16:21.355Z INFO gateway POST /api/charges 201 76ms
+2026-05-19T14:16:23.464Z INFO payments Charge 78ef77a6-eaa0-4d21-851c-0a44bc60d109 captured amount 328.96 EUR
+2026-05-19T14:16:24.881Z INFO payments Charge d74e7362-1b91-47ce-90d1-e315f3b08c3b captured amount 19.24 EUR
+2026-05-19T14:16:26.433Z ERROR payments Processor timeout for charge 39c01639-b919-4d2b-9274-0a66d852a1c6 after 30000ms
+2026-05-19T14:16:26.593Z INFO ledger Batch 847401 committed with 20 entries
+2026-05-19T14:16:26.757Z INFO payments Charge a9f1e146-d0ea-496f-8a44-8ddea63e2339 captured amount 219.09 EUR
+2026-05-19T14:16:28.307Z INFO ledger Batch 292929 committed with 35 entries
+2026-05-19T14:16:29.794Z INFO ledger Batch 700221 committed with 15 entries
+2026-05-19T14:16:30.873Z INFO payments Charge 4ec8f72f-7d7b-4234-bffc-1a82dbd8ea50 captured amount 122.37 EUR
+2026-05-19T14:16:31.846Z ERROR payments Processor timeout for charge e111dfee-cbe0-46c0-ba2d-6e9498cd073a after 15000ms
+2026-05-19T14:16:32.469Z INFO gateway POST /api/charges 201 51ms
+2026-05-19T14:16:34.199Z INFO gateway POST /api/charges 201 131ms
+2026-05-19T14:16:36.013Z INFO ledger Batch 485080 committed with 17 entries
+2026-05-19T14:16:38.467Z WARN payments Processor latency 8227ms above threshold
+2026-05-19T14:16:40.522Z INFO payments Charge e5eb24f2-941f-47bc-9f65-bf6ae76a27fa captured amount 233.69 EUR
+2026-05-19T14:16:43.047Z WARN payments Processor latency 7849ms above threshold
+2026-05-19T14:16:45.233Z WARN payments Processor latency 7027ms above threshold
+2026-05-19T14:16:45.967Z WARN payments Processor latency 5826ms above threshold
+2026-05-19T14:16:46.488Z ERROR payments Processor timeout for charge b1ae0ae8-250f-4458-8bef-680df83b26de after 30000ms
+2026-05-19T14:16:46.763Z ERROR payments Processor timeout for charge 9498ce1a-40ed-466d-9043-7361dcf05cf9 after 15000ms
+2026-05-19T14:16:48.136Z INFO ledger Batch 443340 committed with 21 entries
+2026-05-19T14:16:49.654Z INFO ledger Batch 665853 committed with 24 entries
+2026-05-19T14:16:50.912Z ERROR payments Processor timeout for charge 1e7b5eab-6cf2-4ea9-9926-365f9e04e771 after 15000ms
+2026-05-19T14:16:52.555Z INFO ledger Batch 657581 committed with 31 entries
+2026-05-19T14:16:53.729Z INFO gateway POST /api/charges 201 135ms
+2026-05-19T14:16:55.868Z ERROR ledger Ledger write retry 4 for batch 642460
+2026-05-19T14:16:57.491Z INFO gateway POST /api/charges 201 249ms
+2026-05-19T14:16:58.661Z ERROR payments Processor timeout for charge a0b15599-8bd1-4ecc-9897-845e7c8163b8 after 15000ms
+2026-05-19T14:17:00.456Z INFO gateway POST /api/charges 201 41ms
+2026-05-19T14:17:01.086Z INFO payments Charge c767fcd7-ce1f-4b20-8c43-7d15c1f7691f captured amount 110.75 EUR
+2026-05-19T14:17:01.684Z ERROR payments Processor timeout for charge d75f7d83-3460-49fb-a712-f48cf7b1d15e after 30000ms
+2026-05-19T14:17:02.704Z INFO ledger Batch 650623 committed with 13 entries
+2026-05-19T14:17:03.835Z INFO payments Charge ae3bc037-9455-4049-a8d8-a01f1809cc56 captured amount 141.95 EUR
+2026-05-19T14:17:04.719Z INFO gateway POST /api/charges 201 281ms
+2026-05-19T14:17:05.745Z INFO payments Charge 99c71eeb-edec-4109-bb81-e5c0bb40f2ea captured amount 154.94 EUR
+2026-05-19T14:17:06.747Z INFO gateway POST /api/charges 201 108ms
+2026-05-19T14:17:08.297Z INFO ledger Batch 979198 committed with 15 entries
+2026-05-19T14:17:10.767Z ERROR payments Processor timeout for charge 2a0d1086-4dab-4bb9-bc32-87737dc035d7 after 15000ms
+2026-05-19T14:17:11.469Z INFO payments Charge 4f9cc4cd-c909-4451-a0bc-9ebab1fa7703 captured amount 307.71 EUR
+2026-05-19T14:17:13.658Z INFO payments Charge 2cbe4091-6752-480a-b4a8-33a645fc6705 captured amount 374.12 EUR
+2026-05-19T14:17:14.725Z INFO payments Charge a123b781-efc6-46b9-966c-4c39158ad0d8 captured amount 380.72 EUR
+2026-05-19T14:17:16.443Z INFO ledger Batch 175041 committed with 30 entries
+2026-05-19T14:17:18.261Z INFO payments Charge cb74ae94-c3d9-4cc1-ab07-8986fc0a63e6 captured amount 58.10 EUR
+2026-05-19T14:17:18.512Z INFO ledger Batch 301596 committed with 26 entries
+2026-05-19T14:17:20.464Z INFO ledger Batch 211941 committed with 10 entries
+2026-05-19T14:17:21.061Z INFO ledger Batch 696135 committed with 22 entries
+2026-05-19T14:17:22.814Z INFO ledger Batch 381083 committed with 2 entries
+2026-05-19T14:17:24.790Z INFO gateway POST /api/charges 201 94ms
+2026-05-19T14:17:25.553Z INFO ledger Batch 181670 committed with 1 entries
+2026-05-19T14:17:27.740Z INFO ledger Batch 503772 committed with 25 entries
+2026-05-19T14:17:30.175Z INFO ledger Batch 210871 committed with 31 entries
+2026-05-19T14:17:31.339Z INFO gateway POST /api/charges 201 146ms
+2026-05-19T14:17:32.339Z INFO ledger Batch 967942 committed with 30 entries
+2026-05-19T14:17:32.603Z WARN payments Processor latency 4847ms above threshold
+2026-05-19T14:17:33.925Z ERROR payments Processor timeout for charge 4d00907a-495d-4e12-8987-ce87008e1a6e after 10000ms
+2026-05-19T14:17:36.010Z ERROR ledger Ledger write retry 5 for batch 423978
+2026-05-19T14:17:38.081Z INFO payments Charge 95b480d9-2f63-4a4b-a9bb-0ca5eaaec603 captured amount 118.22 EUR
+2026-05-19T14:17:38.295Z ERROR ledger Ledger write retry 4 for batch 290334
+2026-05-19T14:17:39.220Z INFO ledger Batch 376290 committed with 30 entries
+2026-05-19T14:17:41.397Z WARN payments Processor latency 1647ms above threshold
+2026-05-19T14:17:42.605Z INFO gateway POST /api/charges 201 371ms
+2026-05-19T14:17:43.284Z INFO payments Charge 698da074-9014-4307-bc82-874dc707deca captured amount 155.00 EUR
+2026-05-19T14:17:45.603Z INFO gateway POST /api/charges 201 60ms
+2026-05-19T14:17:47.127Z INFO payments Charge cb03a89b-0045-4131-b882-751cf84354da captured amount 132.42 EUR
+2026-05-19T14:17:49.473Z WARN payments Processor latency 2425ms above threshold
+2026-05-19T14:17:51.007Z INFO ledger Batch 799350 committed with 24 entries
+2026-05-19T14:17:52.759Z INFO payments Charge 98eb3a67-b2e3-4aa6-84a2-e1396782bc9f captured amount 110.53 EUR
+2026-05-19T14:17:54.706Z INFO gateway POST /api/charges 201 262ms
+2026-05-19T14:17:56.163Z INFO gateway POST /api/charges 201 183ms
+2026-05-19T14:17:57.296Z INFO ledger Batch 796067 committed with 5 entries
+2026-05-19T14:17:57.479Z ERROR payments Processor timeout for charge 13c53d82-dd07-4508-8376-c8f1d5d66be0 after 30000ms
+2026-05-19T14:17:57.721Z INFO payments Charge 8895c366-f179-4e6d-a2b9-5191843e4426 captured amount 44.37 EUR
+2026-05-19T14:18:00.040Z INFO gateway POST /api/charges 201 310ms
+2026-05-19T14:18:01.791Z INFO ledger Batch 988708 committed with 28 entries
+2026-05-19T14:18:03.228Z ERROR payments Processor timeout for charge 257a3042-2498-4167-b0f0-f7bdb2c9fd91 after 30000ms
+2026-05-19T14:18:04.962Z ERROR payments Card mastercard rejected: insufficient funds
+2026-05-19T14:18:07.550Z INFO payments Charge c8542ad1-09e4-4eb5-8f14-0b1a0eec6df7 captured amount 31.47 EUR
+2026-05-19T14:18:09.999Z INFO ledger Batch 672722 committed with 30 entries
+2026-05-19T14:18:11.036Z ERROR payments Processor timeout for charge a8f48518-dd18-4dea-b42c-62addd4315e0 after 10000ms
+2026-05-19T14:18:12.591Z INFO ledger Batch 487936 committed with 3 entries
+2026-05-19T14:18:14.745Z ERROR ledger Ledger write retry 1 for batch 439565
+2026-05-19T14:18:16.996Z INFO ledger Batch 305980 committed with 9 entries
+2026-05-19T14:18:19.222Z INFO ledger Batch 511341 committed with 32 entries
+2026-05-19T14:18:21.024Z INFO payments Charge 4d993b5a-2102-4f4a-8409-3d9e5b7d80a4 captured amount 290.60 EUR
+2026-05-19T14:18:21.677Z INFO payments Charge 12b5003c-c686-44a7-9503-8f7e3bf2f0d0 captured amount 200.52 EUR
+2026-05-19T14:18:23.334Z INFO payments Charge c084b18b-4528-44a0-9e1b-6a12ee1edb54 captured amount 390.12 EUR
+2026-05-19T14:18:23.579Z INFO gateway POST /api/charges 201 147ms
+2026-05-19T14:18:24.237Z ERROR payments Processor timeout for charge a44a0d9d-8788-4504-a46b-59d325514b1b after 10000ms
+2026-05-19T14:18:25.539Z INFO ledger Batch 488937 committed with 31 entries
+2026-05-19T14:18:26.899Z INFO ledger Batch 420740 committed with 21 entries
+2026-05-19T14:18:29.434Z ERROR payments Processor timeout for charge 1999e4a7-3d04-4ef4-ab4a-d9e944a57977 after 30000ms
+2026-05-19T14:18:32.009Z INFO gateway POST /api/charges 201 216ms
+2026-05-19T14:18:34.119Z INFO payments Charge c84ad013-7dd0-4688-8597-37f2f342f17f captured amount 343.57 EUR
+2026-05-19T14:18:36.448Z ERROR ledger Ledger write retry 5 for batch 608712
+2026-05-19T14:18:38.289Z INFO ledger Batch 766688 committed with 27 entries
+2026-05-19T14:18:39.538Z INFO gateway POST /api/charges 201 353ms
+2026-05-19T14:18:40.995Z INFO gateway POST /api/charges 201 293ms
+2026-05-19T14:18:41.541Z INFO payments Charge 9f4b983b-d235-4cd9-854f-28daa955abd5 captured amount 108.85 EUR
+2026-05-19T14:18:42.975Z ERROR payments Card amex rejected: insufficient funds
+2026-05-19T14:18:44.636Z WARN payments Processor latency 6124ms above threshold
+2026-05-19T14:18:46.756Z ERROR payments Card mastercard rejected: insufficient funds
+2026-05-19T14:18:48.545Z INFO gateway POST /api/charges 201 92ms
+2026-05-19T14:18:50.286Z INFO gateway POST /api/charges 201 113ms
+2026-05-19T14:18:51.993Z INFO ledger Batch 658649 committed with 14 entries
+2026-05-19T14:18:52.866Z INFO ledger Batch 823245 committed with 12 entries
+2026-05-19T14:18:53.792Z ERROR ledger Ledger write retry 1 for batch 168177
+2026-05-19T14:18:54.898Z ERROR payments Processor timeout for charge 75da0e32-7b75-468e-864b-9b709e5eb565 after 15000ms
+2026-05-19T14:18:56.285Z INFO gateway POST /api/charges 201 104ms
+2026-05-19T14:18:56.473Z ERROR payments Processor timeout for charge 2a795f30-648d-4364-a5bd-b96d72276188 after 10000ms
+2026-05-19T14:18:58.833Z INFO ledger Batch 662869 committed with 14 entries
+2026-05-19T14:18:59.716Z INFO payments Charge 3a7b71fd-85a5-4993-98f4-a5f15849654f captured amount 50.68 EUR
+2026-05-19T14:19:00.677Z INFO ledger Batch 605206 committed with 27 entries
+2026-05-19T14:19:01.156Z ERROR payments Processor timeout for charge 572e6088-5821-4188-a1ad-ddf38b71f78e after 10000ms
+2026-05-19T14:19:01.359Z INFO payments Charge 4dd7dbf5-e3d2-4968-b63f-2308e57b0ff9 captured amount 360.19 EUR
+2026-05-19T14:19:01.735Z ERROR payments Processor timeout for charge 3654e887-c385-4463-a139-864199102747 after 10000ms
+2026-05-19T14:19:03.799Z ERROR payments Processor timeout for charge 6fbd4bc4-ebea-48bc-ad7c-0826195e7592 after 30000ms
+2026-05-19T14:19:06.298Z WARN payments Processor latency 3787ms above threshold
+2026-05-19T14:19:06.627Z ERROR ledger Ledger write retry 3 for batch 430943
+2026-05-19T14:19:08.789Z INFO gateway POST /api/charges 201 365ms
+2026-05-19T14:19:09.534Z ERROR payments Card amex rejected: insufficient funds
+2026-05-19T14:19:10.909Z INFO ledger Batch 879881 committed with 22 entries
+2026-05-19T14:19:12.780Z ERROR payments Processor timeout for charge 3464d16f-f0de-432c-8211-e8c84cb352ef after 10000ms
+2026-05-19T14:19:13.446Z ERROR payments Card mastercard rejected: insufficient funds
+2026-05-19T14:19:13.919Z INFO payments Charge 47a4097e-8013-42b2-aed5-d00c758b0346 captured amount 363.30 EUR
+2026-05-19T14:19:16.302Z INFO ledger Batch 230054 committed with 1 entries
+2026-05-19T14:19:17.956Z INFO ledger Batch 794633 committed with 38 entries
+2026-05-19T14:19:20.470Z ERROR payments Processor timeout for charge 9e170d91-b385-4065-8721-5b6127f5033b after 15000ms
+2026-05-19T14:19:21.919Z INFO ledger Batch 113911 committed with 22 entries
+2026-05-19T14:19:23.628Z INFO gateway POST /api/charges 201 375ms
+2026-05-19T14:19:25.941Z INFO payments Charge f2f24dd2-a9d7-44fc-8566-cacd07c1fea2 captured amount 175.68 EUR
+2026-05-19T14:19:26.886Z ERROR ledger Ledger write retry 1 for batch 331113
+2026-05-19T14:19:28.392Z INFO payments Charge 6386818b-636a-4e15-8f48-dccf6e831262 captured amount 375.83 EUR
+2026-05-19T14:19:28.807Z ERROR payments Card visa rejected: insufficient funds
+2026-05-19T14:19:29.423Z WARN payments Processor latency 8195ms above threshold
+2026-05-19T14:19:30.273Z INFO ledger Batch 174320 committed with 21 entries
+2026-05-19T14:19:31.341Z INFO gateway POST /api/charges 201 65ms
+2026-05-19T14:19:32.237Z INFO gateway POST /api/charges 201 269ms
+2026-05-19T14:19:33.126Z INFO gateway POST /api/charges 201 159ms
+2026-05-19T14:19:35.011Z INFO gateway POST /api/charges 201 48ms
+2026-05-19T14:19:35.514Z INFO gateway POST /api/charges 201 264ms
+2026-05-19T14:19:36.487Z INFO payments Charge be17f85b-c68a-481b-960f-94e5ab086e3f captured amount 334.30 EUR
+2026-05-19T14:19:36.968Z INFO gateway POST /api/charges 201 236ms
+2026-05-19T14:19:37.392Z INFO gateway POST /api/charges 201 179ms
+2026-05-19T14:19:38.787Z WARN payments Processor latency 4829ms above threshold
+2026-05-19T14:19:40.047Z INFO gateway POST /api/charges 201 40ms
+2026-05-19T14:19:40.704Z INFO payments Charge 8773db61-3436-4759-84c9-192542766864 captured amount 100.60 EUR
+2026-05-19T14:19:42.840Z INFO ledger Batch 715604 committed with 19 entries
+2026-05-19T14:19:43.597Z ERROR payments Processor timeout for charge 4f505e0c-782f-4c94-8989-f990d57e53c8 after 15000ms
+2026-05-19T14:19:45.964Z INFO ledger Batch 605869 committed with 7 entries
+2026-05-19T14:19:47.037Z INFO payments Charge 8e654019-0988-4011-8e2b-26fa282ed982 captured amount 22.69 EUR
+2026-05-19T14:19:47.798Z INFO gateway POST /api/charges 201 68ms
+2026-05-19T14:19:50.374Z INFO gateway POST /api/charges 201 64ms
+2026-05-19T14:19:50.929Z INFO gateway POST /api/charges 201 106ms
+2026-05-19T14:19:53.002Z ERROR payments Processor timeout for charge 0ae6007b-e280-43e4-afb4-7365eeda581a after 15000ms
+2026-05-19T14:19:54.132Z INFO gateway POST /api/charges 201 230ms
+2026-05-19T14:19:55.990Z ERROR ledger Ledger write retry 5 for batch 729098
+2026-05-19T14:19:58.518Z ERROR payments Processor timeout for charge 20c764a5-21ad-4595-95a0-8d3d931a7ade after 30000ms
+2026-05-19T14:19:59.903Z INFO gateway POST /api/charges 201 327ms
+2026-05-19T14:20:01.892Z WARN payments Processor latency 7537ms above threshold
+2026-05-19T14:20:04.360Z INFO gateway POST /api/charges 201 169ms
+2026-05-19T14:20:05.881Z INFO gateway POST /api/charges 201 110ms
+2026-05-19T14:20:07.673Z INFO gateway POST /api/charges 201 263ms
+2026-05-19T14:20:09.857Z INFO gateway POST /api/charges 201 198ms
+2026-05-19T14:20:10.512Z INFO payments Charge 2a691d7c-e19e-49e5-9040-0122370523f3 captured amount 77.52 EUR
+2026-05-19T14:20:11.365Z ERROR payments Processor timeout for charge 9237f243-35e9-4145-b12c-52c7f71d959b after 10000ms
+2026-05-19T14:20:13.196Z INFO gateway POST /api/charges 201 365ms
+2026-05-19T14:20:14.477Z INFO ledger Batch 390743 committed with 20 entries
+2026-05-19T14:20:15.699Z INFO gateway POST /api/charges 201 281ms
+2026-05-19T14:20:16.289Z INFO gateway POST /api/charges 201 91ms
+2026-05-19T14:20:16.871Z INFO gateway POST /api/charges 201 186ms
+2026-05-19T14:20:18.592Z INFO gateway POST /api/charges 201 375ms
+2026-05-19T14:20:18.925Z INFO ledger Batch 167697 committed with 3 entries
+2026-05-19T14:20:21.136Z INFO ledger Batch 676228 committed with 38 entries
+2026-05-19T14:20:22.001Z INFO ledger Batch 641819 committed with 13 entries
+2026-05-19T14:20:22.513Z INFO ledger Batch 602328 committed with 16 entries
+2026-05-19T14:20:25.084Z INFO payments Charge b8a09582-1826-4c31-ba82-a660e4551f9c captured amount 22.72 EUR
+2026-05-19T14:20:26.635Z INFO gateway POST /api/charges 201 236ms
+2026-05-19T14:20:27.130Z INFO gateway POST /api/charges 201 162ms
+2026-05-19T14:20:29.353Z INFO ledger Batch 271665 committed with 1 entries
+2026-05-19T14:20:30.126Z INFO gateway POST /api/charges 201 393ms
+2026-05-19T14:20:32.417Z INFO payments Charge 6d0a1c4e-e572-4bee-a57d-8f4e35841158 captured amount 254.09 EUR
+2026-05-19T14:20:32.850Z INFO ledger Batch 571352 committed with 8 entries
+2026-05-19T14:20:35.251Z INFO ledger Batch 124063 committed with 28 entries
+2026-05-19T14:20:35.701Z ERROR payments Processor timeout for charge 83b0f1ef-4ad0-46f5-ac57-dc4188486ac8 after 15000ms
+2026-05-19T14:20:37.436Z INFO payments Charge ea3a86d2-4082-4e7d-a1be-9208ee12904e captured amount 92.99 EUR
+2026-05-19T14:20:37.927Z INFO gateway POST /api/charges 201 128ms
+2026-05-19T14:20:39.154Z INFO gateway POST /api/charges 201 215ms
+2026-05-19T14:20:41.289Z INFO gateway POST /api/charges 201 339ms
+2026-05-19T14:20:42.609Z INFO gateway POST /api/charges 201 44ms
+2026-05-19T14:20:44.079Z INFO payments Charge b4d1925b-e85f-44cc-9b1b-067afe707a09 captured amount 328.13 EUR
+2026-05-19T14:20:46.147Z ERROR ledger Ledger write retry 1 for batch 502999
+2026-05-19T14:20:46.794Z INFO gateway POST /api/charges 201 77ms

@@ -1,0 +1,8 @@
+{
+  "prompt": "Writing the incident timeline now. From the attached alerts and dependency map, I need the root cause service, the number of alerting services it took down, and any independent failures.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "dependencies.csv": "use-cases/files/008/dependencies.csv",
+    "alerts.csv": "use-cases/files/008/alerts.csv"
+  }
+}

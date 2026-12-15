@@ -1,0 +1,8 @@
+{
+  "prompt": "Big red wall on the dashboard. Attached are the alerts export and the catalog's dependency list. What's the root cause, how many of the alerting services did it take down, and is anything else broken independently?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "dependencies.csv": "use-cases/files/006/dependencies.csv",
+    "alerts.csv": "use-cases/files/006/alerts.csv"
+  }
+}

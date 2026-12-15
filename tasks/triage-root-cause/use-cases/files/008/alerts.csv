@@ -1,0 +1,10 @@
+fired_at,service,alert,severity
+2026-11-24T12:02:40Z,auth-db,ConnectionsSaturated,critical
+2026-11-24T12:03:05Z,user-svc,HighErrorRate,critical
+2026-11-24T12:03:36Z,profile-web,HighErrorRate,critical
+2026-11-24T12:04:10Z,search-cache,EvictionsHigh,warning
+2026-11-24T12:04:22Z,api-gateway,HighErrorRate,critical
+2026-11-24T12:04:51Z,orders-api,HighLatency,warning
+2026-11-24T12:05:30Z,admin-portal,HealthCheckFailing,critical
+2026-11-24T12:05:55Z,search-api,HighLatency,warning
+2026-11-24T12:07:12Z,api-gateway,HighLatency,warning

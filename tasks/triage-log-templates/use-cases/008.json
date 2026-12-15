@@ -1,0 +1,7 @@
+{
+  "prompt": "We saw a bump in failed checkouts this morning. The shop backend log for that window is attached. Can you tell me which error grew the most between the first and second half of the log, and give me its count in each half?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "shop.log": "use-cases/files/008/shop.log"
+  }
+}

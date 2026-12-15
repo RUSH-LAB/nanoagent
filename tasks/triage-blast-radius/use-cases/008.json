@@ -1,0 +1,7 @@
+{
+  "prompt": "Our search graphs say the 3rd was terrible. I've attached the full day's access log. Which endpoint's server errors actually reached the most people, how many people was that, and how many people got any server error at all?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "access-2026-12-03.csv": "use-cases/files/008/traffic/traffic-328-20000.csv"
+  }
+}

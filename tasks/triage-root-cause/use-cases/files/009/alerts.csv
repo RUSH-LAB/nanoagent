@@ -1,0 +1,11 @@
+fired_at,service,alert,severity
+2026-11-24T12:00:31Z,web-frontend,SyntheticCheckFailing,critical
+2026-11-24T12:01:05Z,smtp-relay,QueueBacklog,warning
+2026-11-24T12:02:10Z,catalog-db,ReplicationLag,warning
+2026-11-24T12:02:44Z,catalog-svc,HighLatency,warning
+2026-11-24T12:03:15Z,api-gateway,HighLatency,warning
+2026-11-24T12:03:20Z,cart-svc,HighErrorRate,critical
+2026-11-24T12:03:58Z,recommendations,HighErrorRate,critical
+2026-11-24T12:04:30Z,search-indexer,IndexingStalled,warning
+2026-11-24T12:05:02Z,newsletter-worker,JobFailing,warning
+2026-11-24T12:06:45Z,catalog-db,HealthCheckFailing,critical

@@ -1,0 +1,7 @@
+{
+  "prompt": "Overnight shift handover: server errors were elevated from roughly 2am. The access log for 7pm to 3am UTC is attached. Which endpoint served the most 5xx responses, how many, and is it one of our high-traffic endpoints? On this team that means 15% of requests or more.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "access_log.csv": "use-cases/files/009/access_log.csv"
+  }
+}

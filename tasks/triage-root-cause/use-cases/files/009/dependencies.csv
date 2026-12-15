@@ -1,0 +1,13 @@
+service,depends_on
+api-gateway,cart-svc
+api-gateway,catalog-svc
+api-gateway,reviews-svc
+cart-svc,cart-redis
+cart-svc,catalog-svc
+catalog-svc,catalog-db
+catalog-svc,image-svc
+newsletter-worker,smtp-relay
+recommendations,catalog-svc
+reviews-svc,reviews-db
+search-indexer,catalog-db
+web-frontend,api-gateway
