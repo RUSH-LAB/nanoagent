@@ -4,6 +4,11 @@
     "category": "duplicate of another task",
     "reason": "Same job and rules as uk-dbt-flight-policy (cabin by flight duration, approval from the right role, spouse or personal travel refused, personal days priced on business dates, preferred or contract carrier) with another organization's names and numbers."
   },
+  "avl-tree-operations": {
+    "valid": false,
+    "category": "runs the agent's code",
+    "reason": "The real request is a student asking why their tree code builds a different tree than their partner's on a test file, and the answer is the fixed code, which only running it can check, and the verifier runs outside the sandbox, so it would run agent code on the host. Asking for the final tree of a long operations file instead is not a real request."
+  },
   "caltrans-flight-policy": {
     "valid": false,
     "category": "duplicate of another task",
