@@ -1,0 +1,7 @@
+{
+  "prompt": "Two of our map tile names stopped working for IPv4 clients after the move. With the attached zone, what does A return for street.tiles.example and then for terrain.tiles.example? I'd like the same pair checked for AAAA, in the same order, before we change anything.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "tiles.zone": "use-cases/files/010/tiles.zone"
+  }
+}

@@ -40,7 +40,8 @@ def check(run, expected_files: dict[str, str]) -> dict:
         return {"correct": False, "reason": f"manifest.csv is not UTF-8 text: {error}"}
     want = rows(expected_files["manifest.csv"])
     if not got or got[0] != HEADER:
-        return {"correct": False, "reason": f"manifest.csv's header is {got[0] if got else None}, not {HEADER}"}
+        header = ",".join(got[0]) if got else None
+        return {"correct": False, "reason": f"manifest.csv's header is {header!r}, not {','.join(HEADER)!r}"}
     for index, (got_row, want_row) in enumerate(zip(got[1:], want[1:]), start=1):
         if got_row != want_row:
             return {"correct": False, "reason": f"manifest.csv's row {index} is {','.join(got_row)!r}, not {','.join(want_row)!r}"}

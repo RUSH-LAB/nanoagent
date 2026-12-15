@@ -1,0 +1,7 @@
+{
+  "prompt": "Both depots call their label printer queue. Before I roll out the attached zone, could you tell dispatch where the A lookups for queue.east.freight.example and queue.west.freight.example land, in that order? Then check AAAA for overflow.east.freight.example and A for dispatch.freight.example.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "freight.zone": "use-cases/files/007/freight.zone"
+  }
+}

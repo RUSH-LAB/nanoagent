@@ -1,0 +1,7 @@
+{
+  "prompt": "Our night-shift camera started logging at midnight. The timing technician didn't note a green at Foundry Lane until 00:03:41, but the light had been cycling normally the whole time: 19 seconds green, 4 yellow and 24 red. Can you fill in the crossing results for the vans in the attached camera log?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "night_shift.csv": "use-cases/files/007/night_shift.csv"
+  }
+}

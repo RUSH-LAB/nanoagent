@@ -1,0 +1,15 @@
+$ORIGIN freight.example.
+$TTL 900
+@        IN SOA ns hostmaster ( 2026111902 3600 900 1209600 300 )
+         IN NS ns
+ns       IN A 192.0.2.53
+$ORIGIN east.freight.example.
+queue    IN CNAME spool
+spool    IN A 192.0.2.31
+overflow IN CNAME queue.west.freight.example.
+$ORIGIN west.freight.example.
+queue    IN CNAME spool
+spool    IN A 198.51.100.31
+         IN AAAA 2001:db8:31::b
+$ORIGIN freight.example.
+dispatch IN CNAME queue.east

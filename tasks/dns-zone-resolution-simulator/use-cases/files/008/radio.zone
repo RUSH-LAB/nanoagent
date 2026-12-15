@@ -1,0 +1,11 @@
+$ORIGIN radio.example.
+$TTL 300
+@       IN SOA ns hostmaster ( 2026120402 3600 900 1209600 300 )
+        IN NS ns
+ns      IN A 203.0.113.53
+FEED    IN CNAME LiVe
+live    IN CNAME Studio-B.Radio.Example.
+Studio-B IN AAAA 2001:db8:42::15
+         IN AAAA 2001:db8:42::e
+         IN A 203.0.113.42
+studio-a IN A 203.0.113.41

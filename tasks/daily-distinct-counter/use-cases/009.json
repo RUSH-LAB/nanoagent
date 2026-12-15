@@ -1,0 +1,5 @@
+{
+  "prompt": "Our 2024 field atlas report dropped leap day. Would you rebuild the daily user counts from February 28 through March 1 from this field tablet export? Both survey offices are in there.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {"atlas_sync.csv": "use-cases/files/009/atlas_sync.csv"}
+}

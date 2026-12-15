@@ -1,0 +1,12 @@
+$ORIGIN playhouse.example.
+$TTL 3600
+@       IN SOA ns hostmaster ( 2026120101 3600 900 1209600 300 )
+        IN NS ns
+        IN MX 10 mail
+        IN A 192.0.2.120
+        IN A 192.0.2.18
+ns      IN A 192.0.2.53
+mail    IN AAAA 2001:db8:20::25
+stage   IN AAAA 2001:db8:20::80
+www     IN CNAME @
+tickets IN CNAME www
