@@ -16,6 +16,7 @@ import shutil
 import sys
 import tempfile
 from dataclasses import dataclass
+from enum import Enum
 from math import log, sqrt
 from pathlib import Path
 from random import Random
@@ -34,6 +35,13 @@ import plugins  # noqa: E402
 DIGITS = "Zero One Two Three Four Five Six Seven Eight Nine".split()
 
 
+class NetID(Enum):
+    """The team's members, whose own tasks report.yaml's groups lists."""
+
+    am555 = "am555"
+    fs72 = "fs72"
+
+
 @dataclass
 class ReportConfig(Config):
     tasks: list[str] = MISSING
@@ -42,6 +50,8 @@ class ReportConfig(Config):
     # The harness comparison (sections 5-8): our variant and the harness it builds on, both among `harnesses`.
     base: str | None = None
     variant: str | None = None
+    # Each team member's tasks, for the comparison's numbers per member.
+    groups: dict[NetID, list[str]] | None = None
 
 
 def macro(*parts: str) -> str:
@@ -188,7 +198,7 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
 def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> None:
     """The share of runs right and the mean input tokens per run, by task, a bar per harness, on the first model."""
     model = config.models[0]
-    fig, (top, bottom) = plt.subplots(2, 1, figsize=(7, 5), sharex=True)
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(9, 5.5), sharex=True)
     width = 0.8 / len(config.harnesses)
     for i, harness in enumerate(config.harnesses):
         xs = [t + (i - (len(config.harnesses) - 1) / 2) * width for t in range(len(config.tasks))]
@@ -196,9 +206,12 @@ def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]
         top.bar(xs, [100 * x["right"] / x["runs"] for x in s], width, label=harness)
         bottom.bar(xs, [x["input"] for x in s], width)
     top.set_ylabel("Runs right (%)")
+    top.set_ylim(0, 122)  # room above the bars for the legend
+    top.set_yticks(range(0, 101, 20))
     bottom.set_ylabel("Input tokens per run")
-    bottom.set_xticks(range(len(config.tasks)), config.tasks, rotation=20, ha="right", fontsize=8)
-    top.legend(fontsize=8, ncol=len(config.harnesses))
+    bottom.set_yscale("log")  # input per run spans an order of magnitude across the tasks
+    bottom.set_xticks(range(len(config.tasks)), config.tasks, rotation=30, ha="right", fontsize=7)
+    top.legend(fontsize=8, ncol=len(config.harnesses), loc="upper center")
     top.set_title(model, fontsize=9)
     fig.tight_layout()
     fig.savefig(HERE / "main_plot.pdf")
@@ -249,38 +262,50 @@ def tool_kinds(result: dict) -> tuple[int, int]:
     return reads, scripts
 
 
+def pooled(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]], model: str, tasks: list[str]) -> dict:
+    """The variant against its base on one model over some tasks: each harness's runs, runs right, mean calls, input,
+    cost and seconds, the changes (calls in calls, input and cost in percent of the base's mean) with 95% bootstrap
+    intervals over the tasks' cases, and how the runs that were not right failed."""
+    base = stats([r for task in tasks for r in grouped[task, config.base, model]])
+    var = stats([r for task in tasks for r in grouped[task, config.variant, model]])
+    diffs = {"calls": [], "input": [], "cost": [], "right": []}
+    for task in tasks:
+        for case in plugins.use_cases(task):
+            b = [r for r in grouped[task, config.base, model] if r["run"]["case"] == case.id]
+            v = [r for r in grouped[task, config.variant, model] if r["run"]["case"] == case.id]
+            sb, sv = stats(b), stats(v)
+            diffs["calls"].append((sb["calls"], sv["calls"]))
+            diffs["input"].append((sb["input"], sv["input"]))
+            diffs["cost"].append((sb["cost"] / sb["runs"], sv["cost"] / sv["runs"]))
+            diffs["right"].append((100 * sb["right"] / sb["runs"], 100 * sv["right"] / sv["runs"]))
+    values = {"BaseRuns": base["runs"], "BaseRight": base["right"], "VariantRuns": var["runs"], "VariantRight": var["right"],
+              "BaseCalls": f"{base['calls']:.1f}", "VariantCalls": f"{var['calls']:.1f}",
+              "BaseInput": f"{base['input']:,.0f}", "VariantInput": f"{var['input']:,.0f}",
+              "BaseCostPerRun": f"{1000 * base['cost'] / base['runs']:.2f}", "VariantCostPerRun": f"{1000 * var['cost'] / var['runs']:.2f}",
+              "BaseSeconds": f"{base['seconds']:.1f}", "VariantSeconds": f"{var['seconds']:.1f}",
+              "CallsChange": f"{var['calls'] - base['calls']:+.1f}", "InputChange": f"{100 * (var['input'] - base['input']) / base['input']:+.0f}",
+              "CostChange": f"{100 * (var['cost'] / var['runs'] - base['cost'] / base['runs']) / (base['cost'] / base['runs']):+.0f}",
+              "RightChange": f"{100 * (var['right'] / var['runs'] - base['right'] / base['runs']):+.1f}", "Cases": len(diffs["calls"])}
+    for who, harness in (("Base", config.base), ("Variant", config.variant)):
+        kinds = outcomes([r for task in tasks for r in grouped[task, harness, model]])
+        values |= {f"{who}{key}": value for key, value in kinds.items() if key != "Right"}
+    for key, fmt, change in (("calls", "{:+.1f}", difference), ("input", "{:+.0f}", percent), ("cost", "{:+.0f}", percent),
+                             ("right", "{:+.1f}", difference)):
+        low, high = interval(diffs[key], change)
+        values[f"{key.capitalize()}Low"], values[f"{key.capitalize()}High"] = fmt.format(low), fmt.format(high)
+    return values
+
+
 def compare(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> tuple[str, str]:
     """The variant against its base, per model over all tasks (macros such as \\CmpQwenThreeSevenFlashInputChange, a
-    percent change of the mean, with a 95% bootstrap interval over cases) and per task (compare.tex, one table per model)."""
+    percent change of the mean, with a 95% bootstrap interval over cases), over each member's tasks (the same keys after
+    the member's NetID, as in \\CmpQwenThreeSevenFlashFsSevenTwoInputChange) and per task (compare.tex, one table per model)."""
     lines, parts = [], []
     for model in config.models:
         name = "Cmp" + macro(short(model))
-        base = stats([r for task in config.tasks for r in grouped[task, config.base, model]])
-        var = stats([r for task in config.tasks for r in grouped[task, config.variant, model]])
-        diffs = {"calls": [], "input": [], "cost": []}
-        for task in config.tasks:
-            for case in plugins.use_cases(task):
-                b = [r for r in grouped[task, config.base, model] if r["run"]["case"] == case.id]
-                v = [r for r in grouped[task, config.variant, model] if r["run"]["case"] == case.id]
-                sb, sv = stats(b), stats(v)
-                diffs["calls"].append((sb["calls"], sv["calls"]))
-                diffs["input"].append((sb["input"], sv["input"]))
-                diffs["cost"].append((sb["cost"] / sb["runs"], sv["cost"] / sv["runs"]))
-        values = {"BaseRuns": base["runs"], "BaseRight": base["right"], "VariantRuns": var["runs"], "VariantRight": var["right"],
-                  "BaseCalls": f"{base['calls']:.1f}", "VariantCalls": f"{var['calls']:.1f}",
-                  "BaseInput": f"{base['input']:,.0f}", "VariantInput": f"{var['input']:,.0f}",
-                  "BaseCostPerRun": f"{1000 * base['cost'] / base['runs']:.2f}", "VariantCostPerRun": f"{1000 * var['cost'] / var['runs']:.2f}",
-                  "BaseSeconds": f"{base['seconds']:.1f}", "VariantSeconds": f"{var['seconds']:.1f}",
-                  "CallsChange": f"{var['calls'] - base['calls']:+.1f}", "InputChange": f"{100 * (var['input'] - base['input']) / base['input']:+.0f}",
-                  "CostChange": f"{100 * (var['cost'] / var['runs'] - base['cost'] / base['runs']) / (base['cost'] / base['runs']):+.0f}",
-                  "Cases": len(diffs["calls"])}
-        for who, harness in (("Base", config.base), ("Variant", config.variant)):
-            kinds = outcomes([r for task in config.tasks for r in grouped[task, harness, model]])
-            values |= {f"{who}{key}": value for key, value in kinds.items() if key != "Right"}
-        for key, fmt, change in (("calls", "{:+.1f}", difference), ("input", "{:+.0f}", percent), ("cost", "{:+.0f}", percent)):
-            low, high = interval(diffs[key], change)
-            values[f"{key.capitalize()}Low"], values[f"{key.capitalize()}High"] = fmt.format(low), fmt.format(high)
-        lines += [f"\\newcommand{{\\{name}{key}}}{{{value}}}" for key, value in values.items()]
+        lines += [f"\\newcommand{{\\{name}{key}}}{{{value}}}" for key, value in pooled(config, grouped, model, config.tasks).items()]
+        for netid, tasks in (config.groups or {}).items():
+            lines += [f"\\newcommand{{\\{name}{macro(netid.value)}{key}}}{{{value}}}" for key, value in pooled(config, grouped, model, tasks).items()]
         rows = []
         for task in config.tasks:
             b, v = stats(grouped[task, config.base, model]), stats(grouped[task, config.variant, model])
@@ -288,7 +313,7 @@ def compare(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
                         "BaseCalls": f"{b['calls']:.1f}", "VariantCalls": f"{v['calls']:.1f}",
                         "InputChange": f"{100 * (v['input'] - b['input']) / b['input']:+.0f}"}
             for who, made in (("Base", grouped[task, config.base, model]), ("Variant", grouped[task, config.variant, model])):
-                per_task[f"{who}NoBlock"] = outcomes(made)["NoBlock"]
+                per_task[f"{who}NoBlock"], per_task[f"{who}Errors"] = outcomes(made)["NoBlock"], outcomes(made)["Errors"]
                 per_task[f"{who}MaxCalls"] = max(r["efficiency"]["model_calls"] for r in made)
                 per_task[f"{who}MaxInput"] = f"{max(r['efficiency']['tokens']['input'] for r in made):,}"
                 kinds = [tool_kinds(r) for r in made]
@@ -309,25 +334,32 @@ CONFIDENCE = 0.95
 SHINGLE = 8
 
 
+def scopes(config: ReportConfig) -> list[tuple[str, list[str]]]:
+    """The task sets a number is reported over: all tasks (no suffix), then each member's (the NetID's macro name)."""
+    return [("", config.tasks), *((macro(netid.value), tasks) for netid, tasks in (config.groups or {}).items())]
+
+
 def bounds(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
-    """Hoeffding's and Chernoff's bounds on the share of runs right, per model (macros such as \\BoundQwenThreeSevenFlashDiff,
-    in points): how far one harness's share can be from its mean over these cases (Single), how far the base-to-variant
-    difference can be (Diff, the two-sample bound sqrt(ln(2/delta)(1/n + 1/m)/2)), the runs per harness that would make Diff
-    as narrow as the difference observed (Needed), and, for a harness with no failure in n runs, the failure rate above
-    which that would happen less than 1 - CONFIDENCE of the time: ln(1/delta)/n by Chernoff, since (1-p)^n <= e^(-pn)
-    (ZeroFail), against Hoeffding's one-sided sqrt(ln(1/delta)/(2n)) (OneSided)."""
+    """Hoeffding's and Chernoff's bounds on the share of runs right, per model over all tasks and over each member's
+    (macros such as \\BoundQwenThreeSevenFlashDiff and \\BoundQwenThreeSevenFlashFsSevenTwoDiff, in points): how far one
+    harness's share can be from its mean over these cases (Single), how far the base-to-variant difference can be (Diff,
+    the two-sample bound sqrt(ln(2/delta)(1/n + 1/m)/2)), the runs per harness that would make Diff as narrow as the
+    difference observed (Needed), and, for a harness with no failure in n runs, the failure rate above which that would
+    happen less than 1 - CONFIDENCE of the time: ln(1/delta)/n by Chernoff, since (1-p)^n <= e^(-pn) (ZeroFail), against
+    Hoeffding's one-sided sqrt(ln(1/delta)/(2n)) (OneSided)."""
     delta = 1 - CONFIDENCE
     lines = []
     for model in config.models:
-        base = [r for task in config.tasks for r in grouped[task, config.base, model]]
-        var = [r for task in config.tasks for r in grouped[task, config.variant, model]]
-        n, m = len(base), len(var)
-        observed = sum(map(right, var)) / m - sum(map(right, base)) / n
-        values = {"Confidence": f"{100 * CONFIDENCE:.0f}", "Single": f"{100 * sqrt(log(2 / delta) / (2 * n)):.0f}",
-                  "Diff": f"{100 * sqrt(log(2 / delta) * (1 / n + 1 / m) / 2):.0f}", "Observed": f"{100 * observed:+.1f}",
-                  "Needed": f"{round(log(2 / delta) / observed ** 2, -2):,.0f}" if observed else "--",
-                  "OneSided": f"{100 * sqrt(log(1 / delta) / (2 * n)):.0f}", "ZeroFail": f"{100 * log(1 / delta) / n:.1f}"}
-        lines += [f"\\newcommand{{\\Bound{macro(short(model))}{key}}}{{{value}}}" for key, value in values.items()]
+        for suffix, tasks in scopes(config):
+            base = [r for task in tasks for r in grouped[task, config.base, model]]
+            var = [r for task in tasks for r in grouped[task, config.variant, model]]
+            n, m = len(base), len(var)
+            observed = sum(map(right, var)) / m - sum(map(right, base)) / n
+            values = {"Confidence": f"{100 * CONFIDENCE:.0f}", "Single": f"{100 * sqrt(log(2 / delta) / (2 * n)):.0f}",
+                      "Diff": f"{100 * sqrt(log(2 / delta) * (1 / n + 1 / m) / 2):.0f}", "Observed": f"{100 * observed:+.1f}",
+                      "Needed": f"{round(log(2 / delta) / observed ** 2, -2):,.0f}" if observed else "--",
+                      "OneSided": f"{100 * sqrt(log(1 / delta) / (2 * n)):.0f}", "ZeroFail": f"{100 * log(1 / delta) / n:.1f}"}
+            lines += [f"\\newcommand{{\\Bound{macro(short(model))}{suffix}{key}}}{{{value}}}" for key, value in values.items()]
     return "\n".join(lines) + "\n"
 
 
@@ -340,52 +372,64 @@ def jaccard(a: set[str], b: set[str]) -> float:
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
+def request_mix(r: dict) -> dict:
+    """One Claude Code run's request characters by source, the tools it called and defined, its ToolSearch calls, and
+    the characters of its last request's prompt and tool-result blocks, all and nearly repeated (see input_mix)."""
+    mix = {"chars": {"Tools": 0, "Prompt": 0, "Turns": 0, "Results": 0}, "called": set(), "searches": 0, "definitions": {},
+           "repeated": 0, "blocks": 0}
+    for entry in json.loads((r["folder"] / "transcript.json").read_text(encoding="utf-8"))["entries"]:
+        if entry["type"] == "assistant_tool_call":
+            mix["called"].add(entry["content"].get("name"))
+            mix["searches"] += entry["content"].get("name") == "ToolSearch"
+    requests = sorted((r["folder"] / "raw" / "model").glob("[0-9]*.request.json"))
+    for path in requests:
+        request = json.loads(path.read_text(encoding="utf-8"))
+        mix["definitions"] |= {tool["name"]: len(json.dumps(tool)) for tool in request.get("tools") or []}
+        mix["chars"]["Tools"] += len(json.dumps(request.get("tools") or []))
+        mix["chars"]["Prompt"] += len(json.dumps(request.get("system") or ""))
+        for message in request["messages"]:
+            for block in message["content"] if isinstance(message["content"], list) else [{"type": "text", "text": message["content"]}]:
+                kind = "Results" if block["type"] == "tool_result" else "Turns" if message["role"] == "assistant" else "Prompt"
+                mix["chars"][kind] += len(json.dumps(block, ensure_ascii=False))
+    seen = []
+    for message in json.loads(requests[-1].read_text(encoding="utf-8"))["messages"]:
+        for block in message["content"] if isinstance(message["content"], list) else [{"type": "text", "text": message["content"]}]:
+            if message["role"] != "user":
+                continue
+            text = json.dumps(block.get("content"), ensure_ascii=False) if block["type"] == "tool_result" else block.get("text", "")
+            marks = shingles(text)
+            mix["blocks"] += len(text)
+            mix["repeated"] += len(text) * any(jaccard(marks, earlier) >= 0.8 for earlier in seen)
+            seen.append(marks)
+    return mix
+
+
 def input_mix(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
-    """Where the base harness's input comes from, per model (macros such as \\MixQwenThreeSevenFlashTools, in percent of
-    the characters of all its runs' model requests): tool definitions (Tools), the prompt (the system prompt, the user's
-    prompt, the skill and the harness's reminders: Prompt), the model's own earlier turns (Turns) and tool results
-    (Results). Also the share of tool-definition characters that belong to tools no run on the model called (Unused,
-    named in UnusedNames), the ToolSearch calls per run (Searches), and the share of the prompt and tool-result characters
-    in each run's last request that nearly repeat an earlier block of it (Repeated: Jaccard similarity of 8-word shingles
-    of at least 0.8, the similarity MinHash estimates; with a few blocks per request it is computed exactly). Reads the
-    requests as Claude Code sends them (Anthropic's format)."""
+    """Where the base harness's input comes from, per model over all tasks and over each member's (macros such as
+    \\MixQwenThreeSevenFlashTools and \\MixQwenThreeSevenFlashFsSevenTwoTools, in percent of the characters of all its runs'
+    model requests): tool definitions (Tools), the prompt (the system prompt, the user's prompt, the skill and the
+    harness's reminders: Prompt), the model's own earlier turns (Turns) and tool results (Results). Also the share of
+    tool-definition characters that belong to tools no run called (Unused, named in UnusedNames), the ToolSearch calls
+    per run (Searches), and the share of the prompt and tool-result characters in each run's last request that nearly
+    repeat an earlier block of it (Repeated: Jaccard similarity of 8-word shingles of at least 0.8, the similarity
+    MinHash estimates; with a few blocks per request it is computed exactly). Reads the requests as Claude Code sends
+    them (Anthropic's format)."""
     lines = []
     for model in config.models:
-        made = [r for task in config.tasks for r in grouped[task, config.base, model]]
-        chars = {"Tools": 0, "Prompt": 0, "Turns": 0, "Results": 0}
-        called, searches, repeated, blocks, definitions = set(), 0, 0, 0, {}
-        for r in made:
-            for entry in json.loads((r["folder"] / "transcript.json").read_text(encoding="utf-8"))["entries"]:
-                if entry["type"] == "assistant_tool_call":
-                    called.add(entry["content"].get("name"))
-                    searches += entry["content"].get("name") == "ToolSearch"
-            requests = sorted((r["folder"] / "raw" / "model").glob("*.request.json"))
-            for path in requests:
-                request = json.loads(path.read_text(encoding="utf-8"))
-                definitions |= {tool["name"]: len(json.dumps(tool)) for tool in request.get("tools") or []}
-                chars["Tools"] += len(json.dumps(request.get("tools") or []))
-                chars["Prompt"] += len(json.dumps(request.get("system") or ""))
-                for message in request["messages"]:
-                    for block in message["content"] if isinstance(message["content"], list) else [{"type": "text", "text": message["content"]}]:
-                        size = len(json.dumps(block, ensure_ascii=False))
-                        kind = "Results" if block["type"] == "tool_result" else "Turns" if message["role"] == "assistant" else "Prompt"
-                        chars[kind] += size
-            seen = []
-            for message in json.loads(requests[-1].read_text(encoding="utf-8"))["messages"]:
-                for block in message["content"] if isinstance(message["content"], list) else [{"type": "text", "text": message["content"]}]:
-                    if message["role"] != "user":
-                        continue
-                    text = json.dumps(block.get("content"), ensure_ascii=False) if block["type"] == "tool_result" else block.get("text", "")
-                    marks = shingles(text)
-                    blocks += len(text)
-                    repeated += len(text) * any(jaccard(marks, earlier) >= 0.8 for earlier in seen)
-                    seen.append(marks)
-        total, unused = sum(chars.values()), sorted(set(definitions) - called)
-        values = {key: f"{100 * value / total:.0f}" for key, value in chars.items()}
-        values |= {"Unused": f"{100 * sum(definitions[name] for name in unused) / sum(definitions.values()):.0f}",
-                   "UnusedNames": ", ".join(f"\\texttt{{{name}}}" for name in unused), "Searches": f"{searches / len(made):.2f}",
-                   "Repeated": f"{100 * repeated / blocks:.1f}", "Runs": len(made), "CharsPerRun": f"{total / len(made) / 1000:.0f}"}
-        lines += [f"\\newcommand{{\\Mix{macro(short(model))}{key}}}{{{value}}}" for key, value in values.items()]
+        mixes = {task: [request_mix(r) for r in grouped[task, config.base, model]] for task in config.tasks}
+        for suffix, tasks in scopes(config):
+            made = [mix for task in tasks for mix in mixes[task]]
+            chars = {key: sum(mix["chars"][key] for mix in made) for key in made[0]["chars"]}
+            called = set().union(*(mix["called"] for mix in made))
+            definitions = {name: size for mix in made for name, size in mix["definitions"].items()}
+            total, unused = sum(chars.values()), sorted(set(definitions) - called)
+            values = {key: f"{100 * value / total:.0f}" for key, value in chars.items()}
+            values |= {"Unused": f"{100 * sum(definitions[name] for name in unused) / sum(definitions.values()):.0f}",
+                       "UnusedNames": ", ".join(f"\\texttt{{{name}}}" for name in unused),
+                       "Searches": f"{sum(mix['searches'] for mix in made) / len(made):.2f}",
+                       "Repeated": f"{100 * sum(mix['repeated'] for mix in made) / sum(mix['blocks'] for mix in made):.1f}",
+                       "Runs": len(made), "CharsPerRun": f"{total / len(made) / 1000:.0f}"}
+            lines += [f"\\newcommand{{\\Mix{macro(short(model))}{suffix}{key}}}{{{value}}}" for key, value in values.items()]
     return "\n".join(lines) + "\n"
 
 
@@ -425,7 +469,7 @@ def rescued(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
             verifiers = ROOT / "tasks" / r["run"]["task"] / "verifiers"
             with tempfile.TemporaryDirectory() as scratch:
                 copy = Path(scratch) / "run"
-                shutil.copytree(r["folder"], copy, ignore=shutil.ignore_patterns("raw"))
+                shutil.copytree(r["folder"], copy, symlinks=True, ignore=shutil.ignore_patterns("raw"))
                 (copy / "transcript.json").write_text(json.dumps(transcript), encoding="utf-8")
                 for name, module in list(sys.modules.items()):  # each task's verifiers have their own helper modules
                     if str(getattr(module, "__file__", "") or "").startswith(str(ROOT / "tasks")):

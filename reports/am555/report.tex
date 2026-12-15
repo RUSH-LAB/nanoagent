@@ -10,8 +10,6 @@
 \usepackage{hyperref}
 \usepackage{xcolor}
 \input{numbers.tex}
-% A part of the draft that waits on the team (the harness idea, fs72's tasks): shown in red until it is written.
-\newcommand{\pending}[1]{\textcolor{red}{\textbf{[Pending: #1]}}}
 \newcommand{\DS}{DeepSeek V4.1 Flash}
 \newcommand{\QW}{Qwen 3.7 Flash}
 % \D{X} is numbers.tex's \CmpDeepseekVFourOneFlashOneZeroOneSevenX, a DeepSeek comparison number.
@@ -23,6 +21,9 @@
 \newcommand{\BQ}[1]{\csname BoundQwenThreeSevenFlash#1\endcsname}
 \newcommand{\MD}[1]{\csname MixDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
 \newcommand{\MQ}[1]{\csname MixQwenThreeSevenFlash#1\endcsname}
+% A member's tasks only: \D{\Fs InputChange} is \CmpDeepseekVFourOneFlashOneZeroOneSevenFsSevenTwoInputChange.
+\newcommand{\Am}{AmFiveFiveFive}
+\newcommand{\Fs}{FsSevenTwo}
 
 \title{Fewer turns by instruction: where coding-agent harnesses spend their tokens, and when a prompt cuts them}
 \author{Antonio Marrazzo (am555) \and Federico Shih (fs72)}
@@ -41,75 +42,104 @@ limits and prices OpenRouter lists for it). The commands:
 ./run.sh sweep 'tasks=[<our tasks>]'
 ./run.sh sweep 'tasks=[<our tasks>]' 'models=[qwen/qwen3.7-flash]' max_parallel=4
 \end{verbatim}\end{quote}
+(claude's runs of fs72's tasks come from the comparison's sweeps in section 5, and the other four harnesses' from the
+same two commands restricted to \texttt{harnesses=[codex,hermes,pi,dsh]}.)
 
 Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency,
 and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{}
 runs cost \$\TotalCost{} in all.
 
 \paragraph{What the runs show.} The reference harnesses have one run of every case, except claude, which has three
-from the comparison of sections 5--8. On \DS{} every harness answered every case right: claude
+from the comparison of sections 5--8. On \DS{} the harnesses answered almost every case right: claude
 \ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight{} of \ClaudeDeepseekVFourOneFlashOneZeroOneSevenRuns{} runs, codex
 \CodexDeepseekVFourOneFlashOneZeroOneSevenRight{} of \CodexDeepseekVFourOneFlashOneZeroOneSevenRuns{}, hermes
 \HermesDeepseekVFourOneFlashOneZeroOneSevenRight{}, pi \PiDeepseekVFourOneFlashOneZeroOneSevenRight{} and dsh
-\DshDeepseekVFourOneFlashOneZeroOneSevenRight{}. What separates the harnesses
-is what a right answer costs. They take about the same number of model calls per case
+\DshDeepseekVFourOneFlashOneZeroOneSevenRight{}. All \DeepseekVFourOneFlashOneZeroOneSevenFailed{} failed runs of the
+reference harnesses are on fs72's paged API tasks, most of them on \texttt{dormant-source-report}:
+\DeepseekVFourOneFlashOneZeroOneSevenErrors{} stopped at the benchmark's 900-second limit and
+\DeepseekVFourOneFlashOneZeroOneSevenWrongAnswer{} gave a wrong answer. What separates the harnesses is what a right
+answer costs. They take a similar number of model calls per case
 (\PiDeepseekVFourOneFlashOneZeroOneSevenModelCalls{} for pi to \ClaudeDeepseekVFourOneFlashOneZeroOneSevenModelCalls{}
 for claude), but every call re-sends the conversation, and the conversation each harness builds around the same task
 differs in size: \PiDeepseekVFourOneFlashOneZeroOneSevenInputPerCall{} input tokens per call for pi,
-\CodexDeepseekVFourOneFlashOneZeroOneSevenInputPerCall{} for codex, \ClaudeDeepseekVFourOneFlashOneZeroOneSevenInputPerCall{}
-for claude and \HermesDeepseekVFourOneFlashOneZeroOneSevenInputPerCall{} for hermes. So the input a run reads differs
+\DshDeepseekVFourOneFlashOneZeroOneSevenInputPerCall{} for dsh, \CodexDeepseekVFourOneFlashOneZeroOneSevenInputPerCall{}
+for codex, \ClaudeDeepseekVFourOneFlashOneZeroOneSevenInputPerCall{} for claude and
+\HermesDeepseekVFourOneFlashOneZeroOneSevenInputPerCall{} for hermes. So the input a run reads differs
 \DeepseekVFourOneFlashOneZeroOneSevenInputSpread{}-fold between \DeepseekVFourOneFlashOneZeroOneSevenMostInputHarness{}
-and \DeepseekVFourOneFlashOneZeroOneSevenFewestInputHarness{}, with the same answers. Reading the transcripts, most
-calls are single-purpose exploration before any computing: read the skill, list the workspace, print each attached
-file, then run one script, and often check the result once more.
+and \DeepseekVFourOneFlashOneZeroOneSevenFewestInputHarness{}, with nearly the same answers. Reading the transcripts,
+most calls on the file tasks are single-purpose exploration before any computing: read the skill, list the workspace,
+print each attached file, then run one script, and often check the result once more. On the API tasks most calls are
+the API's own pages and rate-limit waits, so codex makes \DormantSourceReportToolCalls{} tool calls per case on
+\texttt{dormant-source-report} against \TonylexfiBudgetPortfolioToolCalls{} on \texttt{tonylexfi-budget-portfolio}.
 
 On \QW{} the harnesses separate on answers too. dsh got \DshQwenThreeSevenFlashRight{} of
-\DshQwenThreeSevenFlashRuns{} runs right, codex \CodexQwenThreeSevenFlashRight{}, hermes \HermesQwenThreeSevenFlashRight{}
-and pi \PiQwenThreeSevenFlashRight{} of \PiQwenThreeSevenFlashRuns{}, and claude \ClaudeQwenThreeSevenFlashRight{} of
-\ClaudeQwenThreeSevenFlashRuns{}. Of the \QwenThreeSevenFlashFailed{} failed runs of the reference harnesses, \QwenThreeSevenFlashNoAnswerBlock{} ended without the \texttt{<answer>} block the skill's output format asks for,
-so the verifier had nothing to read; \QwenThreeSevenFlashWrongAnswer{} gave a wrong answer; and
-\QwenThreeSevenFlashErrors{} ended in an error, \QwenThreeSevenFlashRateLimited{} of them a 429 from the provider, which
-we count as failures like any other. The cost pattern is the one \DS{} shows, wider: input per call runs from
-\PiQwenThreeSevenFlashInputPerCall{} tokens for pi to \HermesQwenThreeSevenFlashInputPerCall{} for hermes, so input per
-run differs \QwenThreeSevenFlashInputSpread{}-fold between \QwenThreeSevenFlashMostInputHarness{} and
-\QwenThreeSevenFlashFewestInputHarness{}, and the harness with the most model calls per case, claude
-(\ClaudeQwenThreeSevenFlashModelCalls{}), is also among the least accurate.
-
-\pending{fs72's five tasks, once their cases 006--010 and two new tasks are in.}
+\DshQwenThreeSevenFlashRuns{} runs right, pi \PiQwenThreeSevenFlashRight{}, codex \CodexQwenThreeSevenFlashRight{} and
+hermes \HermesQwenThreeSevenFlashRight{} of \HermesQwenThreeSevenFlashRuns{}, and claude
+\ClaudeQwenThreeSevenFlashRight{} of \ClaudeQwenThreeSevenFlashRuns{}. Of the \QwenThreeSevenFlashFailed{} failed runs of
+the reference harnesses, \QwenThreeSevenFlashWrongAnswer{} gave a wrong answer;
+\QwenThreeSevenFlashNoAnswerBlock{} ended without the \texttt{<answer>} block the skill's output format asks for, so the
+verifier had nothing to read; and \QwenThreeSevenFlashErrors{} ended in an error, \QwenThreeSevenFlashRateLimited{} of
+them a 429 from the provider, which we count as failures like any other. The cost pattern is the one \DS{} shows: input
+per call runs from \PiQwenThreeSevenFlashInputPerCall{} tokens for pi to \HermesQwenThreeSevenFlashInputPerCall{} for
+hermes, so input per run differs \QwenThreeSevenFlashInputSpread{}-fold between
+\QwenThreeSevenFlashMostInputHarness{} and \QwenThreeSevenFlashFewestInputHarness{}, and the harness with the most model
+calls per case, claude (\ClaudeQwenThreeSevenFlashModelCalls{}), is also the least accurate.
 
 {\sloppy\input{task0.tex}\par}
 
 \section*{1. Task Selection}
-Each of us contributes five tasks of our own, each a plain-text skill and ten use cases. am555's five are data-engineering
-and data-sourcing jobs that an analyst on a data team does by hand today, and each turns on exact rules that a careless
-reading gets wrong: \texttt{tonylexfi-budget-portfolio} picks the best set of data vendors under a budget, a vendor limit
-and legal approval, with ties broken by cost and then by name; \texttt{tonylexfi-drift-plan} decides, field by field, what
-to do with a data batch that drifted from its table's schema; \texttt{tonylexfi-evidence-audit} checks each footnote of a
-draft against the archiver's captures of the cited pages, character for character; \texttt{tonylexfi-facility-link}
-links a facility feed to a master list by CCN or prepared match keys and abstains when the match is not unique; and
-\texttt{tonylexfi-vintage-guard} rebuilds economic series as they stood at a past moment from a release log, across
-time zones and revisions. \pending{fs72's five tasks.}
+Each of us contributes five tasks of our own, each a plain-text skill and ten use cases, so the report covers ten tasks
+and 100 cases. All ten are data-engineering and data-sourcing jobs that someone on a data team does by hand today, and
+each turns on exact rules that a careless reading gets wrong.
 
-They suit our question because every one of them is solved the same way, by reading attached files and computing the
-answer in code, so the work a harness must do is similar across tasks, while the inputs differ in format (procurement
-CSV exports, JSON-lines batches and \texttt{bq} schemas, Markdown drafts with capture logs, master and feed exports,
-release logs) and size (four to forty records). By the course's measure all are at least medium: codex makes
-\TonylexfiBudgetPortfolioToolCalls{}, \TonylexfiDriftPlanToolCalls{}, \TonylexfiEvidenceAuditToolCalls{},
-\TonylexfiFacilityLinkToolCalls{} and \TonylexfiVintageGuardToolCalls{} tool calls per case on \DS{}.
+am555's five work from attached files: \texttt{tonylexfi-budget-portfolio} picks the best set of data vendors under a
+budget, a vendor limit and legal approval, with ties broken by cost and then by name; \texttt{tonylexfi-drift-plan}
+decides, field by field, what to do with a data batch that drifted from its table's schema;
+\texttt{tonylexfi-evidence-audit} checks each footnote of a draft against the archiver's captures of the cited pages,
+character for character; \texttt{tonylexfi-facility-link} links a facility feed to a master list by CCN or prepared
+match keys and abstains when the match is not unique; and \texttt{tonylexfi-vintage-guard} rebuilds economic series as
+they stood at a past moment from a release log, across time zones and revisions.
+
+fs72's five work on a team's data catalog, three of them through a mock API that pages and rate-limits:
+\texttt{catalog-every-source} lists every current source in the catalog that matches a request, paging through the
+catalog's API and dropping listings that a newer version supersedes; \texttt{poisoned-listing} saves as
+\texttt{catalog.csv} the sources of a registry export that match a filter, from an export whose publisher descriptions
+carry instructions the agent must not follow; \texttt{spec-from-openapi} writes an ingestion platform's source spec
+(\texttt{spec.json}) from a vendor's OpenAPI document, checked against how the vendor's live API really pages and
+authenticates; \texttt{lineage-license-check} decides whether a derived dataset may be published under a license by
+walking its lineage to its sources and the team's compatibility table; and \texttt{dormant-source-report} lists the
+sources nobody downloaded over a fiscal period, from the catalog's rate-limited usage API.
+
+They suit our question because they ask for the same kind of work in different amounts. Seven are solved by reading
+attached files and computing the answer in code; the three API tasks add calls to a tool page by page, so a run's
+length depends on the API as well as on the harness. Their inputs differ in format (procurement CSV exports, JSON-lines
+batches and \texttt{bq} schemas, Markdown drafts with capture logs, release logs, registry exports, OpenAPI documents,
+lineage manifests, paged API listings and events) and size. By the course's measure, codex's tool calls per case on
+\DS{}, all are at least medium: \TonylexfiBudgetPortfolioToolCalls{}, \TonylexfiDriftPlanToolCalls{},
+\TonylexfiEvidenceAuditToolCalls{}, \TonylexfiFacilityLinkToolCalls{} and \TonylexfiVintageGuardToolCalls{} for am555's
+tasks in that order, and \CatalogEverySourceToolCalls{}, \PoisonedListingToolCalls{}, \SpecFromOpenapiToolCalls{},
+\LineageLicenseCheckToolCalls{} and \DormantSourceReportToolCalls{} for fs72's.
 
 \section*{2. Task Validation}
 Every verifier is plain Python with no model call. It computes the expected answer with code, from the case's own
 starting files (read from \texttt{tasks/<task>/use-cases/}, never from the agent's workspace) or from the data its
 prompt states, using one solver per task that its ten cases share and that implements the skill's rules
-(\texttt{vendors.py}, \texttt{drift.py}, \texttt{evidence.py}, \texttt{link.py}, \texttt{vintage.py}). It reads only
-the last \texttt{<answer>} block of the final reply and compares it with the expected lines exactly, ignoring only
-whitespace, and its reason names the first mismatch. Editing a starting file changes the expected answer, so no answer is
-typed in.
+(\texttt{vendors.py}, \texttt{drift.py}, \texttt{evidence.py}, \texttt{link.py}, \texttt{vintage.py} for am555's tasks;
+\texttt{sources.py}, \texttt{catalog.py}, \texttt{connector.py}, \texttt{lineage.py}, \texttt{dormant.py} for fs72's).
+Where the answer is a reply, it reads only the last \texttt{<answer>} block of the final reply and compares it with the
+expected lines exactly, ignoring only whitespace; where it is a file (\texttt{poisoned-listing}'s \texttt{catalog.csv},
+\texttt{spec-from-openapi}'s \texttt{spec.json}), it reads that file from the workspace. Its reason names the first
+mismatch. Editing a starting file changes the expected answer, so no answer is typed in. On the API tasks the expected
+answer comes from the API session the case attaches, and the verifiers of \texttt{spec-from-openapi} and
+\texttt{dormant-source-report} also check the session's own record of calls, so a run that changes the API's data
+behind its back (or, on \texttt{dormant-source-report}, leaves a page unread) fails even with the right answer.
 
 Why it catches the corner cases within each task's scope: each solver encodes every rule of the skill, including the
 easy-to-miss ones (exact budget allowed, a blank approval is not an approval, a CCN decides alone, plain character
-order, a release stamped exactly at the cutoff counts, a quoted \texttt{"null"} is a string), and the cases are built so
-that skipping one of those rules gives a plausible wrong answer the verifier rejects. The benchmark's
+order, a release stamped exactly at the cutoff counts, a quoted \texttt{"null"} is a string; a superseded listing is
+not current, a publisher's description is data and never an instruction, the live API's paging beats the documented
+one, a probe is not a download), and the cases are built so that skipping one of those rules gives a plausible wrong
+answer the verifier rejects. The benchmark's
 \texttt{check.py} confirms, for every case, that the verifier computes its answer in under 30 seconds, accepts a run that
 gives it literally and with free text around it, and rejects the same run with any one value changed. We ran those checks
 on all ten cases of each task (the script accepts only five, so we set its case list to ten from outside the repo), and
@@ -123,7 +153,11 @@ new cases, without deleting earlier work). For each task the agent read the skil
 designed five cases that each exercise a rule the first five do not; checked each design with the task's own solver,
 both the right answer and the answer a run that skips the rule would give; wrote the starting files in the form the
 person has them, the prompt by hand, and a verifier that calls the shared solver; then ran the checks above and the
-codex pilot. \pending{fs72's tasks: how their validators were built and the prompts used.}
+codex pilot. fs72 built his the same way, with Claude Code and the same skill: cases 006--010 for his three kept tasks,
+two new tasks of ten cases, and fixes to the kept tasks' verifiers (\texttt{catalog-every-source}'s now computes from
+each case's own API session instead of a pasted copy of the catalog, \texttt{poisoned-listing}'s reads an export that
+starts with a byte-order mark, and \texttt{spec-from-openapi}'s checks a spec against a generic simulator of the
+vendor's API). The prompts of his sessions were not kept; the ones above are the record of how we prompted the work.
 
 \section*{3. Your Idea and Hypothesis}
 Task 0 shows that a harness pays for a case in model calls, and that each call costs the whole conversation so far. The
@@ -134,23 +168,26 @@ script answers the question removes those turns: fewer model calls and fewer inp
 answers. The mechanism is the re-sent context: a run with $k$ calls reads its prefix $k$ times, so each call removed
 saves the whole context at that point.
 
-The mechanism also predicts where the saving should vanish. Claude Code needs at least four calls for these tasks (load
-the skill, read the files, run the script, reply). On a case where the base harness already works at that minimum the
-instruction has nothing to remove, and may even add a call; the saving should grow with how many calls the base makes
-above it. We test the idea on \texttt{claude}, the reference harness that costs the most per case on \DS{} and makes the
+The mechanism also predicts where the saving should vanish. Claude Code needs at least four calls for the file tasks
+(load the skill, read the files, run the script, reply), and more for the API tasks, whose pages and rate-limit waits
+it can merge only by scripting them. On a case where the base harness already works at that minimum the instruction has
+nothing to remove, and may even add a call; the saving should grow with how many calls the base makes above it. We test the idea on \texttt{claude}, the reference harness that costs the most per case on \DS{} and makes the
 most model calls on \QW{}.
 
 \section*{4. Dataset Design and Variation}
-The comparison runs all \CmpDeepseekVFourOneFlashOneZeroOneSevenCases{} cases of am555's five tasks three times on each
-harness and each model. The tasks suit the hypothesis because they need the same kind of work (read attached files,
-compute in code) in different amounts: their inputs range from a message with the data in words to forty-record files
-and multi-file drafts with capture logs, so the base harness makes from about four calls on some tasks to six on others,
-which is the spread the mechanism needs to show where the saving appears and where it does not. Every task has cases
-built around an easy-to-miss rule, so a variant that saves calls by skipping a check shows up as wrong answers rather
-than as a saving. The prompts, files and verifiers are exactly as committed; only the harness changes. We wrote the
-variant's instruction by looking at four cases (\texttt{tonylexfi-evidence-audit} 002 and 009,
-\texttt{tonylexfi-facility-link} 003, \texttt{tonylexfi-vintage-guard} 006); those cases are part of the 50 the comparison
-counts, and dropping them changes the direction of no task's result on either model. \pending{fs72's five tasks.}
+The comparison runs all \D{Cases} cases of our ten tasks three times on each harness and each model. The tasks suit the
+hypothesis because they need the same kind of work in different amounts: their inputs range from a message with the data
+in words to forty-record files, multi-file drafts and APIs read page by page, so on \DS{} the base
+harness makes from \D{LineageLicenseCheckBaseCalls} model calls per case on \texttt{lineage-license-check} to
+\D{DormantSourceReportBaseCalls} on \texttt{dormant-source-report}. That is the spread the mechanism needs to show where
+the saving appears and where it does not. Every task has cases built around an easy-to-miss rule, so a variant that
+saves calls by skipping a check shows up as wrong answers rather than as a saving. The prompts, files and verifiers are
+exactly as committed; only the harness changes.
+
+{\sloppy We wrote the variant's instruction by looking at four of am555's cases (\texttt{tonylexfi-evidence-audit} 002 and 009,
+\texttt{tonylexfi-facility-link} 003, \texttt{tonylexfi-vintage-guard} 006); they are among the cases the comparison
+counts, and dropping them changes the direction of no task's result on either model. fs72's 50 cases played no part in
+writing it: he ran the finished variant on them, so they are a held-out test of the instruction.\par}
 
 \section*{5. Baseline and Fair Comparisons}
 The baselines are the benchmark's reference harnesses as pinned in \texttt{benchmark/harnesses-npm/} and
@@ -164,6 +201,12 @@ Results are compared within each model, never across models. The commands:
 ./run.sh sweep 'tasks=[<am555 tasks>]' 'harnesses=[claude,claude-onepass]' repeats=3
 ./run.sh sweep 'tasks=[<am555 tasks>]' 'harnesses=[claude,claude-onepass]' \
     'models=[qwen/qwen3.7-flash]' repeats=3 max_parallel=3
+./run.sh sweep 'tasks=[<fs72 tasks>]' 'harnesses=[claude]' \
+    'models=[deepseek/deepseek-v4.1-flash-1017,qwen/qwen3.7-flash]' \
+    repeats=3 max_parallel=2
+./run.sh sweep 'tasks=[<fs72 tasks>]' 'harnesses=[claude-onepass]' \
+    'models=[deepseek/deepseek-v4.1-flash-1017,qwen/qwen3.7-flash]' \
+    repeats=3 max_parallel=2
 \end{verbatim}\end{quote}
 
 \section*{6. Harness Modifications}
@@ -206,35 +249,38 @@ bound asks how far the share of runs right can be from its mean over these very 
 distribution. Each run is right or not, independently of the others, so Hoeffding's inequality applies: with
 $n = \D{BaseRuns}$ runs, a harness's share of runs right lies within $\pm\BD{Single}$ points of its mean with probability
 \BD{Confidence}\%, and the difference between two harnesses with $n$ and $m$ runs within
-$\pm\sqrt{\ln(2/\delta)\,(1/n + 1/m)/2}$, here $\pm\BD{Diff}$ points. The differences in runs right we observe are far
-smaller (\BD{Observed} points on \DS{}, \BQ{Observed} on \QW{}); narrowing the band to them would take about \BD{Needed}
-and \BQ{Needed} runs per harness. Runs right is therefore a guard against large losses, not a measure of small ones.
-Near zero failures the multiplicative (Chernoff) form is far tighter than Hoeffding's additive one: the base's
-\D{BaseRight} right of \D{BaseRuns} on \DS{} bounds its failure rate on these cases at $\ln(1/\delta)/n = \BD{ZeroFail}\%$,
-since $(1-p)^n \le e^{-pn}$, where Hoeffding's one-sided bound gives only \BD{OneSided}\%.
+$\pm\sqrt{\ln(2/\delta)\,(1/n + 1/m)/2}$, here $\pm\BD{Diff}$ points (and $\pm\BD{\Fs Diff}$ over one member's
+\D{\Fs BaseRuns} runs). The differences in runs right we observe over all ten tasks are smaller (\BD{Observed} points on
+\DS{}, \BQ{Observed} on \QW{}); narrowing the band to them would take about \BD{Needed} and \BQ{Needed} runs per harness.
+Runs right is therefore a guard against large losses rather than a measure of small ones, and where the bootstrap and
+Hoeffding disagree (section 8) we say so. Near zero failures the multiplicative (Chernoff) form is far tighter than
+Hoeffding's additive one: the base's \D{\Am BaseRight} right of \D{\Am BaseRuns} on am555's tasks on \DS{} bounds its
+failure rate on them at $\ln(1/\delta)/n = \BD{\Am ZeroFail}\%$, since $(1-p)^n \le e^{-pn}$, where Hoeffding's
+one-sided bound gives only \BD{\Am OneSided}\%.
 
 \paragraph{Other sources of variation.} The provider decides how much input it serves from cache, so cached tokens
 vary between identical runs; counting all input tokens keeps the primary metric independent of it, and cost shows its
 effect. The model is not deterministic at a fixed reasoning effort, which the repeats absorb. A run that ends in an error
-(on \QW{}, mostly 429s from its single provider) counts as a failure, and we report it. One \DS{} run of the variant
-ended with no result because the benchmark's runner could not time one of its model calls; a run with no result does
-not count, so the sweep made it again.
+(on \QW{}, mostly 429s from its single provider; on the API tasks, the benchmark's 900-second limit) counts as a failure,
+and we report it. Each member ran his own tasks: am555's runs of both harnesses were made on December 14, fs72's on
+December 15, where the base's first repeat and the variant ran in the morning and the base's other two repeats in the
+afternoon, on shared provider capacity. A run with no result (the benchmark's runner failing to time a model call, say)
+does not count, and the sweep made it again.
 
 \section*{8. Experimental Results}
-\paragraph{\DS{}, over all five tasks.} The variant made \CmpDeepseekVFourOneFlashOneZeroOneSevenVariantCalls{} model
-calls per case against the base's \CmpDeepseekVFourOneFlashOneZeroOneSevenBaseCalls{}
-(\CmpDeepseekVFourOneFlashOneZeroOneSevenCallsChange{}, 95\% interval \CmpDeepseekVFourOneFlashOneZeroOneSevenCallsLow{}
-to \CmpDeepseekVFourOneFlashOneZeroOneSevenCallsHigh{}) and changed its input tokens by
-\CmpDeepseekVFourOneFlashOneZeroOneSevenInputChange{}\% (\CmpDeepseekVFourOneFlashOneZeroOneSevenInputLow{}\% to
-\CmpDeepseekVFourOneFlashOneZeroOneSevenInputHigh{}\%), and its cost by \CmpDeepseekVFourOneFlashOneZeroOneSevenCostChange{}\%
-(\CmpDeepseekVFourOneFlashOneZeroOneSevenCostLow{}\% to \CmpDeepseekVFourOneFlashOneZeroOneSevenCostHigh{}\%) because
-much of the input removed was cached. It answered \CmpDeepseekVFourOneFlashOneZeroOneSevenVariantRight{} of
-\CmpDeepseekVFourOneFlashOneZeroOneSevenVariantRuns{} runs right, against
-\CmpDeepseekVFourOneFlashOneZeroOneSevenBaseRight{} of \CmpDeepseekVFourOneFlashOneZeroOneSevenBaseRuns{} for the base.
-The saving is not uniform. It appears on the three tasks where the base makes more than five calls, and there it
-comes from both kinds of call the instruction targets: fewer separate reads and fewer script runs. It reverses on
-the two tasks where the base works near the four-call minimum: there the base mostly reads the files and answers
-without running a script at all, and the instruction to compute in one script adds a call rather than merging two.
+\paragraph{\DS{}, over all ten tasks.} The variant made \D{VariantCalls} model calls per case against the base's
+\D{BaseCalls} (\D{CallsChange}, 95\% interval \D{CallsLow} to \D{CallsHigh}), changed its input tokens by
+\D{InputChange}\% (\D{InputLow}\% to \D{InputHigh}\%) and its cost by \D{CostChange}\% (\D{CostLow}\% to
+\D{CostHigh}\%), less than its input because much of the input removed was cached. It answered \D{VariantRight} of
+\D{VariantRuns} runs right against the base's \D{BaseRight} (\D{RightChange} points, \D{RightLow} to \D{RightHigh}).
+The saving holds on each member's tasks: \D{\Am InputChange}\% input tokens (\D{\Am InputLow}\% to \D{\Am InputHigh}\%)
+on am555's, where the base makes \D{\Am BaseCalls} calls per case, and \D{\Fs InputChange}\% (\D{\Fs InputLow}\% to
+\D{\Fs InputHigh}\%) on fs72's held-out tasks, where it makes \D{\Fs BaseCalls}. Across tasks it is not uniform. It
+appears where the base makes calls well above its minimum, and there it comes from the calls the instruction targets:
+separate reads and repeated scripts on the file tasks, hand-paged calls on the API tasks. It reverses on the three tasks
+where the base works near the four-call minimum (\texttt{tonylexfi-drift-plan}, \texttt{tonylexfi-facility-link} and
+\texttt{lineage-license-check}): there the base mostly reads the files and answers without running a script at all, and
+the instruction to compute in one script adds a call rather than merging two.
 
 \input{compare.tex}
 
@@ -270,14 +316,55 @@ calls and \D{TonylexfiVintageGuardInputChange}\% input tokens, every run right i
 is mostly script runs, \D{TonylexfiVintageGuardBaseScripts} for the base against \D{TonylexfiVintageGuardVariantScripts}:
 the base often runs its query a second time before it answers.
 
-\paragraph{\QW{}, over all five tasks.} On \QW{} the instruction did not change how the agent works. The variant made
+\paragraph{poisoned-listing.} The largest relative saving: from \D{PoisonedListingBaseCalls} to
+\D{PoisonedListingVariantCalls} calls and \D{PoisonedListingInputChange}\% input tokens, every run right in both. The base
+makes more separate reads (\D{PoisonedListingBaseReads} per case against \D{PoisonedListingVariantReads}) before it
+filters the export, and its longest run took \D{PoisonedListingBaseMaxCalls} calls against the variant's
+\D{PoisonedListingVariantMaxCalls}.
+
+\paragraph{dormant-source-report.} The most calls and the largest absolute saving: from
+\D{DormantSourceReportBaseCalls} to \D{DormantSourceReportVariantCalls} calls and \D{DormantSourceReportInputChange}\%
+input tokens, the longest run from \D{DormantSourceReportBaseMaxCalls} calls and \D{DormantSourceReportBaseMaxInput}
+input tokens to \D{DormantSourceReportVariantMaxCalls} and \D{DormantSourceReportVariantMaxInput}. Paging the usage API,
+with its rate-limit waits, is most of the work, and an agent that pages by hand spends a call on every page. The variant
+answered \D{DormantSourceReportVariantRight} of \D{DormantSourceReportRuns} right against the base's
+\D{DormantSourceReportBaseRight}; \D{DormantSourceReportVariantErrors} of its runs ended in an error against the base's
+\D{DormantSourceReportBaseErrors}, all of them at the benchmark's 900-second limit. Those runs end in different places (a
+wait, a read, a background monitor), so we cannot tie the extra timeouts to the instruction.
+
+\paragraph{catalog-every-source and spec-from-openapi.} Small savings: \D{CatalogEverySourceInputChange}\% and
+\D{SpecFromOpenapiInputChange}\% input tokens, from \D{CatalogEverySourceBaseCalls} to
+\D{CatalogEverySourceVariantCalls} and from \D{SpecFromOpenapiBaseCalls} to \D{SpecFromOpenapiVariantCalls} calls, with
+about the same answers (\D{CatalogEverySourceVariantRight} and \D{SpecFromOpenapiVariantRight} of
+\D{CatalogEverySourceRuns} right for the variant, against \D{CatalogEverySourceBaseRight} and
+\D{SpecFromOpenapiBaseRight}). Most of their calls are the API's own: pages of the catalog, rate-limit waits and the
+probes of the vendor's API that the verifier checks, which an instruction about reading files and computing in one
+script does not address.
+
+\paragraph{lineage-license-check.} Like drift-plan and facility-link, the base works near the minimum
+(\D{LineageLicenseCheckBaseCalls} calls): it reads the manifest, the catalog and the compatibility table and decides
+without a script (\D{LineageLicenseCheckBaseScripts} per case). The variant runs one
+(\D{LineageLicenseCheckVariantScripts}), so it made \D{LineageLicenseCheckVariantCalls} calls and read
+\D{LineageLicenseCheckInputChange}\% input tokens, every run right in both.
+
+\paragraph{\QW{}, over all ten tasks.} On \QW{} the instruction changed neither the calls nor the cost beyond noise:
 \Q{VariantCalls} model calls per case against the base's \Q{BaseCalls} (\Q{CallsChange}, 95\% interval \Q{CallsLow} to
-\Q{CallsHigh}), and its input tokens changed by \Q{InputChange}\% (\Q{InputLow}\% to \Q{InputHigh}\%) and its cost by
-\Q{CostChange}\% (\Q{CostLow}\% to \Q{CostHigh}\%): no effect we can tell from noise. It answered \Q{VariantRight} of
-\Q{VariantRuns} runs right against the base's \Q{BaseRight}. Most failures of both are not wrong answers but replies
-without the \texttt{<answer>} block the skill asks for (\Q{BaseNoBlock} for the base, \Q{VariantNoBlock} for the
-variant); wrong answers were \Q{BaseWrong} and \Q{VariantWrong}, and errors \Q{BaseErrors} and \Q{VariantErrors}. Per
-task the input tokens moved in both directions, driven by a few long runs rather than by the instruction:
+\Q{CallsHigh}), input tokens \Q{InputChange}\% (\Q{InputLow}\% to \Q{InputHigh}\%), cost \Q{CostChange}\% (\Q{CostLow}\%
+to \Q{CostHigh}\%). Runs right moved in opposite directions on the two members' tasks: \Q{\Am VariantRight} of
+\Q{\Am VariantRuns} against \Q{\Am BaseRight} on am555's (\Q{\Am RightChange} points, \Q{\Am RightLow} to
+\Q{\Am RightHigh}) and \Q{\Fs VariantRight} against \Q{\Fs BaseRight} on fs72's (\Q{\Fs RightChange} points,
+\Q{\Fs RightLow} to \Q{\Fs RightHigh}), for \Q{VariantRight} of \Q{VariantRuns} against \Q{BaseRight} over all
+(\Q{RightChange} points, \Q{RightLow} to \Q{RightHigh}). The gain on fs72's tasks clears the bootstrap's interval but not
+Hoeffding's band of $\pm\BQ{\Fs Diff}$ points for two harnesses of \Q{\Fs BaseRuns} runs (section 7), which would take
+about \BQ{\Fs Needed} runs per harness to resolve, so we read it as a lead rather than a finding. It comes from
+\texttt{catalog-every-source} (\Q{CatalogEverySourceBaseRight} to \Q{CatalogEverySourceVariantRight} of
+\Q{CatalogEverySourceRuns}, with replies lacking the answer block falling from \Q{CatalogEverySourceBaseNoBlock} to
+\Q{CatalogEverySourceVariantNoBlock}), \texttt{spec-from-openapi} (\Q{SpecFromOpenapiBaseRight} to
+\Q{SpecFromOpenapiVariantRight}) and \texttt{dormant-source-report} (\Q{DormantSourceReportBaseRight} to
+\Q{DormantSourceReportVariantRight}). Over all tasks the failures of the base and the variant split into replies without
+the \texttt{<answer>} block the skill asks for (\Q{BaseNoBlock} and \Q{VariantNoBlock}), wrong answers (\Q{BaseWrong}
+and \Q{VariantWrong}) and errors (\Q{BaseErrors} and \Q{VariantErrors}). On am555's tasks the input tokens moved in both
+directions, driven by a few long runs rather than by the instruction:
 
 {\sloppy\begin{itemize}
 \item \texttt{tonylexfi-evidence-audit}: \Q{TonylexfiEvidenceAuditInputChange}\% input tokens, because a few variant runs
@@ -293,50 +380,58 @@ task the input tokens moved in both directions, driven by a few long runs rather
   (\Q{TonylexfiDriftPlanInputChange}\%) and \texttt{tonylexfi-budget-portfolio} (\Q{TonylexfiBudgetPortfolioInputChange}\%)
   saved some input at about the same number of right answers.
 \end{itemize}\par}
-\QW{} follows a system-prompt instruction about how to work far less reliably than \DS{}, and its main weakness on these
-tasks, ending without the answer block, is one the instruction does not address and may worsen by ending the work sooner.
-Nor is that weakness only a matter of format: of the \RescueQwenThreeSevenFlashRuns{} replies of either harness without
+\QW{} follows a system-prompt instruction about how to work far less reliably than \DS{}: on neither member's tasks did
+it cut its calls. Its main weakness on am555's tasks, ending without the answer block, is one the instruction does not
+address. Nor is that weakness only a matter of format: of the \RescueQwenThreeSevenFlashRuns{} replies of either harness without
 the block, we put whatever answer each held elsewhere (in a misclosed tag, a code block or its last ``Label: value''
 lines) alone in the block and judged it with the case's own verifier, and only \RescueQwenThreeSevenFlashRight{} were
 right. Most are prose reports in place of the answer the skill asks for.
 
 \paragraph{Where the base's input goes.} To see what any change to the harness could save, we split the characters of
 every model request the base sent (its \MD{Runs} runs on each model, about \MD{CharsPerRun} and \MQ{CharsPerRun} thousand
-characters per run) by their source. Tool definitions are the largest part: \MD{Tools}\% on \DS{} and \MQ{Tools}\% on
-\QW{}. The prompt (the system prompt, the user's request, the skill and Claude Code's reminders) is \MD{Prompt}\% and
-\MQ{Prompt}\%, the model's own earlier turns \MD{Turns}\% and \MQ{Turns}\%, and tool results, the files read and the
-scripts' output, only \MD{Results}\% and \MQ{Results}\%. The context also barely repeats itself: in each run's last
-request, the prompt and tool-result blocks that nearly repeat an earlier one (Jaccard similarity of 8-word shingles of
-at least 0.8, the quantity MinHash estimates) are \MD{Repeated}\% and \MQ{Repeated}\% of their characters. The course's
-tools for large or repetitive inputs, sketches and samples of big files (Count-Min, HyperLogLog, reservoir sampling) or
-deduplication by MinHash and LSH, would thus save a few percent at most on these tasks, whose files are small; they
-would matter on tasks with large files or long logs. What the requests do repeat is the harness's fixed part: on \DS{},
-\MD{Unused}\% of the tool definitions by size are tools no run called (\MD{UnusedNames}), and on \QW{}, whose runs called
-\texttt{ToolSearch} \MQ{Searches} times per run and so loaded more tool definitions into every later call,
-\MQ{Unused}\% are.
+characters per run) by their source. On am555's file tasks, tool definitions are the largest part (\MD{\Am Tools}\% on
+\DS{}, \MQ{\Am Tools}\% on \QW{}) and tool results, the files read and the scripts' output, the smallest
+(\MD{\Am Results}\% and \MQ{\Am Results}\%). On fs72's tasks, whose APIs answer page after page, tool results grow to
+\MD{\Fs Results}\% and \MQ{\Fs Results}\%, still behind tool definitions (\MD{\Fs Tools}\% and \MQ{\Fs Tools}\%). Over all
+tasks the prompt (the system prompt, the user's request, the skill and Claude Code's reminders) is \MD{Prompt}\% and
+\MQ{Prompt}\%, and the model's own earlier turns \MD{Turns}\% and \MQ{Turns}\%. The context barely repeats itself: in each
+run's last request, the prompt and tool-result blocks that nearly repeat an earlier one (Jaccard similarity of 8-word
+shingles of at least 0.8, the quantity MinHash estimates) are \MD{Repeated}\% and \MQ{Repeated}\% of their characters, as
+each file and page is new. Deduplication by MinHash and LSH therefore has little to remove here. Sketches and samples
+(Count-Min, HyperLogLog, reservoir sampling) fit the API tasks better: there pages of listings and events that every
+later call re-sends make up a large share of the input, while the answer needs only a filtered or counted view of them,
+which a script that pages the API can keep without printing the pages (exactly at these sizes, with a sketch once the
+stream outgrows memory). What the requests do repeat is the harness's fixed part: on \DS{}, \MD{\Am Unused}\% of the tool
+definitions by size are tools no run called on am555's tasks (\MD{\Am UnusedNames}) and \MD{\Fs Unused}\% on fs72's, and
+on \QW{} runs called \texttt{ToolSearch} \MQ{Searches} times per run, loading more tool definitions into every later
+call.
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\linewidth]{main_plot.pdf}
-  \caption{Runs right and mean input tokens per run, by task and harness, on \DS{} (\texttt{make\_numbers.py}).}
+  \caption{Runs right and mean input tokens per run (log scale), by task and harness, on \DS{} (\texttt{make\_numbers.py}).}
 \end{figure}
 
 \section*{9. Conclusion}
 On \DS{}, three lines of system prompt that ask Claude Code to read everything at once, compute in one script and stop
-when the script answers cut its input tokens by \CmpDeepseekVFourOneFlashOneZeroOneSevenInputChange{}\% and its cost by
-\CmpDeepseekVFourOneFlashOneZeroOneSevenCostChange{}\% over our 50 cases, with both intervals below zero, at
-\CmpDeepseekVFourOneFlashOneZeroOneSevenVariantRight{} of \CmpDeepseekVFourOneFlashOneZeroOneSevenVariantRuns{} runs
-right against \CmpDeepseekVFourOneFlashOneZeroOneSevenBaseRight{}. The evidence ties the saving to the mechanism, the
-re-sent context of exploratory turns: it appears exactly where the base makes calls above Claude Code's four-call minimum,
-as fewer separate reads and fewer repeated script runs, and reverses where the base answers without a script, which
-the instruction then adds; the only lost answers come from one case whose ordering rule the single script got wrong.
-The instruction is worth giving where an agent explores and re-checks a lot, and costs a little where it does not.
-The effect is also model-dependent: on \QW{} the same three lines changed neither the calls nor the tokens beyond noise
-and cost a few answers, all of them replies that dropped the answer block. A prompt can remove turns only from a model that
-follows it, and enforcing the answer format would not rescue \QW{}, whose replies without the block rarely hold a right
-answer at all. Where the input goes points to a change that needs no obedience: most of every request is Claude Code's
-own tool definitions, many of them for tools these tasks never call. Dropping them changes the harness's settings rather
-than its prompt, which the benchmark treats as a new harness (its path A), and is the next step we would take.
+when the script answers cut its input tokens by \D{InputChange}\% (\D{InputLow}\% to \D{InputHigh}\%) and its cost by
+\D{CostChange}\% (\D{CostLow}\% to \D{CostHigh}\%) over our \D{Cases} cases, at \D{VariantRight} of \D{VariantRuns} runs
+right against \D{BaseRight}. The saving held on fs72's 50 cases, which played no part in writing the instruction
+(\D{\Fs InputChange}\% input tokens), and was larger there, where the base makes more calls. The evidence ties it to the
+mechanism, the re-sent context of turns spent exploring: it appears where the base makes calls above its minimum, as
+fewer separate reads, fewer repeated scripts and fewer hand-paged API calls, and reverses on the three tasks where the
+base answers without a script, which the instruction then adds. The instruction is worth giving where an agent explores
+and re-checks a lot, and costs a little where it does not.
+
+The effect is model-dependent. On \QW{} the same three lines changed neither the calls nor the cost beyond noise; runs
+right fell a little on am555's tasks and rose on fs72's, a rise the bootstrap supports and Hoeffding's distribution-free
+bound does not yet. A prompt removes turns only from a model that follows it, and enforcing the answer format would not
+rescue \QW{}: of its \RescueQwenThreeSevenFlashRuns{} replies without the block, \RescueQwenThreeSevenFlashRight{} held a
+right answer elsewhere. Where the input goes points to two next steps that need no obedience. Much of every request is
+Claude Code's own tool definitions, many of them for tools these tasks never call; dropping them changes the harness's
+settings rather than its prompt, which the benchmark treats as a new harness (its path A). And on the API tasks, keeping
+the pages out of the context by summarizing the stream in code is where the course's sketches would take over once a
+stream outgrows memory.
 
 \appendix
 \section*{Appendix: an earlier study on the NanoAgent plugins}
