@@ -1,0 +1,7 @@
+{
+  "prompt": "Check the feed for both payment names V and MA at noon UTC on March 9 2026. What would our three-hour replay contain?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "news_snapshot.csv": "use-cases/files/007/news_snapshot.csv"
+  }
+}

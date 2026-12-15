@@ -1,0 +1,7 @@
+{
+  "prompt": "The futures desk wants to spend longer validating than fitting this time. Can you list the fold ranges for 30 trading days of training, 45 of validation and 15 of testing? Horizon is 5 sessions, embargo is 1.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "es_daily.csv": "use-cases/files/010/es_daily.csv"
+  }
+}

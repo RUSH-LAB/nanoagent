@@ -1,0 +1,6 @@
+ticker,sector,weight
+XOM,Energy,0.35
+CVX,Energy,0.25
+OXY,Energy,-0.10
+KO,Staples,0.30
+CASH,Cash,0.20

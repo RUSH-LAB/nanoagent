@@ -1,0 +1,6 @@
+ticker,sector,weight
+JPM,Financials,0.32
+V,Financials,0.19
+DUK,Utilities,0.22
+JNJ,Health,0.21
+CASH,Cash,0.06

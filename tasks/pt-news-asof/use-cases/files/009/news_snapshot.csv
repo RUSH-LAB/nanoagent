@@ -1,0 +1,7 @@
+article_id,story_id,tickers,published_utc,received_utc,source,headline
+c2,m2,COST TGT,2026-03-09T14:00:00Z,2026-03-09T14:10:00Z,MarketWire,Chains expand pickup
+c5,m2,TGT,2026-03-09T13:50:00Z,2026-03-09T14:00:00Z,MarketWire,Chains expand pickup
+c7,m4,COST,2026-03-09T12:00:00Z,2026-03-09T12:01:00Z,MarketWire,Wholesale sales climb
+c8,m4,COST,2026-03-09T12:01:00Z,2026-03-09T12:02:00Z,MarketWire,Wholesale sales climb
+c3,m9,TGT,2026-03-09T16:00:00Z,2026-03-09T16:00:00Z,MarketWire,Target names operations lead
+c4,m8,WMT,2026-03-09T14:50:00Z,2026-03-09T14:52:00Z,MarketWire,Store openings accelerate

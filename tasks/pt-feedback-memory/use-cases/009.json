@@ -1,0 +1,7 @@
+{
+  "prompt": "I suspect stale feedback is taking the first slot. Check just the top match for conservative MSFT in a bull regime at 15:00 UTC on 15 September 2026, with a 100-day lifetime.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "memories.csv": "use-cases/files/009/memories.csv"
+  }
+}

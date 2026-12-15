@@ -1,0 +1,7 @@
+{
+  "prompt": "My broker shows no holdings after this round trip. Can you reconstruct the account from these fills? Opening funds were $501 and the last quoted price for PFE was $24.50.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "trades.csv": "use-cases/files/008/trades.csv"
+  }
+}

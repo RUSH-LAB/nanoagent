@@ -1,0 +1,7 @@
+ticker,sector,weight
+NVDA,Tech,0.2000000005
+AMD,Tech,0.18
+PFE,Health,0.19
+CVS,Health,0.19
+GE,Industrials,0.1799999995
+CASH,Cash,0.06
