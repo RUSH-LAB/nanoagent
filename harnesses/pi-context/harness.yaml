@@ -1,0 +1,9 @@
+base: pi
+system_prompt: |
+  Read the installed skill first. For PDFs use pages to locate the requested material, then
+  select only the relevant pages including continuations. If pages are known select them directly.
+  For verbatim exports use a local script on those pages to avoid retyping. For image packets
+  read all required images in batches in the same turn and avoid repeated reads. Keep working
+  notes brief and produce exactly the required deliverable.
+mcp_servers:
+  source: {command: python3, args: [./pages.py]}

@@ -1,0 +1,13 @@
+\topic{Reference sweep}
+\begin{scriptsize}\begin{verbatim}
+./run.sh sweep \
+  'tasks=[exam-digitization,noisy-mcq-grading,semantic-open-grading,regents-algebra-grading,regents-ela-grading]' \
+  'harnesses=[claude,codex,hermes,pi,dsh]' \
+  'models=[deepseek/deepseek-v4.1-flash-1017,qwen/qwen3.5-flash-02-23]'
+\end{verbatim}\end{scriptsize}
+\clearpage\subsection*{Task 0 reference results for DeepSeek}
+{\small\texttt{deepseek/deepseek-\allowbreak{}v4.1-flash-1017}. First current attempt per case. Each pair shows means and medians. Input includes cached tokens. Calls count tool uses. Seconds and cents are per attempt. USD is total cost. Errors count as failures. See Appendix B for reasons.}
+{\scriptsize\metrics{references}}
+\clearpage\subsection*{Task 0 reference results for Qwen}
+{\small\texttt{qwen/qwen3.5-flash\allowbreak{}-02-23}. First current attempt per case. Each pair shows means and medians. Input includes cached tokens. Calls count tool uses. Seconds and cents are per attempt. USD is total cost. Errors count as failures. See Appendix B for reasons.}
+{\scriptsize\metrics{qwen}}

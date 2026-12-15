@@ -1,0 +1,9 @@
+# pi with automata and computability tools: languages, DFAs, regexes, grammars, the pumping game and Turing
+# machines, built and compared by the MCP server beside this file (standard library only).
+base: pi
+system_prompt: >-
+  You have automata tools (the automata server): compare_languages, minimal_dfa, list_strings, rubric_tests,
+  pumping_game, derivations, run_tm and judge_tm. Use them to build and check DFAs, regexes, grammars, pumping lemma
+  strategies and Turing machines, and to find test strings, instead of writing your own checking code.
+mcp_servers:
+  automata: {command: python3, args: [./automata_server.py]}
