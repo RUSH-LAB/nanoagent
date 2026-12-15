@@ -94,6 +94,8 @@ for i,title in enumerate(titles):
             t.append(w+r' \enspace\textcolor{teal}{---} '+desc+r'\par')
     t.append(r'\endgroup')
     t.append(r'\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek '+str(totals[0])+r'/50 \quad Gemini '+str(totals[1])+r'/50\hfill\hyperlink{'+('reader' if i<5 else 'discovery')+r'}{Task results}\quad\hyperlink{overview}{Overview}\par}')
+t=[line.replace(r'\heading{0.',r'\heading{A.') for line in t]
+t[0]=t[0].replace(r'\clearpage',r'\clearpage\hypertarget{tasktables}{}\pdfbookmark[0]{Appendix A. Detailed Task 0 results}{taskzeroappendix}\kicker{APPENDIX A \hfill TASK 0 RESULTS}')
 save('task0.tex',t)
 num('Measured',sum('sec'in r for r in first));num('Spend',f"{total(first,'usd'):.2f}")
 for a,idx in zip('AB',[A,B]):
@@ -234,3 +236,4 @@ num('LayoutFacts',total(sample([5],1,9)))
 num('CovGain',total(sample([9],1,8))-total(sample([9],1,4)))
 num('CovSecond',total(sample([9],1,9))-total(sample([9],1,4)))
 save('numbers.tex',mac)
+

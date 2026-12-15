@@ -2,7 +2,7 @@
 
 ## Edit or compile
 
-Upload the ZIP as an Overleaf project with report.tex as the main document and pdfLaTeX as the compiler. The generated files are included. To build locally from this folder, run `latexmk -pdf report.tex`. Edit report.tex and appendix.tex. The generator replaces numbers.tex, task0.tex and main_plot.pdf.
+Upload the ZIP as an Overleaf project with report.tex as the main document and pdfLaTeX as the compiler. The generated files are included. To build locally from this folder, run `latexmk -pdf report.tex`. Edit report.tex. The generator replaces numbers.tex, task0.tex and main_plot.pdf.
 
 ## Recreate the tables and figure without model calls
 
@@ -20,9 +20,7 @@ Then compile from reports/ce52/. The ZIP inputs need only the outputs/ tree with
 
 ## Interpretation
 
-This adaptation of the course template covers different interventions on two sets of tasks. report.yaml uses ordered lists. Keep the order when reproducing the study. The generator pins benchmark 0.6.2 and the recorded task and harness versions. It sorts by the timestamp suffix within each case. Task 0 uses first attempts including recording failures. The repeated study uses the first three attempts per case including failures. A separate sensitivity calculation uses saved outcomes. A recording failure contributes zero to correctness and has no measured tokens or elapsed time. Rerunning live sweeps in Appendix B spends credits and cannot reproduce historical outages.
-
-Before submitting, both contributors should review the task and verifier descriptions, the available prompts, and run settings. The report is a team draft built from the December 14 handoffs. Confirm the current upstream version before final submission.
+This adaptation of the course template covers different interventions on two sets of tasks. report.yaml uses ordered lists. Keep the order when reproducing the study. The generator pins benchmark 0.6.2 and the recorded task and harness versions. It sorts by the timestamp suffix within each case. Task 0 uses first attempts including recording failures. The repeated study uses the first three attempts per case including failures. A separate sensitivity calculation uses saved outcomes. A recording failure contributes zero to correctness and has no measured tokens or elapsed time. Rerunning live sweeps in Appendix C spends credits and cannot reproduce historical outages.
 
 ## Schema comparison
 
