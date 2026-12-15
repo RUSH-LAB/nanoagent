@@ -1,0 +1,15 @@
+\subsection*{What changed on each task}
+\paragraph{Cache traces.} Codex passed \CacheCodexPass{} and Batch passed \CacheBatchPass{}. Tool calls averaged \CacheCodexTools{} and \CacheBatchTools{}, respectively. The small difference in total input hides a change in composition. Batch had fewer cached tokens and more uncached input. Its failures included an extra space before a colon in case 002 and the correct blocks in the wrong physical slots in case 007. The prediction about preserving correctness failed here.
+
+\paragraph{Disk scheduling.} Codex used \DiskCodexInput{} input tokens per run and Batch used \DiskBatchInput{}, despite a slightly lower tool count for Batch. Answers passed in \DiskCodexPass{} and \DiskBatchPass{} runs. In case 008, the arm must serve two requests at the last cylinder and record its turnaround there as a separate event. Both arms sometimes omitted that event. The path changed even though the distance stayed the same.
+
+\paragraph{Hamming recovery.} Both arms passed \HammingCodexPass{}. The mean tool counts were \HammingCodexTools{} for Codex and \HammingBatchTools{} for Batch. The corresponding input counts were \HammingCodexInput{} and \HammingBatchInput{}. This is consistent with combining the steps of a repetitive calculation, although perfect scores leave no room to distinguish the two arms on decoding accuracy.
+
+\paragraph{IPv4 headers.} Codex passed \IPvFourCodexPass{} and Batch passed \IPvFourBatchPass{}. Their mean tool counts were \IPvFourCodexTools{} and \IPvFourBatchTools{}. In case 009 a Batch answer correctly noticed the shortened capture but compared the header's total length to the original packet size. The skill explicitly requires the captured size. A complete, valid header therefore still required a length error.
+
+\paragraph{Page translation.} Both arms passed \PageCodexPass{}, including the shared frames in case 008 and the address limit in case 010. Batch averaged \PageBatchTools{} tool calls against \PageCodexTools{} for Codex. Mean input was \PageBatchInput{} for Batch and \PageCodexInput{} for Codex. Fewer tool calls did not consistently imply fewer tokens.
+
+\paragraph{Sensitivity to a long run.} The largest Codex run, IPv4 \PeakCase{}, used \PeakTools{} tool calls and \PeakInput{} input tokens. The transcript shows repeated searches for a grader without finding the answer, followed by a correct reply. Omitting this case from both arms across all repeats gives mean inputs of \AllCodexSubset{} and \AllBatchSubset{} for Codex and Batch. The main tables keep it.
+
+\section*{9. Conclusion}
+The observations support only part of the hypothesis. Codex and Batch averaged \AllCodexTools{} and \AllBatchTools{} tool calls and \AllCodexInput{} and \AllBatchInput{} input tokens. Most of the token gap came from cached history. Uncached input averaged \AllCodexUncached{} and \AllBatchUncached{}. With \AllCodexPass{} and \AllBatchPass{} accepted, the sample did not preserve correctness on every task. A shorter interaction still needs reliable checking of the final answer.

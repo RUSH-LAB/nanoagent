@@ -1,0 +1,21 @@
+\section*{3. Idea and Hypothesis}
+In the Task 0 transcript for cache case 005, Codex read the skill, listed the directory, printed the trace, calculated block numbers and simulated the cache in separate shell calls. Both Python snippets repeated the addresses. Each return to the model exposes a longer history of text and tool results, even when the next step only needs the original file.
+
+I hypothesized that asking Codex to group file discovery and then compute and verify the complete answer in a single local program would reduce mean tool calls and input tokens per case while preserving the number of answers accepted on each task. The prediction is less certain for short, self-contained questions. An extra script can introduce overhead, and copying its output still gives the model a chance to change a correct value.
+
+\section*{4. Dataset Design and Variation}
+The \Cases{} cases include short inline inputs, text traces, tabular logs and packet captures. Cache and disk problems chain state transitions. Hamming and paging repeat one rule across independent records. IPv4 includes both early exits and full decodes. A queue with a repeated endpoint tests a different failure mode from a corrupted length field. The sample lets us check whether the same pattern appears under these different demands. It provides little evidence about interactive work or problems with subjective answers.
+
+I froze the prompts, attachments, skills and verifiers at the pilot hashes before Task 0. The new instruction names no task, algorithm, file or answer. The model sees the task, its skill and its workspace. Grading takes place outside that workspace. No failed response was dropped or replaced.
+
+\section*{5. Baseline and Fair Comparisons}
+The baseline is the course \href{https://github.com/RUSH-LAB/nanoagent/blob/ddce1dbcbdfa271242b5c5665d86098f406f3bd0/benchmark/harnesses.py#L1167}{Codex runner} with \href{https://github.com/openai/codex}{Codex} \CodexVersion{}. I set exploration aside and ran a fresh sweep with both arms on the same Mac, using route 1017, identical model settings, sandbox, tools, scoring and time limit. Both had the same concurrency limit. The baseline accepted \AllCodexPass{} answers in that sweep.
+
+The proxy pins the provider. It cannot pin a remote accelerator or cache state. Session identifiers, temporary paths, sampling and service load can also vary. All comparisons below describe the recorded runs. They cannot establish a causal performance gain or a speedup on matched physical hardware.
+
+\section*{6. Harness Modifications}
+The only harness change is in \texttt{harnesses/kw118-batch/harness.yaml}. This file declares Codex as the base of \texttt{kw118-batch} (Batch, version \texttt{\BatchVersion}). The existing \href{https://github.com/RUSH-LAB/nanoagent/blob/ddce1dbcbdfa271242b5c5665d86098f406f3bd0/benchmark/run.py#L343}{prompt builder} appends the following text to the system message. The same Codex runner loads the result as its instructions.
+
+{\small\color{ink}\itshape\PromptAddition\par}
+
+This is advice. Codex retains its normal tools and discretion to recover from errors. Registering the second model for exploration did not change the default model's settings.

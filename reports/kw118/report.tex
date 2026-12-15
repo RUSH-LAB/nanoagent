@@ -1,0 +1,62 @@
+% From the benchmark root run uv run --with matplotlib reports/kw118/make_numbers.py.
+% Then run latexmk -pdf report.tex inside this directory.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.86in,headheight=14pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{microtype,booktabs,graphicx,longtable,array,fancyhdr,xcolor,ragged2e}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\definecolor{ink}{HTML}{163554}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{slate}{HTML}{4D6070}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}COMP 580 \quad / \quad Agent evaluation}
+\fancyhead[R]{\small\sffamily\color{slate}Kaijian Wang \quad / \quad kw118}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Rice University \quad / \quad Fall 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{sea}}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{3pt}{.35em}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\input{numbers.tex}
+\begin{document}
+{\sffamily\bfseries\color{sea}FINAL PROJECT \quad / \quad SYSTEMS TASKS}\par
+{\fontsize{23}{26}\selectfont\bfseries\sffamily\color{ink}Combining tool calls in Codex\par}
+{\large Kaijian Wang \quad NetID \texttt{kw118}}\par
+\section*{0. Explore and Evaluate the Benchmark}
+In the \ReferenceRuns{} reference runs, the verifier accepted \ReferenceRight{} answers. Both models decoded every Hamming case correctly across all reference harnesses. Disk scheduling proved less reliable. Some answers omitted the starting cylinder, while others omitted repeated stops that left the total distance unchanged. Checking the full path exposed both errors.
+
+\subsection*{Experimental setup}
+I ran the \href{https://github.com/RUSH-LAB/nanoagent/tree/ddce1dbcbdfa271242b5c5665d86098f406f3bd0}{course benchmark} v\BenchmarkVersion{} in a local terminal on an Apple M5 running macOS 26.6.2, with Node 26.12.1, Python 3.13.17 and uv 0.13.10. The two labels identify separate OpenRouter routes. The runner requests medium reasoning and disables provider fallback.
+\begin{center}\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}\toprule
+Label & OpenRouter model & Provider & Output limit\\\midrule
+\ModelRows\bottomrule
+\end{tabular*}\end{center}
+The default Codex pilot counts as the first observation for its model. Disk scheduling initially fell in the easy band. I replaced four new inline lists with pending queue exports and repeated its entire pilot before evaluation. The tables exclude the superseded version. Each reference harness saw every final case once per model before I implemented the intervention.
+\input{pilot.tex}
+\subsection*{Reading the tables}
+Input counts include cache reads. Output counts include reasoning when reported. Elapsed time spans the harness run, excluding environment setup and grading. API time sums the proxy's request intervals, tool time counts overlapping tool intervals only once, and overhead is the nonnegative residual. Overlap and rounding can prevent the columns from summing exactly. The USD column sums what OpenRouter reported for each row. Each failure entry identifies its case, runner, model and first observed mismatch or execution error.
+
+Task 0 cost \$\ReferenceCost{} in reported charges. The tables count \ReferenceErrors{} provider error as a failed run. Identical failures on one case share a row. The appendix gives the commands.
+
+\input{task0.tex}
+\medskip
+\input{tasks.tex}
+\clearpage
+\input{method.tex}
+\clearpage
+\input{results.tex}
+\clearpage
+\input{reproduce.tex}
+\end{document}

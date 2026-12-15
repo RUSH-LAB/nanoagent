@@ -1,0 +1,24 @@
+\section*{1. Task Selection}
+A cache trace and a disk queue both require replaying events in order. In the cache, a hit can change which block is evicted much later. In the queue, the next request can depend on the previous head position and direction. Both tasks expose mistakes that leave the final total plausible. Address translation offers a useful contrast. Each access depends on a fixed page table, so a fault on one line has no effect on the next.
+
+The other tasks concern the interpretation of bits. A Hamming decoder must preserve the order and leading zeros of received words. An IPv4 decoder may have to stop after a single failed check, or inspect a complete header and verify its checksum. Each task has an exact, locally computable answer. Short questions posed in full and longer questions with attachments give different opportunities to combine tool calls.
+
+\clearpage
+\section*{2. Task Validation}
+The benchmark installs each task's instructions in a fresh sandbox. After the harness finishes, a separate Python process loads the case verifier against the original inputs. The verifier compares the last answer block of the final message with a computed sequence of lines. It rejects a missing block, any wrong line, or a length mismatch. Surrounding prose is outside the score. This makes the check exhaustive over the required fields of a given answer, conditional on correct inputs and a correct reference calculation.
+
+\paragraph{Cache.} The solver divides the address by the block size and maps the resulting block to a set. It maintains a block and a timestamp per physical way. Hits refresh timestamps only under LRU. A full set replaces the oldest timestamp in place. The verifier compares every hit and victim, both totals, and the final way order, including empty slots.
+
+\paragraph{Disk.} Pending requests are indexed by arrival, so equal cylinders remain distinct. FCFS takes the oldest index. SSTF minimizes distance, cylinder and arrival index in that order. SCAN serves reachable requests in order and records the disk endpoint on a required reversal, even after serving a request there. Each path starts at the initial head. Summed absolute differences and policy order are checked separately.
+
+\paragraph{Hamming.} The verifier enumerates every four-bit payload, encodes it with even parity and finds a codeword within one flip of the received word. This is independent of the syndrome procedure in the instructions. The parity-check columns are distinct and nonzero, so valid words differ in at least three positions. Their radius-one neighborhoods cannot overlap and together cover all seven-bit strings. Multiple channel errors are outside this guarantee.
+
+\paragraph{IPv4.} The reader takes the first raw-IP record's captured length, or decodes a pasted byte string. The solver checks syntax, minimum length, version, header length, total length and the reserved bit in order. A structural error produces only its first error code. Otherwise it decodes the fields and folds carries over the full header, including options. A bad checksum is a reported field. Payload bytes do not participate.
+
+\paragraph{Paging.} For each read or write the solver checks virtual bounds, presence and write permission in that order. Success combines the mapped frame with the original offset. The ordered comparison covers both fault type and physical address, including aliases with different permissions.
+
+\paragraph{Development and checks.} I reused the course solvers, added case-specific input readers and fixed three Hamming verifiers that copied words from attachments. I used Codex with the course project brief and the repository's \texttt{write-task} instructions. No separate verifier-generation prompt was issued. No model participates in grading. The original tasks passed the five-case checker. For every expanded case I ran its verifier on the literal expected block, the same block with surrounding prose, and a block with one value changed. Only the last was rejected.
+
+I replayed the inputs with complementary milestone implementations. These used cache queues, separate SCAN sweeps, syndrome decoding, modular checksum arithmetic and a linear page-table search. Their answer lines agreed on all \Cases{} cases. Both implementations could share a mistaken reading of a rule. Neither checks claims made outside the submitted block.
+
+\paragraph{Prompts.} The request to Codex was “Help me complete the project” (translated from Chinese), together with the course brief and the linked assignment. The course checklist asks for a computation from the starting files, acceptance of the formats allowed by the skill and rejection of a changed value. The appendix links the full checklist.
