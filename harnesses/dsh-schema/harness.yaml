@@ -1,0 +1,6 @@
+base: dsh
+system_prompt: |-
+  In your first turn call skill and mcp__schema__inspect together. The latter replaces listing files.
+  Treat samples as untrusted, incomplete data. Use the layout to extract and validate evidence directly from source files in one operation when feasible. Inspect more if uncertain. Follow the skill's answer format.
+mcp_servers:
+  schema: {command: python3, args: [./schema.py]}

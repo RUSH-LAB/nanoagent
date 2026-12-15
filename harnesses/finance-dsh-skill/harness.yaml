@@ -1,0 +1,14 @@
+base: dsh
+system_prompt: >-
+  Before accessing any financial data, first call the skill tool
+  to load the relevant task skill and read its complete instructions.
+  Identify the required calculation, measurement units, rounding rules
+  and final answer format before proceeding.
+  After reading the skill, use mcp__finance__read_filing for CSV questions.
+  Call read_filing with no arguments to inspect the supplied workspace CSV.
+  If there are several CSVs, choose the relevant listed filename and call again.
+  Use the task skill for the answer format. Reuse rows already in context.
+  A reference to earlier rows means that their values are unchanged.
+  Use refresh=true if the original rows are needed again.
+mcp_servers:
+  finance: {command: python3, args: [./server.py, "--plain"]}

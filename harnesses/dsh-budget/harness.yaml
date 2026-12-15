@@ -1,0 +1,7 @@
+base: dsh
+system_prompt: |-
+  Call mcp__effort__plan once with the verbatim user request, alongside loading the applicable skill in the same turn when possible.
+  Apply the returned work budget silently. Combine independent operations. Skip progress narration.
+  The budget is a target. Exceed it if needed for correctness or the skill's requirements.
+mcp_servers:
+  effort: {command: python3, args: [./effort.py]}

@@ -1,0 +1,267 @@
+\newcommand{\Measured}{981}
+\newcommand{\Spend}{3.63}
+\newcommand{\PilotA}{3.2, 3.4, 3.4, 3.1, 3.4}
+\newcommand{\BaseADeepSeek}{Reader & DeepSeek & 43 & 50 & 46 & 48 & 44 & 231\\}
+\newcommand{\BaseAGemini}{Reader & Gemini & 0 & 2 & 0 & 7 & 18 & 27\\}
+\newcommand{\PilotB}{3.3, 4.0, 3.9, 3.8, 3.8}
+\newcommand{\BaseBDeepSeek}{Discovery & DeepSeek & 47 & 49 & 49 & 48 & 50 & 243\\}
+\newcommand{\BaseBGemini}{Discovery & Gemini & 1 & 3 & 1 & 2 & 6 & 13\\}
+\newcommand{\ScoresAGemini}{Gemini & DSH & 59 & 39.3 & 12 & 18 / 18 / 23 & 24,162 & 15.87\\
+Gemini & Plain & 43 & 28.7 & 5 & 15 / 18 / 10 & 12,620 & 9.21\\
+Gemini & Bloom & 32 & 21.3 & 9 & 12 / 13 / 7 & 12,017 & 9.19\\
+Gemini & Skill-first & 119 & 79.3 & 7 & 45 / 36 / 38 & 15,002 & 10.38\\}
+\newcommand{\CIAGemini}{[+30.0, +50.0]}
+\newcommand{\TokenAGemini}{-37.9\%}
+\newcommand{\TimeAGemini}{-34.6\%}
+\newcommand{\PairAGemini}{4 to 15 & -59.0\% & -16.39}
+\newcommand{\PairBGemini}{16 to 26 & -28.3\% & -3.35}
+\newcommand{\PairCGemini}{14 to 25 & -34.5\% & -3.04}
+\newcommand{\PairDGemini}{8 to 25 & -26.2\% & -2.27}
+\newcommand{\PairEGemini}{17 to 28 & -24.3\% & -2.40}
+\newcommand{\ScoresADeepSeek}{DeepSeek & DSH & 138 & 92.0 & 4 & 44 / 47 / 47 & 18,334 & 6.52\\
+DeepSeek & Skill-first & 139 & 92.7 & 0 & 43 / 49 / 47 & 15,776 & 5.63\\}
+\newcommand{\CIADeepSeek}{[-4.0, +5.3]}
+\newcommand{\TokenADeepSeek}{-14.0\%}
+\newcommand{\TimeADeepSeek}{-13.7\%}
+\newcommand{\PairADeepSeek}{30 to 30 & -8.5\% & -0.25}
+\newcommand{\PairBDeepSeek}{27 to 28 & -20.2\% & -1.11}
+\newcommand{\PairCDeepSeek}{25 to 28 & -18.2\% & -1.01}
+\newcommand{\PairDDeepSeek}{28 to 25 & -13.4\% & -1.11}
+\newcommand{\PairEDeepSeek}{28 to 28 & -9.7\% & -0.95}
+\newcommand{\ScoresBGemini}{Gemini & DSH & 23 & 15.3 & 38 & 6 / 10 / 7 & 16,111 & 12.89\\
+Gemini & Schema V1 & 52 & 34.7 & 22 & 18 / 16 / 18 & 21,319 & 13.99\\
+Gemini & Schema V2 & 41 & 27.3 & 42 & 11 / 15 / 15 & 17,855 & 11.67\\}
+\newcommand{\CIBGemini}{[+12.0, +26.7]}
+\newcommand{\TokenBGemini}{+32.3\%}
+\newcommand{\TimeBGemini}{+8.5\%}
+\newcommand{\PairFGemini}{5 to 18 & +25.2\% & +1.74}
+\newcommand{\PairGGemini}{8 to 16 & +50.6\% & +5.00}
+\newcommand{\PairHGemini}{1 to 1 & +7.3\% & -1.01}
+\newcommand{\PairIGemini}{5 to 7 & +19.4\% & -2.49}
+\newcommand{\PairJGemini}{4 to 10 & +67.5\% & +2.23}
+\newcommand{\ScoresBDeepSeek}{DeepSeek & DSH & 149 & 99.3 & 0 & 50 / 50 / 49 & 22,694 & 5.73\\
+DeepSeek & Single-pass & 148 & 98.7 & 0 & 50 / 49 / 49 & 23,026 & 5.63\\}
+\newcommand{\CIBDeepSeek}{[-2.7, +1.3]}
+\newcommand{\TokenBDeepSeek}{+1.5\%}
+\newcommand{\TimeBDeepSeek}{-1.6\%}
+\newcommand{\PairFDeepSeek}{30 to 30 & +9.3\% & +0.39}
+\newcommand{\PairGDeepSeek}{30 to 29 & -1.0\% & -0.23}
+\newcommand{\PairHDeepSeek}{29 to 30 & +7.4\% & +0.15}
+\newcommand{\PairIDeepSeek}{30 to 29 & +3.8\% & -0.40}
+\newcommand{\PairJDeepSeek}{30 to 30 & -11.7\% & -0.38}
+\newcommand{\ScreenE}{DSH & 6 & 14 & 14,225 & 14.17 & 50 & 0 & 23,068 & 6.28\\}
+\newcommand{\ScreenM}{Budget & 4 & 14 & 17,215 & 11.86 & 49 & 0 & 27,268 & 9.59\\}
+\newcommand{\ScreenK}{Single-pass & 6 & 17 & 24,862 & 14.08 & 50 & 0 & 22,446 & 6.08\\}
+\newcommand{\ScreenL}{Fused & 8 & 22 & 25,667 & 15.37 & 49 & 0 & 25,960 & 7.71\\}
+\newcommand{\ScreenI}{Schema V1 & 18 & 9 & 22,214 & 15.58 & 48 & 0 & 24,162 & 6.13\\}
+\newcommand{\ScreenJ}{Schema V2 & 11 & 15 & 13,991 & 9.51 & 46 & 0 & 27,632 & 6.24\\}
+\newcommand{\TaskA}{Debt maturities & \PairAGemini{} & \PairADeepSeek{}\\}
+\newcommand{\TaskB}{Lease liabilities & \PairBGemini{} & \PairBDeepSeek{}\\}
+\newcommand{\TaskC}{Revenue consolidation & \PairCGemini{} & \PairCDeepSeek{}\\}
+\newcommand{\TaskD}{Tax reconciliation & \PairDGemini{} & \PairDDeepSeek{}\\}
+\newcommand{\TaskE}{Diluted EPS & \PairEGemini{} & \PairEDeepSeek{}\\}
+\newcommand{\TaskF}{Filing retrieval & \PairFGemini{} & \PairFDeepSeek{}\\}
+\newcommand{\TaskG}{Ratio evidence & \PairGGemini{} & \PairGDeepSeek{}\\}
+\newcommand{\TaskH}{Cash-flow audit & \PairHGemini{} & \PairHDeepSeek{}\\}
+\newcommand{\TaskI}{Restatement growth & \PairIGemini{} & \PairIDeepSeek{}\\}
+\newcommand{\TaskJ}{Covenant screening & \PairJGemini{} & \PairJDeepSeek{}\\}
+\newcommand{\OriginalCount}{142}
+\newcommand{\OriginalNoTag}{0}
+\newcommand{\OriginalSkill}{150}
+\newcommand{\OriginalBlocked}{0}
+\newcommand{\OriginalPer}{19,289}
+\newcommand{\OriginalValid}{150}
+\newcommand{\OriginalTrial}{48 / 47 / 47}
+\newcommand{\NewCount}{139}
+\newcommand{\NewNoTag}{0}
+\newcommand{\NewSkill}{150}
+\newcommand{\NewBlocked}{0}
+\newcommand{\NewPer}{17,024}
+\newcommand{\NewValid}{150}
+\newcommand{\NewTrial}{43 / 49 / 47}
+\newcommand{\GemCount}{59}
+\newcommand{\GemNoTag}{71}
+\newcommand{\GemSkill}{133}
+\newcommand{\GemBlocked}{0}
+\newcommand{\GemPer}{61,430}
+\newcommand{\GemValid}{138}
+\newcommand{\GemTrial}{18 / 18 / 23}
+\newcommand{\SkCount}{119}
+\newcommand{\SkNoTag}{14}
+\newcommand{\SkSkill}{146}
+\newcommand{\SkBlocked}{0}
+\newcommand{\SkPer}{18,911}
+\newcommand{\SkValid}{143}
+\newcommand{\SkTrial}{45 / 36 / 38}
+\newcommand{\BlCount}{32}
+\newcommand{\BlNoTag}{101}
+\newcommand{\BlSkill}{54}
+\newcommand{\BlBlocked}{5}
+\newcommand{\BlPer}{56,331}
+\newcommand{\BlValid}{141}
+\newcommand{\BlTrial}{12 / 13 / 7}
+\newcommand{\PlCount}{43}
+\newcommand{\PlNoTag}{94}
+\newcommand{\PlSkill}{68}
+\newcommand{\PlBlocked}{0}
+\newcommand{\PlPer}{44,023}
+\newcommand{\PlValid}{145}
+\newcommand{\PlTrial}{15 / 18 / 10}
+\newcommand{\RefCount}{23}
+\newcommand{\RefNoTag}{80}
+\newcommand{\RefSkill}{146}
+\newcommand{\RefBlocked}{0}
+\newcommand{\RefPer}{105,069}
+\newcommand{\RefValid}{112}
+\newcommand{\RefTrial}{6 / 10 / 7}
+\newcommand{\SchemaCount}{52}
+\newcommand{\SchemaNoTag}{60}
+\newcommand{\SchemaSkill}{149}
+\newcommand{\SchemaBlocked}{0}
+\newcommand{\SchemaPer}{61,497}
+\newcommand{\SchemaValid}{128}
+\newcommand{\SchemaTrial}{18 / 16 / 18}
+\newcommand{\GainAGemini}{+40.0}
+\newcommand{\WinsAGemini}{60}
+\newcommand{\StartAGemini}{39.3\%}
+\newcommand{\EndAGemini}{79.3\%}
+\newcommand{\GainADeepSeek}{+0.7}
+\newcommand{\WinsADeepSeek}{1}
+\newcommand{\StartADeepSeek}{92.0\%}
+\newcommand{\EndADeepSeek}{92.7\%}
+\newcommand{\GainBGemini}{+19.3}
+\newcommand{\WinsBGemini}{29}
+\newcommand{\StartBGemini}{15.3\%}
+\newcommand{\EndBGemini}{34.7\%}
+\newcommand{\GainBDeepSeek}{-0.7}
+\newcommand{\WinsBDeepSeek}{-1}
+\newcommand{\StartBDeepSeek}{99.3\%}
+\newcommand{\EndBDeepSeek}{98.7\%}
+\newcommand{\DeepMiss}{11}
+\newcommand{\TraceErrors}{19}
+\newcommand{\DSHTrace}{4}
+\newcommand{\DSHMeasured}{146}
+\newcommand{\OriginalPct}{94.7\%}
+\newcommand{\SavedTokens}{-13.6\%}
+\newcommand{\SavedTime}{-13.3\%}
+\newcommand{\BloomTokens}{-4.8\%}
+\newcommand{\ReaderSummary}{231/250 & 27/250 & 488/500}
+\newcommand{\ReaderDeepSeekPass}{44}
+\newcommand{\ReaderGeminiPass}{18}
+\newcommand{\DiscoverySummary}{243/250 & 13/250 & 493/500}
+\newcommand{\DiscoveryDeepSeekPass}{50}
+\newcommand{\DiscoveryGeminiPass}{6}
+\newcommand{\AllSummary}{474/500 & 40/500 & 981/1,000}
+\newcommand{\AllDeepSeekPass}{94}
+\newcommand{\AllGeminiPass}{24}
+\newcommand{\ReaderBaseCost}{0.3362}
+\newcommand{\ReaderBaseSkillFirst}{131}
+\newcommand{\ReaderBasePer}{61,430}
+\newcommand{\ReaderBaseEmpty}{4}
+\newcommand{\ReaderBaseInput}{20,856}
+\newcommand{\ReaderBaseOutput}{3,306}
+\newcommand{\ReaderBaseTok}{24,162}
+\newcommand{\ReaderBaseSec}{15.87}
+\newcommand{\ReaderBaseTools}{3.15}
+\newcommand{\ReaderNewCost}{0.1813}
+\newcommand{\ReaderNewSkillFirst}{144}
+\newcommand{\ReaderNewPer}{18,911}
+\newcommand{\ReaderNewEmpty}{7}
+\newcommand{\ReaderNewInput}{13,397}
+\newcommand{\ReaderNewOutput}{1,606}
+\newcommand{\ReaderNewTok}{15,002}
+\newcommand{\ReaderNewSec}{10.38}
+\newcommand{\ReaderNewTools}{2.03}
+\newcommand{\DeepBaseCost}{0.2016}
+\newcommand{\DeepBaseSkillFirst}{146}
+\newcommand{\DeepBasePer}{19,397}
+\newcommand{\DeepBaseEmpty}{0}
+\newcommand{\DeepBaseInput}{17,792}
+\newcommand{\DeepBaseOutput}{542}
+\newcommand{\DeepBaseTok}{18,334}
+\newcommand{\DeepBaseSec}{6.52}
+\newcommand{\DeepBaseTools}{3.39}
+\newcommand{\DeepNewCost}{0.1702}
+\newcommand{\DeepNewSkillFirst}{150}
+\newcommand{\DeepNewPer}{17,024}
+\newcommand{\DeepNewEmpty}{0}
+\newcommand{\DeepNewInput}{15,394}
+\newcommand{\DeepNewOutput}{382}
+\newcommand{\DeepNewTok}{15,776}
+\newcommand{\DeepNewSec}{5.63}
+\newcommand{\DeepNewTools}{2.34}
+\newcommand{\VoneCost}{0.3103}
+\newcommand{\VoneSkillFirst}{143}
+\newcommand{\VonePer}{61,497}
+\newcommand{\VoneEmpty}{16}
+\newcommand{\VoneInput}{18,203}
+\newcommand{\VoneOutput}{3,116}
+\newcommand{\VoneTok}{21,319}
+\newcommand{\VoneSec}{13.99}
+\newcommand{\VoneTools}{2.61}
+\newcommand{\VtwoCost}{0.2623}
+\newcommand{\VtwoSkillFirst}{149}
+\newcommand{\VtwoPer}{65,323}
+\newcommand{\VtwoEmpty}{35}
+\newcommand{\VtwoInput}{15,515}
+\newcommand{\VtwoOutput}{2,340}
+\newcommand{\VtwoTok}{17,855}
+\newcommand{\VtwoSec}{11.67}
+\newcommand{\VtwoTools}{2.20}
+\newcommand{\LayoutF}{Filing retrieval & 5 & 18 & 14 & 4 & 6 & 28,399 & 20,065\\}
+\newcommand{\LayoutG}{Ratio evidence & 8 & 16 & 12 & 2 & 4 & 22,685 & 17,669\\}
+\newcommand{\LayoutH}{Cash-flow audit & 1 & 1 & 1 & 5 & 8 & 13,638 & 18,072\\}
+\newcommand{\LayoutI}{Restatement growth & 5 & 7 & 7 & 3 & 12 & 21,262 & 14,689\\}
+\newcommand{\LayoutJ}{Covenant screening & 4 & 10 & 7 & 8 & 12 & 20,611 & 18,779\\}
+\newcommand{\LayoutAll}{\textbf{Overall} & 23 & 52 & 41 & 22 & 42 & 21,319 & 17,855\\}
+\newcommand{\PairCount}{95}
+\newcommand{\PairOneTokens}{22,420}
+\newcommand{\PairOneRight}{41}
+\newcommand{\PairTwoTokens}{21,451}
+\newcommand{\PairTwoRight}{33}
+\newcommand{\SaveBoth}{4.3\%}
+\newcommand{\SaveSchema}{16.2\%}
+\newcommand{\SavePerReply}{41.5\%}
+\newcommand{\GapTokens}{3,464}
+\newcommand{\GapPass}{11}
+\newcommand{\GapErrors}{20}
+\newcommand{\GainTwo}{18}
+\newcommand{\LayoutDelta}{-7.3}
+\newcommand{\LayoutTime}{2.32}
+\newcommand{\LayoutOverhead}{+10.8\%}
+\newcommand{\LayoutOneGain}{21}
+\newcommand{\BaseTrial}{DSH & 6 & 10 & 7\\}
+\newcommand{\OneTrial}{Schema V1 & 18 & 16 & 18\\}
+\newcommand{\TwoTrial}{Schema V2 & 11 & 15 & 15\\}
+\newcommand{\PreviewNum}{22}
+\newcommand{\PreviewPass}{14}
+\newcommand{\SkipNum}{28}
+\newcommand{\SkipPass}{4}
+\newcommand{\LayoutDeepSeek}{37}
+\newcommand{\LayoutGemini}{6}
+\newcommand{\DeepBaseSaved}{0.2061}
+\newcommand{\DeepBaseFirstSaved}{150}
+\newcommand{\DeepOrder}{DSH, first attempts & 44 & 47 & 47\\}
+\newcommand{\FusionCost}{+80.4\%}
+\newcommand{\FirstSaving}{2.7\%}
+\newcommand{\LossCount}{1}
+\newcommand{\SchemaVtwoValid}{108}
+\newcommand{\VtwoCorrect}{41}
+\newcommand{\NoMetricsA}{0}
+\newcommand{\NoMetricsB}{1}
+\newcommand{\NoMetricsC}{2}
+\newcommand{\NoMetricsD}{1}
+\newcommand{\NoMetricsE}{0}
+\newcommand{\RelativeAGemini}{37.9\%}
+\newcommand{\PointsAGemini}{40}
+\newcommand{\RelativeADeepSeek}{14.0\%}
+\newcommand{\PointsADeepSeek}{0.7}
+\newcommand{\RelativeBGemini}{32.3\%}
+\newcommand{\PointsBGemini}{19.3}
+\newcommand{\RelativeBDeepSeek}{1.5\%}
+\newcommand{\PointsBDeepSeek}{0.7}
+\newcommand{\PilotGain}{2}
+\newcommand{\LayoutRatio}{4}
+\newcommand{\LayoutFacts}{14}
+\newcommand{\CovGain}{6}
+\newcommand{\CovSecond}{3}

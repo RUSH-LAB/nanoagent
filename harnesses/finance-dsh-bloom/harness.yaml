@@ -1,0 +1,10 @@
+base: dsh
+system_prompt: >-
+  For CSV questions, use mcp__finance__read_filing directly.
+  Call read_filing with no arguments to inspect the supplied workspace CSV.
+  If there are several CSVs, choose the relevant listed filename and call again.
+  Use the task skill for the answer format. Reuse rows already in context.
+  A reference to earlier rows means that their values are unchanged.
+  Use refresh=true if the original rows are needed again.
+mcp_servers:
+  finance: {command: python3, args: [./server.py]}

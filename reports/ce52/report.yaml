@@ -1,0 +1,6 @@
+# Course report template, ordered by contributor and experimental condition.
+tasks: [debt-maturity-schedule, lease-liability-reconciliation, revenue-consolidation-review, tax-bridge-review, eps-dilution-review, financial-filing-fact-retriever, financial-ratio-evidence-builder, cash-flow-bridge-auditor, restatement-aware-growth-calculator, financial-covenant-screener]
+models: [deepseek/deepseek-v4.1-flash-1017, google/gemini-2.5-flash-lite]
+harnesses: [claude, codex, hermes, pi, dsh, finance-dsh-plain, finance-dsh-bloom, finance-dsh-skill, dsh-schema, dsh-schema-v2, dsh-single-pass, dsh-fused, dsh-budget]
+hashes: [65066c91, b264227b, e7919430, 57f30870, 35d570db, 6c24462e, 5c2d8d71, 9fc21a84, 65fdcaf0, 3da3f288]
+versions: [2.1.332, 0.167.0, 0.19.0, 1.8.0, 0.2.2-rc.1, 552b9fe9, 6fdf6d4c, cf00a592, 83196c27, f8670089, f0a63940, 21256df1, 992186ad]
