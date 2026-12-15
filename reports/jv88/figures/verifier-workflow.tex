@@ -1,0 +1,61 @@
+% Rebuild the figure alone with pdflatex verifier-workflow.tex.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=.98]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{pale}{HTML}{EDF7F6}
+\definecolor{muted}{HTML}{37546C}
+\definecolor{edge}{HTML}{A0B6C6}
+\definecolor{soft}{HTML}{F3F6FA}
+\definecolor{rule}{HTML}{8FBDB9}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,inner sep=0pt,outer sep=0pt,
+  box/.style={rounded corners=3pt,fill=soft,draw=edge,line width=.65pt},
+  dev/.style={box,fill=pale,draw=rule},
+  title/.style={font=\fontsize{10.2}{12}\selectfont\bfseries,text=ink,anchor=west},
+  body/.style={font=\fontsize{9.5}{11.5}\selectfont,text=muted,anchor=west,align=left},
+  label/.style={font=\fontsize{10}{12}\selectfont\bfseries,anchor=west},
+  path/.style={line width=1.05pt,draw=muted,rounded corners=3pt},
+  arrow/.style={path,-{Stealth[length=5pt,width=5.1pt]}}]
+\node[label,text=teal] at (0,6) {Development with Claude Code};
+\draw[rule,line width=.6pt] (158,6)--(464,6);
+\draw[dev] (0,19) rectangle (140,74);
+\draw[dev] (162,19) rectangle (302,74);
+\draw[dev] (324,19) rectangle (464,74);
+\node[title] at (9,32) {My prompts};
+\node[body] at (9,55) {Define valid answers and\\identify likely mistakes.};
+\node[title] at (171,32) {Python verifier};
+\node[body] at (171,55) {Revise the shared solver\\and case checks.};
+\node[title] at (333,32) {Offline tests};
+\node[body] at (333,55) {Test valid answers, common\\mistakes and edge cases.};
+\draw[arrow,draw=teal] (142,46.5)--(160,46.5);
+\draw[arrow,draw=teal] (304,46.5)--(322,46.5);
+\node[label,text=ink] at (0,94) {Scoring without an LLM};
+\draw[edge,line width=.6pt] (131,94)--(464,94);
+\foreach \y in {107,170}{
+  \draw[box] (0,\y) rectangle ++(135,53);
+  \draw[box] (156,\y) rectangle ++(146,53);
+  \draw[arrow] (137,\y+26.5)--(154,\y+26.5);
+}
+\node[title] at (9,120) {Case inputs};
+\node[body] at (9,142) {Original files and conditions\\from the user’s request};
+\node[title] at (165,120) {Expected result};
+\node[body] at (165,142) {Compute the answer or derive\\the constraints on valid orders.};
+\node[title] at (9,183) {Agent submission};
+\node[body] at (9,205) {Final response or output file\\from the agent’s workspace};
+\node[title] at (165,183) {Submitted result};
+\node[body] at (165,205) {Parse the reply or file. Run\\SQL on database copies.};
+\draw[path] (304,133.5)--(320,133.5)--(320,196.5)--(304,196.5);
+\draw[arrow] (320,165)--(337,165);
+\fill[muted] (320,165) circle (1.65pt);
+\fill[ink,rounded corners=3pt] (339,120) rectangle (464,210);
+\node[title,text=white] at (349,135) {Verifier decision};
+\node[body,text=white] at (349,158) {Check the format and\\the task requirements.};
+\draw[white!48!ink] (349,177)--(454,177);
+\node[body,text=white] at (349,193) {Pass or fail with a reason};
+\end{tikzpicture}
+\end{document}
