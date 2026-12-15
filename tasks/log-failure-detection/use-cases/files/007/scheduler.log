@@ -1,0 +1,87 @@
+2026-01-21T02:15:00Z scheduler: evening batch started, 7 jobs, 2 workers
+2026-01-21T02:15:00Z seq=1 job=load-claims QUEUED
+2026-01-21T02:38:21Z scheduler: load-claims failed, next try in 5 min
+2026-01-21T02:43:20Z seq=4 job=load-claims QUEUED
+2026-01-21T02:50:00Z seq=6 job=warm-quote-cache QUEUED
+2026-01-21T02:15:00Z worker-1 heartbeat
+2026-01-21T02:15:02Z seq=2 job=load-claims START
+2026-01-21T02:16:10Z worker-1 load-claims: 3 claim files found, 52,118 claims
+2026-01-21T02:30:00Z worker-1 heartbeat
+2026-01-21T02:31:55Z worker-1 load-claims: 18,400 of 52,118 claims loaded
+2026-01-21T02:38:20Z worker-1 load-claims: DeadlockDetected on claims.open_items, rolled back
+2026-01-21T02:38:20Z seq=3 job=load-claims ERROR
+2026-01-21T02:43:24Z seq=5 job=load-claims START
+2026-01-21T02:45:00Z worker-1 heartbeat
+2026-01-21T02:58:41Z worker-1 load-claims: 27,900 of 52,118 claims loaded
+2026-01-21T02:15:00Z worker-2 heartbeat
+2026-01-21T02:30:00Z worker-2 heartbeat
+2026-01-21T02:45:00Z worker-2 heartbeat
+2026-01-21T02:50:02Z seq=7 job=warm-quote-cache START
+2026-01-21T02:50:40Z worker-2 warm-quote-cache: reading the quotes of the last 30 days
+2026-01-21T03:12:09Z scheduler: load-claims done, match-policies and score-fraud can start
+2026-01-21T03:12:10Z seq=10 job=match-policies QUEUED
+2026-01-21T03:12:11Z seq=11 job=score-fraud QUEUED
+2026-01-21T03:31:00Z seq=14 job=snapshot-claims-db QUEUED
+2026-01-21T03:31:01Z scheduler: snapshot-claims-db waiting for a free worker (2/2 busy)
+2026-01-21T03:39:58Z seq=15 job=export-regulator-file QUEUED
+2026-01-21T03:40:02Z scheduler: export-regulator-file failed, next try in 15 min
+2026-01-21T03:40:03Z scheduler: snapshot-claims-db waiting, the backup volume can't be mounted
+2026-01-21T03:41:30Z seq=20 job=send-claim-letters QUEUED
+2026-01-21T03:41:31Z scheduler: send-claim-letters waiting for export-regulator-file
+2026-01-21T03:52:08Z scheduler: the backup volume is mounted again
+2026-01-21T03:55:00Z seq=22 job=export-regulator-file QUEUED
+2026-01-21T03:00:00Z worker-1 heartbeat
+2026-01-21T03:07:19Z worker-1 load-claims: 45,500 of 52,118 claims loaded
+2026-01-21T03:12:07Z worker-1 load-claims: 52,118 claims loaded
+2026-01-21T03:12:08Z seq=9 job=load-claims SUCCESS
+2026-01-21T03:12:12Z seq=12 job=match-policies START
+2026-01-21T03:15:00Z worker-1 heartbeat
+2026-01-21T03:21:47Z worker-1 match-policies: 20,311 claims matched, 44 without a policy
+2026-01-21T03:30:00Z worker-1 heartbeat
+2026-01-21T03:38:52Z worker-1 match-policies: 52,118 claims matched, 107 without a policy
+2026-01-21T03:40:00Z seq=16 job=match-policies SUCCESS
+2026-01-21T03:40:00Z seq=17 job=export-regulator-file START
+2026-01-21T03:40:00Z worker-1 export-regulator-file: could not resolve host sftp.regulator.example
+2026-01-21T03:40:00Z seq=18 job=export-regulator-file ERROR
+2026-01-21T03:45:00Z worker-1 heartbeat
+2026-01-21T03:47:15Z worker-1 can't reach the time server, keeping the last offset
+2026-01-21T03:55:03Z seq=23 job=export-regulator-file START
+2026-01-21T03:55:04Z worker-1 export-regulator-file: building the file, 52,011 claims
+2026-01-21T03:00:00Z worker-2 heartbeat
+2026-01-21T03:06:11Z worker-2 warm-quote-cache: 9,870 quotes cached
+2026-01-21T03:06:12Z seq=8 job=warm-quote-cache SUCCESS
+2026-01-21T03:13:00Z seq=13 job=score-fraud START
+2026-01-21T03:13:04Z worker-2 score-fraud: model fraud-2025-11 loaded
+2026-01-21T03:15:00Z worker-2 heartbeat
+2026-01-21T03:25:30Z worker-2 score-fraud: 20,000 of 52,118 claims scored
+2026-01-21T03:30:00Z worker-2 heartbeat
+2026-01-21T03:35:16Z worker-2 score-fraud: 40,000 of 52,118 claims scored
+2026-01-21T03:40:01Z worker-2 score-fraud: 52,118 claims scored, 63 flagged for review
+2026-01-21T03:40:01Z seq=19 job=score-fraud SUCCESS
+2026-01-21T03:45:00Z worker-2 heartbeat
+2026-01-21T03:52:10Z seq=21 job=snapshot-claims-db START
+2026-01-21T04:06:13Z scheduler: send-claim-letters failed, no retries configured
+2026-01-21T04:31:48Z scheduler: evening batch ended, 1 job failed
+2026-01-21T04:00:00Z worker-1 heartbeat
+2026-01-21T04:02:29Z worker-1 export-regulator-file: file uploaded, 8.4 MB
+2026-01-21T04:02:30Z seq=24 job=export-regulator-file SUCCESS
+2026-01-21T04:05:00Z seq=25 job=send-claim-letters START
+2026-01-21T04:05:03Z worker-1 send-claim-letters: 214 letters to send
+2026-01-21T04:06:12Z worker-1 send-claim-letters: the print service answered 503
+2026-01-21T04:06:12Z seq=26 job=send-claim-letters ERROR
+2026-01-21T04:15:00Z worker-1 heartbeat
+2026-01-21T04:30:00Z worker-1 heartbeat
+2026-01-21T04:45:00Z worker-1 heartbeat
+2026-01-21T04:00:00Z worker-2 heartbeat
+2026-01-21T04:10:22Z worker-2 snapshot-claims-db: 41.0 of 88.2 GB written
+2026-01-21T04:15:00Z worker-2 heartbeat
+2026-01-21T04:30:00Z worker-2 heartbeat
+2026-01-21T04:31:46Z worker-2 snapshot-claims-db: 88.2 GB written, checksum ok
+2026-01-21T04:31:47Z seq=27 job=snapshot-claims-db SUCCESS
+2026-01-21T04:45:00Z worker-2 heartbeat
+2026-01-21T05:00:00Z worker-1 heartbeat
+2026-01-21T05:15:00Z worker-1 heartbeat
+2026-01-21T05:30:00Z worker-1 heartbeat
+2026-01-21T05:00:00Z worker-2 heartbeat
+2026-01-21T05:15:00Z worker-2 heartbeat
+2026-01-21T05:30:00Z worker-2 heartbeat

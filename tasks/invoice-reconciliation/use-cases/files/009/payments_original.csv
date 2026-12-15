@@ -1,0 +1,30 @@
+Reference,Date,Invoice,Customer,Method,Amount
+T-5107,2026-07-24,26-0368,Coldwater Brewing,ACH,1744.80
+T-5109,2026-07-31,26-0372,Larkin & Mott Architects,ACH,2100.00
+T-5112,2026-08-07,26-0377,Quill & Ember Stationers,Card,430.00
+T-5114,2026-08-12,26-0381,Marrow Street Books,Check,604.10
+T-5118,2026-08-20,26-0386,Halberd Security,ACH,1620.00
+T-5121,2026-08-28,26-0372,Larkin & Mott Architects,ACH,2100.00
+T-5122,2026-08-28,26-0390,Sable Point Marina,Wire,2000.00
+T-5126,2026-09-04,26-0377,Quill & Ember Stationers,Card,4300.00
+T-5130,2026-09-10,26-0394,Vantage Property Group,Wire,3675.00
+T-5131,2026-09-11,26-0398,Juno Textiles,Check,1240.00
+T-5135,2026-09-18,26-0386,Halberd Security,ACH,1620.00
+T-5138,2026-09-22,26-0407,Coldwater Brewing,ACH,963.20
+T-5140,2026-09-25,26-0390,Sable Point Marina,Wire,2415.75
+T-5143,2026-09-30,26-0403,Larkin & Mott Architects,ACH,2800.00
+T-5146,2026-10-02,26-0412,Pelham Orthopedics,Check,1240.00
+T-5147,2026-10-02,26-0377,Quill & Ember Stationers,Card,430.00
+T-5150,2026-10-08,26-0425,Vantage Property Group,Wire,3675.00
+T-5153,2026-10-13,26-0419,Marrow Street Books,Check,520.00
+T-5155,2026-10-14,26-0416,Halberd Security,ACH,1620.00
+T-5158,2026-10-16,26-0398,Juno Textiles,Check,720.00
+T-5159,2026-10-16,26-0412,Pelham Orthopedics,Check,1240.00
+T-5162,2026-10-21,26-0368,Coldwater Brewing,ACH,963.20
+T-5164,2026-10-22,26-0416,Halberd Security,ACH,1000.00
+T-5166,2026-10-26,26-0403,Larkin & Mott Architects,ACH,2800.00
+T-5169,2026-10-28,26-0381,Marrow Street Books,Refund,54.10
+T-5171,2026-10-30,26-0425,Vantage Property Group,Wire,3675.00
+T-5173,2026-11-03,26-0416,Halberd Security,ACH,1620.00
+T-5175,2026-11-05,26-0431,Pelham Orthopedics,Check,1300.00
+T-5178,2026-11-09,26-0428,Juno Textiles,Check,865.00

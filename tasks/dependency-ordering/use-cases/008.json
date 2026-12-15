@@ -1,0 +1,8 @@
+{
+  "prompt": "Our pipeline has the same reusable deployment workflow for staging and production. I need to understand the execution order for the individual jobs within the deployments from the workflow files.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".github/workflows/deploy.yml": "use-cases/files/008/.github/workflows/deploy.yml",
+    ".github/workflows/pipeline.yml": "use-cases/files/008/.github/workflows/pipeline.yml"
+  }
+}

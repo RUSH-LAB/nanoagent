@@ -1,0 +1,7 @@
+{
+  "prompt": "We are releasing a new software product that uses several of our services, but we only have one runner available. Can you determine the execution order of the release workflow’s jobs to complete the release?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".github/workflows/release.yml": "use-cases/files/006/.github/workflows/release.yml"
+  }
+}

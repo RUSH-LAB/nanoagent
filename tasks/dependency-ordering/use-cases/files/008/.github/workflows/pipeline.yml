@@ -1,0 +1,52 @@
+name: Appointments
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy-production:
+    needs: acceptance-tests
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: production
+      image: ${{ github.sha }}
+    secrets: inherit
+
+  deploy-staging:
+    needs: [image, unit-tests]
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: staging
+      image: ${{ github.sha }}
+    secrets: inherit
+
+  acceptance-tests:
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx playwright test --config acceptance.config.ts
+        env:
+          BASE_URL: https://staging.appointments.example.com
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t registry.example.com/appointments:${{ github.sha }} .
+      - run: docker push registry.example.com/appointments:${{ github.sha }}
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test
+
+  tell-front-desks:
+    runs-on: ubuntu-latest
+    needs: deploy-production
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/mail-front-desks.sh CHANGES.md

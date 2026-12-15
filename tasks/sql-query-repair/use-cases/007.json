@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm reviewing our contractor expenses, and the attached query appears to be omitting some costs while overstating others. Could you correct it using the attached database? I need one row per job showing the total cost of tool purchases, paid labor, and their combined cost. Count every recorded tool purchase and every labor payment marked as paid. Include all jobs, even those with no recorded expenses, and use zero for any missing expense category. The report should contain job_id, tool_cost_cents, labor_cost_cents, and total_cost_cents.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "contractor_jobs.db": "use-cases/files/007/contractor_jobs.db",
+    "job_costs.sql": "use-cases/files/007/job_costs.sql"
+  }
+}

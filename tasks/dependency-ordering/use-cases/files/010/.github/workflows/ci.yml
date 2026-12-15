@@ -1,0 +1,156 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NODE_VERSION: 22
+
+jobs:
+  # Everything else starts from here
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable && pnpm install --frozen-lockfile
+
+  lint:
+    runs-on: ubuntu-latest
+    needs: install
+    steps:
+      - run: pnpm lint
+
+  typecheck:
+    runs-on: ubuntu-latest
+    needs: install
+    steps:
+      - run: pnpm typecheck
+
+  licenses:
+    runs-on: ubuntu-latest
+    needs: install
+    steps:
+      - run: pnpm licenses list --prod
+
+  shared:
+    runs-on: ubuntu-latest
+    needs: [lint, typecheck]
+    steps:
+      - run: pnpm --filter shared build
+
+  # API
+  api-build:
+    runs-on: ubuntu-latest
+    needs: [shared, console-bundle]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: console
+          path: apps/api/public/console
+      - run: pnpm --filter api build
+
+  api-tests:
+    runs-on: ubuntu-latest
+    needs: api-build
+    services:
+      postgres:
+        image: postgres:17
+    steps:
+      - run: pnpm --filter api test
+
+  api-spec:
+    runs-on: ubuntu-latest
+    needs: api-build
+    steps:
+      - run: pnpm --filter api export-openapi > openapi.json
+
+  api-client:
+    runs-on: ubuntu-latest
+    needs: [shared, api-spec]
+    steps:
+      - run: pnpm --filter client generate openapi.json
+      - run: pnpm --filter client build
+
+  # Phone apps
+  android-build:
+    runs-on: ubuntu-latest
+    needs: shared
+    steps:
+      - run: pnpm --filter mobile android:build
+
+  android-tests:
+    runs-on: ubuntu-latest
+    needs: android-build
+    steps:
+      - run: pnpm --filter mobile android:test
+
+  ios-build:
+    runs-on: macos-latest
+    needs: shared
+    steps:
+      - run: pnpm --filter mobile ios:build
+
+  ios-tests:
+    runs-on: macos-latest
+    needs: ios-build
+    steps:
+      - run: pnpm --filter mobile ios:test
+
+  # Admin console
+  console-build:
+    runs-on: ubuntu-latest
+    needs: [shared, api-client]
+    steps:
+      - run: pnpm --filter console build
+
+  console-screenshots:
+    runs-on: ubuntu-latest
+    needs: console-build
+    steps:
+      - run: pnpm --filter console test:screenshots
+
+  console-bundle:
+    runs-on: ubuntu-latest
+    needs:
+      - console-screenshots
+    steps:
+      - run: pnpm --filter console bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: console
+          path: apps/console/dist
+
+  # Handbook
+  handbook:
+    runs-on: ubuntu-latest
+    needs: shared
+    steps:
+      - run: pnpm --filter handbook build
+
+  handbook-links:
+    runs-on: ubuntu-latest
+    needs: handbook
+    steps:
+      - run: pnpm --filter handbook check-links
+
+  # Try it out
+  image:
+    runs-on: ubuntu-latest
+    needs: [api-tests, licenses]
+    steps:
+      - run: docker build -t registry.example.com/studio:${{ github.sha }} .
+
+  preview:
+    runs-on: ubuntu-latest
+    needs: image
+    environment: preview
+    steps:
+      - run: ./tools/preview.sh ${{ github.sha }}
+
+  preview-tests:
+    runs-on: ubuntu-latest
+    needs: [preview, android-tests, ios-tests]
+    steps:
+      - run: pnpm --filter e2e test

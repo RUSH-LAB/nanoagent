@@ -1,0 +1,8 @@
+{
+  "prompt": "One of my teammates submitted a pull request that changes our program. Before I approve it, tell me the order the jobs would run if we merged the pull request.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".github/workflows/main.yml": "use-cases/files/009/.github/workflows/main.yml",
+    "184.patch": "use-cases/files/009/184.patch"
+  }
+}

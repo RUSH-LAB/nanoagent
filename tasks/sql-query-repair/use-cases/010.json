@@ -1,0 +1,8 @@
+{
+  "prompt": "Our room booking system is reporting duplicate scheduling conflicts and occasionally flagging back-to-back reservations. Could you fix the attached query using the booking database? Two distinct bookings conflict when they reserve the same room for overlapping periods of time. A booking that ends exactly when another begins is allowed. Exclude cancelled bookings and check all remaining bookings in the database. Report each conflicting pair exactly once, placing the smaller numerical booking ID first. The required columns are room_id, booking_id_1, and booking_id_2.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "room_bookings.db": "use-cases/files/010/room_bookings.db",
+    "booking_conflicts.sql": "use-cases/files/010/booking_conflicts.sql"
+  }
+}

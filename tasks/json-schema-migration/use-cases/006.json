@@ -1,0 +1,7 @@
+{
+  "prompt": "The membership software at the climbing gym recently upgraded and now contains members from both systems. Can you move everyone into users_v2.json?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "members_export.json": "use-cases/files/006/members_export.json"
+  }
+}

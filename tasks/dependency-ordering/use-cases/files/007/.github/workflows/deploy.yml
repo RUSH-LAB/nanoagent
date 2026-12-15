@@ -1,0 +1,135 @@
+name: Ticket shop
+
+on:
+  push:
+    branches: [main, 'hotfix/**']
+  workflow_dispatch:
+
+concurrency: ticket-shop-deploy
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: composer install --no-progress
+      - run: vendor/bin/phpcs
+
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: composer install --no-progress
+      - uses: actions/cache/save@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('composer.lock') }}
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    needs: install
+    steps:
+      - uses: actions/checkout@v4
+      - run: vendor/bin/phpunit --testsuite unit --coverage-clover coverage.xml
+
+  coverage-report:
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/upload-coverage.sh coverage.xml
+
+  production-check:
+    runs-on: ubuntu-latest
+    needs: production-fix
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/buy-test-ticket.sh https://tickets.example.com
+
+  production-fix:
+    runs-on: ubuntu-latest
+    needs: [staging-check, database-backup]
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/deploy.sh production
+
+  tell-box-office:
+    runs-on: ubuntu-latest
+    needs: production-check
+    steps:
+      - run: ./ci/message.sh box-office "The fix is live"
+
+  staging-check:
+    runs-on: ubuntu-latest
+    needs: staging-fix
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/buy-test-ticket.sh https://staging.tickets.example.com
+
+  load-test:
+    runs-on: ubuntu-latest
+    needs: staging-fix
+    steps:
+      - uses: actions/checkout@v4
+      - run: k6 run ci/load/on-sale-morning.js
+
+  staging-fix:
+    runs-on: ubuntu-latest
+    needs: [package, dependency-scan]
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/deploy.sh staging
+
+  assets:
+    runs-on: ubuntu-latest
+    needs: install
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run build
+
+  dependency-scan:
+    runs-on: ubuntu-latest
+    needs: install
+    steps:
+      - uses: actions/checkout@v4
+      - run: composer audit
+
+  package:
+    runs-on: ubuntu-latest
+    needs:
+      - unit-tests
+      - assets
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/package.sh ticket-shop.tar.gz
+
+  style-guide:
+    runs-on: ubuntu-latest
+    needs: assets
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run build:style-guide
+
+  publish-style-guide:
+    runs-on: ubuntu-latest
+    needs: [style-guide, lint]
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/publish-style-guide.sh
+
+  database-backup:
+    runs-on: ubuntu-latest
+    needs: database-space
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/backup.sh tickets
+
+  database-space:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/check-backup-space.sh tickets

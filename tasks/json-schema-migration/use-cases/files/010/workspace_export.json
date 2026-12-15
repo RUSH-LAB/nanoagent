@@ -1,0 +1,204 @@
+[
+  {
+    "employer": "Harborline Analytics",
+    "zip": "98104",
+    "country": "US",
+    "members": [
+      {
+        "id": 5021,
+        "full_name": "Talia Reyes",
+        "email": "talia.reyes@example.com",
+        "active": "yes"
+      },
+      {
+        "id": 5022,
+        "full_name": "Morten  Gade",
+        "email": "Morten.Gade@example.com",
+        "active": "true",
+        "zip": "98118"
+      },
+      {
+        "id": 5034,
+        "full_name": "Candace Osei",
+        "email": "candace.osei@example.org",
+        "active": "no",
+        "zip": null,
+        "country": null
+      },
+      {
+        "id": 5040,
+        "full_name": "Ravi Chandrasekar",
+        "email": " ravi.c@example.com",
+        "active": "1",
+        "zip": "V5T 1R8",
+        "country": "ca"
+      }
+    ]
+  },
+  {
+    "employer": "Alpine Ledger AG",
+    "zip": "4051",
+    "country": "ch",
+    "members": [
+      {
+        "id": 5003,
+        "full_name": "Lukas Baumgartner",
+        "email": "lukas.b@example.net",
+        "active": "yes",
+        "zip": "",
+        "country": ""
+      },
+      {
+        "id": 5008,
+        "full_name": "Sabine Dreher",
+        "email": "sabine.dreher@example.com",
+        "active": "TRUE",
+        "country": "de"
+      },
+      {
+        "id": 5017,
+        "full_name": "Noémie Girardin",
+        "email": "noemie.girardin@example.org",
+        "active": "y",
+        "zip": "68300",
+        "country": "fr"
+      }
+    ]
+  },
+  {
+    "employer": "Tidewater Legal Aid",
+    "zip": "23510",
+    "country": "US",
+    "members": []
+  },
+  {
+    "employer": "Quiet Fox Studio",
+    "zip": "02143",
+    "country": null,
+    "members": [
+      {
+        "id": 5046,
+        "full_name": "Imani Brooks",
+        "email": "imani.brooks@example.com",
+        "active": "yes"
+      },
+      {
+        "id": 5047,
+        "full_name": "Theo  Karras",
+        "email": "THEO@example.com",
+        "active": " YES ",
+        "zip": "  ",
+        "country": "US"
+      },
+      {
+        "id": 5051,
+        "full_name": "Beatriz Fonseca",
+        "email": "beatriz.fonseca@example.net",
+        "active": "0",
+        "zip": "1200-195",
+        "country": " pt"
+      }
+    ]
+  },
+  {
+    "employer": "Maple & Main Bookkeeping",
+    "zip": "K1P 5M7",
+    "country": "CA",
+    "members": [
+      {
+        "id": 5012,
+        "full_name": "Angus Macleod",
+        "email": "angus.macleod@example.com",
+        "active": "yes",
+        "zip": "K2P 1L4"
+      },
+      {
+        "id": 5013,
+        "full_name": "Priyanka Nair",
+        "email": "priyanka.nair@example.org",
+        "active": "true",
+        "zip": null,
+        "country": "CA"
+      },
+      {
+        "id": 5029,
+        "full_name": "Jean-Luc Fortin",
+        "email": "jl.fortin@example.com ",
+        "active": "no",
+        "zip": " J8X 3Y1 ",
+        "country": "  "
+      },
+      {
+        "id": 5030,
+        "full_name": "Delia Stroud",
+        "email": "delia.stroud@example.net",
+        "active": "yes",
+        "zip": "13669",
+        "country": "us"
+      }
+    ]
+  },
+  {
+    "employer": "Freelancers",
+    "country": "",
+    "members": [
+      {
+        "id": 5055,
+        "full_name": "Zara Whitcombe",
+        "email": "zara.whitcombe@example.com",
+        "active": "yes"
+      },
+      {
+        "id": 5058,
+        "full_name": "Oskar Lindholm",
+        "email": "oskar.lindholm@example.com",
+        "active": "True",
+        "zip": "211 20",
+        "country": "se"
+      },
+      {
+        "id": 5060,
+        "full_name": "Meredith Vance",
+        "email": "MVance@example.org",
+        "active": "active",
+        "zip": "97205"
+      },
+      {
+        "id": 5063,
+        "full_name": "Lim Wei Ting",
+        "email": "weiting.lim@example.com",
+        "active": "1",
+        "zip": null,
+        "country": "sg"
+      }
+    ]
+  },
+  {
+    "employer": "Fjordlys Design",
+    "zip": "0250",
+    "country": " no ",
+    "members": [
+      {
+        "id": 5001,
+        "full_name": "Solveig Dahl",
+        "email": "solveig.dahl@example.com",
+        "active": "yes"
+      },
+      {
+        "id": 5026,
+        "full_name": "Håkon  Myhre",
+        "email": "hakon.myhre@example.net",
+        "active": "TRUE",
+        "zip": "0368"
+      },
+      {
+        "id": 5038,
+        "full_name": "Grace Adeyemi",
+        "email": "grace.adeyemi@example.org",
+        "active": "yes",
+        "zip": "SW9 8EP",
+        "country": "gb"
+      }
+    ]
+  }
+]

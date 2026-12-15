@@ -1,0 +1,68 @@
+2026-01-14T00:00:00Z scheduler: night run started, 7 jobs, 2 workers
+2026-01-14T00:00:00Z seq=1 job=rebuild-recommendations QUEUED
+2026-01-14T00:10:00Z seq=3 job=pull-supplier-feeds QUEUED
+2026-01-14T00:52:42Z scheduler: pull-supplier-feeds failed, next try in 60 min
+2026-01-14T01:52:41Z seq=7 job=pull-supplier-feeds QUEUED
+2026-01-14T01:52:42Z scheduler: pull-supplier-feeds waiting for worker-1
+2026-01-14T02:04:13Z scheduler: pull-supplier-feeds failed, next try in 15 min
+2026-01-14T02:05:00Z seq=10 job=recalc-prices QUEUED
+2026-01-14T02:05:01Z scheduler: recalc-prices waiting, worker-2 is clearing its temp files
+2026-01-14T02:06:38Z seq=11 job=sync-store-stock QUEUED
+2026-01-14T02:09:56Z scheduler: sync-store-stock failed, next try in 70 s
+2026-01-14T02:11:05Z seq=15 job=sync-store-stock QUEUED
+2026-01-14T02:11:07Z seq=18 job=sync-store-stock QUEUED
+2026-01-14T02:17:53Z scheduler: sync-store-stock failed, no retries left
+2026-01-14T02:19:12Z seq=21 job=pull-supplier-feeds QUEUED
+2026-01-14T02:27:00Z seq=24 job=send-reorder-emails QUEUED
+2026-01-14T02:27:01Z scheduler: send-reorder-emails held, the mail relay is closed until 06:00
+2026-01-14T00:10:03Z seq=4 job=pull-supplier-feeds START
+2026-01-14T00:10:05Z worker-1 pull-supplier-feeds: 14 supplier feeds listed
+2026-01-14T00:15:00Z worker-1 heartbeat
+2026-01-14T00:30:00Z worker-1 heartbeat
+2026-01-14T00:31:20Z worker-1 pull-supplier-feeds: 9 of 14 feeds downloaded
+2026-01-14T00:45:00Z worker-1 heartbeat
+2026-01-14T00:52:41Z worker-1 pull-supplier-feeds: TimeoutError: no data from sftp.nordlicht-foods.example for 600 s
+2026-01-14T00:52:41Z seq=5 job=pull-supplier-feeds ERROR
+2026-01-14T01:00:00Z worker-1 heartbeat
+2026-01-14T01:15:00Z worker-1 heartbeat
+2026-01-14T01:30:00Z worker-1 heartbeat
+2026-01-14T01:40:12Z worker-1 stopping for an update
+2026-01-14T01:58:21Z worker-1 started, version 4.11.2
+2026-01-14T01:58:30Z seq=8 job=pull-supplier-feeds START
+2026-01-14T02:00:00Z worker-1 heartbeat
+2026-01-14T02:01:37Z worker-1 pull-supplier-feeds: 9 feeds unchanged, fetching 5
+2026-01-14T02:04:12Z worker-1 pull-supplier-feeds: checksum mismatch in feed 11 of 14 (harbour-dairy)
+2026-01-14T02:04:12Z seq=9 job=pull-supplier-feeds ERROR
+2026-01-14T02:06:40Z seq=12 job=sync-store-stock START
+2026-01-14T02:08:31Z worker-1 sync-store-stock: stores 0001 to 0398 done
+2026-01-14T02:09:55Z worker-1 sync-store-stock: store 0417: connection reset by peer
+2026-01-14T02:09:55Z seq=14 job=sync-store-stock ERROR
+2026-01-14T02:11:07Z seq=16 job=sync-store-stock START
+2026-01-14T02:11:07Z worker-1 sync-store-stock: stock-db:5432 refused the connection
+2026-01-14T02:11:07Z seq=17 job=sync-store-stock ERROR
+2026-01-14T02:11:07Z seq=19 job=sync-store-stock START
+2026-01-14T02:15:00Z worker-1 heartbeat
+2026-01-14T02:17:52Z worker-1 sync-store-stock: stores 0417, 0422 and 0431 can't be reached, giving up
+2026-01-14T02:17:52Z seq=20 job=sync-store-stock ERROR
+2026-01-14T02:19:15Z seq=22 job=pull-supplier-feeds START
+2026-01-14T02:30:00Z worker-1 heartbeat
+2026-01-14T00:00:02Z seq=2 job=rebuild-recommendations START
+2026-01-14T00:15:00Z worker-2 heartbeat
+2026-01-14T00:17:26Z worker-2 rebuild-recommendations: 1,204,881 baskets read
+2026-01-14T00:30:00Z worker-2 heartbeat
+2026-01-14T00:45:00Z worker-2 heartbeat
+2026-01-14T00:58:40Z worker-2 rebuild-recommendations: similarity matrix done
+2026-01-14T01:00:00Z worker-2 heartbeat
+2026-01-14T01:15:00Z worker-2 heartbeat
+2026-01-14T01:24:33Z worker-2 rebuild-recommendations: model written, 312 MB
+2026-01-14T01:24:34Z seq=6 job=rebuild-recommendations SUCCESS
+2026-01-14T01:30:00Z worker-2 heartbeat
+2026-01-14T01:45:00Z worker-2 heartbeat
+2026-01-14T02:00:00Z worker-2 heartbeat
+2026-01-14T02:08:00Z worker-2 temp files cleared, 2.1 GB freed
+2026-01-14T02:08:02Z seq=13 job=recalc-prices START
+2026-01-14T02:13:48Z worker-2 recalc-prices: 41,300 of 96,512 articles priced
+2026-01-14T02:15:00Z worker-2 heartbeat
+2026-01-14T02:26:30Z worker-2 recalc-prices: 96,512 articles priced, 1,877 prices changed
+2026-01-14T02:26:31Z seq=23 job=recalc-prices SUCCESS
+2026-01-14T02:30:00Z worker-2 heartbeat
