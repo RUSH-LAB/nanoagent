@@ -1,0 +1,21 @@
+Student,6,9,11,13,14,16,18,20
+R01,Voting,Points,A real number,Regression,Time Series,C,Along the main diagonal,Support vectors
+R02,first,first,second,second,third,third,third,second
+R03,A,A,B,B,C,C,C,B
+R04,Clustering,Ponits,A category,Regresion,Time Series,D,In the upper diagonal,Support vectros
+R05,Voitng,Points,B. A real number,B. Clustering,Time Seres,second,C. Along the main diagonal,B
+R06,first,second,An image,second,third,third,third,second
+R07,Voting,Points,A real number,Regression,Time Series,C,Along the main diagonal,Support vectors
+R08,stacking,dots connected in order,a number,regression,sequence analysis,,diagonal,"margin points, I think"
+R09,A. Clustering,A. Points,A final: B,first final: second,C. Time Series,D final: C,C or D,B. Support vectors
+R10,B,Lines,a boolean,Classification,Linear Analysis,Input features,A,Centroids
+R11,A,A,B,B,C,C,C,B
+R12,Voting,Bars,A real number,Regression,Time Series,C,Along the main diagonal,Support vectors
+R13,first,first,second,second,third,third,third,second
+R14,A or D,A final: B,B. A category,,third,C. Data labels,C. In the first row,B. Clusters
+R15,A,A,B,B,C,C,C,B
+R16,Voting,Points,A real number,Regression,Time Series,Parameters of the ML algorithm set before training,Along the main diagonal,Support vectors
+R17,B final: Voting,A. Points,B.,A final: B,Time Series,second final: third,C.,B.
+R18,Voitng,Points,A real number,Regression,Time Series,C,Along the main diagonal,Support vectors
+R19,first,first,second,second,third,third,third,second
+R20,A,A,B,B,C,C,C,B

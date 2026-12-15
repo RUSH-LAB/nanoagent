@@ -1,0 +1,4 @@
+{
+  "prompt": "For the closure properties unit I'd like four complement problems: give students a regex and ask for a regex for the complement of its language. Alphabet a and b, ten points each, with the key, the autograder strings and a handout.",
+  "verifier": "verifiers/verifier_010.py"
+}

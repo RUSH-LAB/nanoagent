@@ -1,0 +1,11 @@
+Student,2,7,17,19
+B11,Zero,Zero,False,TP/(TP+FP)
+B12,zero,0.5,TRUE,TP / (TP + FN)
+B13,0,0,F,TN / (TN + FP)
+B14,Minimum,One,False,(TP + TN) / Total
+B15,C,A,B,TP / (TP + FP)
+B16,Zero,Zero,False,TP / (TP + FN)
+B17,Maximum,Depends on the dataset,A,TP / TP + FP
+B18,Zero,Zero,False,TP/(TP+FP)
+B19,Unknown,zero,true,TP/(TP+FP)
+B20,,Zero,,TP/(TP+FF)

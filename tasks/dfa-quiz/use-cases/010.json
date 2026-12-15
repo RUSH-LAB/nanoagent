@@ -1,0 +1,4 @@
+{
+  "prompt": "Forwarding this from Prof. Okafor, can you take care of it?\n\nHi Dana, for next week's quiz could you prepare five DFA questions over a and b, 40 points in total, all worth the same? This time every question should combine exactly two conditions (like starts with something and has an even number of something), since it's product construction week. Aim for smallest DFAs of 4 to 7 states. I'll need the key with the autograder tests and a handout for the students.\nThanks, Ngozi",
+  "verifier": "verifiers/verifier_010.py"
+}

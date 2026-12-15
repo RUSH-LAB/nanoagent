@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm reusing HW4 from last term, the handout is in the folder, and I exported last term's Gradescope responses too. Can you make the key and autograder tests for the three problems, and make sure every wrong answer in that export would lose points? Leave the handout alone.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "hw4.tex": "use-cases/files/005/hw4.tex",
+    "hw4-responses.csv": "use-cases/files/005/hw4-responses.csv"
+  }
+}

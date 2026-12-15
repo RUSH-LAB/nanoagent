@@ -1,0 +1,9 @@
+{
+  "prompt": "Several volunteers changed their minds more than once during the library refresher. The notes from the desk are all in one export. Please mark the quiz for me.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "exam.txt": "use-cases/files/009/exam.txt",
+    "key.csv": "use-cases/files/009/key.csv",
+    "responses.csv": "use-cases/files/009/responses.csv"
+  }
+}

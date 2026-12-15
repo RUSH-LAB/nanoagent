@@ -1,0 +1,492 @@
+{
+  "problems": [
+    {
+      "points": 20,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "match": "all",
+        "conditions": [
+          {
+            "kind": "contains",
+            "word": "aa"
+          }
+        ]
+      },
+      "dfa": {
+        "states": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "start": "q0",
+        "accept": [
+          "q2"
+        ],
+        "transitions": {
+          "q0": {
+            "a": "q1",
+            "b": "q0"
+          },
+          "q1": {
+            "a": "q2",
+            "b": "q0"
+          },
+          "q2": {
+            "a": "q2",
+            "b": "q2"
+          }
+        }
+      },
+      "rubric": [
+        {
+          "string": "aa",
+          "accept": true,
+          "points": 2.86
+        },
+        {
+          "string": "a",
+          "accept": false,
+          "points": 2.86
+        },
+        {
+          "string": "ba",
+          "accept": false,
+          "points": 2.86
+        },
+        {
+          "string": "aba",
+          "accept": false,
+          "points": 2.86
+        },
+        {
+          "string": "aaa",
+          "accept": true,
+          "points": 2.86
+        },
+        {
+          "string": "aab",
+          "accept": true,
+          "points": 2.85
+        },
+        {
+          "string": "",
+          "accept": false,
+          "points": 2.85
+        }
+      ]
+    },
+    {
+      "points": 20,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "match": "all",
+        "conditions": [
+          {
+            "kind": "starts_with",
+            "word": "b"
+          },
+          {
+            "kind": "ends_with",
+            "word": "a"
+          }
+        ]
+      },
+      "dfa": {
+        "states": [
+          "q0",
+          "q1",
+          "q2",
+          "q3"
+        ],
+        "start": "q0",
+        "accept": [
+          "q3"
+        ],
+        "transitions": {
+          "q0": {
+            "a": "q1",
+            "b": "q2"
+          },
+          "q1": {
+            "a": "q1",
+            "b": "q1"
+          },
+          "q2": {
+            "a": "q3",
+            "b": "q2"
+          },
+          "q3": {
+            "a": "q3",
+            "b": "q2"
+          }
+        }
+      },
+      "rubric": [
+        {
+          "string": "aba",
+          "accept": false,
+          "points": 1.82
+        },
+        {
+          "string": "ba",
+          "accept": true,
+          "points": 1.82
+        },
+        {
+          "string": "b",
+          "accept": false,
+          "points": 1.82
+        },
+        {
+          "string": "aaba",
+          "accept": false,
+          "points": 1.82
+        },
+        {
+          "string": "abba",
+          "accept": false,
+          "points": 1.82
+        },
+        {
+          "string": "bba",
+          "accept": true,
+          "points": 1.82
+        },
+        {
+          "string": "bb",
+          "accept": false,
+          "points": 1.82
+        },
+        {
+          "string": "baa",
+          "accept": true,
+          "points": 1.82
+        },
+        {
+          "string": "baba",
+          "accept": true,
+          "points": 1.82
+        },
+        {
+          "string": "bab",
+          "accept": false,
+          "points": 1.81
+        },
+        {
+          "string": "",
+          "accept": false,
+          "points": 1.81
+        }
+      ]
+    },
+    {
+      "points": 20,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "match": "all",
+        "conditions": [
+          {
+            "kind": "count_mod",
+            "symbol": "b",
+            "modulus": 3,
+            "remainder": 0
+          }
+        ]
+      },
+      "dfa": {
+        "states": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "start": "q0",
+        "accept": [
+          "q0"
+        ],
+        "transitions": {
+          "q0": {
+            "a": "q0",
+            "b": "q1"
+          },
+          "q1": {
+            "a": "q1",
+            "b": "q2"
+          },
+          "q2": {
+            "a": "q2",
+            "b": "q0"
+          }
+        }
+      },
+      "rubric": [
+        {
+          "string": "a",
+          "accept": true,
+          "points": 2.5
+        },
+        {
+          "string": "b",
+          "accept": false,
+          "points": 2.5
+        },
+        {
+          "string": "bb",
+          "accept": false,
+          "points": 2.5
+        },
+        {
+          "string": "ba",
+          "accept": false,
+          "points": 2.5
+        },
+        {
+          "string": "bab",
+          "accept": false,
+          "points": 2.5
+        },
+        {
+          "string": "bbb",
+          "accept": true,
+          "points": 2.5
+        },
+        {
+          "string": "bba",
+          "accept": false,
+          "points": 2.5
+        },
+        {
+          "string": "bbab",
+          "accept": true,
+          "points": 2.5
+        }
+      ]
+    },
+    {
+      "points": 20,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "match": "any",
+        "conditions": [
+          {
+            "kind": "length_mod",
+            "modulus": 2,
+            "remainder": 1
+          },
+          {
+            "kind": "contains",
+            "word": "bb"
+          }
+        ]
+      },
+      "dfa": {
+        "states": [
+          "q0",
+          "q1",
+          "q2",
+          "q3",
+          "q4"
+        ],
+        "start": "q0",
+        "accept": [
+          "q1",
+          "q2",
+          "q4"
+        ],
+        "transitions": {
+          "q0": {
+            "a": "q1",
+            "b": "q2"
+          },
+          "q1": {
+            "a": "q0",
+            "b": "q3"
+          },
+          "q2": {
+            "a": "q0",
+            "b": "q4"
+          },
+          "q3": {
+            "a": "q1",
+            "b": "q4"
+          },
+          "q4": {
+            "a": "q4",
+            "b": "q4"
+          }
+        }
+      },
+      "rubric": [
+        {
+          "string": "a",
+          "accept": true,
+          "points": 1.25
+        },
+        {
+          "string": "ab",
+          "accept": false,
+          "points": 1.25
+        },
+        {
+          "string": "b",
+          "accept": true,
+          "points": 1.25
+        },
+        {
+          "string": "bb",
+          "accept": true,
+          "points": 1.25
+        },
+        {
+          "string": "ba",
+          "accept": false,
+          "points": 1.25
+        },
+        {
+          "string": "aa",
+          "accept": false,
+          "points": 1.25
+        },
+        {
+          "string": "aaba",
+          "accept": false,
+          "points": 1.25
+        },
+        {
+          "string": "abba",
+          "accept": true,
+          "points": 1.25
+        },
+        {
+          "string": "baba",
+          "accept": false,
+          "points": 1.25
+        },
+        {
+          "string": "bba",
+          "accept": true,
+          "points": 1.25
+        },
+        {
+          "string": "aba",
+          "accept": true,
+          "points": 1.25
+        },
+        {
+          "string": "abab",
+          "accept": false,
+          "points": 1.25
+        },
+        {
+          "string": "abb",
+          "accept": true,
+          "points": 1.25
+        },
+        {
+          "string": "bbaa",
+          "accept": true,
+          "points": 1.25
+        },
+        {
+          "string": "bbb",
+          "accept": true,
+          "points": 1.25
+        },
+        {
+          "string": "bbba",
+          "accept": true,
+          "points": 1.25
+        }
+      ]
+    },
+    {
+      "points": 20,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "match": "all",
+        "conditions": [
+          {
+            "kind": "ends_with",
+            "word": "ab"
+          }
+        ]
+      },
+      "dfa": {
+        "states": [
+          "q0",
+          "q1",
+          "q2"
+        ],
+        "start": "q0",
+        "accept": [
+          "q2"
+        ],
+        "transitions": {
+          "q0": {
+            "a": "q1",
+            "b": "q0"
+          },
+          "q1": {
+            "a": "q1",
+            "b": "q2"
+          },
+          "q2": {
+            "a": "q1",
+            "b": "q0"
+          }
+        }
+      },
+      "rubric": [
+        {
+          "string": "ab",
+          "accept": true,
+          "points": 2.86
+        },
+        {
+          "string": "bb",
+          "accept": false,
+          "points": 2.86
+        },
+        {
+          "string": "b",
+          "accept": false,
+          "points": 2.86
+        },
+        {
+          "string": "aab",
+          "accept": true,
+          "points": 2.86
+        },
+        {
+          "string": "abab",
+          "accept": true,
+          "points": 2.86
+        },
+        {
+          "string": "abbb",
+          "accept": false,
+          "points": 2.85
+        },
+        {
+          "string": "a",
+          "accept": false,
+          "points": 2.85
+        }
+      ]
+    }
+  ]
+}

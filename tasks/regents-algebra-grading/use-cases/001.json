@@ -1,0 +1,11 @@
+{
+  "prompt": "Can you mark these three scans from the water-depth question and add up their marks? I've included the rating sheets. I'm particularly unsure how to handle the explanations for the amplitude.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "A-1.png": "use-cases/files/001/A-1.png",
+    "B-1.png": "use-cases/files/001/B-1.png",
+    "C-1.png": "use-cases/files/001/C-1.png",
+    "rubric.png": "use-cases/files/001/rubric.png",
+    "rules.png": "use-cases/files/001/rules.png"
+  }
+}

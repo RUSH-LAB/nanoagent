@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the regular-or-not worksheet for recitation 8. I need the key: for each language either a DFA if it's regular or a pumping lemma proof if it isn't, with the common wrong attempts for the non-regular ones. The worksheet itself stays as it is.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "regular-or-not.tex": "use-cases/files/004/regular-or-not.tex"
+  }
+}

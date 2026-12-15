@@ -1,0 +1,11 @@
+{
+  "prompt": "We're reusing the two DFA questions from last spring's midterm, the handout is attached. I also dug up some wrong answers students turned in last time, they're the JFLAP files in the wrong-answers folder, and I want the autograder to definitely catch those if anyone hands them in again. Can you build the answer key and the test strings? The handout itself stays as it is.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "midterm-spring2026.tex": "use-cases/files/004/midterm-spring2026.tex",
+    "wrong-answers/q4_mpatel.jff": "use-cases/files/004/wrong-answers/q4_mpatel.jff",
+    "wrong-answers/q4_dkim.jff": "use-cases/files/004/wrong-answers/q4_dkim.jff",
+    "wrong-answers/q5_alopez.jff": "use-cases/files/004/wrong-answers/q5_alopez.jff",
+    "wrong-answers/q5_tnguyen.jff": "use-cases/files/004/wrong-answers/q5_tnguyen.jff"
+  }
+}

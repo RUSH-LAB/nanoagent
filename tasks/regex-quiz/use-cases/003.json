@@ -1,0 +1,9 @@
+{
+  "prompt": "I drew three DFAs in lecture today, they're the JFLAP files in this folder. Could you turn each one into a DFA to regex conversion problem for the homework, in the same order, 10 points each? I need the key with autograder strings for each, and the handout with the DFAs written out.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "lecture7-ex1.jff": "use-cases/files/003/lecture7-ex1.jff",
+    "lecture7-ex2.jff": "use-cases/files/003/lecture7-ex2.jff",
+    "lecture7-ex3.jff": "use-cases/files/003/lecture7-ex3.jff"
+  }
+}

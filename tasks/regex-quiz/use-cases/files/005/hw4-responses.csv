@@ -1,0 +1,9 @@
+Name,SID,Email,Q1: Response,Q2: Response,Q3: Response
+Aisha Rahman,1042381,ar71@school.edu,(a|b)*bab(a|b)*,(b*ab*a)*b*,a(a|b)*b
+Ben Carter,1042617,bc23@school.edu,(a|b)*ba*b(a|b)*,(aa|b)*,a(a|b)+b
+Chloe Nguyen,1043055,cn40@school.edu,(a|b)*bab,b*(ab*ab*)*,a*(a|b)*b
+Diego Morales,1043112,dm18@school.edu,(a|b)*(bab)+(a|b)*,(b*ab*a)*,a(a|b)*b|a
+Emma Schultz,1043390,es62@school.edu,(ε|a|b)(ε|a|b)(ε|a|b)bab(a|b)*,(b|ab*a)*,a(a∪b)*b
+Farid Haddad,1043571,fh09@school.edu,a*bab(a|b)*,b*(ab*a)*b*,a(a|b)*b
+Grace Liu,1043804,gl55@school.edu,(a|b)*b a b(a|b)*,(b*ab*ab*)*,ab|a(a|b)*b
+Hiro Tanaka,1044026,ht31@school.edu,(a+b)*bab(a+b)*,(b|aa)*,a(a|b)*(ab|b)

@@ -1,0 +1,8 @@
+{
+  "prompt": "My co-instructor and I are comparing how our students explained pointers and parameter passing. Could you use the graded examples to calibrate your marks for these five answers?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "papers.json": "use-cases/files/002/papers.json",
+    "calibration.json": "use-cases/files/001/calibration.json"
+  }
+}

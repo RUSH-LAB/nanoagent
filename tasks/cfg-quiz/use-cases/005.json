@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm reusing HW7 from last spring. The handout and last spring's Gradescope export are both in the folder. Make the key and autograder tests for its three problems, and make sure every wrong grammar in that export would fail at least one test. Don't change the handout.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "hw7.tex": "use-cases/files/005/hw7.tex",
+    "hw7-responses.csv": "use-cases/files/005/hw7-responses.csv"
+  }
+}

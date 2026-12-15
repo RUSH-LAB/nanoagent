@@ -1,0 +1,27 @@
+Data Science Examination
+Part I: Multiple Choice Questions (1 Mark Each)
+Instructions: Select the most appropriate answer from the given options.
+
+4. Supervised learning can be split into which two main categories?
+A. Classification
+B. Regression
+C. Both A & B
+D. None of the mentioned
+
+10. Which measure of central tendency is most sensitive to outliers?
+A. Median
+B. Mean
+C. Mode
+D. Range
+
+12. The process of identifying the most relevant variables to use in a model is known as:
+A. Data cleaning
+B. Column dropping
+C. Feature selection
+D. Normalization
+
+15. Which of the following is actually a classification algorithm despite its name?
+A. Linear Regression
+B. Logistic Regression
+C. Multiple Regression
+D. Polynomial Regression

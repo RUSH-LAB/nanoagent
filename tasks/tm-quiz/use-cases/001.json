@@ -1,0 +1,4 @@
+{
+  "prompt": "Could you write four Turing machine problems for next week's quiz? Each asks students for a decider for a language over a and b, 10 points apiece. I need the answer machines, the autograder test inputs, and the handout.",
+  "verifier": "verifiers/verifier_001.py"
+}

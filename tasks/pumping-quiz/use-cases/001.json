@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you write four pumping lemma problems for next week's quiz? Each one should ask students to prove a language over a and b is not regular, ten points apiece. For the key I want a worked proof for each and at least a couple of the classic wrong attempts students make, with how many points they'd lose. Plus the printable handout.",
+  "verifier": "verifiers/verifier_001.py"
+}

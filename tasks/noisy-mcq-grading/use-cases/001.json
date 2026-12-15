@@ -1,0 +1,9 @@
+{
+  "prompt": "We have the data science midterm back from the transcription service. Could you grade the entire multiple-choice section for the class? I attached the booklet, key and student export.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "exam.txt": "use-cases/files/001/exam.txt",
+    "key.csv": "use-cases/files/001/key.csv",
+    "responses.csv": "use-cases/files/001/responses.csv"
+  }
+}

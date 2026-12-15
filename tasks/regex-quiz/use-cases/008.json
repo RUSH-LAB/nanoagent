@@ -1,0 +1,4 @@
+{
+  "prompt": "Five problems over 0 and 1 for the regex homework, 8 points each: three where students write a regex for a described language, then two asking whether two regexes are equivalent. We follow Sipser strictly, so nothing in the key may use the plus shorthand, only union, concatenation and star. Key, test strings and handout.",
+  "verifier": "verifiers/verifier_008.py"
+}

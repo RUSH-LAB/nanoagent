@@ -1,0 +1,8 @@
+{
+  "prompt": "Last fall's pumping lemma quiz and its key are in the folder. I need this year's version: four new prove-it's-not-regular problems over a and b, ten points each, with key, wrong-attempt rubric and handout. None of last fall's languages again, not even reworded.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "quiz-fall2025.tex": "use-cases/files/008/quiz-fall2025.tex",
+    "key-fall2025.json": "use-cases/files/008/key-fall2025.json"
+  }
+}

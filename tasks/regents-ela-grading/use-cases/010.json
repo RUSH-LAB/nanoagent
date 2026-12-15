@@ -1,0 +1,28 @@
+{
+  "prompt": "For our winter practice session I’m using the booklet with the vegan diet question. Can you prepare the full scoring record for the essays and the shorter responses?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "P2-A-1.png": "use-cases/files/010/P2-A-1.png",
+    "P2-B-1.png": "use-cases/files/010/P2-B-1.png",
+    "P2-B-2.png": "use-cases/files/010/P2-B-2.png",
+    "P2-C-1.png": "use-cases/files/010/P2-C-1.png",
+    "P2-C-2.png": "use-cases/files/010/P2-C-2.png",
+    "P2-C-3.png": "use-cases/files/010/P2-C-3.png",
+    "P2-D-1.png": "use-cases/files/010/P2-D-1.png",
+    "P2-D-2.png": "use-cases/files/010/P2-D-2.png",
+    "P2-E-1.png": "use-cases/files/010/P2-E-1.png",
+    "P2-E-2.png": "use-cases/files/010/P2-E-2.png",
+    "P2-E-3.png": "use-cases/files/010/P2-E-3.png",
+    "P2-rubric.png": "use-cases/files/010/P2-rubric.png",
+    "P3-A-1.png": "use-cases/files/010/P3-A-1.png",
+    "P3-A-2.png": "use-cases/files/010/P3-A-2.png",
+    "P3-B-1.png": "use-cases/files/010/P3-B-1.png",
+    "P3-C-1.png": "use-cases/files/010/P3-C-1.png",
+    "P3-C-2.png": "use-cases/files/010/P3-C-2.png",
+    "P3-D-1.png": "use-cases/files/010/P3-D-1.png",
+    "P3-E-1.png": "use-cases/files/010/P3-E-1.png",
+    "P3-E-2.png": "use-cases/files/010/P3-E-2.png",
+    "P3-rubric.png": "use-cases/files/010/P3-rubric.png",
+    "exam.pdf": "use-cases/files/010/exam.pdf"
+  }
+}

@@ -1,0 +1,12 @@
+COMP 3313 Lecture 13: grammars for the CNF exercise
+
+Grammar 1:
+S -> aSb | ε
+
+Grammar 2 (Sipser, Example 2.10):
+S -> ASA | aB
+A -> B | S
+B -> b | ε
+
+Grammar 3:
+S -> aSa | bSb | a | b | ε

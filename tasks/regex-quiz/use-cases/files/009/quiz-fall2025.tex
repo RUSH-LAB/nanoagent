@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{newunicodechar}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{∅}{\ensuremath{\emptyset}}
+\newenvironment{problem}[1][]{\par\medskip\noindent\textbf{Problem (#1 points).} }{\par}
+\begin{document}
+\section*{CS 3313 Quiz 3 (Fall 2025): Regular Expressions}
+
+\begin{problem}[10]
+Give a regular expression for the language of all strings of a's and b's that contain ab.
+\end{problem}
+
+\begin{problem}[10]
+Give a regular expression for the language of all strings of a's and b's that start with a.
+\end{problem}
+
+\begin{problem}[10]
+Give a regular expression for the language of all strings of a's and b's that end with bb.
+\end{problem}
+
+\begin{problem}[10]
+Are \texttt{(ab)*a} and \texttt{a(ba)*} equivalent? If not, give a shortest string in exactly one of their languages.
+\end{problem}
+
+\begin{problem}[10]
+Are \texttt{(ab)*} and \texttt{a*b*} equivalent? If not, give a shortest string in exactly one of their languages.
+\end{problem}
+
+\end{document}

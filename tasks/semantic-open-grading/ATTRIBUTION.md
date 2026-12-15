@@ -1,0 +1,5 @@
+# Panel ratings
+
+Javed Khan Sheikh (2026), *DSA-RubricEval: A Pedagogically Grounded Dataset for Automated Assessment of Open-Ended Technical Responses*, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source workbook supplied with the project, `ALL 12 Ques scores 5 Evaluators 5 students.xlsx`.
+
+The benchmark reformats the questions, reference answers, rubrics and responses as JSON, assigns response IDs and retains the five individual ratings per criterion in a verifier-only CSV. The common calibration packet contains NQ002 (singly linked list traversal) and NQ004 (recursion and stacks). These are actual graded examples from the same collection. Response IDs are removed and the five ratings are sorted within each criterion to avoid exposing student or evaluator identities. The other ten questions each appear in one scoring packet. Their ratings are withheld. The original tree question uses the term BST even though the traversal describes a general binary tree. Its wording and panel ratings are preserved.

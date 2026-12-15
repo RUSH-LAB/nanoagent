@@ -1,0 +1,4 @@
+{
+  "prompt": "This week we're doing languages over three letters, a, b and c. Can you write four prove-it's-not-regular problems, 15 points each, with proofs, the typical wrong attempts and point deductions, and the handout?",
+  "verifier": "verifiers/verifier_007.py"
+}

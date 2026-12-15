@@ -1,0 +1,301 @@
+response,criterion,e1,e2,e3,e4,e5
+NQ001_R1,Explanation,4,3,4,2,3
+NQ001_R1,Comparison,4,4,4,2,2
+NQ001_R1,Terminology,3,4,3,3,2
+NQ001_R1,Logical Flow,4,4,4,4,2
+NQ001_R1,Use Case,1,2,1,3,2
+NQ001_R2,Explanation,2,1,2,2,3
+NQ001_R2,Comparison,2,2,2,2,1
+NQ001_R2,Terminology,1,2,1,3,1
+NQ001_R2,Logical Flow,1,1,1,3,1
+NQ001_R2,Use Case,1,2,1,3,1
+NQ001_R3,Explanation,3,2,3,2,3
+NQ001_R3,Comparison,3,3,3,2,3
+NQ001_R3,Terminology,3,1,3,3,3
+NQ001_R3,Logical Flow,3,3,3,4,3
+NQ001_R3,Use Case,1,3,1,3,3
+NQ001_R4,Explanation,4,2,4,3,3
+NQ001_R4,Comparison,4,4,3,3,3
+NQ001_R4,Terminology,2,4,3,3,3
+NQ001_R4,Logical Flow,4,4,4,2,3
+NQ001_R4,Use Case,2,2,2,3,3
+NQ001_R5,Explanation,3,1,3,3,3
+NQ001_R5,Comparison,3,3,3,2,2
+NQ001_R5,Terminology,2,2,2,3,2
+NQ001_R5,Logical Flow,3,3,2,3,2
+NQ001_R5,Use Case,1,3,1,3,2
+NQ002_R1,Conceptual Explanation of Traversal,4,2,4,3,4
+NQ002_R1,Correctness of Algorithm,4,4,4,3,4
+NQ002_R1,Example Clarity and Relevance,4,3,4,3,4
+NQ002_R1,Terminology Usage,4,4,4,3,4
+NQ002_R1,Presentation and Clarity,4,4,4,4,4
+NQ002_R2,Conceptual Explanation of Traversal,3,1,3,2,3
+NQ002_R2,Correctness of Algorithm,3,3,3,2,3
+NQ002_R2,Example Clarity and Relevance,1,2,2,2,3
+NQ002_R2,Terminology Usage,4,4,3,2,3
+NQ002_R2,Presentation and Clarity,3,3,3,2,3
+NQ002_R3,Conceptual Explanation of Traversal,3,3,3,3,4
+NQ002_R3,Correctness of Algorithm,4,3,4,3,4
+NQ002_R3,Example Clarity and Relevance,1,1,2,3,4
+NQ002_R3,Terminology Usage,4,3,4,3,4
+NQ002_R3,Presentation and Clarity,3,3,3,3,4
+NQ002_R4,Conceptual Explanation of Traversal,4,2,4,2,4
+NQ002_R4,Correctness of Algorithm,4,4,3,3,4
+NQ002_R4,Example Clarity and Relevance,4,4,3,2,4
+NQ002_R4,Terminology Usage,4,1,2,2,4
+NQ002_R4,Presentation and Clarity,4,4,2,3,4
+NQ002_R5,Conceptual Explanation of Traversal,2,2,2,2,3
+NQ002_R5,Correctness of Algorithm,3,3,3,3,3
+NQ002_R5,Example Clarity and Relevance,3,3,3,2,3
+NQ002_R5,Terminology Usage,2,3,2,2,3
+NQ002_R5,Presentation and Clarity,1,1,2,3,3
+NQ003_R1,Definition of Pointers,4,1,3,3,4
+NQ003_R1,Significance of Pointers,4,4,3,3,4
+NQ003_R1,Explanation of Call by Value,3,3,3,3,4
+NQ003_R1,Explanation of Call by Reference,2,2,3,3,4
+NQ003_R1,Example / Illustration,1,2,2,3,4
+NQ003_R2,Definition of Pointers,1,1,3,3,3
+NQ003_R2,Significance of Pointers,3,3,2,3,3
+NQ003_R2,Explanation of Call by Value,3,3,2,3,3
+NQ003_R2,Explanation of Call by Reference,3,2,2,3,3
+NQ003_R2,Example / Illustration,1,1,1,3,3
+NQ003_R3,Definition of Pointers,4,4,4,3,4
+NQ003_R3,Significance of Pointers,4,4,4,3,4
+NQ003_R3,Explanation of Call by Value,4,2,4,3,4
+NQ003_R3,Explanation of Call by Reference,4,4,4,3,4
+NQ003_R3,Example / Illustration,4,4,4,3,4
+NQ003_R4,Definition of Pointers,3,3,2,3,4
+NQ003_R4,Significance of Pointers,3,1,1,3,4
+NQ003_R4,Explanation of Call by Value,2,2,1,3,4
+NQ003_R4,Explanation of Call by Reference,2,2,1,3,4
+NQ003_R4,Example / Illustration,1,1,1,3,4
+NQ003_R5,Definition of Pointers,1,3,1,2,3
+NQ003_R5,Significance of Pointers,1,1,1,2,3
+NQ003_R5,Explanation of Call by Value,2,2,1,2,3
+NQ003_R5,Explanation of Call by Reference,2,2,1,2,3
+NQ003_R5,Example / Illustration,1,1,1,2,3
+NQ004_R1,Explanation of Stack Concept,1,2,1,2,2
+NQ004_R1,Understanding of Recursive Behavior,3,3,1,2,2
+NQ004_R1,Use of Correct Terminology,3,1,1,2,1
+NQ004_R1,Clarity and Coherence,3,3,1,2,2
+NQ004_R1,Optional Example or Illustration,1,3,1,2,2
+NQ004_R2,Explanation of Stack Concept,2,2,2,2,2
+NQ004_R2,Understanding of Recursive Behavior,4,4,2,2,3
+NQ004_R2,Use of Correct Terminology,3,3,1,2,2
+NQ004_R2,Clarity and Coherence,3,3,1,2,2
+NQ004_R2,Optional Example or Illustration,1,2,1,2,2
+NQ004_R3,Explanation of Stack Concept,1,1,1,3,2
+NQ004_R3,Understanding of Recursive Behavior,1,3,1,3,2
+NQ004_R3,Use of Correct Terminology,1,2,1,3,2
+NQ004_R3,Clarity and Coherence,1,1,1,3,2
+NQ004_R3,Optional Example or Illustration,1,1,1,3,2
+NQ004_R4,Explanation of Stack Concept,2,2,1,2,2
+NQ004_R4,Understanding of Recursive Behavior,4,4,2,2,3
+NQ004_R4,Use of Correct Terminology,3,3,1,2,2
+NQ004_R4,Clarity and Coherence,3,3,2,2,2
+NQ004_R4,Optional Example or Illustration,1,2,2,2,2
+NQ004_R5,Explanation of Stack Concept,3,3,2,3,3
+NQ004_R5,Understanding of Recursive Behavior,4,2,2,3,2
+NQ004_R5,Use of Correct Terminology,4,4,2,3,3
+NQ004_R5,Clarity and Coherence,3,3,2,3,3
+NQ004_R5,Optional Example or Illustration,1,1,2,3,2
+NQ005_R1,Understanding of Linked List Concept,1,2,2,2,2
+NQ005_R1,Correctness of Algorithm Logic,3,3,2,2,2
+NQ005_R1,Use of Proper Pointers/References,1,1,1,2,1
+NQ005_R1,Syntax and Structure (if code is required),2,2,1,2,2
+NQ005_R1,Clarity and Presentation,2,1,2,2,2
+NQ005_R2,Understanding of Linked List Concept,1,1,2,3,2
+NQ005_R2,Correctness of Algorithm Logic,4,4,2,3,3
+NQ005_R2,Use of Proper Pointers/References,3,3,2,3,3
+NQ005_R2,Syntax and Structure (if code is required),3,3,2,3,3
+NQ005_R2,Clarity and Presentation,4,4,2,3,3
+NQ005_R3,Understanding of Linked List Concept,1,2,2,2,2
+NQ005_R3,Correctness of Algorithm Logic,3,3,2,2,2
+NQ005_R3,Use of Proper Pointers/References,3,3,2,2,2
+NQ005_R3,Syntax and Structure (if code is required),2,2,3,2,2
+NQ005_R3,Clarity and Presentation,1,1,2,2,2
+NQ005_R4,Understanding of Linked List Concept,2,2,3,3,3
+NQ005_R4,Correctness of Algorithm Logic,4,3,3,3,3
+NQ005_R4,Use of Proper Pointers/References,4,4,3,3,3
+NQ005_R4,Syntax and Structure (if code is required),4,1,4,3,3
+NQ005_R4,Clarity and Presentation,4,4,3,3,3
+NQ005_R5,Understanding of Linked List Concept,1,1,3,3,2
+NQ005_R5,Correctness of Algorithm Logic,4,4,2,3,3
+NQ005_R5,Use of Proper Pointers/References,3,3,3,2,3
+NQ005_R5,Syntax and Structure (if code is required),1,2,3,2,2
+NQ005_R5,Clarity and Presentation,4,4,3,3,3
+NQ006_R1,Correctness of Logic (All 3 Cases),4,3,4,4,4
+NQ006_R1,Code Quality and Syntax,4,2,4,4,3
+NQ006_R1,Understanding of Structural Differences,4,4,4,4,4
+NQ006_R1,Clarity and Formatting,4,1,4,4,3
+NQ006_R1,Use of Pointers and Memory Handling,4,4,4,4,4
+NQ006_R2,Correctness of Logic (All 3 Cases),2,2,4,4,3
+NQ006_R2,Code Quality and Syntax,2,2,4,4,3
+NQ006_R2,Understanding of Structural Differences,2,2,4,4,3
+NQ006_R2,Clarity and Formatting,2,3,4,4,4
+NQ006_R2,Use of Pointers and Memory Handling,2,2,4,4,3
+NQ006_R3,Correctness of Logic (All 3 Cases),3,3,4,4,4
+NQ006_R3,Code Quality and Syntax,3,1,4,4,3
+NQ006_R3,Understanding of Structural Differences,4,4,4,4,4
+NQ006_R3,Clarity and Formatting,3,3,4,4,4
+NQ006_R3,Use of Pointers and Memory Handling,4,4,4,4,4
+NQ006_R4,Correctness of Logic (All 3 Cases),3,3,3,4,3
+NQ006_R4,Code Quality and Syntax,3,3,4,4,4
+NQ006_R4,Understanding of Structural Differences,4,4,3,4,4
+NQ006_R4,Clarity and Formatting,3,1,4,4,3
+NQ006_R4,Use of Pointers and Memory Handling,3,3,3,4,3
+NQ006_R5,Correctness of Logic (All 3 Cases),1,2,1,4,2
+NQ006_R5,Code Quality and Syntax,1,1,1,4,3
+NQ006_R5,Understanding of Structural Differences,1,2,2,4,3
+NQ006_R5,Clarity and Formatting,1,1,1,4,2
+NQ006_R5,Use of Pointers and Memory Handling,1,1,1,4,2
+NQ007_R1,Structural Comparison (Approach),4,3,4,3,3
+NQ007_R1,Data Structures Used,4,1,3,3,2
+NQ007_R1,Time and Space Complexity,4,4,4,3,4
+NQ007_R1,Use Cases / Application Scenarios,1,1,3,3,2
+NQ007_R1,Presentation and Clarity,3,3,4,3,3
+NQ007_R2,Structural Comparison (Approach),4,2,4,3,3
+NQ007_R2,Data Structures Used,4,1,4,3,3
+NQ007_R2,Time and Space Complexity,4,4,4,3,4
+NQ007_R2,Use Cases / Application Scenarios,4,4,4,3,4
+NQ007_R2,Presentation and Clarity,4,4,4,3,4
+NQ007_R3,Structural Comparison (Approach),2,2,1,3,2
+NQ007_R3,Data Structures Used,2,2,1,3,2
+NQ007_R3,Time and Space Complexity,1,2,1,3,2
+NQ007_R3,Use Cases / Application Scenarios,1,1,1,3,2
+NQ007_R3,Presentation and Clarity,1,1,1,3,2
+NQ007_R4,Structural Comparison (Approach),2,2,1,2,2
+NQ007_R4,Data Structures Used,2,2,2,2,2
+NQ007_R4,Time and Space Complexity,1,1,1,2,1
+NQ007_R4,Use Cases / Application Scenarios,1,2,2,2,2
+NQ007_R4,Presentation and Clarity,1,1,1,2,1
+NQ007_R5,Structural Comparison (Approach),2,2,1,2,2
+NQ007_R5,Data Structures Used,2,2,1,2,2
+NQ007_R5,Time and Space Complexity,1,1,1,2,1
+NQ007_R5,Use Cases / Application Scenarios,1,1,1,2,1
+NQ007_R5,Presentation and Clarity,1,3,1,2,2
+NQ008_R1,Correct Definition of Arrays and Linked Lists,4,3,4,3,3
+NQ008_R1,Comparison of Memory Allocation,4,1,3,3,2
+NQ008_R1,Access and Traversal Differences,4,4,3,2,3
+NQ008_R1,Insertion and Deletion Analysis,3,3,3,3,3
+NQ008_R1,Use of Examples / Clarity,1,1,3,2,2
+NQ008_R2,Correct Definition of Arrays and Linked Lists,2,2,2,3,2
+NQ008_R2,Comparison of Memory Allocation,3,3,2,3,3
+NQ008_R2,Access and Traversal Differences,2,4,2,2,3
+NQ008_R2,Insertion and Deletion Analysis,3,3,2,3,3
+NQ008_R2,Use of Examples / Clarity,1,1,2,2,2
+NQ008_R3,Correct Definition of Arrays and Linked Lists,4,4,4,2,3
+NQ008_R3,Comparison of Memory Allocation,3,3,3,2,3
+NQ008_R3,Access and Traversal Differences,3,3,4,2,3
+NQ008_R3,Insertion and Deletion Analysis,1,1,3,2,2
+NQ008_R3,Use of Examples / Clarity,1,3,4,2,3
+NQ008_R4,Correct Definition of Arrays and Linked Lists,4,2,3,2,2
+NQ008_R4,Comparison of Memory Allocation,3,3,2,2,2
+NQ008_R4,Access and Traversal Differences,2,2,2,2,2
+NQ008_R4,Insertion and Deletion Analysis,1,1,2,2,2
+NQ008_R4,Use of Examples / Clarity,1,1,1,2,1
+NQ008_R5,Correct Definition of Arrays and Linked Lists,2,2,2,2,2
+NQ008_R5,Comparison of Memory Allocation,1,1,2,2,2
+NQ008_R5,Access and Traversal Differences,1,2,2,2,2
+NQ008_R5,Insertion and Deletion Analysis,1,1,2,2,2
+NQ008_R5,Use of Examples / Clarity,1,2,2,2,2
+NQ009_R1,Understanding of External Sorting Context,4,1,3,3,2
+NQ009_R1,Sequential Access Advantage,4,4,2,3,3
+NQ009_R1,Stability and Relevance to Patient Data,4,4,2,3,3
+NQ009_R1,Time and Space Complexity Analysis,1,1,2,3,2
+NQ009_R1,Conclusion / Justification of Preference,3,3,2,3,3
+NQ009_R2,Understanding of External Sorting Context,4,4,2,3,3
+NQ009_R2,Sequential Access Advantage,4,2,1,3,2
+NQ009_R2,Stability and Relevance to Patient Data,2,2,1,2,2
+NQ009_R2,Time and Space Complexity Analysis,1,1,1,2,1
+NQ009_R2,Conclusion / Justification of Preference,1,1,1,2,1
+NQ009_R3,Understanding of External Sorting Context,4,4,1,3,3
+NQ009_R3,Sequential Access Advantage,4,4,2,3,3
+NQ009_R3,Stability and Relevance to Patient Data,3,3,2,3,3
+NQ009_R3,Time and Space Complexity Analysis,1,2,2,3,2
+NQ009_R3,Conclusion / Justification of Preference,2,2,1,3,2
+NQ009_R4,Understanding of External Sorting Context,3,1,1,3,2
+NQ009_R4,Sequential Access Advantage,1,1,1,2,1
+NQ009_R4,Stability and Relevance to Patient Data,3,3,1,3,2
+NQ009_R4,Time and Space Complexity Analysis,1,1,1,3,2
+NQ009_R4,Conclusion / Justification of Preference,1,4,1,3,3
+NQ009_R5,Understanding of External Sorting Context,2,2,2,2,2
+NQ009_R5,Sequential Access Advantage,4,4,2,3,3
+NQ009_R5,Stability and Relevance to Patient Data,4,1,2,3,2
+NQ009_R5,Time and Space Complexity Analysis,3,3,2,2,2
+NQ009_R5,Conclusion / Justification of Preference,1,1,2,2,2
+NQ010_R1,Identification of both implementations,3,1,2,3,2
+NQ010_R1,Advantages & Disadvantages,2,2,2,2,2
+NQ010_R1,Evaluation / Recommendation,2,2,2,2,2
+NQ010_R1,Depth of Reasoning,2,2,2,2,2
+NQ010_R1,Real-world Relevance / Contextual Application,1,1,2,2,2
+NQ010_R2,Identification of both implementations,3,3,2,3,3
+NQ010_R2,Advantages & Disadvantages,3,3,2,2,2
+NQ010_R2,Evaluation / Recommendation,2,2,2,2,2
+NQ010_R2,Depth of Reasoning,4,2,2,2,2
+NQ010_R2,Real-world Relevance / Contextual Application,1,1,2,2,2
+NQ010_R3,Identification of both implementations,3,1,3,3,2
+NQ010_R3,Advantages & Disadvantages,4,4,3,2,3
+NQ010_R3,Evaluation / Recommendation,3,3,3,3,3
+NQ010_R3,Depth of Reasoning,3,3,3,2,3
+NQ010_R3,Real-world Relevance / Contextual Application,1,4,3,2,3
+NQ010_R4,Identification of both implementations,3,3,2,3,3
+NQ010_R4,Advantages & Disadvantages,3,1,1,3,2
+NQ010_R4,Evaluation / Recommendation,2,2,1,3,2
+NQ010_R4,Depth of Reasoning,2,2,1,3,2
+NQ010_R4,Real-world Relevance / Contextual Application,1,1,1,3,2
+NQ010_R5,Identification of both implementations,3,2,2,3,2
+NQ010_R5,Advantages & Disadvantages,3,3,2,2,2
+NQ010_R5,Evaluation / Recommendation,2,2,1,2,2
+NQ010_R5,Depth of Reasoning,2,2,1,2,2
+NQ010_R5,Real-world Relevance / Contextual Application,1,1,1,2,1
+NQ011_R1,Correct Stack Behavior,4,1,3,3,2
+NQ011_R1,Final Stack Content,4,4,3,3,3
+NQ011_R1,Step-by-Step Reasoning,4,4,3,3,3
+NQ011_R1,Understanding of LIFO Principle,2,2,3,3,3
+NQ011_R1,Presentation / Clarity,3,3,3,3,3
+NQ011_R2,Correct Stack Behavior,3,3,2,3,3
+NQ011_R2,Final Stack Content,4,3,2,3,3
+NQ011_R2,Step-by-Step Reasoning,3,3,2,2,2
+NQ011_R2,Understanding of LIFO Principle,1,1,1,2,2
+NQ011_R2,Presentation / Clarity,2,2,2,3,2
+NQ011_R3,Correct Stack Behavior,1,1,1,1,1
+NQ011_R3,Final Stack Content,4,4,1,1,2
+NQ011_R3,Step-by-Step Reasoning,1,2,1,1,1
+NQ011_R3,Understanding of LIFO Principle,1,1,2,1,1
+NQ011_R3,Presentation / Clarity,1,1,2,1,1
+NQ011_R4,Correct Stack Behavior,3,3,2,3,3
+NQ011_R4,Final Stack Content,2,2,1,2,2
+NQ011_R4,Step-by-Step Reasoning,3,3,2,3,3
+NQ011_R4,Understanding of LIFO Principle,1,1,2,3,2
+NQ011_R4,Presentation / Clarity,1,2,2,2,2
+NQ011_R5,Correct Stack Behavior,4,2,3,3,3
+NQ011_R5,Final Stack Content,4,4,3,2,3
+NQ011_R5,Step-by-Step Reasoning,2,2,2,3,2
+NQ011_R5,Understanding of LIFO Principle,2,3,1,2,2
+NQ011_R5,Presentation / Clarity,3,3,1,2,2
+NQ012_R1,Correct Understanding of Traversals,4,1,4,4,3
+NQ012_R1,Tree Reconstruction Accuracy,4,4,4,4,4
+NQ012_R1,Correct Post-order Output,4,3,3,4,3
+NQ012_R1,Logical Steps Shown,3,3,4,4,4
+NQ012_R1,Clarity and Presentation,4,4,4,4,4
+NQ012_R2,Correct Understanding of Traversals,1,2,4,2,3
+NQ012_R2,Tree Reconstruction Accuracy,4,1,2,2,2
+NQ012_R2,Correct Post-order Output,4,2,4,2,3
+NQ012_R2,Logical Steps Shown,1,1,4,2,2
+NQ012_R2,Clarity and Presentation,1,1,1,2,1
+NQ012_R3,Correct Understanding of Traversals,1,3,4,1,3
+NQ012_R3,Tree Reconstruction Accuracy,4,1,4,1,2
+NQ012_R3,Correct Post-order Output,4,4,4,1,3
+NQ012_R3,Logical Steps Shown,1,1,4,1,2
+NQ012_R3,Clarity and Presentation,1,1,4,1,2
+NQ012_R4,Correct Understanding of Traversals,1,1,4,1,2
+NQ012_R4,Tree Reconstruction Accuracy,4,1,4,1,2
+NQ012_R4,Correct Post-order Output,4,1,4,1,2
+NQ012_R4,Logical Steps Shown,1,1,4,1,2
+NQ012_R4,Clarity and Presentation,1,1,4,1,2
+NQ012_R5,Correct Understanding of Traversals,1,2,4,1,2
+NQ012_R5,Tree Reconstruction Accuracy,4,1,4,1,2
+NQ012_R5,Correct Post-order Output,4,4,4,1,3
+NQ012_R5,Logical Steps Shown,1,2,4,1,2
+NQ012_R5,Clarity and Presentation,1,1,4,1,2

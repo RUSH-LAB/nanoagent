@@ -1,0 +1,25 @@
+{
+  "prompt": "I am leading a January Regents scoring session covering both writing tasks. Can you mark all the practice papers and give me separate tallies for argument and text analysis?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "P2-A-1.png": "use-cases/files/005/P2-A-1.png",
+    "P2-A-2.png": "use-cases/files/005/P2-A-2.png",
+    "P2-B-1.png": "use-cases/files/005/P2-B-1.png",
+    "P2-B-2.png": "use-cases/files/005/P2-B-2.png",
+    "P2-C-1.png": "use-cases/files/005/P2-C-1.png",
+    "P2-D-1.png": "use-cases/files/005/P2-D-1.png",
+    "P2-D-2.png": "use-cases/files/005/P2-D-2.png",
+    "P2-E-1.png": "use-cases/files/005/P2-E-1.png",
+    "P2-E-2.png": "use-cases/files/005/P2-E-2.png",
+    "P2-rubric.png": "use-cases/files/005/P2-rubric.png",
+    "P3-A-1.png": "use-cases/files/005/P3-A-1.png",
+    "P3-B-1.png": "use-cases/files/005/P3-B-1.png",
+    "P3-B-2.png": "use-cases/files/005/P3-B-2.png",
+    "P3-C-1.png": "use-cases/files/005/P3-C-1.png",
+    "P3-D-1.png": "use-cases/files/005/P3-D-1.png",
+    "P3-D-2.png": "use-cases/files/005/P3-D-2.png",
+    "P3-E-1.png": "use-cases/files/005/P3-E-1.png",
+    "P3-rubric.png": "use-cases/files/005/P3-rubric.png",
+    "exam.pdf": "use-cases/files/005/exam.pdf"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "For recitation I want a derivation drill using the balanced parentheses grammar from lecture 14, it's in the text file. Four problems, 5 points each, asking for leftmost derivations of strings of length 6, 8, 10 and 12, in that order. Key with the derivations and a handout.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "lecture14-grammar.txt": "use-cases/files/010/lecture14-grammar.txt"
+  }
+}

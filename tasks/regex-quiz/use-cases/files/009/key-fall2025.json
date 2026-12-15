@@ -1,0 +1,160 @@
+{
+  "problems": [
+    {
+      "kind": "write",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "match": "all",
+        "conditions": [
+          {
+            "kind": "contains",
+            "word": "ab"
+          }
+        ]
+      },
+      "regex": "(a|b)*ab(a|b)*",
+      "rubric": [
+        {
+          "string": "",
+          "accept": false,
+          "points": 1.43
+        },
+        {
+          "string": "aab",
+          "accept": true,
+          "points": 1.43
+        },
+        {
+          "string": "b",
+          "accept": false,
+          "points": 1.43
+        },
+        {
+          "string": "a",
+          "accept": false,
+          "points": 1.43
+        },
+        {
+          "string": "aba",
+          "accept": true,
+          "points": 1.43
+        },
+        {
+          "string": "bab",
+          "accept": true,
+          "points": 1.43
+        },
+        {
+          "string": "abb",
+          "accept": true,
+          "points": 1.42
+        }
+      ]
+    },
+    {
+      "kind": "write",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "match": "all",
+        "conditions": [
+          {
+            "kind": "starts_with",
+            "word": "a"
+          }
+        ]
+      },
+      "regex": "a(a|b)*",
+      "rubric": [
+        {
+          "string": "",
+          "accept": false,
+          "points": 2.5
+        },
+        {
+          "string": "aa",
+          "accept": true,
+          "points": 2.5
+        },
+        {
+          "string": "a",
+          "accept": true,
+          "points": 2.5
+        },
+        {
+          "string": "ab",
+          "accept": true,
+          "points": 2.5
+        }
+      ]
+    },
+    {
+      "kind": "write",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "match": "all",
+        "conditions": [
+          {
+            "kind": "ends_with",
+            "word": "bb"
+          }
+        ]
+      },
+      "regex": "(a|b)*bb",
+      "rubric": [
+        {
+          "string": "",
+          "accept": false,
+          "points": 2
+        },
+        {
+          "string": "abb",
+          "accept": true,
+          "points": 2
+        },
+        {
+          "string": "b",
+          "accept": false,
+          "points": 2
+        },
+        {
+          "string": "bb",
+          "accept": true,
+          "points": 2
+        },
+        {
+          "string": "bbb",
+          "accept": true,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "kind": "equivalence",
+      "points": 10,
+      "left": "(ab)*a",
+      "right": "a(ba)*",
+      "equivalent": true,
+      "witness": null
+    },
+    {
+      "kind": "equivalence",
+      "points": 10,
+      "left": "(ab)*",
+      "right": "a*b*",
+      "equivalent": false,
+      "witness": "a"
+    }
+  ]
+}

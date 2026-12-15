@@ -244,3 +244,7 @@ tasks/*/skill/**/__pycache__/
 # A task's Python environment (tasks/<task>/env/pyproject.toml and uv.lock) is tracked.
 !tasks/*/env/
 
+# NYSED booklets contain third-party passages. Setup supplies local copies.
+/tasks/regents-ela-grading/use-cases/files/*/exam.pdf
+/tasks/regents-ela-transcribed/use-cases/files/*/exam.pdf
+/tasks/exam-digitization/use-cases/files/*/regents.pdf

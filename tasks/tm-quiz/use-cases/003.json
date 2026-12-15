@@ -1,0 +1,4 @@
+{
+  "prompt": "I need three Turing machines that compute functions for the homework, 10 points each, in this order: unary addition, binary increment, and doubling a unary number. Key with the machines and autograder test inputs with their outputs, and the handout.",
+  "verifier": "verifiers/verifier_003.py"
+}

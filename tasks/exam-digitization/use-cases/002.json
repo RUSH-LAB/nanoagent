@@ -1,0 +1,7 @@
+{
+  "prompt": "The review deck needs the two short concept items on page 4 of Exam 2. Please pull both, including the labels from the rejection-region graphs. Please save a page proof for the graphs as well.",
+  "files": {
+    "exam02.pdf": "use-cases/files/002/exam02.pdf"
+  },
+  "verifier": "verifiers/verifier_002.py"
+}

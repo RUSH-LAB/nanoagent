@@ -1,0 +1,76 @@
+[
+  {
+    "id": "NQ006",
+    "question": "Demonstrate node insertion at the beginning of the Doubly Linked List, Circular Linked List, and Queue implemented using Linked List.",
+    "model_answer": "Doubly Linked List (DLL): Insertion at Beginning\nConcept:\nA doubly linked list allows bidirectional traversal. Each node stores data, a pointer to the next node, and a pointer to the previous node.\nTo insert a node at the beginning:\n-Create a new node.\n-Set its next to the current head.\n-Set its prev to NULL.\n-Update the previous pointer of the existing head.\n-Move head to point to the new node.                                                      Code:                                                                                                       #include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *prev, *next;\n};\nvoid insertAtBeginningDLL(struct Node **head, int data) {\n    struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = data;\n    newNode->prev = NULL;\n    newNode->next = *head;\n    if (*head != NULL)\n        (*head)->prev = newNode;\n    *head = newNode;\n}                                                                                                                    Circular Linked List (CLL): Insertion at Beginning\nConcept:\nIn a circular linked list, the next pointer of the last node links back to the head.\nInsertion steps:\n-Create a new node.\n-If list is empty, make the node point to itself.\n-Otherwise, traverse to the last node and link it to the new node.\n-Set newNode->next = head and update head to newNode.\nCode:                                                                                                             struct CNode {\n    int data;\n    struct CNode *next;\n};\nvoid insertAtBeginningCLL(struct CNode **head, int data) {\n    struct CNode *newNode = (struct CNode*)malloc(sizeof(struct CNode));\n    newNode->data = data;\n    if (*head == NULL) {\n        newNode->next = newNode;\n        *head = newNode;\n        return;\n    }\n    struct CNode *temp = *head;\n    while (temp->next != *head)\n        temp = temp->next;\n    temp->next = newNode;\n    newNode->next = *head;\n    *head = newNode;\n}                                                                                                                    Queue Using Linked List: Insertion at Beginning\nConcept:\nA queue follows the FIFO principle. Normally, elements are inserted at the rear, but this example demonstrates insertion at the beginning.\nSteps:\n-Create a new node.\n-Set newNode->next = front.\n-Update front to point to the new node.\n-If the queue was empty, make rear = newNode.\nCode:                                                                                                               struct QNode {\n    int data;\n    struct QNode *next;\n};\nvoid insertAtBeginningQueue(struct QNode **front, struct QNode **rear, int data) {\n    struct QNode *newNode = (struct QNode*)malloc(sizeof(struct QNode));\n    newNode->data = data;\n    newNode->next = *front;\n    *front = newNode;\n    if (*rear == NULL)\n        *rear = newNode;\n}                                                                                                                        Key Structural Differences                                                                        Data Structure      |      Characteristic      |   Insertion Pointer Behavior                                          \n| Doubly Linked List | Bidirectional; supports `prev` and `next`. | Updates both `next` and `prev` pointers.                       \n|Circular Linked List| Last node points back to head.  | Updates last node’s `next` to new node and `newNode->next` to head. \n| Queue (LL)       |    FIFO; uses `front` and `rear`.    | Adjusts front pointer when inserting at beginning.                                                                           Code Clarity and Formatting:\n-Each function uses meaningful variable names (newNode, head, front, rear).\n-Indentation and line spacing make it readable.\n-Comments explain each operation clearly.\n-Functions are modular and can be independently tested.",
+    "rubric": [
+      {
+        "name": "Correctness of Logic (All 3 Cases)",
+        "levels": {
+          "4": "Correct and complete insertion logic implemented for all three structures; handles edge cases (e.g., empty list/queue).",
+          "3": "Logic mostly correct; one structure may have a minor issue or edge case missed.",
+          "2": "One or two structures partially implemented or contain logical flaws.",
+          "1": "Major errors or missing logic in most or all structures."
+        }
+      },
+      {
+        "name": "Code Quality and Syntax",
+        "levels": {
+          "4": "Fully functional code; clean syntax, good indentation, and adheres to language conventions.",
+          "3": "Compiles and runs with minor syntax/formatting issues.",
+          "2": "Contains syntax errors or does not compile fully.",
+          "1": "Code missing, does not compile, or is unreadable."
+        }
+      },
+      {
+        "name": "Understanding of Structural Differences",
+        "levels": {
+          "4": "Accurately distinguishes insertion logic based on structure behavior (DLL: prev/next, CLL: circularity, Queue: FIFO constraints).",
+          "3": "Mostly accurate but lacks in-depth distinction or misses one structure’s nuance.",
+          "2": "Some confusion about how behavior changes across structures.",
+          "1": "Fails to recognize or articulate structural differences."
+        }
+      },
+      {
+        "name": "Clarity and Formatting",
+        "levels": {
+          "4": "Code is well-organized, includes comments, proper indentation, and is easy to trace.",
+          "3": "Mostly well-formatted; may miss comments or minor layout issues.",
+          "2": "Poor formatting or limited explanation impedes readability.",
+          "1": "Code poorly structured, hard to interpret, or no explanation."
+        }
+      },
+      {
+        "name": "Use of Pointers and Memory Handling",
+        "levels": {
+          "4": "Pointers handled correctly (next/prev/head/tail updates); no memory leaks or dangling references.",
+          "3": "Mostly correct; minor issues in pointer updates (e.g., tail/head handling).",
+          "2": "Some pointer errors like broken links or null handling problems.",
+          "1": "Incorrect pointer logic; crashes, dangling pointers, or logical failures."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "NQ006_R1",
+        "text": "1. Inserting a Node at the Beginning of a Doubly Linked List:\nIn a doubly linked list, each node contains pointers to both its previous and next nodes. To insert a node at the beginning, a new node is created, its next pointer is set to the current head, and its prev pointer is set to NULL. The prev pointer of the current head is updated to point to the new node, and the head pointer is updated to the new node.  \n\nCode Snippet: \n\nvoid insertAtBeginningDLL(Node** head, int data) {\n    Node* newNode = (Node*)malloc(sizeof(Node));\n    newNode->data = data;\n    newNode->prev = NULL;\n    newNode->next = *head;\n    if (*head != NULL) (*head)->prev = newNode; // Update old head's prev pointer\n    *head = newNode; // Update head to the new node\n}\n\n\n2. Inserting a Node at the Beginning of a Circular Linked List:\nIn a circular linked list, the last node points back to the head. To insert a node at the beginning, a new node is created. The next pointer of the new node is set to the current head, and the last node’s next pointer is updated to point to the new node. The head pointer is then updated to the new node.  \n\nCode Snippet:\n\nvoid insertAtBeginningCLL(Node** head, int data) {\n    Node* newNode = (Node*)malloc(sizeof(Node));\n    newNode->data = data;\n    if (*head == NULL) { // If the list is empty\n        newNode->next = newNode; // Point to itself\n        *head = newNode;\n    } else {\n        Node* tail = *head;\n        while (tail->next != *head) tail = tail->next; // Find the last node\n        newNode->next = *head; // Point new node to current head\n        tail->next = newNode; // Point last node to new node\n        *head = newNode; // Update head to the new node\n    }\n}\n\n\n3. Inserting a Node at the Beginning of a Queue Implemented as a Linked List:\nIn a queue implemented using a linked list, insertion at the beginning is not typical, as it violates the First-In-First-Out (FIFO) principle of queues. However, if required, it can be done by creating a new node, pointing its next to the current front, and updating the front pointer.  \n\nCode Snippet: \n\nvoid enqueueAtBeginning(Node** front, Node** rear, int data) {\n    Node* newNode = (Node*)malloc(sizeof(Node));\n    newNode->data = data;\n    newNode->next = *front; // Point new node to current front\n    *front = newNode; // Update front to new node\n    if (*rear == NULL) *rear = newNode; // If the queue was empty\n}"
+      },
+      {
+        "id": "NQ006_R2",
+        "text": "Doubly Linked List -> Create a new node.Set its next to point to the current head.Update the previous pointer of the current head (if it exists) to point to the new node.Make the new node the new head.\nstruct Node {\n    int data;\n    struct Node* next;\n    struct Node* prev;\n};\n\nstruct Node* insertAtBeginning(struct Node* head, int data) {\n    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = data;\n    newNode->next = head;\n    newNode->prev = NULL;\n    if (head) {\n        head->prev = newNode;\n    }\n    return newNode;\n}\nCircular Linked List -> Create a new node.If the list is empty, set the new node's next to itself (self-loop).If not, traverse to the last node, update its next to point to the new node, and link the new node's next to the head.Update the head to the new node.\nstruct Node* insertAtBeginning(struct Node* head, int data) {\n    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = data;\n    if (!head) {\n        newNode->next = newNode;\n        return newNode;\n    }\n    struct Node* temp = head;\n    while (temp->next != head) {\n        temp = temp->next;\n    }\n    temp->next = newNode;\n    newNode->next = head;\n    return newNode;\n}\nQueue as LinkedList -> Create a new node.Set its next to the current head.Update the head pointer to the new node.\nstruct Node* insertAtBeginning(struct Node* head, int data) {\n    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = data;\n    newNode->next = head;\n    return newNode;\n}"
+      },
+      {
+        "id": "NQ006_R3",
+        "text": "1. Inserting a Node at the Beginning of a Doubly Linked List\nIn a Doubly Linked List, each node contains pointers to both its previous and next nodes. To insert at the beginning:\n\nCreate a new node.\nSet the new node's next to the current head.\nUpdate the current head's prev to the new node (if the list is not empty).\nSet the new node as the head.\n\n\nvoid insertAtBeginning(struct Node** head, int data) {\n    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = data;\n    newNode->prev = NULL;\n    newNode->next = *head;\n\n\n2. Inserting a Node at the Beginning of a Circular Linked List\nIn a Circular Linked List, the last node points back to the head, forming a circular structure. To insert at the beginning:\n\nCreate a new node.\nSet the new node's next to the current head.\nUpdate the last node's next to point to the new node (if the list is not empty).\nSet the new node as the head.\n\n  struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = data;\n\n    if (*head == NULL) {\n        newNode->next = newNode;  // Points to itself\n        *head = newNode;\n    } else {\n        struct Node* temp = *head;\n\n        while (temp->next != *head) {\n            temp = temp->next;\n        }\n\n        newNode->next = *head;\n        temp->next = newNode;\n        *head = newNode;\n    }\n}\n\n\n\n3. Inserting a Node at the Beginning of a Queue Implemented as a Linked List\nIn a Queue, the typical insertion (enqueue) happens at the end, and deletion (dequeue) occurs from the front. However, if specifically inserting at the beginning:\n\nCreate a new node.\nSet the new node's next to the current head.\nUpdate the head to the new node.\n\n\n struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = data;\n    newNode->next = *head;\n    *head = newNode;\n\n\n"
+      },
+      {
+        "id": "NQ006_R4",
+        "text": "\nfor doubly lined list:\nvoid insertatbeg(){\nstruct node *newNode =(struct node*)malloc(sizeof(struct node));\nprintf(\"enter the value for this node: \");\nscanf(\"%d\",&newNode->data);\n newNode->prev=NULL;\nnewNode->next=start;\nif(start!=NULL){\nstart->prev=newNode;\n}\n  start=newNode;\n}\n\nfor circular linked list:\n\nvoid insertatbeg(){\nstruct node *newNode = (struct node*)malloc(sizeof(struct node));\nprintf(\"enter the value of your node: \\n\");\n    scanf(\"%d\", &newNode->data);\n  if(start==NULL){\n  start=newNode;\n   newNode->next=start;\n last=newNode;\n    }else{\n  newNode->next=start;\n  start=newNode;\n  last->next=newNode;\n    }\n}\n\nfro queue as LL:\n\n\nstruct queue *insert(struct queue *q, int data){\nstruct node *n =(struct node*)malloc(sizeof(struct node));\nn->data=data;\nn->next=NULL;\n if(q->front==NULL){\n  q->front=n;\n }if(q->rear!=NULL){\n q->rear->next=n;\n    \nq->rear=n;\n return q;\n}\n"
+      },
+      {
+        "id": "NQ006_R5",
+        "text": "newnode=(struct node*)malloc (sizeof(struct node))\nnewnode -> next=0;\nnewnode->prev=0;\ntraversing \nwhile (temp->next=0)\n{\ntemp= temp->next;\n}\nnewnode->prev =head;\nnewnode->next=head;\nnewnode->next=head;\n\nfor circular\nnewnode=(struct node*)malloc (sizeof(struct node))\nnewnode->next=0;\nnewnode->prev=0;\ntraversing \nwhile(temp->next=0)\n{\ntemp=temp->next;\n}\nnewnode->prev=temp;\nnewnode->next=head;\ntemp->next=newnode;\nnewnode->next=head;\n\nqueue---\nstruct Node {\n    int data;\n    Node* next;\n};\n\nvoid enqueueFront(Node*& front, Node*& rear, int val) {\n    Node* newNode = new Node{val, front};\n    if (front == nullptr) rear = newNode;\n    front = newNode;\n}\n\n\n"
+      }
+    ]
+  }
+]

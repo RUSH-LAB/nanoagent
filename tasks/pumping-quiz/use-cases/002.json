@@ -1,0 +1,4 @@
+{
+  "prompt": "I need four prove-it's-not-regular problems over a and b, 10 points each, but please make them varied: one about matching block lengths like a's then b's, one about counting symbols anywhere in the string, one palindrome problem, and one about lengths that are perfect squares. Key with proofs and common wrong attempts, and the handout.",
+  "verifier": "verifiers/verifier_002.py"
+}

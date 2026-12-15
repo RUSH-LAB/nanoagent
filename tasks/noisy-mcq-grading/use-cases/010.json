@@ -1,0 +1,9 @@
+{
+  "prompt": "The two field groups shared a response sheet. A few of the notes wrap onto a second line and the kit numbers are our student IDs. Can you grade the sheet without changing the order?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "exam.txt": "use-cases/files/010/exam.txt",
+    "key.csv": "use-cases/files/010/key.csv",
+    "responses.csv": "use-cases/files/010/responses.csv"
+  }
+}

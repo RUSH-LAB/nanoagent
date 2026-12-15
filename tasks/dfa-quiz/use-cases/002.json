@@ -1,0 +1,8 @@
+{
+  "prompt": "Last year's DFA quiz and its key are in this folder. Can you make this year's version? Same idea: four problems over a and b, 25 points each, with the key, the autograder tests and a fresh handout. Just don't reuse any of last year's languages, students definitely pass the old quizzes around.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "quiz-fall2025.tex": "use-cases/files/002/quiz-fall2025.tex",
+    "key-fall2025.json": "use-cases/files/002/key-fall2025.json"
+  }
+}

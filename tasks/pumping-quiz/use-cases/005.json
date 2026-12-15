@@ -1,0 +1,4 @@
+{
+  "prompt": "For the midterm I want five problems over a and b, 10 points each. Four should be genuine prove-it's-not-regular problems, and exactly one should be a trick: a language that looks like it needs counting but is actually regular, where the right answer is a DFA. Key, wrong-attempt rubric and the handout please.",
+  "verifier": "verifiers/verifier_005.py"
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Last fall's regex quiz and its key are in the folder. Same format this year please, three write-a-regex problems then two equivalence questions, 10 points each, over a and b, with key, tests and handout. Just don't repeat any of last fall's languages or equivalence pairs.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "quiz-fall2025.tex": "use-cases/files/009/quiz-fall2025.tex",
+    "key-fall2025.json": "use-cases/files/009/key-fall2025.json"
+  }
+}

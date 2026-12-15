@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\noindent\textbf{CS 3313 Recitation 12: Decidable, semi-decidable, or neither?} \hfill 30 points
+
+\medskip
+\noindent Turing machines here have input alphabet $\{0, 1\}$. For each language, say whether it is decidable,
+semi-decidable (but not decidable), or neither decidable nor semi-decidable, and justify your answer.
+Where Rice's theorem applies, check both of its conditions explicitly.
+
+\begin{enumerate}
+  \item (5 points) $\{ \langle M \rangle \mid M \text{ has an even number of states} \}$
+  \item (5 points) $\{ \langle M \rangle \mid M \text{ halts on } \varepsilon \text{ within 1000 steps} \}$
+  \item (5 points) $\{ \langle M \rangle \mid M \text{ accepts } 101 \}$
+  \item (5 points) $\{ \langle M \rangle \mid L(M) \text{ is finite} \}$
+  \item (5 points) $\{ \langle M \rangle \mid M \text{ halts and rejects on input } 0 \}$
+  \item (5 points) $\{ \langle M \rangle \mid L(M) \text{ contains at most one string} \}$
+\end{enumerate}
+
+\end{document}

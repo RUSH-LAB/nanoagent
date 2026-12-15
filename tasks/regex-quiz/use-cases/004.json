@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the regex worksheet for recitation 6. Can you write up the answer key and the autograder test strings for its four problems? Don't change the worksheet itself, it's already printed.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "regex-worksheet.tex": "use-cases/files/004/regex-worksheet.tex"
+  }
+}

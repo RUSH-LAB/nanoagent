@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the recitation 12 worksheet on decidability. I just need the key: the answer for each of its six languages, whether Rice's theorem applies, and witness machines where it does. Leave the worksheet as it is.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "computability-worksheet.tex": "use-cases/files/009/computability-worksheet.tex"
+  }
+}

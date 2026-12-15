@@ -1,0 +1,9 @@
+{
+  "prompt": "We are closing out the evening section. The scan and typed submissions are now together in one spreadsheet. Please score the remaining questions in the file so I can import the marks.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "exam.txt": "use-cases/files/005/exam.txt",
+    "key.csv": "use-cases/files/005/key.csv",
+    "responses.csv": "use-cases/files/005/responses.csv"
+  }
+}

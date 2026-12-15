@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you mark the lab submissions on inserting a node at the head of a singly linked list? Some students sent code and others described the steps in words.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "papers.json": "use-cases/files/003/papers.json",
+    "calibration.json": "use-cases/files/001/calibration.json"
+  }
+}

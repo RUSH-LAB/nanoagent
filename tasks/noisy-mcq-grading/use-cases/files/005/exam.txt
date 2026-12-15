@@ -1,0 +1,51 @@
+Data Science Examination
+Part I: Multiple Choice Questions (1 Mark Each)
+Instructions: Select the most appropriate answer from the given options.
+
+6. The process of combining multiple classifiers to improve prediction (e.g., Bagging or Boosting) is called:
+A. Voting
+B. Clustering
+C. Dimensionality Reduction
+D. Feature Engineering
+
+9. In a scatter plot, individual data observations are represented as:
+A. Points
+B. Lines
+C. Bars
+D. Areas
+
+11. In regression analysis, the output (dependent variable) is typically:
+A. A category
+B. A real number
+C. A boolean
+D. An image
+
+13. Which technique is used to predict a continuous numerical value?
+A. Classification
+B. Regression
+C. Clustering
+D. Association
+
+14. Analysis that involves data points collected or recorded at specific time intervals is called:
+A. Linear Analysis
+B. Binary Analysis
+C. Time Series
+D. Discrete Analysis
+
+16. Hyperparameters are best described as:
+A. Data labels
+B. Input features
+C. Parameters of the ML algorithm set before training
+D. The final weights of a model
+
+18. In a confusion matrix, where are the "Correct Predictions" located?
+A. In the first row
+B. In the upper diagonal
+C. Along the main diagonal
+D. In the last column
+
+20. In Support Vector Machines (SVM), the data points closest to the hyperplane that help define the margin are called:
+A. Outliers
+B. Support vectors
+C. Clusters
+D. Centroids

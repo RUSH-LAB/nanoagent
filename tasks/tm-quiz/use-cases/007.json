@@ -1,0 +1,7 @@
+{
+  "prompt": "The a's-then-b's machine I showed in lecture 16 is in the JFLAP file. For a tracing drill, make three problems, 5 points each, asking for its configurations on aabb, aab and ba, in that order. Key with the full configuration sequences, plus the handout.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "lecture16-anbn.jff": "use-cases/files/007/lecture16-anbn.jff"
+  }
+}

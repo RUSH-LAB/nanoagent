@@ -1,0 +1,4 @@
+{
+  "prompt": "For the lecture on languages beyond context-free, I'd like three decider problems over a, b and c, 10 points each: one where the a's, b's and c's come in equal-length blocks in that order, one about lengths that are powers of two, and one where the three letters appear equally often in any order. Key with machines and autograder inputs, plus the handout.",
+  "verifier": "verifiers/verifier_002.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Three pumping lemma problems over a and b, 10 points each, with key, common wrong attempts and handout. Please make sure at least one of them really needs pumping down, students always pump up by reflex and I want them to see a case where that goes nowhere.",
+  "verifier": "verifiers/verifier_006.py"
+}

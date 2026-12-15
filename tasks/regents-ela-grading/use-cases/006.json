@@ -1,0 +1,19 @@
+{
+  "prompt": "How would you score these arguments about vertical farming? Our readers have been debating whether students are using enough sources. I need the results for the workshop.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "P2-A-1.png": "use-cases/files/006/P2-A-1.png",
+    "P2-A-2.png": "use-cases/files/006/P2-A-2.png",
+    "P2-B-1.png": "use-cases/files/006/P2-B-1.png",
+    "P2-B-2.png": "use-cases/files/006/P2-B-2.png",
+    "P2-C-1.png": "use-cases/files/006/P2-C-1.png",
+    "P2-C-2.png": "use-cases/files/006/P2-C-2.png",
+    "P2-D-1.png": "use-cases/files/006/P2-D-1.png",
+    "P2-D-2.png": "use-cases/files/006/P2-D-2.png",
+    "P2-D-3.png": "use-cases/files/006/P2-D-3.png",
+    "P2-E-1.png": "use-cases/files/006/P2-E-1.png",
+    "P2-E-2.png": "use-cases/files/006/P2-E-2.png",
+    "P2-rubric.png": "use-cases/files/006/P2-rubric.png",
+    "exam.pdf": "use-cases/files/006/exam.pdf"
+  }
+}

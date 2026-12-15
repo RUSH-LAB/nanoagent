@@ -1,0 +1,7 @@
+{
+  "prompt": "I need the taxi question from the practice final for the bootstrap lab. Can you digitize Problem 28 with the entire table of simulated values?",
+  "files": {
+    "prac_exam_final.pdf": "use-cases/files/005/prac_exam_final.pdf"
+  },
+  "verifier": "verifiers/verifier_005.py"
+}

@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent\textbf{CS 3313 Recitation 8 --- Regular or not?} \hfill 30 points
+
+\medskip
+\noindent For each language over $\{a, b\}$, decide whether it is regular. If it is, give a DFA.
+If it is not, prove it with the pumping lemma. Careful: not everything that looks like it needs
+counting actually does.
+
+\begin{enumerate}
+  \item (6 points) $\{ a^n b^n \mid n \ge 0 \}$
+  \item (6 points) $\{ w \mid \#_a(w) \equiv \#_b(w) \pmod 3 \}$
+  \item (6 points) $\{ a^n b^m \mid n \le m \le 2n \}$
+  \item (6 points) $\{ a^n b^m \mid n + m \text{ is even} \}$
+  \item (6 points) $\{ a^n b^n \mid 0 \le n \le 3 \}$
+\end{enumerate}
+
+\end{document}

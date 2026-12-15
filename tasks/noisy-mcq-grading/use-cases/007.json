@@ -1,0 +1,9 @@
+{
+  "prompt": "The answer boxes on the proofreading quiz were free text. Please grade this batch before I send the trainees their results.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "exam.txt": "use-cases/files/007/exam.txt",
+    "key.csv": "use-cases/files/007/key.csv",
+    "responses.csv": "use-cases/files/007/responses.csv"
+  }
+}

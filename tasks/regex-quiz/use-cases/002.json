@@ -1,0 +1,4 @@
+{
+  "prompt": "I want an equivalence drill for recitation: six questions that each show two regular expressions that look alike and ask whether they describe the same language, five points each. Make exactly three of the pairs actually equivalent so students can't just answer no every time. Alphabet a and b. Key and handout, the usual.",
+  "verifier": "verifiers/verifier_002.py"
+}

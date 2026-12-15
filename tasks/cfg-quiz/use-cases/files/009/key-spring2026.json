@@ -1,0 +1,187 @@
+{
+  "problems": [
+    {
+      "kind": "write",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "family": "blocks",
+        "blocks": [
+          "a",
+          "b"
+        ],
+        "conditions": [
+          {
+            "coefficients": [
+              1,
+              -1
+            ],
+            "relation": "=",
+            "constant": 0
+          }
+        ]
+      },
+      "grammar": [
+        "S -> aSb | ε"
+      ],
+      "rubric": [
+        {
+          "string": "ab",
+          "accept": true,
+          "points": 5
+        },
+        {
+          "string": "aabb",
+          "accept": true,
+          "points": 5
+        }
+      ]
+    },
+    {
+      "kind": "write",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "family": "palindromes",
+        "even": false
+      },
+      "grammar": [
+        "S -> aSa | bSb | a | b | ε"
+      ],
+      "rubric": [
+        {
+          "string": "aa",
+          "accept": true,
+          "points": 1.43
+        },
+        {
+          "string": "ba",
+          "accept": false,
+          "points": 1.43
+        },
+        {
+          "string": "aaa",
+          "accept": true,
+          "points": 1.43
+        },
+        {
+          "string": "ab",
+          "accept": false,
+          "points": 1.43
+        },
+        {
+          "string": "aba",
+          "accept": true,
+          "points": 1.43
+        },
+        {
+          "string": "bb",
+          "accept": true,
+          "points": 1.43
+        },
+        {
+          "string": "bab",
+          "accept": true,
+          "points": 1.42
+        }
+      ]
+    },
+    {
+      "kind": "write",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "family": "counts",
+        "conditions": [
+          {
+            "coefficients": [
+              1,
+              -1
+            ],
+            "relation": "=",
+            "constant": 0
+          }
+        ]
+      },
+      "grammar": [
+        "S -> aSbS | bSaS | ε"
+      ],
+      "rubric": [
+        {
+          "string": "ab",
+          "accept": true,
+          "points": 2
+        },
+        {
+          "string": "aabb",
+          "accept": true,
+          "points": 2
+        },
+        {
+          "string": "abba",
+          "accept": true,
+          "points": 2
+        },
+        {
+          "string": "bbaa",
+          "accept": true,
+          "points": 2
+        },
+        {
+          "string": "baab",
+          "accept": true,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "kind": "write",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "family": "blocks",
+        "blocks": [
+          "a",
+          "b"
+        ],
+        "conditions": [
+          {
+            "coefficients": [
+              2,
+              -1
+            ],
+            "relation": "=",
+            "constant": 0
+          }
+        ]
+      },
+      "grammar": [
+        "S -> aSbb | ε"
+      ],
+      "rubric": [
+        {
+          "string": "abb",
+          "accept": true,
+          "points": 5
+        },
+        {
+          "string": "aabbbb",
+          "accept": true,
+          "points": 5
+        }
+      ]
+    }
+  ]
+}

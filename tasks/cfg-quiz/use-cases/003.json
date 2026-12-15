@@ -1,0 +1,7 @@
+{
+  "prompt": "The three grammars from today's lecture are in the text file in this folder. Make each one into a convert-to-Chomsky-normal-form problem, in the same order, 10 points each, with the converted grammars and autograder test strings in the key, and a handout.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "lecture-grammars.txt": "use-cases/files/003/lecture-grammars.txt"
+  }
+}

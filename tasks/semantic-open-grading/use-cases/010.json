@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you score the tree reconstruction submissions? We’re reviewing the original traversal question as it was given to the class, including its wording about search trees.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "papers.json": "use-cases/files/010/papers.json",
+    "calibration.json": "use-cases/files/001/calibration.json"
+  }
+}

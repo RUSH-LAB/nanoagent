@@ -1,0 +1,13 @@
+{
+  "prompt": "Can you check the cosine sketches from our June marking clinic? Some readers are unsure how to handle the scale on the axes. I need the marks and the total for the packet.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "A-1.png": "use-cases/files/006/A-1.png",
+    "B-1.png": "use-cases/files/006/B-1.png",
+    "C-1.png": "use-cases/files/006/C-1.png",
+    "D-1.png": "use-cases/files/006/D-1.png",
+    "E-1.png": "use-cases/files/006/E-1.png",
+    "rubric.png": "use-cases/files/006/rubric.png",
+    "rules.png": "use-cases/files/006/rules.png"
+  }
+}

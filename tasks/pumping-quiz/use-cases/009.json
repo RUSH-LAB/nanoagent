@@ -1,0 +1,4 @@
+{
+  "prompt": "Three pumping lemma problems over a and b, 12 points each, with the handout. For the grading rubric I want exactly three common wrong attempts per problem, and their point deductions should add up to the full 12 for that problem.",
+  "verifier": "verifiers/verifier_009.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm writing the automata question for the final exam. Just one problem, 20 points, over a and b, and it should be genuinely hard: the smallest DFA needs at least six states. Since it's the final I also want the key to prove the DFA is minimal, so graders can point students to that when they complain. I'll need the printable version and the autograder strings as well.",
+  "verifier": "verifiers/verifier_006.py"
+}

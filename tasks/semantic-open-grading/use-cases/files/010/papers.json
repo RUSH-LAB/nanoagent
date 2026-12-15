@@ -1,0 +1,76 @@
+[
+  {
+    "id": "NQ012",
+    "question": "Construct the BST using the given inorder traversal:[4, 2, 5, 1, 6, 3, 7] and Pre-order traversal :[1, 2, 4, 5, 3, 6, 7] traversals.",
+    "model_answer": "           1\n         /     \\\n        2      3\n       / \\     / \\\n      4  5 6   7                           Postorder = [4, 5, 2, 6, 7, 3, 1]",
+    "rubric": [
+      {
+        "name": "Correct Understanding of Traversals",
+        "levels": {
+          "4": "Accurately applies in-order and pre-order logic to identify root, left, and right subtrees recursively.",
+          "3": "Minor misinterpretation (e.g., partial subtree misplacement).",
+          "2": "Understands traversal types but misapplies roles or order.",
+          "1": "Misunderstands or fails to apply traversal logic."
+        }
+      },
+      {
+        "name": "Tree Reconstruction Accuracy",
+        "levels": {
+          "4": "Constructs full BST correctly with all node placements.",
+          "3": "Tree mostly correct; 1–2 misplaced nodes.",
+          "2": "Major structural errors; parts of tree incorrect or missing.",
+          "1": "Tree not reconstructed, or structure unrelated to traversals."
+        }
+      },
+      {
+        "name": "Correct Post-order Output",
+        "levels": {
+          "4": "Fully correct post-order derived from the constructed tree.",
+          "3": "1–2 incorrect elements in post-order.",
+          "2": "Majority of post-order is incorrect or inconsistent.",
+          "1": "No post-order shown or completely wrong."
+        }
+      },
+      {
+        "name": "Logical Steps Shown",
+        "levels": {
+          "4": "Clearly explains recursive reconstruction (or shows tree), with step-wise breakdown.",
+          "3": "Partial explanation; some steps skipped or unclear.",
+          "2": "Steps shown but disorganized or lack logical flow.",
+          "1": "No visible steps or explanation."
+        }
+      },
+      {
+        "name": "Clarity and Presentation",
+        "levels": {
+          "4": "Tree neatly drawn/labeled or post-order output clearly structured; easy to follow.",
+          "3": "Mostly readable; minor formatting issues.",
+          "2": "Hard to read or disorganized.",
+          "1": "Illegible, cluttered, or not shown."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "NQ012_R1",
+        "text": "Given in-order and pre-order traversals of the Binary Search Tree (BST):\n\n- In-order traversal: [4, 2, 5, 1, 6, 3, 7]\n- Pre-order traversal: [1, 2, 4, 5, 3, 6, 7]\n\nReconstruct the BST\n\nFrom the pre-order traversal, we know the first element (1) is the root of the BST.\n\n- In the in-order traversal, elements to the left of 1 ([4, 2, 5]) represent the left subtree, and elements to the right of 1 ([6, 3, 7]) represent the right subtree.\n\nNext, we look at the pre-order traversal to build the subtrees:\n\n- The next element in pre-order is 2, which is the root of the left subtree. In the in-order traversal [4, 2, 5], the left subtree of 2 is [4], and the right subtree of 2 is [5].\n- The next element in pre-order is 3, which is the root of the right subtree. In the in-order traversal [6, 3, 7], the left subtree of 3 is [6], and the right subtree of 3 is [7].\n\nThe reconstructed BST looks like this:\n\n\n        1\n       / \\\n      2   3\n     / \\ / \\\n    4  5 6  7\n\n\nPerform Post-order Traversal\n\nPost-order traversal follows the left-right-root order. Let's traverse the tree:\n\n- For the left subtree of 1 (rooted at 2):\n  - Left subtree of 2: [4]\n  - Right subtree of 2: [5]\n  - Root 2: [4, 5, 2]\n  \n- For the right subtree of 1 (rooted at 3):\n  - Left subtree of 3: [6]\n  - Right subtree of 3: [7]\n  - Root 3: [6, 7, 3]\n  \n- Finally, the root of the tree (1): [4, 5, 2, 6, 7, 3, 1]\n\nFinal Post-order Traversal:\n\nThe post-order traversal of the BST is [4, 5, 2, 6, 7, 3, 1]."
+      },
+      {
+        "id": "NQ012_R2",
+        "text": "Post-order Traversal: [4, 5, 2, 6, 7, 3, 1]"
+      },
+      {
+        "id": "NQ012_R3",
+        "text": "[4,5,2,6,7,3,1]"
+      },
+      {
+        "id": "NQ012_R4",
+        "text": "[4, 5, 2, 6, 7, 3, 1]"
+      },
+      {
+        "id": "NQ012_R5",
+        "text": "[4,5,2,6,7,3,1]"
+      }
+    ]
+  }
+]

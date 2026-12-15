@@ -1,0 +1,4 @@
+{
+  "prompt": "Need a quick warm-up set for Tuesday's intro lab: six DFA problems over 0 and 1, 30 points total split evenly. Keep them really easy, nothing whose smallest DFA has more than three states. Key, test strings and the printable handout please.",
+  "verifier": "verifiers/verifier_005.py"
+}

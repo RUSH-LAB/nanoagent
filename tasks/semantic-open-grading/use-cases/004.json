@@ -1,0 +1,8 @@
+{
+  "prompt": "The lab instructors have marked the singly linked list exercise already. Can you handle the question that compares insertion across several structures? I need marks for each rubric dimension.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "papers.json": "use-cases/files/004/papers.json",
+    "calibration.json": "use-cases/files/001/calibration.json"
+  }
+}

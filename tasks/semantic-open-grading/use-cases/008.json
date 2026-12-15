@@ -1,0 +1,8 @@
+{
+  "prompt": "For our systems design review I’m collecting marks on the queue implementation question. Please score the recommendations and their supporting arguments using the attached guide.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "papers.json": "use-cases/files/008/papers.json",
+    "calibration.json": "use-cases/files/001/calibration.json"
+  }
+}
