@@ -27,7 +27,8 @@ models through OpenRouter: \texttt{deepseek/deepseek-v4.1-flash-1017} (Nebius, t
 \texttt{openai/gpt-oss-120b}, which I added served by DeepInfra (bf16, 131k context; its entry in
 \texttt{benchmark/config.yaml} gives its limits and prices). I first tried \texttt{qwen/qwen4-35b-a3b}, but pi and dsh
 cannot run it: the model catalog both read (pi-ai) does not describe it, so every one of their runs failed before the
-first call. The sweep was
+first call. I dropped it, and its trial runs on debt-payoff-plan with the other harnesses are not in the tables. The
+sweep was
 
 {\small\begin{verbatim}
 ./run.sh sweep 'tasks=[college-savings,mortgage-payoff,retirement-planner,
@@ -40,15 +41,15 @@ tokens and latency, and the runs right. After the tables, one summary counts the
 failure (read from the verifier's reason or the harness's error) and names the harnesses they happened on.
 The tables also hold the runs of my harness, dsh-pyrun, and the extra repeats of dsh made for the comparison
 (Sections 5--8), which is why those rows count more runs. A run the benchmark stopped before it recorded a result
-or that ended in an error (\n{Hermes\GO Errors} hermes and \n{Dsh\GO Errors} dsh attempts on gpt-oss-120b, mostly
+or that ended in an error (\n{Hermes\GO Errors} hermes, \n{Dsh\GO Errors} dsh and \n{DshPyrun\GO Errors} dsh-pyrun attempts on gpt-oss-120b, mostly
 ``the harness sent a result of tool call \dots, which it never reported'' from the benchmark's proxy) counts as a
 failure with that error, and one stopped before recording adds no tokens to the means; some hermes cases failed the same
 way on every retry, so their rows count every attempt. In all, the \TotalRuns{} runs counted here cost \$\TotalCost{}.
 
 What the tables show. On deepseek every harness gets most cases right; claude is the weakest
-(\n{Claude\DS Right}/\n{Claude\DS Runs}), and most of its failures are formatting: it builds the answer with shell
-commands such as \texttt{echo "...\$6,888.85"}, where the shell expands \texttt{\$6} to nothing, so the reply reads
-\texttt{Balance.85} or loses its dollar signs. On gpt-oss-120b the dominant failure is a reply with no
+(\n{Claude\DS Right}/\n{Claude\DS Runs}), and most of its failures are formatting: its final answer leaves out the
+dollar sign an amount needs, or garbles the amount (once \texttt{Balance.85} for
+\texttt{\$6,888.85}). On gpt-oss-120b the dominant failure is a reply with no
 \texttt{<answer>} block at all (\n{Claude\GO NoAnswer} of claude's and \n{Hermes\GO NoAnswer} of hermes's runs): the
 model computes the numbers, often correctly, but never opens the skill, so it never learns the required output format.
 Codex and pi lose the fewest runs this way (\n{Codex\GO NoAnswer} and \n{Pi\GO NoAnswer}).
@@ -92,12 +93,15 @@ solver with each new prompt's facts; and the two new tasks' solvers and verifier
 case's own spreadsheet (by its column headings, skipping a totals row and zero balances), so editing the file changes
 the answer, then simulates the month loop of the skill. tax-refund-estimate's solver encodes the 2025 brackets,
 standard deductions, 0\% limits and child credit amounts stated in the skill. I checked them three ways: by hand
-against the 2025 tables for several cases; with \texttt{./run.sh check}, which requires that each verifier computes its
-answer quickly, accepts a reply that follows the skill (also with free text around it) and rejects the same reply with
-one value changed; and with the pilot, where every new case was answered right by Codex on deepseek, so none of them
+against the 2025 tables for several cases; with \texttt{./run.sh check} on cases 001--005 (it accepts only those),
+which requires that each verifier computes its answer quickly, accepts a reply that follows the skill (also with free
+text around it) and rejects the same reply with one value changed, and with a script of mine that runs the same two
+tests on every verifier of cases 006--010; and with the pilot, where every new case was answered right by Codex on deepseek, so none of them
 asks for something the skill does not state. The cases cover the edge cases each skill names (a first bill due now,
 payments below the interest, savings that run out, a capital loss over \$3,000, a tie in APR, two debts paid off in the
-same month).
+same month). One limit of tax-refund-estimate: its skill leaves out the earned income tax credit without saying so,
+so for the low-income cases with children (002, 003, and possibly 008) the estimate is lower than the refund the person
+would really get; the verifier and the skill agree, so the comparison is unaffected, but the skill should state it.
 
 One weakness remains in a provided case: in college-savings case 003 the skill does not say whether ``Saved at
 enrollment'' includes the extra savings it asks for when no monthly plan is possible, and both dsh and dsh-pyrun read it
@@ -176,8 +180,8 @@ per repeat were \n{Dsh\DS RepeatTools} against \n{DshPyrun\DS RepeatTools}, and 
 against \n{DshPyrun\DS RepeatInput}. The ranges do not overlap for tool calls or input tokens, so the efficiency effect
 is larger than the run-to-run variation; the accuracy difference is within a few cases per repeat. Other sources of
 variation are the provider (fixed to one, with no fallback), sampling (covered by the repeats) and the date (no case
-depends on it). To keep the metrics from hiding effects, I report every task separately and every failure with its
-reason, and I report the second model even though it goes against the idea.
+depends on it). To keep the metrics from hiding effects, I report every task separately and count every failure by
+its kind, and I report the second model even though it goes against the idea.
 
 \section*{8. Experimental Results}
 \begin{figure}[ht]

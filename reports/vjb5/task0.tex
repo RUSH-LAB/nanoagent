@@ -89,12 +89,12 @@ gpt-oss-120b & dsh-pyrun & 2,779 & 7,745 & 1,047 & 22/30 & 72.7 \\
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5cm}rrrrrr>{\raggedright\arraybackslash}p{4.6cm}@{}}\toprule
 Kind of failure & \rotatebox{90}{college-savings} & \rotatebox{90}{mortgage-payoff} & \rotatebox{90}{retirement-planner} & \rotatebox{90}{debt-payoff-plan} & \rotatebox{90}{tax-refund-estimate} & All & Harnesses (runs) \\
 \midrule\multicolumn{8}{l}{\textit{deepseek-v4.1-flash-1017}} \\
-Dollar signs or commas lost (often the shell eating \$ amounts) & 2 & 4 & -- & -- & -- & 6 & claude 6 \\
+Dollar signs or commas left out or garbled & 2 & 4 & -- & -- & -- & 6 & claude 6 \\
 A value off by less than \$1 (rounding) & 2 & 2 & -- & -- & -- & 4 & pi 1, dsh-pyrun 3 \\
 A wrong value & 9 & 1 & 4 & -- & 1 & 15 & claude 3, codex 1, hermes 1, pi 1, dsh 4, dsh-pyrun 5 \\
 \midrule\multicolumn{8}{l}{\textit{gpt-oss-120b}} \\
 No \textless{}answer\textgreater{} block in the final reply & 38 & 34 & 32 & 57 & 5 & 166 & claude 38, codex 13, hermes 41, pi 9, dsh 31, dsh-pyrun 34 \\
-Dollar signs or commas lost (often the shell eating \$ amounts) & 6 & -- & 2 & -- & -- & 8 & codex 2, dsh 2, dsh-pyrun 4 \\
+Dollar signs or commas left out or garbled & 6 & -- & 2 & -- & -- & 8 & codex 2, dsh 2, dsh-pyrun 4 \\
 A value off by less than \$1 (rounding) & 9 & 5 & 4 & -- & -- & 18 & codex 2, pi 4, dsh 5, dsh-pyrun 7 \\
 A wrong value & 23 & 1 & 20 & 16 & 17 & 77 & claude 6, codex 7, hermes 1, pi 12, dsh 22, dsh-pyrun 29 \\
 The benchmark lost track of a tool call (proxy bookkeeping) & -- & -- & -- & 2 & 12 & 14 & hermes 13, dsh 1 \\

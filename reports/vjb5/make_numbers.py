@@ -91,7 +91,7 @@ def right(result: dict) -> bool:
 
 KINDS = [  # every kind of failure, in the order the summary lists them
     "No <answer> block in the final reply",
-    "Dollar signs or commas lost (often the shell eating $ amounts)",
+    "Dollar signs or commas left out or garbled",
     "A value off by less than $1 (rounding)",
     "A wrong value",
     "Answer lines missing or extra",
