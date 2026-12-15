@@ -1,0 +1,36 @@
+\begin{tabular}{lcccrrrrrr}\toprule
+ & \multicolumn{2}{c}{Right} & & \multicolumn{2}{c}{Input / run} & \multicolumn{2}{c}{Calls / run} & \multicolumn{2}{c}{Cost / run (\$)} \\
+Task & dsh & waveform & $\Delta$ input & dsh & waveform & dsh & waveform & dsh & waveform \\
+\midrule\multicolumn{10}{l}{\textit{deepseek-v4.1-flash-1017}} \\\midrule
+dinner-plan-verifier & 25/30 & 26/30 & -76\% & 44.6k & 10.8k & 5.1 & 2.0 & 0.0107 & 0.0098 \\
+minesweeper-verifier & 29/30 & 30/30 & -73\% & 33.1k & 9.1k & 5.8 & 2.6 & 0.0048 & 0.0045 \\
+pogo-calculate-verifier & 29/30 & 29/30 & +52\% & 48.9k & 74.4k & 7.8 & 6.9 & 0.0047 & 0.0048 \\
+rsu-next-vest & 30/30 & 30/30 & -60\% & 35.8k & 14.4k & 5.8 & 3.5 & 0.0042 & 0.0036 \\
+tetris-verifier & 28/30 & 29/30 & -38\% & 113.5k & 70.5k & 11.0 & 9.0 & 0.0150 & 0.0136 \\
+access-control-policy-evaluator & 30/30 & 30/30 & -46\% & 52.3k & 28.4k & 6.9 & 4.5 & 0.0065 & 0.0066 \\
+dependency-order-analyzer & 27/30 & 27/30 & -75\% & 19.2k & 4.8k & 4.0 & 1.7 & 0.0019 & 0.0013 \\
+grocery-basket-optimizer & 30/30 & 28/30 & -74\% & 20.5k & 5.3k & 4.1 & 1.9 & 0.0025 & 0.0017 \\
+library-shelf-reading-audit & 29/30 & 27/30 & -55\% & 45.7k & 20.7k & 6.8 & 4.9 & 0.0039 & 0.0026 \\
+schedule-change-reconciler & 30/30 & 30/30 & -68\% & 32.6k & 10.3k & 5.0 & 2.3 & 0.0057 & 0.0040 \\
+baseball-elimination-proof & 30/30 & 30/30 & -62\% & 81.6k & 31.4k & 8.3 & 5.8 & 0.0088 & 0.0050 \\
+chord-chart-transpose & 26/30 & 28/30 & -61\% & 37.2k & 14.7k & 5.9 & 3.2 & 0.0052 & 0.0050 \\
+crossword-grid-numbering & 30/30 & 30/30 & -62\% & 27.8k & 10.5k & 5.0 & 3.2 & 0.0054 & 0.0043 \\
+degree-audit-checker & 29/30 & 28/30 & -68\% & 28.0k & 8.9k & 4.6 & 1.9 & 0.0046 & 0.0044 \\
+secret-santa-matcher & 30/30 & 30/30 & -72\% & 17.2k & 4.8k & 3.5 & 1.9 & 0.0022 & 0.0017 \\
+\midrule\multicolumn{10}{l}{\textit{glm-5.3-flash}} \\\midrule
+dinner-plan-verifier & 15/30 & 13/30 & +48\% & 17.5k & 25.9k & 3.0 & 3.4 & 0.0014 & 0.0017 \\
+minesweeper-verifier & 8/30 & 7/30 & -77\% & 17.5k & 4.1k & 4.0 & 1.6 & 0.0012 & 0.0007 \\
+pogo-calculate-verifier & 29/30 & 27/30 & -83\% & 67.8k & 11.5k & 7.8 & 4.4 & 0.0025 & 0.0007 \\
+rsu-next-vest & 25/30 & 21/30 & -62\% & 24.8k & 9.4k & 5.0 & 2.9 & 0.0013 & 0.0007 \\
+tetris-verifier & 18/30 & 16/30 & -56\% & 124.3k & 54.4k & 12.8 & 8.3 & 0.0059 & 0.0033 \\
+access-control-policy-evaluator & 24/30 & 22/30 & -42\% & 47.6k & 27.4k & 7.2 & 4.6 & 0.0022 & 0.0016 \\
+dependency-order-analyzer & 14/30 & 12/30 & -83\% & 16.0k & 2.7k & 3.9 & 1.2 & 0.0011 & 0.0002 \\
+grocery-basket-optimizer & 24/30 & 20/30 & -80\% & 16.9k & 3.4k & 4.0 & 1.4 & 0.0009 & 0.0003 \\
+library-shelf-reading-audit & 23/30 & 18/30 & -78\% & 25.6k & 5.5k & 5.4 & 2.1 & 0.0016 & 0.0004 \\
+schedule-change-reconciler & 24/30 & 20/30 & -62\% & 18.3k & 6.9k & 4.1 & 1.8 & 0.0011 & 0.0006 \\
+baseball-elimination-proof & 26/30 & 23/30 & -67\% & 37.1k & 12.1k & 5.9 & 3.9 & 0.0017 & 0.0007 \\
+chord-chart-transpose & 6/30 & 4/30 & -63\% & 20.2k & 7.4k & 4.1 & 2.2 & 0.0017 & 0.0009 \\
+crossword-grid-numbering & 25/30 & 26/30 & -65\% & 29.7k & 10.5k & 5.6 & 3.1 & 0.0020 & 0.0008 \\
+degree-audit-checker & 16/30 & 15/30 & -72\% & 18.3k & 5.1k & 4.0 & 1.4 & 0.0011 & 0.0005 \\
+secret-santa-matcher & 26/30 & 25/30 & -62\% & 14.8k & 5.6k & 3.1 & 2.4 & 0.0011 & 0.0005 \\
+\bottomrule\end{tabular}

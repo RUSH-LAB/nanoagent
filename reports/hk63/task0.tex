@@ -1,0 +1,299 @@
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{dinner-plan-verifier.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 43,354 & 59,610 & 9,360 & 7/10 & 55.0 \\
+deepseek-v4.1-flash-1017 & codex & 26,112 & 34,643 & 12,202 & 7/10 & 42.8 \\
+deepseek-v4.1-flash-1017 & hermes & 28,070 & 38,387 & 6,521 & 7/10 & 78.4 \\
+deepseek-v4.1-flash-1017 & pi & 2,816 & 7,539 & 5,563 & 8/10 & 29.0 \\
+deepseek-v4.1-flash-1017 & dsh & 38,511 & 44,594 & 7,215 & 25/30 & 33.8 \\
+deepseek-v4.1-flash-1017 & waveform & 6,089 & 10,754 & 6,979 & 26/30 & 39.7 \\
+glm-5.3-flash & claude & 8,685 & 19,616 & 2,238 & 6/10 & 22.4 \\
+glm-5.3-flash & codex & 1,232 & 11,542 & 2,170 & 6/10 & 23.6 \\
+glm-5.3-flash & hermes & 98,509 & 110,066 & 7,534 & 2/10 & 94.6 \\
+glm-5.3-flash & pi & 1,198 & 3,453 & 1,583 & 2/10 & 15.1 \\
+glm-5.3-flash & dsh & 8,309 & 17,461 & 2,796 & 15/30 & 29.1 \\
+glm-5.3-flash & waveform & 17,782 & 25,884 & 3,707 & 13/30 & 40.4 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{minesweeper-verifier.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 54,874 & 68,764 & 5,815 & 9/10 & 27.3 \\
+deepseek-v4.1-flash-1017 & codex & 25,856 & 30,130 & 3,471 & 10/10 & 12.7 \\
+deepseek-v4.1-flash-1017 & hermes & 46,374 & 57,112 & 2,789 & 10/10 & 28.7 \\
+deepseek-v4.1-flash-1017 & pi & 10,266 & 15,648 & 3,400 & 10/10 & 16.9 \\
+deepseek-v4.1-flash-1017 & dsh & 30,187 & 33,089 & 3,086 & 29/30 & 11.9 \\
+deepseek-v4.1-flash-1017 & waveform & 6,451 & 9,085 & 3,019 & 30/30 & 14.1 \\
+glm-5.3-flash & claude & 21,152 & 35,125 & 2,372 & 4/10 & 20.3 \\
+glm-5.3-flash & codex & 6,614 & 14,945 & 1,362 & 1/10 & 12.8 \\
+glm-5.3-flash & hermes & 62,256 & 66,942 & 3,013 & 4/10 & 39.9 \\
+glm-5.3-flash & pi & 3,346 & 5,967 & 1,610 & 3/10 & 13.5 \\
+glm-5.3-flash & dsh & 7,359 & 17,510 & 1,652 & 8/30 & 17.1 \\
+glm-5.3-flash & waveform & 501 & 4,111 & 1,660 & 7/30 & 15.3 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{pogo-calculate-verifier.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 61,850 & 76,006 & 3,483 & 10/10 & 26.0 \\
+deepseek-v4.1-flash-1017 & codex & 33,306 & 37,559 & 2,858 & 10/10 & 15.2 \\
+deepseek-v4.1-flash-1017 & hermes & 90,304 & 103,522 & 2,361 & 10/10 & 30.0 \\
+deepseek-v4.1-flash-1017 & pi & 14,157 & 18,548 & 1,877 & 10/10 & 14.9 \\
+deepseek-v4.1-flash-1017 & dsh & 45,649 & 48,863 & 2,925 & 29/30 & 15.8 \\
+deepseek-v4.1-flash-1017 & waveform & 70,882 & 74,379 & 2,745 & 29/30 & 18.7 \\
+glm-5.3-flash & claude & 43,629 & 66,412 & 1,488 & 9/10 & 21.9 \\
+glm-5.3-flash & codex & 16,394 & 29,553 & 1,100 & 10/10 & 17.5 \\
+glm-5.3-flash & hermes & 92,664 & 107,366 & 1,576 & 7/10 & 39.9 \\
+glm-5.3-flash & pi & 5,486 & 13,095 & 1,053 & 10/10 & 14.9 \\
+glm-5.3-flash & dsh & 46,970 & 67,756 & 1,488 & 29/30 & 23.4 \\
+glm-5.3-flash & waveform & 5,012 & 11,530 & 865 & 27/30 & 13.6 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{rsu-next-vest.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 55,155 & 69,122 & 3,650 & 10/10 & 24.0 \\
+deepseek-v4.1-flash-1017 & codex & 26,957 & 32,191 & 3,425 & 10/10 & 22.5 \\
+deepseek-v4.1-flash-1017 & hermes & 43,738 & 54,944 & 2,069 & 10/10 & 26.6 \\
+deepseek-v4.1-flash-1017 & pi & 13,299 & 17,880 & 2,378 & 10/10 & 14.0 \\
+deepseek-v4.1-flash-1017 & dsh & 32,085 & 35,802 & 2,397 & 30/30 & 24.0 \\
+deepseek-v4.1-flash-1017 & waveform & 11,844 & 14,357 & 2,283 & 30/30 & 19.8 \\
+glm-5.3-flash & claude & 21,662 & 39,293 & 1,558 & 5/10 & 17.8 \\
+glm-5.3-flash & codex & 7,251 & 20,115 & 988 & 7/10 & 13.0 \\
+glm-5.3-flash & hermes & 50,402 & 57,594 & 1,132 & 6/10 & 27.8 \\
+glm-5.3-flash & pi & 3,771 & 11,973 & 1,577 & 7/10 & 16.0 \\
+glm-5.3-flash & dsh & 13,010 & 24,845 & 1,250 & 25/30 & 15.7 \\
+glm-5.3-flash & waveform & 3,661 & 9,443 & 1,050 & 21/30 & 12.4 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{tetris-verifier.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 134,618 & 153,023 & 13,931 & 10/10 & 97.6 \\
+deepseek-v4.1-flash-1017 & codex & 74,906 & 82,710 & 12,278 & 10/10 & 54.7 \\
+deepseek-v4.1-flash-1017 & hermes & 160,384 & 173,911 & 10,383 & 9/10 & 70.3 \\
+deepseek-v4.1-flash-1017 & pi & 78,758 & 86,865 & 12,212 & 10/10 & 70.9 \\
+deepseek-v4.1-flash-1017 & dsh & 107,174 & 113,501 & 10,404 & 28/30 & 47.6 \\
+deepseek-v4.1-flash-1017 & waveform & 65,323 & 70,531 & 9,692 & 29/30 & 57.3 \\
+glm-5.3-flash & claude & 81,739 & 135,087 & 6,128 & 4/10 & 149.0 \\
+glm-5.3-flash & codex & 60,672 & 94,462 & 8,353 & 3/10 & 87.5 \\
+glm-5.3-flash & hermes & 79,560 & 86,910 & 4,073 & 2/10 & 83.9 \\
+glm-5.3-flash & pi & 139,830 & 175,468 & 10,954 & 7/10 & 114.4 \\
+glm-5.3-flash & dsh & 88,207 & 124,339 & 8,666 & 18/30 & 93.7 \\
+glm-5.3-flash & waveform & 34,169 & 54,394 & 5,821 & 16/30 & 106.4 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{access-control-policy-evaluator.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 93,965 & 110,986 & 7,282 & 10/10 & 29.9 \\
+deepseek-v4.1-flash-1017 & codex & 47,731 & 54,579 & 6,190 & 10/10 & 16.4 \\
+deepseek-v4.1-flash-1017 & hermes & 73,306 & 87,348 & 3,951 & 10/10 & 32.0 \\
+deepseek-v4.1-flash-1017 & pi & 19,430 & 25,649 & 4,064 & 10/10 & 18.6 \\
+deepseek-v4.1-flash-1017 & dsh & 46,737 & 52,279 & 3,780 & 30/30 & 13.8 \\
+deepseek-v4.1-flash-1017 & waveform & 24,179 & 28,428 & 4,318 & 30/30 & 17.6 \\
+glm-5.3-flash & claude & 56,320 & 81,099 & 3,566 & 10/10 & 31.1 \\
+glm-5.3-flash & codex & 30,538 & 44,839 & 2,900 & 9/10 & 26.5 \\
+glm-5.3-flash & hermes & 52,704 & 59,626 & 1,818 & 9/10 & 30.2 \\
+glm-5.3-flash & pi & 5,960 & 13,498 & 1,958 & 5/10 & 16.0 \\
+glm-5.3-flash & dsh & 32,334 & 47,647 & 2,787 & 24/30 & 29.8 \\
+glm-5.3-flash & waveform & 16,671 & 27,413 & 2,379 & 22/30 & 23.9 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{dependency-order-analyzer.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 14,707 & 29,886 & 1,287 & 9/10 & 5.7 \\
+deepseek-v4.1-flash-1017 & codex & 15,386 & 18,558 & 1,677 & 9/10 & 7.5 \\
+deepseek-v4.1-flash-1017 & hermes & 35,379 & 45,916 & 1,127 & 10/10 & 8.5 \\
+deepseek-v4.1-flash-1017 & pi & 2,048 & 5,932 & 956 & 8/10 & 3.8 \\
+deepseek-v4.1-flash-1017 & dsh & 16,836 & 19,231 & 929 & 27/30 & 5.4 \\
+deepseek-v4.1-flash-1017 & waveform & 2,641 & 4,810 & 555 & 27/30 & 3.3 \\
+glm-5.3-flash & claude & 3,432 & 27,377 & 584 & 5/10 & 9.8 \\
+glm-5.3-flash & codex & 2,858 & 11,520 & 354 & 4/10 & 6.8 \\
+glm-5.3-flash & hermes & 37,810 & 41,422 & 480 & 2/10 & 11.5 \\
+glm-5.3-flash & pi & 565 & 4,222 & 439 & 3/10 & 5.7 \\
+glm-5.3-flash & dsh & 2,562 & 16,044 & 382 & 14/30 & 9.0 \\
+glm-5.3-flash & waveform & 65 & 2,683 & 163 & 12/30 & 4.2 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{grocery-basket-optimizer.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 22,400 & 34,910 & 2,111 & 10/10 & 11.6 \\
+deepseek-v4.1-flash-1017 & codex & 21,018 & 24,359 & 2,575 & 10/10 & 8.6 \\
+deepseek-v4.1-flash-1017 & hermes & 36,570 & 46,951 & 1,441 & 10/10 & 23.4 \\
+deepseek-v4.1-flash-1017 & pi & 4,531 & 8,748 & 1,535 & 10/10 & 8.5 \\
+deepseek-v4.1-flash-1017 & dsh & 18,069 & 20,451 & 1,376 & 30/30 & 7.5 \\
+deepseek-v4.1-flash-1017 & waveform & 3,802 & 5,327 & 980 & 28/30 & 7.5 \\
+glm-5.3-flash & claude & 15,363 & 28,263 & 714 & 7/10 & 9.7 \\
+glm-5.3-flash & codex & 3,904 & 13,439 & 556 & 8/10 & 8.1 \\
+glm-5.3-flash & hermes & 38,718 & 42,625 & 638 & 6/10 & 21.0 \\
+glm-5.3-flash & pi & 1,734 & 5,228 & 577 & 3/10 & 7.0 \\
+glm-5.3-flash & dsh & 7,319 & 16,881 & 558 & 24/30 & 9.7 \\
+glm-5.3-flash & waveform & 480 & 3,366 & 346 & 20/30 & 5.6 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{library-shelf-reading-audit.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 36,902 & 53,288 & 3,140 & 10/10 & 9.9 \\
+deepseek-v4.1-flash-1017 & codex & 62,694 & 68,996 & 5,952 & 10/10 & 17.2 \\
+deepseek-v4.1-flash-1017 & hermes & 91,520 & 103,232 & 3,165 & 8/10 & 14.7 \\
+deepseek-v4.1-flash-1017 & pi & 16,717 & 21,446 & 2,329 & 10/10 & 9.9 \\
+deepseek-v4.1-flash-1017 & dsh & 42,082 & 45,659 & 2,176 & 29/30 & 8.9 \\
+deepseek-v4.1-flash-1017 & waveform & 17,907 & 20,748 & 1,405 & 27/30 & 8.6 \\
+glm-5.3-flash & claude & 9,389 & 38,151 & 903 & 6/10 & 11.4 \\
+glm-5.3-flash & codex & 7,029 & 20,556 & 566 & 5/10 & 8.6 \\
+glm-5.3-flash & hermes & 51,605 & 58,851 & 1,018 & 9/10 & 15.0 \\
+glm-5.3-flash & pi & 2,574 & 8,642 & 555 & 6/10 & 6.9 \\
+glm-5.3-flash & dsh & 6,540 & 25,643 & 647 & 23/30 & 10.6 \\
+glm-5.3-flash & waveform & 670 & 5,529 & 345 & 18/30 & 5.5 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{schedule-change-reconciler.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 48,333 & 64,892 & 4,864 & 10/10 & 19.7 \\
+deepseek-v4.1-flash-1017 & codex & 30,566 & 35,909 & 5,201 & 10/10 & 11.5 \\
+deepseek-v4.1-flash-1017 & hermes & 41,741 & 53,206 & 3,167 & 10/10 & 26.6 \\
+deepseek-v4.1-flash-1017 & pi & 8,819 & 12,875 & 3,607 & 10/10 & 12.6 \\
+deepseek-v4.1-flash-1017 & dsh & 28,672 & 32,618 & 3,584 & 30/30 & 11.5 \\
+deepseek-v4.1-flash-1017 & waveform & 7,676 & 10,276 & 2,662 & 30/30 & 10.8 \\
+glm-5.3-flash & claude & 9,922 & 24,439 & 1,279 & 9/10 & 12.1 \\
+glm-5.3-flash & codex & 7,786 & 15,948 & 1,276 & 7/10 & 11.4 \\
+glm-5.3-flash & hermes & 42,099 & 47,768 & 1,772 & 8/10 & 28.4 \\
+glm-5.3-flash & pi & 1,466 & 5,594 & 1,164 & 5/10 & 9.1 \\
+glm-5.3-flash & dsh & 8,330 & 18,258 & 1,212 & 24/30 & 13.4 \\
+glm-5.3-flash & waveform & 2,890 & 6,915 & 1,192 & 20/30 & 10.2 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{baseball-elimination-proof.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 100,544 & 119,348 & 7,045 & 10/10 & 33.2 \\
+deepseek-v4.1-flash-1017 & codex & 46,387 & 55,410 & 5,049 & 10/10 & 16.5 \\
+deepseek-v4.1-flash-1017 & hermes & 73,613 & 89,376 & 3,700 & 10/10 & 32.2 \\
+deepseek-v4.1-flash-1017 & pi & 40,717 & 49,879 & 4,572 & 10/10 & 23.2 \\
+deepseek-v4.1-flash-1017 & dsh & 73,246 & 81,630 & 4,883 & 30/30 & 18.8 \\
+deepseek-v4.1-flash-1017 & waveform & 26,769 & 31,403 & 2,915 & 30/30 & 17.6 \\
+glm-5.3-flash & claude & 39,272 & 58,765 & 2,231 & 8/10 & 23.1 \\
+glm-5.3-flash & codex & 20,048 & 32,339 & 1,152 & 9/10 & 13.3 \\
+glm-5.3-flash & hermes & 52,616 & 63,422 & 1,480 & 9/10 & 28.3 \\
+glm-5.3-flash & pi & 7,355 & 19,075 & 1,152 & 9/10 & 12.4 \\
+glm-5.3-flash & dsh & 23,375 & 37,061 & 1,672 & 26/30 & 20.2 \\
+glm-5.3-flash & waveform & 5,801 & 12,059 & 842 & 23/30 & 11.9 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{chord-chart-transpose.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 48,435 & 64,900 & 5,077 & 9/10 & 22.8 \\
+deepseek-v4.1-flash-1017 & codex & 32,653 & 37,435 & 4,643 & 10/10 & 12.6 \\
+deepseek-v4.1-flash-1017 & hermes & 57,715 & 69,057 & 3,665 & 10/10 & 30.4 \\
+deepseek-v4.1-flash-1017 & pi & 9,626 & 13,467 & 3,083 & 9/10 & 14.2 \\
+deepseek-v4.1-flash-1017 & dsh & 34,027 & 37,217 & 3,403 & 26/30 & 12.7 \\
+deepseek-v4.1-flash-1017 & waveform & 12,454 & 14,695 & 3,534 & 28/30 & 18.3 \\
+glm-5.3-flash & claude & 12,051 & 30,714 & 2,764 & 2/10 & 28.9 \\
+glm-5.3-flash & codex & 3,270 & 14,639 & 1,258 & 0/10 & 15.9 \\
+glm-5.3-flash & hermes & 56,069 & 61,800 & 3,313 & 4/10 & 51.4 \\
+glm-5.3-flash & pi & 4,405 & 13,148 & 2,185 & 3/10 & 22.7 \\
+glm-5.3-flash & dsh & 5,788 & 20,164 & 2,450 & 6/30 & 30.4 \\
+glm-5.3-flash & waveform & 859 & 7,388 & 1,887 & 4/30 & 22.2 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{crossword-grid-numbering.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 43,110 & 56,940 & 4,500 & 10/10 & 17.7 \\
+deepseek-v4.1-flash-1017 & codex & 21,389 & 25,299 & 4,306 & 10/10 & 11.0 \\
+deepseek-v4.1-flash-1017 & hermes & 44,813 & 55,335 & 2,994 & 10/10 & 25.5 \\
+deepseek-v4.1-flash-1017 & pi & 5,504 & 10,831 & 3,154 & 10/10 & 12.6 \\
+deepseek-v4.1-flash-1017 & dsh & 25,306 & 27,818 & 3,770 & 30/30 & 11.7 \\
+deepseek-v4.1-flash-1017 & waveform & 7,731 & 10,514 & 2,810 & 30/30 & 13.8 \\
+glm-5.3-flash & claude & 24,069 & 41,337 & 3,154 & 9/10 & 28.7 \\
+glm-5.3-flash & codex & 7,658 & 16,443 & 1,263 & 5/10 & 13.6 \\
+glm-5.3-flash & hermes & 68,904 & 74,382 & 2,270 & 6/10 & 34.5 \\
+glm-5.3-flash & pi & 2,570 & 5,812 & 972 & 5/10 & 9.6 \\
+glm-5.3-flash & dsh & 14,616 & 29,679 & 3,073 & 25/30 & 32.6 \\
+glm-5.3-flash & waveform & 5,556 & 10,535 & 1,432 & 26/30 & 15.5 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{degree-audit-checker.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 17,293 & 31,423 & 3,690 & 10/10 & 16.4 \\
+deepseek-v4.1-flash-1017 & codex & 25,165 & 30,861 & 5,905 & 8/10 & 17.6 \\
+deepseek-v4.1-flash-1017 & hermes & 49,126 & 61,682 & 3,503 & 10/10 & 34.5 \\
+deepseek-v4.1-flash-1017 & pi & 5,734 & 10,482 & 3,371 & 10/10 & 16.2 \\
+deepseek-v4.1-flash-1017 & dsh & 24,077 & 27,976 & 2,749 & 29/30 & 10.4 \\
+deepseek-v4.1-flash-1017 & waveform & 5,905 & 8,943 & 2,893 & 28/30 & 16.3 \\
+glm-5.3-flash & claude & 12,675 & 29,465 & 1,299 & 6/10 & 13.7 \\
+glm-5.3-flash & codex & 6,965 & 15,960 & 766 & 6/10 & 9.6 \\
+glm-5.3-flash & hermes & 49,126 & 55,420 & 1,057 & 4/10 & 25.0 \\
+glm-5.3-flash & pi & 2,317 & 6,555 & 932 & 3/10 & 12.6 \\
+glm-5.3-flash & dsh & 7,638 & 18,327 & 965 & 16/30 & 13.8 \\
+glm-5.3-flash & waveform & 341 & 5,073 & 774 & 15/30 & 9.2 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+\paragraph{secret-santa-matcher.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 18,432 & 32,535 & 1,721 & 10/10 & 9.4 \\
+deepseek-v4.1-flash-1017 & codex & 16,653 & 19,811 & 2,521 & 10/10 & 10.4 \\
+deepseek-v4.1-flash-1017 & hermes & 27,686 & 37,751 & 1,467 & 10/10 & 19.8 \\
+deepseek-v4.1-flash-1017 & pi & 3,341 & 7,902 & 1,441 & 10/10 & 7.2 \\
+deepseek-v4.1-flash-1017 & dsh & 15,309 & 17,152 & 1,261 & 30/30 & 7.0 \\
+deepseek-v4.1-flash-1017 & waveform & 3,439 & 4,808 & 1,065 & 30/30 & 7.5 \\
+glm-5.3-flash & claude & 7,598 & 17,923 & 707 & 9/10 & 9.0 \\
+glm-5.3-flash & codex & 4,227 & 12,818 & 719 & 9/10 & 8.9 \\
+glm-5.3-flash & hermes & 32,155 & 34,438 & 1,000 & 8/10 & 22.8 \\
+glm-5.3-flash & pi & 1,330 & 4,452 & 599 & 7/10 & 6.7 \\
+glm-5.3-flash & dsh & 4,123 & 14,783 & 1,034 & 26/30 & 15.1 \\
+glm-5.3-flash & waveform & 1,317 & 5,596 & 828 & 25/30 & 11.0 \\
+\bottomrule\end{tabular}\end{center}
+\end{minipage}\par\medskip

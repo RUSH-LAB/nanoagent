@@ -10,6 +10,7 @@ every task needs at least one such run on every harness and model listed, or the
 one. A run that ended in an error (a 429 from the provider, say) is a failure, with its error as the reason.
 """
 
+import csv
 import json
 import re
 import sys
@@ -52,7 +53,11 @@ def macro(*parts: str) -> str:
 
 
 def tex(text: str) -> str:
-    return re.sub(r"([&%$#_{}])", r"\\\1", text).replace("<", r"\textless{}").replace(">", r"\textgreater{}")
+    special = {
+        "\\": r"\textbackslash{}", "<": r"\textless{}", ">": r"\textgreater{}",
+        "^": r"\textasciicircum{}", "~": r"\textasciitilde{}",
+    }
+    return "".join(special.get(c, f"\\{c}" if c in "&%$#_{}" else c) for c in text)
 
 
 def short(model: str) -> str:
@@ -64,12 +69,13 @@ def runs(config: ReportConfig) -> tuple[dict[tuple[str, str, str], list[dict]], 
     of the tasks by (task, case, harness, model), for the ablations."""
     version = plugins.benchmark_version()
     hashes = {task: plugins.task_code_hash(task) for task in [*config.tasks, *config.heldout]}
+    earlier = dict(entry.split("=", 1) for entry in config.earlier)
     found: dict[tuple[str, str, str, str], list[dict]] = {}
     for path in sorted((ROOT / "outputs").glob("*/result.json")):
         result = json.loads(path.read_text(encoding="utf-8"))
         run = result["run"]
         same = hashes.get(run["task"]) == run["task_code_hash"]
-        before = run["task_code_hash"] in config.earlier and run["case"] <= "005"
+        before = run["task_code_hash"] == earlier.get(run["task"]) and run["case"] <= "005"
         if run["benchmark_version"] == version and (same or before):
             found.setdefault((run["task"], run["case"], run["harness"], run["model"]), []).append(result)
     grouped: dict[tuple[str, str, str], list[dict]] = {}
@@ -77,10 +83,19 @@ def runs(config: ReportConfig) -> tuple[dict[tuple[str, str, str], list[dict]], 
         for harness in config.harnesses:
             for model in config.models:
                 grouped[task, harness, model] = []
+                trials = 3 if harness in (config.baseline, config.method) else 1
                 for case in plugins.use_cases(task):
-                    if not (made := found.get((task, case.id, harness, model))):
-                        raise SystemExit(f"outputs/ has no current run of {task} case {case.id} on {harness} and {model}: run it with ./run.sh sweep first")
-                    grouped[task, harness, model] += made
+                    key = task, case.id, harness, model
+                    made = found.get(key, [])
+                    if len(made) < trials:
+                        raise SystemExit(f"{task} case {case.id} on {harness} and {model} has {len(made)}/{trials} eligible runs")
+                    selected = sorted(
+                        made,
+                        key=lambda r: (r["run"]["task_code_hash"] == hashes[task], r["run"]["started_at"]),
+                        reverse=True,
+                    )[:trials]
+                    found[key] = selected
+                    grouped[task, harness, model].extend(selected)
     return grouped, found
 
 
@@ -90,6 +105,34 @@ def right(result: dict) -> bool:
 
 def why(result: dict) -> str:
     return result["result"]["error"] if result["result"]["error"] is not None else result["result"]["check"]["reason"]
+
+
+def write_run_index(grouped: dict[tuple[str, str, str], list[dict]]) -> None:
+    """Write the exact report cohort with metrics, provenance and full failure reasons."""
+    fields = (
+        "task", "case", "harness", "model", "benchmark_version", "task_code_hash", "harness_version", "started_at", "platform",
+        "correct", "cached_input_tokens", "input_tokens", "output_tokens", "model_calls", "tool_calls", "seconds",
+        "cost_usd", "error", "reason",
+    )
+    with (HERE / "evaluation-runs.csv").open("w", encoding="utf-8", newline="") as output:
+        writer = csv.DictWriter(output, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
+        writer.writeheader()
+        for made in grouped.values():
+            for result in made:
+                metrics = result["efficiency"]
+                writer.writerow({
+                    **result["run"],
+                    "correct": right(result),
+                    "cached_input_tokens": metrics["tokens"]["cached_input"],
+                    "input_tokens": metrics["tokens"]["input"],
+                    "output_tokens": metrics["tokens"]["output"],
+                    "model_calls": metrics["model_calls"],
+                    "tool_calls": metrics["tool_calls"],
+                    "seconds": metrics["seconds"]["total"],
+                    "cost_usd": metrics["cost_usd"],
+                    "error": result["result"]["error"],
+                    "reason": why(result),
+                })
 
 
 def stats(results: list[dict]) -> dict[str, float]:
@@ -129,17 +172,16 @@ def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
 
 
 def failure_kind(result: dict) -> str:
-    """A failed run's reason in short: the harness's error, a final reply without the answer block, or a wrong answer."""
-    if result["result"]["error"] is not None:
-        return tex(result["result"]["error"])
-    return "no answer block" if "<answer>" in why(result) else ""
+    """A short verifier reason or harness error for the PDF. The CSV keeps the full text."""
+    reason = " ".join(why(result).split())
+    abbreviated = reason if len(reason) <= 100 else reason[:97] + "..."
+    return tex(abbreviated.encode("ascii", "backslashreplace").decode("ascii"))
 
 
 def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> tuple[str, str]:
     """One table per task: a row per model and harness with the mean of each measurement over its runs and the runs right;
-    and, apart, every failed run, compactly: per task and model, each harness's failed cases (a case failed by several
-    of its runs counted, as 003 x3) with the reason in short when it was not a wrong answer. Returns (task0.tex,
-    failures.tex)."""
+    and, apart, every failed run, compactly: per task and model, each harness's failed cases (a case with the same
+    reason on several runs is counted, as 003 x3). Returns (task0.tex, failures.tex)."""
     parts, listed = [], []
     for task in config.tasks:
         rows, models = [], []
@@ -158,12 +200,14 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                     harnesses.append(f"{tex(harness)} {cases}")
             models.append(f"\\textit{{{tex(short(model))}}}: " + ("; ".join(harnesses) if harnesses else "none"))
         parts += [
+            "\\par\\noindent\\begin{minipage}{\\linewidth}",
             f"\\paragraph{{{tex(task)}.}}",
             "\\begin{center}\\small",
             "\\begin{tabular}{llrrrcr}\\toprule",
             "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
             *rows,
-            "\\bottomrule\\end{tabular}\\end{center}\n",
+            "\\bottomrule\\end{tabular}\\end{center}",
+            "\\end{minipage}\\par\\medskip\n",
         ]
         listed.append(f"\\paragraph{{{tex(task)}.}} " + ". ".join(models) + ".\n")
     return "\n".join(parts), "\n".join(listed)
@@ -194,7 +238,7 @@ def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]
         bottom.bar(xs, [x["input"] for x in s], width)
     top.set_ylabel("Runs right (%)")
     bottom.set_ylabel("Input tokens per run")
-    bottom.set_xticks(range(len(config.tasks)), config.tasks, rotation=20, ha="right", fontsize=8)
+    bottom.set_xticks(range(len(config.tasks)), config.tasks, rotation=38, ha="right", fontsize=8)
     # Headroom above 100% so the legend does not cover the bars.
     top.set_ylim(0, 122)
     top.set_yticks(range(0, 101, 20))
@@ -217,7 +261,7 @@ def tasks_figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[
         ax.tick_params(labelsize=8)
         ax.set_title(model, fontsize=9)
     axes[0].legend(fontsize=8)
-    axes[-1].set_xticks(range(len(config.tasks)), config.tasks, rotation=20, ha="right", fontsize=8)
+    axes[-1].set_xticks(range(len(config.tasks)), config.tasks, rotation=38, ha="right", fontsize=8)
     fig.tight_layout()
     fig.savefig(HERE / "tasks_plot.pdf")
 
@@ -469,6 +513,7 @@ def heldout(config: ReportConfig, found: dict[tuple[str, str, str, str], list[di
 
 def main(config: ReportConfig) -> None:
     grouped, found = runs(config)
+    write_run_index(grouped)
     macros, compared = comparison(config, grouped)
     ablation_macros, ablation_table = ablation(config, found)
     macros += ablation_macros

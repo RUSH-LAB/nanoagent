@@ -1,0 +1,17 @@
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}rrrrrrr}\toprule
+Plugins & Cases & Trials & Right & $\Delta$ input & $\Delta$ uncached & $\Delta$ calls & $\Delta$ cost \\\midrule
+dedup-exact & 60 & 1 & 57/60 & +6.4\% & -3.0\% & +2.7\% & +3.0\% \\
+dedup-minhash + dedup-exact & 60 & 1 & 58/60 & +13.6\% & -1.5\% & +5.8\% & +0.6\% \\
+tool-select & 60 & 1 & 56/60 & -15.6\% & +90.8\% & +3.9\% & +23.7\% \\
+hashline & 60 & 1 & 58/60 & +6.2\% & +15.1\% & +3.3\% & +7.3\% \\
+tool-allowlist & 60 & 1 & 56/60 & -30.7\% & +27.3\% & +1.0\% & +1.7\% \\
+skill-preload & 60 & 1 & 57/60 & -5.4\% & -7.8\% & -14.8\% & +4.9\% \\
+schema-trim & 60 & 1 & 57/60 & +10.8\% & +35.8\% & +9.2\% & +23.7\% \\
+workspace-preview & 60 & 1 & 57/60 & +0.9\% & -1.6\% & -6.6\% & +4.9\% \\
+run-hints & 60 & 1 & 54/60 & +4.2\% & -8.2\% & -5.8\% & -5.1\% \\
+tool-allowlist + skill-preload + schema-trim + run-hints & 60 & 3 & 171/180 & -49.7\% & -8.6\% & -24.6\% & -10.5\% \\
+tool-allowlist + skill-preload + schema-trim + run-hints + workspace-preview & 60 & 3 & 175/180 & -50.4\% & -14.6\% & -37.7\% & -9.9\% \\
+tool-allowlist + skill-preload + schema-trim + run-hints + workspace-preview + table-sketch + line-dedup & 60 & 3 & 176/180 & -55.9\% & -24.7\% & -38.0\% & -14.9\% \\
+tool-allowlist + skill-preload + schema-trim + run-hints + workspace-preview + path-relativize + table-sketch + line-dedup + output-cap & 60 & 3 & 171/180 & -58.7\% & -23.1\% & -41.7\% & -16.9\% \\
+\bottomrule\end{tabular}\end{center}
