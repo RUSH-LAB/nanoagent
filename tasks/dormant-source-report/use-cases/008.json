@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from Nadia, who leads the energy team: \"Can someone tell me which of our energy sources were dead in Q3 FY26? We're paying for storage on all of them and I'd rather cut the ones nobody touches.\" Could you work that out for her?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".usage/session.bin": "use-cases/files/008/.usage/session.bin"
+  }
+}

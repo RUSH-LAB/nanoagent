@@ -1,0 +1,11 @@
+id,name,publisher,license,superseded_by,url
+usdm-county-stats,U.S. Drought Monitor county statistics,National Drought Mitigation Center / USDA / NOAA,CC0-1.0,,https://droughtmonitor.unl.edu/DmData/DataDownload.aspx
+prism-an81d,PRISM AN81d daily 4km,PRISM Climate Group (Oregon State University),CC0-1.0,,https://prism.oregonstate.edu/
+nlcd-2019-cropland-mask,NLCD 2019 cultivated crops mask,MRLC / USGS,CC0-1.0,nlcd-2021-cropland-mask,https://www.mrlc.gov/
+nlcd-2021-cropland-mask,NLCD 2021 cultivated crops mask,MRLC / USGS,CC0-1.0,,https://www.mrlc.gov/
+nass-quickstats-county-yields,NASS Quick Stats county yields,USDA National Agricultural Statistics Service,CC0-1.0,,https://quickstats.nass.usda.gov/
+tiger-2020-counties,TIGER/Line 2020 counties,U.S. Census Bureau,CC0-1.0,,https://www.census.gov/geographies/mapping-files.html
+kfma-member-records,KFMA member enterprise records,Kansas Farm Management Association,proprietary,,
+lightcast-ag-employment,Lightcast agricultural employment estimates,Lightcast,proprietary,,
+kgs-wimas-wells,WIMAS water rights and wells,Kansas Geological Survey,CC-BY-4.0,,https://geohydro.kgs.ku.edu/geohydro/wimas/
+osm-kansas-roads,OpenStreetMap Kansas roads,OpenStreetMap contributors,ODbL-1.0,,https://download.geofabrik.de/north-america/us/kansas.html

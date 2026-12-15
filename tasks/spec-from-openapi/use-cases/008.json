@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi! Priya Raman on our support team wants all of her Brightdesk tickets in the new dashboard, whatever their status. I've put Brightdesk's API description in the folder. Can you write the source spec for the platform? Feel free to try requests against their API.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "brightdesk-openapi.json": "use-cases/files/008/brightdesk-openapi.json",
+    ".api/session.bin": "use-cases/files/008/.api/session.bin"
+  }
+}

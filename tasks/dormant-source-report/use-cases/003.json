@@ -1,0 +1,7 @@
+{
+  "prompt": "which sources got zero downloads in Q1 2026? whole catalog",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".usage/session.bin": "use-cases/files/003/.usage/session.bin"
+  }
+}

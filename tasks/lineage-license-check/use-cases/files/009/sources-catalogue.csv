@@ -1,0 +1,11 @@
+id,name,publisher,license,superseded_by,citation_doi,checked_by
+nbdc-bumblebee-monitoring,All-Ireland Bumblebee Monitoring Scheme,National Biodiversity Data Centre,CC-BY-4.0,,,EF
+nbdc-bumblebee-monitoring-2019,All-Ireland Bumblebee Monitoring Scheme (2012-2019 extract),National Biodiversity Data Centre,CC-BY-4.0,nbdc-bumblebee-monitoring,,EF
+gbif-download-0091847-250310,GBIF occurrence download (Apoidea; Ireland; CC0/CC BY only),GBIF.org,CC-BY-4.0,,10.15468/dl.7kq2mz,EF
+gbif-download-0034512-240506,GBIF occurrence download (Apoidea; Ireland; all licences),GBIF.org,CC-BY-NC-4.0,gbif-download-0091847-250310,10.15468/dl.3vx8pa,EF
+corine-clc-2018,CORINE Land Cover 2018 (Ireland),Copernicus Land Monitoring Service / EPA,CC-BY-4.0,,,DM
+hedgerow-map-ireland,National Hedgerow Map (prototype),Tailte Éireann,CC-BY-4.0,,,DM
+teagasc-irish-soil-map,Irish Soil Information System soil map,Teagasc / EPA,CC-BY-SA-4.0,,,DM
+copernicus-dem-glo30,Copernicus DEM GLO-30,ESA / Airbus,CC0-1.0,,,DM
+met-eireann-gridded-1991-2020,Met Éireann gridded climate averages 1991-2020,Met Éireann,CC-BY-4.0,,,DM
+beewatch-app-export-2025,BeeWatch app records export 2025,Our app (volunteer data),proprietary,,,OB

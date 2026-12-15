@@ -4,7 +4,7 @@ from listing import check_catalog, expected_lines, read_all, source_filter
 
 # The filter the person asks for.
 DOMAINS, FORMATS, ACCESS, LICENSES, SINCE = (['transport', 'education'], [], ['sql'], [], 2022)
-EXPECTED = expected_lines(source_filter(DOMAINS, FORMATS, ACCESS, LICENSES, SINCE))
+EXPECTED = expected_lines("004", source_filter(DOMAINS, FORMATS, ACCESS, LICENSES, SINCE))
 
 
 def right_workspace(workspace, expected):

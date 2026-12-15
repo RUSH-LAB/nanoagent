@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from my director, can you take care of it? The registry export is in the folder.\n\nBegin forwarded message:\n\nHi all, for the food security and health brief going to the legislature I want the full list of health and agriculture sources in our registry that have been updated in 2023 or later, regardless of format, license or how we get them. Please have the catalog with access methods ready by Friday so the data team can start pulling.\n\nThanks,\nDenise",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "registry_export.json": "use-cases/files/008/registry_export.json"
+  }
+}

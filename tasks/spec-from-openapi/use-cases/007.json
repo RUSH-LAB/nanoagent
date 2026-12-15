@@ -1,0 +1,8 @@
+{
+  "prompt": "need a source spec for Ledgerline's currency list, the reference data on which currencies they settle in. their api doc is attached",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "ledgerline-openapi.json": "use-cases/files/007/ledgerline-openapi.json",
+    ".api/session.bin": "use-cases/files/007/.api/session.bin"
+  }
+}

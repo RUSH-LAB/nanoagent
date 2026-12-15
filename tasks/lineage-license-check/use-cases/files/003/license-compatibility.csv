@@ -1,0 +1,7 @@
+input license,credit required,CC0-1.0,CC-BY-4.0,CC-BY-SA-4.0,ODbL-1.0,CC-BY-NC-4.0,notes
+CC0-1.0,no,yes,yes,yes,yes,yes,
+CC-BY-4.0,yes,no,yes,yes,yes,yes,cite in methods + data page
+CC-BY-SA-4.0,yes,no,no,yes,no,no,ShareAlike - output must be CC BY-SA
+ODbL-1.0,yes,no,no,no,yes,no,
+CC-BY-NC-4.0,yes,no,no,no,no,yes,NC - no grant-funded commercial reuse either
+proprietary,no,no,no,no,no,no,never publish

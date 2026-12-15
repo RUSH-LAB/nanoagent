@@ -1,0 +1,13 @@
+id,name,publisher,license,superseded_by,access,contact
+usgs-landsat-c2-l2-st,Landsat Collection 2 Level-2 Surface Temperature,USGS EROS,CC0-1.0,,https://earthexplorer.usgs.gov/,RA
+ons-lsoa-2021-bgc,LSOA (Dec 2021) Boundaries Generalised Clipped EW,Office for National Statistics,OGL-UK-3.0,,https://geoportal.statistics.gov.uk/,RA
+ons-lsoa-2011-bgc,LSOA (Dec 2011) Boundaries Generalised Clipped EW,Office for National Statistics,OGL-UK-3.0,ons-lsoa-2021-bgc,https://geoportal.statistics.gov.uk/,RA
+osm-gm-buildings-2025,OpenStreetMap building footprints (Greater Manchester),OpenStreetMap contributors,ODbL-1.0,,https://download.geofabrik.de/europe/united-kingdom/england/greater-manchester.html,JT
+ons-census21-ts007a,Census 2021 TS007A Age by five-year age bands,Office for National Statistics,OGL-UK-3.0,,https://www.nomisweb.co.uk/,JT
+ons-census21-ts011,Census 2021 TS011 Households by deprivation dimensions,Office for National Statistics,OGL-UK-3.0,,https://www.nomisweb.co.uk/,JT
+ons-census21-ts054,Census 2021 TS054 Tenure,Office for National Statistics,OGL-UK-3.0,,https://www.nomisweb.co.uk/,JT
+gm-icb-heat-admissions,Emergency admissions for heat-related conditions by LSOA 2018-2024,NHS Greater Manchester ICB (research data share),CC-BY-NC-4.0,,data share agreement DSA-2025-114,PK
+os-open-greenspace,OS Open Greenspace,Ordnance Survey,OGL-UK-3.0,,https://osdatahub.os.uk/downloads/open/OpenGreenspace,RA
+defra-pcm-2023,Background pollution maps (PCM) 2023,Defra,OGL-UK-3.0,,https://uk-air.defra.gov.uk/data/pcm-data,PK
+cams-europe-reanalysis,CAMS European air quality reanalyses,Copernicus Atmosphere Monitoring Service,CC-BY-4.0,,https://ads.atmosphere.copernicus.eu/,PK
+worldpop-gbr-2020,WorldPop UK population 100m 2020,WorldPop,CC-BY-4.0,,https://hub.worldpop.org/,RA

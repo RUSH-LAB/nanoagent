@@ -1,0 +1,8 @@
+input license,credit required,OGL-UK-3.0,CC-BY-4.0,CC0-1.0,ODbL-1.0,notes
+OGL-UK-3.0,yes,yes,yes,no,yes,Our default. Attribution statement in the metadata.
+CC-BY-4.0,yes,yes,yes,no,yes,Compatible with OGL v3 (National Archives guidance).
+CC0-1.0,no,yes,yes,yes,yes,
+ODbL-1.0,yes,no,no,no,yes,
+CC-BY-SA-4.0,yes,no,no,no,no,
+CC-BY-NC-4.0,yes,no,no,no,no,
+proprietary,no,no,no,no,no,Never.

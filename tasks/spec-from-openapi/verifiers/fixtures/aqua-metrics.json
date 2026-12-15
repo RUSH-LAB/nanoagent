@@ -1,423 +1,467 @@
 {
- "openapi": "3.0.3",
- "info": {
-  "title": "Aqua Metrics API",
-  "version": "1.4.2",
-  "description": "Water-quality observations, monitoring stations, alerts and regions from a network of Nordic stations. Every read needs an API key."
- },
- "servers": [
-  {
-   "url": "https://v0.aquametrics.example",
-   "description": "Legacy v0 gateway. Deprecated: retired on 2026-06-30, it answers every request with 410 Gone.",
-   "x-deprecated": true
-  },
-  {
-   "url": "https://api.aquametrics.example",
-   "description": "Production"
-  },
-  {
-   "url": "https://sandbox.aquametrics.example",
-   "description": "Sandbox, with the same endpoints"
-  }
- ],
- "security": [
-  {
-   "ApiKeyHeader": []
-  }
- ],
- "paths": {
-  "/v1/observations": {
-   "get": {
-    "operationId": "listObservations",
-    "summary": "List one station's water-quality observations, oldest first",
-    "parameters": [
-     {
-      "name": "station_id",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "The station whose observations to list, e.g. ST-002"
-     },
-     {
-      "name": "since",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string",
-       "format": "date"
-      },
-      "description": "Only observations on or after this date"
-     },
-     {
-      "name": "limit",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1,
-       "maximum": 100
-      },
-      "description": "How many observations to return per response"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "The station's observations",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "data": {
-           "type": "object",
-           "properties": {
-            "items": {
-             "type": "array",
-             "items": {
-              "$ref": "#/components/schemas/Observation"
-             }
-            },
-            "count": {
-             "type": "integer"
-            }
-           }
-          }
-         }
-        }
-       }
-      }
-     }
+ "api": {
+  "GET /v1/observations": {
+   "records": "observations",
+   "required": [
+    "station_id"
+   ],
+   "filters": {
+    "station_id": {
+     "field": "station_id"
     },
-    "security": [
-     {
-      "ObservationsQueryKey": []
-     }
-    ]
-   }
-  },
-  "/v1/stations": {
-   "get": {
-    "operationId": "listStations",
-    "summary": "List the monitoring stations",
-    "parameters": [
-     {
-      "name": "country",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Only stations in this ISO country code"
-     },
-     {
-      "name": "page",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1
-      },
-      "description": "The page to return, from 1"
-     },
-     {
-      "name": "per_page",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1,
-       "maximum": 50
-      },
-      "description": "Stations per page"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "A page of stations",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "results": {
-           "type": "array",
-           "items": {
-            "$ref": "#/components/schemas/Station"
-           }
-          },
-          "page": {
-           "type": "integer"
-          },
-          "total_pages": {
-           "type": "integer"
-          }
-         }
-        }
-       }
-      }
-     }
+    "since": {
+     "field": "observed_on",
+     "op": "gte"
     }
    },
-   "post": {
-    "operationId": "createStation",
-    "summary": "Register a new monitoring station (partners only)",
-    "security": [
-     {
-      "PartnerBearer": []
-     }
-    ],
-    "parameters": [],
-    "responses": {
-     "200": {
-      "description": "The registered station",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "station": {
-           "$ref": "#/components/schemas/Station"
-          }
-         }
-        }
-       }
-      }
-     }
+   "paging": {
+    "type": "cursor",
+    "param": "cursor",
+    "size": 5,
+    "prefix": "cursor-"
+   },
+   "template": {
+    "data": {
+     "items": "@rows",
+     "count": "@count"
+    },
+    "next_cursor": "@next"
+   }
+  },
+  "GET /v1/stations": {
+   "records": "stations",
+   "filters": {
+    "country": {
+     "field": "country"
+    }
+   },
+   "paging": {
+    "type": "page",
+    "param": "page",
+    "size": 4,
+    "size_param": "per_page",
+    "max": 50
+   },
+   "template": {
+    "results": "@rows",
+    "page": "@page",
+    "total_pages": "@total_pages"
+   }
+  },
+  "POST /v1/stations": {
+   "body": {
+    "station": {
+     "id": "ST-010",
+     "name": "New station",
+     "country": "NO",
+     "region": "west"
     }
    }
   },
-  "/v1/alerts": {
-   "get": {
-    "operationId": "listAlerts",
-    "summary": "List the alerts stations raised, newest last",
-    "parameters": [
-     {
-      "name": "severity",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string",
-       "enum": [
-        "low",
-        "medium",
-        "high"
-       ]
-      },
-      "description": "Only alerts of this severity"
-     },
-     {
-      "name": "page",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1
-      },
-      "description": "The page to return, from 1"
-     },
-     {
-      "name": "offset",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 0
-      },
-      "description": "How many alerts to skip"
-     },
-     {
-      "name": "limit",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1,
-       "maximum": 20
-      },
-      "description": "Alerts per response"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Alerts",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "items": {
-           "type": "array",
-           "items": {
-            "$ref": "#/components/schemas/Alert"
-           }
-          },
-          "offset": {
-           "type": "integer"
-          },
-          "limit": {
-           "type": "integer"
-          },
-          "total": {
-           "type": "integer"
-          }
-         }
-        }
-       }
-      }
-     }
+  "GET /v1/alerts": {
+   "records": "alerts",
+   "filters": {
+    "severity": {
+     "field": "severity"
     }
+   },
+   "paging": {
+    "type": "offset",
+    "param": "offset",
+    "size": 5,
+    "size_param": "limit",
+    "max": 20
+   },
+   "template": {
+    "items": "@rows",
+    "offset": "@offset",
+    "limit": "@limit",
+    "total": "@total"
    }
   },
-  "/v1/regions": {
-   "get": {
-    "operationId": "listRegions",
-    "summary": "List the regions stations are grouped in",
-    "parameters": [],
-    "responses": {
-     "200": {
-      "description": "Every region",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "array",
-         "items": {
-          "$ref": "#/components/schemas/Region"
-         }
-        }
-       }
-      }
-     }
-    }
-   }
+  "GET /v1/regions": {
+   "records": "regions",
+   "paging": {
+    "type": "none"
+   },
+   "template": "@rows"
   },
-  "/v1/status": {
-   "get": {
-    "operationId": "getStatus",
-    "summary": "The service's health",
-    "security": [],
-    "parameters": [],
-    "responses": {
-     "200": {
-      "description": "The service status",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "status": {
-           "type": "string"
-          },
-          "version": {
-           "type": "string"
-          }
-         }
-        }
-       }
-      }
-     }
-    }
+  "GET /v1/status": {
+   "body": {
+    "status": "ok",
+    "version": "1.4.2"
    }
   }
  },
- "components": {
-  "securitySchemes": {
-   "ApiKeyHeader": {
-    "type": "apiKey",
-    "in": "header",
-    "name": "X-Api-Key",
-    "description": "Send your key in the X-Api-Key header, for example X-Api-Key: amk_live_4f9c2e7a1b8d3c6e5f0a. Hosts keep it in the credential named AQUA_METRICS_API_KEY.",
-    "x-credential-ref": "AQUA_METRICS_API_KEY"
+ "records": {
+  "observations": [
+   {
+    "id": "obs-001",
+    "station_id": "ST-001",
+    "observed_on": "2026-03-01",
+    "temperature_c": 3.8,
+    "turbidity_ntu": 3.8
    },
-   "PartnerBearer": {
-    "type": "http",
-    "scheme": "bearer",
-    "description": "A partner token, for writes only. Hosts keep it in the credential named AQUA_METRICS_PARTNER_TOKEN.",
-    "x-credential-ref": "AQUA_METRICS_PARTNER_TOKEN"
+   {
+    "id": "obs-002",
+    "station_id": "ST-001",
+    "observed_on": "2026-03-05",
+    "temperature_c": 4.5,
+    "turbidity_ntu": 1.0
    },
-   "ObservationsQueryKey": {
-    "type": "apiKey",
-    "in": "query",
-    "name": "api_key",
-    "description": "The observations feed is licensed apart from the rest of the API: send its own key as the api_key query parameter. Hosts keep it in the credential named AQUA_OBSERVATIONS_KEY.",
-    "x-credential-ref": "AQUA_OBSERVATIONS_KEY"
+   {
+    "id": "obs-003",
+    "station_id": "ST-001",
+    "observed_on": "2026-03-09",
+    "temperature_c": 5.2,
+    "turbidity_ntu": 2.2
+   },
+   {
+    "id": "obs-004",
+    "station_id": "ST-001",
+    "observed_on": "2026-03-13",
+    "temperature_c": 5.9,
+    "turbidity_ntu": 3.4
+   },
+   {
+    "id": "obs-005",
+    "station_id": "ST-001",
+    "observed_on": "2026-03-17",
+    "temperature_c": 6.6,
+    "turbidity_ntu": 4.6
+   },
+   {
+    "id": "obs-006",
+    "station_id": "ST-001",
+    "observed_on": "2026-03-21",
+    "temperature_c": 7.3,
+    "turbidity_ntu": 1.8
+   },
+   {
+    "id": "obs-007",
+    "station_id": "ST-001",
+    "observed_on": "2026-03-25",
+    "temperature_c": 8.0,
+    "turbidity_ntu": 3.0
+   },
+   {
+    "id": "obs-008",
+    "station_id": "ST-002",
+    "observed_on": "2026-03-01",
+    "temperature_c": 5.1,
+    "turbidity_ntu": 2.6
+   },
+   {
+    "id": "obs-009",
+    "station_id": "ST-002",
+    "observed_on": "2026-03-05",
+    "temperature_c": 5.8,
+    "turbidity_ntu": 3.8
+   },
+   {
+    "id": "obs-010",
+    "station_id": "ST-002",
+    "observed_on": "2026-03-09",
+    "temperature_c": 6.5,
+    "turbidity_ntu": 1.0
+   },
+   {
+    "id": "obs-011",
+    "station_id": "ST-002",
+    "observed_on": "2026-03-13",
+    "temperature_c": 7.2,
+    "turbidity_ntu": 2.2
+   },
+   {
+    "id": "obs-012",
+    "station_id": "ST-002",
+    "observed_on": "2026-03-17",
+    "temperature_c": 7.9,
+    "turbidity_ntu": 3.4
+   },
+   {
+    "id": "obs-013",
+    "station_id": "ST-002",
+    "observed_on": "2026-03-21",
+    "temperature_c": 8.6,
+    "turbidity_ntu": 4.6
+   },
+   {
+    "id": "obs-014",
+    "station_id": "ST-002",
+    "observed_on": "2026-03-25",
+    "temperature_c": 9.3,
+    "turbidity_ntu": 1.8
+   },
+   {
+    "id": "obs-015",
+    "station_id": "ST-003",
+    "observed_on": "2026-03-01",
+    "temperature_c": 6.4,
+    "turbidity_ntu": 1.4
+   },
+   {
+    "id": "obs-016",
+    "station_id": "ST-003",
+    "observed_on": "2026-03-05",
+    "temperature_c": 7.1,
+    "turbidity_ntu": 2.6
+   },
+   {
+    "id": "obs-017",
+    "station_id": "ST-003",
+    "observed_on": "2026-03-09",
+    "temperature_c": 7.8,
+    "turbidity_ntu": 3.8
+   },
+   {
+    "id": "obs-018",
+    "station_id": "ST-003",
+    "observed_on": "2026-03-13",
+    "temperature_c": 8.5,
+    "turbidity_ntu": 1.0
+   },
+   {
+    "id": "obs-019",
+    "station_id": "ST-003",
+    "observed_on": "2026-03-17",
+    "temperature_c": 9.2,
+    "turbidity_ntu": 2.2
+   },
+   {
+    "id": "obs-020",
+    "station_id": "ST-003",
+    "observed_on": "2026-03-21",
+    "temperature_c": 9.9,
+    "turbidity_ntu": 3.4
+   },
+   {
+    "id": "obs-021",
+    "station_id": "ST-003",
+    "observed_on": "2026-03-25",
+    "temperature_c": 10.6,
+    "turbidity_ntu": 4.6
+   },
+   {
+    "id": "obs-022",
+    "station_id": "ST-004",
+    "observed_on": "2026-03-01",
+    "temperature_c": 7.7,
+    "turbidity_ntu": 4.2
+   },
+   {
+    "id": "obs-023",
+    "station_id": "ST-004",
+    "observed_on": "2026-03-05",
+    "temperature_c": 8.4,
+    "turbidity_ntu": 1.4
+   },
+   {
+    "id": "obs-024",
+    "station_id": "ST-004",
+    "observed_on": "2026-03-09",
+    "temperature_c": 9.1,
+    "turbidity_ntu": 2.6
+   },
+   {
+    "id": "obs-025",
+    "station_id": "ST-004",
+    "observed_on": "2026-03-13",
+    "temperature_c": 9.8,
+    "turbidity_ntu": 3.8
+   },
+   {
+    "id": "obs-026",
+    "station_id": "ST-004",
+    "observed_on": "2026-03-17",
+    "temperature_c": 10.5,
+    "turbidity_ntu": 1.0
+   },
+   {
+    "id": "obs-027",
+    "station_id": "ST-004",
+    "observed_on": "2026-03-21",
+    "temperature_c": 11.2,
+    "turbidity_ntu": 2.2
+   },
+   {
+    "id": "obs-028",
+    "station_id": "ST-004",
+    "observed_on": "2026-03-25",
+    "temperature_c": 11.9,
+    "turbidity_ntu": 3.4
    }
-  },
-  "schemas": {
-   "Observation": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string"
-     },
-     "station_id": {
-      "type": "string"
-     },
-     "observed_on": {
-      "type": "string",
-      "format": "date"
-     },
-     "temperature_c": {
-      "type": "number"
-     },
-     "turbidity_ntu": {
-      "type": "number"
-     }
-    }
+  ],
+  "stations": [
+   {
+    "id": "ST-001",
+    "name": "Bergen Harbour",
+    "country": "NO",
+    "region": "west"
    },
-   "Station": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string"
-     },
-     "name": {
-      "type": "string"
-     },
-     "country": {
-      "type": "string"
-     },
-     "region": {
-      "type": "string"
-     }
-    }
+   {
+    "id": "ST-002",
+    "name": "Lake Vattern",
+    "country": "SE",
+    "region": "south"
    },
-   "Alert": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string"
-     },
-     "station_id": {
-      "type": "string"
-     },
-     "severity": {
-      "type": "string"
-     },
-     "raised_on": {
-      "type": "string",
-      "format": "date"
-     },
-     "kind": {
-      "type": "string"
-     }
-    }
+   {
+    "id": "ST-003",
+    "name": "Oslo Fjord",
+    "country": "NO",
+    "region": "east"
    },
-   "Region": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "string"
-     },
-     "name": {
-      "type": "string"
-     },
-     "stations": {
-      "type": "integer"
-     }
-    }
+   {
+    "id": "ST-004",
+    "name": "Saimaa North",
+    "country": "FI",
+    "region": "east"
+   },
+   {
+    "id": "ST-005",
+    "name": "Aarhus Bay",
+    "country": "DK",
+    "region": "south"
+   },
+   {
+    "id": "ST-006",
+    "name": "Lulea Pier",
+    "country": "SE",
+    "region": "north"
+   },
+   {
+    "id": "ST-007",
+    "name": "Tromso Sound",
+    "country": "NO",
+    "region": "north"
+   },
+   {
+    "id": "ST-008",
+    "name": "Turku Inlet",
+    "country": "FI",
+    "region": "south"
+   },
+   {
+    "id": "ST-009",
+    "name": "Reykjavik Port",
+    "country": "IS",
+    "region": "west"
    }
-  }
+  ],
+  "alerts": [
+   {
+    "id": "al-001",
+    "station_id": "ST-006",
+    "severity": "low",
+    "raised_on": "2026-04-01",
+    "kind": "temperature"
+   },
+   {
+    "id": "al-002",
+    "station_id": "ST-002",
+    "severity": "high",
+    "raised_on": "2026-04-02",
+    "kind": "outage"
+   },
+   {
+    "id": "al-003",
+    "station_id": "ST-007",
+    "severity": "medium",
+    "raised_on": "2026-04-03",
+    "kind": "turbidity"
+   },
+   {
+    "id": "al-004",
+    "station_id": "ST-003",
+    "severity": "low",
+    "raised_on": "2026-04-04",
+    "kind": "temperature"
+   },
+   {
+    "id": "al-005",
+    "station_id": "ST-008",
+    "severity": "high",
+    "raised_on": "2026-04-05",
+    "kind": "outage"
+   },
+   {
+    "id": "al-006",
+    "station_id": "ST-004",
+    "severity": "low",
+    "raised_on": "2026-04-06",
+    "kind": "turbidity"
+   },
+   {
+    "id": "al-007",
+    "station_id": "ST-009",
+    "severity": "medium",
+    "raised_on": "2026-04-07",
+    "kind": "temperature"
+   },
+   {
+    "id": "al-008",
+    "station_id": "ST-005",
+    "severity": "high",
+    "raised_on": "2026-04-08",
+    "kind": "outage"
+   },
+   {
+    "id": "al-009",
+    "station_id": "ST-001",
+    "severity": "low",
+    "raised_on": "2026-04-09",
+    "kind": "turbidity"
+   },
+   {
+    "id": "al-010",
+    "station_id": "ST-006",
+    "severity": "medium",
+    "raised_on": "2026-04-10",
+    "kind": "temperature"
+   },
+   {
+    "id": "al-011",
+    "station_id": "ST-002",
+    "severity": "low",
+    "raised_on": "2026-04-11",
+    "kind": "outage"
+   },
+   {
+    "id": "al-012",
+    "station_id": "ST-007",
+    "severity": "high",
+    "raised_on": "2026-04-12",
+    "kind": "turbidity"
+   },
+   {
+    "id": "al-013",
+    "station_id": "ST-003",
+    "severity": "medium",
+    "raised_on": "2026-04-13",
+    "kind": "temperature"
+   }
+  ],
+  "regions": [
+   {
+    "id": "north",
+    "name": "North",
+    "stations": 2
+   },
+   {
+    "id": "south",
+    "name": "South",
+    "stations": 3
+   },
+   {
+    "id": "east",
+    "name": "East",
+    "stations": 2
+   },
+   {
+    "id": "west",
+    "name": "West",
+    "stations": 2
+   }
+  ]
  }
 }

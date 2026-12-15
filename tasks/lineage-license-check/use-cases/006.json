@@ -1,0 +1,9 @@
+{
+  "prompt": "Our rent versus transit access story ran last week and readers keep asking for the data. I'd like to put the index table on our GitHub under CC BY 4.0. Are we in the clear, and which sources need a credit line in the README? Everything you need should be in this folder.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "lineage.yml": "use-cases/files/006/lineage.yml",
+    "data-catalogue.csv": "use-cases/files/006/data-catalogue.csv",
+    "license-compatibility.csv": "use-cases/files/006/license-compatibility.csv"
+  }
+}
