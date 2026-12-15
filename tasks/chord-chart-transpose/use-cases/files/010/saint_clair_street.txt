@@ -1,0 +1,17 @@
+Saint Clair Street
+Key: Eb    Tempo: 96
+
+Intro
+| Eb Edim7 | Bb7/F | Eb/G Gbdim7 | Fm7 Bb7 |
+
+Verse
+| Eb | % | Bb7 | % |
+| Bb7 | % | Eb | Eb7 |
+| Ab | Adim7 | Eb/Bb | C7 |
+| F7 | Bb7 | Eb Ab | Eb |
+
+Chorus
+| Eb | Eb7/G | Ab | Ab6 |
+| Eb/Bb | G7/B | Cm | Eb7/Db |
+| Ab | Abm6 | Eb/G | C7b9 |
+| F9 | Bb13 | Eb Bb7 | Eb |

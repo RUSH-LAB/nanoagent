@@ -1,0 +1,38 @@
+B.A. in Economics: Degree Requirements
+
+Students must earn at least 120 credit hours. Each course may be used toward only one requirement below. Courses used toward a requirement must be passed with a C- or better, except where any passing grade is accepted.
+
+Economics Core (complete all of these, C- or better)
+  ECON 100 Principles of Economics (3)
+  ECON 201 Intermediate Microeconomics (3)
+  ECON 202 Intermediate Macroeconomics (3)
+  ECON 309 Econometrics (3)
+
+Quantitative Methods (complete two of these, C- or better)
+  MATH 101 Calculus I (3)
+  MATH 102 Calculus II (3)
+  MATH 354 Linear Algebra (3)
+  STAT 310 Probability and Statistics (3)
+
+Applied Fields (complete two of these, C- or better)
+  ECON 340 Labor Economics (3)
+  ECON 350 Public Finance (3)
+  ECON 360 International Trade (3)
+  ECON 370 Industrial Organization (3)
+
+Economics Electives (12 credit hours from these, C- or better)
+  ECON 340 Labor Economics (3)
+  ECON 350 Public Finance (3)
+  ECON 360 International Trade (3)
+  ECON 370 Industrial Organization (3)
+  ECON 410 Game Theory (3)
+  ECON 420 Behavioral Economics (3)
+  ECON 440 Development Economics (3)
+  ECON 450 Financial Economics (3)
+
+Social Science Breadth (6 credit hours from these, any passing grade)
+  POLI 209 Political Methods (3)
+  PSYC 101 Introduction to Psychology (3)
+  SOCI 101 Introduction to Sociology (3)
+  ANTH 201 Cultural Anthropology (3)
+  HIST 102 Modern History (3)

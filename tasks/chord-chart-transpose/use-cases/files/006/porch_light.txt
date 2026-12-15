@@ -1,0 +1,21 @@
+Porch Light
+Key: G    Tempo: 76
+
+Intro
+| G | D/F# | Em7 | Cmaj7 |
+
+Verse
+| G | G/B | C | G |
+| Em7 | Am7 | Dsus4 | D |
+| G | B7/D# | Em | G7/D |
+| C | Cm6 | G/D | D7 |
+
+Chorus
+| C | D | Bm7 | Em |
+| C | D | G | F |
+| C | D | B7 | Em |
+| Am7 | Bb | Csus2 | D7sus4 D7 |
+
+Outro
+| G | F | C/E | Cm/Eb |
+| G | % |

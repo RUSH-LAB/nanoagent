@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm stuck filling the corners of my 13x13 themeless (pattern attached), so I'm adding two black squares: the first square of the fourth row and the last square of the tenth row. With those two in, what do the across and down clue numbers become, and how long is each answer?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "themeless_13.txt": "use-cases/files/007/themeless_13.txt"
+  }
+}

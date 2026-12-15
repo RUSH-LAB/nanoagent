@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm setting my first cryptic for the puzzle club newsletter, on a standard British-style blocked grid, and the pattern is attached. Could you work out the clue numbers for the across and down lights and how many letters each one has, so I can write the enumerations?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "cryptic_no14.txt": "use-cases/files/006/cryptic_no14.txt"
+  }
+}
