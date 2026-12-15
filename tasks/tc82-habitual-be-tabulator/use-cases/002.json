@@ -1,0 +1,10 @@
+{
+  "prompt": "quick one. how often is each of the guys in the barbershop recordings using habitual be? I only care about anyone at seven or more for the paper",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "markers.csv": "use-cases/files/002/markers.csv",
+    "shop-2026-05-02.txt": "use-cases/files/002/shop-2026-05-02.txt",
+    "shop-2026-05-09.txt": "use-cases/files/002/shop-2026-05-09.txt",
+    "shop-2026-05-16.txt": "use-cases/files/002/shop-2026-05-16.txt"
+  }
+}
