@@ -1,0 +1,12 @@
+id,name,publisher,license,superseded_by,dpia_required,catalogue_owner
+airly-sensor-feed-bristol,Airly sensor network readings (Bristol deployment),Airly sp. z o.o.,CC-BY-4.0,,no,ipi-environment
+defra-aurn-bristol-st-pauls,AURN Bristol St Paul's hourly data,Defra / UK-AIR,OGL-UK-3.0,,no,ipi-environment
+metoffice-midas-open-filton,MIDAS Open: UK hourly weather observations (Filton),Met Office via CEDA,OGL-UK-3.0,,no,ipi-environment
+uwe-rooftop-station,UWE Frenchay rooftop weather station,University of the West of England,,,no,ipi-environment
+bcc-atc-counts-2025,Automatic traffic counter data 2025,Bristol City Council,OGL-UK-3.0,,no,ipi-transport
+dft-road-traffic-counts,Road traffic statistics count points,Department for Transport,OGL-UK-3.0,,no,ipi-transport
+dfe-gias-establishments,Get Information about Schools - establishments,Department for Education,OGL-UK-3.0,,no,ipi-transport
+os-open-roads,OS Open Roads,Ordnance Survey,OGL-UK-3.0,,no,ipi-transport
+bcc-school-streets-orders,School Streets experimental traffic orders,Bristol City Council,OGL-UK-3.0,,no,ipi-transport
+caz-anpr-2025,CAZ ANPR camera records 2025,Bristol City Council,proprietary,,yes,ipi-transport
+bristol-tree-canopy-2018,Tree canopy cover 2018,Bluesky International,CC-BY-3.0,,no,ipi-environment

@@ -1,0 +1,6 @@
+[project]
+name = "dormant-source-report"
+version = "0.1.0"
+description = "The Python environment of every run of the dormant-source-report task."
+requires-python = ">=3.13"
+dependencies = []

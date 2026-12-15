@@ -1,0 +1,499 @@
+{
+ "api": {
+  "GET /v4/me": {
+   "body": {
+    "id": "acct_51kd",
+    "name": "Fieldhouse Audio",
+    "plan": "network"
+   }
+  },
+  "GET /v4/shows": {
+   "records": "shows",
+   "paging": {
+    "type": "none"
+   },
+   "template": {
+    "data": "@rows"
+   }
+  },
+  "GET /v4/episodes": {
+   "records": "episodes",
+   "sideload": [
+    "shows"
+   ],
+   "filters": {
+    "show_id": {
+     "field": "show_id"
+    },
+    "published_after": {
+     "field": "published_on",
+     "op": "gte"
+    }
+   },
+   "paging": {
+    "type": "cursor",
+    "param": "after",
+    "size": 20,
+    "size_param": "count",
+    "max": 50,
+    "prefix": "c_"
+   },
+   "template": {
+    "episodes": "@rows",
+    "shows": "@shows",
+    "paging": {
+     "next": "@next"
+    }
+   }
+  }
+ },
+ "records": {
+  "episodes": [
+   {
+    "id": "ep_kq81001",
+    "show_id": "shw_kq81",
+    "number": 1,
+    "published_on": "2026-01-13",
+    "duration_s": 1500,
+    "downloads_7d": 820,
+    "downloads_total": 3100
+   },
+   {
+    "id": "ep_t5v0001",
+    "show_id": "shw_t5v0",
+    "number": 1,
+    "published_on": "2026-01-14",
+    "duration_s": 1888,
+    "downloads_7d": 1202,
+    "downloads_total": 8082
+   },
+   {
+    "id": "ep_m2p7001",
+    "show_id": "shw_m2p7",
+    "number": 1,
+    "published_on": "2026-01-16",
+    "duration_s": 3052,
+    "downloads_7d": 1466,
+    "downloads_total": 7146
+   },
+   {
+    "id": "ep_x9c4001",
+    "show_id": "shw_x9c4",
+    "number": 1,
+    "published_on": "2026-01-17",
+    "duration_s": 3537,
+    "downloads_7d": 1723,
+    "downloads_total": 9403
+   },
+   {
+    "id": "ep_m2p7002",
+    "show_id": "shw_m2p7",
+    "number": 2,
+    "published_on": "2026-01-20",
+    "duration_s": 1888,
+    "downloads_7d": 1855,
+    "downloads_total": 8935
+   },
+   {
+    "id": "ep_x9c4002",
+    "show_id": "shw_x9c4",
+    "number": 2,
+    "published_on": "2026-01-21",
+    "duration_s": 2373,
+    "downloads_7d": 2112,
+    "downloads_total": 11192
+   },
+   {
+    "id": "ep_kq81002",
+    "show_id": "shw_kq81",
+    "number": 2,
+    "published_on": "2026-01-22",
+    "duration_s": 2567,
+    "downloads_7d": 1209,
+    "downloads_total": 4889
+   },
+   {
+    "id": "ep_t5v0002",
+    "show_id": "shw_t5v0",
+    "number": 2,
+    "published_on": "2026-01-23",
+    "duration_s": 2955,
+    "downloads_7d": 1591,
+    "downloads_total": 9871
+   },
+   {
+    "id": "ep_t5v0003",
+    "show_id": "shw_t5v0",
+    "number": 3,
+    "published_on": "2026-01-27",
+    "duration_s": 1791,
+    "downloads_7d": 1980,
+    "downloads_total": 11660
+   },
+   {
+    "id": "ep_m2p7003",
+    "show_id": "shw_m2p7",
+    "number": 3,
+    "published_on": "2026-01-29",
+    "duration_s": 2955,
+    "downloads_7d": 2244,
+    "downloads_total": 10724
+   },
+   {
+    "id": "ep_x9c4003",
+    "show_id": "shw_x9c4",
+    "number": 3,
+    "published_on": "2026-01-30",
+    "duration_s": 3440,
+    "downloads_7d": 2501,
+    "downloads_total": 12981
+   },
+   {
+    "id": "ep_kq81003",
+    "show_id": "shw_kq81",
+    "number": 3,
+    "published_on": "2026-01-31",
+    "duration_s": 3634,
+    "downloads_7d": 1598,
+    "downloads_total": 6678
+   },
+   {
+    "id": "ep_x9c4004",
+    "show_id": "shw_x9c4",
+    "number": 4,
+    "published_on": "2026-02-03",
+    "duration_s": 2276,
+    "downloads_7d": 2890,
+    "downloads_total": 14770
+   },
+   {
+    "id": "ep_kq81004",
+    "show_id": "shw_kq81",
+    "number": 4,
+    "published_on": "2026-02-04",
+    "duration_s": 2470,
+    "downloads_7d": 1987,
+    "downloads_total": 8467
+   },
+   {
+    "id": "ep_t5v0004",
+    "show_id": "shw_t5v0",
+    "number": 4,
+    "published_on": "2026-02-05",
+    "duration_s": 2858,
+    "downloads_7d": 2369,
+    "downloads_total": 13449
+   },
+   {
+    "id": "ep_m2p7004",
+    "show_id": "shw_m2p7",
+    "number": 4,
+    "published_on": "2026-02-07",
+    "duration_s": 1791,
+    "downloads_7d": 2633,
+    "downloads_total": 12513
+   },
+   {
+    "id": "ep_m2p7005",
+    "show_id": "shw_m2p7",
+    "number": 5,
+    "published_on": "2026-02-11",
+    "duration_s": 2858,
+    "downloads_7d": 3022,
+    "downloads_total": 14302
+   },
+   {
+    "id": "ep_x9c4005",
+    "show_id": "shw_x9c4",
+    "number": 5,
+    "published_on": "2026-02-12",
+    "duration_s": 3343,
+    "downloads_7d": 879,
+    "downloads_total": 16559
+   },
+   {
+    "id": "ep_kq81005",
+    "show_id": "shw_kq81",
+    "number": 5,
+    "published_on": "2026-02-13",
+    "duration_s": 3537,
+    "downloads_7d": 2376,
+    "downloads_total": 10256
+   },
+   {
+    "id": "ep_t5v0005",
+    "show_id": "shw_t5v0",
+    "number": 5,
+    "published_on": "2026-02-14",
+    "duration_s": 1694,
+    "downloads_7d": 2758,
+    "downloads_total": 15238
+   },
+   {
+    "id": "ep_kq81006",
+    "show_id": "shw_kq81",
+    "number": 6,
+    "published_on": "2026-02-17",
+    "duration_s": 2373,
+    "downloads_7d": 2765,
+    "downloads_total": 12045
+   },
+   {
+    "id": "ep_t5v0006",
+    "show_id": "shw_t5v0",
+    "number": 6,
+    "published_on": "2026-02-18",
+    "duration_s": 2761,
+    "downloads_7d": 3147,
+    "downloads_total": 17027
+   },
+   {
+    "id": "ep_m2p7006",
+    "show_id": "shw_m2p7",
+    "number": 6,
+    "published_on": "2026-02-20",
+    "duration_s": 1694,
+    "downloads_7d": 1011,
+    "downloads_total": 16091
+   },
+   {
+    "id": "ep_x9c4006",
+    "show_id": "shw_x9c4",
+    "number": 6,
+    "published_on": "2026-02-21",
+    "duration_s": 2179,
+    "downloads_7d": 1268,
+    "downloads_total": 18348
+   },
+   {
+    "id": "ep_m2p7007",
+    "show_id": "shw_m2p7",
+    "number": 7,
+    "published_on": "2026-02-24",
+    "duration_s": 2761,
+    "downloads_7d": 1400,
+    "downloads_total": 17880
+   },
+   {
+    "id": "ep_x9c4007",
+    "show_id": "shw_x9c4",
+    "number": 7,
+    "published_on": "2026-02-25",
+    "duration_s": 3246,
+    "downloads_7d": 1657,
+    "downloads_total": 20137
+   },
+   {
+    "id": "ep_kq81007",
+    "show_id": "shw_kq81",
+    "number": 7,
+    "published_on": "2026-02-26",
+    "duration_s": 3440,
+    "downloads_7d": 3154,
+    "downloads_total": 13834
+   },
+   {
+    "id": "ep_t5v0007",
+    "show_id": "shw_t5v0",
+    "number": 7,
+    "published_on": "2026-02-27",
+    "duration_s": 1597,
+    "downloads_7d": 1136,
+    "downloads_total": 18816
+   },
+   {
+    "id": "ep_t5v0008",
+    "show_id": "shw_t5v0",
+    "number": 8,
+    "published_on": "2026-03-03",
+    "duration_s": 2664,
+    "downloads_7d": 1525,
+    "downloads_total": 20605
+   },
+   {
+    "id": "ep_m2p7008",
+    "show_id": "shw_m2p7",
+    "number": 8,
+    "published_on": "2026-03-05",
+    "duration_s": 1597,
+    "downloads_7d": 1789,
+    "downloads_total": 19669
+   },
+   {
+    "id": "ep_x9c4008",
+    "show_id": "shw_x9c4",
+    "number": 8,
+    "published_on": "2026-03-06",
+    "duration_s": 2082,
+    "downloads_7d": 2046,
+    "downloads_total": 21926
+   },
+   {
+    "id": "ep_kq81008",
+    "show_id": "shw_kq81",
+    "number": 8,
+    "published_on": "2026-03-07",
+    "duration_s": 2276,
+    "downloads_7d": 1143,
+    "downloads_total": 15623
+   },
+   {
+    "id": "ep_x9c4009",
+    "show_id": "shw_x9c4",
+    "number": 9,
+    "published_on": "2026-03-10",
+    "duration_s": 3149,
+    "downloads_7d": 2435,
+    "downloads_total": 23715
+   },
+   {
+    "id": "ep_kq81009",
+    "show_id": "shw_kq81",
+    "number": 9,
+    "published_on": "2026-03-11",
+    "duration_s": 3343,
+    "downloads_7d": 1532,
+    "downloads_total": 17412
+   },
+   {
+    "id": "ep_t5v0009",
+    "show_id": "shw_t5v0",
+    "number": 9,
+    "published_on": "2026-03-12",
+    "duration_s": 1500,
+    "downloads_7d": 1914,
+    "downloads_total": 22394
+   },
+   {
+    "id": "ep_m2p7009",
+    "show_id": "shw_m2p7",
+    "number": 9,
+    "published_on": "2026-03-14",
+    "duration_s": 2664,
+    "downloads_7d": 2178,
+    "downloads_total": 21458
+   },
+   {
+    "id": "ep_m2p7010",
+    "show_id": "shw_m2p7",
+    "number": 10,
+    "published_on": "2026-03-18",
+    "duration_s": 1500,
+    "downloads_7d": 2567,
+    "downloads_total": 23247
+   },
+   {
+    "id": "ep_x9c4010",
+    "show_id": "shw_x9c4",
+    "number": 10,
+    "published_on": "2026-03-19",
+    "duration_s": 1985,
+    "downloads_7d": 2824,
+    "downloads_total": 4504
+   },
+   {
+    "id": "ep_kq81010",
+    "show_id": "shw_kq81",
+    "number": 10,
+    "published_on": "2026-03-20",
+    "duration_s": 2179,
+    "downloads_7d": 1921,
+    "downloads_total": 19201
+   },
+   {
+    "id": "ep_kq81011",
+    "show_id": "shw_kq81",
+    "number": 11,
+    "published_on": "2026-03-24",
+    "duration_s": 3246,
+    "downloads_7d": 2310,
+    "downloads_total": 20990
+   },
+   {
+    "id": "ep_m2p7011",
+    "show_id": "shw_m2p7",
+    "number": 11,
+    "published_on": "2026-03-27",
+    "duration_s": 2567,
+    "downloads_7d": 2956,
+    "downloads_total": 4036
+   },
+   {
+    "id": "ep_x9c4011",
+    "show_id": "shw_x9c4",
+    "number": 11,
+    "published_on": "2026-03-28",
+    "duration_s": 3052,
+    "downloads_7d": 3213,
+    "downloads_total": 6293
+   },
+   {
+    "id": "ep_m2p7012",
+    "show_id": "shw_m2p7",
+    "number": 12,
+    "published_on": "2026-03-31",
+    "duration_s": 3634,
+    "downloads_7d": 945,
+    "downloads_total": 5825
+   },
+   {
+    "id": "ep_kq81012",
+    "show_id": "shw_kq81",
+    "number": 12,
+    "published_on": "2026-04-02",
+    "duration_s": 2082,
+    "downloads_7d": 2699,
+    "downloads_total": 22779
+   },
+   {
+    "id": "ep_m2p7013",
+    "show_id": "shw_m2p7",
+    "number": 13,
+    "published_on": "2026-04-09",
+    "duration_s": 2470,
+    "downloads_7d": 1334,
+    "downloads_total": 7614
+   },
+   {
+    "id": "ep_kq81013",
+    "show_id": "shw_kq81",
+    "number": 13,
+    "published_on": "2026-04-11",
+    "duration_s": 3149,
+    "downloads_7d": 3088,
+    "downloads_total": 3568
+   },
+   {
+    "id": "ep_kq81014",
+    "show_id": "shw_kq81",
+    "number": 14,
+    "published_on": "2026-04-15",
+    "duration_s": 1985,
+    "downloads_7d": 1077,
+    "downloads_total": 5357
+   }
+  ],
+  "shows": [
+   {
+    "id": "shw_kq81",
+    "title": "Night Shift Stories",
+    "category": "Fiction"
+   },
+   {
+    "id": "shw_m2p7",
+    "title": "The Long Field",
+    "category": "Sport"
+   },
+   {
+    "id": "shw_x9c4",
+    "title": "Margin Notes",
+    "category": "Business"
+   },
+   {
+    "id": "shw_t5v0",
+    "title": "Small Kitchen Science",
+    "category": "Food"
+   }
+  ]
+ }
+}

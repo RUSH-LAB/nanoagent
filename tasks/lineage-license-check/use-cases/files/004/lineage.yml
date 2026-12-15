@@ -1,0 +1,63 @@
+# Lineage: Kansas State drought & ag economics group
+datasets:
+  - name: county_drought_yield_panel
+    title: County Drought and Crop Yield Panel, Kansas 2000-2024
+    owner: ag-econ-lab
+    description: County-year panel of drought weeks, growing-season climate and NASS yields for corn, wheat and sorghum.
+    inputs:
+      - dataset: drought_weeks_county
+      - dataset: climate_growing_season
+      - dataset: yields_county
+
+  - name: drought_weeks_county
+    title: Drought weeks by county and year
+    owner: ag-econ-lab
+    inputs:
+      - source: usdm-county-stats
+      - dataset: county_frame
+
+  - name: climate_growing_season
+    title: Growing season climate by county
+    owner: ag-econ-lab
+    description: Apr-Sep precipitation, GDD and extreme heat degree days, area-weighted to counties.
+    inputs:
+      - dataset: prism_county_daily
+      - dataset: county_frame
+
+  - name: prism_county_daily
+    title: PRISM daily, county means
+    owner: ag-econ-lab
+    inputs:
+      - source: prism-an81d
+      - source: nlcd-2019-cropland-mask
+      - dataset: county_frame
+
+  - name: yields_county
+    title: County yields
+    owner: ag-econ-lab
+    inputs:
+      - source: nass-quickstats-county-yields
+      - dataset: county_frame
+
+  - name: county_frame
+    title: County frame
+    owner: ag-econ-lab
+    description: Kansas counties with FIPS codes and land area.
+    inputs:
+      - source: tiger-2020-counties
+
+  - name: farm_finance_survey
+    title: Producer finance survey 2024
+    owner: ag-econ-lab
+    description: Our own producer survey, merged with the farm management association records. Not for release.
+    inputs:
+      - source: kfma-member-records
+      - source: lightcast-ag-employment
+      - dataset: county_frame
+
+  - name: irrigation_wells_map
+    title: Irrigation wells map
+    owner: ag-econ-lab
+    inputs:
+      - source: kgs-wimas-wells
+      - source: osm-kansas-roads

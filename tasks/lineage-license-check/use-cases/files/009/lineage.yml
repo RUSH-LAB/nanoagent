@@ -1,0 +1,57 @@
+# Lineage - Pollinator Programme, science team
+# inputs:
+#   dataset: <name>   built by us, listed in this file
+#   source: <id>      external, id from the sources catalogue
+datasets:
+  - name: pollinator_habitat_suitability
+    title: Pollinator Habitat Suitability, Ireland
+    owner: science
+    description: >
+      1 km suitability scores for wild bumblebees and solitary bees across the
+      island of Ireland, from MaxEnt models on recent records and habitat layers.
+    inputs:
+      - dataset: species_models
+      - dataset: habitat_layers
+
+  - name: species_models
+    title: Species distribution models (MaxEnt runs)
+    owner: science
+    inputs:
+      - dataset: occurrence_records
+      - dataset: habitat_layers
+      - dataset: climate_layers
+
+  - name: occurrence_records
+    title: Bee occurrence records 2010-2025, cleaned
+    owner: science
+    description: Records thinned to 1 km, coordinates uncertainty <= 1000 m, duplicates across sources removed.
+    inputs:
+      - source: nbdc-bumblebee-monitoring
+      - source: gbif-download-0091847-250310
+      # - source: gbif-download-0034512-240506   # dropped Aug 2026: contained NC-licensed records, replaced by the filtered download above
+
+  - name: habitat_layers
+    title: Habitat layers, 1 km
+    owner: science
+    description: Land cover shares, hedgerow density, soil drainage and elevation per 1 km cell.
+    inputs:
+      - source: corine-clc-2018
+      - source: hedgerow-map-ireland
+      - source: teagasc-irish-soil-map
+      - source: copernicus-dem-glo30
+
+  - name: climate_layers
+    title: Climate layers, 1 km
+    owner: science
+    inputs:
+      - source: met-eireann-gridded-1991-2020
+      - source: copernicus-dem-glo30
+
+  - name: garden_survey_summary
+    title: Garden bee survey summary
+    owner: engagement
+    description: Volunteer garden counts by county. Shared with partners only.
+    inputs:
+      - source: beewatch-app-export-2025
+      - source: gbif-download-0034512-240506
+      - dataset: habitat_layers

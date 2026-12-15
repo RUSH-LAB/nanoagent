@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm writing the usage section of our funder's report for the climate group, and the funder works in calendar months, so this one covers July through September 2026. Which of our team's sources did nobody download in those three months? I'll list them as candidates to drop.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".usage/session.bin": "use-cases/files/006/.usage/session.bin"
+  }
+}

@@ -1,0 +1,10 @@
+# Claude Code told to work in few turns: read every given file in one command, compute the whole answer in one inline
+# script, and reply once its output answers the question. Every model call re-sends the conversation, so each turn
+# saved saves its whole context in input tokens. Nothing else changes: same tools, skills, sandbox and model settings
+# as claude.
+base: claude
+system_prompt: |-
+  Every turn re-sends the whole conversation to the model, so use as few tool calls as you can.
+  1. After loading your skill, read all the files you were given with one shell command (for example ls -la followed by cat of every file), never one file per call.
+  2. Then compute the complete answer with one script run inline (python3 - <<'EOF' ... EOF) that reads the files itself. Do not write files outside the working directory.
+  3. As soon as that script's output answers the question, write your final reply. Do not re-read files or re-run checks whose results you already have.

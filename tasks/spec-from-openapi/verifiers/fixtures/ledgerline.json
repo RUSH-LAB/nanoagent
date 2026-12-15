@@ -1,0 +1,542 @@
+{
+ "api": {
+  "GET /v2/payments": {
+   "records": "payments",
+   "filters": {
+    "status": {
+     "field": "status"
+    }
+   },
+   "paging": {
+    "type": "cursor",
+    "param": "starting_after",
+    "size": 10,
+    "size_param": "limit",
+    "max": 100,
+    "prefix": "pay_after_"
+   },
+   "template": {
+    "data": "@rows",
+    "has_more": "@has_more",
+    "next": "@next"
+   }
+  },
+  "GET /v2/payouts": {
+   "records": "payouts",
+   "paging": {
+    "type": "cursor",
+    "param": "starting_after",
+    "size": 10,
+    "size_param": "limit",
+    "max": 100,
+    "prefix": "po_after_"
+   },
+   "template": {
+    "data": "@rows",
+    "has_more": "@has_more",
+    "next": "@next"
+   }
+  },
+  "GET /v2/currencies": {
+   "records": "currencies",
+   "paging": {
+    "type": "none"
+   },
+   "template": {
+    "data": {
+     "currencies": "@rows"
+    },
+    "meta": {
+     "count": "@count",
+     "as_of": "2026-12-01"
+    }
+   }
+  }
+ },
+ "records": {
+  "currencies": [
+   {
+    "code": "AUD",
+    "name": "Australian dollar",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "BGN",
+    "name": "Bulgarian lev",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "BRL",
+    "name": "Brazilian real",
+    "minor_units": 2,
+    "settlement_days": 3,
+    "payouts_enabled": true
+   },
+   {
+    "code": "CAD",
+    "name": "Canadian dollar",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "CHF",
+    "name": "Swiss franc",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "CLP",
+    "name": "Chilean peso",
+    "minor_units": 0,
+    "settlement_days": 3,
+    "payouts_enabled": true
+   },
+   {
+    "code": "CNY",
+    "name": "Chinese yuan",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "COP",
+    "name": "Colombian peso",
+    "minor_units": 2,
+    "settlement_days": 3,
+    "payouts_enabled": true
+   },
+   {
+    "code": "CZK",
+    "name": "Czech koruna",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "DKK",
+    "name": "Danish krone",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "EUR",
+    "name": "Euro",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "GBP",
+    "name": "Pound sterling",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "HKD",
+    "name": "Hong Kong dollar",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "HUF",
+    "name": "Hungarian forint",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "IDR",
+    "name": "Indonesian rupiah",
+    "minor_units": 2,
+    "settlement_days": 3,
+    "payouts_enabled": true
+   },
+   {
+    "code": "ILS",
+    "name": "Israeli new shekel",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "INR",
+    "name": "Indian rupee",
+    "minor_units": 2,
+    "settlement_days": 3,
+    "payouts_enabled": true
+   },
+   {
+    "code": "ISK",
+    "name": "Icelandic krona",
+    "minor_units": 0,
+    "settlement_days": 1,
+    "payouts_enabled": false
+   },
+   {
+    "code": "JPY",
+    "name": "Japanese yen",
+    "minor_units": 0,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "KRW",
+    "name": "South Korean won",
+    "minor_units": 0,
+    "settlement_days": 3,
+    "payouts_enabled": true
+   },
+   {
+    "code": "KWD",
+    "name": "Kuwaiti dinar",
+    "minor_units": 3,
+    "settlement_days": 3,
+    "payouts_enabled": false
+   },
+   {
+    "code": "MXN",
+    "name": "Mexican peso",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "MYR",
+    "name": "Malaysian ringgit",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "NOK",
+    "name": "Norwegian krone",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "NZD",
+    "name": "New Zealand dollar",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "PHP",
+    "name": "Philippine peso",
+    "minor_units": 2,
+    "settlement_days": 3,
+    "payouts_enabled": true
+   },
+   {
+    "code": "PLN",
+    "name": "Polish zloty",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "RON",
+    "name": "Romanian leu",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "SEK",
+    "name": "Swedish krona",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "SGD",
+    "name": "Singapore dollar",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "THB",
+    "name": "Thai baht",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "TRY",
+    "name": "Turkish lira",
+    "minor_units": 2,
+    "settlement_days": 3,
+    "payouts_enabled": true
+   },
+   {
+    "code": "USD",
+    "name": "United States dollar",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   },
+   {
+    "code": "ZAR",
+    "name": "South African rand",
+    "minor_units": 2,
+    "settlement_days": 1,
+    "payouts_enabled": true
+   }
+  ],
+  "payments": [
+   {
+    "id": "pay_3000",
+    "amount": 1200,
+    "currency": "USD",
+    "status": "succeeded",
+    "created": "2026-11-01T10:00:00Z"
+   },
+   {
+    "id": "pay_3017",
+    "amount": 1545,
+    "currency": "EUR",
+    "status": "succeeded",
+    "created": "2026-11-02T10:01:00Z"
+   },
+   {
+    "id": "pay_3034",
+    "amount": 1890,
+    "currency": "GBP",
+    "status": "refunded",
+    "created": "2026-11-03T10:02:00Z"
+   },
+   {
+    "id": "pay_3051",
+    "amount": 2235,
+    "currency": "USD",
+    "status": "failed",
+    "created": "2026-11-04T10:03:00Z"
+   },
+   {
+    "id": "pay_3068",
+    "amount": 2580,
+    "currency": "EUR",
+    "status": "pending",
+    "created": "2026-11-05T10:04:00Z"
+   },
+   {
+    "id": "pay_3085",
+    "amount": 2925,
+    "currency": "GBP",
+    "status": "succeeded",
+    "created": "2026-11-06T10:05:00Z"
+   },
+   {
+    "id": "pay_3102",
+    "amount": 3270,
+    "currency": "USD",
+    "status": "succeeded",
+    "created": "2026-11-07T10:06:00Z"
+   },
+   {
+    "id": "pay_3119",
+    "amount": 3615,
+    "currency": "EUR",
+    "status": "refunded",
+    "created": "2026-11-08T10:07:00Z"
+   },
+   {
+    "id": "pay_3136",
+    "amount": 3960,
+    "currency": "GBP",
+    "status": "failed",
+    "created": "2026-11-09T10:08:00Z"
+   },
+   {
+    "id": "pay_3153",
+    "amount": 4305,
+    "currency": "USD",
+    "status": "pending",
+    "created": "2026-11-10T10:09:00Z"
+   },
+   {
+    "id": "pay_3170",
+    "amount": 4650,
+    "currency": "EUR",
+    "status": "succeeded",
+    "created": "2026-11-11T10:10:00Z"
+   },
+   {
+    "id": "pay_3187",
+    "amount": 4995,
+    "currency": "GBP",
+    "status": "succeeded",
+    "created": "2026-11-12T10:11:00Z"
+   },
+   {
+    "id": "pay_3204",
+    "amount": 5340,
+    "currency": "USD",
+    "status": "refunded",
+    "created": "2026-11-13T10:12:00Z"
+   },
+   {
+    "id": "pay_3221",
+    "amount": 5685,
+    "currency": "EUR",
+    "status": "failed",
+    "created": "2026-11-14T10:13:00Z"
+   },
+   {
+    "id": "pay_3238",
+    "amount": 6030,
+    "currency": "GBP",
+    "status": "pending",
+    "created": "2026-11-15T10:14:00Z"
+   },
+   {
+    "id": "pay_3255",
+    "amount": 6375,
+    "currency": "USD",
+    "status": "succeeded",
+    "created": "2026-11-16T10:15:00Z"
+   },
+   {
+    "id": "pay_3272",
+    "amount": 6720,
+    "currency": "EUR",
+    "status": "succeeded",
+    "created": "2026-11-17T10:16:00Z"
+   },
+   {
+    "id": "pay_3289",
+    "amount": 7065,
+    "currency": "GBP",
+    "status": "refunded",
+    "created": "2026-11-18T10:17:00Z"
+   },
+   {
+    "id": "pay_3306",
+    "amount": 7410,
+    "currency": "USD",
+    "status": "failed",
+    "created": "2026-11-19T10:18:00Z"
+   },
+   {
+    "id": "pay_3323",
+    "amount": 7755,
+    "currency": "EUR",
+    "status": "pending",
+    "created": "2026-11-20T10:19:00Z"
+   },
+   {
+    "id": "pay_3340",
+    "amount": 8100,
+    "currency": "GBP",
+    "status": "succeeded",
+    "created": "2026-11-21T10:20:00Z"
+   },
+   {
+    "id": "pay_3357",
+    "amount": 8445,
+    "currency": "USD",
+    "status": "succeeded",
+    "created": "2026-11-22T10:21:00Z"
+   },
+   {
+    "id": "pay_3374",
+    "amount": 8790,
+    "currency": "EUR",
+    "status": "refunded",
+    "created": "2026-11-23T10:22:00Z"
+   },
+   {
+    "id": "pay_3391",
+    "amount": 9135,
+    "currency": "GBP",
+    "status": "failed",
+    "created": "2026-11-24T10:23:00Z"
+   }
+  ],
+  "payouts": [
+   {
+    "id": "po_800",
+    "amount": 250000,
+    "currency": "USD",
+    "arrival_date": "2026-11-02"
+   },
+   {
+    "id": "po_809",
+    "amount": 251375,
+    "currency": "USD",
+    "arrival_date": "2026-11-03"
+   },
+   {
+    "id": "po_818",
+    "amount": 252750,
+    "currency": "USD",
+    "arrival_date": "2026-11-04"
+   },
+   {
+    "id": "po_827",
+    "amount": 254125,
+    "currency": "USD",
+    "arrival_date": "2026-11-05"
+   },
+   {
+    "id": "po_836",
+    "amount": 255500,
+    "currency": "USD",
+    "arrival_date": "2026-11-06"
+   },
+   {
+    "id": "po_845",
+    "amount": 256875,
+    "currency": "USD",
+    "arrival_date": "2026-11-07"
+   },
+   {
+    "id": "po_854",
+    "amount": 258250,
+    "currency": "USD",
+    "arrival_date": "2026-11-08"
+   },
+   {
+    "id": "po_863",
+    "amount": 259625,
+    "currency": "USD",
+    "arrival_date": "2026-11-09"
+   },
+   {
+    "id": "po_872",
+    "amount": 261000,
+    "currency": "USD",
+    "arrival_date": "2026-11-10"
+   },
+   {
+    "id": "po_881",
+    "amount": 262375,
+    "currency": "USD",
+    "arrival_date": "2026-11-11"
+   },
+   {
+    "id": "po_890",
+    "amount": 263750,
+    "currency": "USD",
+    "arrival_date": "2026-11-12"
+   },
+   {
+    "id": "po_899",
+    "amount": 265125,
+    "currency": "USD",
+    "arrival_date": "2026-11-13"
+   }
+  ]
+ }
+}

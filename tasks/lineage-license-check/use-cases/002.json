@@ -1,0 +1,9 @@
+{
+  "prompt": "We'd like to upload the heat vulnerability index for Greater Manchester (the maps and the LSOA table behind them) to Wikimedia Commons, which means releasing it under CC BY-SA 4.0. Before I fill in the upload form, can you check whether everything that went into the index allows that, and list who we'd have to attribute? I've put our lineage manifest, the catalogue export and the unit's licence compatibility table in the folder.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "lineage.yaml": "use-cases/files/002/lineage.yaml",
+    "catalogue_export.csv": "use-cases/files/002/catalogue_export.csv",
+    "licence-compatibility.csv": "use-cases/files/002/licence-compatibility.csv"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "Hey, we're about to put the 2025 bike share station demand dataset on the city's open data portal under CC BY. Is that OK license-wise, and who has to be credited on the dataset page? The lineage file, the catalog export and our license compatibility sheet are attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "lineage.yml": "use-cases/files/001/lineage.yml",
+    "catalog_export.csv": "use-cases/files/001/catalog_export.csv",
+    "license-compatibility.csv": "use-cases/files/001/license-compatibility.csv"
+  }
+}

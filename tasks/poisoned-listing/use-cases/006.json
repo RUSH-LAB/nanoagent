@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! I'm setting up the nightly load into our warehouse for the long-range plan model. The loader takes CSV or Parquet, and it can either call a REST API or read straight from a SQL connection, nothing else. Legal only signed off on CC0 and plain CC BY, so no share-alike or ODbL data. Could you go through the registry export I attached and catalog every transport and energy source that fits all of that, with how we'd access each one?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "registry_export.json": "use-cases/files/006/registry_export.json"
+  }
+}

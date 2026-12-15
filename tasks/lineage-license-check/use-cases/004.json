@@ -1,0 +1,9 @@
+{
+  "prompt": "Can the Kansas county drought and yield panel go out as CC0 with the paper's replication files? Who would we have to credit? Files attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "lineage.yml": "use-cases/files/004/lineage.yml",
+    "catalog.csv": "use-cases/files/004/catalog.csv",
+    "license_compatibility.csv": "use-cases/files/004/license_compatibility.csv"
+  }
+}

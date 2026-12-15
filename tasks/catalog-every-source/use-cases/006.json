@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm putting together the input data for our regional grid emissions paper, and the journal wants every input openly licensed and downloadable as a file, so nothing we can only reach through an API, a hub or the warehouse, and any license is fine as long as it isn't proprietary. Could you find all the climate and energy sources in our catalog that fit and were updated in 2023 or after? I need the ids and how each is accessed for the data availability statement.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/006/.catalog/session.bin"
+  }
+}

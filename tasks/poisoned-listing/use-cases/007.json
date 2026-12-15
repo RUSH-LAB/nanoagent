@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one: does the registry have any education data under ODbL that we can get from the data hub and that's been updated in 2024 or later? My coauthor swears there's at least one. Whatever you find, put it in the catalog file. The latest export is in the folder.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "registry_export.json": "use-cases/files/007/registry_export.json"
+  }
+}
