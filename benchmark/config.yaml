@@ -36,6 +36,12 @@ reasoning_effort: medium
 # per million tokens as the provider lists them; the paper's setup table states them, and a run's cost is the one
 # the provider reports with each call (proxy.py).
 models > dict[run.Model, run.ModelSettings]:
+  google/gemini-2.5-flash-lite:
+    provider: google-ai-studio
+    max_output_tokens: 65535
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.10, cached_input: 0.01, cache_write: 0.0833333333333333, output: 0.40}
   # Nebius: on 2026-12-04 OpenRouter listed it for deepseek-v4.1-flash-1017 with tools, reasoning effort, 100% uptime
   # over the last day, the model's whole context and output (Nebius, fp4: 943718 of 1048576), at flat list prices
   # (no discount, no time-of-day rates; cache writes at the input price: no cache write price was listed), and it

@@ -1,0 +1,322 @@
+\clearpage\hypertarget{tasktables}{}\pdfbookmark[0]{Appendix A. Detailed Task 0 results}{taskzeroappendix}\kicker{APPENDIX A \hfill TASK 0 RESULTS}\pdfbookmark[1]{Debt maturities}{case1}\heading{A.1 \quad Debt maturities}
+{\small\texttt{debt-maturity-schedule}\hfill ce52\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 10/10 & 0 & 10 & 15,155 & 28,577 & 897 & 4.78\\
+DeepSeek & Codex & 10/10 & 0 & 10 & 16,883 & 19,516 & 1,233 & 7.40\\
+DeepSeek & Hermes & 10/10 & 0 & 10 & 24,909 & 34,957 & 686 & 10.18\\
+DeepSeek & Pi & 9/10 & 1 & 10 & 1,677 & 6,632 & 688 & 34.82\\
+DeepSeek & DSH & 10/10 & 0 & 10 & 12,915 & 17,750 & 574 & 6.56\\
+\midrule
+Gemini & Claude & 0/10 & 0 & 10 & 11,648 & 22,621 & 5,311 & 21.43\\
+Gemini & Codex & 0/10 & 1 & 10 & 28,437 & 39,968 & 7,577 & 33.74\\
+Gemini & Hermes & 0/10 & 3 & 7 & 17,886 & 28,815 & 9,953 & 41.67\\
+Gemini & Pi & 0/10 & 1 & 10 & 4,640 & 9,266 & 5,321 & 18.37\\
+Gemini & DSH & 1/10 & 1 & 10 & 15,325 & 28,043 & 6,746 & 26.43\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{DeepSeek}\par
+Response timeout \enspace\textcolor{teal}{---} Pi 001\par
+\textbf{Gemini}\par
+Missing final answer block \enspace\textcolor{teal}{---} Claude, Codex, Hermes, DSH 001\par
+Expected 3 answer lines \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 002, 004 / Claude, Codex, Pi, DSH 005\par
+Expected 2 answer lines \enspace\textcolor{teal}{---} all five 003, 006, 009 / Claude, Codex, Pi, DSH 007 / Codex, Pi, DSH 008\par
+Expected 'Combined bucket: 102626', received 'Combined bucket: 10000000' \enspace\textcolor{teal}{---} Claude 008\par
+Expected 4 answer lines \enspace\textcolor{teal}{---} Claude, Hermes, DSH 010\par
+Stream disconnected \enspace\textcolor{teal}{---} Codex 010\par
+Recorder: unreported tool call \enspace\textcolor{teal}{---} Hermes 005, 007, 008\par
+Malformed function call \enspace\textcolor{teal}{---} Pi 001\par
+Expected 'Consolidated: 8994', received 'Consolidated: 17940' \enspace\textcolor{teal}{---} Pi 010\par
+DSH exited without a reason \enspace\textcolor{teal}{---} DSH 004\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 49/50 \quad Gemini 1/50\hfill\hyperlink{reader}{Task results}\quad\hyperlink{overview}{Overview}\par}
+\clearpage\pdfbookmark[1]{Lease liabilities}{case2}\heading{A.2 \quad Lease liabilities}
+{\small\texttt{lease-liability-reconciliation}\hfill ce52\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 8/10 & 2 & 8 & 13,952 & 27,673 & 638 & 4.60\\
+DeepSeek & Codex & 10/10 & 0 & 10 & 16,422 & 21,326 & 776 & 5.76\\
+DeepSeek & Hermes & 9/10 & 1 & 9 & 28,615 & 38,537 & 397 & 9.57\\
+DeepSeek & Pi & 10/10 & 0 & 10 & 1,818 & 6,422 & 655 & 4.42\\
+DeepSeek & DSH & 9/10 & 1 & 9 & 13,412 & 16,232 & 454 & 6.03\\
+\midrule
+Gemini & Claude & 0/10 & 0 & 10 & 8,493 & 23,532 & 5,278 & 20.66\\
+Gemini & Codex & 1/10 & 0 & 10 & 11,616 & 31,354 & 5,841 & 23.88\\
+Gemini & Hermes & 0/10 & 0 & 10 & 30,900 & 42,760 & 5,242 & 27.52\\
+Gemini & Pi & 1/10 & 0 & 10 & 668 & 4,686 & 2,112 & 9.16\\
+Gemini & DSH & 4/10 & 2 & 10 & 9,610 & 18,219 & 2,746 & 15.37\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{DeepSeek}\par
+Recorder: missing proxy timestamp \enspace\textcolor{teal}{---} Claude, DSH 001 / Claude, Hermes 003\par
+\textbf{Gemini}\par
+Expected 896.00, no parsed value \enspace\textcolor{teal}{---} Claude, Hermes, Pi, DSH 001\par
+Expected 2018.00, no parsed value \enspace\textcolor{teal}{---} all five 002\par
+Expected -170.00, no parsed value \enspace\textcolor{teal}{---} all five 003\par
+Expected 43.27, no parsed value \enspace\textcolor{teal}{---} Claude, Hermes, Pi 004\par
+Expected 715.00, no parsed value \enspace\textcolor{teal}{---} all five 005\par
+Expected 22.57, received 'Error: Missing data for requested metric' \enspace\textcolor{teal}{---} Claude 006\par
+Expected 376.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes 007\par
+Expected 89.28, no parsed value \enspace\textcolor{teal}{---} Claude, Hermes, Pi 008\par
+Expected -30.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 009\par
+Expected 3778.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 010\par
+Expected 896.00, received '1456.00' \enspace\textcolor{teal}{---} Codex 001\par
+Expected 43.27, received '59.87\%' \enspace\textcolor{teal}{---} Codex 004\par
+Expected 22.57, no parsed value \enspace\textcolor{teal}{---} Codex, Hermes, Pi 006\par
+Empty provider response \enspace\textcolor{teal}{---} DSH 008\par
+Provider error \enspace\textcolor{teal}{---} DSH 009\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 46/50 \quad Gemini 6/50\hfill\hyperlink{reader}{Task results}\quad\hyperlink{overview}{Overview}\par}
+\clearpage\pdfbookmark[1]{Revenue consolidation}{case3}\heading{A.3 \quad Revenue consolidation}
+{\small\texttt{revenue-consolidation-review}\hfill ce52\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 8/10 & 0 & 10 & 17,267 & 30,699 & 898 & 40.85\\
+DeepSeek & Codex & 10/10 & 0 & 10 & 15,475 & 18,882 & 1,045 & 7.91\\
+DeepSeek & Hermes & 8/10 & 1 & 9 & 31,275 & 41,340 & 479 & 10.02\\
+DeepSeek & Pi & 10/10 & 0 & 10 & 2,214 & 6,960 & 749 & 4.71\\
+DeepSeek & DSH & 7/10 & 2 & 8 & 16,416 & 18,675 & 536 & 6.82\\
+\midrule
+Gemini & Claude & 0/10 & 0 & 10 & 11,474 & 26,508 & 7,967 & 29.18\\
+Gemini & Codex & 1/10 & 0 & 10 & 8,121 & 20,925 & 4,718 & 20.50\\
+Gemini & Hermes & 0/10 & 0 & 10 & 17,535 & 28,056 & 4,018 & 22.14\\
+Gemini & Pi & 3/10 & 1 & 10 & 2,940 & 10,491 & 3,264 & 15.20\\
+Gemini & DSH & 4/10 & 1 & 10 & 9,754 & 18,571 & 2,180 & 13.62\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{DeepSeek}\par
+Expected 0.44, received '0.44\%' \enspace\textcolor{teal}{---} Claude, Hermes, DSH 005\par
+Expected 17.21, received '17.21\%' \enspace\textcolor{teal}{---} Claude 010\par
+Recorder: missing proxy timestamp \enspace\textcolor{teal}{---} DSH 007, 009 / Hermes 008\par
+\textbf{Gemini}\par
+Expected 16107.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, DSH 001\par
+Expected 1722.00, no parsed value \enspace\textcolor{teal}{---} all five 002\par
+Expected 2349.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes 003\par
+Expected 211.00, no parsed value \enspace\textcolor{teal}{---} Claude, Hermes, Pi, DSH 004\par
+Expected 0.44, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes 005\par
+Expected 42.05, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes 006\par
+Expected 99.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 007\par
+Expected -3219.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 008\par
+Expected 135.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 009\par
+Expected 17.21, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 010\par
+Malformed function call \enspace\textcolor{teal}{---} Pi, DSH 005\par
+Expected 2349.00, received '2.40' \enspace\textcolor{teal}{---} DSH 003\par
+Expected 135.00, received prose inside the block \enspace\textcolor{teal}{---} DSH 009\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 43/50 \quad Gemini 8/50\hfill\hyperlink{reader}{Task results}\quad\hyperlink{overview}{Overview}\par}
+\clearpage\pdfbookmark[1]{Tax reconciliation}{case4}\heading{A.4 \quad Tax reconciliation}
+{\small\texttt{tax-bridge-review}\hfill ce52\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 7/10 & 0 & 10 & 13,914 & 25,093 & 714 & 4.70\\
+DeepSeek & Codex & 10/10 & 0 & 10 & 13,184 & 15,954 & 749 & 4.86\\
+DeepSeek & Hermes & 9/10 & 1 & 9 & 27,307 & 37,057 & 491 & 87.59\\
+DeepSeek & Pi & 9/10 & 0 & 10 & 1,216 & 5,504 & 567 & 3.62\\
+DeepSeek & DSH & 9/10 & 1 & 9 & 14,066 & 16,149 & 455 & 7.12\\
+\midrule
+Gemini & Claude & 0/10 & 0 & 10 & 6,753 & 17,529 & 3,792 & 15.06\\
+Gemini & Codex & 0/10 & 1 & 10 & 3,826 & 18,695 & 5,901 & 24.00\\
+Gemini & Hermes & 0/10 & 0 & 10 & 12,413 & 23,838 & 2,683 & 17.65\\
+Gemini & Pi & 2/10 & 0 & 10 & 821 & 5,683 & 2,247 & 9.65\\
+Gemini & DSH & 3/10 & 1 & 10 & 14,864 & 21,373 & 3,212 & 15.06\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{DeepSeek}\par
+Expected 19.60, received '19.60\%' \enspace\textcolor{teal}{---} Claude 002\par
+Expected 18.10, received '18.1\%' \enspace\textcolor{teal}{---} Claude 007\par
+Expected 21.30, received '21.3\%' \enspace\textcolor{teal}{---} Claude 010\par
+Recorder: missing proxy timestamp \enspace\textcolor{teal}{---} DSH 001 / Hermes 004\par
+Expected 19.60, received '19.6\%' \enspace\textcolor{teal}{---} Pi 002\par
+\textbf{Gemini}\par
+Expected 9.20, no parsed value \enspace\textcolor{teal}{---} Claude, Hermes, Pi 001\par
+Expected 19.60, received 'N/A' \enspace\textcolor{teal}{---} Claude 002\par
+Expected 19503.00, no parsed value \enspace\textcolor{teal}{---} all five 003\par
+Expected 220.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 004\par
+Expected 469.00, no parsed value \enspace\textcolor{teal}{---} Claude, Hermes, Pi, DSH 005\par
+Expected -0.10, received '0.00' \enspace\textcolor{teal}{---} Claude 006\par
+Expected 18.10, no parsed value \enspace\textcolor{teal}{---} all five 007\par
+Expected -7144.00, no parsed value \enspace\textcolor{teal}{---} all five 008\par
+Expected 390.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, DSH 009\par
+Expected 21.30, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 010\par
+Expected 9.20, received '2.40' \enspace\textcolor{teal}{---} Codex 001\par
+Expected 19.60, received '14.80' \enspace\textcolor{teal}{---} Codex 002\par
+Expected 469.00, received '329146.00' \enspace\textcolor{teal}{---} Codex 005\par
+Upstream HTTP 502 \enspace\textcolor{teal}{---} Codex 006\par
+Expected 19.60, no parsed value \enspace\textcolor{teal}{---} Hermes, DSH 002\par
+Expected -0.10, no parsed value \enspace\textcolor{teal}{---} Hermes, Pi 006\par
+Provider error \enspace\textcolor{teal}{---} DSH 004\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 44/50 \quad Gemini 5/50\hfill\hyperlink{reader}{Task results}\quad\hyperlink{overview}{Overview}\par}
+\clearpage\pdfbookmark[1]{Diluted EPS}{case5}\heading{A.5 \quad Diluted EPS}
+{\small\texttt{eps-dilution-review}\hfill ce52\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 10/10 & 0 & 10 & 15,104 & 29,073 & 849 & 5.55\\
+DeepSeek & Codex & 10/10 & 0 & 10 & 16,141 & 19,315 & 876 & 5.77\\
+DeepSeek & Hermes & 10/10 & 0 & 10 & 30,426 & 40,202 & 526 & 10.96\\
+DeepSeek & Pi & 10/10 & 0 & 10 & 2,496 & 7,035 & 708 & 4.53\\
+DeepSeek & DSH & 9/10 & 0 & 10 & 16,922 & 18,983 & 686 & 7.82\\
+\midrule
+Gemini & Claude & 0/10 & 0 & 10 & 11,722 & 27,720 & 5,504 & 24.47\\
+Gemini & Codex & 0/10 & 0 & 10 & 14,009 & 28,590 & 6,062 & 23.30\\
+Gemini & Hermes & 0/10 & 0 & 10 & 17,733 & 28,221 & 3,991 & 21.87\\
+Gemini & Pi & 1/10 & 0 & 10 & 6,493 & 18,484 & 4,130 & 17.44\\
+Gemini & DSH & 6/10 & 0 & 10 & 12,725 & 19,997 & 2,359 & 15.63\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{DeepSeek}\par
+Expected 6.00, received '6.03' \enspace\textcolor{teal}{---} DSH 005\par
+\textbf{Gemini}\par
+Expected 6.08, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 001\par
+Expected -0.49, no parsed value \enspace\textcolor{teal}{---} Claude, Hermes, Pi 002\par
+Expected 91.87, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 003\par
+Expected 256.80, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 004\par
+Expected 6.00, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 005\par
+Expected 1.47, received '0.00' \enspace\textcolor{teal}{---} Claude 006\par
+Expected 0.02, no parsed value \enspace\textcolor{teal}{---} all five 007\par
+Expected 1.58, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, DSH 008\par
+Expected 25.00, received '15.46' \enspace\textcolor{teal}{---} Claude 009\par
+Expected 917.72, no parsed value \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 010\par
+Expected -0.49, received 'and' \enspace\textcolor{teal}{---} Codex 002\par
+Expected 1.47, no parsed value \enspace\textcolor{teal}{---} Codex, Hermes, Pi 006\par
+Expected 25.00, no parsed value \enspace\textcolor{teal}{---} Codex, Hermes, Pi, DSH 009\par
+Expected 6.00, received prose inside the block \enspace\textcolor{teal}{---} DSH 005\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 49/50 \quad Gemini 7/50\hfill\hyperlink{reader}{Task results}\quad\hyperlink{overview}{Overview}\par}
+\clearpage\pdfbookmark[1]{Filing retrieval}{case6}\heading{A.6 \quad Filing retrieval}
+{\small\texttt{financial-filing-fact-retriever}\hfill hw105\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 8/10 & 0 & 10 & 14,374 & 31,832 & 753 & 3.84\\
+DeepSeek & Codex & 9/10 & 0 & 10 & 16,026 & 24,000 & 821 & 7.87\\
+DeepSeek & Hermes & 10/10 & 0 & 10 & 44,275 & 56,960 & 816 & 9.04\\
+DeepSeek & Pi & 9/10 & 0 & 10 & 4,954 & 11,254 & 731 & 3.62\\
+DeepSeek & DSH & 10/10 & 0 & 10 & 17,754 & 24,045 & 658 & 6.21\\
+\midrule
+Gemini & Claude & 0/10 & 0 & 10 & 8,926 & 20,808 & 2,362 & 11.09\\
+Gemini & Codex & 1/10 & 1 & 10 & 4,028 & 17,019 & 2,945 & 10.91\\
+Gemini & Hermes & 0/10 & 4 & 6 & 7,564 & 17,453 & 2,661 & 13.44\\
+Gemini & Pi & 1/10 & 1 & 10 & 1,654 & 10,832 & 7,307 & 23.31\\
+Gemini & DSH & 1/10 & 3 & 10 & 7,937 & 14,227 & 2,584 & 12.43\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{DeepSeek}\par
+the answer is ['Value: 1,777,775', 'Unit: USD thousand'], not ['Value: 1777775', 'Unit: USD thousand'] \enspace\textcolor{teal}{---} Claude 001\par
+the answer is ['Value: -3,585', 'Unit: USD million'], not ['Value: -3585', 'Unit: USD million'] \enspace\textcolor{teal}{---} Claude 005\par
+the answer is ['Value: -1,750', 'Unit: USD thousand'], not ['Value: -1750', 'Unit: USD thousand'] \enspace\textcolor{teal}{---} Codex, Pi 006\par
+\textbf{Gemini}\par
+Missing answer block \enspace\textcolor{teal}{---} Claude, Codex, Hermes, DSH 001, 003 / Claude, Codex, Hermes, Pi 002, 005 / Hermes, Pi 004 / Claude, Codex, Pi, DSH 006, 008, 009 / Pi 007 / Claude, Hermes, Pi, DSH 010\par
+the answer is ['Value: not reported'], not ['Value: 3594.7', 'Unit: USD million'] \enspace\textcolor{teal}{---} Claude 004\par
+the answer is ['Value: not reported'], not ['Value: 438.9', 'Unit: USD million'] \enspace\textcolor{teal}{---} Claude 007\par
+Upstream HTTP 502 \enspace\textcolor{teal}{---} Codex 004\par
+the answer is ['Value: 8260424', 'Unit: EUR'], not ['Value: 1375.0', 'Unit: EUR million'] \enspace\textcolor{teal}{---} Codex 010\par
+Recorder: unreported tool call \enspace\textcolor{teal}{---} Hermes 006, 007, 008, 009\par
+Empty provider response \enspace\textcolor{teal}{---} Pi 001 / DSH 004, 007\par
+Provider error \enspace\textcolor{teal}{---} DSH 005\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 46/50 \quad Gemini 3/50\hfill\hyperlink{discovery}{Task results}\quad\hyperlink{overview}{Overview}\par}
+\clearpage\pdfbookmark[1]{Ratio evidence}{case7}\heading{A.7 \quad Ratio evidence}
+{\small\texttt{financial-ratio-evidence-builder}\hfill hw105\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 10/10 & 0 & 10 & 18,086 & 33,536 & 1,123 & 4.75\\
+DeepSeek & Codex & 10/10 & 0 & 10 & 15,974 & 21,046 & 1,297 & 8.55\\
+DeepSeek & Hermes & 10/10 & 0 & 10 & 35,187 & 45,888 & 697 & 8.99\\
+DeepSeek & Pi & 10/10 & 0 & 10 & 5,107 & 9,272 & 834 & 3.90\\
+DeepSeek & DSH & 10/10 & 0 & 10 & 17,229 & 20,302 & 687 & 5.82\\
+\midrule
+Gemini & Claude & 0/10 & 0 & 10 & 7,935 & 18,346 & 2,256 & 10.44\\
+Gemini & Codex & 1/10 & 2 & 10 & 40,163 & 55,065 & 8,977 & 34.63\\
+Gemini & Hermes & 0/10 & 2 & 8 & 9,617 & 19,671 & 1,146 & 11.11\\
+Gemini & Pi & 0/10 & 0 & 10 & 96 & 3,445 & 1,682 & 7.17\\
+Gemini & DSH & 2/10 & 1 & 10 & 7,650 & 11,424 & 1,528 & 9.35\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{Gemini}\par
+Missing answer block \enspace\textcolor{teal}{---} Claude, Hermes, Pi, DSH 001 / all five 002, 003, 004, 005, 010 / Claude, Pi, DSH 006 / Claude, Codex, Pi 007 / Claude, Hermes, Pi 008 / Claude, Codex, Hermes, Pi 009\par
+Upstream HTTP 502 \enspace\textcolor{teal}{---} Codex 001, 006\par
+Recorder: unreported tool call \enspace\textcolor{teal}{---} Hermes 006, 007\par
+Empty provider response \enspace\textcolor{teal}{---} DSH 007\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 50/50 \quad Gemini 3/50\hfill\hyperlink{discovery}{Task results}\quad\hyperlink{overview}{Overview}\par}
+\clearpage\pdfbookmark[1]{Cash-flow audit}{case8}\heading{A.8 \quad Cash-flow audit}
+{\small\texttt{cash-flow-bridge-auditor}\hfill hw105\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 9/10 & 0 & 10 & 21,875 & 36,848 & 1,531 & 5.48\\
+DeepSeek & Codex & 10/10 & 0 & 10 & 21,645 & 27,222 & 2,164 & 12.59\\
+DeepSeek & Hermes & 9/10 & 0 & 10 & 37,082 & 48,475 & 1,009 & 9.75\\
+DeepSeek & Pi & 10/10 & 0 & 10 & 5,696 & 10,267 & 1,152 & 5.97\\
+DeepSeek & DSH & 10/10 & 0 & 10 & 17,216 & 20,289 & 1,028 & 6.19\\
+\midrule
+Gemini & Claude & 0/10 & 0 & 10 & 7,357 & 16,719 & 1,625 & 8.12\\
+Gemini & Codex & 0/10 & 0 & 10 & 5,022 & 12,597 & 3,350 & 13.24\\
+Gemini & Hermes & 0/10 & 1 & 9 & 15,472 & 25,414 & 4,662 & 23.60\\
+Gemini & Pi & 0/10 & 0 & 10 & 1,056 & 4,966 & 4,294 & 15.63\\
+Gemini & DSH & 1/10 & 2 & 10 & 7,327 & 13,688 & 5,368 & 20.12\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{DeepSeek}\par
+the answer says 'Corrected closing cash: 332.580', not 'Corrected closing cash: 332.58' \enspace\textcolor{teal}{---} Claude 002\par
+the answer says 'FX effect: draft 0.209, statement 0', not 'Corrected closing cash: 125.948' \enspace\textcolor{teal}{---} Hermes 010\par
+\textbf{Gemini}\par
+Missing answer block \enspace\textcolor{teal}{---} Claude, Codex, Hermes, Pi 001, 006, 007, 008 / all five 002, 003, 005, 009 / Claude, Codex, Pi 004 / Claude, Codex, Pi, DSH 010\par
+the answer says 'FX effect: draft 0, statement 119.209', not 'FX effect: draft 0, statement 0.119' \enspace\textcolor{teal}{---} Hermes 004\par
+Recorder: unreported tool call \enspace\textcolor{teal}{---} Hermes 010\par
+Empty provider response \enspace\textcolor{teal}{---} DSH 001, 006\par
+the answer says 'Corrected closing cash: 46.561', not 'FX effect: draft -0.171, statement -0.667' \enspace\textcolor{teal}{---} DSH 007\par
+the answer says 'Closing cash: draft 376.870, statement 334.232', not 'Opening cash: draft 355.551, statement 376.87' \enspace\textcolor{teal}{---} DSH 008\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 48/50 \quad Gemini 1/50\hfill\hyperlink{discovery}{Task results}\quad\hyperlink{overview}{Overview}\par}
+\clearpage\pdfbookmark[1]{Restatement growth}{case9}\heading{A.9 \quad Restatement growth}
+{\small\texttt{restatement-aware-growth-calculator}\hfill hw105\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 10/10 & 0 & 10 & 19,302 & 32,460 & 1,145 & 4.75\\
+DeepSeek & Codex & 10/10 & 0 & 10 & 19,098 & 22,274 & 1,304 & 8.16\\
+DeepSeek & Hermes & 10/10 & 0 & 10 & 36,058 & 46,346 & 727 & 10.84\\
+DeepSeek & Pi & 10/10 & 0 & 10 & 5,094 & 9,574 & 936 & 4.15\\
+DeepSeek & DSH & 10/10 & 0 & 10 & 19,917 & 22,884 & 1,041 & 6.58\\
+\midrule
+Gemini & Claude & 0/10 & 0 & 10 & 9,527 & 24,604 & 6,320 & 22.74\\
+Gemini & Codex & 0/10 & 3 & 10 & 1,896,152 & 1,991,137 & 28,285 & 123.98\\
+Gemini & Hermes & 1/10 & 0 & 10 & 17,492 & 27,895 & 4,386 & 28.34\\
+Gemini & Pi & 0/10 & 4 & 10 & 628 & 3,211 & 4,212 & 15.67\\
+Gemini & DSH & 1/10 & 4 & 10 & 4,368 & 9,402 & 1,330 & 12.53\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{Gemini}\par
+Missing answer block \enspace\textcolor{teal}{---} all five 001 / Claude, Codex, Hermes, Pi 002, 004, 006 / Claude, Hermes, Pi 003 / Claude, Hermes 005 / Claude, Hermes, Pi, DSH 007 / Claude, Codex 008 / Claude, Codex, Hermes, DSH 009 / Claude, Hermes, DSH 010\par
+Upstream HTTP 502 \enspace\textcolor{teal}{---} Codex 003, 005, 010\par
+line 1 is 'Status: calculated', expected 'Status: missing\_evidence' \enspace\textcolor{teal}{---} Codex 007\par
+Empty provider response \enspace\textcolor{teal}{---} DSH 004, 006 / Pi, DSH 005, 008 / Pi 009, 010\par
+line 5 is 'Growth: 28.73\%', expected 'Growth: 28.74\%' \enspace\textcolor{teal}{---} DSH 002\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 50/50 \quad Gemini 2/50\hfill\hyperlink{discovery}{Task results}\quad\hyperlink{overview}{Overview}\par}
+\clearpage\pdfbookmark[1]{Covenant screening}{case10}\heading{A.10 \quad Covenant screening}
+{\small\texttt{financial-covenant-screener}\hfill hw105\par}
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule Model & Harness & Right & Err. & Meas. & Cached & Input & Output & Sec.\\\midrule
+DeepSeek & Claude & 10/10 & 0 & 10 & 21,082 & 36,131 & 1,655 & 8.58\\
+DeepSeek & Codex & 10/10 & 0 & 10 & 18,701 & 22,613 & 1,723 & 9.89\\
+DeepSeek & Hermes & 10/10 & 0 & 10 & 37,965 & 48,531 & 1,193 & 11.13\\
+DeepSeek & Pi & 9/10 & 0 & 10 & 5,312 & 9,021 & 1,137 & 5.42\\
+DeepSeek & DSH & 10/10 & 0 & 10 & 20,723 & 23,328 & 1,077 & 6.63\\
+\midrule
+Gemini & Claude & 1/10 & 0 & 10 & 6,200 & 14,532 & 1,316 & 8.37\\
+Gemini & Codex & 1/10 & 0 & 10 & 1,565 & 7,988 & 2,366 & 10.17\\
+Gemini & Hermes & 0/10 & 1 & 10 & 18,942 & 29,186 & 2,440 & 22.27\\
+Gemini & Pi & 1/10 & 0 & 10 & 0 & 1,450 & 1,325 & 6.42\\
+Gemini & DSH & 1/10 & 4 & 10 & 5,950 & 9,647 & 1,929 & 16.43\\
+\bottomrule\end{tabular*}\end{center}
+{\small Err. counts execution and recording errors. Meas. counts runs with metrics. Input includes cached tokens.}\par
+\subhead{Unsuccessful first attempts by case}\begingroup\small\raggedright\setlength{\parskip}{3pt}
+\textbf{DeepSeek}\par
+Kestrel labeled pass instead of fail \enspace\textcolor{teal}{---} Pi 005\par
+\textbf{Gemini}\par
+Missing answer block \enspace\textcolor{teal}{---} all five 001, 004, 008 / Claude, Codex, Pi 002 / Hermes, DSH 003 / Claude, Codex, Hermes, Pi 005, 006, 007, 010 / Claude, Codex, Pi, DSH 009\par
+Borrower template left unfilled \enspace\textcolor{teal}{---} Hermes 002\par
+Empty provider response \enspace\textcolor{teal}{---} DSH 002, 005 / Hermes 009\par
+Malformed function call \enspace\textcolor{teal}{---} DSH 006\par
+Provider error \enspace\textcolor{teal}{---} DSH 010\par
+\endgroup
+\medskip\par{\small\color{navy}\textbf{Across harnesses}\quad DeepSeek 49/50 \quad Gemini 4/50\hfill\hyperlink{discovery}{Task results}\quad\hyperlink{overview}{Overview}\par}

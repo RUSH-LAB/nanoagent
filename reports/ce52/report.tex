@@ -1,0 +1,315 @@
+% Course report folder. See README.md for rebuild commands.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.9in,right=0.9in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{booktabs,graphicx,xcolor,tikz,hyperref}
+\definecolor{navy}{HTML}{193B56}
+\definecolor{teal}{HTML}{006D62}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Reading financial filings with DSH},pdfauthor={Charlie Esparza (ce52) and Haoqian Wu (hw105)},pdfsubject={COMP 580 final project, Fall 2026. Financial question answering with DSH},pdfkeywords={financial filings, tool use, accuracy, token efficiency, agent benchmarks},bookmarksopen=true,bookmarksopenlevel=0,pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\Large\bfseries\color{navy}#1\par}\smallskip}
+\newcommand{\subhead}[1]{\par\smallskip{\large\bfseries\color{teal}#1\par}}
+\newcommand{\kicker}[1]{{\small\sffamily\bfseries\color{teal}#1\par}\vspace{1pt}{\color{teal}\hrule}\medskip}
+\newcommand{\topic}[1]{\par\textbf{\color{navy}#1.} }
+\renewcommand{\arraystretch}{1.12}
+\input{numbers}
+\begin{document}
+\hypertarget{overview}{}\pdfbookmark[0]{0. Explore and Evaluate the Benchmark}{bzero}
+\kicker{COMP 580 \hfill FINAL PROJECT \quad / \quad FALL 2026}
+{\huge\bfseries\color{navy}Reading financial filings with DSH\par}
+{\large When do better instructions and better file access help?\par}
+\textbf{Charlie Esparza} (ce52) \quad and \quad \textbf{Haoqian Wu} (hw105)
+
+\subhead{Abstract}
+A financial agent can calculate the right value and still fail to deliver a usable answer. We evaluated two approaches to improving DSH across 100 cases spanning ten financial tasks, testing several harness variants for each approach. On five filing tasks, pairing a CSV reader with instructions to load the task skill first raised Gemini accuracy from \StartAGemini{} to \EndAGemini{} and reduced total tokens per attempt by \RelativeAGemini{}. On five analysis tasks, previewing the available files raised Gemini accuracy from \StartBGemini{} to \EndBGemini{}. The preview used more tokens per attempt, but \SavePerReply{} fewer per correct answer. DeepSeek already answered most questions correctly. Its clearest gain was lower token use with the reader.
+
+\heading{0. Explore and Evaluate the Benchmark}
+We ran Claude, Codex, Hermes, Pi and DSH on ten cases per task with each model. Each harness manages the tools and context available to the model. We counted the first attempt for each combination, including execution and recording failures. Later retries did not replace those attempts.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Task group & DeepSeek correct & Gemini correct & With metrics\\\midrule
+Filing tables (ce52) & \ReaderSummary{}\\
+Financial analysis (hw105) & \DiscoverySummary{}\\\midrule
+\textbf{Combined} & \AllSummary{}\\\bottomrule
+\end{tabular*}\end{center}
+\topic{Why DSH}DSH led Gemini on both sets, solving \ReaderGeminiPass{} of 50 filing questions and \DiscoveryGeminiPass{} of 50 analysis questions. With DeepSeek it solved \ReaderDeepSeekPass{} and \DiscoveryDeepSeekPass{}, respectively. That contrast let us study both missed answers and the cost of already successful runs.
+
+\topic{Models}We requested medium reasoning effort through OpenRouter with DeepSeek V4.1 Flash 1017 on Nebius and Gemini 2.5 Flash-Lite on Google AI Studio. Appendix C gives exact identifiers and sweep commands.
+
+\topic{Coverage}The \TraceErrors{} recording failures count against accuracy. The remaining \Measured{} attempts cost USD~\Spend{}. Their means include execution errors with recorded usage. \hyperlink{tasktables}{Appendix A} gives each task's results by model and harness, including cached, input and output tokens, latency and failure reasons by case.
+
+\topic{Study design}Esparza tested the filing reader and Wu tested file discovery. Each study compares its variants with DSH on the same 50 questions over three trials. Total tokens include input and output, counting cached input once.
+
+\medskip{\small\bfseries\hyperlink{design}{Design}\quad / \quad \hyperlink{results}{Results}\quad / \quad \hyperlink{schema}{Schema comparison}\quad / \quad \hyperlink{conclusion}{Conclusion}\par
+\hyperlink{tasktables}{A. Task 0 tables}\quad / \quad \hyperlink{appendix}{B. Verifier development}\quad / \quad \hyperlink{reproduce}{C. Reproduction}\par}
+\clearpage
+\hypertarget{design}{}\kicker{STUDY DESIGN \hfill CASES AND GRADING}
+\pdfbookmark[0]{1. Task Selection}{section1}\heading{1. Task Selection}
+Esparza created five tasks from Snorkel Finance filing tables. Debt maturities and leases ask which obligation is due and when. Revenue consolidation tests whether internal sales belong in a denominator. Tax reconciliation and diluted earnings per share (EPS) require distinguishing a component from a total. These tasks isolate what happens when the right numbers are nearby but the requested calculation or output rule is easy to miss. In that order, the DeepSeek Codex pilots averaged \PilotA{} tool calls per case.
+
+Wu followed the steps an analyst takes from opening a filing to making a lending decision. He retained five benchmark tasks and added cases 006--010 to each. Filing retrieval and ratios require locating evidence, cash-flow audits require checking several signed flows, growth depends on which filing was available at a cutoff, and covenant screening combines ratios into decisions. The DeepSeek Codex pilots averaged \PilotB{} calls in that order. All ten tasks exceeded the course's two-call threshold for easy tasks.
+
+\pdfbookmark[0]{2. Task Validation}{section2}\heading{2. Task Validation}
+We used ChatGPT to develop the Reader cases and verifiers together. We retained the benchmark routines for Discovery and extended them with case-specific selectors. Each Python verifier derives its reference from the original inputs and checks the final response without model inference. The task specifies which fields, units and precision to return. A passing answer can still contain a flawed explanation. Appendix B records our available development requests.
+
+\subhead{Reader tasks (ce52)}
+\topic{Debt maturities}The checker selects the entity, obligation and years, then checks every labeled line in order. Apple's three annual amounts sum to 33,208 million dollars. The full schedule totals 97,341 million. When years are grouped, an undisclosed amount is distinct from an explicit zero.
+
+\topic{Lease liabilities}The verifier holds the payment year fixed across filings. The revised estimate minus the earlier one gives $295-325=-30$ million dollars. Reversing the dates changes the sign.
+
+\topic{Revenue consolidation}The checker matches the year and segment. For Construction Industries, intersegment revenue is $111/25{,}455$ of total segment sales, or 0.44\%. External sales alone would give the wrong denominator.
+
+\topic{Tax reconciliation}The verifier applies signed adjustments to the statutory rate for the requested year. Caterpillar's rate reconstructs to 21.30\%. Other cases require dollar amounts or basis points.
+
+\topic{Diluted EPS}The verifier separates changes in weighted shares from award effects. Meta's restricted stock units added 25 million shares even though the diluted total fell by 15 million.
+
+\topic{Checks}All 50 reader verifiers accepted reference replies and rejected empty blocks. Changing one field at a time produced 67 rejections. We checked the examples above against source cells because a test that uses the same formula as its verifier can miss a shared mistake.
+\clearpage
+\kicker{STUDY DESIGN \hfill VALIDATION AND HYPOTHESES}
+\subhead{Discovery tasks (hw105)}
+\topic{Filing retrieval}The verifier checks the company, period, scope, metric, value and units. Freshpet case 006 asks for a prior-year quarter from a later report. The latest quarter and year-to-date columns are both plausible distractors.
+
+\topic{Ratio evidence}The parser normalizes statement scales and matches years. Current ratio uses current assets and liabilities. Return on assets uses net income and average opening and closing assets. The checker also verifies the evidence used.
+
+\topic{Cash-flow audit}The checker compares each component against its statement line, recomputes closing cash and checks the draft residual. Offsetting mistakes can leave a zero residual even when two components are wrong.
+
+\topic{Restatement growth}For each year the grader selects the latest eligible publication and checks its identifier. It normalizes compatible units, distinguishes missing or incompatible data from a nonpositive base, and rounds valid growth to hundredths with ties away from zero.
+
+\topic{Covenant screening}The verifier applies inclusive limits to unrounded debt/EBITDA and EBIT/interest. A nonpositive denominator or missing input can make a test unevaluable. A known breach takes precedence over insufficient data. In case 005 a displayed leverage of 3.50 conceals a breach.
+
+\topic{Checks}Wu replayed all 50 cases with Python assertions, checking reference responses, missing blocks and altered lines. The extensions reuse the course routines with new selections of periods, companies and line items. Exact formatting can reject an otherwise correct number. We retained those verdicts throughout the comparisons.
+
+\pdfbookmark[0]{3. Research Hypotheses}{section3}\heading{3. Research Hypotheses}
+We hypothesized that rereading filing rows wastes input tokens. If overlap was common, replacing repeated rows with short references should reduce token use relative to the plain reader while preserving accuracy. In a pilot, Gemini correctly described a 30 million dollar decrease in lease payments but omitted the required answer block. If agents reach the data before reading the instructions, they may miss the required sign, scale or answer format. We predicted that asking for the skill first would increase Gemini's pass rate relative to the identical plain reader and reduce missing answer blocks.
+
+In a cash-flow run, Gemini asked for the path to a statement already in its workspace. On tasks with multiple files, we expected previews of filenames and table headers to help Gemini locate evidence. We expected retrieval and ratios to benefit most. A smaller index available before the first response might preserve that gain while saving a preview call. For DeepSeek, we tested whether combining inspection and calculation could reduce total tokens while preserving accuracy. We treated both sets as exploratory because we used initial observations to choose variants.
+\clearpage
+\kicker{STUDY DESIGN \hfill CONTROLS AND IMPLEMENTATION}
+\pdfbookmark[0]{4. Dataset Design and Variation}{section4}\heading{4. Dataset Design and Variation}
+We varied file structure, answer format and financial interpretation. Evidence can occupy a single table, adjacent schedules, or several dated filings. Four reader tasks require a single value. Debt requires labeled lines and may require marking an amount as undisclosed. Discovery extends from a single lookup to decisions for multiple borrowers. Finally, the same number may need a different interpretation depending on its unit, the reporting date or whether transfers are consolidated.
+
+Ten cases per task give us paired observations across these variations. Repeating a case tests reliability on that question without adding a new example. The filenames and layouts were familiar during development. We can assess how well the changes work on this collection, but we cannot infer performance on unseen issuers or formats.
+
+\pdfbookmark[0]{5. Baseline and Fair Comparisons}{section5}\heading{5. Baseline and Fair Comparisons}
+We used the \href{https://github.com/RUSH-LAB/nanoagent/tree/ddce1dbcbdfa271242b5c5665d86098f406f3bd0/benchmark}{course benchmark runner} (0.6.2) with DSH 0.2.2-rc.1. Each comparison keeps the model version, provider settings, user request, files, skill and verifier fixed. The added tools have no access to expected answers. We froze task files after repeating the revised debt pilot. On DeepSeek the reader comparison combines tool access and prompt changes, so it cannot isolate either effect.
+
+Across three trials, unmodified DSH passed \StartAGemini{} of Gemini reader attempts and \StartBGemini{} of Gemini discovery attempts. Its corresponding DeepSeek rates were \StartADeepSeek{} and \StartBDeepSeek{}. We reused matching first observations. The reader sweeps ran sequentially. Discovery allowed one or three concurrent runs initially and three for additional trials. Concurrency and provider load limit the precision of latency comparisons.
+
+\pdfbookmark[0]{6. Harness Modifications}{section6}\heading{6. Harness Modifications}
+We extended DSH through system instructions and Model Context Protocol (MCP) tools. We kept the DSH runner unchanged.
+
+\topic{Plain reader}The Python tool \texttt{read\_filing} returns numbered CSV rows over an inclusive range. It leaves cell selection and calculation to the agent. The tool can list filenames and refresh previously read rows.
+
+\topic{Bloom reader}Within a run, the reader identifies a row by filename, row number and parsed cells. Four positions from a BLAKE2b digest index an 8,192-bit array. An exact set confirms possible matches before the tool substitutes a reference to earlier rows. Changed rows remain visible. This guards against false positives, but the set still occupies memory and hashing adds work. An exact-set-only control would isolate the value of the filter itself.
+
+\topic{Skill-first reader}We changed only the plain reader's system instructions. Before inspecting the data, DSH is asked to load the task skill and identify the calculation, units, rounding and output rules. The instruction encourages an order without enforcing it. This comparison tests the full instruction change.
+\clearpage
+\kicker{STUDY DESIGN \hfill DISCOVERY TOOLS AND MEASUREMENT}
+\subhead{Discovery variants}
+\topic{Complexity budget}A Python tool scores the request for arithmetic, decisions, multiple targets, periods and reconciliation. It suggests a low, medium or high effort budget without an extra model call. DSH can exceed that recommendation.
+
+\topic{Single-pass and Fused}Single-pass asks DSH to load the skill and list files together, then combine extraction and computation. In ratio case 001 the agent still copied amounts from a CSV into a separate Python call. Fused therefore asks Python to open the source directly, allowing further inspection if parsing fails.
+
+\topic{Schema V1 and V2}V1 asks DSH to request the skill and a read-only preview together. The preview lists filenames, possible headers and sample records in at most 1,200 characters. V2 puts a smaller index in the tool description before the first response. For example, \texttt{r4x4 r23x3} flags possible headers at records 4 and 23 with four and three fields. V2 requests details only as needed and asks for just the answer block. Both changes could affect token use.
+
+\pdfbookmark[0]{7. Evaluation Metrics}{section7}\heading{7. Evaluation Metrics}
+\topic{Accuracy}For repeated comparisons, we divide passes by attempts. We use the first three chronological attempts per case, model and harness. A rejected reply, provider failure or recording failure earns zero. Trial one includes any matching Task 0 observation. We never selected the best attempt.
+
+\topic{Token use}We add input and output, counting cached input once. The mean captures work per request. We also divide all measured tokens by the number of correct replies to show how a change in accuracy affects useful work. Cache discounts mean that token counts alone do not determine the bill.
+
+\topic{Latency}We average total elapsed seconds over runs with measurements, including early exits. We report errors alongside latency because a failed request can return quickly. Missing measurements contribute neither a zero nor a replacement value.
+
+\topic{Stability}We compare three trial scores. Sampling, cache state and provider load can vary across trials. For each case we average its three pass indicators per harness, then difference the two averages. We resample ten cases with replacement from each task 20,000 times, preserving pairs. The middle 95\% of the resulting changes describes case variability on these tasks. These intervals capture neither future outages nor method selection on the same cases.
+
+\topic{Selection}We chose the repeated discovery variants after inspecting the first trial (Appendix C). For discovery, we lowered the exploratory token-saving target from 15\% to 7.5\% after initial runs. No repeated discovery variant met either target while preserving accuracy.
+\clearpage
+\hypertarget{results}{}\kicker{RESULTS \hfill THREE TRIALS PER CASE}
+\pdfbookmark[0]{8. Experimental Results}{section8}\heading{8. Experimental Results}
+\pdfbookmark[1]{8.1 Reader trials}{readertrials}\subhead{8.1 \quad Reader trials (ce52)}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule Model & Harness & Right & Accuracy (\%) & Errors & Trial passes & Tokens & Sec.\\\midrule
+\ScoresAGemini\midrule\ScoresADeepSeek\bottomrule
+\end{tabular*}\end{center}
+{\small Each row covers 150 attempts. Trial counts are out of 50. Errors include failures to record a run. Tokens and seconds are per measured attempt.}
+
+\topic{Effect of the instructions}On Gemini the plain reader used fewer tokens than DSH but passed only \PlCount{} attempts. With the same reader, the skill-first instruction raised passes to \SkCount{}. Recorded skill retrieval rose from \PlSkill{} to \SkSkill{} attempts. Relative to original DSH, wrong responses without a usable answer block fell from \GemNoTag{} to \SkNoTag{}. The improvement includes better formatting. The verdict alone cannot tell us how many calculations improved. On DeepSeek, DSH already called the skill first in all \DeepBaseSkillFirst{} measured baseline attempts. The direct reader may explain more of the savings there.
+
+\topic{Duplicate suppression}The Bloom variant replaced repeated rows in only \BlBlocked{} of 150 attempts. Mean tokens changed by \BloomTokens{} relative to the plain reader and passes fell from \PlCount{} to \BlCount{}. The scarcity of repeats gives little reason to expect large savings. It also makes it hard to explain the entire accuracy drop by the suppressed rows alone.
+
+\topic{Gemini stability}The skill-first change was \GainAGemini{} percentage points over DSH, with a paired 95\% interval of \CIAGemini{} points. It won every trial. Among attempts without execution or recording errors, the counts were \GemCount{}/\GemValid{} for DSH and \SkCount{}/\SkValid{} for skill-first. The surviving examples differ, so this is a diagnostic only.
+
+\topic{DeepSeek sensitivity}Four DSH attempts lacked proxy timestamps. Counting those failures gives \StartADeepSeek{} for DSH against \EndADeepSeek{} for skill-first, a difference of \GainADeepSeek{} points with interval \CIADeepSeek{}. Replacing the failed recordings with later saved outcomes gives \OriginalCount{}/150 (\OriginalPct{}) against the same \NewCount{}/150. The difference reverses direction, so we cannot claim a reliable DeepSeek accuracy gain.
+
+\topic{Efficiency}Gemini's recorded spend fell from USD~\ReaderBaseCost{} to USD~\ReaderNewCost{} with skill-first. In every trial on both models the reader with skill-first guidance used fewer tokens and less time on average than DSH. Gemini's changes were \TokenAGemini{} in tokens and \TimeAGemini{} in time. DeepSeek's changes were \TokenADeepSeek{} and \TimeADeepSeek{} using \DSHMeasured{} measured baseline attempts. They remained similar (\SavedTokens{} and \SavedTime{}) with the first three saved outcomes per case.
+\clearpage
+\kicker{RESULTS \hfill FILE DISCOVERY}
+\pdfbookmark[1]{8.2 Discovery trials}{disctrials}\subhead{8.2 \quad Discovery trials (hw105)}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule Model & Harness & Right & Accuracy (\%) & Errors & Trial passes & Tokens & Sec.\\\midrule
+\ScoresBGemini\midrule\ScoresBDeepSeek\bottomrule
+\end{tabular*}\end{center}
+{\small All 150 attempts in each row have metrics. Errors remain in the denominator.}
+
+\topic{Gemini}Schema V1 gained \WinsBGemini{} passes over DSH and won in all three trials. The paired gain was \GainBGemini{} points, with interval \CIBGemini{}. Excluding execution errors gives \RefCount{}/\RefValid{} for DSH and \SchemaCount{}/\SchemaValid{} for V1. The \hyperlink{schema}{V1 and V2 comparison} examines how execution errors affected token use.
+
+\topic{Tokens per correct reply}V1 used more tokens per attempt (\TokenBGemini{}) and took longer (\TimeBGemini{}). Tokens per correct answer fell from \RefPer{} to \SchemaPer{}, a \SavePerReply{} reduction. Filing retrieval and ratios accounted for \LayoutOneGain{} of V1's \WinsBGemini{} additional passes.
+
+\topic{Preview use}In the first trial Gemini passed \PreviewPass{} of \PreviewNum{} cases when it requested the V1 preview and \SkipPass{} of \SkipNum{} when it skipped it. The model chose when to call the tool, so the groups may differ in difficulty. With V2, DeepSeek requested detail in \LayoutDeepSeek{} cases and Gemini in \LayoutGemini{}.
+
+\topic{DeepSeek}Single-pass matched DSH in trial one, lost one answer in trial two and tied in trial three. The change was \GainBDeepSeek{} points with interval \CIBDeepSeek{}. Token use fell in trials one and three, but increased enough in trial two to give an overall change of \TokenBDeepSeek{}. The initial \FirstSaving{} saving did not hold up.
+
+\begin{center}
+\includegraphics[width=0.79\linewidth]{main_plot.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Accuracy over 30 attempts per task. Open circles mark original DSH. Green dots mark skill-first for the reader tasks, Schema V1 for Gemini discovery and single-pass for DeepSeek discovery. Concentric markers indicate ties.}
+\clearpage
+\hypertarget{reader}{}\kicker{RESULTS \hfill READER TASKS}
+\pdfbookmark[1]{8.3 Reader results by task}{breader}\subhead{8.3 \quad Reader results by task}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule &\multicolumn{3}{c}{Gemini}&\multicolumn{3}{c}{DeepSeek}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Task & Right & Tokens & Sec. & Right & Tokens & Sec.\\\midrule
+\TaskA\TaskB\TaskC\TaskD\TaskE\bottomrule
+\end{tabular*}\end{center}
+{\small Right shows baseline to modified counts out of 30. Tokens show the relative change in mean input plus output. Seconds show the change in mean elapsed time. Negative values mean a reduction. The DeepSeek baseline lacks measurements on lease 001, revenue 007 and 009, and tax 001.}
+
+\topic{Debt maturities}Gemini's largest time saving occurred here. Simply reading the instructions did not resolve every period choice. In Apple case 001 the agent retrieved the skill, listed each correct annual amount, then copied the full schedule total and omitted the answer tags. DeepSeek was already perfect on these cases, so the only observed gains were in time and tokens.
+
+\topic{Lease liabilities}The revision question in case 009 illustrates why returning a number in the required form matters. The plain reader described the decrease in prose. The skill-first response supplied the signed value inside the required block. Both responses identified the same change. The one-pass DeepSeek advantage disappears when we count the first three saved results instead of including the recording failure.
+
+\topic{Revenue consolidation}Gemini improved while spending less time on average. In the intersegment case, the key decision was whether the denominator included internal sales. Even with the correct denominator, appending a percent sign could fail the numeric-only contract. Two DeepSeek baseline attempts lacked a recorded verdict, so the three-pass gap includes two recording failures.
+
+\topic{Tax reconciliation}Gemini made its largest accuracy gain here. DeepSeek lost correct answers despite saving tokens. Across the reader tasks, all \DeepMiss{} DeepSeek skill-first misses contained the expected number with an extra percent sign. We counted them as failures because the numeric-only rule was fixed before the comparison.
+
+\topic{Diluted EPS}Gemini improved on questions that distinguish individual awards from total changes in shares. In the Meta example, both the plain and skill-first readers correctly isolated the increase in restricted stock units. This case shows why higher aggregate accuracy cannot establish a benefit for every question. DeepSeek retained its score while reducing time.
+\clearpage
+\hypertarget{discovery}{}\kicker{RESULTS \hfill DISCOVERY TASKS}
+\pdfbookmark[1]{8.4 Discovery results by task}{bdisc}\subhead{8.4 \quad Discovery results by task}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule &\multicolumn{3}{c}{Gemini / Schema V1}&\multicolumn{3}{c}{DeepSeek / Single-pass}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Task & Right & Tokens & Sec. & Right & Tokens & Sec.\\\midrule
+\TaskF\TaskG\TaskH\TaskI\TaskJ\bottomrule
+\end{tabular*}\end{center}
+{\small Right gives DSH to modified counts out of 30. Tokens and seconds show relative and absolute changes in the corresponding means, respectively.}
+
+\topic{Filing retrieval}Gemini's largest gain came on the task where filenames can immediately narrow the candidate reports. V2 reached \LayoutFacts{} passes. Neither preview changes the grading rule. In Task 0, DeepSeek with Codex and Pi reported the correct loss as \texttt{-1,750} in case 006. The verifier required \texttt{-1750}. DSH and single-pass both solved all 30 DeepSeek attempts. Single-pass added tokens and time here.
+
+\topic{Ratio evidence}Gemini doubled its passes with V1 at a cost of five extra seconds per request. V2 gained \LayoutRatio{} passes. In DeepSeek case 003 the single-pass agent returned a current ratio when the checker expected return on assets. Locating a statement does little to identify the intended metric if the agent misreads the question.
+
+\topic{Cash-flow audit}Gemini passed one attempt with each of DSH, V1 and V2. In one trace the agent asked where to find the statement. Another omitted the answer tags. A preview alone did little to help the agent reconcile several lines. DeepSeek single-pass recovered the one baseline loss on the foreign-exchange line in case 010.
+
+\topic{Restatement growth}Both preview variants produced a small gain on Gemini. A filename may identify a company without establishing whether an amendment was available by the cutoff. DeepSeek single-pass lost one attempt in case 002 by selecting the wrong later filing.
+
+\topic{Covenant screening}Gemini gained \CovGain{} passes with V1 and \CovSecond{} with V2. V1 came at the largest relative increase in tokens on this set. The agent must classify individual borrowers and combine the decisions. DeepSeek retained perfect accuracy and saved tokens here, although the saving did not generalize across the other discovery tasks.
+
+\clearpage
+\begingroup\setlength{\parskip}{3pt}\hypertarget{schema}{}\pdfbookmark[1]{8.5 Schema V1 versus V2}{bschema}\kicker{RESULTS \hfill GEMINI 2.5 FLASH-LITE}
+\subhead{8.5 \quad What did the smaller preview change?}
+Schema V2 used \GapTokens{} fewer tokens per attempt than V1 (\SaveSchema{}) and finished \LayoutTime{} seconds sooner on average. It also passed \GapPass{} fewer attempts, a change of \LayoutDelta{} percentage points. Both versions improved on DSH, but the smaller preview still used more tokens per attempt than DSH (\LayoutOverhead{}).
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Correct attempts}&\multicolumn{2}{c}{Errors}&\multicolumn{2}{c}{Mean total tokens}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Task & DSH & V1 & V2 & V1 & V2 & V1 & V2\\\midrule
+\LayoutF\LayoutG\LayoutH\LayoutI\LayoutJ\midrule\LayoutAll\bottomrule
+\end{tabular*}\end{center}
+{\small Each task has 30 attempts per harness. The last row totals correct attempts and execution errors and averages token use over all 150 attempts per harness.}
+
+\topic{What changed across tasks}The pass gap came from filing retrieval, ratios and covenants. Both versions tied on growth and cash flow. Cash flow was the only task where V2 used more tokens than V1. Neither version solved more than one attempt there.
+
+\topic{Sources of lower token use}V2 supplied likely header positions up front and asked for a concise answer. Average tool calls fell from \VoneTools{} to \VtwoTools{}, input from \VoneInput{} to \VtwoInput{} tokens and output from \VoneOutput{} to \VtwoOutput{}. Less inspection could also leave the agent without a useful sample row. The versions changed both instructions and file access, so we cannot isolate the effect of either change.
+
+\topic{Effect of execution errors}V2 had \GapErrors{} more execution errors. Empty responses rose from \VoneEmpty{} to \VtwoEmpty{}. To check whether short failed runs affected the mean, we paired attempts by case and chronological trial. In the \PairCount{} pairs where both versions finished without an execution error, mean tokens fell from \PairOneTokens{} to \PairTwoTokens{}, a smaller \SaveBoth{} reduction. V1 passed \PairOneRight{} of these pairs and V2 passed \PairTwoRight{}. This subset excludes failures and serves only as a diagnostic.
+
+\topic{Choosing a preview}V1 used \VonePer{} tokens per correct answer and V2 used \VtwoPer{}. We would choose V1 for this workload when the goal is more correct answers per token. V2 used fewer tokens than V1 for the same batch of requests.
+
+\topic{Limitations}We tested two models on 100 cases across ten financial tasks. Repeating the same questions measures variability but leaves generalization to unseen filings uncertain. Provider failures, caching and variant selection after preliminary trials may affect results. Strict formatting rules can reject numerically equivalent answers, so higher verifier scores may reflect better instruction following, more accurate calculations or both.
+
+\hypertarget{conclusion}{}\pdfbookmark[0]{9. Conclusion}{section9}\heading{9. Conclusion}
+On Gemini, skill-first gained 40 percentage points while using 37.9\% fewer tokens per attempt. Schema V1 gained 19.3 points and used \SavePerReply{} fewer tokens per correct reply, although each attempt cost more tokens. DeepSeek's reader used \RelativeADeepSeek{} fewer tokens, with an accuracy difference sensitive to recording failures. Single-pass lost one correct reply and used \RelativeBDeepSeek{} more tokens. Bloom suppression applied in only \BlBlocked{} of 150 attempts. For these cases, helping agents interpret instructions and locate evidence proved more useful than filtering repeated reads.\par\endgroup
+\clearpage
+\input{task0}
+\clearpage
+\hypertarget{appendix}{}\pdfbookmark[0]{Appendix B. Verifier development}{bapp}\kicker{APPENDIX \hfill DEVELOPMENT RECORD}
+% Begin embedded appendix.tex
+\heading{Appendix B. Verifier development and checks}
+\textbf{How we used ChatGPT.} Esparza created the five reader tasks in a conversation that included the course format, an existing financial task, filing inventories and sample rows. We asked for complete cases and tested the supplied code locally. Each case included its question, input file and grading code. The requests below are the relevant messages available from that conversation, with their original spelling. The surrounding explanations summarize the context.
+
+\subhead{Building the tasks}
+We started with Apple's debt schedule because the same filing contained a lease schedule for overlapping years. This gave us a concrete test of whether the agent selected the requested obligation.
+{\small
+
+\textbf{Initial debt case.} \emph{Ok sounds good give me step by step to the the first two or just apple one if you think started with one for now is good whataever you reccomend}
+
+}
+After checking the debt workflow, we supplied an inventory of lease, segment, tax and EPS tables. The remaining four tasks arrived together with case-specific verifiers and shared CSV parsing and grading functions.
+{\small
+\textbf{Remaining tasks.} \emph{Ok lets do that lets get the rest of these task ready for later and get gbaseline and ensure they are at least medimum hopefuly some hard, but whatever, then tomorrow or sat we will do bloom filter cause i think it will be intersting to see where it does or does not work then the one you think has a high chance of help ing all of them, and go from there. What is next}
+
+}
+\subhead{Reviewing the grading rules}
+We asked for a second check during task validation and then requested corrections. The wording reflects the preceding discussion and the terminal output shared during development.
+{\small
+\textbf{Verification follow-up.} \emph{Can you also give me something that has you doublce check 1b as well to be extra safe}
+
+\textbf{Revision request.} \emph{Fix and give me whatever i need to do that you think needs fixing or imporving and tell me how}
+}
+
+\textbf{Debt revision.} During development we allowed an optional leading plus sign on positive Apple amounts and required a four-digit year for the year fields. We reran the pilot after this change. Only the revised debt task contributed to the tables and comparisons.
+
+\textbf{Scalar answers.} The four scalar reader tasks parse parentheses as negatives and dashes as zero. They use decimal arithmetic and round to hundredths with ties away from zero. Equivalent decimal precision and properly grouped thousands separators pass. A percent sign fails the numeric-only rule even when the number is right. We applied that same rule to every harness.
+
+\textbf{Scope.} The verifiers check the final answer against the supplied layout. They cannot assess the reasoning in the explanation. The case prompts in \texttt{use-cases/} are the questions shown to agents. No model or separate grading prompt is used when a verifier runs.
+
+% End embedded appendix.tex
+\subhead{Extending the five retained tasks}
+Wu's retained request was \emph{yes let's do that, we should add 5 more cases for each task}. The new cases reuse the benchmark's verifier logic with case-specific selectors. Wu checked them with Python assertions. No separate verifier-writing prompt was retained. The excerpts document the available requests. The original conversation history is incomplete.
+
+\clearpage
+\hypertarget{reproduce}{}\pdfbookmark[0]{Appendix C. Screening and reproduction}{brep}\kicker{APPENDIX \hfill REPRODUCTION}
+\heading{Appendix C. Screening and run settings}
+The discovery screen used one observation per case. Budgeting increased tokens and reduced accuracy on both models. Fused gained \PilotGain{} answers on Gemini with a token change of \FusionCost{}. The first trial is included once in the repeated comparisons. We retained both schema versions for Gemini because they gained the most passes and single-pass for DeepSeek because it preserved the initial score with a small token saving.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule &\multicolumn{4}{c}{Gemini}&\multicolumn{4}{c}{DeepSeek}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Variant & Right & Err. & Tokens & Sec. & Right & Err. & Tokens & Sec.\\\midrule
+\ScreenE\ScreenM\ScreenK\ScreenL\ScreenI\ScreenJ\bottomrule
+\end{tabular*}\end{center}
+\subhead{Replay from the benchmark root}
+These Bash commands consolidate the sweeps and reproduce the comparison matrix with the team tasks, harnesses and model settings installed. Runs use live providers. The sweep reuses matching saved records, so keep original recording failures when reconstructing the historical tables.
+{\footnotesize
+\begin{verbatim}
+a=debt-maturity-schedule,lease-liability-reconciliation
+a+=,revenue-consolidation-review,tax-bridge-review,eps-dilution-review
+b=financial-filing-fact-retriever,financial-ratio-evidence-builder
+b+=,cash-flow-bridge-auditor,restatement-aware-growth-calculator
+b+=,financial-covenant-screener
+d=deepseek/deepseek-v4.1-flash-1017
+g=google/gemini-2.5-flash-lite
+ref=claude,codex,hermes,pi,dsh
+screen=dsh-budget,dsh-single-pass,dsh-fused,dsh-schema,dsh-schema-v2
+reader=finance-dsh-plain,finance-dsh-bloom,finance-dsh-skill
+sweep_team() {
+  ./run.sh sweep "tasks=[$1]" "harnesses=[$2]" "models=[$3]" \
+    "repeats=$4" "max_parallel=$5"
+}
+sweep_team "$a,$b" "$ref" "$d,$g" 1 1
+sweep_team "$b" "$screen" "$d,$g" 1 1
+sweep_team "$a" "dsh,$reader" "$g" 3 1
+sweep_team "$a" "dsh,finance-dsh-skill" "$d" 3 1
+sweep_team "$b" "dsh,dsh-schema,dsh-schema-v2" "$g" 3 3
+sweep_team "$b" "dsh,dsh-single-pass" "$d" 3 3
+uv run --with matplotlib reports/ce52/make_numbers.py
+cd reports/ce52 && latexmk -pdf report.tex
+\end{verbatim}}
+{\small The generator filters archived outputs by benchmark version 0.6.2, task hash and harness version, then orders attempts by timestamp. The final two commands rebuild the report without model calls.}
+\end{document}
