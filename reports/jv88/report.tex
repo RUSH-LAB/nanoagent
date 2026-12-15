@@ -1,0 +1,112 @@
+% COMP 580. Review copy based on announcement/report-template/report.tex.
+% Replace the single prompt-link placeholder in sections1-7.tex after publishing the index.
+% Build this file from its own directory with latexmk -pdf report.tex.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=22pt,headsep=13pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,graphicx,tabularx,array}
+\usepackage{microtype,fancyhdr,titlesec,enumitem,xcolor,caption,needspace}
+\usepackage[colorlinks=true,bookmarksopen=true,bookmarksnumbered=false]{hyperref}
+\usepackage{bookmark,upquote}
+\usepackage{etoolbox}
+\AtBeginEnvironment{verbatim}{\setlength{\topsep}{0pt}\setlength{\parskip}{0pt}}
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{slate}{HTML}{456078}
+\definecolor{pale}{HTML}{F0F6F6}
+\hypersetup{pdftitle={Combining Workspace Inspections in Pi},pdfauthor={James Vescovo (jv88)},pdfsubject={COMP 580 final project},urlcolor=teal,linkcolor=teal}
+\input{numbers.tex}
+\input{failure_numbers.tex}
+\input{mechanism_numbers.tex}
+\input{assembly_numbers.tex}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{slate}COMP 580\enspace /\enspace Final project}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Combining Workspace Inspections in Pi}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}James Vescovo\enspace /\enspace jv88}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.34pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!45}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16}{19}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{teal}\fontsize{13}{15}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 1pt}{3pt}
+\captionsetup{font=small,labelfont={sf,bf,color=teal},labelsep=period,justification=raggedright,singlelinecheck=false,hypcap=false,skip=5pt}
+\captionsetup[table]{position=top}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{topsep=2pt,parsep=1pt,itemsep=1pt,leftmargin=1.8em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\topic}[1]{\par\needspace{3\baselineskip}{\sffamily\bfseries\color{ink}#1}\par\nopagebreak}
+\newenvironment{inlinetable}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{0pt}\small\captionof{table}{#1}\centering}{\end{minipage}\par\smallskip}
+\newcommand{\tnote}[1]{\par\vspace{4pt}{\footnotesize\raggedright #1\par}}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+% Preserve task0.tex exactly as generated. Each of the five task blocks begins
+% with a bigskip and a bold task slug. Replace those slugs with numbered
+% headings and put the observations immediately after the original reasons.
+\ExplSyntaxOn
+\seq_new:N \g_report_tasks_seq
+\tl_new:N \l_report_task_tl
+\NewDocumentCommand{\LoadTasks}{}{
+  \file_get:nnN {task0.tex} {} \l_report_task_tl
+  \seq_gset_split:NnV \g_report_tasks_seq {\bigskip} \l_report_task_tl
+  \int_compare:nNnF {\seq_count:N \g_report_tasks_seq}={6}
+    {\PackageError{report}{Expected~five~generated~task~blocks}{Check~task0.tex.}}
+  \seq_gpop_left:NN \g_report_tasks_seq \l_report_task_tl
+}
+\NewDocumentCommand{\TaskTable}{mm}{
+  \group_begin:
+  \setlength{\parskip}{0pt}
+  \renewcommand{\arraystretch}{1.05}
+  \renewcommand{\footnotesize}{\fontsize{8.2}{9.25}\selectfont}
+  \tl_set:Ne \l_report_task_tl {\seq_item:Nn \g_report_tasks_seq {#1}}
+  \exp_args:Ne \str_if_in:nnF {\tl_to_str:N \l_report_task_tl} {#2.}
+    {\PackageError{report}{Task~order~changed:~#2}{Check~task0.tex.}}
+  \exp_after:wN \report_task:nw \l_report_task_tl \q_stop
+  \par
+  \group_end:
+}
+\cs_new_protected:Npn \report_task:nw #1 \medskip #2 \q_stop
+  {\noindent\begin{minipage}{\linewidth}#2}
+\ExplSyntaxOff
+\title{Combining Workspace Inspections in Pi}
+\author{James Vescovo \enspace /\enspace NetID jv88}
+\date{}
+\makeatletter
+\renewcommand{\maketitle}{%
+{\color{teal}\sffamily\bfseries\small COMP 580\quad /\quad FINAL PROJECT\par}
+{\fontsize{22}{25}\selectfont\sffamily\bfseries\color{ink}\@title\par}
+{\sffamily\color{slate}\@author\par}
+\vspace{-5pt}\noindent{\color{teal}\rule{\linewidth}{1pt}}\par}
+\makeatother
+\begin{document}
+\LoadTasks
+% The course template numbers unnumbered headings by hand. Give each
+% heading an outline entry without adding a printed contents page.
+\newcounter{reportheading}
+\let\reportsection\section
+\let\reportsubsection\subsection
+\RenewDocumentCommand{\section}{s m}{%
+  \stepcounter{reportheading}\pdfbookmark[0]{#2}{report.\arabic{reportheading}}%
+  \reportsection*{#2}}
+\RenewDocumentCommand{\subsection}{s m}{%
+  \stepcounter{reportheading}\pdfbookmark[1]{#2}{report.\arabic{reportheading}}%
+  \reportsubsection*{#2}}
+\thispagestyle{plain}
+\begingroup
+\small\setlength{\parskip}{2pt}
+\maketitle
+\input{section0.tex}
+\clearpage
+\input{sections1-7.tex}
+\clearpage
+\input{section8.tex}
+\input{section9.tex}
+\end{document}

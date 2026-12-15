@@ -1,0 +1,226 @@
+\section*{1. Task Selection}
+
+The five tasks I analyzed represent common data processing and software development problems. In SQL Query Repair, the agent corrects a faulty query so it returns the requested results. Invoice Reconciliation compares invoices with payment records to find the remaining balance on each invoice. JSON Schema Migration requires the agent to transform old records to match a specified JSON schema. Dependency Ordering determines a valid execution order for workflow jobs or identifies a circular dependency. Log Failure Detection uses execution logs to determine each job’s status and identify which jobs need attention.
+
+I selected these tasks because they all require the agent to locate and inspect workspace files, but the work that follows varies. In Invoice Reconciliation and JSON Schema Migration, the agent can begin processing data after reading small text files. Other tasks may require additional inspection, such as examining database rows, applying a patch to a workflow, or searching through a large log. This variation allows me to evaluate whether combining workspace inspections can reduce model calls and input-token consumption while maintaining task correctness across different computational problems.
+
+\begin{inlinetable}{Task difficulty in the Codex pilots.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrl@{}}\toprule
+\textbf{Task} & \textbf{Final hash} & \textbf{Correct} & \textbf{Tool calls} & \textbf{Mean per case} & \textbf{Difficulty} \\
+\midrule
+SQL Query Repair & \code{\PilotSqlQueryRepairHash{}} & \SqlQueryRepairCodexDeepseekVFourOneFlashOneZeroOneSevenRight{}/\SqlQueryRepairCodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \PilotSqlQueryRepairTools{} & \PilotSqlQueryRepairMean{} & \PilotSqlQueryRepairLevel{} \\
+Invoice Reconciliation & \code{\PilotInvoiceReconciliationHash{}} & \InvoiceReconciliationCodexDeepseekVFourOneFlashOneZeroOneSevenRight{}/\InvoiceReconciliationCodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \PilotInvoiceReconciliationTools{} & \PilotInvoiceReconciliationMean{} & \PilotInvoiceReconciliationLevel{} \\
+JSON Schema Migration & \code{\PilotJsonSchemaMigrationHash{}} & \JsonSchemaMigrationCodexDeepseekVFourOneFlashOneZeroOneSevenRight{}/\JsonSchemaMigrationCodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \PilotJsonSchemaMigrationTools{} & \PilotJsonSchemaMigrationMean{} & \PilotJsonSchemaMigrationLevel{} \\
+Dependency Ordering & \code{\PilotDependencyOrderingHash{}} & \DependencyOrderingCodexDeepseekVFourOneFlashOneZeroOneSevenRight{}/\DependencyOrderingCodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \PilotDependencyOrderingTools{} & \PilotDependencyOrderingMean{} & \PilotDependencyOrderingLevel{} \\
+Log Failure Detection & \code{\PilotLogFailureDetectionHash{}} & \LogFailureDetectionCodexDeepseekVFourOneFlashOneZeroOneSevenRight{}/\LogFailureDetectionCodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \PilotLogFailureDetectionTools{} & \PilotLogFailureDetectionMean{} & \PilotLogFailureDetectionLevel{} \\
+\bottomrule\end{tabular*}
+\tnote{I used Codex 0.167.0 with DeepSeek V4.1 Flash and counted tool calls across the ten cases for each task. A mean above two and at most four is medium. A mean above four is hard. All five tasks met the course requirement.}
+\end{inlinetable}
+
+\section*{2. Task Validation}
+
+I kept the original prompts and starting files for cases 001–005 and added five cases (006–010) to each task. With Claude Code’s help, I revised and tested the shared Python solver for each task. For SQL Query Repair, I also changed the individual verifier scripts for cases 001–005. The other four tasks kept their original case scripts for 001–005.
+
+Each case script identifies the starting files and any conditions from the request, such as a target job or a cutoff time. The solver uses the original files to determine which answers are valid, so edits to the agent’s working copies cannot change the expected result. The verifier checks the final reply or output file without calling an LLM.
+
+\clearpage
+
+\subsection*{2.1 How each verifier works}
+\begingroup\setlength{\parskip}{9pt}
+
+\topic{SQL Query Repair} The original verifier tested queries on generated databases and rejected valid queries beginning with \code{WITH}. I added the supplied databases to the tests and allowed \code{WITH} clauses. The verifier runs one read-only query on a fresh copy of each database and compares the results with rows calculated independently in Python. It checks column names and order. Rows can appear in any order, but each must appear the correct number of times.
+
+\topic{Invoice Reconciliation} I extended the original balance calculation to handle overlapping payment exports and corrections. The verifier subtracts signed payments from each invoice in whole cents. It counts payments without references separately and counts each reference once across overlapping exports. A correction replaces the earlier payment with that reference. The answer must list every invoice and balance in the original order, including zero balances and credits.
+
+\topic{JSON Schema Migration} I extended the original converter for flat records to handle mixed schema versions, linked files, successive edits and nested records. The verifier builds the expected user list and compares it with \code{users\_v2.json}. It checks record order, field names, values and data types. Fields within a record can appear in any order. I added a check for duplicate keys because the original parser silently kept the last value.
+
+\topic{Dependency Ordering} I kept the graph checker and extended the parser to handle requests for one job’s prerequisites, jobs inside reusable workflows and changes from a patch. The verifier accepts any order that lists each required job exactly once after all its prerequisites. If jobs remain and none can run, the answer must report a cycle.
+
+\topic{Log Failure Detection} A scheduler restart can reset sequence numbers. I changed the verifier to allow repeated numbers and use them only to break timestamp ties. It finds each job’s latest relevant event, accounting for overlapping logs, clock errors, cutoffs and schedules. It checks job statuses in the requested order, counts starts when asked and verifies that the attention list contains exactly the failed, running and missing jobs.
+
+\endgroup\clearpage\subsection*{2.2 How I tested the verifiers}
+
+I reproduced defects, tested the fixes and checked that the original answers still passed. I compared the solvers with independent calculations and tested valid alternatives, wrong answers, missing data and malformed submissions. I also changed inputs in temporary copies to confirm that the expected answers changed with them.
+
+\begin{inlinetable}{Selected offline checks.}
+\begin{tabularx}{\linewidth}{@{}P{.16\linewidth}P{.345\linewidth}Y@{}}\toprule
+\textbf{Case} & \textbf{Test} & \textbf{Result} \\
+\midrule
+SQL 009 & Run the original query on dates stored with and without times. & It worked on the older database but missed September 30 visits on the newer one. The verifier caught the error. \\
+\addlinespace[2.5pt] Invoice 008 & Count a payment twice across exports or merge distinct payments with different references. & The verifier rejected both sets of balances. It also rejected all 36 one-cent changes. \\
+\addlinespace[2.5pt] JSON 008 & Treat an omitted field as cleared or ignore an explicit \code{null}. & The verifier caught an incorrect display name in the first test and an incorrect postal code in the second. \\
+\addlinespace[2.5pt] Dependency 007 & Compare the ordering function with an independent check of all 362,880 possible orders of nine prerequisites. & Both accepted the same 288 orders and rejected the rest. \\
+\addlinespace[2.5pt] Log 009 & Stop at midnight and report \code{close-day-ledger} as running. & The verifier rejected that status because the job succeeded after midnight. \\
+\bottomrule\end{tabularx}
+\end{inlinetable}
+
+The course checker passed cases 001–005 for all five tasks. It expects exactly five cases, so I tested cases 006–010 separately using isolated copies of the benchmark. A script changed the expected case numbers in memory while preserving the original checking logic.
+
+After completing the experiments, I reran the JSON Schema Migration validation suite because I had shortened the prompts for cases 006–010 after the original validation. Of the \JsonChecks{} automated checks, \JsonPassedOriginal{} passed. The \NumberWord{\the\numexpr\JsonChecks-\JsonPassedOriginal\relax} remaining checks compared the updated prompts against their earlier wording. I replaced the reference wording with the final prompts recovered from the saved Codex pilot records and reran the same validation script. All \JsonChecks{} checks passed, covering \JsonJudged{} evaluated answers. The verifier, starting files, skill and expected answers remained unchanged throughout this process.
+
+\subsection*{2.3 Limits}
+
+Testing a finite set of databases cannot prove that two SQL queries agree on every possible input. The log verifier supports only schedules with one numeric hour and minute per entry.
+
+The SQL and Invoice verifiers can mistake an earlier \code{<answer>} tag for the start of the final answer. On SQL 007, Qwen running under Codex opened the tag twice. The verifier included part of the explanation in the query and rejected it. The query alone passed a separate check. I found no eligible Invoice run affected by this issue. I kept all official verdicts.
+
+\clearpage\subsection*{2.4 Verifier workflow and development prompts}
+
+\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/verifier-workflow.pdf}
+\captionof{figure}{I used Claude Code to help develop and test the verifiers. Each verifier scores the agent’s work without calling an LLM.}
+\end{minipage}
+
+The GitHub index groups my recovered prompts by task and identifies gaps in the record.
+
+{\raggedright \textbf{Verifier prompts on GitHub}\quad \url{https://github.com/JamesVescovo24/nanoagent/blob/b00a57613780f10dd6a366fa5326fc8c5156190d/reports/jv88/verifier-prompts/README.md}\par}
+
+\section*{3. Your Idea and Hypothesis}
+
+\textbf{Can a harness reduce model calls and input-token consumption by combining initial workspace inspection into a single operation while maintaining task correctness? Does a dedicated inspection tool provide additional benefits over prompt-based instructions alone?} I reviewed archived Pi runs and preliminary Codex trials and found that agents frequently spent several model calls locating and reading input files before beginning computation. With each call, Pi resends the conversation history, tool definitions, and system instructions. Claude Code suggested a workspace briefing tool. I compared the same instruction with and without the briefing tool to measure what the tool added, where it saved calls, and whether those savings held across tasks and repeated trials.
+
+\emph{I hypothesize that providing an agent with a tool that combines workspace inspection and input retrieval will reduce the average number of model calls and total input-token consumption while maintaining task correctness. I expect the greatest improvements on tasks that require multiple preliminary file inspections before computation can begin.} To test this, I compared three configurations of Pi using the same model and use cases. The first uses unmodified Pi, the second adds a system instruction to encourage combined inspection, and the third adds the same instruction and a tool that retrieves file listings, small text files, and database schemas in a single operation. Combining these inspections should reduce how often Pi resends the same information. The extra text describing the tool and any repeated file reads could offset these savings. Prompt caching may also limit how much money is saved by reducing input-token consumption.
+
+\clearpage
+
+\section*{4. Dataset Design and Variation}
+
+The dataset consists of \AllCases{} use cases distributed evenly across five tasks. Each task contains five original use cases provided by the benchmark and five additional use cases that I designed to introduce different computational challenges and boundary conditions. The \AllCases{} use cases contain \DataFiles{} starting files. I grouped the cases by whether they contained one file or several to test my prediction that cases requiring multiple preliminary inspections would benefit more.
+
+\begin{inlinetable}{Dataset characteristics across the five benchmark tasks.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}\toprule
+\textbf{Task} & \textbf{Files} & \textbf{Single-file cases} & \textbf{Multi-file cases} & \textbf{Input size (bytes)} \\
+\midrule
+SQL Query Repair & \DataSqlQueryRepairFiles{} & \DataSqlQueryRepairSingle{} & \DataSqlQueryRepairMultiple{} & \DataSqlQueryRepairMin{}--\DataSqlQueryRepairMax{} \\
+Invoice Reconciliation & \DataInvoiceReconciliationFiles{} & \DataInvoiceReconciliationSingle{} & \DataInvoiceReconciliationMultiple{} & \DataInvoiceReconciliationMin{}--\DataInvoiceReconciliationMax{} \\
+JSON Schema Migration & \DataJsonSchemaMigrationFiles{} & \DataJsonSchemaMigrationSingle{} & \DataJsonSchemaMigrationMultiple{} & \DataJsonSchemaMigrationMin{}--\DataJsonSchemaMigrationMax{} \\
+Dependency Ordering & \DataDependencyOrderingFiles{} & \DataDependencyOrderingSingle{} & \DataDependencyOrderingMultiple{} & \DataDependencyOrderingMin{}--\DataDependencyOrderingMax{} \\
+Log Failure Detection & \DataLogFailureDetectionFiles{} & \DataLogFailureDetectionSingle{} & \DataLogFailureDetectionMultiple{} & \DataLogFailureDetectionMin{}--\DataLogFailureDetectionMax{} \\
+\textbf{Total} & \DataFiles{} & \OneFileCases{} & \SeveralFilesCases{} & \DataMin{}--\DataMax{} \\
+\bottomrule\end{tabular*}
+\tnote{Input size represents the combined size of the starting files for an individual use case.}
+\end{inlinetable}
+
+The tasks vary in how the agent retrieves and processes information. Invoice Reconciliation requires comparing records across several small files. In SQL Query Repair, the agent can inspect database schemas, execute queries, and examine individual records. JSON Schema Migration introduces variation in data formats and relationships between records. Dependency Ordering requires interpreting relationships within and across workflow files, while Log Failure Detection requires identifying relevant events in potentially large and noisy logs. These differences let me test when a single inspection provides enough information to begin computation and when additional retrieval is necessary.
+
+To ensure a fair comparison, I evaluated all three harness configurations using identical user prompts, starting files, expected answers, and verifiers. I designed the additional use cases around realistic requirements and avoided introducing unnecessary files or repeated inspections that would artificially favor the briefing tool. Several cases contain irrelevant information that the agent must distinguish from the data needed to complete the task. The verifiers independently derive expected results from the starting files and accept alternative valid solutions where appropriate. I also reviewed recorded tool outputs for evidence that agents saw benchmark answers or verifier code. I found no such exposure, although the recorded outputs cannot establish everything the agents could have accessed.
+
+I evaluated each configuration three times per use case to measure variation between executions. Pairing the configurations on the same \AllCases{} cases reduces the influence of differences in task difficulty. Because the three trials of a case share the same inputs, I used the \AllCases{} distinct cases as the units of statistical resampling.
+
+File count is only an approximation of inspection complexity. An agent can retrieve several files through a single command, while a large individual file may require multiple inspections. SQL Query Repair and Invoice Reconciliation account for \the\numexpr\DataSqlQueryRepairMultiple+\DataInvoiceReconciliationMultiple\relax{} of the \SeveralFilesCases{} multiple-file cases, making it difficult to separate the effect of file count from the type of task. The dataset supports a controlled comparison across these five tasks. Larger workspaces and other types of tasks may produce different results.
+
+\clearpage
+
+\section*{5. Baseline and Fair Comparisons}
+
+I used the unmodified Pi harness (version 1.8.0) provided by the course benchmark as my baseline. Pi provides the tools needed to locate, read, and process workspace files, making it suitable for evaluating whether combining initial workspace inspections improves efficiency. The \href{https://github.com/RUSH-LAB/nanoagent/tree/ddce1dbcbdfa271242b5c5665d86098f406f3bd0/benchmark/pi-runner}{original Pi runner} and \href{https://github.com/RUSH-LAB/nanoagent/blob/ddce1dbcbdfa271242b5c5665d86098f406f3bd0/benchmark/config.yaml}{benchmark configuration} are available in the course repository at the commit used for this comparison.
+
+\begin{inlinetable}{Baseline and experimental harness configurations.}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}\toprule
+\textbf{Configuration} & \textbf{Version} & \textbf{Modification} \\
+\midrule
+\code{pi} & \code{1.8.0} & None \\
+\code{pi-prompt} & \code{1.8.0+442e4a92} & One additional system instruction \\
+\code{pi-briefing} & \code{1.8.0+015b623f} & The same instruction and the workspace briefing tool \\
+\bottomrule\end{tabularx}
+\end{inlinetable}
+
+Comparing \code{pi-prompt} with \code{pi} measures the effect of the instruction alone. Comparing \code{pi-briefing} with \code{pi-prompt} measures the additional effect of offering the tool under the same instruction. Comparing \code{pi-briefing} with \code{pi} measures the combined effect of both changes.
+
+Across all \ComparisonPiRuns{} baseline runs, Pi completed every use case correctly, averaging \ComparisonPiCalls{} model calls, \ComparisonPiInput{} input tokens, \ComparisonPiCost{} in execution costs, and \ComparisonPiSeconds{} seconds per run. Median input-token consumption was \ComparisonPiInputMedian{} tokens. These measurements serve as the reference for evaluating both modified configurations in Section 8.
+
+I evaluated all three configurations using DeepSeek V4.1 Flash (\code{deepseek/deepseek-v4.1-flash-1017}) through Nebius, with provider fallback disabled. I maintained the same reasoning effort (medium), maximum output-token limit (943,718), execution timeout (900 seconds), benchmark version (0.6.2), and sandbox environment. All configurations used identical task versions, user prompts, starting files, skills, expected answers, and verifiers. Although I evaluated Qwen3-Coder-Next during Task 0, I limited the experimental comparison to DeepSeek to keep the underlying model fixed.
+
+I evaluated each configuration three times across all \AllCases{} use cases, producing \ComparisonRuns{} experimental results. The \SharedRuns{} existing Pi runs from Task 0 served as the first baseline trial, followed by \the\numexpr\ComparisonPiRuns-\SharedRuns\relax{} additional runs. Each modified configuration contributed \NumberWord{\SmokeCases} initial smoke-test runs and \the\numexpr\ComparisonPiBriefingRuns-\SmokeCases\relax{} additional runs. Every eligible run was counted exactly once within the comparison.
+
+I executed the runs one at a time and varied the order of the configurations across trials to reduce the influence of execution order.
+
+\begin{inlinetable}{Order of the three configurations in each trial.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}\toprule
+\textbf{Trial} & \textbf{First} & \textbf{Second} & \textbf{Third} \\
+\midrule
+1 & \code{pi} (previously completed) & \code{pi-prompt} & \code{pi-briefing} \\
+2 & \code{pi-briefing} & \code{pi} & \code{pi-prompt} \\
+3 & \code{pi} & \code{pi-prompt} & \code{pi-briefing} \\
+\bottomrule\end{tabular*}
+\end{inlinetable}
+
+Pi’s first trial took place about \NumberWord{\TrialOneLeadHours} hours before the first runs of the modified configurations on the same day. Provider response times, caching behavior, and execution order can influence performance. I included all three trials in the primary analysis and used trials 2 and 3 alone for a planned sensitivity analysis. This allowed me to assess whether the observed differences held under more closely matched timing conditions.
+
+\clearpage
+
+\begingroup
+\fontsize{9.45}{11.1}\selectfont
+\renewcommand{\code}[1]{{\fontsize{9.1}{10.8}\selectfont\ttfamily #1}}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\parskip}{2.65pt}
+\section*{6. Harness Modifications}
+
+I extended the Pi harness by creating two configurations, \code{pi-prompt} and \code{pi-briefing}. Both configurations use the original Pi 1.8.0 implementation and retain its existing tools, execution loop, and context management. I implemented the modifications through the benchmark’s built-in support for additional system instructions and tools.
+
+\subsection*{6.1 System-Prompt Modification}
+
+For \code{pi-prompt}, I created a configuration file at \code{harnesses/pi-prompt/harness.yaml} that adds the following sentence to Pi’s system prompt.
+
+\begingroup\setlength{\fboxsep}{6pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\small\color{ink}Where possible, combine independent preliminary inspections of the workspace, such as listing its files and reading the small ones, in your first response instead of spreading them over several responses.}}\par\endgroup
+
+This instruction encourages the agent to combine preliminary inspections using its existing tools. The agent retains control over which tools it uses and when it accesses each file. I included the same instruction in \code{pi-briefing} to isolate the additional effect of providing a dedicated inspection tool.
+
+\subsection*{6.2 Workspace Briefing Tool}
+
+For \code{pi-briefing}, I developed a read-only Python tool using the Model Context Protocol (MCP). The configuration file at \code{harnesses/pi-briefing/harness.yaml} registers an MCP server implemented in \code{briefing\_server.py} in the same directory. When the harness starts, the benchmark makes the tool available to the agent under the name \code{mcp\_\_workspace\_\_briefing}.
+
+The tool requires no arguments and performs the following operations in a single call.
+
+\begin{enumerate}[noitemsep,topsep=2pt]
+\item Lists workspace files in alphabetical order by path and gives each file’s size.
+\item Returns the complete contents of supported UTF-8 text files that fit within the response limit.
+\item Opens SQLite databases in read-only mode and retrieves their schemas without retrieving database rows.
+\item Marks files whose contents it omits and gives the reason for each omission.
+\end{enumerate}
+
+I limited the complete tool response to 8,192 bytes, including file names and headings, to prevent excessive input-token consumption. When the contents of all files cannot fit, the tool prioritizes smaller files and returns their complete contents. If even the file listing exceeds the limit, the tool returns a partial listing and indicates how many files it left out. It does not follow symbolic links.
+
+I selected the 8,192-byte limit after examining the benchmark workspaces. In larger workspaces, the tool may omit more files, requiring the agent to read them separately. The agent decides whether to invoke the briefing tool and can use its existing tools to retrieve additional information. The briefing excludes the task’s skill instructions, which the agent must access separately. This preserves Pi’s existing skill-loading behavior and keeps the modification focused on workspace inspection.
+
+The tool introduces additional overhead because its definition is included in each model request. In the \NumberWord{\SmokeCases} preliminary test cases, the system instruction added \SmokeInstructionMin{}--\SmokeInstructionMax{} input tokens to the first model request, and the tool definition added another \SmokeToolMin{}--\SmokeToolMax{} tokens. The tool could also expose sensitive information stored in small text files if used outside a controlled benchmark environment.
+
+\subsection*{6.3 Implementation and Testing}
+
+Before testing the modified configurations with a live model, I performed 47 offline checks covering file discovery, response limits, database access, unsupported files, and read-only behavior. All checks passed. I also completed 105 scripted runs using a simulated model to verify that the configurations worked with the benchmark. Comparisons against Pi’s original requests confirmed that the only changes to the first model request were the additional system instruction and, for \code{pi-briefing}, the briefing tool.
+
+I then performed \NumberWord{\SmokeRuns} preliminary runs using DeepSeek, testing both modified configurations on SQL Query Repair case 009 and Log Failure Detection case 010. These cases demonstrated two limitations of the briefing tool. In SQL Query Repair, the agent retrieved the database schemas through the briefing but still needed to inspect database rows. In Log Failure Detection, the \SmokeLogFailureDetectionZeroOneZeroLargest-byte log exceeded the response limit, so the agent retrieved it separately using its existing tools.
+
+All \NumberWord{\SmokeRuns} preliminary runs produced correct answers and were included in the first experimental trial. Neither configuration required further modifications.
+
+\clearpage
+
+\endgroup\section*{7. Evaluation Metrics}
+
+I selected three primary metrics to assess efficiency and task correctness. I adopted the hypothesis before Pi’s Task 0 runs and finalized the evaluation criteria after reviewing that baseline, before testing either modified harness with a live model.
+
+\begin{inlinetable}{Primary evaluation metrics and decision criteria.}
+\begin{tabularx}{\linewidth}{@{}P{.155\linewidth}P{.41\linewidth}Y@{}}\toprule
+\textbf{Metric} & \textbf{Purpose} & \textbf{Criterion for \code{pi-briefing} versus \code{pi}} \\
+\midrule
+Model calls & Requests per run show whether combining inspections saves calls across the entire task. & The 95\% confidence interval for the mean paired difference is entirely below zero. \\
+Total input tokens & Summing input across requests, including cached tokens, captures both avoided repetition and added tool text. & The same rule applies to the mean paired difference in input tokens. \\
+Task correctness & The proportion of runs passing the official verifiers shows whether efficiency gains reduce task success. Errors count as failures. & The observed success rate must equal or exceed Pi’s. \\
+\bottomrule\end{tabularx}
+\end{inlinetable}
+
+I counted any decrease in correctness as a loss and separately evaluated a practical tolerance of at most three fewer successful runs out of \ComparisonPiRuns.
+
+\subsection*{7.1 Statistical Analysis and Stability}
+
+I averaged the three trials for each case and configuration, giving all \AllCases{} cases equal weight. For the primary comparison, I calculated \code{pi-briefing} minus \code{pi}, so negative differences indicate fewer calls or input tokens. I resampled whole paired cases \Resamples{} times (seed 580) to calculate unadjusted 95\% bootstrap intervals for differences and percentage changes. Intervals containing zero were inconclusive. Those entirely above zero contradicted the predicted reduction.
+
+For the file-count prediction, I measured savings per run as \code{pi} minus \code{pi-briefing}. I resampled the \SeveralFilesCases{} multiple-file cases and \OneFileCases{} single-file cases separately. Support required positive savings and a 95\% interval entirely above zero for the difference in mean savings (multiple-file minus single-file).
+
+I compared trial averages and measured variation within and between cases. I repeated the analysis using trials 2 and 3 alone and, separately, excluding SQL cases 001 and 003 because of their unusually large baseline inputs. The primary analysis retained all eligible runs, including those where the tool went unused.
+
+\subsection*{7.2 Supporting Metrics}
+
+I reported median input alongside the mean to show the influence of long runs. I tracked cost, latency, cached and uncached input, output tokens, and tool calls to identify trade-offs.
+
+I also tracked skill access, briefing use, omissions, rereads, and answer-format compliance. I counted consecutive opening calls devoted entirely to inspection. Because the automatic rules could misclassify complex scripts, I added an exploratory measure after the smoke tests to record when file contents and schemas first became visible. I labeled checks developed after reviewing the results as \emph{post hoc}.

@@ -1,0 +1,123 @@
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{The three configurations, per run.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & pi & pi-prompt & pi-briefing \\\midrule
+Runs right & 150/150 & 150/150 & 150/150 \\
+Model calls, mean & 4.81 & 4.27 & 3.43 \\
+Model calls, median & 4.00 & 4.00 & 3.00 \\
+Input tokens, mean & 30,824 & 19,644 & 16,868 \\
+Input tokens, median & 12,922.5 & 12,484.5 & 10,025.5 \\
+Cached input tokens, mean & 24,179 & 13,698 & 10,930 \\
+Uncached input tokens, mean & 6,645 & 5,946 & 5,937 \\
+Output tokens, mean & 1,950 & 1,706 & 1,574 \\
+Cost, mean & \$0.00448 & \$0.00391 & \$0.00374 \\
+Latency (s), mean & 11.75 & 9.21 & 8.44 \\
+Tool calls, mean & 5.10 & 4.72 & 3.53 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Effect sizes, per run.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrc@{}}\toprule
+ & Mean difference & Change & Median difference & Cases fewer/same/more \\\midrule
+\addlinespace\multicolumn{5}{@{}l}{\textit{Model calls}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.38 & \ensuremath{-}28.7\% & \ensuremath{-}1.00 & 49 / 1 / 0 \\
+pi-prompt $-$ pi & \ensuremath{-}0.55 & \ensuremath{-}11.4\% & \ensuremath{-}0.33 & 32 / 10 / 8 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.83 & \ensuremath{-}19.5\% & \ensuremath{-}1.00 & 42 / 5 / 3 \\
+\addlinespace\multicolumn{5}{@{}l}{\textit{Input tokens}}\\
+pi-briefing $-$ pi & \ensuremath{-}13,957 & \ensuremath{-}45.3\% & \ensuremath{-}3,242.2 & 44 / 0 / 6 \\
+pi-prompt $-$ pi & \ensuremath{-}11,180 & \ensuremath{-}36.3\% & \ensuremath{-}762.7 & 36 / 0 / 14 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}2,776 & \ensuremath{-}14.1\% & \ensuremath{-}2,646.8 & 39 / 0 / 11 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{95\% intervals, per run.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccl@{}}\toprule
+ & Of the mean difference & Of the change & Reading \\\midrule
+\addlinespace\multicolumn{4}{@{}l}{\textit{Model calls}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.79 to \ensuremath{-}1.07 & \ensuremath{-}33.2\% to \ensuremath{-}24.5\% & less \\
+pi-prompt $-$ pi & \ensuremath{-}1.03 to \ensuremath{-}0.23 & \ensuremath{-}18.8\% to \ensuremath{-}5.2\% & less \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}1.11 to \ensuremath{-}0.56 & \ensuremath{-}25.2\% to \ensuremath{-}13.0\% & less \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Input tokens}}\\
+pi-briefing $-$ pi & \ensuremath{-}30,886 to \ensuremath{-}2,830 & \ensuremath{-}64.0\% to \ensuremath{-}19.4\% & less \\
+pi-prompt $-$ pi & \ensuremath{-}30,250 to \ensuremath{-}856 & \ensuremath{-}62.3\% to \ensuremath{-}6.0\% & less \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}16,690 to \ensuremath{+}10,066 & \ensuremath{-}55.8\% to \ensuremath{+}60.3\% & inconclusive \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Correctness.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccl@{}}\toprule
+Contrast & Right & Against & Decrease & Cases that lost a right run \\\midrule
+pi-briefing $-$ pi & 150/150 & 150/150 & no & none \\
+pi-prompt $-$ pi & 150/150 & 150/150 & no & none \\
+pi-briefing $-$ pi-prompt & 150/150 & 150/150 & no & none \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{The hypothesis, prediction by prediction (pi-briefing $-$ pi).}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}\toprule
+Prediction & All three trials (primary) & Trials 2 and 3 only (sensitivity) \\\midrule
+1. Fewer model calls & statistically supported improvement & statistically supported improvement \\
+2. Fewer input tokens & statistically supported improvement & inconclusive \\
+3. Correctness maintained & maintained & maintained \\
+4. Most with several files: calls & statistically supported improvement & inconclusive \\
+4. Most with several files: tokens & statistically supported improvement & inconclusive \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{By task, means per run.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcrrrrrr@{}}\toprule
+ & Right & Calls & Input & Input, median & Output & Cost & Latency (s) \\\midrule
+\addlinespace\multicolumn{8}{@{}l}{\textit{sql-query-repair}}\\
+pi & 30/30 & 7.47 & 98,835 & 20,173.0 & 3,255 & \$0.00798 & 22.45 \\
+pi-prompt & 30/30 & 5.93 & 47,527 & 18,509.0 & 2,295 & \$0.00555 & 11.32 \\
+pi-briefing & 30/30 & 4.93 & 41,387 & 17,026.5 & 2,152 & \$0.00514 & 11.15 \\
+\addlinespace\multicolumn{8}{@{}l}{\textit{invoice-reconciliation}}\\
+pi & 30/30 & 4.17 & 12,009 & 12,249.5 & 1,415 & \$0.00321 & 7.29 \\
+pi-prompt & 30/30 & 3.90 & 11,398 & 11,580.5 & 1,411 & \$0.00321 & 7.07 \\
+pi-briefing & 30/30 & 3.07 & 9,114 & 8,611.0 & 1,250 & \$0.00299 & 6.19 \\
+\addlinespace\multicolumn{8}{@{}l}{\textit{json-schema-migration}}\\
+pi & 30/30 & 5.13 & 20,503 & 15,951.0 & 1,982 & \$0.00425 & 11.95 \\
+pi-prompt & 30/30 & 4.77 & 18,649 & 15,608.5 & 2,072 & \$0.00425 & 12.85 \\
+pi-briefing & 30/30 & 3.83 & 15,725 & 12,332.0 & 1,939 & \$0.00410 & 10.87 \\
+\addlinespace\multicolumn{8}{@{}l}{\textit{dependency-ordering}}\\
+pi & 30/30 & 3.47 & 8,942 & 7,166.5 & 978 & \$0.00253 & 7.20 \\
+pi-prompt & 30/30 & 3.30 & 8,273 & 7,160.5 & 934 & \$0.00250 & 6.32 \\
+pi-briefing & 30/30 & 2.73 & 7,438 & 5,963.0 & 784 & \$0.00233 & 5.71 \\
+\addlinespace\multicolumn{8}{@{}l}{\textit{log-failure-detection}}\\
+pi & 30/30 & 3.83 & 13,833 & 10,102.5 & 2,122 & \$0.00442 & 9.84 \\
+pi-prompt & 30/30 & 3.43 & 12,371 & 9,055.5 & 1,819 & \$0.00406 & 8.51 \\
+pi-briefing & 30/30 & 2.60 & 10,673 & 5,565.0 & 1,745 & \$0.00411 & 8.27 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{By task, paired differences per run (f/s/m: cases with fewer, the same, more; t2--3: the change in trials 2 and 3 only).}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrcr@{\quad}rrrcr@{}}\toprule
+ & Calls & Change & f/s/m & t2--3 & Input & Change & Median & f/s/m & t2--3 \\\midrule
+\addlinespace\multicolumn{10}{@{}l}{\textit{sql-query-repair}}\\
+pi-briefing $-$ pi & \ensuremath{-}2.53 & \ensuremath{-}33.9\% & 10/0/0 & \ensuremath{-}14.9\% & \ensuremath{-}57,448 & \ensuremath{-}58.1\% & \ensuremath{-}4,091.8 & 9/0/1 & \ensuremath{+}83.0\% \\
+pi-prompt $-$ pi & \ensuremath{-}1.53 & \ensuremath{-}20.5\% & 6/2/2 & \ensuremath{+}4.1\% & \ensuremath{-}51,308 & \ensuremath{-}51.9\% & \ensuremath{-}2,095.2 & 7/0/3 & \ensuremath{+}115.8\% \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}1.00 & \ensuremath{-}16.9\% & 9/0/1 & \ensuremath{-}18.3\% & \ensuremath{-}6,140 & \ensuremath{-}12.9\% & \ensuremath{-}2,622.3 & 8/0/2 & \ensuremath{-}15.2\% \\
+\addlinespace\multicolumn{10}{@{}l}{\textit{invoice-reconciliation}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.10 & \ensuremath{-}26.4\% & 10/0/0 & \ensuremath{-}25.3\% & \ensuremath{-}2,895 & \ensuremath{-}24.1\% & \ensuremath{-}3,335.3 & 10/0/0 & \ensuremath{-}20.9\% \\
+pi-prompt $-$ pi & \ensuremath{-}0.27 & \ensuremath{-}6.4\% & 8/2/0 & \ensuremath{-}6.0\% & \ensuremath{-}611 & \ensuremath{-}5.1\% & \ensuremath{-}609.2 & 8/0/2 & \ensuremath{-}4.3\% \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.83 & \ensuremath{-}21.4\% & 9/1/0 & \ensuremath{-}20.5\% & \ensuremath{-}2,284 & \ensuremath{-}20.0\% & \ensuremath{-}2,789.8 & 9/0/1 & \ensuremath{-}17.4\% \\
+\addlinespace\multicolumn{10}{@{}l}{\textit{json-schema-migration}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.30 & \ensuremath{-}25.3\% & 10/0/0 & \ensuremath{-}26.0\% & \ensuremath{-}4,777 & \ensuremath{-}23.3\% & \ensuremath{-}2,854.5 & 10/0/0 & \ensuremath{-}25.6\% \\
+pi-prompt $-$ pi & \ensuremath{-}0.37 & \ensuremath{-}7.1\% & 8/0/2 & \ensuremath{-}4.8\% & \ensuremath{-}1,853 & \ensuremath{-}9.0\% & \ensuremath{-}1,969.2 & 8/0/2 & \ensuremath{-}5.9\% \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.93 & \ensuremath{-}19.6\% & 10/0/0 & \ensuremath{-}22.2\% & \ensuremath{-}2,924 & \ensuremath{-}15.7\% & \ensuremath{-}2,517.8 & 9/0/1 & \ensuremath{-}21.0\% \\
+\addlinespace\multicolumn{10}{@{}l}{\textit{dependency-ordering}}\\
+pi-briefing $-$ pi & \ensuremath{-}0.73 & \ensuremath{-}21.2\% & 9/1/0 & \ensuremath{-}32.4\% & \ensuremath{-}1,504 & \ensuremath{-}16.8\% & \ensuremath{-}1,375.3 & 7/0/3 & \ensuremath{-}35.2\% \\
+pi-prompt $-$ pi & \ensuremath{-}0.17 & \ensuremath{-}4.8\% & 4/4/2 & \ensuremath{-}4.2\% & \ensuremath{-}669 & \ensuremath{-}7.5\% & \ensuremath{-}35.2 & 6/0/4 & \ensuremath{-}8.3\% \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.57 & \ensuremath{-}17.2\% & 7/3/0 & \ensuremath{-}29.4\% & \ensuremath{-}836 & \ensuremath{-}10.1\% & \ensuremath{-}215.7 & 6/0/4 & \ensuremath{-}29.3\% \\
+\addlinespace\multicolumn{10}{@{}l}{\textit{log-failure-detection}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.23 & \ensuremath{-}32.2\% & 10/0/0 & \ensuremath{-}26.7\% & \ensuremath{-}3,159 & \ensuremath{-}22.8\% & \ensuremath{-}3,932.0 & 8/0/2 & \ensuremath{-}10.9\% \\
+pi-prompt $-$ pi & \ensuremath{-}0.40 & \ensuremath{-}10.4\% & 6/2/2 & \ensuremath{-}6.7\% & \ensuremath{-}1,462 & \ensuremath{-}10.6\% & \ensuremath{-}771.5 & 7/0/3 & \ensuremath{-}2.0\% \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.83 & \ensuremath{-}24.3\% & 7/1/2 & \ensuremath{-}21.4\% & \ensuremath{-}1,698 & \ensuremath{-}13.7\% & \ensuremath{-}2,764.3 & 7/0/3 & \ensuremath{-}9.1\% \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip

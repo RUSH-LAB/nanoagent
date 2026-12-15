@@ -1,0 +1,154 @@
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+
+Before modifying Pi, I evaluated the five reference harnesses on the same \AllCases{} use cases. I ran each case with Claude Code, Codex, Hermes, Pi, and DSH using both DeepSeek V4.1 Flash and Qwen3-Coder-Next. I counted one result for each combination of case, harness, and model, including runs that ended in errors. The \TotalRuns{} runs cost \$\TotalCost{} in total.
+
+\begin{inlinetable}{Task 0 outcomes across the five reference harnesses.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+\textbf{Model} & \textbf{Provider} & \textbf{Correct} & \textbf{Incorrect} & \textbf{Errors} & \textbf{Accuracy} \\
+\midrule
+DeepSeek V4.1 Flash & Nebius & \DeepseekVFourOneFlashOneZeroOneSevenRight{}/\DeepseekVFourOneFlashOneZeroOneSevenRuns{} & \DeepseekVFourOneFlashOneZeroOneSevenWrong{} & \DeepseekVFourOneFlashOneZeroOneSevenErrors{} & \DeepseekVFourOneFlashOneZeroOneSevenAccuracy{}\% \\
+Qwen3-Coder-Next & Parasail & \QwenThreeCoderNextRight{}/\QwenThreeCoderNextRuns{} & \QwenThreeCoderNextWrong{} & \QwenThreeCoderNextErrors{} & \QwenThreeCoderNextAccuracy{}\% \\
+\bottomrule\end{tabular*}
+\end{inlinetable}
+
+DeepSeek completed all but \NumberWord{\the\numexpr\DeepseekVFourOneFlashOneZeroOneSevenRuns-\DeepseekVFourOneFlashOneZeroOneSevenRight\relax} run correctly. Qwen performed best on JSON Schema Migration (\JsonSchemaMigrationQwenThreeCoderNextRight{}/\JsonSchemaMigrationQwenThreeCoderNextRuns{}) and had the lowest accuracy on SQL Query Repair (\SqlQueryRepairQwenThreeCoderNextRight{}/\SqlQueryRepairQwenThreeCoderNextRuns{}). Each model used a different provider, so the results reflect both the model and the provider.
+
+\begingroup
+\setlength{\parskip}{3.35pt}
+
+\subsection*{0.1 Benchmark setup and commands}
+
+I used benchmark version 0.6.2 and routed requests through OpenRouter with provider fallback disabled. I added Qwen to \code{benchmark/run.py} and \code{benchmark/config.yaml}. Each run had a 900-second time limit. The benchmark requested medium reasoning effort, although the Qwen route did not support that setting.
+
+I counted the \CodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} DeepSeek runs from the Codex difficulty pilots on the final task versions. I also counted completed Qwen pilot runs. The benchmark skipped cases that already had an eligible result.
+
+\topic{Codex pilots on the default DeepSeek model}
+
+{\fontsize{8.6}{9.65}\selectfont\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
+\begin{verbatim}
+./run.sh sweep 'tasks=[sql-query-repair]' 'harnesses=[codex]' max_parallel=1
+./run.sh sweep 'tasks=[dependency-ordering]' 'harnesses=[codex]'
+./run.sh sweep 'tasks=[log-failure-detection]' 'harnesses=[codex]' max_parallel=1
+\end{verbatim}
+}
+
+The Invoice Reconciliation and JSON Schema Migration pilots ran with two cases in parallel. The following command reproduces that configuration based on the recorded execution times.
+
+{\fontsize{8.6}{9.65}\selectfont\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
+\begin{verbatim}
+./run.sh sweep 'tasks=[invoice-reconciliation,json-schema-migration]' \
+  'harnesses=[codex]' max_parallel=2
+\end{verbatim}
+}
+
+\topic{Reference sweeps}
+
+I ran the remaining sweeps one harness and model at a time. This example shows the command for Pi on DeepSeek. I used the same settings when resuming a sweep.
+
+{\fontsize{8.6}{9.65}\selectfont\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
+\begin{verbatim}
+tasks=sql-query-repair,invoice-reconciliation,json-schema-migration
+tasks=$tasks,dependency-ordering,log-failure-detection
+ds=deepseek/deepseek-v4.1-flash-1017
+qw=qwen/qwen3-coder-next
+h=pi model=$ds
+./run.sh sweep "tasks=[$tasks]" "harnesses=[$h]" "models=[$model]" \
+  max_parallel=1 repeats=1
+\end{verbatim}
+}
+
+I set \code{model} to \code{\$ds} for \code{pi}, \code{claude}, \code{dsh}, and \code{hermes}, and to \code{\$qw} for \code{pi}, \code{claude}, \code{codex}, \code{dsh}, and \code{hermes}. For individual pilot and recovery runs I specified the case, as in this Qwen pilot.
+
+{\fontsize{8.6}{9.65}\selectfont\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
+\begin{verbatim}
+./run.sh run task=dependency-ordering "case='009'" harness=pi model=$qw
+\end{verbatim}
+}
+
+Each row in the following tables reports mean token counts and latency across 10 runs, including failures. Total input includes cached tokens. I grouped cases that failed for the same reason within each harness.
+
+\endgroup
+
+\endgroup\clearpage\begingroup\small\setlength{\parskip}{4pt}
+
+\subsection*{0.2 SQL Query Repair}
+
+{\small\sffamily\bfseries\color{ink}DeepSeek \SqlQueryRepairDeepseekVFourOneFlashOneZeroOneSevenRight{}/\SqlQueryRepairDeepseekVFourOneFlashOneZeroOneSevenRuns{} correct\enspace $\cdot$\enspace Qwen \SqlQueryRepairQwenThreeCoderNextRight{}/\SqlQueryRepairQwenThreeCoderNextRuns{} correct\par}
+
+\TaskTable{1}{sql-query-repair}
+
+Qwen omitted the required answer block in \SqlQueryRepairQwenThreeCoderNextNoAnswerBlock{} of its \SqlQueryRepairQwenThreeCoderNextFailures{} unsuccessful runs. In case 008, Claude Code and DSH returned the same query. Rounding errors pushed deliveries of exactly 15 and 30 minutes into higher fee categories.
+
+In cases 001 and 003, Pi searched outside the workspace for more information about the task. These \NumberWord{\SearchedCases} runs accounted for \FirstPiSqlShare{} of Pi’s input tokens on DeepSeek across all five tasks. They raised Pi’s mean input to \PiDeepseekVFourOneFlashOneZeroOneSevenInput{} tokens per run, well above its median of \PiDeepseekVFourOneFlashOneZeroOneSevenInputMedian{}.
+
+\clearpage
+
+\subsection*{0.3 Invoice Reconciliation}
+
+{\small\sffamily\bfseries\color{ink}DeepSeek \InvoiceReconciliationDeepseekVFourOneFlashOneZeroOneSevenRight{}/\InvoiceReconciliationDeepseekVFourOneFlashOneZeroOneSevenRuns{} correct\enspace $\cdot$\enspace Qwen \InvoiceReconciliationQwenThreeCoderNextRight{}/\InvoiceReconciliationQwenThreeCoderNextRuns{} correct\par}
+
+\TaskTable{2}{invoice-reconciliation}
+
+Qwen omitted the answer block in \InvoiceReconciliationQwenThreeCoderNextNoAnswerBlock{} of its \InvoiceReconciliationQwenThreeCoderNextFailures{} unsuccessful runs. Other mistakes included duplicate invoices, incorrect balances, and invoices listed out of order. In case 005, Pi and DSH both reported a credit of \$35.00 for SO-5526 when the customer still owed \$35.00.
+
+\clearpage
+
+\subsection*{0.4 JSON Schema Migration}
+
+{\small\sffamily\bfseries\color{ink}DeepSeek \JsonSchemaMigrationDeepseekVFourOneFlashOneZeroOneSevenRight{}/\JsonSchemaMigrationDeepseekVFourOneFlashOneZeroOneSevenRuns{} correct\enspace $\cdot$\enspace Qwen \JsonSchemaMigrationQwenThreeCoderNextRight{}/\JsonSchemaMigrationQwenThreeCoderNextRuns{} correct\par}
+
+\TaskTable{3}{json-schema-migration}
+
+JSON Schema Migration was the only task that required the agent to save its answer as a file. This removed the need for an answer block. Qwen produced the wrong set of fields in \NumberWord{\QwenThreeCoderNextWrongFields} runs. In \NumberWord{\JsonSchemaMigrationQwenThreeCoderNextNoOutputFile} others, the verifier could not find the required file.
+
+The high mean input for Codex on Qwen reflects a loop in case 009. Codex repeatedly rejected the same command, and each new request included the growing conversation history. Similar loops occurred in SQL Query Repair 004 and Dependency Ordering 003. Together, these \NumberWord{\TimedOutRuns} runs cost \$\LoopSpend{} of the \$\QwenThreeCoderNextCost{} spent on Qwen.
+
+\clearpage
+
+\subsection*{0.5 Dependency Ordering}
+
+{\small\sffamily\bfseries\color{ink}DeepSeek \DependencyOrderingDeepseekVFourOneFlashOneZeroOneSevenRight{}/\DependencyOrderingDeepseekVFourOneFlashOneZeroOneSevenRuns{} correct\enspace $\cdot$\enspace Qwen \DependencyOrderingQwenThreeCoderNextRight{}/\DependencyOrderingQwenThreeCoderNextRuns{} correct\par}
+
+\TaskTable{4}{dependency-ordering}
+
+In case 007, Qwen included the target job on both Codex and Hermes even though the request asked only for its prerequisites. In case 009, both Hermes and DSH retained a job that the patch removed. The provider rejected Pi’s first request for that case before Qwen could answer.
+
+I kept the benchmark’s recorded call counts. In the Codex timeouts on SQL 004 and Dependency Ordering 003, the last answered call was absent from the count. On Pi, the refused request in Dependency Ordering 009 counted as one call and used no tokens.
+
+\clearpage
+
+\subsection*{0.6 Log Failure Detection}
+
+{\small\sffamily\bfseries\color{ink}DeepSeek \LogFailureDetectionDeepseekVFourOneFlashOneZeroOneSevenRight{}/\LogFailureDetectionDeepseekVFourOneFlashOneZeroOneSevenRuns{} correct\enspace $\cdot$\enspace Qwen \LogFailureDetectionQwenThreeCoderNextRight{}/\LogFailureDetectionQwenThreeCoderNextRuns{} correct\par}
+
+\TaskTable{5}{log-failure-detection}
+
+DeepSeek’s only failure occurred in case 005 on Claude Code. It identified every job’s status correctly but listed the jobs in log order. The verifier required the order in the request. Qwen made the same ordering mistake on Codex and DSH.
+
+\clearpage
+
+\endgroup\subsection*{0.7 What the results showed}
+
+Of the \TotalFailures{} unsuccessful runs, \the\numexpr\TotalFailures-\TotalErrors\relax{} failed verification and \NumberWord{\TotalErrors} ended in errors. In \TotalNoAnswerBlock{} runs, all on Qwen, the final reply lacked the required \code{<answer>} block. In \NumberWord{\TotalNoOutputFile} JSON Schema Migration runs, the required output file was missing. The other \TotalAnswerRejected{} responses failed checks on content, ordering, or formatting. The errors included \NumberWord{\TimedOutRuns} Codex timeouts, an incomplete tool call on DSH, and a rate limit error on Pi.
+
+Each task’s skill explains how to submit the answer. Qwen passed \ExploratoryQwenThreeCoderNextSkillOpenedRight{} of the \ExploratoryQwenThreeCoderNextSkillOpened{} runs in which it opened the skill. It failed all \the\numexpr\QwenThreeCoderNextRuns-\ExploratoryQwenThreeCoderNextSkillOpened\relax{} runs in which it did not. I did not control whether the agent opened the skill, so I cannot determine how much of the difference was due to reading it.
+
+To examine the role of formatting, I used a script to extract proposed solutions from unsuccessful Qwen responses and check them in the required format. In \ExploratoryQwenThreeCoderNextSolutionAccepted{} of the \QwenThreeCoderNextFailures{} unsuccessful runs, the extracted solution passed the original verifier. The script could misinterpret a response, so I treated this analysis as exploratory and kept every official verdict.
+
+\topic{Why I used Pi with DeepSeek}
+
+Pi completed all \TrialOnePiRuns{} cases correctly on DeepSeek. Using the rules in Section 7, I found that Pi spent an average of \PiInitialOpening{} of its \TrialOnePiCalls{} model calls on initial inspection. This gave me a way to test whether combining those steps could reduce model calls while maintaining accuracy. I reused these runs as Pi’s first trial in Section 5. With every case already correct, the comparison could reveal a loss in accuracy but could not show an improvement.
+
+\subsection*{0.8 Recording issues and timing}
+
+In Dependency Ordering 009, Qwen requested \code{list\_directory}, a tool Hermes did not provide. Hermes returned an error to the model, but the benchmark missed the call and could not save a result. With permission, I updated \code{benchmark/harnesses.py} to record these requests as failed tool calls. A replay confirmed that the agent saw the same response. Scoring stayed unchanged. Without the fix, Hermes would have lost \HermesQwenThreeCoderNextUnknownToolRuns{} of its \HermesQwenThreeCoderNextRuns{} Qwen results, including \NumberWord{\HermesQwenThreeCoderNextUnknownToolRight} successes. None of the DeepSeek runs on Hermes had this problem. The original attempt had no official score. The replacement failed verification.
+
+\clearpage\topic{Suspension and replacement runs}
+
+My computer went to sleep during \NumberWord{\InterruptedRuns} runs. I repeated each affected case once, preserved the original records, and counted only the replacements. I used \code{repeats=2} for the \NumberWord{\the\numexpr\InterruptedRuns-\InterruptedWithoutResult\relax} cases that already had a result and \code{repeats=1} for the interrupted Codex run, which had none.
+
+Pi had already started repeating calls before the computer went to sleep. Replacing that run reduced Pi’s mean input on Qwen from \PiBeforeRecoveryInput{} to \PiQwenThreeCoderNextInput{} tokens and its mean latency from \PiBeforeRecoverySeconds{} to \PiQwenThreeCoderNextSeconds{} seconds. Accuracy stayed at \PiQwenThreeCoderNextRight{}/\PiQwenThreeCoderNextRuns{}. Longer runs were more likely to overlap a suspension.
+
+I ran most cases one at a time. The exceptions were \CodexDeepseekVFourOneFlashOneZeroOneSevenOverlapping{} Codex runs on DeepSeek and \NumberWord{\HermesQwenThreeCoderNextOverlapping} Hermes runs on Qwen. These overlaps limit latency comparisons. The system clock was about two hours fast. This shifted the recorded start times without changing elapsed time.
+
+\input{task0_notes.tex}

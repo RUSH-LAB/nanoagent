@@ -1,0 +1,501 @@
+task,case,harness,model,outcome,category,skill_opened,solution
+sql-query-repair,001,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,001,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,001,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,001,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,001,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,002,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,002,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,002,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,002,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,002,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,003,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,003,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,003,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,003,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,003,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,004,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,004,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,004,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,004,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,004,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,005,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,005,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,005,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,005,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,005,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,006,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,006,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,006,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,006,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,006,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,007,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,007,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,007,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,007,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,007,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,008,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,008,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,008,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,008,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,008,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,009,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,009,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,009,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,009,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,009,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,010,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,010,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,010,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,010,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,010,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+sql-query-repair,001,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+sql-query-repair,001,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+sql-query-repair,001,dsh,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,001,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+sql-query-repair,001,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+sql-query-repair,002,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,002,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,002,dsh,qwen/qwen3-coder-next,right,,1,right
+sql-query-repair,002,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,002,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,003,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,003,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,003,dsh,qwen/qwen3-coder-next,right,,1,right
+sql-query-repair,003,hermes,qwen/qwen3-coder-next,right,,1,right
+sql-query-repair,003,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+sql-query-repair,004,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,004,codex,qwen/qwen3-coder-next,error,repetitive execution loop,0,not stated
+sql-query-repair,004,dsh,qwen/qwen3-coder-next,right,,1,right
+sql-query-repair,004,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,004,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,005,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,005,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,005,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+sql-query-repair,005,hermes,qwen/qwen3-coder-next,right,,1,right
+sql-query-repair,005,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,006,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,006,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,006,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+sql-query-repair,006,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,006,pi,qwen/qwen3-coder-next,right,,1,right
+sql-query-repair,007,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,007,codex,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+sql-query-repair,007,dsh,qwen/qwen3-coder-next,right,,1,right
+sql-query-repair,007,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+sql-query-repair,007,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,008,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+sql-query-repair,008,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+sql-query-repair,008,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+sql-query-repair,008,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+sql-query-repair,008,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+sql-query-repair,009,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,009,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,009,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+sql-query-repair,009,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,009,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,010,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,010,codex,qwen/qwen3-coder-next,right,,1,right
+sql-query-repair,010,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+sql-query-repair,010,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+sql-query-repair,010,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+invoice-reconciliation,001,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,001,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,001,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,001,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,001,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,002,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,002,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,002,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,002,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,002,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,003,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,003,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,003,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,003,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,003,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,004,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,004,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,004,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,004,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,004,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,005,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,005,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,005,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,005,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,005,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,006,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,006,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,006,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,006,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,006,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,007,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,007,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,007,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,007,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,007,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,008,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,008,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,008,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,008,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,008,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,009,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,009,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,009,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,009,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,009,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,010,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,010,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,010,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,010,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,010,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+invoice-reconciliation,001,claude,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+invoice-reconciliation,001,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+invoice-reconciliation,001,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+invoice-reconciliation,001,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+invoice-reconciliation,001,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+invoice-reconciliation,002,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+invoice-reconciliation,002,codex,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,002,dsh,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,002,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+invoice-reconciliation,002,pi,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,003,claude,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,003,codex,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,003,dsh,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,003,hermes,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,003,pi,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,004,claude,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,004,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+invoice-reconciliation,004,dsh,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,004,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+invoice-reconciliation,004,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+invoice-reconciliation,005,claude,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,005,codex,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,005,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+invoice-reconciliation,005,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+invoice-reconciliation,005,pi,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+invoice-reconciliation,006,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+invoice-reconciliation,006,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+invoice-reconciliation,006,dsh,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,006,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+invoice-reconciliation,006,pi,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+invoice-reconciliation,007,claude,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,007,codex,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,007,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+invoice-reconciliation,007,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+invoice-reconciliation,007,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,not stated
+invoice-reconciliation,008,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+invoice-reconciliation,008,codex,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,008,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,not stated
+invoice-reconciliation,008,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+invoice-reconciliation,008,pi,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,009,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+invoice-reconciliation,009,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+invoice-reconciliation,009,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+invoice-reconciliation,009,hermes,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+invoice-reconciliation,009,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+invoice-reconciliation,010,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+invoice-reconciliation,010,codex,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,010,dsh,qwen/qwen3-coder-next,right,,1,right
+invoice-reconciliation,010,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+invoice-reconciliation,010,pi,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,001,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,001,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,001,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,001,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,001,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,002,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,002,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,002,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,002,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,002,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,003,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,003,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,003,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,003,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,003,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,004,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,004,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,004,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,004,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,004,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,005,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,005,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,005,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,005,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,005,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,006,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,006,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,006,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,006,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,006,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,007,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,007,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,007,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,007,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,007,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,008,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,008,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,008,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,008,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,008,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,009,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,009,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,009,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,009,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,009,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,010,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,010,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,010,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,010,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,010,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+json-schema-migration,001,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+json-schema-migration,001,codex,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,001,dsh,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,001,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+json-schema-migration,001,pi,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,002,claude,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,002,codex,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,002,dsh,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,002,hermes,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,002,pi,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,003,claude,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,003,codex,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+json-schema-migration,003,dsh,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,003,hermes,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,003,pi,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,004,claude,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,004,codex,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,004,dsh,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,004,hermes,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,004,pi,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,005,claude,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,005,codex,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,005,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+json-schema-migration,005,hermes,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,005,pi,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+json-schema-migration,006,claude,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,006,codex,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,006,dsh,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,006,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+json-schema-migration,006,pi,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,007,claude,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,007,codex,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,007,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+json-schema-migration,007,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+json-schema-migration,007,pi,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,008,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+json-schema-migration,008,codex,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,008,dsh,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,008,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+json-schema-migration,008,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+json-schema-migration,009,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+json-schema-migration,009,codex,qwen/qwen3-coder-next,error,repetitive execution loop,0,not stated
+json-schema-migration,009,dsh,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,009,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+json-schema-migration,009,pi,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,010,claude,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,010,codex,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,010,dsh,qwen/qwen3-coder-next,right,,1,right
+json-schema-migration,010,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+json-schema-migration,010,pi,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,001,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,001,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,001,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,001,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,001,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,002,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,002,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,002,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,002,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,002,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,003,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,003,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,003,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,003,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,003,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,004,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,004,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,004,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,004,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,004,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,005,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,005,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,005,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,005,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,005,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,006,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,006,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,006,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,006,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,006,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,007,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,007,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,007,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,007,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,007,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,008,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,008,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,008,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,008,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,008,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,009,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,009,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,009,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,009,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,009,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,010,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,010,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,010,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,010,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,010,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+dependency-ordering,001,claude,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+dependency-ordering,001,codex,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+dependency-ordering,001,dsh,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,001,hermes,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,001,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+dependency-ordering,002,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+dependency-ordering,002,codex,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+dependency-ordering,002,dsh,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,002,hermes,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+dependency-ordering,002,pi,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,003,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+dependency-ordering,003,codex,qwen/qwen3-coder-next,error,repetitive execution loop,0,not stated
+dependency-ordering,003,dsh,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+dependency-ordering,003,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+dependency-ordering,003,pi,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,004,claude,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,004,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+dependency-ordering,004,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+dependency-ordering,004,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+dependency-ordering,004,pi,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,005,claude,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,005,codex,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,005,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+dependency-ordering,005,hermes,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,005,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+dependency-ordering,006,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,006,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+dependency-ordering,006,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,006,hermes,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,006,pi,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,007,claude,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,007,codex,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,007,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,not stated
+dependency-ordering,007,hermes,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,007,pi,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,008,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,008,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+dependency-ordering,008,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,008,hermes,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,008,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,not stated
+dependency-ordering,009,claude,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,009,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,right
+dependency-ordering,009,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,009,hermes,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,009,pi,qwen/qwen3-coder-next,error,provider error,0,not stated
+dependency-ordering,010,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+dependency-ordering,010,codex,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+dependency-ordering,010,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,wrong
+dependency-ordering,010,hermes,qwen/qwen3-coder-next,right,,1,right
+dependency-ordering,010,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+log-failure-detection,001,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,001,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,001,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,001,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,001,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,002,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,002,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,002,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,002,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,002,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,003,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,003,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,003,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,003,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,003,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,004,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,004,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,004,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,004,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,004,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,005,claude,deepseek/deepseek-v4.1-flash-1017,wrong,answer block missing or malformed,1,right
+log-failure-detection,005,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,005,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,005,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,005,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,006,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,006,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,006,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,006,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,006,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,007,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,007,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,007,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,007,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,007,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,008,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,008,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,008,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,008,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,008,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,009,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,009,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,009,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,009,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,009,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,010,claude,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,010,codex,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,010,dsh,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,010,hermes,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,010,pi,deepseek/deepseek-v4.1-flash-1017,right,,1,right
+log-failure-detection,001,claude,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,partly
+log-failure-detection,001,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+log-failure-detection,001,dsh,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,001,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,partly
+log-failure-detection,001,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+log-failure-detection,002,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,partly
+log-failure-detection,002,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,partly
+log-failure-detection,002,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,partly
+log-failure-detection,002,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,partly
+log-failure-detection,002,pi,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,003,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,partly
+log-failure-detection,003,codex,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,003,dsh,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,003,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,partly
+log-failure-detection,003,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+log-failure-detection,004,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,partly
+log-failure-detection,004,codex,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,004,dsh,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,004,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+log-failure-detection,004,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,not stated
+log-failure-detection,005,claude,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,005,codex,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+log-failure-detection,005,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+log-failure-detection,005,hermes,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,005,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+log-failure-detection,006,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+log-failure-detection,006,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,partly
+log-failure-detection,006,dsh,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,partly
+log-failure-detection,006,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,partly
+log-failure-detection,006,pi,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+log-failure-detection,007,claude,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,not stated
+log-failure-detection,007,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+log-failure-detection,007,dsh,qwen/qwen3-coder-next,error,invalid tool requests,1,not stated
+log-failure-detection,007,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+log-failure-detection,007,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,wrong
+log-failure-detection,008,claude,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,008,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,partly
+log-failure-detection,008,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,partly
+log-failure-detection,008,hermes,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+log-failure-detection,008,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,right
+log-failure-detection,009,claude,qwen/qwen3-coder-next,wrong,skill not accessed,0,not stated
+log-failure-detection,009,codex,qwen/qwen3-coder-next,wrong,incorrect answer,1,wrong
+log-failure-detection,009,dsh,qwen/qwen3-coder-next,right,,1,right
+log-failure-detection,009,hermes,qwen/qwen3-coder-next,wrong,incorrect answer,1,partly
+log-failure-detection,009,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,partly
+log-failure-detection,010,claude,qwen/qwen3-coder-next,wrong,incorrect answer,1,partly
+log-failure-detection,010,codex,qwen/qwen3-coder-next,wrong,skill not accessed,0,wrong
+log-failure-detection,010,dsh,qwen/qwen3-coder-next,wrong,incorrect answer,1,partly
+log-failure-detection,010,hermes,qwen/qwen3-coder-next,wrong,incorrect answer,1,partly
+log-failure-detection,010,pi,qwen/qwen3-coder-next,wrong,answer block missing or malformed,1,partly

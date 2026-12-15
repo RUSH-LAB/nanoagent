@@ -1,0 +1,28 @@
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Every trial on its own.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccrrrr@{}}\toprule
+Configuration & Trial & Right & Calls, mean & Calls, median & Input, mean & Input, median \\\midrule
+pi & 1 & 50/50 & 5.36 & 4.00 & 58,904 & 13,215.0 \\
+pi & 2 & 50/50 & 4.58 & 4.00 & 17,173 & 12,882.0 \\
+pi & 3 & 50/50 & 4.50 & 4.00 & 16,396 & 12,841.0 \\
+pi-prompt & 1 & 50/50 & 3.98 & 4.00 & 13,293 & 11,622.0 \\
+pi-prompt & 2 & 50/50 & 4.32 & 4.00 & 15,801 & 13,617.0 \\
+pi-prompt & 3 & 50/50 & 4.50 & 4.00 & 29,838 & 12,490.5 \\
+pi-briefing & 1 & 50/50 & 3.40 & 3.00 & 12,629 & 9,725.0 \\
+pi-briefing & 2 & 50/50 & 3.40 & 3.00 & 12,649 & 10,906.5 \\
+pi-briefing & 3 & 50/50 & 3.50 & 3.00 & 25,325 & 10,005.5 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{Spread (standard deviations).}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrr@{}}\toprule
+Configuration & Per run & Between cases & Between trials of a case \\\midrule
+pi & Model calls & 2.39 & 2.37 \\
+pi & Input tokens & 80,789 & 121,433 \\
+pi-prompt & Model calls & 1.26 & 1.39 \\
+pi-prompt & Input tokens & 37,604 & 61,826 \\
+pi-briefing & Model calls & 1.36 & 1.75 \\
+pi-briefing & Input tokens & 35,567 & 58,039 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip

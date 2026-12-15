@@ -1,0 +1,171 @@
+% Section 8 of the COMP 580 report. Include inside the document in place of
+% the template's Section 8 and its figure. The plots below are included once.
+% Requires booktabs and graphicx, plus the four report macro files in the preamble.
+\begingroup
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\belowcaptionskip}{0pt}
+% The report generator prints signed effects as \ensuremath{-}... or
+% \ensuremath{+}... . Use magnitudes only where the words give the direction.
+\def\SecEightDropSign\ensuremath#1{}
+\newcommand{\SecEightReduction}[1]{\expandafter\SecEightDropSign#1}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{3.0pt}
+
+
+\section*{8. Experimental Results}
+
+I compared all three Pi configurations using DeepSeek V4.1 Flash through Nebius. All \ComparisonRuns{} runs passed their task verifiers. With the briefing tool and the added instruction, Pi averaged \ComparisonPiBriefingCalls{} model calls per run, compared with \ComparisonPiPromptCalls{} with the instruction alone and \ComparisonPiCalls{} with unmodified Pi. Offering the tool saved an additional \SecEightReduction{\PiBriefingVsPiPromptCallsDifference} calls per run beyond the instruction alone.\par
+
+\begin{table}[!htbp]
+\centering
+\caption{\small Results across all three trials on DeepSeek.}
+
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+\textbf{Configuration} & \textbf{Correct} & \textbf{Calls} & \textbf{Mean input} & \textbf{Median input} & \textbf{Cost} & \textbf{Seconds}\\\midrule
+\texttt{pi} & \ComparisonPiRight{}/\ComparisonPiRuns{} & \ComparisonPiCalls{} & \ComparisonPiInput{} & \ComparisonPiInputMedian{} & \ComparisonPiCost{} & \ComparisonPiSeconds{}\\
+\texttt{pi-prompt} & \ComparisonPiPromptRight{}/\ComparisonPiPromptRuns{} & \ComparisonPiPromptCalls{} & \ComparisonPiPromptInput{} & \ComparisonPiPromptInputMedian{} & \ComparisonPiPromptCost{} & \ComparisonPiPromptSeconds{}\\
+\texttt{pi-briefing} & \ComparisonPiBriefingRight{}/\ComparisonPiBriefingRuns{} & \ComparisonPiBriefingCalls{} & \ComparisonPiBriefingInput{} & \ComparisonPiBriefingInputMedian{} & \ComparisonPiBriefingCost{} & \ComparisonPiBriefingSeconds{}\\
+\bottomrule\end{tabular*}
+\end{table}
+
+{\small\noindent Calls, cost, and latency are means per run. Input includes cached tokens. I calculated differences before rounding.\par}
+
+Compared with unmodified Pi, \texttt{pi-briefing} used fewer model calls in \PiBriefingVsPiCallsFewer{} of \TrialOnePiRuns{} cases and fewer input tokens in \PiBriefingVsPiInputFewer{}. Mean input fell by \SecEightReduction{\PiBriefingVsPiInputChange}, but \NumberWord{\SearchedCases} SQL cases accounted for much of that reduction. Across cases, the median paired difference was \PiBriefingVsPiInputMedian{} input tokens.\par
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.776\linewidth]{main_plot.pdf}
+\caption{\small Accuracy, mean model calls, and input tokens by task. Each configuration ran \ComparisonSqlQueryRepairPiRuns{} times per task. In the bottom panel, colored markers show means and black lines show medians on a logarithmic scale.}
+\end{figure}
+
+\clearpage
+
+\subsection*{8.1 Results by Task}
+
+Both modifications maintained Pi's observed accuracy. Since Pi passed every case, the experiment could only detect a loss in accuracy. I report the results for each task descriptively. The confidence intervals in Section 8.2 cover all five tasks combined.\par
+
+\begin{table}[!htbp]
+\centering
+\caption{\small Mean model calls and input tokens per run.}
+
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{\textbf{Model calls}} & \multicolumn{3}{c}{\textbf{Input tokens}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Task} & \textbf{Pi} & \textbf{Prompt} & \textbf{Briefing} & \textbf{Pi} & \textbf{Prompt} & \textbf{Briefing}\\\midrule
+SQL Query Repair & \ComparisonSqlQueryRepairPiCalls{} & \ComparisonSqlQueryRepairPiPromptCalls{} & \ComparisonSqlQueryRepairPiBriefingCalls{} & \ComparisonSqlQueryRepairPiInput{} & \ComparisonSqlQueryRepairPiPromptInput{} & \ComparisonSqlQueryRepairPiBriefingInput{}\\
+Invoice Reconciliation & \ComparisonInvoiceReconciliationPiCalls{} & \ComparisonInvoiceReconciliationPiPromptCalls{} & \ComparisonInvoiceReconciliationPiBriefingCalls{} & \ComparisonInvoiceReconciliationPiInput{} & \ComparisonInvoiceReconciliationPiPromptInput{} & \ComparisonInvoiceReconciliationPiBriefingInput{}\\
+JSON Schema Migration & \ComparisonJsonSchemaMigrationPiCalls{} & \ComparisonJsonSchemaMigrationPiPromptCalls{} & \ComparisonJsonSchemaMigrationPiBriefingCalls{} & \ComparisonJsonSchemaMigrationPiInput{} & \ComparisonJsonSchemaMigrationPiPromptInput{} & \ComparisonJsonSchemaMigrationPiBriefingInput{}\\
+Dependency Ordering & \ComparisonDependencyOrderingPiCalls{} & \ComparisonDependencyOrderingPiPromptCalls{} & \ComparisonDependencyOrderingPiBriefingCalls{} & \ComparisonDependencyOrderingPiInput{} & \ComparisonDependencyOrderingPiPromptInput{} & \ComparisonDependencyOrderingPiBriefingInput{}\\
+Log Failure Detection & \ComparisonLogFailureDetectionPiCalls{} & \ComparisonLogFailureDetectionPiPromptCalls{} & \ComparisonLogFailureDetectionPiBriefingCalls{} & \ComparisonLogFailureDetectionPiInput{} & \ComparisonLogFailureDetectionPiPromptInput{} & \ComparisonLogFailureDetectionPiBriefingInput{}\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\par\noindent\textbf{SQL Query Repair}
+
+SQL Query Repair had the largest reduction in model calls. The briefing saved \SecEightReduction{\SqlQueryRepairPiBriefingVsPiCallsDifference} calls per run compared with Pi and \SecEightReduction{\SqlQueryRepairPiBriefingVsPiPromptCallsDifference} compared with the instruction alone. In case 009, the agent saw the query and database schemas after the first call in all \NumberWord{\SqlQueryRepairZeroZeroNinePiBriefingShownFirstCall} briefing trials. It still had to inspect the rows to check the data.\par
+
+Across all three trials combined, mean input fell by \SecEightReduction{\SqlQueryRepairPiBriefingVsPiInputChange}, while median input fell from \ComparisonSqlQueryRepairPiInputMedian{} to \ComparisonSqlQueryRepairPiBriefingInputMedian{} tokens. In trials 2 and 3 alone, the briefing used \SecEightReduction{\LateSqlQueryRepairPiBriefingVsPiInputChange} more input than Pi. The longest searches occurred in different trials for Pi and the briefing.\par
+
+\par\noindent\textbf{Invoice Reconciliation}
+
+Each invoice case required the agent to compare records across small files. The briefing let the agent read the files together, reducing initial inspection from \MechanismInvoiceReconciliationPiOpening{} to \MechanismInvoiceReconciliationPiBriefingOpening{} calls on average. Both model calls and input tokens fell in all ten cases compared with Pi. The instruction alone reduced mean input by \SecEightReduction{\InvoiceReconciliationPiPromptVsPiInputChange}, while the briefing reduced it by \SecEightReduction{\InvoiceReconciliationPiBriefingVsPiInputChange}.\par
+
+\par\noindent\textbf{JSON Schema Migration}
+
+With the briefing, initial inspection took one model call on average. The agent still had to transform the records and save the new file. Mean input fell by \SecEightReduction{\JsonSchemaMigrationPiBriefingVsPiInputChange} compared with Pi, while mean output changed little, from \ComparisonJsonSchemaMigrationPiOutput{} to \ComparisonJsonSchemaMigrationPiBriefingOutput{} tokens. This helps explain why the cost per run fell only from \ComparisonJsonSchemaMigrationPiCost{} to \ComparisonJsonSchemaMigrationPiBriefingCost{}.\par
+
+\par\noindent\textbf{Dependency Ordering}
+
+Pi already averaged just \ComparisonDependencyOrderingPiCalls{} calls per run, leaving less room to reduce them. The briefing used fewer calls in \NumberWord{\DependencyOrderingPiBriefingVsPiCallsFewer} cases, but input increased in \NumberWord{\DependencyOrderingPiBriefingVsPiInputMore}. In case 009, the agent saw both the workflow and the patch after the first call in every briefing trial. It still had to determine how the patch changed the job order. The total calls varied from \NumberWord{\DependencyOrderingZeroZeroNinePiBriefingTrialOneCalls} in the first trial to \NumberWord{\DependencyOrderingZeroZeroNinePiBriefingTrialTwoCalls} in each later trial.\par
+
+\par\noindent\textbf{Log Failure Detection}
+
+The briefing reduced mean model calls by \SecEightReduction{\LogFailureDetectionPiBriefingVsPiCallsChange} compared with Pi. In case 010, the log exceeded the briefing's size limit. The agent read the omitted log separately in each trial. The instruction alone cost slightly less per run than the briefing (\ComparisonLogFailureDetectionPiPromptCost{} versus \ComparisonLogFailureDetectionPiBriefingCost{}), even though it required more model calls.\par
+
+\clearpage
+
+\subsection*{8.2 How Consistent Were the Savings?}
+
+Across all three trials, the briefing reduced mean model calls by \SecEightReduction{\PiBriefingVsPiCallsChange} and mean input by \SecEightReduction{\PiBriefingVsPiInputChange} compared with Pi. Both met my criteria in Section 7. Adding the tool to the instruction reduced model calls further. For input tokens, the interval for that comparison included zero.\par
+
+\begin{table}[!htbp]
+\centering
+\caption{\small Mean paired differences per run and 95\% bootstrap intervals.}
+
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+\textbf{Comparison} & \textbf{Model calls} & \textbf{Input tokens}\\\midrule
+Briefing \ensuremath{-} Pi & \PiBriefingVsPiCallsDifference{} [\PiBriefingVsPiCallsLow{}, \PiBriefingVsPiCallsHigh{}] & \PiBriefingVsPiInputDifference{} [\PiBriefingVsPiInputLow{}, \PiBriefingVsPiInputHigh{}]\\
+Prompt \ensuremath{-} Pi & \PiPromptVsPiCallsDifference{} [\PiPromptVsPiCallsLow{}, \PiPromptVsPiCallsHigh{}] & \PiPromptVsPiInputDifference{} [\PiPromptVsPiInputLow{}, \PiPromptVsPiInputHigh{}]\\
+Briefing \ensuremath{-} prompt & \PiBriefingVsPiPromptCallsDifference{} [\PiBriefingVsPiPromptCallsLow{}, \PiBriefingVsPiPromptCallsHigh{}] & \PiBriefingVsPiPromptInputDifference{} [\PiBriefingVsPiPromptInputLow{}, \PiBriefingVsPiPromptInputHigh{}]\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.86\linewidth]{paired_plot.pdf}
+\caption{\small Each difference subtracts the second configuration from the first. Negative values indicate fewer calls or tokens. Filled circles include all trials. Open circles include trials 2 and 3 only.}
+\end{figure}
+
+\par\noindent\textbf{Model calls}
+
+The briefing averaged \TrialOnePiBriefingCalls{}, \TrialTwoPiBriefingCalls{}, and \TrialThreePiBriefingCalls{} calls in the three trials. In trials 2 and 3, it still saved \SecEightReduction{\LatePiBriefingVsPiCallsDifference} calls per run compared with Pi and \SecEightReduction{\LatePiBriefingVsPiPromptCallsDifference} compared with the instruction alone. The 95\% interval for that additional saving was \SecEightReduction{\LatePiBriefingVsPiPromptCallsHigh} to \SecEightReduction{\LatePiBriefingVsPiPromptCallsLow} calls. The difference between the instruction alone and Pi was inconclusive in those trials.\par
+
+\par\noindent\textbf{Input tokens}
+
+In trial 1, Pi searched outside the workspace in SQL cases 001 and 003. In trial 3, \texttt{pi-prompt} made a similarly long search in case 003 and \texttt{pi-briefing} in case 001. In a post hoc calculation, these \NumberWord{\SearchedCases} cases accounted for \PostHocPiBriefingVsPiInputFromSearchedShare{} of the mean input reduction. In the planned check excluding both cases from every configuration, the briefing saved \RetainedInputSaved{} tokens per run (\RetainedInputPercent{}) compared with Pi.\par
+
+In trials 2 and 3 alone, the briefing used fewer tokens in \LatePiBriefingVsPiInputFewer{} of \TrialOnePiRuns{} cases. Even so, its mean input was \SecEightReduction{\LatePiBriefingVsPiInputDifference} tokens higher than Pi's. The 95\% interval ranged from \LatePiBriefingVsPiInputLow{} to \LatePiBriefingVsPiInputHigh{} tokens. The median paired difference was still \LatePiBriefingVsPiInputMedian{} tokens. A few long runs could reverse the mean even when most cases used fewer tokens.\par
+
+\clearpage
+
+\subsection*{8.3 Where the Agent Saved Calls}
+
+Initial inspection accounted for most of the change. It took \SecEightReduction{\MechanismPiBriefingVsPiOpeningDifference} fewer model calls per run with the briefing, out of an overall reduction of \SecEightReduction{\PiBriefingVsPiCallsDifference} calls. The number of calls after inspection did not increase on average. I did not calculate a confidence interval for those later calls.\par
+
+\begin{table}[!htbp]
+\centering
+\caption{\small How the agent inspected the workspace.}
+
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Measure} & \textbf{Pi} & \textbf{Prompt} & \textbf{Briefing}\\\midrule
+Mean initial inspection calls & \MechanismPiOpening{} & \MechanismPiPromptOpening{} & \MechanismPiBriefingOpening{}\\
+Mean subsequent calls & \MechanismPiLater{} & \MechanismPiPromptLater{} & \MechanismPiBriefingLater{}\\
+Runs that opened the skill & \MechanismPiSkillRuns{} & \MechanismPiPromptSkillRuns{} & \MechanismPiBriefingSkillRuns{}\\
+Runs that read a file again & \MechanismPiAgainRuns{} & \MechanismPiPromptAgainRuns{} & \MechanismPiBriefingAgainRuns{}\\
+Runs with all texts and schemas visible after call one & \ScreenPiStructureFirstCall{} & \ScreenPiPromptStructureFirstCall{} & \ScreenPiBriefingStructureFirstCall{}\\
+\bottomrule\end{tabular*}
+\end{table}
+
+The agent used the tool on its first call in \MechanismPiBriefingToolFirstCall{} of \ComparisonPiBriefingRuns{} runs. I included all \NumberWord{\the\numexpr\ComparisonPiBriefingRuns-\MechanismPiBriefingToolRuns\relax} runs in which it went unused. In my exploratory check, the first call displayed all starting text files and database schemas in \ScreenPiBriefingStructureFirstCall{} briefing runs and in none of the other runs. This measure excludes database rows. The agent could use the displayed information on its next call.\par
+
+\subsection*{8.4 Did Cases with More Files Benefit More?}
+
+I predicted larger savings when the agent needed several inspections. I used the number of starting files to approximate that need. Here, I calculated savings by subtracting \texttt{pi-briefing} from Pi, so positive values indicate savings.\par
+
+\begin{table}[!htbp]
+\centering
+\caption{\small Savings per run compared with Pi.}
+
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\textbf{Measure} & \textbf{Several files (\SeveralFilesCases{})} & \textbf{One file (\OneFileCases{})} & \textbf{Gap} & \textbf{95\% interval for gap}\\\midrule
+Model calls & \SeveralFilesCallsSaved{} & \OneFileCallsSaved{} & \SeveralFilesCallsGap{} & \SeveralFilesCallsLow{} to \SeveralFilesCallsHigh{}\\
+Input tokens & \SeveralFilesInputSaved{} & \OneFileInputSaved{} & \SeveralFilesInputGap{} & \SeveralFilesInputLow{} to \SeveralFilesInputHigh{}\\
+\bottomrule\end{tabular*}
+\end{table}
+
+Both intervals narrowly excluded zero, supporting my prediction across all trials. Both included zero when I used only trials 2 and 3. In a post hoc check, I removed SQL cases 001 and 003 and again found no clear advantage for cases with several files. A single command can read several small files, while one large log may require several inspections. File count was a weak predictor of the savings.\par
+
+\clearpage\subsection*{8.5 Cost and Latency}
+
+Of the \SecEightReduction{\PiBriefingVsPiInputDifference} input tokens saved per run compared with Pi, \SecEightReduction{\PiBriefingVsPiCachedDifference} were cached. DeepSeek charged much less for cached input, so reducing total input had a smaller effect on cost. Mean cost fell by \SecEightReduction{\PiBriefingVsPiCostChange}. Mean output also fell from \ComparisonPiOutput{} to \ComparisonPiBriefingOutput{} tokens per run.\par
+
+With the briefing, the agent finished \SecEightReduction{\PiBriefingVsPiSecondsDifference} seconds sooner on average than with Pi. In trials 2 and 3, the intervals for both cost and latency included zero. Compared with the instruction alone, the tool's effect on cost, latency, and output was inconclusive. Provider speed varied, and Pi's first trial ran earlier. My computer ran on battery for part of trial 2, affecting an equal number of runs in each configuration. These conditions limit what I can conclude about latency.\par
+
+\endgroup

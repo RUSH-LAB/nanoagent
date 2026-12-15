@@ -1224,7 +1224,7 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
 #
 # Every request to the model is timed around Hermes's own request methods, with the usage Hermes
 # reads from its response, and every tool through Hermes's tool callbacks, failed when Hermes itself
-# would call it failed. The run's tokens are Hermes's own account of them. A subagent (delegate_task's
+# would call it failed; a tool call Hermes answers without running it, from the next request (HermesRelay.unrun). The run's tokens are Hermes's own account of them. A subagent (delegate_task's
 # child agent, run in this process) is relayed as its own, from its run's start to its final response,
 # its requests and tools through the same methods and callbacks, and is not profiled.
 
@@ -1277,6 +1277,7 @@ class HermesRelay:
         # Once Hermes has answered, the run is over, as `hermes -z` ends there: nothing after is relayed.
         self.closed = False
         self.unknown: str | None = None  # the first status of a kind HERMES_STATUS does not hold
+        self.answered: set[str] = set()  # the tool calls whose results the relay has reported
 
     def emit(self, event: dict[str, Any]) -> None:
         if not self.closed:
@@ -1297,6 +1298,22 @@ class HermesRelay:
                 self.summaries.add(json.dumps(content))
                 self.emit({"type": "note", "kind": "compaction", "text": "Hermes compacted its context into a summary, the injected turn below", **nested})
 
+    def unrun(self, messages: list[dict[str, Any]]) -> None:
+        """Hermes answers some tool calls itself, without running them or calling its tool callbacks: a tool it
+        does not have, arguments that are not JSON, the other calls of such a turn. Each tool result in the request
+        that no callback reported is relayed as a failed call, its arguments as the model sent them and its result
+        as Hermes sent it."""
+        asked = {call["id"]: call["function"] for message in messages if message.get("role") == "assistant" for call in message.get("tool_calls") or []}
+        for message in messages:
+            if message.get("role") != "tool" or (call := message["tool_call_id"]) in self.answered:
+                continue
+            self.answered.add(call)
+            name, content = asked[call]["name"], message["content"]
+            self.profiler.tool_start(call, name)
+            self.profiler.tool_end(call, is_error=True)
+            self.emit({"type": "tool_start", "id": call, "name": name})
+            self.emit({"type": "tool", "id": call, "name": name, "arguments": asked[call]["arguments"], "output": content if isinstance(content, str) else json.dumps(content), "is_error": True})
+
     def request(self, agent: Any, call: Any, api_kwargs: dict[str, Any], *, on_first_delta: Any = None) -> Any:
         if (subagent := getattr(agent, "_subagent_id", None)) is not None:
             return self.subagent_request(subagent, call, api_kwargs, on_first_delta)
@@ -1305,6 +1322,7 @@ class HermesRelay:
             if not closed:
                 self.depth += 1
             if self.depth == 1 and not closed:
+                self.unrun(api_kwargs["messages"])
                 self.compacted(api_kwargs["messages"], {})
                 if self.failed is not None:
                     self.emit({"type": "note", "kind": "retry", "text": f"the request is sent again after: {self.failed}"})
@@ -1406,6 +1424,7 @@ class HermesRelay:
                 return
             if subagent is None:
                 self.profiler.tool_end(call_id, is_error=failed)
+            self.answered.add(call_id)
             output = result if isinstance(result, str) else json.dumps(result, default=str)
             self.emit({"type": "tool", "id": call_id, "name": name, "arguments": arguments, "output": output, "is_error": failed, **({} if subagent is None else {"parent": subagent})})
 

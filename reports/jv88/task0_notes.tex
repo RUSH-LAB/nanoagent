@@ -1,0 +1,30 @@
+\bigskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Model calls recorded and answered.}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrl@{}}\toprule
+Recorded & Answered & Difference \\\midrule
+\addlinespace\multicolumn{3}{@{}l}{\textit{sql-query-repair 004, codex, qwen3-coder-next}}\\
+303 & 304 & call 304 answered, not counted: the run timed out after 900 s \\
+\addlinespace\multicolumn{3}{@{}l}{\textit{dependency-ordering 003, codex, qwen3-coder-next}}\\
+255 & 256 & call 256 answered, not counted: the run timed out after 900 s \\
+\addlinespace\multicolumn{3}{@{}l}{\textit{dependency-ordering 009, pi, qwen3-coder-next}}\\
+1 & 0 & call 1 refused with 429, counted \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{Runs made again after a suspension of the computer.}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Run & Outcome & Input & Output & Calls & Latency (s) & Cost \\\midrule
+\addlinespace\multicolumn{7}{@{}l}{\textit{log-failure-detection 007, claude, deepseek-v4.1-flash-1017}}\\
+interrupted, not counted & right & 82,462 & 4,258 & 7 & 31.3 & \$0.01130 \\
+replacement, counted & right & 47,437 & 2,621 & 5 & 10.4 & \$0.00676 \\
+\addlinespace\multicolumn{7}{@{}l}{\textit{sql-query-repair 003, pi, qwen3-coder-next}}\\
+interrupted, not counted & error & 12,081,456 & 46,615 & 271 & 900.0 & \$0.89479 \\
+replacement, counted & wrong & 31,312 & 2,197 & 11 & 36.0 & \$0.00445 \\
+\addlinespace\multicolumn{7}{@{}l}{\textit{log-failure-detection 001, codex, qwen3-coder-next}}\\
+interrupted, no result.json, not scored & -- & -- & -- & -- & -- & -- \\
+replacement, counted & wrong & 24,400 & 1,003 & 5 & 16.5 & \$0.00287 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+{\footnotesize\noindent The interrupted run of log-failure-detection 001, codex, qwen3-coder-next left no result.json, so it has no official result and isn't scored. Its replacement is the run that counts, and is wrong.\par}

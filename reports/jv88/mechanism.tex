@@ -1,0 +1,52 @@
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{The mechanism: means per run, and counts out of all runs, replies or files.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & pi & pi-prompt & pi-briefing \\\midrule
+\addlinespace\multicolumn{4}{@{}l}{\textit{Predefined: secondary measurements and the mechanism check}}\\
+Initial inspection, model calls & 2.35 & 2.18 & 1.24 \\
+Subsequent model calls & 2.46 & 2.09 & 2.19 \\
+Total model calls (primary) & 4.81 & 4.27 & 3.43 \\
+Runs that used the added tool & 0/150 & 0/150 & 146/150 \\
+\quad in the first model call & 0/150 & 0/150 & 146/150 \\
+Times the tool left a file out / it was read later & 0 / 0 & 0 / 0 & 3 / 3 \\
+Runs that opened the skill & 150/150 & 150/150 & 150/150 \\
+\quad in the first model call & 150/150 & 149/150 & 141/150 \\
+Runs that read something again & 6/150 & 4/150 & 8/150 \\
+Answer block whole, where the reply holds the answer & 120/120 & 120/120 & 120/120 \\
+Requested files there, where files hold the answer & 30/30 & 30/30 & 30/30 \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Exploratory in the same methodology}}\\
+Initial inspections of 1 / 2 / 3 / 4 or more calls & 1 / 102 / 40 / 7 & 1 / 123 / 24 / 2 & 118 / 28 / 4 / 0 \\
+All texts and schemas (rows excluded) after the first call & 0/150 & 0/150 & 143/150 \\
+Input tokens of the initial inspection & 4,780 & 4,425 & 2,316 \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Exploratory: files on screen, defined after four smoke runs and before the other 396 runs}}\\
+All texts and schemas (rows excluded) after the first call & 0/150 & 0/150 & 143/150 \\
+\quad the model call it took, where reached & 2.32 & 2.16 & 1.05 \\
+Text files displayed whole in the end & 219/222 & 219/222 & 222/222 \\
+Database schemas displayed in the end & 32/33 & 33/33 & 33/33 \\
+Inspections ended by a call that still displayed something new & 11/150 & 9/150 & 16/150 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+
+{\footnotesize\noindent The tool gives a database's schema and never its rows, so the two first-call measures count schemas only; the exploratory tables count rows apart. The tool left a file out in these runs only: pi-briefing on log-failure-detection 010, trials 1, 2, 3.\par}
+
+\bigskip\noindent\begin{minipage}{\linewidth}
+\textbf{The mechanism: paired differences per run.}\par\medskip
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrcc@{}}\toprule
+ & Mean difference & 95\% interval & Cases fewer/same/more \\\midrule
+\addlinespace\multicolumn{4}{@{}l}{\textit{Initial inspection, model calls (predefined)}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.11 & \ensuremath{-}1.23 to \ensuremath{-}1.00 & 48 / 2 / 0 \\
+pi-prompt $-$ pi & \ensuremath{-}0.17 & \ensuremath{-}0.29 to \ensuremath{-}0.07 & 23 / 20 / 7 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}0.94 & \ensuremath{-}1.06 to \ensuremath{-}0.81 & 48 / 0 / 2 \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Subsequent model calls (predefined check, without an interval)}}\\
+pi-briefing $-$ pi & \ensuremath{-}0.27 & -- & -- \\
+pi-prompt $-$ pi & \ensuremath{-}0.37 & -- & -- \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Tool calls that read something again (predefined)}}\\
+pi-briefing $-$ pi & \ensuremath{+}0.01 & \ensuremath{-}0.03 to \ensuremath{+}0.07 & 3 / 43 / 4 \\
+pi-prompt $-$ pi & \ensuremath{-}0.03 & \ensuremath{-}0.09 to \ensuremath{+}0.03 & 5 / 41 / 4 \\
+pi-briefing $-$ pi-prompt & \ensuremath{+}0.04 & \ensuremath{-}0.03 to \ensuremath{+}0.13 & 3 / 43 / 4 \\
+\addlinespace\multicolumn{4}{@{}l}{\textit{Model call by which all texts and schemas were displayed, rows excluded (exploratory, files on screen)}}\\
+pi-briefing $-$ pi & \ensuremath{-}1.26 & \ensuremath{-}1.36 to \ensuremath{-}1.17 & 50 / 0 / 0 \\
+pi-prompt $-$ pi & \ensuremath{-}0.16 & \ensuremath{-}0.26 to \ensuremath{-}0.07 & 24 / 18 / 8 \\
+pi-briefing $-$ pi-prompt & \ensuremath{-}1.10 & \ensuremath{-}1.20 to \ensuremath{-}1.00 & 49 / 1 / 0 \\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
