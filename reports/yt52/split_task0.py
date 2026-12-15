@@ -1,6 +1,7 @@
 r"""Split reports/yt52/task0.tex (written by make_numbers.py) into
   task0_tables.tex   - each task's heading and table, followed by its commonest wrong answers (Section 0)
-  task0_failures.tex - each task's heading and its list of failed runs (appendix)
+  task0_failures.tex - each task's heading and its failed runs (appendix), in the form of Yuri's appendix: a line per
+                       model, harness and failure reason, with how many runs failed for it and in which cases
 The generated task0.tex itself is not changed; every count is computed here from its failure lists.
 Run from the top of the repo after make_numbers.py:
   python3 reports/yt52/split_task0.py"""
@@ -22,6 +23,21 @@ def entries(text):
         m = re.match(MODEL + r",\s*[^,]+,\s*case\s*(\d+):\s*(.*)", part.strip(), re.S)
         if m:
             yield m.group(1), m.group(2).strip().rstrip(".").strip()
+
+
+def grouped(text):
+    """The appendix list: runs of one model and harness that failed for the same reason share an item."""
+    text = re.sub(r"^\s*(\\noindent\s*)?Failures:\s*", "", text)
+    every = {}
+    for part in re.split(r";\s*(?=" + MODEL + r",)", text):
+        m = re.match("(" + MODEL + r"),\s*([^,]+),\s*case\s*(\d+):\s*(.*)", part.strip(), re.S)
+        if m:
+            reason = m.group(4).strip().rstrip(".").strip()
+            every.setdefault((m.group(1), m.group(2).strip(), reason), []).append(m.group(3))
+    items = [f"\\item {model}, {harness}, {len(cases)} run{'s' if len(cases) > 1 else ''} (case"
+             f"{'s' if len(set(cases)) > 1 else ''} {', '.join(sorted(set(cases)))}): {reason}"
+             for (model, harness, reason), cases in every.items()] or ["\\item none"]
+    return ["\\begin{itemize}\\itemsep0pt\\small", *items, "\\end{itemize}"]
 
 
 def key(reason):
@@ -61,7 +77,7 @@ def flush():
     global fail_buf
     if fail_buf:
         text = " ".join(l.strip() for l in fail_buf)
-        failures.extend(["", heading or ""] + fail_buf)
+        failures.extend(["", "\\needspace{6\\baselineskip}", heading or ""] + grouped(text))
         s = summary(text)
         if s:
             tables.extend([s, ""])
@@ -76,7 +92,7 @@ for line in lines:
         flush()
         in_fail = False
         heading = line
-        tables.append(line)
+        tables += ["\\needspace{0.3\\textheight}", line]  # the heading stays on the page of its table
         continue
     if "Failures" in line:
         in_fail = True
@@ -91,6 +107,6 @@ flush()
 
 (here / "task0_tables.tex").write_text("\n".join(tables) + "\n")
 (here / "task0_failures.tex").write_text("\n".join(failures).lstrip("\n") + "\n")
-n_fail = sum(1 for l in failures if "Failures" in l)
+n_fail = sum(1 for l in failures if l.startswith("\\begin{itemize}"))
 n_sum = sum(1 for l in tables if l.startswith("\\noindent Commonest"))
 print(f"wrote task0_tables.tex and task0_failures.tex ({n_fail} failure lists, {n_sum} summaries)")

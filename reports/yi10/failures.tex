@@ -1,3 +1,4 @@
+\needspace{6\baselineskip}
 \paragraph{concept-cooccurrence-query.}
 \begin{itemize}\itemsep0pt\small
 \item gpt-oss-120b, claude, 30 runs (cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
@@ -19,6 +20,7 @@
 \item deepseek-v4.1-flash-1017, codex, 1 run (case 009): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
 \item deepseek-v4.1-flash-1017, claude-format, 1 run (case 008): got \textquotesingle{}large language models \& machine translation: 44\textquotesingle{}, expected \textquotesingle{}BLEU score \& machine translation: 78\textquotesingle{}
 \end{itemize}
+\needspace{6\baselineskip}
 \paragraph{tfidf-keyword-extract.}
 \begin{itemize}\itemsep0pt\small
 \item gpt-oss-120b, claude, 15 runs (cases 001, 002, 003, 004, 006, 007, 008, 009, 010): no \textless{}answer\textgreater{} block in the final reply
@@ -43,6 +45,7 @@
 \item gpt-oss-120b, claude-lsh, 1 run (case 009): the answer is [\textquotesingle{}Papers: 84\textquotesingle{}, \textquotesingle{}Terms: smt, pronoun, oov, aspec, prt, metric, bleu, babelnet, edit, subtitle\textquotesingle{}], expected [\textquotesingle{}Papers: 84\textquotesingle{}, \textquotesingle{}Terms: translation, machine, system, language, english, parallel, error, quality, smt, data\textquotesingle{}]
 \item gpt-oss-120b, claude-lsh, 1 run (case 010): the answer is [\textquotesingle{}Papers: 22\textquotesingle{}, \textquotesingle{}Terms: ilse, jna, nursing, storyline, asr, aging, cantonese, corilga, ilmt, s2s, interview, syllable\textquotesingle{}], expected [\textquotesingle{}Papers: 22\textquotesingle{}, \textquotesingle{}Terms: speech, asr, recognition, transcription, language, automatic, corpus, system, interview, home, spoken, error\textquotesingle{}]
 \end{itemize}
+\needspace{6\baselineskip}
 \paragraph{concept-gap-detection.}
 \begin{itemize}\itemsep0pt\small
 \item gpt-oss-120b, claude, 22 runs (cases 001, 002, 003, 004, 005, 006, 008, 009, 010): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
@@ -73,6 +76,7 @@
 \item gpt-oss-120b, claude-lsh, 1 run (case 002): the answer lists \textquotesingle{}none\textquotesingle{}, which is not a gap; the gaps are [\textquotesingle{}contextual embeddings \textbar{} sentence embeddings\textquotesingle{}, \textquotesingle{}machine translation evaluation \textbar{} neural machine translation\textquotesingle{}]
 \item gpt-oss-120b, claude-lsh, 1 run (case 009): the answer lists \textquotesingle{}none\textquotesingle{}, which is not a gap; the gaps are [\textquotesingle{}contextual embeddings \textbar{} sentence embeddings\textquotesingle{}]
 \end{itemize}
+\needspace{6\baselineskip}
 \paragraph{gap-backtest.}
 \begin{itemize}\itemsep0pt\small
 \item gpt-oss-120b, claude, 17 runs (cases 001, 002, 003, 004, 005, 006, 007, 008, 010): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
@@ -122,6 +126,7 @@
 \item deepseek-v4.1-flash-1017, hermes, 1 run (case 002): the answer lists \textquotesingle{}neural machine translation \textbar{} low-resource machine translation\textquotesingle{}, which did not emerge; the answer is [\textquotesingle{}Gaps: 4\textquotesingle{}, \textquotesingle{}few-shot learning \textbar{} zero-shot learning\textquotesingle{}, \textquotesingle{}low-resource machine translation \textbar{} neural machine translation\textquotesingle{}]
 \item deepseek-v4.1-flash-1017, claude-format, 1 run (case 010): the first line is [\textquotesingle{}Gaps: 3\textquotesingle{}], not [\textquotesingle{}Gaps: 2\textquotesingle{}]
 \end{itemize}
+\needspace{6\baselineskip}
 \paragraph{concept-trend-shift.}
 \begin{itemize}\itemsep0pt\small
 \item gpt-oss-120b, claude, 29 runs (cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block

@@ -214,6 +214,7 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                         wrong.setdefault(shape(why(r)), []).append(why(r))
         common = sorted(wrong.items(), key=lambda item: (-len(item[1]), item[0]))[:3]
         parts += [
+            "\\needspace{0.3\\textheight}",  # the heading stays on the page of its table
             f"\\paragraph{{{tex(task)}.}}",
             "\\begin{center}\\small\\resizebox{\\linewidth}{!}{%",
             "\\begin{tabular}{llrrrcrrrr}\\toprule",
@@ -225,7 +226,7 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
                 f"{len(examples)}$\\times$, e.g.\\ \\emph{{{plain(brief(examples[0]))}}}"
                 for _, examples in common) if common else "none") + ". Every failed run is listed in the appendix.\n",
         ]
-        appendix += [f"\\paragraph{{{tex(task)}.}}", "\\begin{itemize}\\itemsep0pt\\small"]
+        appendix += ["\\needspace{6\\baselineskip}", f"\\paragraph{{{tex(task)}.}}", "\\begin{itemize}\\itemsep0pt\\small"]
         appendix += [f"\\item {tex(m)}, {tex(h)}, {len(cases)} run{'s' if len(cases) > 1 else ''} (case"
                      f"{'s' if len(set(cases)) > 1 else ''} {', '.join(sorted(set(cases)))}): {plain(reason)}"
                      for (m, h, reason), cases in every.items()] or ["\\item none"]
@@ -236,7 +237,7 @@ def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]])
 def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> None:
     """The share of runs right and the mean input tokens per run, by task, a bar per harness, on the first model."""
     model = config.models[0]
-    fig, (top, bottom) = plt.subplots(2, 1, figsize=(7, 5), sharex=True)
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(7, 4.4), sharex=True)
     width = 0.8 / len(config.harnesses)
     for i, harness in enumerate(config.harnesses):
         xs = [t + (i - (len(config.harnesses) - 1) / 2) * width for t in range(len(config.tasks))]
@@ -246,10 +247,13 @@ def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]
     top.set_ylabel("Runs right (%)")
     bottom.set_ylabel("Input tokens per run")
     bottom.set_xticks(range(len(config.tasks)), config.tasks, rotation=20, ha="right", fontsize=8)
-    top.legend(fontsize=8, ncol=len(config.harnesses))
-    top.set_title(model, fontsize=9)
+    top.set_ylim(0, 100)
+    # The legend sits above the plot, outside the axes, so it never covers a bar.
+    top.legend(fontsize=7, ncol=len(config.harnesses), loc="lower center", bbox_to_anchor=(0.5, 1.0),
+               frameon=False, columnspacing=1.0, handlelength=1.2)
+    fig.suptitle(model, fontsize=9)
     fig.tight_layout()
-    fig.savefig(HERE / "main_plot.pdf")
+    fig.savefig(HERE / "main_plot.pdf", bbox_inches="tight")
 
 
 def main(config: ReportConfig) -> None:

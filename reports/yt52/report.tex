@@ -13,6 +13,7 @@
 \usepackage[htt]{hyphenat}   % lets long \texttt names break at the margin
 \usepackage{xurl}
 \usepackage{placeins}       % \FloatBarrier keeps the figure in Section 8
+\usepackage{needspace}      % keeps a task's heading on the page of its table
 \usepackage{hyperref}
 \emergencystretch=3em
 \makeatletter\def\input@path{{./}{../}}\makeatother
@@ -231,8 +232,8 @@ of \texttt{find\_skill}; we report how many). The DeepSeek runs serve as a contr
 \section*{8. Experimental Results}
 \begin{figure}[!t]
   \centering
-  \includegraphics[width=\linewidth]{yt52/main_plot.pdf}
-  \includegraphics[width=\linewidth]{yi10/main_plot.pdf}
+  \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{yt52/main_plot.pdf}
+  \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{yi10/main_plot.pdf}
   \caption{Runs right and mean input tokens per run with gpt-oss-120b, by task and harness: Yin Min's tasks (top) and
   Yuri's (bottom) (\texttt{make\_numbers.py}).}
   \label{fig:main}
@@ -340,8 +341,8 @@ returning the top few candidates instead of one, and indexing each skill's body 
 \input{yi10/prompts.tex}
 
 \section*{Appendix: Every Failed Run of Yin Min's Tasks}
-Each list gives one task's failed runs with the verifier's reason or the harness's error (\texttt{yt52/make\_numbers.py};
-split from the Task~0 tables by \texttt{yt52/split\_task0.py}).
+Each line is one model and harness and one failure reason, with how many runs failed for it and in which cases
+(\texttt{yt52/make\_numbers.py}; split from the Task~0 tables by \texttt{yt52/split\_task0.py}).
 
 \input{yt52/task0_failures.tex}
 
