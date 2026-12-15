@@ -1,0 +1,11 @@
+{
+  "prompt": "Forwarding from my advisor, the sketch folder is attached.\n\n\"Before the Philly numbers go into the workshop draft I want them audited. For each token we queried, give me the true count from the shards, the sketch's error, and whether anything breaks the Count-Min bounds. Thanks, Prof. Adeyemi\"",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "cms_config.json": "use-cases/files/003/cms_config.json",
+    "estimates.csv": "use-cases/files/003/estimates.csv",
+    "philly-2026-11-10.txt": "use-cases/files/003/philly-2026-11-10.txt",
+    "philly-2026-11-11.txt": "use-cases/files/003/philly-2026-11-11.txt",
+    "philly-2026-11-12.txt": "use-cases/files/003/philly-2026-11-12.txt"
+  }
+}

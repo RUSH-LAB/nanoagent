@@ -1,0 +1,44 @@
+{
+  "sketch": "nyc-casing",
+  "built_at": "2026-12-11T03:47:25Z",
+  "epsilon": 0.01,
+  "delta": 0.01,
+  "width": 272,
+  "depth": 5,
+  "hash_seed": 1211,
+  "normalization": {
+    "lowercase": false,
+    "strip_urls": true,
+    "strip_mentions": true,
+    "skip_reposts": true,
+    "min_token_length": 2,
+    "stopwords": [
+      "the",
+      "a",
+      "an",
+      "and",
+      "or",
+      "of",
+      "to",
+      "in",
+      "on",
+      "at",
+      "is",
+      "it",
+      "for",
+      "my",
+      "me",
+      "you",
+      "so",
+      "this",
+      "that",
+      "with",
+      "just"
+    ]
+  },
+  "shards": [
+    "nyc-2026-12-08.txt",
+    "nyc-2026-12-09.txt",
+    "nyc-2026-12-10.txt"
+  ]
+}

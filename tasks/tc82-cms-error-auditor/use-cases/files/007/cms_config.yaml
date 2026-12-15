@@ -1,0 +1,39 @@
+sketch: boston-pilot
+built_at: '2026-12-08T04:11:53Z'
+epsilon: 0.02
+delta: 0.01
+width: 136
+depth: 5
+hash_seed: 1207
+normalization:
+  lowercase: true
+  strip_urls: true
+  strip_mentions: true
+  skip_reposts: true
+  min_token_length: 3
+  stopwords:
+  - the
+  - a
+  - an
+  - and
+  - or
+  - of
+  - to
+  - in
+  - 'on'
+  - at
+  - is
+  - it
+  - for
+  - my
+  - me
+  - you
+  - so
+  - this
+  - that
+  - with
+  - just
+shards:
+- boston-2026-12-05.txt
+- boston-2026-12-06.txt
+- boston-2026-12-07.txt

@@ -1,0 +1,39 @@
+sketch: atl-dialect-pilot
+built_at: '2026-11-26T05:02:39Z'
+epsilon: 0.03
+delta: 0.01
+width: 91
+depth: 5
+hash_seed: 1125
+normalization:
+  lowercase: true
+  strip_urls: true
+  strip_mentions: true
+  skip_reposts: true
+  min_token_length: 2
+  stopwords:
+  - the
+  - a
+  - an
+  - and
+  - or
+  - of
+  - to
+  - in
+  - 'on'
+  - at
+  - is
+  - it
+  - for
+  - my
+  - me
+  - you
+  - so
+  - this
+  - that
+  - with
+  - just
+shards:
+- atl-2026-11-23.txt
+- atl-2026-11-24.txt
+- atl-2026-11-25.txt
