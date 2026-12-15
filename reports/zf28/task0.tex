@@ -1,0 +1,34 @@
+\begin{center}\footnotesize
+\begin{tabular}{llrrrcr}\toprule
+Task & Model & Cached & Input & Output & Right & Latency (s) \\\midrule
+event-order-planner & DeepSeek & 2,291 & 6,014 & 865 & 28/30 & 3.6 \\
+ & GLM & 0 & 5,058 & 370 & 5/10 & 9.6 \\
+\addlinespace
+flight-router & DeepSeek & 16,755 & 21,852 & 2,550 & 30/30 & 8.8 \\
+ & GLM & 211 & 10,157 & 635 & 8/10 & 16.0 \\
+\addlinespace
+currency-exchange & DeepSeek & 9,242 & 15,166 & 1,175 & 29/30 & 15.1 \\
+ & GLM & 9,382 & 20,030 & 564 & 6/10 & 21.2 \\
+\addlinespace
+parcel-postage & DeepSeek & 15,121 & 23,847 & 3,512 & 29/30 & 10.5 \\
+ & GLM & 6,829 & 16,684 & 1,315 & 6/10 & 24.3 \\
+\addlinespace
+oscar-film-finder & DeepSeek & 21,871 & 28,723 & 2,660 & 30/30 & 11.1 \\
+ & GLM & 15,814 & 38,901 & 1,362 & 10/10 & 31.7 \\
+\addlinespace
+citations-not-on-pubmed & DeepSeek & 27,328 & 33,061 & 2,399 & 30/30 & 18.1 \\
+ & GLM & 26 & 12,593 & 754 & 9/10 & 22.0 \\
+\addlinespace
+pubmed-coauthor-paper-count & DeepSeek & 6,549 & 13,687 & 860 & 30/30 & 6.1 \\
+ & GLM & 192 & 10,265 & 463 & 10/10 & 13.2 \\
+\addlinespace
+pubmed-full-text-available & DeepSeek & 12,262 & 18,987 & 1,559 & 29/30 & 15.6 \\
+ & GLM & 15,360 & 25,768 & 718 & 8/10 & 24.0 \\
+\addlinespace
+citation-field-mismatch & DeepSeek & 25,660 & 35,033 & 2,261 & 30/30 & 16.1 \\
+ & GLM & 5,696 & 28,039 & 1,120 & 9/10 & 28.4 \\
+\addlinespace
+refill-too-soon & DeepSeek & 3,780 & 7,433 & 1,150 & 30/30 & 4.0 \\
+ & GLM & 0 & 5,239 & 372 & 10/10 & 7.9 \\
+\bottomrule\end{tabular}\end{center}
+\InputIfFileExists{failures_pi.tex}{}{\input{failures_pi_generated.tex}}
