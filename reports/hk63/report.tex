@@ -40,7 +40,7 @@ We ran the five reference harnesses (\texttt{claude}, \texttt{codex}, \texttt{he
 \end{lstlisting}
 A run counts when it is of the benchmark's current version and its task's current code, as in \texttt{./run.sh view}. Adding cases 006--010 changed each task's code hash but not cases 001--005, their prompts, expected answers, skill or verifiers, so runs of cases 001--005 made before that also count (\texttt{report.yaml} lists the earlier hashes). Some GLM runs ended in a 429 from Pearl Research (its shared capacity was full); we removed them from \texttt{outputs/} and made them again, and none of the remade runs ended in an error. The course's \texttt{student-benchmark} branch was unchanged at \texttt{ddce1dbcb} when we checked it on 2026-12-14, so no update retired any of these runs.
 
-Each table below has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Appendix~A lists every failed run with the kind of failure; the full reason of each is in the traces. Figure~\ref{fig:main} shows the same by task on DeepSeek.
+Each table below has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Appendix~A lists every failed run with the kind of failure. Every run we count, with its transcript, is at \url{https://rice.box.com/s/v0vkzlu08xj39y66yvbmclu6pcrp9wzo}: unzipped at the top of a checkout, it is the \texttt{outputs/} folder that \texttt{./run.sh view} and \texttt{make\_numbers.py} read, and its \texttt{index.csv} gives each failure's full reason. Figure~\ref{fig:main} shows the same by task on DeepSeek.
 
 {\setlength{\tabcolsep}{4pt}\input{task0.tex}}
 
@@ -257,7 +257,7 @@ With the model, cases and verifiers held fixed and \cmp\D{Trials} runs per case,
 \appendix
 \section*{Appendix A. Every failed run}
 
-For each task and model, each harness's failed cases; a case that failed in several runs is counted ($\times$3), and a failure is a wrong answer unless marked as a final reply without the \texttt{<answer>} block or as the harness's error. The verifier's full reason or the harness's error for every run is in \texttt{index.csv} of the traces folder (columns \texttt{reason} and \texttt{error}), and each run's \texttt{result.json} has it under \texttt{result}.
+For each task and model, each harness's failed cases; a case that failed in several runs is counted ($\times$3), and a failure is a wrong answer unless marked as a final reply without the \texttt{<answer>} block or as the harness's error. The verifier's full reason or the harness's error for every run is in \texttt{outputs/index.csv} of our runs (Section~0; columns \texttt{reason} and \texttt{error}), and each run's \texttt{result.json} has it under \texttt{result}.
 
 {\footnotesize\input{failures.tex}}
 
