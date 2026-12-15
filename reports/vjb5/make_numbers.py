@@ -102,6 +102,28 @@ KINDS = [  # every kind of failure, in the order the summary lists them
 ]
 
 
+def why(result: dict) -> str:
+    return result["result"]["error"] if result["result"]["error"] is not None else result["result"]["check"]["reason"]
+
+
+def breakable(text: str, limit: int = 300) -> str:
+    """A failure's reason for the page: cut at limit characters, with a line break allowed every 20 characters of a
+    word, so ids and API errors stay within the margins."""
+    text = text if len(text) <= limit else text[:limit] + " ..."
+    return tex(re.sub(r"(\S{20})", "\\1\0", text)).replace("\0", "\\allowbreak{}")
+
+
+def failures(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
+    """The appendix: every failed run, by task, with the verifier's reason or the harness's error."""
+    parts = []
+    for task in config.tasks:
+        lines = [f"{tex(short(model))}, {tex(harness)}, case {r['run']['case']}: {breakable(why(r))}"
+                 for model in config.models for harness in config.harnesses
+                 for r in grouped[task, harness, model] if not right(r)]
+        parts.append(f"\\paragraph{{{tex(task)}.}} " + ("; ".join(lines) if lines else "none") + ".\n")
+    return "\n".join(parts)
+
+
 def number(text: str) -> float | None:
     found = re.search(r"-?[\d,]*\.?\d+", text)
     return float(found.group().replace(",", "")) if found and re.search(r"\d", found.group()) else None
@@ -289,8 +311,9 @@ def main(config: ReportConfig) -> None:
     (HERE / "numbers.tex").write_text(numbers(config, grouped) + "\n".join(macros) + "\n", encoding="utf-8")
     (HERE / "compare.tex").write_text(table, encoding="utf-8")
     (HERE / "task0.tex").write_text(task0(config, grouped), encoding="utf-8")
+    (HERE / "failures.tex").write_text(failures(config, grouped), encoding="utf-8")
     figure(config, grouped)
-    print(f"wrote numbers.tex, task0.tex, compare.tex and main_plot.pdf in {HERE}")
+    print(f"wrote numbers.tex, task0.tex, failures.tex, compare.tex and main_plot.pdf in {HERE}")
 
 
 if __name__ == "__main__":

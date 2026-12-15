@@ -1,5 +1,5 @@
 % The final report. From the repo's top:
-%   uv run --with matplotlib reports/vjb5/make_numbers.py    (writes numbers.tex, task0.tex, compare.tex, main_plot.pdf)
+%   uv run --with matplotlib reports/vjb5/make_numbers.py    (writes numbers.tex, task0.tex, failures.tex, compare.tex, main_plot.pdf)
 %   cd reports/vjb5 && latexmk -pdf report.tex               (writes report.pdf)
 % Every number in the text is a macro from numbers.tex: never type one by hand.
 \documentclass[11pt]{article}
@@ -38,7 +38,8 @@ sweep was
 
 Each table below has one row per model and harness: the mean over its runs of cached, input (cached included) and output
 tokens and latency, and the runs right. After the tables, one summary counts the failed runs of each task by kind of
-failure (read from the verifier's reason or the harness's error) and names the harnesses they happened on.
+failure (read from the verifier's reason or the harness's error) and names the harnesses they happened on; the
+appendix lists every failed run with that reason or error.
 The tables also hold the runs of my harness, dsh-pyrun, and the extra repeats of dsh made for the comparison
 (Sections 5--8), which is why those rows count more runs. A run the benchmark stopped before it recorded a result
 or that ended in an error (\n{Hermes\GO Errors} hermes, \n{Dsh\GO Errors} dsh and \n{DshPyrun\GO Errors} dsh-pyrun attempts on gpt-oss-120b, mostly
@@ -242,5 +243,12 @@ repeat whose cause I did not establish, and on gpt-oss-120b, whose failures are 
 errors rather than excess steps, the change gave no saving and lower accuracy. The idea is worth it where the model
 is reliable and the baseline takes many steps; a natural next step is to pair it with a check of the final
 \texttt{<answer>} against the skill's output format.
+
+\appendix
+\section*{Appendix: every failed run}
+Every failed run of the Task 0 tables, by task: its model, harness and case, then the verifier's reason or the
+harness's error (cut at 300 characters).
+
+{\footnotesize\input{failures.tex}}
 
 \end{document}
