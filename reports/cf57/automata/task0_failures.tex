@@ -1,0 +1,205 @@
+\hypertarget{amfail-dfa-quiz}{}\subsection*{dfa-quiz}
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item there is no key.json \emph{(qwen3.5-flash-02-23 claude: 002, 004, 009; qwen3.5-flash-02-23 codex: 002; qwen3.5-flash-02-23 hermes: 002, 003, 004, 005, 006, 007, 009; qwen3.5-flash-02-23 pi: 002, 002, 003, 003, 004, 004, 005; qwen3.5-flash-02-23 dsh: 002, 003)}
+\item problem 1's rubric misses the mistake of q0 on b going to q1 in its dfa \emph{(qwen3.5-flash-02-23 claude: 001, 007; qwen3.5-flash-02-23 hermes: 001, 008; qwen3.5-flash-02-23 dsh: 007, 008)}
+\item problem 1's dfa is wrong on 'ab': the language accepts it \emph{(qwen3.5-flash-02-23 claude: 008; qwen3.5-flash-02-23 pi: 006, 008)}
+\item key.json is not an object with exactly problems, a list \emph{(qwen3.5-flash-02-23 codex: 006; qwen3.5-flash-02-23 pi: 009)}
+\item problem 1 has not 1 to 3 conditions \emph{(qwen3.5-flash-02-23 claude: 003; qwen3.5-flash-02-23 codex: 003)}
+\item problem 1's dfa is wrong on 'aaaba': the language accepts it \emph{(qwen3.5-flash-02-23 claude: 006; qwen3.5-flash-02-23 pi: 010)}
+\item problem 1's rubric misses the mistake of q0 on 1 going to q1 in its dfa \emph{(qwen3.5-flash-02-23 pi: 009; qwen3.5-flash-02-23 dsh: 009)}
+\item problem 1's rubric misses the mistake of q1 on 0 going to q0 in its dfa \emph{(qwen3.5-flash-02-23 claude: 005; qwen3.5-flash-02-23 dsh: 005)}
+\item problem 1's rubric misses the mistake of q1 on a going to q0 in its dfa \emph{(qwen3.5-flash-02-23 codex: 008; qwen3.5-flash-02-23 pi: 003)}
+\item problem 1's dfa is wrong on 'a': the language rejects it \emph{(qwen3.5-flash-02-23 hermes: 010)}
+\item problem 1's dfa is wrong on 'aaa': the language accepts it \emph{(qwen3.5-flash-02-23 pi: 001)}
+\item problem 1's dfa is wrong on 'aaba': the language accepts it \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 1's dfa is wrong on 'aaba': the language rejects it \emph{(qwen3.5-flash-02-23 pi: 010)}
+\item problem 1's dfa is wrong on 'abaa': the language accepts it \emph{(deepseek-v4.1-flash-1017 pi: 008)}
+\item problem 1's dfa is wrong on 'abb': the language rejects it \emph{(qwen3.5-flash-02-23 pi: 001)}
+\item problem 1's rubric misses the mistake of match\_0\_o\_q0 on b going to match\_1\_o\_q0 in its dfa \emph{(qwen3.5-flash-02-23 codex: 007)}
+\item problem 1's rubric misses the mistake of q0 on 1 going to q0 in its dfa \emph{(qwen3.5-flash-02-23 pi: 005)}
+\item problem 1's rubric misses the mistake of q0 on a going to q0 in its dfa \emph{(qwen3.5-flash-02-23 claude: 010)}
+\item problem 1's rubric misses the mistake of q1 on 0 going to q1 in its dfa \emph{(qwen3.5-flash-02-23 codex: 005)}
+\item problem 1's rubric misses the mistake of q1 on b going to q0 in its dfa \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item problem 1's rubric misses the mistake of q1 on b going to q1 in its dfa \emph{(qwen3.5-flash-02-23 codex: 001)}
+\item problem 1's rubric misses the mistake of q10 on b going to q10 in its dfa \emph{(qwen3.5-flash-02-23 dsh: 006)}
+\item problem 1's rubric misses the mistake of q2 on 0 going to q0 in its dfa \emph{(qwen3.5-flash-02-23 dsh: 004)}
+\item problem 1's rubric misses the mistake of q2 on a going to q0 in its dfa \emph{(qwen3.5-flash-02-23 pi: 001)}
+\item problem 1's rubric misses the mistake of q3 on c going to q0 in its dfa \emph{(qwen3.5-flash-02-23 pi: 007)}
+\item problem 1's rubric misses the mistake of q4 on b going to q0 in its dfa \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 1's rubric misses the mistake of s on b going to s in its dfa \emph{(qwen3.5-flash-02-23 pi: 010)}
+\item problem 1's rubric misses the mistake of s0\_0\_0 on a going to s1\_0\_1 in its dfa \emph{(qwen3.5-flash-02-23 pi: 007)}
+\item problem 1's rubric misses wrong answer 1 the TA gave for it \emph{(qwen3.5-flash-02-23 pi: 004)}
+\item problem 1's rubric points add up to 10, not 8 \emph{(qwen3.5-flash-02-23 codex: 010)}
+\item problem 1's rubric points add up to 10.5, not 10 \emph{(qwen3.5-flash-02-23 pi: 009)}
+\item problem 1's rubric points add up to 17.36, not 15 \emph{(qwen3.5-flash-02-23 codex: 004)}
+\item problem 1's rubric points add up to 6.00, not 5 \emph{(qwen3.5-flash-02-23 pi: 005)}
+\item problem 1's rubric string '' points Decimal('0') are not a positive number with at most two decimals \emph{(qwen3.5-flash-02-23 dsh: 010)}
+\item problem 1's rubric string '' points Decimal('0.6667') are not a positive number with at most two decimals \emph{(qwen3.5-flash-02-23 codex: 009)}
+\item problem 1's rubric string 'ab' points Decimal('1.4200000000000002') are not a positive number with at most two decimals \emph{(qwen3.5-flash-02-23 dsh: 001)}
+\item problem 1's rubric string 'bbbbbbbb' points Decimal('-0.5') are not a positive number with at most two decimals \emph{(qwen3.5-flash-02-23 pi: 002)}
+\item problem 2's dfa is wrong on 'abaa': the language accepts it \emph{(deepseek-v4.1-flash-1017 pi: 010)}
+\item problem 2's rubric misses the mistake of q11 on b going to q00 in its dfa \emph{(qwen3.5-flash-02-23 pi: 007)}
+\item problem 3's dfa is wrong on 'abaa': the language accepts it \emph{(deepseek-v4.1-flash-1017 pi: 010)}
+\item problem 4's rubric misses the mistake of q0 on b going to q1 in its dfa \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item quiz.tex problem 1 does not state its language as: all strings of a's and b's that start with a and have a number of a's that leaves remainder 0 when divided by 2. \emph{(deepseek-v4.1-flash-1017 claude: 010)}
+\end{itemize}
+\hypertarget{amfail-regex-quiz}{}\subsection*{regex-quiz}
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item there is no key.json \emph{(qwen3.5-flash-02-23 claude: 001, 004, 005, 009; qwen3.5-flash-02-23 codex: 004, 009; qwen3.5-flash-02-23 hermes: 002, 003, 004, 005, 006, 008, 009; qwen3.5-flash-02-23 pi: 002, 003, 004, 004, 005, 005, 005, 007, 009, 009, 009; qwen3.5-flash-02-23 dsh: 002, 004, 005, 009)}
+\item problem 1's rubric misses the mistake of (a|b)*aba(a|b)* written as ((a|b)*aba(a|b)*)* in its regex \emph{(qwen3.5-flash-02-23 pi: 001; qwen3.5-flash-02-23 dsh: 001)}
+\item problem 1's rubric misses the mistake of a|b written as a in its regex \emph{(qwen3.5-flash-02-23 pi: 001, 001)}
+\item problem 2's rubric misses the mistake of (a|b)*ba(a|b)* written as (a|b)*ba in its regex \emph{(qwen3.5-flash-02-23 claude: 010; qwen3.5-flash-02-23 pi: 010)}
+\item problem 1 does not have exactly the fields ['given', 'kind', 'points', 'regex', 'rubric'] \emph{(qwen3.5-flash-02-23 codex: 010)}
+\item problem 1's regex '(a|b)*ab((a|b)*b)?' is not a regex: '?' at character 18 is not a symbol of the alphabet, ε, ∅, |, *, + or a parenthesis \emph{(qwen3.5-flash-02-23 dsh: 007)}
+\item problem 1's regex '(b|ab)*(a?aa(a|b)*b)' is not a regex: '?' at character 10 is not a symbol of the alphabet, ε, ∅, |, *, + or a parenthesis \emph{(qwen3.5-flash-02-23 hermes: 007)}
+\item problem 1's regex is wrong on 'a': the answer language accepts it \emph{(qwen3.5-flash-02-23 hermes: 010)}
+\item problem 1's regex is wrong on 'a': the answer language rejects it \emph{(qwen3.5-flash-02-23 pi: 003)}
+\item problem 1's regex is wrong on 'aba': the answer language accepts it \emph{(qwen3.5-flash-02-23 codex: 007)}
+\item problem 1's regex is wrong on 'ba': the answer language accepts it \emph{(qwen3.5-flash-02-23 dsh: 003)}
+\item problem 1's rubric misses the mistake of (0|1)* written as (0|1)+ in its regex \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item problem 1's rubric misses the mistake of (0|1)*00(0|1)*1 written as (0|1)*0(0|1)*1 in its regex \emph{(qwen3.5-flash-02-23 codex: 008)}
+\item problem 1's rubric misses the mistake of (0|1)*00(0|1)*1 written as (0|1)*001 in its regex \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item problem 1's rubric misses the mistake of (0|1)*101(0|1)* written as ((0|1)*101(0|1)*)* in its regex \emph{(qwen3.5-flash-02-23 claude: 008)}
+\item problem 1's rubric misses the mistake of (1|01)*(0|ε) written as (1|01)*|0|ε in its regex \emph{(qwen3.5-flash-02-23 pi: 004)}
+\item problem 1's rubric misses the mistake of (a*ba*ba*ba*)*a*ba* written as a*ba* in its regex \emph{(qwen3.5-flash-02-23 pi: 003)}
+\item problem 1's rubric misses the mistake of (ab)*a|b(a|b)*|aa(a|b)*|(ab)+(b|aa)(a|b)* written as (ab)*a|b(a|b)*|(ab)+(b|aa)(a|b)* in its regex \emph{(qwen3.5-flash-02-23 pi: 010)}
+\item problem 1's rubric misses the mistake of (a|b)*ab(a|b)* written as (a|b)*ab in its regex \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 1's rubric misses the mistake of (a|b)*ab(a|b)*a written as ((a|b)*ab(a|b)*a)* in its regex \emph{(qwen3.5-flash-02-23 claude: 007)}
+\item problem 1's rubric misses the mistake of (a|b)*b(a|b)* written as b(a|b)* in its regex \emph{(qwen3.5-flash-02-23 dsh: 010)}
+\item problem 1's rubric misses the mistake of (a|b)*bab(a|b)* written as (a|b)*ab(a|b)* in its regex \emph{(qwen3.5-flash-02-23 codex: 005)}
+\item problem 1's rubric misses the mistake of 1|0 written as 1 in its regex \emph{(qwen3.5-flash-02-23 dsh: 008)}
+\item problem 1's rubric misses the mistake of a*ba*(ba*a*ba*ba*)* written as ba*(ba*a*ba*ba*)* in its regex \emph{(qwen3.5-flash-02-23 claude: 003)}
+\item problem 1's rubric misses the mistake of a|b written as b in its regex \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 1's rubric misses the mistake of a|ba*ba*b written as a in its regex \emph{(qwen3.5-flash-02-23 codex: 003)}
+\item problem 1's rubric points add up to 12, not 10 \emph{(qwen3.5-flash-02-23 hermes: 001)}
+\item problem 1's rubric points add up to 14.0, not 10 \emph{(qwen3.5-flash-02-23 pi: 007)}
+\item problem 1's rubric string 'ababa' points Decimal('0') are not a positive number with at most two decimals \emph{(qwen3.5-flash-02-23 pi: 007)}
+\item problem 1's two regexes are the same regex \emph{(qwen3.5-flash-02-23 claude: 002)}
+\item problem 2's rubric misses the mistake of (a|b)*(aa|bb)(a|b)* written as (aa|bb)(a|b)* in its regex \emph{(qwen3.5-flash-02-23 claude: 006)}
+\item problem 2's rubric misses the mistake of (a|b)*bb(a|b)* written as ((a|b)*bb(a|b)*)* in its regex \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 2's rubric misses the mistake of 0|1 written as 1 in its regex \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item problem 2's rubric misses the mistake of a|b written as a in its regex \emph{(qwen3.5-flash-02-23 codex: 006)}
+\item problem 3 says the regexes are equivalent, but they differ on 'ab' \emph{(qwen3.5-flash-02-23 pi: 002)}
+\item problem 3's regex 'epsilon|a|b|(a|b)*a|(a|b)*bb' is not a regex: 'e' at character 1 is not a symbol of the alphabet, ε, ∅, |, *, + or a parenthesis \emph{(qwen3.5-flash-02-23 pi: 010)}
+\item problem 3's rubric points add up to 16, not 15 \emph{(qwen3.5-flash-02-23 dsh: 006)}
+\item problem 6's witness 'ab' is not a shortest one: 'a' has length 1 \emph{(qwen3.5-flash-02-23 codex: 002)}
+\item quiz.tex problem 1 does not state its language as: all strings of a's and b's that contain aa. \emph{(qwen3.5-flash-02-23 codex: 001)}
+\item the reply has no \textless{}answer\textgreater{} block \emph{(qwen3.5-flash-02-23 pi: 002)}
+\end{itemize}
+\hypertarget{amfail-pumping-quiz}{}\subsection*{pumping-quiz}
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item there is no key.json \emph{(qwen3.5-flash-02-23 claude: 001, 003, 004, 007, 008; qwen3.5-flash-02-23 codex: 003, 004, 005, 008; qwen3.5-flash-02-23 hermes: 002, 004, 008, 010; qwen3.5-flash-02-23 pi: 003, 003, 004, 004, 004, 008, 008, 008; qwen3.5-flash-02-23 dsh: 003, 008)}
+\item problem 1's pitfall 1's refutation does not hold: pumping with i = 0 on that split leaves the language \emph{(qwen3.5-flash-02-23 claude: 005; qwen3.5-flash-02-23 codex: 001, 002; qwen3.5-flash-02-23 pi: 002, 005, 010; qwen3.5-flash-02-23 dsh: 002)}
+\item problem 1's pitfall 1's refutation does not hold: at p = 2 its string is in the language and at least p long, so a split is needed \emph{(qwen3.5-flash-02-23 claude: 006; qwen3.5-flash-02-23 pi: 001, 002; qwen3.5-flash-02-23 dsh: 004)}
+\item problem 1's pitfall 1's refutation does not hold: at p = 2 its string is not in the language or shorter than p, so give no split \emph{(qwen3.5-flash-02-23 hermes: 003; qwen3.5-flash-02-23 pi: 005; qwen3.5-flash-02-23 dsh: 005, 006)}
+\item problem 1's pitfall 1's refutation does not hold: at p = 3 its string is not in the language or shorter than p, so give no split \emph{(qwen3.5-flash-02-23 claude: 009; qwen3.5-flash-02-23 pi: 002, 006; qwen3.5-flash-02-23 dsh: 007)}
+\item problem 1's pitfall 1's refutation does not hold: at p = 5 its string is not in the language or shorter than p, so give no split \emph{(qwen3.5-flash-02-23 codex: 010; qwen3.5-flash-02-23 hermes: 006; qwen3.5-flash-02-23 pi: 007)}
+\item problem 1's pitfall 1 does not have exactly the fields ['p', 'points', 'pump', 'string', 'x', 'y'] \emph{(qwen3.5-flash-02-23 claude: 002; qwen3.5-flash-02-23 hermes: 001)}
+\item problem 1's pitfall 1's p is not a whole number from 1 to 8 \emph{(qwen3.5-flash-02-23 pi: 007; qwen3.5-flash-02-23 dsh: 001)}
+\item problem 1's pitfall 2's refutation does not hold: pumping with i = 2 on that split leaves the language \emph{(qwen3.5-flash-02-23 codex: 009; qwen3.5-flash-02-23 pi: 007)}
+\item problem 1's alphabet is ['a', 'b'], not ['0', '1'] \emph{(qwen3.5-flash-02-23 pi: 010)}
+\item problem 1's pitfall 1 has a block word 'ab' that is not 1 to 4 symbols of the alphabet \emph{(qwen3.5-flash-02-23 pi: 010)}
+\item problem 1's pitfall 1's refutation does not hold: at p = 1 its string is in the language and at least p long, so a split is needed \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 1's pitfall 1's refutation does not hold: at p = 4 its string is not in the language or shorter than p, so give no split \emph{(qwen3.5-flash-02-23 dsh: 010)}
+\item problem 1's pitfall 1's refutation does not hold: pumping with i = 2 on that split leaves the language \emph{(qwen3.5-flash-02-23 pi: 005)}
+\item problem 1's pitfall 2 does not have exactly the fields ['p', 'points', 'pump', 'string', 'x', 'y'] \emph{(qwen3.5-flash-02-23 codex: 007)}
+\item problem 1's pitfall 2 has a block word '001100' that is not 1 to 4 symbols of the alphabet \emph{(qwen3.5-flash-02-23 claude: 010)}
+\item problem 1's pitfall 3's refutation does not hold: at p = 4 its string is not in the language or shorter than p, so give no split \emph{(qwen3.5-flash-02-23 pi: 009)}
+\item problem 1's pitfall 3's refutation does not hold: pumping with i = 0 on that split leaves the language \emph{(qwen3.5-flash-02-23 pi: 009)}
+\item problem 1's proof loses: at p = 2 the split with |x| = 0, |y| = 1 stays in the language for every pumping value \emph{(qwen3.5-flash-02-23 pi: 003)}
+\item problem 2's alphabet is ['a'], not ['a', 'b'] \emph{(qwen3.5-flash-02-23 hermes: 009)}
+\item problem 2's copies language does not have exactly the fields ['alphabet', 'family'] \emph{(qwen3.5-flash-02-23 pi: 001)}
+\item problem 2's pitfall 1's p is not a whole number from 1 to 8 \emph{(qwen3.5-flash-02-23 hermes: 007)}
+\item problem 2's pitfall 1's refutation does not hold: at p = 2 its string is in the language and at least p long, so a split is needed \emph{(qwen3.5-flash-02-23 codex: 006)}
+\item problem 2's pitfall 1's refutation does not hold: at p = 3 its string is not in the language or shorter than p, so give no split \emph{(qwen3.5-flash-02-23 hermes: 005)}
+\item problem 2's pitfall 2 repeats an earlier pitfall \emph{(deepseek-v4.1-flash-1017 hermes: 002)}
+\item problem 2's pitfall 2's refutation does not hold: at p = 4 its string is in the language and at least p long, so a split is needed \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 2's pitfall 2's refutation does not hold: at p = 5 its string is in the language and at least p long, so a split is needed \emph{(qwen3.5-flash-02-23 dsh: 009)}
+\item problem 3's alphabet is ['a'], not ['a', 'b'] \emph{(qwen3.5-flash-02-23 pi: 009)}
+\item problem 3's pitfall 2 has a block count [0, 1, -1] that is negative for some p from 1 to 8 \emph{(deepseek-v4.1-flash-1017 dsh: 006)}
+\item problem 4's pitfall 3 repeats an earlier pitfall \emph{(deepseek-v4.1-flash-1017 dsh: 003)}
+\end{itemize}
+\hypertarget{amfail-cfg-quiz}{}\subsection*{cfg-quiz}
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item there is no key.json \emph{(qwen3.5-flash-02-23 claude: 001, 004, 006, 007, 009; qwen3.5-flash-02-23 codex: 004, 005, 009, 010; qwen3.5-flash-02-23 hermes: 002, 003, 004, 006, 009, 010; qwen3.5-flash-02-23 pi: 004, 004, 005, 009, 009, 010, 010; qwen3.5-flash-02-23 dsh: 001, 004, 009)}
+\item timed out after 900 s \emph{(deepseek-v4.1-flash-1017 codex: 008; deepseek-v4.1-flash-1017 pi: 003; qwen3.5-flash-02-23 claude: 005; qwen3.5-flash-02-23 hermes: 005; qwen3.5-flash-02-23 dsh: 005)}
+\item problem 1's given grammar is not a grammar: 'e' in 'S -\textgreater{} aSb | epsilon' is neither a variable nor a symbol of the alphabet \emph{(qwen3.5-flash-02-23 codex: 003; qwen3.5-flash-02-23 dsh: 003)}
+\item problem 1's grammar is not a grammar: 'e' in 'S -\textgreater{} aSb | epsilon' is neither a variable nor a symbol of the alphabet \emph{(qwen3.5-flash-02-23 codex: 001; qwen3.5-flash-02-23 pi: 005)}
+\item problem 1's rubric misses the mistake of S -\textgreater{} bSb without its S at position 2 in its grammar \emph{(qwen3.5-flash-02-23 codex: 006; qwen3.5-flash-02-23 dsh: 006)}
+\item RunnerError: Output data may contain inappropriate content. \emph{(qwen3.5-flash-02-23 pi: 002)}
+\item key.json is not JSON: Expecting ',' delimiter: line 30 column 13 (char 3136) \emph{(qwen3.5-flash-02-23 dsh: 010)}
+\item problem 1's alphabet is ['a', 'b', 'c'], not ['a', 'b'] \emph{(deepseek-v4.1-flash-1017 claude: 009)}
+\item problem 1's alphabet is ['a', 'b'], not ['a', 'b', 'c'] \emph{(qwen3.5-flash-02-23 claude: 008)}
+\item problem 1's given grammar is not a grammar: 'e' in 'S -\textgreater{} aSb | eps' is neither a variable nor a symbol of the alphabet \emph{(qwen3.5-flash-02-23 pi: 003)}
+\item problem 1's grammar is not a grammar: '(' in 'S -\textgreater{} SS | (S) | ε' is neither a variable nor a symbol of the alphabet \emph{(qwen3.5-flash-02-23 claude: 002)}
+\item problem 1's grammar is not a grammar: '\\' in 'S -\textgreater{} (S)S | \\epsilon' is neither a variable nor a symbol of the alphabet \emph{(qwen3.5-flash-02-23 claude: 010)}
+\item problem 1's grammar is not a grammar: 'e' in 'S0 -\textgreater{} eps' is neither a variable nor a symbol of the alphabet \emph{(qwen3.5-flash-02-23 pi: 003)}
+\item problem 1's grammar is not a grammar: 'e' in 'U -\textgreater{} aUb | epsilon' is neither a variable nor a symbol of the alphabet \emph{(qwen3.5-flash-02-23 pi: 009)}
+\item problem 1's grammar is not a grammar: the left side of 'Xa -\textgreater{} a' is not one variable \emph{(qwen3.5-flash-02-23 claude: 003)}
+\item problem 1's grammar is not in Chomsky normal form: S0 -\textgreater{} S: a unit rule \emph{(qwen3.5-flash-02-23 pi: 003)}
+\item problem 1's grammar is wrong on '': the language has it \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item problem 1's grammar is wrong on 'a': the language has it \emph{(qwen3.5-flash-02-23 pi: 007)}
+\item problem 1's grammar is wrong on 'aabc': the language has it \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item problem 1's grammar is wrong on 'c': the language has it \emph{(qwen3.5-flash-02-23 codex: 008)}
+\item problem 1's rubric misses Dana Ito's wrong grammar \emph{(qwen3.5-flash-02-23 pi: 005)}
+\item problem 1's rubric misses the mistake of A -\textgreater{} aAb with its A at position 2 written as S in its grammar \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item problem 1's rubric misses the mistake of S -\textgreater{} aSbS without its S at position 2 in its grammar \emph{(qwen3.5-flash-02-23 hermes: 008)}
+\item problem 1's rubric misses the mistake of S -\textgreater{} cSc left out in its grammar \emph{(qwen3.5-flash-02-23 dsh: 008)}
+\item problem 1's rubric points add up to 12, not 10 \emph{(qwen3.5-flash-02-23 codex: 007)}
+\item problem 1's rubric points add up to 12.0, not 10 \emph{(qwen3.5-flash-02-23 pi: 001)}
+\item problem 1's rubric points add up to 12.5, not 10 \emph{(qwen3.5-flash-02-23 pi: 001)}
+\item problem 1's rubric points add up to 14.00, not 10 \emph{(qwen3.5-flash-02-23 hermes: 007)}
+\item problem 1's rubric points add up to 17, not 15 \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 1's rubric points add up to 6.20, not 10 \emph{(qwen3.5-flash-02-23 hermes: 001)}
+\item problem 1's rubric says 'aa' is not in the language, but it is  \emph{(qwen3.5-flash-02-23 dsh: 007)}
+\item problem 2 has the same language as an earlier problem \emph{(qwen3.5-flash-02-23 pi: 002)}
+\item problem 2's derivation 2 is not a leftmost derivation of 'abab': step 3 ('abab') is not 'aSb' with its leftmost variable S replaced by one of its rules \emph{(qwen3.5-flash-02-23 pi: 002)}
+\item problem 2's grammar is wrong on 'a': the language has it \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 2's rubric misses the mistake of S -\textgreater{} SS left out in its grammar \emph{(qwen3.5-flash-02-23 pi: 001)}
+\item problem 2's rubric misses the mistake of S -\textgreater{} aS with positions 1 and 2 swapped in its grammar \emph{(qwen3.5-flash-02-23 pi: 007)}
+\item problem 2's rubric misses the mistake of S -\textgreater{} bSb left out in its grammar \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 2's rubric points add up to 12, not 10 \emph{(qwen3.5-flash-02-23 pi: 007)}
+\item problem 2's rubric points add up to 6, not 5 \emph{(qwen3.5-flash-02-23 pi: 004)}
+\item problem 3's derivation 1 is not a leftmost derivation of 'abab': step 5 ('ab(aSb)') is not 'abS' with its leftmost variable S replaced by one of its rules \emph{(qwen3.5-flash-02-23 dsh: 002)}
+\item problem 3's derivation is not a leftmost derivation of '()()()()()': step 12 ('()()()()()()') is not '()()()()()S' with its leftmost variable S replaced by one of its rules \emph{(qwen3.5-flash-02-23 pi: 010)}
+\end{itemize}
+\hypertarget{amfail-tm-quiz}{}\subsection*{tm-quiz}
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item there is no key.json \emph{(qwen3.5-flash-02-23 claude: 004, 005, 007, 009, 010; qwen3.5-flash-02-23 codex: 009, 010; qwen3.5-flash-02-23 hermes: 004, 005, 007, 008, 009, 010; qwen3.5-flash-02-23 pi: 001, 004, 005, 007, 007, 007, 009, 009, 009, 010, 010, 010; qwen3.5-flash-02-23 dsh: 004, 007, 009)}
+\item problem 1's machine is not a machine: state q0's transitions are not keyed by tape symbols \emph{(qwen3.5-flash-02-23 codex: 002; qwen3.5-flash-02-23 pi: 001; qwen3.5-flash-02-23 dsh: 003, 010)}
+\item problem 1's machine is not a machine: its transitions are not an object keyed by its states \emph{(qwen3.5-flash-02-23 pi: 002, 008; qwen3.5-flash-02-23 dsh: 001)}
+\item timed out after 900 s \emph{(qwen3.5-flash-02-23 claude: 008; qwen3.5-flash-02-23 codex: 004; qwen3.5-flash-02-23 dsh: 008)}
+\item problem 1's language is not the TA's problem 1: they differ on 'ba' \emph{(qwen3.5-flash-02-23 pi: 005, 005)}
+\item problem 1's machine does not halt within 1000 steps on 'ab' \emph{(qwen3.5-flash-02-23 codex: 008; qwen3.5-flash-02-23 pi: 004)}
+\item problem 1's machine is not a machine: its reject state 'qr' is not one of its states \emph{(qwen3.5-flash-02-23 codex: 007; qwen3.5-flash-02-23 pi: 003)}
+\item problem 1's machine rejects '', which is in the language \emph{(qwen3.5-flash-02-23 hermes: 001; qwen3.5-flash-02-23 pi: 002)}
+\item problem 1's machine rejects 'abc', which is in the language \emph{(qwen3.5-flash-02-23 pi: 002; qwen3.5-flash-02-23 dsh: 002)}
+\item RunnerError: codex failed: Expecting ',' delimiter: line 1 column 1329 (char 1328) \emph{(qwen3.5-flash-02-23 codex: 005)}
+\item got 'Problem 3: 5 points, 1 step', expected 'Problem 3: 5 points, 1 steps' \emph{(deepseek-v4.1-flash-1017 claude: 007)}
+\item problem 1 does not have exactly the fields ['answer', 'kind', 'points', 'property', 'rice', 'witnesses'] \emph{(qwen3.5-flash-02-23 hermes: 006)}
+\item problem 1 does not have exactly the fields ['kind', 'language', 'machine', 'points', 'rubric'] \emph{(qwen3.5-flash-02-23 claude: 001)}
+\item problem 1 has a condition whose coefficients are not 2 whole numbers from -3 to 3, not all 0 \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item problem 1 is worth Decimal('10.0') points, not 10 \emph{(qwen3.5-flash-02-23 hermes: 002)}
+\item problem 1 says decidable, but the property is neither \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 1's counts language does not have exactly the fields ['alphabet', 'conditions', 'family'] \emph{(qwen3.5-flash-02-23 dsh: 005)}
+\item problem 1's language is not the TA's problem 1: they differ on 'ab' \emph{(qwen3.5-flash-02-23 pi: 004)}
+\item problem 1's language\_infinite property does not have exactly the fields ['name'] \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 1's machine is not a machine: it does not have exactly the fields ['accept', 'input', 'reject', 'start', 'states', 'tape', 'transitions'] \emph{(qwen3.5-flash-02-23 pi: 003)}
+\item problem 1's machine is not a machine: its reject state 'q\_reject' is not one of its states \emph{(qwen3.5-flash-02-23 hermes: 003)}
+\item problem 1's machine is not a machine: its reject state 'reject' is not one of its states \emph{(qwen3.5-flash-02-23 pi: 003)}
+\item problem 1's machine is not a machine: its reject state None is not one of its states \emph{(qwen3.5-flash-02-23 claude: 003)}
+\item problem 1's machine is not a machine: its tape is not a list of different one-character symbols \emph{(deepseek-v4.1-flash-1017 pi: 001)}
+\item problem 1's machine is not a machine: state q0 on a is not [next state, tape symbol, "L" or "R"] \emph{(qwen3.5-flash-02-23 claude: 002)}
+\item problem 1's machine is not a machine: state q1's transitions are not keyed by tape symbols \emph{(qwen3.5-flash-02-23 pi: 001)}
+\item problem 1's machine on '+' rejects, not '' \emph{(qwen3.5-flash-02-23 codex: 003)}
+\item problem 1's machine rejects 'aa', which is in the language \emph{(qwen3.5-flash-02-23 pi: 008)}
+\item problem 1's property has no known name \emph{(qwen3.5-flash-02-23 pi: 006)}
+\item problem 1's rubric misses the mistake of q0 on b going to q0 in its machine \emph{(qwen3.5-flash-02-23 codex: 001)}
+\item problem 2's alphabet is ['a'], not ['a', 'b', 'c'] \emph{(deepseek-v4.1-flash-1017 pi: 002)}
+\item problem 2's machine accepts 'b', which is not in the language \emph{(deepseek-v4.1-flash-1017 claude: 002)}
+\item problem 2's yes witness has neither a plainly empty language nor plainly every string \emph{(qwen3.5-flash-02-23 claude: 006)}
+\item problem 3 says semi-decidable, but the property is neither \emph{(qwen3.5-flash-02-23 dsh: 006)}
+\item problem 4 says semi-decidable, but the property is neither \emph{(qwen3.5-flash-02-23 codex: 006)}
+\item problem 4's machine's input symbols are ['1', '+'], not ['a', 'b'] \emph{(deepseek-v4.1-flash-1017 pi: 008)}
+\item problem 5 says semi-decidable, but the property is neither \emph{(deepseek-v4.1-flash-1017 pi: 008)}
+\end{itemize}

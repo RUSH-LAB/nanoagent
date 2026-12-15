@@ -1,0 +1,3 @@
+task,case,task_code_hash,benchmark_version,model,harness,harness_version,started_at,status,input,output,seconds,cost_usd,model_calls,tool_calls,variant_calls
+pumping-quiz,008,9656a4e8,0.6.2,deepseek/deepseek-v4.1-flash-1017,pi-context,1.8.0+74d32228,20261214T020618777915,pass,264015,24781,89.97746620804537,0.035897988000000006,16,16,
+tm-quiz,005,f524c9a7,0.6.2,deepseek/deepseek-v4.1-flash-1017,pi-context,1.8.0+74d32228,20261214T020618777983,pass,511525,33851,133.4596741659334,0.048706284,17,17,

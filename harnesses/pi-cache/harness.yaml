@@ -1,0 +1,7 @@
+base: pi
+system_prompt: |
+  Read the installed skill. For a single-choice exam with exam.txt, key.csv and responses.csv
+  use grade to produce grades.csv. It handles final selections, labels, positions, wording,
+  formula spacing, single spelling slips and ambiguity. Do not reimplement the scorer.
+mcp_servers:
+  choices: {command: python3, args: [./choices.py, cache]}

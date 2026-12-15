@@ -1,0 +1,14 @@
+_ > make_analysis.AnalysisConfig:
+
+repeats: 3
+# The primary comparison uses the earliest current run of every case.
+variants:
+  exam-digitization: [pi-context, pi-context-index, pi-context-bloom, pi-combined]
+  noisy-mcq-grading: [pi-direct, pi-cache, pi-bloom, pi-combined]
+  semantic-open-grading: [pi-order, pi-lsh, pi-combined]
+  regents-algebra-grading: [pi-combined]
+  regents-ela-grading: [pi-context, pi-context-index, pi-context-bloom, pi-combined]
+stability:
+  exam-digitization: [pi, pi-context, pi-combined]
+  noisy-mcq-grading: [pi, pi-direct, pi-cache, pi-bloom, pi-combined]
+  semantic-open-grading: [pi, pi-order, pi-lsh]
