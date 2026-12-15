@@ -1,0 +1,8 @@
+{
+  "prompt": "Our group is putting together a map of COLING 2022 for a reading seminar. I ran the concept tagger over the proceedings, and its output is attached together with the taxonomy it uses. Which pairs of concepts appear together in six or more papers?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "coling2022_concepts.csv": "use-cases/files/006/coling2022_concepts.csv",
+    "taxonomy.csv": "use-cases/files/006/taxonomy.csv"
+  }
+}

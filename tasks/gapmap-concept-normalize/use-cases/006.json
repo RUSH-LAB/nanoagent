@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm putting together the gap map for my graph learning survey. The screening export and our synonym list are in the folder. This map doesn't merge plurals, my advisor was firm about that. Could you clean the keywords into concepts and save them to concepts_graph.csv?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "graph_survey_export.csv": "use-cases/files/006/graph_survey_export.csv",
+    "synonyms.csv": "use-cases/files/006/synonyms.csv"
+  }
+}

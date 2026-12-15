@@ -1,0 +1,7 @@
+{
+  "prompt": "For the intro of my grant I only want the really tight groupings among these neuroscience concepts, so please use a cutoff of 92: dopamine, entorhinal cortex, episodic memory, grid cells, hippocampus, memory consolidation, optogenetics, place cells, prefrontal cortex, reward prediction error, sleep spindles, spatial memory and working memory. GapMap's pairs are attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "similar_pairs.csv": "use-cases/files/010/similar_pairs.csv"
+  }
+}

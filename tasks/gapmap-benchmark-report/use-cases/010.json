@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you summarize the attached benchmark log, LSH vs the naive baseline? It's the full sweep from last week, six rounds over five corpus sizes, and the 4000 paper naive runs mostly hit the 10 minute timeout. This is just a sanity check, so a single successful run is enough for a method to count at a size.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "results.csv": "use-cases/files/010/results.csv"
+  }
+}

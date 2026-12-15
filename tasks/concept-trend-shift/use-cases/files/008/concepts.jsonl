@@ -1,0 +1,82 @@
+{"concept": "BLEU score", "papers": ["2024.clinicalnlp-1.30"]}
+{"concept": "abstractive summarization", "papers": ["2023.clinicalnlp-1.18"]}
+{"concept": "adapter layers", "papers": ["2024.clinicalnlp-1.9"]}
+{"concept": "adversarial examples", "papers": ["2020.clinicalnlp-1.29"]}
+{"concept": "annotation tools", "papers": ["W19-1910"]}
+{"concept": "behavioral testing", "papers": ["2022.clinicalnlp-1.7"]}
+{"concept": "benchmark datasets", "papers": ["2023.clinicalnlp-1.40", "2024.clinicalnlp-1.64", "W16-4206"]}
+{"concept": "calibration", "papers": ["2020.clinicalnlp-1.19"]}
+{"concept": "chain-of-thought prompting", "papers": ["2024.clinicalnlp-1.15", "2024.clinicalnlp-1.52"]}
+{"concept": "chatbots", "papers": ["2023.clinicalnlp-1.6", "2023.clinicalnlp-1.9"]}
+{"concept": "clinical decision support", "papers": ["2024.clinicalnlp-1.18", "2024.clinicalnlp-1.31", "W16-4207"]}
+{"concept": "clinical natural language processing", "papers": ["2020.clinicalnlp-1.0", "2020.clinicalnlp-1.5", "2022.clinicalnlp-1.0", "2022.clinicalnlp-1.11", "2022.clinicalnlp-1.9", "2023.clinicalnlp-1.0", "2023.clinicalnlp-1.19", "2023.clinicalnlp-1.46", "2024.clinicalnlp-1.0", "W16-4200", "W19-1900"]}
+{"concept": "contextual embeddings", "papers": ["2020.clinicalnlp-1.6", "2020.clinicalnlp-1.7"]}
+{"concept": "contrastive learning", "papers": ["2023.clinicalnlp-1.42"]}
+{"concept": "cross-lingual transfer", "papers": ["2023.clinicalnlp-1.34"]}
+{"concept": "data augmentation", "papers": ["2020.clinicalnlp-1.23", "2020.clinicalnlp-1.30", "2023.clinicalnlp-1.11", "2023.clinicalnlp-1.2", "2023.clinicalnlp-1.28", "2023.clinicalnlp-1.52", "2024.clinicalnlp-1.23"]}
+{"concept": "depression detection", "papers": ["2024.clinicalnlp-1.8"]}
+{"concept": "dialogue summarization", "papers": ["2023.clinicalnlp-1.50", "2023.clinicalnlp-1.51", "2023.clinicalnlp-1.55", "2023.clinicalnlp-1.58"]}
+{"concept": "dialogue systems", "papers": ["2024.clinicalnlp-1.27"]}
+{"concept": "domain adaptation", "papers": ["2023.clinicalnlp-1.30", "2023.clinicalnlp-1.38", "2024.clinicalnlp-1.23", "2024.clinicalnlp-1.27", "2024.clinicalnlp-1.9", "W19-1915"]}
+{"concept": "entity linking", "papers": ["2024.clinicalnlp-1.17", "W19-1912"]}
+{"concept": "evaluation metrics", "papers": ["2023.clinicalnlp-1.7", "2024.clinicalnlp-1.56"]}
+{"concept": "event extraction", "papers": ["2023.clinicalnlp-1.11", "2023.clinicalnlp-1.38", "2024.clinicalnlp-1.42"]}
+{"concept": "event timeline extraction", "papers": ["2024.clinicalnlp-1.53"]}
+{"concept": "factual consistency", "papers": ["2023.clinicalnlp-1.7"]}
+{"concept": "few-shot learning", "papers": ["2023.clinicalnlp-1.41", "2024.clinicalnlp-1.47", "2024.clinicalnlp-1.5"]}
+{"concept": "human evaluation", "papers": ["2022.clinicalnlp-1.4", "2023.clinicalnlp-1.26", "2023.clinicalnlp-1.48"]}
+{"concept": "in-context learning", "papers": ["2023.clinicalnlp-1.36", "2023.clinicalnlp-1.51", "2023.clinicalnlp-1.58", "2024.clinicalnlp-1.33", "2024.clinicalnlp-1.35", "2024.clinicalnlp-1.39", "2024.clinicalnlp-1.56"]}
+{"concept": "information retrieval", "papers": ["2024.clinicalnlp-1.62"]}
+{"concept": "instruction tuning", "papers": ["2024.clinicalnlp-1.13", "2024.clinicalnlp-1.53"]}
+{"concept": "interpretability", "papers": ["2024.clinicalnlp-1.23", "W19-1902"]}
+{"concept": "knowledge distillation", "papers": ["2023.clinicalnlp-1.45"]}
+{"concept": "knowledge graphs", "papers": ["2020.clinicalnlp-1.16", "2023.clinicalnlp-1.32", "2024.clinicalnlp-1.47"]}
+{"concept": "language modeling", "papers": ["2023.clinicalnlp-1.30", "2024.clinicalnlp-1.24"]}
+{"concept": "large language models", "papers": ["2023.clinicalnlp-1.16", "2023.clinicalnlp-1.17", "2023.clinicalnlp-1.19", "2023.clinicalnlp-1.22", "2023.clinicalnlp-1.26", "2023.clinicalnlp-1.28", "2023.clinicalnlp-1.34", "2023.clinicalnlp-1.36", "2023.clinicalnlp-1.58", "2024.clinicalnlp-1.12", "2024.clinicalnlp-1.13", "2024.clinicalnlp-1.15", "2024.clinicalnlp-1.16", "2024.clinicalnlp-1.19", "2024.clinicalnlp-1.2", "2024.clinicalnlp-1.20", "2024.clinicalnlp-1.22", "2024.clinicalnlp-1.24", "2024.clinicalnlp-1.25", "2024.clinicalnlp-1.26", "2024.clinicalnlp-1.27", "2024.clinicalnlp-1.3", "2024.clinicalnlp-1.32", "2024.clinicalnlp-1.33", "2024.clinicalnlp-1.34", "2024.clinicalnlp-1.35", "2024.clinicalnlp-1.37", "2024.clinicalnlp-1.38", "2024.clinicalnlp-1.39", "2024.clinicalnlp-1.41", "2024.clinicalnlp-1.42", "2024.clinicalnlp-1.43", "2024.clinicalnlp-1.44", "2024.clinicalnlp-1.45", "2024.clinicalnlp-1.48", "2024.clinicalnlp-1.49", "2024.clinicalnlp-1.5", "2024.clinicalnlp-1.51", "2024.clinicalnlp-1.53", "2024.clinicalnlp-1.54", "2024.clinicalnlp-1.56", "2024.clinicalnlp-1.57", "2024.clinicalnlp-1.58", "2024.clinicalnlp-1.59", "2024.clinicalnlp-1.60", "2024.clinicalnlp-1.61", "2024.clinicalnlp-1.63", "2024.clinicalnlp-1.64"]}
+{"concept": "low-resource languages", "papers": ["2020.clinicalnlp-1.7", "2022.clinicalnlp-1.6", "2023.clinicalnlp-1.22", "2023.clinicalnlp-1.53", "2024.clinicalnlp-1.17", "2024.clinicalnlp-1.26"]}
+{"concept": "machine translation", "papers": ["2022.clinicalnlp-1.6", "2023.clinicalnlp-1.5", "W16-4207"]}
+{"concept": "masked language modeling", "papers": ["2023.clinicalnlp-1.30"]}
+{"concept": "medical question answering", "papers": ["2024.clinicalnlp-1.2", "2024.clinicalnlp-1.31", "2024.clinicalnlp-1.51", "2024.clinicalnlp-1.59"]}
+{"concept": "multi-agent debate", "papers": ["2024.clinicalnlp-1.25"]}
+{"concept": "multi-task learning", "papers": ["2020.clinicalnlp-1.30"]}
+{"concept": "multimodal learning", "papers": ["2024.clinicalnlp-1.31"]}
+{"concept": "named entity recognition", "papers": ["2020.clinicalnlp-1.18", "2020.clinicalnlp-1.26", "2020.clinicalnlp-1.32", "2020.clinicalnlp-1.7", "2022.clinicalnlp-1.9", "2023.clinicalnlp-1.23", "2023.clinicalnlp-1.31", "2023.clinicalnlp-1.34", "2023.clinicalnlp-1.35", "2023.clinicalnlp-1.40", "2023.clinicalnlp-1.53", "2023.clinicalnlp-1.56", "2024.clinicalnlp-1.36", "2024.clinicalnlp-1.7", "W19-1904", "W19-1910", "W19-1916"]}
+{"concept": "natural language inference", "papers": ["2023.clinicalnlp-1.25"]}
+{"concept": "nested named entity recognition", "papers": ["W19-1904"]}
+{"concept": "neural machine translation", "papers": ["2022.clinicalnlp-1.6", "W16-4207"]}
+{"concept": "parameter-efficient fine-tuning", "papers": ["2024.clinicalnlp-1.9"]}
+{"concept": "paraphrase generation", "papers": ["W16-4207"]}
+{"concept": "pointer networks", "papers": ["2022.clinicalnlp-1.4"]}
+{"concept": "prompt engineering", "papers": ["2023.clinicalnlp-1.57", "2024.clinicalnlp-1.47", "2024.clinicalnlp-1.50"]}
+{"concept": "prompt tuning", "papers": ["2023.clinicalnlp-1.30"]}
+{"concept": "pruning", "papers": ["2023.clinicalnlp-1.47"]}
+{"concept": "question answering", "papers": ["2020.clinicalnlp-1.13", "2022.clinicalnlp-1.8", "2023.clinicalnlp-1.35", "2024.clinicalnlp-1.12", "2024.clinicalnlp-1.2", "2024.clinicalnlp-1.21", "2024.clinicalnlp-1.3", "2024.clinicalnlp-1.31", "2024.clinicalnlp-1.32", "2024.clinicalnlp-1.4", "2024.clinicalnlp-1.44", "2024.clinicalnlp-1.51", "2024.clinicalnlp-1.55", "2024.clinicalnlp-1.58", "2024.clinicalnlp-1.59", "2024.clinicalnlp-1.60", "2024.clinicalnlp-1.62", "2024.clinicalnlp-1.67", "W16-4207", "W19-1913", "W19-1914"]}
+{"concept": "question generation", "papers": ["2022.clinicalnlp-1.8", "2024.clinicalnlp-1.2"]}
+{"concept": "radiology report generation", "papers": ["2024.clinicalnlp-1.24"]}
+{"concept": "reading comprehension", "papers": ["2020.clinicalnlp-1.13"]}
+{"concept": "recurrent neural networks", "papers": ["2023.clinicalnlp-1.47", "W16-4202", "W16-4207", "W16-4208"]}
+{"concept": "relation extraction", "papers": ["2020.clinicalnlp-1.21", "2020.clinicalnlp-1.26", "2022.clinicalnlp-1.11", "2022.clinicalnlp-1.12", "2023.clinicalnlp-1.32", "2024.clinicalnlp-1.37", "2024.clinicalnlp-1.38", "2024.clinicalnlp-1.53", "2024.clinicalnlp-1.58", "W19-1903", "W19-1908", "W19-1910", "W19-1917"]}
+{"concept": "reproducibility", "papers": ["2023.clinicalnlp-1.37"]}
+{"concept": "retrieval-augmented generation", "papers": ["2024.clinicalnlp-1.36", "2024.clinicalnlp-1.4"]}
+{"concept": "robustness", "papers": ["2020.clinicalnlp-1.29", "2023.clinicalnlp-1.31", "2024.clinicalnlp-1.1", "2024.clinicalnlp-1.59"]}
+{"concept": "self-attention", "papers": ["2020.clinicalnlp-1.5"]}
+{"concept": "self-consistency", "papers": ["2024.clinicalnlp-1.35"]}
+{"concept": "self-supervised learning", "papers": ["2023.clinicalnlp-1.8"]}
+{"concept": "semantic parsing", "papers": ["2020.clinicalnlp-1.30"]}
+{"concept": "semantic textual similarity", "papers": ["2020.clinicalnlp-1.25"]}
+{"concept": "sentence embeddings", "papers": ["2023.clinicalnlp-1.9"]}
+{"concept": "sentiment analysis", "papers": ["2023.clinicalnlp-1.35", "W19-1915"]}
+{"concept": "sequence-to-sequence models", "papers": ["2022.clinicalnlp-1.12", "2023.clinicalnlp-1.18"]}
+{"concept": "speech recognition", "papers": ["2023.clinicalnlp-1.1", "2023.clinicalnlp-1.24"]}
+{"concept": "temporal relation extraction", "papers": ["2022.clinicalnlp-1.11", "2022.clinicalnlp-1.12", "2024.clinicalnlp-1.37", "2024.clinicalnlp-1.38", "2024.clinicalnlp-1.53", "2024.clinicalnlp-1.58", "W19-1908", "W19-1917"]}
+{"concept": "text classification", "papers": ["2020.clinicalnlp-1.10", "2020.clinicalnlp-1.19", "2023.clinicalnlp-1.33", "2023.clinicalnlp-1.43"]}
+{"concept": "text simplification", "papers": ["2024.clinicalnlp-1.29"]}
+{"concept": "text summarization", "papers": ["W19-1906"]}
+{"concept": "text-to-SQL", "papers": ["2024.clinicalnlp-1.34", "2024.clinicalnlp-1.4", "2024.clinicalnlp-1.41", "2024.clinicalnlp-1.43", "2024.clinicalnlp-1.61", "2024.clinicalnlp-1.62", "2024.clinicalnlp-1.63", "2024.clinicalnlp-1.64", "2024.clinicalnlp-1.65", "2024.clinicalnlp-1.66"]}
+{"concept": "textual entailment", "papers": ["2023.clinicalnlp-1.14", "2023.clinicalnlp-1.2", "2023.clinicalnlp-1.25"]}
+{"concept": "theorem proving", "papers": ["2023.clinicalnlp-1.14"]}
+{"concept": "transfer learning", "papers": ["2020.clinicalnlp-1.22", "2020.clinicalnlp-1.6", "2020.clinicalnlp-1.7", "2023.clinicalnlp-1.5", "2023.clinicalnlp-1.53", "2024.clinicalnlp-1.7"]}
+{"concept": "transformer architecture", "papers": ["2020.clinicalnlp-1.5", "2023.clinicalnlp-1.50", "2024.clinicalnlp-1.16"]}
+{"concept": "visual question answering", "papers": ["2024.clinicalnlp-1.21", "2024.clinicalnlp-1.3", "2024.clinicalnlp-1.44", "2024.clinicalnlp-1.55", "2024.clinicalnlp-1.60", "2024.clinicalnlp-1.67"]}
+{"concept": "word embeddings", "papers": ["2020.clinicalnlp-1.32", "2020.clinicalnlp-1.33", "2022.clinicalnlp-1.6", "2022.clinicalnlp-1.9", "W16-4202", "W16-4208", "W19-1909", "W19-1916"]}
+{"concept": "zero-shot learning", "papers": ["2024.clinicalnlp-1.52"]}

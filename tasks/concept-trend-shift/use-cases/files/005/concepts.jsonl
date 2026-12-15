@@ -1,0 +1,158 @@
+{"concept": "abstractive summarization", "papers": ["2024.conll-1.15", "K19-1077"]}
+{"concept": "active learning", "papers": ["K18-1015", "K18-1033", "K19-1044"]}
+{"concept": "adversarial examples", "papers": ["K18-1007", "K18-1011"]}
+{"concept": "adversarial training", "papers": ["K17-1024", "K17-3007", "K18-1007", "K18-1047", "K19-1035"]}
+{"concept": "aspect-based sentiment analysis", "papers": ["K19-1091"]}
+{"concept": "authorship attribution", "papers": ["K19-1089"]}
+{"concept": "autoregressive language models", "papers": ["2020.conll-1.49"]}
+{"concept": "back-translation", "papers": ["K19-1005", "K19-1027"]}
+{"concept": "beam search", "papers": ["K17-1013", "K18-1056", "K19-1005"]}
+{"concept": "benchmark datasets", "papers": ["K18-1009", "K18-1012", "K18-1031", "K19-1055", "K19-1068", "K19-1085"]}
+{"concept": "calibration", "papers": ["2022.conll-1.4", "K17-1016"]}
+{"concept": "catastrophic forgetting", "papers": ["2022.conll-1.4"]}
+{"concept": "chatbots", "papers": ["2021.conll-1.4", "K18-1016", "K19-1067", "K19-1069"]}
+{"concept": "claim detection", "papers": ["2020.conll-1.31"]}
+{"concept": "clinical decision support", "papers": ["K19-1095"]}
+{"concept": "code-switching", "papers": ["2020.conll-1.46", "K17-1038", "K19-1026"]}
+{"concept": "cognitive modeling", "papers": ["2022.conll-1.23"]}
+{"concept": "commonsense reasoning", "papers": ["2021.conll-1.35", "2021.conll-1.38"]}
+{"concept": "compositional generalization", "papers": ["2023.conll-1.19", "K19-1009"]}
+{"concept": "computational social science", "papers": ["2022.conll-1.22"]}
+{"concept": "constituency parsing", "papers": ["2021.conll-1.2", "K19-1045"]}
+{"concept": "contextual embeddings", "papers": ["2024.conll-1.31", "K17-1027", "K19-1020"]}
+{"concept": "continual learning", "papers": ["2020.conll-1.33", "2022.conll-1.4"]}
+{"concept": "contrastive learning", "papers": ["2021.conll-1.27", "2021.conll-1.44"]}
+{"concept": "controllable text generation", "papers": ["2023.conll-1.26"]}
+{"concept": "coreference resolution", "papers": ["2020.conll-1.32", "2021.conll-1.36", "2021.conll-1.40", "2023.conll-1.38", "2024.conll-1.38", "K17-1007", "K17-1023"]}
+{"concept": "cross-lingual named entity recognition", "papers": ["K16-1022"]}
+{"concept": "cross-lingual transfer", "papers": ["2020.conll-1.40", "2022.conll-1.18", "K17-3028", "K19-1035"]}
+{"concept": "crowdsourcing", "papers": ["2021.conll-1.10", "2021.conll-1.26", "2021.conll-1.43"]}
+{"concept": "data augmentation", "papers": ["2020.conll-1.48", "2021.conll-1.17", "2023.conll-1.34", "K17-2002", "K17-2010", "K18-1017", "K19-1075"]}
+{"concept": "data contamination", "papers": ["2024.conll-1.2"]}
+{"concept": "dependency parsing", "papers": ["2021.conll-1.2", "2023.conll-1.12", "2023.conll-1.33", "K17-3005", "K17-3006", "K17-3007", "K17-3011", "K17-3012", "K17-3013", "K17-3014", "K17-3015", "K17-3016", "K17-3019", "K17-3020", "K17-3023", "K17-3024", "K17-3025", "K18-2006", "K18-2007", "K18-2008", "K18-2009", "K18-2010", "K18-2011", "K18-2012", "K18-2016", "K18-2018", "K18-2020", "K18-2023", "K18-2024", "K18-2025", "K18-2026", "K19-1029", "K19-1035", "K19-2009", "K19-2012"]}
+{"concept": "dialect identification", "papers": ["K17-1043"]}
+{"concept": "dialogue systems", "papers": ["2020.conll-1.46", "2023.conll-1.18", "K17-1044", "K18-1003", "K18-1048"]}
+{"concept": "discourse parsing", "papers": ["K16-2001", "K16-2002", "K16-2009", "K16-2010", "K16-2011", "K16-2015", "K16-2016", "K16-2020", "K16-2021", "K17-1019", "K19-1072"]}
+{"concept": "distant supervision", "papers": ["K16-1018", "K17-1009", "K17-1034", "K19-1065", "K19-1096"]}
+{"concept": "domain adaptation", "papers": ["K17-1029", "K17-1038", "K17-1040", "K17-3007", "K19-1064"]}
+{"concept": "domain generalization", "papers": ["2022.conll-1.21"]}
+{"concept": "emotion recognition", "papers": ["K18-1025"]}
+{"concept": "entity disambiguation", "papers": ["K16-1025", "K16-1026", "K17-1008", "K18-1017", "K18-1050", "K19-1063"]}
+{"concept": "entity linking", "papers": ["2020.conll-1.28", "K17-1023", "K18-1046", "K18-1050", "K19-1049", "K19-1063"]}
+{"concept": "evaluation metrics", "papers": ["2021.conll-1.24", "2021.conll-1.26", "2021.conll-1.41", "2023.conll-1.28", "2023.conll-1.29", "K17-1039", "K18-2016", "K19-1028", "K19-2014"]}
+{"concept": "event extraction", "papers": ["K18-2008", "K18-2014", "K19-1061"]}
+{"concept": "factual consistency", "papers": ["2024.conll-1.10"]}
+{"concept": "federated learning", "papers": ["K19-1012"]}
+{"concept": "few-shot learning", "papers": ["2021.conll-1.13"]}
+{"concept": "gender bias", "papers": ["K19-1043"]}
+{"concept": "gesture recognition", "papers": ["2020.conll-1.51"]}
+{"concept": "grammatical error correction", "papers": ["2020.conll-1.7", "2021.conll-1.17", "2021.conll-1.47"]}
+{"concept": "grounded language learning", "papers": ["K18-1039", "K19-1006"]}
+{"concept": "human evaluation", "papers": ["2020.conll-1.42", "2021.conll-1.14", "2021.conll-1.18", "2023.conll-1.28", "2023.conll-1.9", "2024.conll-1.13", "2024.conll-1.31", "K18-1040", "K18-1047", "K18-1053", "K19-1037", "K19-1075", "K19-1076"]}
+{"concept": "image captioning", "papers": ["2021.conll-1.14", "2023.conll-1.28", "K19-1006", "K19-1009", "K19-1080"]}
+{"concept": "in-context learning", "papers": ["2023.conll-1.20", "2023.conll-1.5"]}
+{"concept": "information retrieval", "papers": ["2023.conll-1.21", "K18-1004"]}
+{"concept": "instruction tuning", "papers": ["2023.conll-1.20", "2023.conll-1.25", "2024.conll-1.20"]}
+{"concept": "intent detection", "papers": ["K18-1016"]}
+{"concept": "interpretability", "papers": ["2020.conll-1.17", "2020.conll-1.8", "2021.conll-1.35", "2022.conll-1.6", "2023.conll-1.8", "2024.conll-1.22", "K19-1095"]}
+{"concept": "knowledge distillation", "papers": ["2024.conll-1.29"]}
+{"concept": "knowledge editing", "papers": ["2024.conll-1.10"]}
+{"concept": "knowledge graphs", "papers": ["2021.conll-1.35", "2021.conll-1.38", "2023.conll-1.10", "K18-1029"]}
+{"concept": "language acquisition", "papers": ["2020.conll-1.22", "2021.conll-1.49", "2024.conll-1.21", "K16-1011", "K17-1002"]}
+{"concept": "language agents", "papers": ["2021.conll-1.48"]}
+{"concept": "language modeling", "papers": ["2020.conll-1.32", "2023.conll-1.26", "2024.conll-1.10", "K17-1003", "K17-1016", "K18-1032", "K19-1022"]}
+{"concept": "large language models", "papers": ["2021.conll-1.45", "2022.conll-1.16", "2023.conll-1.16", "2023.conll-1.2", "2023.conll-1.21", "2023.conll-1.25", "2023.conll-1.26", "2023.conll-1.38", "2023.conll-1.39", "2024.conll-1.10", "2024.conll-1.12", "2024.conll-1.2", "2024.conll-1.20", "2024.conll-1.24", "2024.conll-1.3", "2024.conll-1.32", "2024.conll-1.34", "2024.conll-1.37", "2024.conll-1.40", "2024.conll-1.5", "2024.conll-1.9"]}
+{"concept": "learning to rank", "papers": ["2020.conll-1.43"]}
+{"concept": "lemmatization", "papers": ["K17-3009", "K17-3018", "K18-2006", "K18-2013", "K18-2017", "K18-2018", "K18-2020", "K19-2012"]}
+{"concept": "lexical semantics", "papers": ["2020.conll-1.17", "K19-1015", "K19-1050"]}
+{"concept": "logical reasoning", "papers": ["2024.conll-1.20"]}
+{"concept": "long short-term memory", "papers": ["2020.conll-1.2", "2020.conll-1.32", "K17-3005", "K18-2015", "K19-1086", "K19-1092", "K19-1094"]}
+{"concept": "low-resource languages", "papers": ["2020.conll-1.8", "2022.conll-1.7", "2023.conll-1.15", "2023.conll-1.17", "2023.conll-1.34", "2024.conll-1.20", "K17-3019", "K17-3027", "K18-1033", "K18-1039", "K18-2003", "K18-2006", "K18-2007", "K18-2012", "K18-2019", "K18-2021", "K19-1021", "K19-1030", "K19-1035", "K19-1060", "K19-1097"]}
+{"concept": "low-resource machine translation", "papers": ["K19-1080"]}
+{"concept": "machine reading", "papers": ["2020.conll-1.11", "2020.conll-1.2", "2020.conll-1.52", "K18-1011", "K19-1030", "K19-1065", "K19-1070"]}
+{"concept": "machine translation", "papers": ["2020.conll-1.19", "2020.conll-1.37", "2021.conll-1.18", "2022.conll-1.14", "2022.conll-1.27", "2023.conll-1.14", "2023.conll-1.15", "2023.conll-1.29", "2024.conll-1.30", "K16-1021", "K16-1029", "K17-1011", "K17-1020", "K18-1010", "K18-1015", "K18-1019", "K18-1033", "K18-1056", "K19-1020", "K19-1025", "K19-1027", "K19-1028", "K19-1030", "K19-1031", "K19-1063", "K19-1077", "K19-1080"]}
+{"concept": "mathematical reasoning", "papers": ["2024.conll-1.20"]}
+{"concept": "meta-learning", "papers": ["K18-2022"]}
+{"concept": "metaphor detection", "papers": ["2022.conll-1.16", "K17-1006", "K19-1034"]}
+{"concept": "misinformation spread", "papers": ["2020.conll-1.31"]}
+{"concept": "mixture of experts", "papers": ["2020.conll-1.48"]}
+{"concept": "model compression", "papers": ["2023.conll-1.35"]}
+{"concept": "multi-document summarization", "papers": ["K17-1045", "K18-1023"]}
+{"concept": "multi-task learning", "papers": ["K17-1003", "K17-1042", "K18-1020", "K18-1052", "K19-1002", "K19-1015", "K19-1048", "K19-2002", "K19-2004", "K19-2011", "K19-2014"]}
+{"concept": "multilingual benchmarks", "papers": ["2021.conll-1.19"]}
+{"concept": "multilingual language models", "papers": ["2021.conll-1.19", "2022.conll-1.8"]}
+{"concept": "named entity recognition", "papers": ["2020.conll-1.16", "2020.conll-1.35", "2021.conll-1.27", "K16-1022", "K18-1020", "K19-1021", "K19-1030", "K19-1048", "K19-1058", "K19-1060", "K19-1081"]}
+{"concept": "natural language inference", "papers": ["2020.conll-1.4", "2020.conll-1.48", "2021.conll-1.19", "K18-1007", "K19-1033"]}
+{"concept": "neural machine translation", "papers": ["2022.conll-1.14", "2023.conll-1.15", "K16-1029", "K18-1015", "K18-1019", "K18-1033", "K19-1025", "K19-1027", "K19-1028", "K19-1031"]}
+{"concept": "numerical reasoning", "papers": ["K19-1019", "K19-1033"]}
+{"concept": "optical character recognition", "papers": ["2020.conll-1.35"]}
+{"concept": "paraphrase generation", "papers": ["2021.conll-1.26", "2022.conll-1.4"]}
+{"concept": "paraphrase identification", "papers": ["K19-1015"]}
+{"concept": "part-of-speech tagging", "papers": ["K17-1042", "K17-3015", "K17-3022", "K18-2009", "K18-2018", "K19-1030"]}
+{"concept": "poetry generation", "papers": ["K18-1024"]}
+{"concept": "pointer networks", "papers": ["K18-2025"]}
+{"concept": "position encoding", "papers": ["2023.conll-1.34"]}
+{"concept": "pragmatics", "papers": ["2020.conll-1.14", "2021.conll-1.29", "2022.conll-1.13", "2023.conll-1.9", "K18-1029"]}
+{"concept": "program synthesis", "papers": ["2021.conll-1.20"]}
+{"concept": "prompt tuning", "papers": ["2024.conll-1.25"]}
+{"concept": "proximal policy optimization", "papers": ["2024.conll-1.5"]}
+{"concept": "pruning", "papers": ["2024.conll-1.29", "2024.conll-1.5", "K16-1029", "K19-2004"]}
+{"concept": "psycholinguistics", "papers": ["2020.conll-1.32", "2021.conll-1.29", "2021.conll-1.36", "2022.conll-1.2", "2024.conll-1.14", "2024.conll-1.17", "2024.conll-1.22", "2024.conll-1.32", "2024.conll-1.34", "K19-1007"]}
+{"concept": "quantization", "papers": ["2024.conll-1.29"]}
+{"concept": "question answering", "papers": ["2020.conll-1.11", "2021.conll-1.16", "2021.conll-1.24", "2021.conll-1.3", "2021.conll-1.35", "2022.conll-1.24", "2023.conll-1.7", "K17-1009", "K17-1010", "K17-1024", "K17-1028", "K17-1029", "K18-1011", "K18-1012", "K18-1042", "K19-1010", "K19-1052", "K19-1063", "K19-1068", "K19-1085"]}
+{"concept": "question generation", "papers": ["2022.conll-1.24", "2024.conll-1.9", "K18-1012", "K19-1076"]}
+{"concept": "reading comprehension", "papers": ["2020.conll-1.11", "2020.conll-1.2", "2020.conll-1.52", "2022.conll-1.6", "K17-1034", "K18-1011", "K19-1030", "K19-1065", "K19-1070"]}
+{"concept": "recommendation systems", "papers": ["K18-1051"]}
+{"concept": "recurrent neural networks", "papers": ["2020.conll-1.13", "2020.conll-1.39", "2020.conll-1.41", "2020.conll-1.53", "2021.conll-1.32", "2021.conll-1.8", "2023.conll-1.33", "K17-1001", "K17-1017", "K17-1028", "K17-1032", "K17-1037", "K17-1044", "K17-1045", "K18-1001", "K18-1011", "K18-1030", "K18-2012", "K18-2017", "K18-2018", "K19-1012", "K19-1022", "K19-1028", "K19-1031", "K19-1036", "K19-1062", "K19-1072", "K19-1082"]}
+{"concept": "reference-free evaluation", "papers": ["2023.conll-1.16"]}
+{"concept": "referential games", "papers": ["2020.conll-1.26"]}
+{"concept": "relation extraction", "papers": ["2021.conll-1.27", "2023.conll-1.27", "K17-1032", "K17-1034", "K19-1056", "K19-1062"]}
+{"concept": "reproducibility", "papers": ["2021.conll-1.22", "2023.conll-1.21"]}
+{"concept": "response generation", "papers": ["2021.conll-1.10", "2022.conll-1.4", "K19-1067", "K19-1075"]}
+{"concept": "robustness", "papers": ["2020.conll-1.32", "2021.conll-1.13", "2023.conll-1.25", "K17-1022", "K18-1007", "K18-1047", "K19-1087"]}
+{"concept": "sarcasm detection", "papers": ["2024.conll-1.25", "K16-1015", "K16-1017"]}
+{"concept": "self-attention", "papers": ["2021.conll-1.40", "K19-1025"]}
+{"concept": "semantic change", "papers": ["2021.conll-1.33", "K17-1036", "K19-1018"]}
+{"concept": "semantic parsing", "papers": ["2020.conll-1.40", "2020.conll-shared.5", "2022.conll-1.19", "2023.conll-1.4", "K16-1019", "K17-1026", "K17-1038", "K18-1035", "K19-2012", "K19-2015"]}
+{"concept": "semantic role labeling", "papers": ["K17-1041", "K19-1045"]}
+{"concept": "semantic textual similarity", "papers": ["K19-1020"]}
+{"concept": "semi-supervised learning", "papers": ["2020.conll-1.16"]}
+{"concept": "sentence embeddings", "papers": ["2020.conll-1.8", "2021.conll-1.27", "2024.conll-1.1", "K17-1045", "K18-1022", "K19-1025", "K19-1085"]}
+{"concept": "sentiment analysis", "papers": ["2022.conll-1.6", "2024.conll-1.39", "K16-1016", "K17-1031", "K18-1018", "K18-1030", "K18-1055", "K19-1003", "K19-1082", "K19-1090", "K19-1091", "K19-1092", "K19-1097"]}
+{"concept": "sequence-to-sequence models", "papers": ["2020.conll-1.40", "K17-1038", "K17-2009", "K17-2012", "K18-3014", "K19-1026", "K19-1076"]}
+{"concept": "shortcut learning", "papers": ["2021.conll-1.8"]}
+{"concept": "simultaneous translation", "papers": ["2023.conll-1.14"]}
+{"concept": "slot filling", "papers": ["2020.conll-1.40", "K17-1034"]}
+{"concept": "speech recognition", "papers": ["2024.conll-1.35", "2024.conll-1.36", "K19-1026", "K19-1039"]}
+{"concept": "spelling correction", "papers": ["2021.conll-1.52"]}
+{"concept": "spoken language understanding", "papers": ["K19-1071"]}
+{"concept": "spurious correlations", "papers": ["2023.conll-1.20", "2024.conll-1.11"]}
+{"concept": "stance detection", "papers": ["2022.conll-1.21", "K19-1046"]}
+{"concept": "statistical machine translation", "papers": ["K17-1011", "K17-1020"]}
+{"concept": "story generation", "papers": ["2020.conll-1.34", "K19-1079"]}
+{"concept": "story understanding", "papers": ["K19-1051"]}
+{"concept": "summarization evaluation", "papers": ["2021.conll-1.24", "2021.conll-1.25", "K19-1038"]}
+{"concept": "symbolic reasoning", "papers": ["2020.conll-1.45"]}
+{"concept": "task-oriented dialogue", "papers": ["2021.conll-1.50", "K18-1047", "K19-1075"]}
+{"concept": "temporal relation extraction", "papers": ["K19-1062"]}
+{"concept": "text classification", "papers": ["2022.conll-1.1", "2023.conll-1.12", "2024.conll-1.18", "K17-1018", "K18-1037", "K18-1055", "K19-1044", "K19-1052", "K19-1094"]}
+{"concept": "text segmentation", "papers": ["2022.conll-1.26", "2024.conll-1.1"]}
+{"concept": "text simplification", "papers": ["2021.conll-1.30", "2022.conll-1.17"]}
+{"concept": "text summarization", "papers": ["K16-1009", "K16-1028", "K18-1040", "K19-1074", "K19-1078"]}
+{"concept": "text-based games", "papers": ["2023.conll-1.10"]}
+{"concept": "textual entailment", "papers": ["2022.conll-1.21", "K19-1033"]}
+{"concept": "timeline summarization", "papers": ["K18-1023"]}
+{"concept": "topic modeling", "papers": ["K19-1095"]}
+{"concept": "toxicity mitigation", "papers": ["2024.conll-1.11"]}
+{"concept": "transfer learning", "papers": ["2020.conll-1.40", "2021.conll-1.13", "K17-1029", "K17-1038", "K17-3010", "K17-3020", "K18-1017", "K19-1035", "K19-1061"]}
+{"concept": "transformer architecture", "papers": ["2020.conll-1.2", "2020.conll-1.52", "2021.conll-1.20"]}
+{"concept": "translation quality estimation", "papers": ["K16-1021", "K19-1030"]}
+{"concept": "transliteration", "papers": ["K16-1027"]}
+{"concept": "visual grounding", "papers": ["2021.conll-1.12", "K19-1040"]}
+{"concept": "visual question answering", "papers": ["2021.conll-1.3", "K19-1010"]}
+{"concept": "weak supervision", "papers": ["2022.conll-1.21"]}
+{"concept": "word embeddings", "papers": ["2020.conll-1.1", "2020.conll-1.17", "2020.conll-1.20", "2020.conll-1.25", "2020.conll-1.29", "2020.conll-1.30", "2020.conll-1.36", "2020.conll-1.50", "2020.conll-1.9", "2021.conll-1.12", "2021.conll-1.32", "2021.conll-1.37", "K16-2014", "K17-1012", "K17-1014", "K17-1015", "K17-1016", "K17-1029", "K17-1031", "K17-1033", "K17-1038", "K17-1040", "K17-3006", "K17-3011", "K17-3012", "K17-3022", "K17-3027", "K18-1002", "K18-1016", "K18-1017", "K18-1028", "K18-1029", "K18-1032", "K18-1038", "K18-1041", "K18-1045", "K18-1049", "K18-2005", "K18-2024", "K19-1003", "K19-1011", "K19-1013", "K19-1015", "K19-1018", "K19-1021", "K19-1035", "K19-1043", "K19-1050", "K19-1097", "K19-2007"]}
+{"concept": "word segmentation", "papers": ["2021.conll-1.23", "K17-3004", "K17-3018", "K18-2011", "K18-2015"]}
+{"concept": "word sense disambiguation", "papers": ["2024.conll-1.12"]}
+{"concept": "zero-shot cross-lingual transfer", "papers": ["2020.conll-1.40"]}
+{"concept": "zero-shot learning", "papers": ["2023.conll-1.38", "K17-1034"]}

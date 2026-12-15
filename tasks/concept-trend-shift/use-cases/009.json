@@ -1,0 +1,16 @@
+{
+  "prompt": "I'm on the ArgMining organizing committee and someone asked whether the workshop has abandoned any of its older topics. I grabbed every ArgMining volume from the Anthology as bib files and ran our concept tagger, both attached. Which five concepts declined the most from 2017 to 2019 versus 2022 to 2024?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "2020.argmining-1.bib": "use-cases/files/009/2020.argmining-1.bib",
+    "2021.argmining-1.bib": "use-cases/files/009/2021.argmining-1.bib",
+    "2022.argmining-1.bib": "use-cases/files/009/2022.argmining-1.bib",
+    "2023.argmining-1.bib": "use-cases/files/009/2023.argmining-1.bib",
+    "2024.argmining-1.bib": "use-cases/files/009/2024.argmining-1.bib",
+    "W16-28.bib": "use-cases/files/009/W16-28.bib",
+    "W17-51.bib": "use-cases/files/009/W17-51.bib",
+    "W18-52.bib": "use-cases/files/009/W18-52.bib",
+    "W19-45.bib": "use-cases/files/009/W19-45.bib",
+    "concepts.jsonl": "use-cases/files/009/concepts.jsonl"
+  }
+}

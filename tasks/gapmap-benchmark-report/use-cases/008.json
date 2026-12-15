@@ -1,0 +1,7 @@
+{
+  "prompt": "Rough night on the cluster, a lot of the benchmark jobs died, but here's what came back from the LSH vs naive comparison. Can you give me the per-corpus-size summary anyway? I'll accept a method's numbers at a size with 2 successful runs.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "results.csv": "use-cases/files/008/results.csv"
+  }
+}

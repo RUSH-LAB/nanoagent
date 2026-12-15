@@ -1,0 +1,7 @@
+{
+  "prompt": "My two annotators keep arguing about what counts as novel, and I think they read the codebook in opposite ways. Before I rewrite the guidelines I want the number to show the group. The sheet with their ratings is attached, labels are novel and not_novel. What's the kappa between R1 and R2, and where does each gap land?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "ratings.csv": "use-cases/files/007/ratings.csv"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "For the workshop papers only, files are in the folder: gaps up to and including 2019 with 6 or more papers per concept, cosine 0.75 and up, Jaccard 0.01 or less, and a gap only counts as closed with at least 10 joint papers later on. Gap count and the closed ones, please.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "concepts.jsonl": "use-cases/files/008/concepts.jsonl",
+    "papers.csv": "use-cases/files/008/papers.csv"
+  }
+}

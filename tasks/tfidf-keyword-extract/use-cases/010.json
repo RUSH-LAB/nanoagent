@@ -1,0 +1,7 @@
+{
+  "prompt": "quick one on the attached LREC list: 12 highest tf-idf terms for speech recognition, 2016 papers only",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/010/reading_list.csv"
+  }
+}

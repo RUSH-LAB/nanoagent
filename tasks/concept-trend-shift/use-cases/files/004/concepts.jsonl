@@ -1,0 +1,109 @@
+{"concept": "BLEU score", "papers": ["2024.sigdial-1.19", "W19-5920"]}
+{"concept": "abstractive summarization", "papers": ["2022.sigdial-1.40"]}
+{"concept": "active learning", "papers": ["2020.sigdial-1.18", "2023.sigdial-1.35", "2024.sigdial-1.32", "W18-5022"]}
+{"concept": "adversarial training", "papers": ["2020.sigdial-1.33", "2022.sigdial-1.30"]}
+{"concept": "argument mining", "papers": ["2022.sigdial-1.19"]}
+{"concept": "beam search", "papers": ["2022.sigdial-1.40"]}
+{"concept": "benchmark datasets", "papers": ["2023.sigdial-1.44", "W17-5530", "W19-5907"]}
+{"concept": "calibration", "papers": ["2022.sigdial-1.54"]}
+{"concept": "chatbots", "papers": ["2020.sigdial-1.11", "2021.sigdial-1.1", "2021.sigdial-1.11", "2021.sigdial-1.41", "2021.sigdial-1.5", "2021.sigdial-1.57", "2022.sigdial-1.15", "2022.sigdial-1.26", "2022.sigdial-1.30", "2022.sigdial-1.37", "2022.sigdial-1.39", "2022.sigdial-1.41", "2022.sigdial-1.56", "2023.sigdial-1.25", "2023.sigdial-1.36", "2023.sigdial-1.40", "2023.sigdial-1.54", "2023.sigdial-1.57", "2023.sigdial-1.58", "2023.sigdial-1.59", "2024.sigdial-1.35", "2024.sigdial-1.6", "W17-5522", "W17-5544", "W17-5547", "W18-5030", "W18-5031", "W19-5915", "W19-5916", "W19-5935"]}
+{"concept": "code-switching", "papers": ["2024.sigdial-1.43"]}
+{"concept": "cognitive modeling", "papers": ["2022.sigdial-1.18"]}
+{"concept": "coherence modeling", "papers": ["W18-5040"]}
+{"concept": "commonsense reasoning", "papers": ["2020.sigdial-1.9", "2021.sigdial-1.13", "2021.sigdial-1.33", "2023.sigdial-1.27"]}
+{"concept": "computational argumentation", "papers": ["2021.sigdial-1.39", "2024.sigdial-1.22"]}
+{"concept": "contrastive learning", "papers": ["2023.sigdial-1.44", "2023.sigdial-1.51", "2024.sigdial-1.15", "2024.sigdial-1.58"]}
+{"concept": "conversational question answering", "papers": ["2023.sigdial-1.52", "W17-5522", "W19-5914"]}
+{"concept": "conversational recommendation", "papers": ["W19-5941"]}
+{"concept": "counseling dialogue", "papers": ["2020.sigdial-1.2", "W18-5044"]}
+{"concept": "cross-lingual transfer", "papers": ["2024.sigdial-1.49"]}
+{"concept": "crowdsourcing", "papers": ["2020.sigdial-1.19", "2022.sigdial-1.17", "2023.sigdial-1.23", "W18-5028", "W19-5923"]}
+{"concept": "data augmentation", "papers": ["2022.sigdial-1.21", "2022.sigdial-1.3", "2022.sigdial-1.5", "2023.sigdial-1.19", "2024.sigdial-1.14", "W19-5933"]}
+{"concept": "decoding strategies", "papers": ["2024.sigdial-1.1"]}
+{"concept": "dense retrieval", "papers": ["2023.sigdial-1.34"]}
+{"concept": "dependency parsing", "papers": ["2022.sigdial-1.19"]}
+{"concept": "depression detection", "papers": ["2022.sigdial-1.7"]}
+{"concept": "dialogue evaluation", "papers": ["2022.sigdial-1.46", "2023.sigdial-1.11", "2023.sigdial-1.37", "2023.sigdial-1.7", "2024.sigdial-1.44", "2024.sigdial-1.48", "W19-5943"]}
+{"concept": "dialogue state tracking", "papers": ["2021.sigdial-1.23", "2021.sigdial-1.24", "2021.sigdial-1.25", "2022.sigdial-1.24", "2022.sigdial-1.33", "2022.sigdial-1.34", "2022.sigdial-1.5", "2024.sigdial-1.50", "W16-3611", "W18-5022", "W18-5045", "W19-5905", "W19-5910"]}
+{"concept": "dialogue summarization", "papers": ["2021.sigdial-1.17", "2021.sigdial-1.53", "2022.sigdial-1.40"]}
+{"concept": "dialogue systems", "papers": ["2020.sigdial-1.1", "2020.sigdial-1.12", "2020.sigdial-1.16", "2020.sigdial-1.17", "2020.sigdial-1.2", "2020.sigdial-1.25", "2020.sigdial-1.26", "2020.sigdial-1.29", "2020.sigdial-1.3", "2020.sigdial-1.32", "2020.sigdial-1.33", "2020.sigdial-1.35", "2020.sigdial-1.6", "2021.sigdial-1.1", "2021.sigdial-1.10", "2021.sigdial-1.17", "2021.sigdial-1.23", "2021.sigdial-1.25", "2021.sigdial-1.27", "2021.sigdial-1.39", "2021.sigdial-1.45", "2021.sigdial-1.46", "2021.sigdial-1.47", "2021.sigdial-1.9", "2022.sigdial-1.1", "2022.sigdial-1.10", "2022.sigdial-1.12", "2022.sigdial-1.14", "2022.sigdial-1.20", "2022.sigdial-1.21", "2022.sigdial-1.22", "2022.sigdial-1.24", "2022.sigdial-1.25", "2022.sigdial-1.28", "2022.sigdial-1.33", "2022.sigdial-1.34", "2022.sigdial-1.36", "2022.sigdial-1.46", "2022.sigdial-1.50", "2022.sigdial-1.53", "2022.sigdial-1.54", "2022.sigdial-1.59", "2022.sigdial-1.9", "2023.sigdial-1.1", "2023.sigdial-1.11", "2023.sigdial-1.17", "2023.sigdial-1.18", "2023.sigdial-1.19", "2023.sigdial-1.20", "2023.sigdial-1.24", "2023.sigdial-1.26", "2023.sigdial-1.28", "2023.sigdial-1.32", "2023.sigdial-1.37", "2023.sigdial-1.38", "2023.sigdial-1.39", "2023.sigdial-1.40", "2023.sigdial-1.45", "2023.sigdial-1.51", "2023.sigdial-1.56", "2023.sigdial-1.7", "2023.sigdial-1.9", "2024.sigdial-1.10", "2024.sigdial-1.11", "2024.sigdial-1.14", "2024.sigdial-1.19", "2024.sigdial-1.22", "2024.sigdial-1.27", "2024.sigdial-1.30", "2024.sigdial-1.33", "2024.sigdial-1.34", "2024.sigdial-1.37", "2024.sigdial-1.39", "2024.sigdial-1.48", "2024.sigdial-1.52", "2024.sigdial-1.56", "2024.sigdial-1.57", "2024.sigdial-1.58", "2024.sigdial-1.59", "2024.sigdial-1.60", "2024.sigdial-1.61", "2024.sigdial-1.62", "2024.sigdial-1.7", "2024.sigdial-1.8", "W16-3613", "W16-3614", "W16-3622", "W16-3626", "W16-3629", "W16-3632", "W16-3634", "W16-3635", "W16-3639", "W16-3646", "W16-3648", "W17-5503", "W17-5504", "W17-5506", "W17-5508", "W17-5509", "W17-5512", "W17-5513", "W17-5514", "W17-5520", "W17-5524", "W17-5526", "W17-5528", "W17-5531", "W17-5541", "W17-5547", "W18-5002", "W18-5004", "W18-5006", "W18-5007", "W18-5008", "W18-5010", "W18-5012", "W18-5014", "W18-5017", "W18-5020", "W18-5024", "W18-5025", "W18-5027", "W18-5030", "W18-5032", "W18-5039", "W18-5044", "W18-5045", "W18-5048", "W19-5902", "W19-5903", "W19-5904", "W19-5905", "W19-5906", "W19-5907", "W19-5911", "W19-5917", "W19-5919", "W19-5920", "W19-5922", "W19-5924", "W19-5931", "W19-5933", "W19-5936", "W19-5944", "W19-5945"]}
+{"concept": "discourse parsing", "papers": ["2021.sigdial-1.34", "2022.sigdial-1.32", "2023.sigdial-1.3", "2024.sigdial-1.1", "2024.sigdial-1.26", "W17-5502", "W17-5535", "W18-5037"]}
+{"concept": "distant supervision", "papers": ["2023.sigdial-1.31"]}
+{"concept": "domain adaptation", "papers": ["2021.sigdial-1.14", "2022.sigdial-1.42", "2022.sigdial-1.59", "W18-5047", "W19-5920"]}
+{"concept": "domain generalization", "papers": ["2021.sigdial-1.47"]}
+{"concept": "embodied agents", "papers": ["2022.sigdial-1.13"]}
+{"concept": "emotion recognition", "papers": ["2020.sigdial-1.23", "2023.sigdial-1.8"]}
+{"concept": "emotional support conversation", "papers": ["2024.sigdial-1.59"]}
+{"concept": "evaluation metrics", "papers": ["2020.sigdial-1.28", "2021.sigdial-1.19", "2021.sigdial-1.25", "2021.sigdial-1.57", "2023.sigdial-1.11", "2023.sigdial-1.25", "2023.sigdial-1.7", "W17-5505", "W17-5506", "W19-5917", "W19-5926"]}
+{"concept": "extractive summarization", "papers": ["2021.sigdial-1.54", "2023.sigdial-1.10", "W16-3617"]}
+{"concept": "factual consistency", "papers": ["2022.sigdial-1.40"]}
+{"concept": "figurative language", "papers": ["W17-5537", "W17-5538"]}
+{"concept": "hate speech detection", "papers": ["2024.sigdial-1.45"]}
+{"concept": "human evaluation", "papers": ["2020.sigdial-1.2", "2020.sigdial-1.29", "2020.sigdial-1.33", "2020.sigdial-1.37", "2021.sigdial-1.1", "2021.sigdial-1.13", "2021.sigdial-1.20", "2021.sigdial-1.41", "2021.sigdial-1.47", "2021.sigdial-1.57", "2022.sigdial-1.1", "2022.sigdial-1.28", "2022.sigdial-1.41", "2022.sigdial-1.49", "2022.sigdial-1.55", "2023.sigdial-1.12", "2023.sigdial-1.25", "2023.sigdial-1.26", "2023.sigdial-1.52", "2023.sigdial-1.59", "2023.sigdial-1.60", "2024.sigdial-1.15", "2024.sigdial-1.50", "2024.sigdial-1.7", "W17-5506", "W17-5519", "W19-5901", "W19-5917"]}
+{"concept": "in-context learning", "papers": ["2023.sigdial-1.34", "2023.sigdial-1.60", "2024.sigdial-1.10", "2024.sigdial-1.23", "2024.sigdial-1.8"]}
+{"concept": "information retrieval", "papers": ["2023.sigdial-1.34", "2023.sigdial-1.35", "W17-5506"]}
+{"concept": "intent detection", "papers": ["2021.sigdial-1.12", "2023.sigdial-1.44", "2024.sigdial-1.64"]}
+{"concept": "interpretability", "papers": ["2022.sigdial-1.28", "2023.sigdial-1.24", "2023.sigdial-1.7", "2024.sigdial-1.24", "2024.sigdial-1.45", "2024.sigdial-1.48"]}
+{"concept": "keyword extraction", "papers": ["2022.sigdial-1.12"]}
+{"concept": "knowledge graphs", "papers": ["2020.sigdial-1.18", "2020.sigdial-1.9", "2021.sigdial-1.13", "2023.sigdial-1.27", "2024.sigdial-1.10", "2024.sigdial-1.7", "2024.sigdial-1.8", "2024.sigdial-1.9"]}
+{"concept": "language identification", "papers": ["W18-5009"]}
+{"concept": "language learning applications", "papers": ["W19-5913"]}
+{"concept": "language modeling", "papers": ["2020.sigdial-1.24", "2024.sigdial-1.48", "2024.sigdial-1.5", "W16-3603"]}
+{"concept": "large language models", "papers": ["2021.sigdial-1.49", "2023.sigdial-1.20", "2023.sigdial-1.21", "2023.sigdial-1.23", "2023.sigdial-1.25", "2023.sigdial-1.27", "2023.sigdial-1.34", "2023.sigdial-1.35", "2023.sigdial-1.38", "2023.sigdial-1.40", "2023.sigdial-1.43", "2023.sigdial-1.55", "2023.sigdial-1.57", "2023.sigdial-1.58", "2024.sigdial-1.1", "2024.sigdial-1.10", "2024.sigdial-1.11", "2024.sigdial-1.14", "2024.sigdial-1.17", "2024.sigdial-1.19", "2024.sigdial-1.20", "2024.sigdial-1.21", "2024.sigdial-1.23", "2024.sigdial-1.26", "2024.sigdial-1.3", "2024.sigdial-1.33", "2024.sigdial-1.35", "2024.sigdial-1.38", "2024.sigdial-1.39", "2024.sigdial-1.43", "2024.sigdial-1.50", "2024.sigdial-1.54", "2024.sigdial-1.55", "2024.sigdial-1.57", "2024.sigdial-1.58", "2024.sigdial-1.8"]}
+{"concept": "learning to rank", "papers": ["2022.sigdial-1.52"]}
+{"concept": "long short-term memory", "papers": ["W17-5523", "W17-5527", "W18-5024", "W18-5033"]}
+{"concept": "machine reading", "papers": ["2022.sigdial-1.42", "W19-5932"]}
+{"concept": "machine translation", "papers": ["2022.sigdial-1.38", "2023.sigdial-1.11", "W17-5501", "W18-5020", "W19-5917"]}
+{"concept": "meta-learning", "papers": ["2021.sigdial-1.12"]}
+{"concept": "metaphor detection", "papers": ["W17-5538"]}
+{"concept": "multi-party dialogue", "papers": ["2021.sigdial-1.36", "2021.sigdial-1.56", "2022.sigdial-1.38", "2022.sigdial-1.47", "2024.sigdial-1.26", "W18-5046"]}
+{"concept": "multi-task learning", "papers": ["2022.sigdial-1.7", "2023.sigdial-1.8", "W18-5045", "W19-5911", "W19-5947"]}
+{"concept": "multimodal dialogue", "papers": ["2020.sigdial-1.41", "2023.sigdial-1.40", "2023.sigdial-1.9", "2024.sigdial-1.20", "2024.sigdial-1.34", "2024.sigdial-1.57", "2024.sigdial-1.61", "W17-5504"]}
+{"concept": "named entity recognition", "papers": ["2021.sigdial-1.6", "2022.sigdial-1.38"]}
+{"concept": "narrative understanding", "papers": ["W17-5540"]}
+{"concept": "natural language inference", "papers": ["2021.sigdial-1.33", "2022.sigdial-1.56"]}
+{"concept": "numerical reasoning", "papers": ["2020.sigdial-1.34"]}
+{"concept": "open-domain dialogue", "papers": ["2020.sigdial-1.21", "2021.sigdial-1.17", "2021.sigdial-1.20", "2022.sigdial-1.30", "2022.sigdial-1.37", "2023.sigdial-1.11", "2023.sigdial-1.50", "2024.sigdial-1.48", "W17-5534", "W18-5004", "W19-5944"]}
+{"concept": "open-domain question answering", "papers": ["W19-5923"]}
+{"concept": "opinion mining", "papers": ["2020.sigdial-1.23"]}
+{"concept": "out-of-distribution detection", "papers": ["2024.sigdial-1.32"]}
+{"concept": "persuasion", "papers": ["W19-5943"]}
+{"concept": "pointer networks", "papers": ["W19-5917"]}
+{"concept": "pragmatics", "papers": ["2021.sigdial-1.43", "2023.sigdial-1.23", "2023.sigdial-1.58", "2024.sigdial-1.53", "2024.sigdial-1.65", "W17-5537"]}
+{"concept": "prompt engineering", "papers": ["2023.sigdial-1.22", "2023.sigdial-1.23", "2023.sigdial-1.55"]}
+{"concept": "psycholinguistics", "papers": ["2020.sigdial-1.12", "2022.sigdial-1.48"]}
+{"concept": "question answering", "papers": ["2020.sigdial-1.16", "2020.sigdial-1.24", "2021.sigdial-1.48", "2022.sigdial-1.42", "2022.sigdial-1.61", "2022.sigdial-1.63", "2023.sigdial-1.52", "2023.sigdial-1.54", "W16-3614", "W17-5522", "W18-5008", "W18-5031", "W19-5914", "W19-5923", "W19-5926", "W19-5930"]}
+{"concept": "question generation", "papers": ["2020.sigdial-1.34", "2021.sigdial-1.37", "2021.sigdial-1.55", "2022.sigdial-1.27", "2022.sigdial-1.64", "2023.sigdial-1.18"]}
+{"concept": "reading comprehension", "papers": ["2020.sigdial-1.9", "2022.sigdial-1.42", "W19-5932"]}
+{"concept": "recurrent neural networks", "papers": ["2021.sigdial-1.21", "W16-3603", "W17-5511", "W17-5514", "W17-5527", "W17-5528", "W17-5530", "W18-5002", "W18-5009", "W18-5020", "W18-5024", "W18-5043", "W19-5926"]}
+{"concept": "relation extraction", "papers": ["2022.sigdial-1.58", "2024.sigdial-1.33"]}
+{"concept": "response generation", "papers": ["2020.sigdial-1.35", "2021.sigdial-1.13", "2021.sigdial-1.20", "2022.sigdial-1.29", "2022.sigdial-1.60", "2023.sigdial-1.19", "2023.sigdial-1.24", "2023.sigdial-1.26", "2023.sigdial-1.27", "2023.sigdial-1.32", "2023.sigdial-1.50", "2023.sigdial-1.59", "2023.sigdial-1.60", "2024.sigdial-1.15", "2024.sigdial-1.48", "W17-5516", "W18-5017", "W18-5021", "W19-5901", "W19-5917"]}
+{"concept": "robustness", "papers": ["2022.sigdial-1.32", "2022.sigdial-1.5", "2023.sigdial-1.42", "2024.sigdial-1.30", "2024.sigdial-1.32", "2024.sigdial-1.52", "W19-5902", "W19-5921"]}
+{"concept": "sarcasm detection", "papers": ["W17-5523"]}
+{"concept": "self-attention", "papers": ["2020.sigdial-1.24", "2021.sigdial-1.7", "2022.sigdial-1.24", "W19-5906", "W19-5931"]}
+{"concept": "semantic parsing", "papers": ["2022.sigdial-1.2", "W17-5545"]}
+{"concept": "semi-supervised learning", "papers": ["2021.sigdial-1.1", "2022.sigdial-1.44"]}
+{"concept": "sentence embeddings", "papers": ["2021.sigdial-1.22", "2022.sigdial-1.18", "2022.sigdial-1.26", "2024.sigdial-1.52"]}
+{"concept": "sentiment analysis", "papers": ["W17-5535"]}
+{"concept": "sequence-to-sequence models", "papers": ["2020.sigdial-1.3", "2024.sigdial-1.1", "W18-5019", "W18-5020", "W19-5917"]}
+{"concept": "slot filling", "papers": ["2020.sigdial-1.34", "2020.sigdial-1.4", "2021.sigdial-1.51", "2022.sigdial-1.55", "2023.sigdial-1.44", "2024.sigdial-1.57", "W17-5505", "W18-5025", "W19-5911"]}
+{"concept": "speech recognition", "papers": ["2021.sigdial-1.45", "2021.sigdial-1.6", "2022.sigdial-1.38", "2023.sigdial-1.45", "2024.sigdial-1.23", "2024.sigdial-1.30", "2024.sigdial-1.42", "2024.sigdial-1.52", "W16-3623", "W17-5536", "W18-5021"]}
+{"concept": "speech synthesis", "papers": ["2023.sigdial-1.36", "W18-5044"]}
+{"concept": "spoken language understanding", "papers": ["W16-3603", "W17-5514", "W18-5043", "W19-5906"]}
+{"concept": "statistical machine translation", "papers": ["W17-5501"]}
+{"concept": "summarization evaluation", "papers": ["2021.sigdial-1.53"]}
+{"concept": "symbolic reasoning", "papers": ["2021.sigdial-1.46", "2022.sigdial-1.64"]}
+{"concept": "synthetic data generation", "papers": ["2023.sigdial-1.34", "2024.sigdial-1.65"]}
+{"concept": "task-oriented dialogue", "papers": ["2020.sigdial-1.3", "2020.sigdial-1.33", "2020.sigdial-1.35", "2021.sigdial-1.11", "2021.sigdial-1.14", "2021.sigdial-1.25", "2021.sigdial-1.46", "2021.sigdial-1.47", "2022.sigdial-1.1", "2022.sigdial-1.10", "2022.sigdial-1.24", "2022.sigdial-1.28", "2022.sigdial-1.33", "2022.sigdial-1.34", "2022.sigdial-1.46", "2022.sigdial-1.59", "2023.sigdial-1.19", "2023.sigdial-1.21", "2023.sigdial-1.24", "2023.sigdial-1.28", "2023.sigdial-1.37", "2023.sigdial-1.39", "2023.sigdial-1.44", "2023.sigdial-1.47", "2023.sigdial-1.8", "2024.sigdial-1.23", "2024.sigdial-1.27", "2024.sigdial-1.33", "2024.sigdial-1.39", "2024.sigdial-1.41", "2024.sigdial-1.50", "2024.sigdial-1.51", "2024.sigdial-1.52", "2024.sigdial-1.60", "W17-5506", "W17-5529", "W18-5007", "W18-5019", "W18-5044", "W18-5045", "W19-5905", "W19-5911", "W19-5922", "W19-5924"]}
+{"concept": "temporal reasoning", "papers": ["2023.sigdial-1.38"]}
+{"concept": "text classification", "papers": ["2021.sigdial-1.44", "2022.sigdial-1.52", "W19-5930"]}
+{"concept": "topic modeling", "papers": ["2022.sigdial-1.26", "2023.sigdial-1.5"]}
+{"concept": "transfer learning", "papers": ["2020.sigdial-1.36", "2021.sigdial-1.51", "2021.sigdial-1.52", "2022.sigdial-1.53", "2024.sigdial-1.33", "2024.sigdial-1.49", "W18-5047", "W19-5904", "W19-5911", "W19-5927"]}
+{"concept": "transformer architecture", "papers": ["2020.sigdial-1.2"]}
+{"concept": "tutoring dialogue", "papers": ["2024.sigdial-1.43"]}
+{"concept": "user simulation", "papers": ["2020.sigdial-1.40", "2021.sigdial-1.47", "W18-5007"]}
+{"concept": "video question answering", "papers": ["W19-5926"]}
+{"concept": "video understanding", "papers": ["2023.sigdial-1.51"]}
+{"concept": "voice assistants", "papers": ["2021.sigdial-1.58", "2022.sigdial-1.63", "W19-5933"]}
+{"concept": "word embeddings", "papers": ["2020.sigdial-1.24", "2022.sigdial-1.53", "2024.sigdial-1.31", "2024.sigdial-1.52", "W19-5932"]}
+{"concept": "zero-shot learning", "papers": ["2021.sigdial-1.25", "W18-5036"]}

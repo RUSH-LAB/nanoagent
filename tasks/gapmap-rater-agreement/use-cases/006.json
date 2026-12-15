@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one: we took six gaps a 2020 survey listed as open problems and had R1, R2 and R3 rate each one as novel or not_novel as things stand now. My hunch is the field has caught up on nearly all of them. Sheet attached, can you give me the agreement numbers and each gap's majority?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "ratings.csv": "use-cases/files/006/ratings.csv"
+  }
+}

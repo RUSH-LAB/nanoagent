@@ -1,0 +1,79 @@
+{"concept": "BLEU score", "papers": ["2018.eamt-main.11", "2018.eamt-main.29", "2020.eamt-1.11", "2020.eamt-1.6", "2023.eamt-1.14", "2024.eamt-1.19"]}
+{"concept": "adapter layers", "papers": ["2020.eamt-1.4"]}
+{"concept": "adversarial training", "papers": ["2020.eamt-1.9"]}
+{"concept": "back-translation", "papers": ["2018.eamt-main.11", "2018.eamt-main.29", "2022.eamt-1.6", "2023.eamt-1.7", "2024.eamt-1.49", "2024.eamt-1.55"]}
+{"concept": "beam search", "papers": ["2022.eamt-1.6", "2023.eamt-1.10", "2024.eamt-1.15"]}
+{"concept": "chatbots", "papers": ["2022.eamt-1.54"]}
+{"concept": "constrained decoding", "papers": ["2020.eamt-1.29", "2024.eamt-1.12"]}
+{"concept": "contrastive learning", "papers": ["2024.eamt-1.10"]}
+{"concept": "cross-lingual transfer", "papers": ["2022.eamt-1.16", "2023.eamt-1.16", "2023.eamt-1.18"]}
+{"concept": "crowdsourcing", "papers": ["2020.eamt-1.58"]}
+{"concept": "data augmentation", "papers": ["2018.eamt-main.29", "2020.eamt-1.8", "2023.eamt-1.2", "2023.eamt-1.40", "2024.eamt-1.13", "2024.eamt-1.49"]}
+{"concept": "data contamination", "papers": ["2024.eamt-1.32"]}
+{"concept": "data selection", "papers": ["2018.eamt-main.22", "2018.eamt-main.24", "2018.eamt-main.31", "2022.eamt-1.4"]}
+{"concept": "dependency parsing", "papers": ["W16-3409"]}
+{"concept": "digital humanities", "papers": ["2020.eamt-1.62"]}
+{"concept": "domain adaptation", "papers": ["2020.eamt-1.59", "2022.eamt-1.3", "2022.eamt-1.31", "2022.eamt-1.4", "2023.eamt-1.2", "2023.eamt-1.22", "2024.eamt-1.11", "2024.eamt-1.51"]}
+{"concept": "domain-specific translation", "papers": ["2024.eamt-1.51"]}
+{"concept": "evaluation metrics", "papers": ["2018.eamt-main.18", "2018.eamt-main.6", "2020.eamt-1.17", "2020.eamt-1.36", "2020.eamt-1.46", "2020.eamt-1.47", "2020.eamt-1.8", "2022.eamt-1.50", "2022.eamt-1.7", "2022.eamt-1.9", "2023.eamt-1.30", "2023.eamt-1.4", "2023.eamt-1.6", "2023.eamt-1.9", "2024.eamt-1.44"]}
+{"concept": "gender bias", "papers": ["2022.eamt-1.34", "2023.eamt-1.24", "2024.eamt-1.2", "2024.eamt-1.25", "2024.eamt-2.14", "2024.eamt-2.19"]}
+{"concept": "grammatical error correction", "papers": ["2022.eamt-1.44"]}
+{"concept": "human evaluation", "papers": ["2016.eamt-2.13", "2018.eamt-main.29", "2018.eamt-main.9", "2020.eamt-1.14", "2020.eamt-1.20", "2020.eamt-1.24", "2020.eamt-1.29", "2020.eamt-1.32", "2020.eamt-1.46", "2020.eamt-1.47", "2022.eamt-1.6", "2023.eamt-1.37", "2024.eamt-1.17", "2024.eamt-1.28", "2024.eamt-1.41", "W16-3423"]}
+{"concept": "image captioning", "papers": ["2024.eamt-1.9"]}
+{"concept": "in-context learning", "papers": ["2023.eamt-1.22", "2024.eamt-1.19"]}
+{"concept": "information retrieval", "papers": ["2024.eamt-2.9"]}
+{"concept": "interpretability", "papers": ["2020.eamt-1.67", "2022.eamt-1.53"]}
+{"concept": "keyword extraction", "papers": ["2022.eamt-1.36"]}
+{"concept": "knowledge distillation", "papers": ["2022.eamt-1.9", "2023.eamt-1.11", "2023.eamt-1.7", "2024.eamt-1.2"]}
+{"concept": "language acquisition", "papers": ["2020.eamt-1.69"]}
+{"concept": "language modeling", "papers": ["2018.eamt-main.27", "2023.eamt-1.20"]}
+{"concept": "large language models", "papers": ["2023.eamt-1.19", "2023.eamt-1.22", "2023.eamt-1.55", "2023.eamt-1.61", "2024.eamt-1.17", "2024.eamt-1.19", "2024.eamt-1.22", "2024.eamt-1.25", "2024.eamt-1.28", "2024.eamt-1.29", "2024.eamt-1.48", "2024.eamt-1.51", "2024.eamt-1.53", "2024.eamt-1.54", "2024.eamt-1.7", "2024.eamt-2.13", "2024.eamt-2.27", "2024.eamt-2.29"]}
+{"concept": "layer normalization", "papers": ["2018.eamt-main.12"]}
+{"concept": "low-resource languages", "papers": ["2018.eamt-main.11", "2018.eamt-main.6", "2020.eamt-1.5", "2020.eamt-1.54", "2020.eamt-1.9", "2022.eamt-1.16", "2022.eamt-1.27", "2022.eamt-1.64", "2023.eamt-1.18", "2023.eamt-1.26", "2023.eamt-1.50", "2023.eamt-1.7", "2024.eamt-1.11", "2024.eamt-1.43", "2024.eamt-1.44", "2024.eamt-1.47", "2024.eamt-1.49", "2024.eamt-1.7", "2024.eamt-2.3"]}
+{"concept": "machine translation", "papers": ["2016.eamt-2.12", "2016.eamt-2.13", "2016.eamt-2.14", "2016.eamt-2.18", "2016.eamt-2.19", "2016.eamt-2.21", "2016.eamt-2.22", "2016.eamt-2.4", "2016.eamt-2.9", "2018.eamt-main.0", "2018.eamt-main.1", "2018.eamt-main.10", "2018.eamt-main.11", "2018.eamt-main.12", "2018.eamt-main.13", "2018.eamt-main.14", "2018.eamt-main.15", "2018.eamt-main.16", "2018.eamt-main.17", "2018.eamt-main.18", "2018.eamt-main.19", "2018.eamt-main.2", "2018.eamt-main.20", "2018.eamt-main.21", "2018.eamt-main.22", "2018.eamt-main.24", "2018.eamt-main.25", "2018.eamt-main.26", "2018.eamt-main.27", "2018.eamt-main.28", "2018.eamt-main.29", "2018.eamt-main.3", "2018.eamt-main.30", "2018.eamt-main.31", "2018.eamt-main.32", "2018.eamt-main.33", "2018.eamt-main.34", "2018.eamt-main.35", "2018.eamt-main.37", "2018.eamt-main.38", "2018.eamt-main.40", "2018.eamt-main.42", "2018.eamt-main.44", "2018.eamt-main.45", "2018.eamt-main.46", "2018.eamt-main.5", "2018.eamt-main.51", "2018.eamt-main.52", "2018.eamt-main.53", "2018.eamt-main.54", "2018.eamt-main.55", "2018.eamt-main.56", "2018.eamt-main.59", "2018.eamt-main.7", "2018.eamt-main.8", "2018.eamt-main.9", "2020.eamt-1.0", "2020.eamt-1.10", "2020.eamt-1.11", "2020.eamt-1.12", "2020.eamt-1.13", "2020.eamt-1.14", "2020.eamt-1.15", "2020.eamt-1.16", "2020.eamt-1.17", "2020.eamt-1.18", "2020.eamt-1.2", "2020.eamt-1.20", "2020.eamt-1.21", "2020.eamt-1.22", "2020.eamt-1.23", "2020.eamt-1.24", "2020.eamt-1.25", "2020.eamt-1.27", "2020.eamt-1.28", "2020.eamt-1.29", "2020.eamt-1.3", "2020.eamt-1.31", "2020.eamt-1.32", "2020.eamt-1.33", "2020.eamt-1.34", "2020.eamt-1.35", "2020.eamt-1.36", "2020.eamt-1.38", "2020.eamt-1.39", "2020.eamt-1.40", "2020.eamt-1.41", "2020.eamt-1.42", "2020.eamt-1.43", "2020.eamt-1.44", "2020.eamt-1.46", "2020.eamt-1.47", "2020.eamt-1.48", "2020.eamt-1.49", "2020.eamt-1.5", "2020.eamt-1.50", "2020.eamt-1.51", "2020.eamt-1.52", "2020.eamt-1.53", "2020.eamt-1.54", "2020.eamt-1.55", "2020.eamt-1.6", "2020.eamt-1.61", "2020.eamt-1.62", "2020.eamt-1.66", "2020.eamt-1.67", "2020.eamt-1.69", "2020.eamt-1.8", "2022.eamt-1.0", "2022.eamt-1.1", "2022.eamt-1.10", "2022.eamt-1.11", "2022.eamt-1.12", "2022.eamt-1.13", "2022.eamt-1.14", "2022.eamt-1.15", "2022.eamt-1.17", "2022.eamt-1.19", "2022.eamt-1.2", "2022.eamt-1.20", "2022.eamt-1.22", "2022.eamt-1.23", "2022.eamt-1.24", "2022.eamt-1.25", "2022.eamt-1.26", "2022.eamt-1.27", "2022.eamt-1.28", "2022.eamt-1.29", "2022.eamt-1.3", "2022.eamt-1.30", "2022.eamt-1.31", "2022.eamt-1.33", "2022.eamt-1.34", "2022.eamt-1.35", "2022.eamt-1.38", "2022.eamt-1.39", "2022.eamt-1.4", "2022.eamt-1.42", "2022.eamt-1.43", "2022.eamt-1.44", "2022.eamt-1.45", "2022.eamt-1.46", "2022.eamt-1.47", "2022.eamt-1.5", "2022.eamt-1.50", "2022.eamt-1.52", "2022.eamt-1.53", "2022.eamt-1.54", "2022.eamt-1.55", "2022.eamt-1.56", "2022.eamt-1.58", "2022.eamt-1.59", "2022.eamt-1.6", "2022.eamt-1.61", "2022.eamt-1.64", "2022.eamt-1.68", "2022.eamt-1.69", "2022.eamt-1.7", "2022.eamt-1.70", "2022.eamt-1.8", "2022.eamt-1.9", "2023.eamt-1.0", "2023.eamt-1.1", "2023.eamt-1.10", "2023.eamt-1.11", "2023.eamt-1.12", "2023.eamt-1.13", "2023.eamt-1.14", "2023.eamt-1.15", "2023.eamt-1.16", "2023.eamt-1.17", "2023.eamt-1.18", "2023.eamt-1.2", "2023.eamt-1.20", "2023.eamt-1.21", "2023.eamt-1.22", "2023.eamt-1.23", "2023.eamt-1.24", "2023.eamt-1.26", "2023.eamt-1.28", "2023.eamt-1.29", "2023.eamt-1.3", "2023.eamt-1.30", "2023.eamt-1.31", "2023.eamt-1.33", "2023.eamt-1.34", "2023.eamt-1.35", "2023.eamt-1.36", "2023.eamt-1.37", "2023.eamt-1.38", "2023.eamt-1.39", "2023.eamt-1.40", "2023.eamt-1.41", "2023.eamt-1.42", "2023.eamt-1.43", "2023.eamt-1.44", "2023.eamt-1.45", "2023.eamt-1.46", "2023.eamt-1.47", "2023.eamt-1.48", "2023.eamt-1.49", "2023.eamt-1.5", "2023.eamt-1.50", "2023.eamt-1.51", "2023.eamt-1.52", "2023.eamt-1.53", "2023.eamt-1.54", "2023.eamt-1.58", "2023.eamt-1.59", "2023.eamt-1.6", "2023.eamt-1.61", "2023.eamt-1.7", "2023.eamt-1.8", "2023.eamt-1.9", "2024.eamt-1.0", "2024.eamt-1.10", "2024.eamt-1.11", "2024.eamt-1.12", "2024.eamt-1.13", "2024.eamt-1.14", "2024.eamt-1.15", "2024.eamt-1.16", "2024.eamt-1.18", "2024.eamt-1.19", "2024.eamt-1.2", "2024.eamt-1.20", "2024.eamt-1.21", "2024.eamt-1.22", "2024.eamt-1.23", "2024.eamt-1.24", "2024.eamt-1.25", "2024.eamt-1.29", "2024.eamt-1.30", "2024.eamt-1.31", "2024.eamt-1.33", "2024.eamt-1.36", "2024.eamt-1.37", "2024.eamt-1.38", "2024.eamt-1.39", "2024.eamt-1.4", "2024.eamt-1.41", "2024.eamt-1.42", "2024.eamt-1.43", "2024.eamt-1.44", "2024.eamt-1.46", "2024.eamt-1.48", "2024.eamt-1.49", "2024.eamt-1.51", "2024.eamt-1.53", "2024.eamt-1.54", "2024.eamt-1.55", "2024.eamt-1.6", "2024.eamt-1.7", "2024.eamt-1.8", "2024.eamt-1.9", "2024.eamt-2.0", "2024.eamt-2.10", "2024.eamt-2.12", "2024.eamt-2.13", "2024.eamt-2.14", "2024.eamt-2.15", "2024.eamt-2.16", "2024.eamt-2.18", "2024.eamt-2.19", "2024.eamt-2.2", "2024.eamt-2.22", "2024.eamt-2.23", "2024.eamt-2.24", "2024.eamt-2.25", "2024.eamt-2.27", "2024.eamt-2.3", "2024.eamt-2.30", "2024.eamt-2.31", "2024.eamt-2.4", "2024.eamt-2.5", "2024.eamt-2.6", "2024.eamt-2.7", "2024.eamt-2.9", "W16-3400", "W16-3401", "W16-3407", "W16-3409", "W16-3411", "W16-3416"]}
+{"concept": "machine translation evaluation", "papers": ["2018.eamt-main.18", "2020.eamt-1.39", "2020.eamt-1.49", "2022.eamt-1.50", "2022.eamt-1.9", "2023.eamt-1.17", "2023.eamt-1.52", "2023.eamt-1.6", "2024.eamt-1.44"]}
+{"concept": "mixed precision training", "papers": ["2020.eamt-1.50"]}
+{"concept": "morphological analysis", "papers": ["2022.eamt-1.15"]}
+{"concept": "multi-task learning", "papers": ["2024.eamt-1.21"]}
+{"concept": "multilingual language models", "papers": ["2023.eamt-1.16", "2023.eamt-1.18"]}
+{"concept": "multilingual translation", "papers": ["2016.eamt-2.16", "2022.eamt-1.16", "2024.eamt-1.31", "2024.eamt-1.55"]}
+{"concept": "named entity recognition", "papers": ["2020.eamt-1.59", "2020.eamt-1.6", "2022.eamt-1.24"]}
+{"concept": "neural machine translation", "papers": ["2018.eamt-main.1", "2018.eamt-main.12", "2018.eamt-main.14", "2018.eamt-main.15", "2018.eamt-main.17", "2018.eamt-main.19", "2018.eamt-main.22", "2018.eamt-main.24", "2018.eamt-main.25", "2018.eamt-main.26", "2018.eamt-main.29", "2018.eamt-main.3", "2018.eamt-main.31", "2018.eamt-main.33", "2018.eamt-main.37", "2018.eamt-main.44", "2018.eamt-main.46", "2018.eamt-main.51", "2018.eamt-main.59", "2018.eamt-main.9", "2020.eamt-1.12", "2020.eamt-1.14", "2020.eamt-1.15", "2020.eamt-1.17", "2020.eamt-1.21", "2020.eamt-1.22", "2020.eamt-1.24", "2020.eamt-1.27", "2020.eamt-1.28", "2020.eamt-1.29", "2020.eamt-1.3", "2020.eamt-1.32", "2020.eamt-1.34", "2020.eamt-1.41", "2020.eamt-1.43", "2020.eamt-1.44", "2020.eamt-1.46", "2020.eamt-1.47", "2020.eamt-1.5", "2020.eamt-1.50", "2020.eamt-1.6", "2020.eamt-1.61", "2022.eamt-1.11", "2022.eamt-1.12", "2022.eamt-1.14", "2022.eamt-1.15", "2022.eamt-1.17", "2022.eamt-1.19", "2022.eamt-1.2", "2022.eamt-1.27", "2022.eamt-1.3", "2022.eamt-1.30", "2022.eamt-1.31", "2022.eamt-1.35", "2022.eamt-1.4", "2022.eamt-1.45", "2022.eamt-1.46", "2022.eamt-1.6", "2022.eamt-1.7", "2023.eamt-1.1", "2023.eamt-1.10", "2023.eamt-1.11", "2023.eamt-1.15", "2023.eamt-1.21", "2023.eamt-1.26", "2023.eamt-1.31", "2023.eamt-1.34", "2023.eamt-1.35", "2023.eamt-1.39", "2023.eamt-1.42", "2023.eamt-1.47", "2023.eamt-1.5", "2023.eamt-1.50", "2023.eamt-1.51", "2023.eamt-1.7", "2023.eamt-1.8", "2024.eamt-1.10", "2024.eamt-1.12", "2024.eamt-1.15", "2024.eamt-1.18", "2024.eamt-1.20", "2024.eamt-1.21", "2024.eamt-1.22", "2024.eamt-1.23", "2024.eamt-1.33", "2024.eamt-1.36", "2024.eamt-1.4", "2024.eamt-1.49", "2024.eamt-1.51", "2024.eamt-1.6", "2024.eamt-2.10", "2024.eamt-2.13", "2024.eamt-2.16", "2024.eamt-2.7"]}
+{"concept": "optical character recognition", "papers": ["2020.eamt-1.62", "2024.eamt-2.30"]}
+{"concept": "parameter-efficient fine-tuning", "papers": ["2024.eamt-1.19", "2024.eamt-1.51"]}
+{"concept": "pivot translation", "papers": ["2024.eamt-1.20"]}
+{"concept": "prompt engineering", "papers": ["2024.eamt-1.27", "2024.eamt-1.35"]}
+{"concept": "pruning", "papers": ["2022.eamt-1.9"]}
+{"concept": "question answering", "papers": ["2022.eamt-1.18"]}
+{"concept": "reading comprehension", "papers": ["2018.eamt-main.8"]}
+{"concept": "recommendation systems", "papers": ["2018.eamt-main.2"]}
+{"concept": "recurrent neural networks", "papers": ["2018.eamt-main.12", "2018.eamt-main.3"]}
+{"concept": "reinforcement learning from human feedback", "papers": ["2024.eamt-1.22"]}
+{"concept": "reproducibility", "papers": ["2022.eamt-1.6", "2023.eamt-1.19"]}
+{"concept": "robustness", "papers": ["2022.eamt-1.22", "2023.eamt-1.21", "2023.eamt-1.6"]}
+{"concept": "self-attention", "papers": ["2018.eamt-main.1", "2022.eamt-1.7"]}
+{"concept": "semantic textual similarity", "papers": ["W16-3413"]}
+{"concept": "sentence embeddings", "papers": ["2020.eamt-1.11", "2024.eamt-1.28"]}
+{"concept": "sentiment analysis", "papers": ["2020.eamt-1.9"]}
+{"concept": "sequence-to-sequence models", "papers": ["2018.eamt-main.23", "2022.eamt-1.1"]}
+{"concept": "sign language translation", "papers": ["2022.eamt-1.52", "2023.eamt-1.53", "2023.eamt-1.54", "2023.eamt-1.56"]}
+{"concept": "speech recognition", "papers": ["2018.eamt-main.54", "2020.eamt-1.53", "2024.eamt-1.2", "2024.eamt-2.6"]}
+{"concept": "speech synthesis", "papers": ["2024.eamt-1.38"]}
+{"concept": "speech translation", "papers": ["2016.eamt-2.5", "2018.eamt-main.54", "2020.eamt-1.30", "2020.eamt-1.53", "2022.eamt-1.2", "2022.eamt-1.29", "2022.eamt-1.44", "2022.eamt-1.70", "2024.eamt-1.2", "2024.eamt-1.28", "2024.eamt-1.3"]}
+{"concept": "speech-to-speech translation", "papers": ["2020.eamt-1.30"]}
+{"concept": "statistical machine translation", "papers": ["2018.eamt-main.10", "2018.eamt-main.14", "2018.eamt-main.22", "2018.eamt-main.33", "2018.eamt-main.37", "2018.eamt-main.53", "2020.eamt-1.44", "2020.eamt-1.47", "2020.eamt-1.55", "2023.eamt-1.34"]}
+{"concept": "subword tokenization", "papers": ["2022.eamt-1.16", "2023.eamt-1.14", "2024.eamt-1.15"]}
+{"concept": "synthetic data generation", "papers": ["2022.eamt-1.18"]}
+{"concept": "text classification", "papers": ["2020.eamt-1.9", "2024.eamt-1.9"]}
+{"concept": "text simplification", "papers": ["2022.eamt-1.33", "W16-3411"]}
+{"concept": "tool use", "papers": ["2022.eamt-1.38"]}
+{"concept": "toxicity mitigation", "papers": ["2024.eamt-1.31", "2024.eamt-1.8"]}
+{"concept": "transfer learning", "papers": ["2020.eamt-1.16", "2020.eamt-1.3", "2020.eamt-1.4", "2020.eamt-1.7", "2020.eamt-1.8", "2023.eamt-1.50"]}
+{"concept": "transformer architecture", "papers": ["2020.eamt-1.24"]}
+{"concept": "translation quality estimation", "papers": ["2018.eamt-main.16", "2020.eamt-1.36", "2020.eamt-1.48", "2023.eamt-1.2"]}
+{"concept": "transliteration", "papers": ["2018.eamt-main.4", "2023.eamt-1.18"]}
+{"concept": "uncertainty estimation", "papers": ["2024.eamt-1.29"]}
+{"concept": "unsupervised machine translation", "papers": ["2020.eamt-1.10"]}
+{"concept": "word embeddings", "papers": ["2020.eamt-1.10", "2024.eamt-1.13"]}
+{"concept": "word segmentation", "papers": ["2018.eamt-main.14", "2018.eamt-main.3", "2024.eamt-1.2"]}
+{"concept": "zero-shot learning", "papers": ["2023.eamt-1.2"]}

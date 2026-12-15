@@ -1,0 +1,16 @@
+Paper,Title,Tags
+1312.5602,Playing Atari with Deep Reinforcement Learning,reinforcement learning
+1412.6980,Adam: A Method for Stochastic Optimization,optimization
+1502.03167,Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift,optimization
+1602.05629,Communication-Efficient Learning of Deep Networks from Decentralized Data,federated learning
+1607.00133,Deep Learning with Differential Privacy,differential privacy
+1610.05492,Federated Learning: Strategies for Improving Communication Efficiency,federated learning
+1706.03762,Attention Is All You Need,transformer
+1710.06963,Learning Differentially Private Recurrent Language Models,differential privacy; federated learning; language model
+1712.07557,Differentially Private Federated Learning: A Client Level Perspective,differential privacy; federated learning
+1810.04805,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,nlp; transformer
+1912.04977,Advances and Open Problems in Federated Learning,federated learning; survey
+2003.08119,The Future of Digital Health with Federated Learning,federated learning; healthcare
+2010.11929,An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale,computer vision; transformer
+2106.09685,LoRA: Low-Rank Adaptation of Large Language Models,fine tuning; llm
+2303.08774,GPT-4 Technical Report,llm

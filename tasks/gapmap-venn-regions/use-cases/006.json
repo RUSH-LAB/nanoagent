@@ -1,0 +1,7 @@
+{
+  "prompt": "Our lab keeps one shared paper sheet and everyone tags a little differently, but I'm not cleaning up the tags today. For my slide on retrieval work I need the three-circle Venn of llm, language model and retrieval, in that order. The sheet is attached. Which papers go in which region?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "papers.csv": "use-cases/files/006/papers.csv"
+  }
+}

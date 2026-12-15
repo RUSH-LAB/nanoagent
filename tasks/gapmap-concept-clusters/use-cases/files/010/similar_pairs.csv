@@ -1,0 +1,16 @@
+concept_a,concept_b,similarity
+hippocampus,place cells,91
+hippocampus,episodic memory,89
+place cells,grid cells,93
+grid cells,entorhinal cortex,90
+entorhinal cortex,hippocampus,88
+spatial memory,place cells,86
+episodic memory,memory consolidation,84
+memory consolidation,sleep spindles,92
+sleep spindles,hippocampus,70
+dopamine,reward prediction error,95
+working memory,prefrontal cortex,91
+prefrontal cortex,dopamine,77
+working memory,episodic memory,74
+spatial memory,episodic memory,80
+reward prediction error,prefrontal cortex,68

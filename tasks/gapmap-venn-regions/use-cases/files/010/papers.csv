@@ -1,0 +1,18 @@
+Paper,Title,Tags
+1011.0686,A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning,imitation learning
+1312.5602,Playing Atari with Deep Reinforcement Learning,reinforcement learning
+1504.00702,End-to-End Training of Deep Visuomotor Policies,robotics; reinforcement learning; robotics
+1509.02971,Continuous control with deep reinforcement learning,reinforcement learning; control
+1606.03476,Generative Adversarial Imitation Learning,imitation learning; reinforcement learning
+1703.03400,Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks,meta learning
+1707.06347,Proximal Policy Optimization Algorithms,reinforcement learning
+1709.10087,Learning Complex Dexterous Manipulation with Deep Reinforcement Learning and Demonstrations,robotics; reinforcement learning; imitation learning
+1801.01290,Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor,reinforcement learning
+1806.10293,QT-Opt: Scalable Deep Reinforcement Learning for Vision-Based Robotic Manipulation,robotics; reinforcement learning
+2108.03298,What Matters in Learning from Offline Human Demonstrations for Robot Manipulation,imitation learning; robotics; imitation learning
+2212.06817,RT-1: Robotics Transformer for Real-World Control at Scale,robotics; imitation learning; transformer
+2303.04137,Diffusion Policy: Visuomotor Policy Learning via Action Diffusion,imitation learning; robotics
+2304.13705,Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware,robotics; imitation learning
+2307.15818,RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control,robotics; vision language model
+2310.08864,Open X-Embodiment: Robotic Learning Datasets and RT-X Models,
+2406.09246,OpenVLA: An Open-Source Vision-Language-Action Model,robotics; vision language model

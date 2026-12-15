@@ -1,0 +1,31 @@
+gap_id,concept_a,concept_b,R1,R2,R3,R4,R5
+G01,named entity recognition,medieval charters,novel,,novel,novel,novel
+G02,topic modeling,victorian novels,not_novel,not_novel,not_novel,,not_novel
+G03,handwritten text recognition,ship logs,novel,novel,partly_novel,,novel
+G04,stylometry,anonymous pamphlets,partly_novel,,not_novel,not_novel,partly_novel
+G05,network analysis,correspondence archives,not_novel,,not_novel,,not_novel
+G06,word embeddings,semantic change,not_novel,not_novel,partly_novel,not_novel,not_novel
+G07,image segmentation,illuminated manuscripts,novel,,novel,partly_novel,partly_novel
+G08,geoparsing,travel diaries,partly_novel,partly_novel,,partly_novel,novel
+G09,speech recognition,oral history interviews,not_novel,,not_novel,,partly_novel
+G10,sentiment analysis,war letters,partly_novel,,partly_novel,novel,partly_novel
+G11,optical character recognition,early modern print,not_novel,not_novel,not_novel,not_novel,not_novel
+G12,knowledge graph,museum provenance,novel,,partly_novel,,not_novel
+G13,machine translation,classical chinese poetry,partly_novel,novel,novel,,novel
+G14,text reuse detection,newspaper serials,partly_novel,,partly_novel,,partly_novel
+G15,large language model,archival finding aids,novel,novel,,novel,
+G16,authorship attribution,shakespeare apocrypha,not_novel,,not_novel,not_novel,not_novel
+G17,dialect classification,folk song lyrics,novel,,novel,,novel
+G18,character networks,greek tragedy,partly_novel,not_novel,not_novel,,partly_novel
+G19,computer vision,photographic archives,not_novel,,partly_novel,,novel
+G20,event extraction,court records,novel,novel,partly_novel,novel,novel
+G21,spatial humanities,pilgrimage routes,partly_novel,,novel,,not_novel
+G22,emotion detection,religious sermons,novel,,novel,partly_novel,partly_novel
+G23,metadata enrichment,library catalogs,not_novel,not_novel,not_novel,,not_novel
+G24,poetry generation,meter and rhyme,partly_novel,,not_novel,,not_novel
+G25,linked open data,epigraphy,partly_novel,partly_novel,partly_novel,,
+G26,scene text recognition,historical street signs,novel,,,,novel
+G27,coreference resolution,biographical dictionaries,partly_novel,,partly_novel,partly_novel,novel
+G28,audio fingerprinting,radio archives,not_novel,,novel,not_novel,not_novel
+G29,multimodal retrieval,comic books,novel,novel,novel,,novel
+G30,timeline extraction,colonial administrative reports,novel,,partly_novel,,novel

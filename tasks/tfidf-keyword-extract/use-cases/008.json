@@ -1,0 +1,7 @@
+{
+  "prompt": "I've been collecting papers from the BEA, WASSA and ArgMining workshops since 2016, and the export of that list is attached. Which 8 terms best set apart the sentiment analysis papers from 2016 through 2018, by TF-IDF?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "reading_list.csv": "use-cases/files/008/reading_list.csv"
+  }
+}

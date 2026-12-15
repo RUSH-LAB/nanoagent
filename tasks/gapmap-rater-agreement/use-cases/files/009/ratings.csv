@@ -1,0 +1,10 @@
+gap_id,concept_a,concept_b,R1,R2,R3,R4,R5
+G01,soil microbiome,cover cropping,novel,novel,not_novel,not_novel,novel
+G02,remote sensing,smallholder yield gaps,partly_novel,novel,partly_novel,novel,partly_novel
+G03,pollinator decline,urban green roofs,novel,novel,,novel,novel
+G04,drip irrigation,groundwater recharge,,,,,not_novel
+G05,crop insurance,climate risk models,partly_novel,partly_novel,partly_novel,partly_novel,
+G06,nitrogen runoff,precision fertilization,not_novel,not_novel,novel,not_novel,not_novel
+G07,agroforestry,carbon credits,novel,partly_novel,novel,not_novel,novel
+G08,seed banks,heat tolerance,not_novel,,partly_novel,,
+G09,vertical farming,led spectra,novel,novel,novel,novel,partly_novel
