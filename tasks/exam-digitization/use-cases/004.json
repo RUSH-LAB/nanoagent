@@ -1,0 +1,7 @@
+{
+  "prompt": "I\u2019m rebuilding the conditional probability section of our revision booklet. Please take Problems 12 through 14 from the large practice collection, including the end of the contest question.",
+  "files": {
+    "prac_exam01_all.pdf": "use-cases/files/004/prac_exam01_all.pdf"
+  },
+  "verifier": "verifiers/verifier_004.py"
+}

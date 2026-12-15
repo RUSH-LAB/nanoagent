@@ -1,0 +1,13 @@
+Name,SID,Email,Q1: Response,Q2: Response,Q3: Response
+Ava Brooks,2051144,ab12@school.edu,S -> aSb | ε,S -> aSa | bSb | a | b | ε,S -> aSbS | bSaS | ε
+Caleb Diaz,2051380,cd44@school.edu,S -> aSb | ab,S -> aSa | bSb | ε,S -> aSb | bSa | ε
+Dana Ito,2051512,di07@school.edu,"S -> aAb | ε
+A -> aBb | ε
+B -> aCb | ε
+C -> ε",S -> aSa | bSb | a | b,S -> SS | aSb | bSa | ε
+Eli Fischer,2051677,ef30@school.edu,S -> aS | Sb | ε,S -> aSb | bSa | a | b | ε,S -> aSbS | ε
+Fatima Gul,2051803,fg58@school.edu,S -> aSb | ε | ab,S → aSa | bSb | a | b | ε,S -> aSbS | bSaS | ε
+Gabe Hill,2052019,gh91@school.edu,S -> aaSbb | ab | ε,"S -> aSa | bSb | A
+A -> a | b | ε","S -> aBS | bAS | ε
+A -> a
+B -> b"

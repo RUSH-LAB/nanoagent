@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you make the regular expressions quiz for next week? In this order: two problems where students write a regex for a described language, 10 points each, then two are-these-equivalent questions worth 5 each, then one DFA to regex conversion worth 20. Alphabet a and b. Key with autograder strings plus the handout.",
+  "verifier": "verifiers/verifier_007.py"
+}

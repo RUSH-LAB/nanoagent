@@ -1,0 +1,4 @@
+{
+  "prompt": "Four write-a-grammar problems over a and b, 15 points each, with key, test strings and handout. Keep every answer grammar small, at most two variables and five productions in total, since students copy the key's style.",
+  "verifier": "verifiers/verifier_006.py"
+}

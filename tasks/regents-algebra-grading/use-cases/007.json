@@ -1,0 +1,12 @@
+{
+  "prompt": "Please score the GDP modeling work for my second reading. I’m reconciling our group’s tally before we discuss how to treat rounding.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "A-1.png": "use-cases/files/007/A-1.png",
+    "B-1.png": "use-cases/files/007/B-1.png",
+    "C-1.png": "use-cases/files/007/C-1.png",
+    "D-1.png": "use-cases/files/007/D-1.png",
+    "rubric.png": "use-cases/files/007/rubric.png",
+    "rules.png": "use-cases/files/007/rules.png"
+  }
+}

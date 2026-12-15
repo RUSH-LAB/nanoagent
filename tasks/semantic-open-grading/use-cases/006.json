@@ -1,0 +1,8 @@
+{
+  "prompt": "Please assess these comparisons of arrays and linked lists. I want a second reading of what the students wrote about memory and speed before returning the quiz.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "papers.json": "use-cases/files/006/papers.json",
+    "calibration.json": "use-cases/files/001/calibration.json"
+  }
+}

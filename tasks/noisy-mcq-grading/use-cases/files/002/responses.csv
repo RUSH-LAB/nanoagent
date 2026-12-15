@@ -1,0 +1,9 @@
+Student,1,3,5,8
+A01,Little or no autocorelation,Hamimng Distance,Random Forrest,Scatter Plot
+A02,High multicollinearity,Euclidean Distance,Radnom Forest,Scatter Polt
+A03,Little or no autocorrelation,Hamming Distance,Random Forest,Box Plot
+A04,Little autocorrelation,Hanming Distance,Random Frost,Bar Chart
+A05,Little or no autocorrelation,Hamming Distnce,random forest,Scatterplot
+A06,b,hamming distance,B,scattar plot
+A07,Little or no autocorelation,Hamimng Distance,Random Forrest,Scatter Plot
+A08,All of the mentioned,Manhattan Distance,Logistic Regression,Histogram

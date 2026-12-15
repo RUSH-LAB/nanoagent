@@ -1,0 +1,4 @@
+{
+  "prompt": "Four write-a-regex problems over a and b please, 15 points each, with keys, test strings and a handout. One thing: keep every answer regex in the key at most 20 characters long. Students copy the style of the posted key and I don't want monsters.",
+  "verifier": "verifiers/verifier_006.py"
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "NQ010",
+    "question": "Evaluate whether an array-based or linked-list-based queue is more suitable for a system with frequent insertions and deletions and a dynamically varying size. Justify your choice and explain the trade-offs in terms of efficiency and memory usage.",
+    "model_answer": "A linked-list-based queue is generally more suitable for a system that experiences frequent insertions and deletions along with dynamic changes in size.               Identification of Implementations\nIn an array-based queue, elements are stored in contiguous memory locations, and fixed size allocation often leads to either wasted space or overflow conditions. In contrast, a linked-list-based queue uses nodes dynamically allocated in memory, linked through pointers, allowing the structure to grow and shrink as needed.                                 Advantages & Disadvantages\nArray-based queue:\n-Advantages: Simple implementation; constant-time access using index; efficient for small, fixed-size queues.\n-Disadvantages: Fixed capacity (unless dynamically resized); insertion/deletion at boundaries may require element shifting; inefficient memory reallocation.\n\nLinked-list-based queue:\n-Advantages: Dynamic memory allocation — no fixed limit; efficient insertion and deletion at both ends.\n-Disadvantages: Extra memory overhead for pointers; slightly slower access due to non-contiguous memory and pointer dereferencing.    Therefore:-\nFor a dynamic system with frequent enqueue and dequeue operations, a linked-list-based queue is the better choice.\nIt efficiently handles varying queue sizes and avoids the costly element shifting required in an array-based queue. The additional pointer overhead is acceptable compared to the time and memory overhead of resizing arrays during runtime.  While an array-based queue performs well in predictable workloads with limited size variation, it struggles when the queue must dynamically grow or shrink.\nThe linked-list version provides O(1) insertion and deletion at both ends without the need for data movement, offering better scalability and consistent performance.\nHowever, the extra pointer memory in each node slightly increases space usage — a reasonable trade-off for flexibility and efficiency in dynamic contexts.                           Application:-                                      In a print spooler, task scheduler, or network packet queue, where requests arrive and complete at unpredictable rates, the number of items fluctuates frequently.\nA linked-list-based queue suits these cases better because it adapts naturally to workload variations, ensuring stable performance without resizing delays.",
+    "rubric": [
+      {
+        "name": "Identification of both implementations",
+        "levels": {
+          "4": "Clearly identifies and describes both array and linked-list queues.",
+          "3": "Identifies both with minor gaps.",
+          "2": "Mentions both, unclear details.",
+          "1": "Mentions only one or incorrect info."
+        }
+      },
+      {
+        "name": "Advantages & Disadvantages",
+        "levels": {
+          "4": "Explains key pros/cons of both methods, relevant to scenario.",
+          "3": "Covers most pros/cons but misses some.",
+          "2": "Gives few or general points.",
+          "1": "Inaccurate or irrelevant points."
+        }
+      },
+      {
+        "name": "Evaluation / Recommendation",
+        "levels": {
+          "4": "Gives clear, logical choice with solid justification.",
+          "3": "Gives choice with limited reasoning.",
+          "2": "Gives weak or incomplete reasoning.",
+          "1": "No valid recommendation."
+        }
+      },
+      {
+        "name": "Depth of Reasoning",
+        "levels": {
+          "4": "Analyzes trade-offs in efficiency, memory, and flexibility thoroughly.",
+          "3": "Discusses some trade-offs.",
+          "2": "Limited analysis or surface-level reasoning.",
+          "1": "No real analysis."
+        }
+      },
+      {
+        "name": "Real-world Relevance / Contextual Application",
+        "levels": {
+          "4": "Connects evaluation to a clear practical scenario.",
+          "3": "Gives partial or vague example.",
+          "2": "Mentions context weakly.",
+          "1": "No real-world context."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "NQ010_R1",
+        "text": "A linked-list-based queue is more suitable because it allows fast O(1) insertions and deletions without shifting elements and can grow or shrink dynamically, unlike arrays that need resizing. The trade-off is that linked lists use extra memory for pointers and are less cache-friendly, while arrays are more memory-efficient. However, for frequent updates and varying size, linked lists are the better choice."
+      },
+      {
+        "id": "NQ010_R2",
+        "text": "A linked-list-based queue is more suitable for a system with frequent insertions/deletions and dynamically varying size because it allows O(1) enqueue and dequeue operations without shifting elements, and its size grows or shrinks dynamically.\nTrade-offs:\nEfficiency: Linked list avoids the overhead of shifting elements (unlike array) but has extra pointer management.\nMemory usage: Uses extra memory per node for pointers, while arrays have contiguous memory but may waste space if oversized or require resizing."
+      },
+      {
+        "id": "NQ010_R3",
+        "text": "If a system needs to handle lots of insertions and deletions and the queue’s size keeps growing and shrinking, a linked-list-based queue is usually the better choice.\n\nThis is because adding or removing elements in a linked list is always fast — it takes constant time and doesn’t require shifting elements like an array sometimes does. It also adjusts its size automatically, so you don’t have to worry about running out of space or resizing it.\n\nThe main trade-off is that a linked list uses more memory since each element needs extra space for a pointer, and it can be a bit slower to access because its elements aren’t stored next to each other in memory (unlike an array, which benefits from cache efficiency).\n\nSo, if your system’s queue changes size often and speed of insertion and deletion is the top priority, a linked-list-based queue is the smarter choice. But if memory is tight and the size doesn’t change much, an array-based queue might still make sense.\n\n"
+      },
+      {
+        "id": "NQ010_R4",
+        "text": "For a system with frequent insertions/deletions and dynamically changing size, a linked-list-based queue is more suitable because:\n\nIt adapts to size changes without costly resizing.\n\nIt provides consistent O(1) performance for enqueue and dequeue operations.\n\nThe slight extra memory overhead is a reasonable trade-off for flexibility and speed in such scenarios."
+      },
+      {
+        "id": "NQ010_R5",
+        "text": "For a system with frequent insertions, deletions, and dynamically varying size, a linked-list-based queue is more suitable because it allows O(1) enqueue and dequeue without resizing, and dynamically adjusts memory. The trade-off is higher memory use due to pointers and possible cache inefficiency. An array-based queue has better memory locality and less overhead but requires costly resizing (O(n)) and element shifting, making it less efficient for such dynamic operations."
+      }
+    ]
+  }
+]

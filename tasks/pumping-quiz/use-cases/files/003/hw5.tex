@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries CS 3313 Homework 5: Non-Regular Languages}\\[3pt]
+Due Monday at 11:59pm on Gradescope
+\end{center}
+
+Use the pumping lemma for regular languages to prove that each language below is not regular.
+State the string $s$ you choose (in terms of the pumping length $p$), and argue for \emph{every} way
+of splitting $s = xyz$ with $|xy| \le p$ and $|y| \ge 1$. In every problem $\Sigma = \{a, b\}$.
+
+\begin{enumerate}
+  \item (10 points) $L_1 = \{ w \in \Sigma^* \mid w \text{ has more } a\text{'s than } b\text{'s} \}$.
+  \item (10 points) $L_2 = \{ a^n b^{n+1} \mid n \ge 0 \}$.
+  \item (15 points) $L_3 = \{ w w^{R} \mid w \in \Sigma^* \}$, the even-length palindromes.
+  \item (15 points) $L_4 = \{ a^n b^n a^n \mid n \ge 0 \}$.
+\end{enumerate}
+
+\end{document}

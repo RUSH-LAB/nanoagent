@@ -1,0 +1,7 @@
+Problem 4. (10 pts)
+A quick screening test for a certain d1sease has three outcomes: positive, negative and
+uncertain. Suppose it has the following percentages.
+For someone with the disease: positive 7O%, negative 10%, uncertain 20%.
+For someone without the disease: positive 10%, negative 6O%, uncertain 30%.
+Suppose also, that the prevalence of the disease in the population is Z%.
+What is the probability that a random person who tests positive has the disease?

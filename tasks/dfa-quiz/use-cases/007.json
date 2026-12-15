@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you write four DFA problems for quiz 3, 15 points each? The alphabet this time is a, b and c. We've only covered substring problems and counting a letter mod n so far, so stick to those two kinds, nothing about how the string starts or ends, its length, or having at least k of something. Need the key, the autograder tests and the handout.",
+  "verifier": "verifiers/verifier_007.py"
+}

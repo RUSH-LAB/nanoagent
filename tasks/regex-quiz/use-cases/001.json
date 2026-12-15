@@ -1,0 +1,4 @@
+{
+  "prompt": "Hi! Can you put together a regular expressions quiz for my Thursday section? Five problems where students write a regex for a language described in words, alphabet a and b, ten points each. I need the answer key with the autograder test strings, and a handout I can print.",
+  "verifier": "verifiers/verifier_001.py"
+}

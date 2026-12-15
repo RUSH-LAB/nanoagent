@@ -1,0 +1,9 @@
+{
+  "prompt": "I let my afternoon section revise answers in the same box. Can you grade the attached responses for me? The form retained both drafts and final choices in some cells.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "exam.txt": "use-cases/files/004/exam.txt",
+    "key.csv": "use-cases/files/004/key.csv",
+    "responses.csv": "use-cases/files/004/responses.csv"
+  }
+}

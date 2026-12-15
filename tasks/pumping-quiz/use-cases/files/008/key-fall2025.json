@@ -1,0 +1,342 @@
+{
+  "problems": [
+    {
+      "kind": "nonregular",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "family": "blocks",
+        "blocks": [
+          "a",
+          "b"
+        ],
+        "conditions": [
+          {
+            "coefficients": [
+              1,
+              -1
+            ],
+            "relation": "=",
+            "constant": 0
+          }
+        ]
+      },
+      "proof": {
+        "string": [
+          {
+            "word": "a",
+            "count": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "word": "b",
+            "count": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "pump": [
+          2
+        ]
+      },
+      "pitfalls": [
+        {
+          "string": [
+            {
+              "word": "a",
+              "count": [
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "word": "b",
+              "count": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "pump": [
+            0
+          ],
+          "p": 2,
+          "x": 0,
+          "y": 2,
+          "points": 2
+        },
+        {
+          "string": [
+            {
+              "word": "ab",
+              "count": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "pump": [
+            0
+          ],
+          "p": 2,
+          "x": 0,
+          "y": 2,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "kind": "nonregular",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "family": "counts",
+        "conditions": [
+          {
+            "coefficients": [
+              1,
+              -1
+            ],
+            "relation": "=",
+            "constant": 0
+          }
+        ]
+      },
+      "proof": {
+        "string": [
+          {
+            "word": "a",
+            "count": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "word": "b",
+            "count": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "pump": [
+          2
+        ]
+      },
+      "pitfalls": [
+        {
+          "string": [
+            {
+              "word": "ab",
+              "count": [
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "pump": [
+            2
+          ],
+          "p": 2,
+          "x": 0,
+          "y": 2,
+          "points": 2
+        },
+        {
+          "string": [
+            {
+              "word": "a",
+              "count": [
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "word": "b",
+              "count": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "pump": [
+            2
+          ],
+          "p": 2,
+          "x": 0,
+          "y": 2,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "kind": "nonregular",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "family": "palindromes",
+        "even": false
+      },
+      "proof": {
+        "string": [
+          {
+            "word": "a",
+            "count": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "word": "b",
+            "count": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "word": "a",
+            "count": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "pump": [
+          2
+        ]
+      },
+      "pitfalls": [
+        {
+          "string": [
+            {
+              "word": "a",
+              "count": [
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "pump": [
+            2
+          ],
+          "p": 1,
+          "x": 0,
+          "y": 1,
+          "points": 2
+        },
+        {
+          "string": [
+            {
+              "word": "b",
+              "count": [
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "pump": [
+            2
+          ],
+          "p": 1,
+          "x": 0,
+          "y": 1,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "kind": "nonregular",
+      "points": 10,
+      "language": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "family": "squares",
+        "symbol": "a"
+      },
+      "proof": {
+        "string": [
+          {
+            "word": "a",
+            "count": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "pump": [
+          2
+        ]
+      },
+      "pitfalls": [
+        {
+          "string": [
+            {
+              "word": "a",
+              "count": [
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "pump": [
+            0
+          ],
+          "p": 1,
+          "x": 0,
+          "y": 1,
+          "points": 2
+        },
+        {
+          "string": [
+            {
+              "word": "a",
+              "count": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "pump": [
+            0
+          ],
+          "p": 1,
+          "x": 0,
+          "y": 1,
+          "points": 2
+        }
+      ]
+    }
+  ]
+}

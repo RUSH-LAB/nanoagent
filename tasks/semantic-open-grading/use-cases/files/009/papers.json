@@ -1,0 +1,76 @@
+[
+  {
+    "id": "NQ011",
+    "question": "Design a stack-based algorithm using the given operations: push(5), push(3), pop(), and push(7) in sequence.",
+    "model_answer": "Algorithm: Stack Operation Sequence\nGiven Operations:\npush(5), push(3), pop(), push(7) Step-by-Step Execution              ->Push element 5 onto the stack.  ->Push element 3 onto the stack  ->Remove the top element (3) from the stack.                                      ->Push element 7 onto the stack.                                    Algorithm Stack_Sequence\n1. Initialize empty stack S\n2. push(S, 5)\n3. push(S, 3)\n4. pop(S)\n5. push(S, 7)\n6. Display S  // Expected output: [7, 5]\nEnd Algorithm                             Trace Illustration:                         Initial Stack: [  ]     → Empty\nAfter push(5): [5]\nAfter push(3): [3, 5]\nAfter pop():   [5]\nAfter push(7): [7, 5]                      LIFO Concept Demonstration\n-Stack follows the Last-In, First-Out (LIFO) principle.\n-Element 3, which was pushed after 5, was the first to be removed during pop().\n-Element 7, pushed last, now remains at the top — clearly showing LIFO behavior.",
+    "rubric": [
+      {
+        "name": "Correct Stack Behavior",
+        "levels": {
+          "4": "Accurately applies all operations (push/pop) in correct order with no logical errors.",
+          "3": "Minor sequencing or logical error in one operation.",
+          "2": "Mostly correct but 2+ sequence or operation mistakes.",
+          "1": "Operations are incorrect or not applied at all."
+        }
+      },
+      {
+        "name": "Final Stack Content",
+        "levels": {
+          "4": "Final stack state fully correct with correct top-bottom orientation.",
+          "3": "Minor error (e.g., incorrect top or reversed order).",
+          "2": "Final stack is mostly wrong but reflects some attempt.",
+          "1": "Final content completely incorrect or missing."
+        }
+      },
+      {
+        "name": "Step-by-Step Reasoning",
+        "levels": {
+          "4": "Each step is labeled and clearly shows changes in stack with accurate updates.",
+          "3": "Steps mostly clear; one unclear or mislabeled.",
+          "2": "Steps are partially shown or missing key transitions.",
+          "1": "No steps, or completely inaccurate process."
+        }
+      },
+      {
+        "name": "Understanding of LIFO Principle",
+        "levels": {
+          "4": "Clearly shows Last-In First-Out behavior in push/pop logic.",
+          "3": "Mostly shows LIFO with one conceptual error.",
+          "2": "Partial or unclear grasp of LIFO concept.",
+          "1": "No evidence of LIFO understanding."
+        }
+      },
+      {
+        "name": "Presentation / Clarity",
+        "levels": {
+          "4": "Neatly organized algorithm/diagram with clear structure, labels, and formatting.",
+          "3": "Mostly clear but lacks structure or labeling in places.",
+          "2": "Hard to follow or not well organized.",
+          "1": "Incoherent or no algorithm shown."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "NQ011_R1",
+        "text": "Given an initially empty stack, we are perform the operations sequentially:\n\n1. push(5): The value 5 is pushed onto the stack. The stack now contains [5].\n\n2. push(3): The value 3 is pushed onto the stack. The stack now contains [5, 3], with 3 on top.\n\n3. pop(): The top element (3) is popped from the stack. The stack now contains [5], with 5 as the remaining element.\n\n4. push(7): The value 7 is pushed onto the stack. The stack now contains [5, 7], with 7 on top.\n\nAfter performing all the operations, the final content of the stack is [5, 7]."
+      },
+      {
+        "id": "NQ011_R2",
+        "text": "Initally stack -> [ ]\nAfter push(5) -> [5]\nAfter push(3) -> [5,3]\nAfter pop() -> [5]\nAfter push(7) -> [5,7]\n\nResult -> [5,7]"
+      },
+      {
+        "id": "NQ011_R3",
+        "text": "[5,7] "
+      },
+      {
+        "id": "NQ011_R4",
+        "text": "at starting the stack was empty.\nafter performing the first operation  we have  5   in the stack. \nafter performing the second operation we have 3 , 5 in the stack.\nin the third operation we are popping the element. so the topmost element will be popped out. so in the stack we are only left with the 5.\nin the next operation again we're pushing the element the. so in the stack we will have. 7, 5.\n\nstack:\n\n| 7 | ->top\n| 5 |"
+      },
+      {
+        "id": "NQ011_R5",
+        "text": "when the stack will be empty , \nGiven operations: push(5), push(3), pop(), push(7) on an initially empty stack.\n\n    Initially Empty Stack: []\n    push(5): [5]\n    push(3): [5, 3]\n    pop(): [5] (3 is removed)\n    push(7): [5, 7]\n\nFinal Stack is [5, 7]"
+      }
+    ]
+  }
+]

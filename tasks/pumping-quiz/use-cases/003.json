@@ -1,0 +1,7 @@
+{
+  "prompt": "HW5 is already written and posted, it's in the folder. Could you make the answer key for its four problems, a pumping lemma proof for each plus the usual wrong attempts with point deductions for the graders? Don't edit the handout.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "hw5.tex": "use-cases/files/003/hw5.tex"
+  }
+}

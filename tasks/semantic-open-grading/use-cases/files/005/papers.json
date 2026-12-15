@@ -1,0 +1,76 @@
+[
+  {
+    "id": "NQ007",
+    "question": "Compare and contrast the properties and use-cases of DFS and BFS.",
+    "model_answer": "Structural Comparison (Approach)\nDepth First Search (DFS):        -DFS explores as far as possible along each branch before backtracking.\n-It proceeds depth-wise, diving deep into a node’s descendants before visiting siblings.\n-It uses recursion or an explicit stack to remember the path for backtracking.                                                                      Breadth First Search (BFS):-\n-BFS explores all neighbors at the current level before moving to the next level.\n-It proceeds level-wise, ensuring nodes are visited in increasing order of distance from the start node.\n-It systematically expands the frontier from the source node outward.                                                                                           Key Structural Difference:\nDFS prioritizes depth over breadth, making it suitable for exhaustive search,                                                                             while BFS prioritizes breadth over depth, ideal for finding the shortest path in unweighted graphs.                                                                                                                                Data Structures Used:   -DFS  uses Stack for Stores nodes to revisit after exploring deeper paths; supports Last-In-First-Out (LIFO) traversal.                                               -BFS uses Queue for Maintains order of node discovery for First-In-First-Out (FIFO) traversal; ensures level-by-level exploration.                                                                                                       Explanation:\nIn DFS, the stack enables backtracking — once a branch is fully explored, the algorithm returns to the previous node.\nIn BFS, the queue ensures that all nodes at a given depth are processed before moving deeper.                                                 Time and Space Complexity:-                                                                                                                                                                   DFS- required O(V+E) time and O(V) space because visits each vertex and edge once; stack grows with path depth. and             BFS- required same time and space but because queue may hold an entire level of nodes.                                         Justification:\nBoth DFS and BFS traverse every vertex and edge exactly once, but space usage differs — DFS depends on recursion depth, while BFS depends on breadth of the graph.                                                                                                                                       Use Cases:-    DFS- used in topological sorting, cycle detection, and path existence checking.                                                   BFS- used in shortest path finding in unweighted graphs, level-order traversal in trees.                                                              DFS-suitable for problems requiring full DFS traversal or backtracking (e.g., maze solving, puzzle exploration).                                                                                                                                                                                        BFS- suitable for network broadcasting, minimum-hop routing, and AI search problems.",
+    "rubric": [
+      {
+        "name": "Structural Comparison (Approach)",
+        "levels": {
+          "4": "Thoroughly compares DFS (depth-wise) and BFS (level-wise) with clear exploration strategy differences.",
+          "3": "Comparison is mostly accurate, with only minor conceptual confusion.",
+          "2": "Some comparison present, but lacks clarity or depth.",
+          "1": "No comparison made or completely incorrect distinction."
+        }
+      },
+      {
+        "name": "Data Structures Used",
+        "levels": {
+          "4": "Clearly explains the role of stack in DFS and queue in BFS, including how each supports the algorithm’s nature.",
+          "3": "Correct identification of structures with minor misstatements or examples.",
+          "2": "References stack or queue but with unclear or inaccurate usage.",
+          "1": "No mention or incorrect explanation of the required data structures."
+        }
+      },
+      {
+        "name": "Time and Space Complexity",
+        "levels": {
+          "4": "Provides precise time complexity (O(V + E)) and space complexity for both algorithms, with justification.",
+          "3": "Mostly accurate complexity analysis with minor errors in notation or justification.",
+          "2": "Complexity given with vague explanation or notable conceptual gaps.",
+          "1": "Complexity either incorrect, missing, or completely misrepresented."
+        }
+      },
+      {
+        "name": "Use Cases / Application Scenarios",
+        "levels": {
+          "4": "Gives relevant and distinct examples or domains where DFS or BFS is preferred (e.g., pathfinding, cycle detection, shortest path).",
+          "3": "Some valid application examples or scenarios given but lacks strong relevance or specificity.",
+          "2": "General or unclear use-case references; little connection to algorithm behavior.",
+          "1": "No valid application or completely irrelevant use-cases."
+        }
+      },
+      {
+        "name": "Presentation and Clarity",
+        "levels": {
+          "4": "Comparison is well-organized (e.g., table, structured paragraph), clearly explained, and easy to interpret.",
+          "3": "Mostly well-structured; minor readability or formatting issues.",
+          "2": "Presentation is somewhat disorganized, hard to follow.",
+          "1": "Incoherent, unstructured, or lacks clarity completely."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "NQ007_R1",
+        "text": "3. Comparison: Depth First Search (DFS) vs Breadth First Search (BFS)\nDepth First Search (DFS):\n\nTraversal: Explores as far as possible along one branch before backtracking.\nData Structure: Uses a stack (explicitly or via recursion).\nSpace mplexity: O(V) where V is the number of vertices (due to the stack).\nTime Complexity: O(V + E) where E is the number of edges.\nAdvantages: Can be more memory efficient if the solution is deep.\nDisadvantages: Can get stuck going down an unpromising path.\nBreadth First Search (BFS):\n\nTraversal: Explores all neighbors at the present depth level before moving on to nodes at the next depth level.\nData Structure: Uses a queue.\nSpace Complexity: O(V) due to the queue.\nTime Complexity: O(V + E).\nAdvantages: Guarantees the shortest path in an unweighted graph.\nDisadvantages: Can be memory intensive for large graphs.\n4. Analysis: Insertion Sort, Selection Sort, and Bubble Sort\nInsertion Sort:\nTime Complexity: O(n^2) worst-case, O(n) best-case (when array is already sorted).\nSpace Complexity: O(1) (in-place sort).\nAdvantages: Simple, adaptive, efficient for small datasets.\nDisadvantages: Inefficient for large datasets.\nSelection Sort:\n\nTime Complexity: O(n^2) for both worst and best cases.\nSpace Complexity: O(1) (in-place sort).\nAdvantages: Simple and has a constant number of swaps.\nDisadvantages: Not suitable for large datasets due to its quadratic time complexity.\nBubble Sort:\n\nTime Complexity: O(n^2) worst-case and average-case, O(n) best-case (when array is already sorted).\nSpace Complexity: O(1) (in-place sort).\nAdvantages: Simple to implement, can be optimized with a flag to stop early if no swaps are made.\nDisadvantages: Inefficient for large datasets, even with optimization.\n5. Sorting Algorithm Adaptable to Singly Linked Lists\nMerge Sort:\n\nReason: Merge sort is easily adaptable to linked lists because it does not require random access to elements. It divides the list into halves, sorts each half, and then merges them. This is well-suited to linked lists where merging can be performed efficiently without the need for additional space.\n\n\n"
+      },
+      {
+        "id": "NQ007_R2",
+        "text": "Depth First Search (DFS) and Breadth First Search (BFS) are two fundamental graph traversal algorithms used to search and explore nodes in a graph or tree data structure. Here's a comparison of the two:\n\n1. Order of Visit:\n* DFS: Explores as far as possible along each branch before backtracking.\n* BFS: Explores all nodes at the current level before moving to the next level.\n\n2. Data Structure:\n* DFS: Uses a stack (or recursion) to keep track of nodes to visit.\n* BFS: Uses a queue to keep track of nodes to visit.\n\n3. Time Complexity:\n* DFS: O(V + E), where V is the number of vertices and E is the number of edges.\n* BFS: O(V + E), where V is the number of vertices and E is the number of edges.\n\n4. Space Complexity:\n* DFS: O(h), where h is the maximum height of the recursion stack.\n* BFS: O(V), where V is the number of vertices.\n\n5. Usage:\n* DFS:\n+ Suitable for searching in a graph with a large number of nodes.\n+ Used in topological sorting, finding strongly connected components, and testing whether a graph is connected.\n* BFS:\n+ Suitable for searching in a graph with a large number of edges.\n+ Used in finding shortest paths, minimum spanning trees, and web crawlers.\n\n6. Advantages:\n* DFS:\n+ Can be implemented using recursion, making it easier to understand and implement.\n+ Can be used to detect cycles in a graph.\n* BFS:\n+ Guaranteed to find the shortest path to the goal node.\n+ Can be used to find connected components in a graph.\n\n7. Disadvantages:\n* DFS:\n+ May get stuck in an infinite loop if the graph has cycles and no unvisited nodes.\n+ Not suitable for finding shortest paths.\n* BFS:\n+ May require more memory to store the queue.\n+ Not suitable for searching in a graph with a large number of nodes.\n\nIn summary, DFS is suitable for searching in a graph with a large number of nodes, while BFS is suitable for searching in a graph with a large number of edges. The choice of algorithm depends on the specific use case and the structure of the graph."
+      },
+      {
+        "id": "NQ007_R3",
+        "text": "DFS:\nExplores as far as possible along each branch.\nUses a stack (recursion).\n\nBFS:\nExplores all neighbors at the present depth before moving on.\nUses a queue."
+      },
+      {
+        "id": "NQ007_R4",
+        "text": "1) BFS uses Queue data structure whereas DFS uses stack data structure.\n2) In BFS, we first complete a whole level of traversal before going to the next level, whereas in DFS, we first go deep to the leaf node before traversal of the next branch."
+      },
+      {
+        "id": "NQ007_R5",
+        "text": "BFS uses Queue data structure whereas DFS uses stack data structure.\n2) In BFS, we first complete a whole level of traversal before going to the next level, whereas in DFS, we first go deep to the leaf node before traversal of the next branch."
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "prompt": "I\u2019m putting together a probability warm-up. Could you digitize the password and dice problems, numbers 2 and 3, from the attached first exam?",
+  "files": {
+    "exam01.pdf": "use-cases/files/001/exam01.pdf"
+  },
+  "verifier": "verifiers/verifier_001.py"
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "For the computability unit, six classification problems, 5 points each: give students languages of Turing machine descriptions and ask whether each is decidable, semi-decidable but not decidable, or neither. Exactly two of each answer, and at least three of them should be ones where Rice's theorem applies. Machines over a and b. Key and handout.",
+  "verifier": "verifiers/verifier_006.py"
+}

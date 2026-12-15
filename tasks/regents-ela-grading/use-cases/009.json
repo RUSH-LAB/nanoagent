@@ -1,0 +1,19 @@
+{
+  "prompt": "We split the privacy essays and Ordinary Light responses between two tables. Please take the packet from my table and work out how many papers earned each level along with the individual marks.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "P2-A-1.png": "use-cases/files/009/P2-A-1.png",
+    "P2-A-2.png": "use-cases/files/009/P2-A-2.png",
+    "P2-C-1.png": "use-cases/files/009/P2-C-1.png",
+    "P2-C-2.png": "use-cases/files/009/P2-C-2.png",
+    "P2-C-3.png": "use-cases/files/009/P2-C-3.png",
+    "P2-C-4.png": "use-cases/files/009/P2-C-4.png",
+    "P2-E-1.png": "use-cases/files/009/P2-E-1.png",
+    "P2-E-2.png": "use-cases/files/009/P2-E-2.png",
+    "P2-rubric.png": "use-cases/files/009/P2-rubric.png",
+    "P3-B-1.png": "use-cases/files/009/P3-B-1.png",
+    "P3-D-1.png": "use-cases/files/009/P3-D-1.png",
+    "P3-rubric.png": "use-cases/files/009/P3-rubric.png",
+    "exam.pdf": "use-cases/files/009/exam.pdf"
+  }
+}

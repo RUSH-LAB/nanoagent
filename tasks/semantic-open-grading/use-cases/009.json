@@ -1,0 +1,8 @@
+{
+  "prompt": "I need help marking the stack exercise from yesterday’s practical. Some students traced the operations and others wrote an algorithm. What scores would the panel give them?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "papers.json": "use-cases/files/009/papers.json",
+    "calibration.json": "use-cases/files/001/calibration.json"
+  }
+}

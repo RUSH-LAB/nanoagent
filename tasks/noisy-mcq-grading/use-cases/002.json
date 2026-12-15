@@ -1,0 +1,9 @@
+{
+  "prompt": "Our makeup group typed answers into short text boxes. A few have spelling mistakes. I need the item marks for the four questions in this export before I post the results.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "exam.txt": "use-cases/files/002/exam.txt",
+    "key.csv": "use-cases/files/002/key.csv",
+    "responses.csv": "use-cases/files/002/responses.csv"
+  }
+}

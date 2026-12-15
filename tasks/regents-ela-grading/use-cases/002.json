@@ -1,0 +1,14 @@
+{
+  "prompt": "I have three argument essays left to mark from the June workshop. Please read the sources and score these papers for my tally sheet.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "P2-B-1.png": "use-cases/files/002/P2-B-1.png",
+    "P2-C-1.png": "use-cases/files/002/P2-C-1.png",
+    "P2-C-2.png": "use-cases/files/002/P2-C-2.png",
+    "P2-C-3.png": "use-cases/files/002/P2-C-3.png",
+    "P2-D-1.png": "use-cases/files/002/P2-D-1.png",
+    "P2-D-2.png": "use-cases/files/002/P2-D-2.png",
+    "P2-rubric.png": "use-cases/files/002/P2-rubric.png",
+    "exam.pdf": "use-cases/files/002/exam.pdf"
+  }
+}

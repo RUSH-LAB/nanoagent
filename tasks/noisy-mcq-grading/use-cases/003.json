@@ -1,0 +1,9 @@
+{
+  "prompt": "Can you mark this review quiz? Some of the precision formulas look almost identical and I want to be sure they get checked against the version of the exam I sent.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "exam.txt": "use-cases/files/003/exam.txt",
+    "key.csv": "use-cases/files/003/key.csv",
+    "responses.csv": "use-cases/files/003/responses.csv"
+  }
+}

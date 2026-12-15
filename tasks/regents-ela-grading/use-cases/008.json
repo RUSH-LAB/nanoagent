@@ -1,0 +1,18 @@
+{
+  "prompt": "These are the August papers our second reader missed. Could you finish the scoring for both parts so I can reconcile the two tally sheets?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "P2-B-1.png": "use-cases/files/008/P2-B-1.png",
+    "P2-B-2.png": "use-cases/files/008/P2-B-2.png",
+    "P2-D-1.png": "use-cases/files/008/P2-D-1.png",
+    "P2-D-2.png": "use-cases/files/008/P2-D-2.png",
+    "P2-rubric.png": "use-cases/files/008/P2-rubric.png",
+    "P3-A-1.png": "use-cases/files/008/P3-A-1.png",
+    "P3-A-2.png": "use-cases/files/008/P3-A-2.png",
+    "P3-C-1.png": "use-cases/files/008/P3-C-1.png",
+    "P3-C-2.png": "use-cases/files/008/P3-C-2.png",
+    "P3-E-1.png": "use-cases/files/008/P3-E-1.png",
+    "P3-rubric.png": "use-cases/files/008/P3-rubric.png",
+    "exam.pdf": "use-cases/files/008/exam.pdf"
+  }
+}

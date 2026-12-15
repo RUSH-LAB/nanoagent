@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you put the whole cesium decay problem from the Algebra II exam into our bank? It continues on the next page. Please keep proofs of both pages so the graph grid stays with the problem.",
+  "files": {
+    "regents.pdf": "use-cases/files/006/regents.pdf"
+  },
+  "verifier": "verifiers/verifier_006.py"
+}

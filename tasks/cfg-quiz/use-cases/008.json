@@ -1,0 +1,4 @@
+{
+  "prompt": "This week we're on languages over three letters, a, b and c. Four give-a-grammar problems, 15 points each, with the key, the autograder strings and a handout please.",
+  "verifier": "verifiers/verifier_008.py"
+}

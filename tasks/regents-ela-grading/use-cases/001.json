@@ -1,0 +1,15 @@
+{
+  "prompt": "Our English department is calibrating short-response scoring. Can you rate the June text analyses and give me the level distribution for the meeting?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "P3-A-1.png": "use-cases/files/001/P3-A-1.png",
+    "P3-B-1.png": "use-cases/files/001/P3-B-1.png",
+    "P3-C-1.png": "use-cases/files/001/P3-C-1.png",
+    "P3-C-2.png": "use-cases/files/001/P3-C-2.png",
+    "P3-D-1.png": "use-cases/files/001/P3-D-1.png",
+    "P3-E-1.png": "use-cases/files/001/P3-E-1.png",
+    "P3-E-2.png": "use-cases/files/001/P3-E-2.png",
+    "P3-rubric.png": "use-cases/files/001/P3-rubric.png",
+    "exam.pdf": "use-cases/files/001/exam.pdf"
+  }
+}

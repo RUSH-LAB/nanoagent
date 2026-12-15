@@ -1,0 +1,4 @@
+{
+  "prompt": "It's palindromes and copies week. Could you write three prove-it's-not-regular problems over 0 and 1, ten points each? Include at least one about palindromes and one about strings made of the same string written twice. Key with proofs and the common wrong attempts, plus the handout.",
+  "verifier": "verifiers/verifier_010.py"
+}

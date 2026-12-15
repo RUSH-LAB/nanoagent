@@ -1,0 +1,7 @@
+{
+  "prompt": "My draft decider for the a's followed by the same number of b's, over a and b, is in the JFLAP file and a student says it accepts something it shouldn't. Turn it into a 15 point debugging problem: students find a shortest input it gets wrong and fix the machine. Key and handout please.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "anbn-draft.jff": "use-cases/files/010/anbn-draft.jff"
+  }
+}

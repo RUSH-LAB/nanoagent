@@ -1,0 +1,9 @@
+{
+  "prompt": "Could you mark the safety induction retakes? The facilitator read the options aloud so quite a few people gave the position of the answer.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "exam.txt": "use-cases/files/006/exam.txt",
+    "key.csv": "use-cases/files/006/key.csv",
+    "responses.csv": "use-cases/files/006/responses.csv"
+  }
+}

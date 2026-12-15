@@ -1,0 +1,4 @@
+{
+  "prompt": "Three DFA problems over 0 and 1 for the minimization homework please, 10 points each, each with a smallest DFA of 3 or 4 states. For every problem the key has to show the DFA is minimal with a fooling set, since that's the whole point of this homework. Also the autograder strings and the handout.",
+  "verifier": "verifiers/verifier_009.py"
+}

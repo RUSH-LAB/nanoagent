@@ -1,0 +1,9 @@
+{
+  "prompt": "I exported the ratio questions in the order they appear on the gradebook screen. Can you score the responses so I can paste the marks straight back in?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "exam.txt": "use-cases/files/008/exam.txt",
+    "key.csv": "use-cases/files/008/key.csv",
+    "responses.csv": "use-cases/files/008/responses.csv"
+  }
+}

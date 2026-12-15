@@ -1,0 +1,7 @@
+{
+  "prompt": "hey, I already wrote HW3, it's in the folder. could you do the answer key and the autograder test strings for the three problems? please don't touch my handout, it's already posted on Canvas",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "hw3.tex": "use-cases/files/003/hw3.tex"
+  }
+}

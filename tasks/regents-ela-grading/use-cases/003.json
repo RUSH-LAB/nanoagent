@@ -1,0 +1,12 @@
+{
+  "prompt": "We disagreed over the August text analyses, especially how much evidence is enough. Could I get an independent set of marks and a breakdown for this small group?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "P3-B-1.png": "use-cases/files/003/P3-B-1.png",
+    "P3-C-1.png": "use-cases/files/003/P3-C-1.png",
+    "P3-D-1.png": "use-cases/files/003/P3-D-1.png",
+    "P3-D-2.png": "use-cases/files/003/P3-D-2.png",
+    "P3-rubric.png": "use-cases/files/003/P3-rubric.png",
+    "exam.pdf": "use-cases/files/003/exam.pdf"
+  }
+}

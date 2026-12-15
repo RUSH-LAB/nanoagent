@@ -1,0 +1,4 @@
+{
+  "prompt": "Could you write five context-free grammar problems for Friday's quiz, all of the give-a-grammar-for-this-language kind, over a and b, 10 points each? I need the answer grammars, the autograder test strings and the handout.",
+  "verifier": "verifiers/verifier_001.py"
+}

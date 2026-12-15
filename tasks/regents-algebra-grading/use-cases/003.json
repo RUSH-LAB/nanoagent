@@ -1,0 +1,12 @@
+{
+  "prompt": "My department is comparing how we score the factor theorem question when students also have to find the zeros. How many credits should each of the attached responses earn, and how many does that come to altogether? The rules and item rubric are attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "A-1.png": "use-cases/files/003/A-1.png",
+    "B-1.png": "use-cases/files/003/B-1.png",
+    "C-1.png": "use-cases/files/003/C-1.png",
+    "D-1.png": "use-cases/files/003/D-1.png",
+    "rubric.png": "use-cases/files/003/rubric.png",
+    "rules.png": "use-cases/files/003/rules.png"
+  }
+}

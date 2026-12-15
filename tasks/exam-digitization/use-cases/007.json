@@ -1,0 +1,7 @@
+{
+  "prompt": "Our geometry students need the triangle and candle questions on page 5 for tomorrow’s review. Can you digitize both and save a page proof with the diagrams?",
+  "files": {
+    "regents.pdf": "use-cases/files/007/regents.pdf"
+  },
+  "verifier": "verifiers/verifier_007.py"
+}

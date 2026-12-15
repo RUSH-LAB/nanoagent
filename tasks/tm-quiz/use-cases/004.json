@@ -1,0 +1,7 @@
+{
+  "prompt": "HW9 is already posted, it's in the folder. Could you make the answer key, a decider and autograder test inputs for each of its three problems? Don't change the handout.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "hw9.tex": "use-cases/files/004/hw9.tex"
+  }
+}

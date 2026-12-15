@@ -1,0 +1,19 @@
+Library orientation — circulation desk practice
+
+1. What identifies an individual copy?
+A. Title
+B. Author
+C. Barcode
+D. Publisher
+
+2. Which service extends a loan?
+A. Reservation
+B. Renewal
+C. Return
+D. Recall
+
+3. Where should a damaged book go?
+A. Shelving
+B. Display
+C. Returns bin
+D. Repair desk

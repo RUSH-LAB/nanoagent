@@ -1,0 +1,25 @@
+Data Science Examination
+Part I: Multiple Choice Questions (1 Mark Each)
+Instructions: Select the most appropriate answer from the given options.
+
+2. In a perfectly fitted regression model, the sum of residuals (errors) should be:
+A. Maximum
+B. Minimum
+C. Zero
+D. Unknown
+
+7. In a Confusion Matrix, what is the value of the error for a perfect classifier?
+A. Zero
+B. One
+C. 0.5
+D. Depends on the dataset
+
+17. (True/False): Logistic regression is used for predicting continuous outcomes.
+A. True
+B. False
+
+19. What is the formula for Precision?
+A. TP / (TP + FN)
+B. TP / (TP + FP)
+C. TN / (TN + FP)
+D. (TP + TN) / Total

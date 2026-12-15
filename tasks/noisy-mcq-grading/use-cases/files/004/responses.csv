@@ -1,0 +1,13 @@
+Student,4,10,12,15
+M31,B. Regression,B. Mean,C. Feature selection,B. Logistic Regression
+M32,C. Classification,B. Median,C. Feature selection,A. Logistic Regression
+M33,A or C,first,second,second
+M34,A final: C,first final: second,A final: Feature selection,Linear Regression final: B
+M35,Both A & B,B.,third,Logistic Regression
+M36,Classification,A final: B final: A,C. Normalization,second
+M37,C. Both A & B,third,second final: third,first
+M38,C or B,D,C,A or B
+M39,third,second,third,second
+M40,A final: B,A. Mean,third,B. Polynomial Regression
+M41,Both A & B,Mean,Feature selection,Logistic Regression
+M42,C,second,third,second

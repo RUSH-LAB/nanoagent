@@ -1,0 +1,7 @@
+{
+  "prompt": "I’m making a reading quiz on The Invisible Man. Please import questions 7 through 10 from the attached excerpt and link them to Passage A so students can open the reading without us copying it into each question.",
+  "files": {
+    "regents.pdf": "use-cases/files/008/regents.pdf"
+  },
+  "verifier": "verifiers/verifier_008.py"
+}

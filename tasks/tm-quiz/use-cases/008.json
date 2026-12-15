@@ -1,0 +1,4 @@
+{
+  "prompt": "Next quiz, in this order: two decider problems over a and b at 10 points each, a compute-a-function problem at 10, a configuration trace at 5, and one decidable-or-not classification at 5. Key with machines, autograder inputs and everything else, plus the handout.",
+  "verifier": "verifiers/verifier_008.py"
+}

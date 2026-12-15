@@ -1,0 +1,4 @@
+{
+  "prompt": "Next week's CFG quiz, in this order: two write-a-grammar problems at 10 points each, then a leftmost derivation question and a show-it's-ambiguous question at 5 each, then a Chomsky normal form conversion worth 20. Alphabet a and b. Key with test strings plus the handout.",
+  "verifier": "verifiers/verifier_007.py"
+}

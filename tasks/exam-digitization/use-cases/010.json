@@ -1,0 +1,7 @@
+{
+  "prompt": "Please turn the complete Heads or Tails investigation into a question set for biology. We’ll teach it in sequence, so keep the new evidence that comes before each question with that item. Include page proofs for the whole set so we don’t lose the models and diagrams.",
+  "files": {
+    "regents.pdf": "use-cases/files/010/regents.pdf"
+  },
+  "verifier": "verifiers/verifier_010.py"
+}

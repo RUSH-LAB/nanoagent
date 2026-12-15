@@ -1,0 +1,27 @@
+Data Science Examination
+Part I: Multiple Choice Questions (1 Mark Each)
+Instructions: Select the most appropriate answer from the given options.
+
+1. Which of the following is an assumption of Linear Regression?
+A. High multicollinearity
+B. Little or no autocorrelation
+C. Heteroscedasticity
+D. All of the mentioned
+
+3. Which distance metric is specifically used for categorical variables or strings of equal length?
+A. Hamming Distance
+B. Euclidean Distance
+C. Manhattan Distance
+D. Minkowski Distance
+
+5. Which of the following is an ensemble learning method based on decision trees?
+A. Support Vector Machine
+B. Random Forest
+C. K-Nearest Neighbors
+D. Logistic Regression
+
+8. Which visualization tool is most effective for identifying correlations between two continuous variables?
+A. Bar Chart
+B. Box Plot
+C. Scatter Plot
+D. Histogram

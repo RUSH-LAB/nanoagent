@@ -1,0 +1,4 @@
+{
+  "prompt": "Hi! I'm putting together the DFA quiz for my recitation section this Friday. Could you write five problems over the alphabet a, b, worth ten points each? I'd like them medium difficulty, so the smallest DFA for each one should have somewhere between 3 and 5 states. I need the answer keys and the autograder test strings, plus a handout I can print for the students.",
+  "verifier": "verifiers/verifier_001.py"
+}

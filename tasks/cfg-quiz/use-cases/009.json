@@ -1,0 +1,8 @@
+{
+  "prompt": "Last spring's grammar quiz and its key are in the folder. Same format this year: four write-a-grammar problems over a and b, 10 points each, with key, tests and handout, but none of last spring's languages again, even reworded.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "quiz-spring2026.tex": "use-cases/files/009/quiz-spring2026.tex",
+    "key-spring2026.json": "use-cases/files/009/key-spring2026.json"
+  }
+}

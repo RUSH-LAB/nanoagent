@@ -1,0 +1,76 @@
+[
+  {
+    "id": "NQ009",
+    "question": "Why would Merge Sort be preferred for sorting patient records stored on disk? ",
+    "model_answer": "Merge Sort is preferred for sorting large patient records stored on disk because it efficiently handles data that cannot fit entirely into main memory. It works well for external sorting, where data must be processed in chunks from secondary storage.\n\nUnlike algorithms such as Quick Sort, Merge Sort performs sequential disk reads and writes, minimizing random disk access and thereby improving performance on disk-based systems.\n\nMerge Sort is also a stable sorting algorithm, meaning it preserves the order of records with equal keys — a critical property when dealing with patient records that may share attributes like names or admission dates.\n\nIn terms of performance, Merge Sort guarantees O(n log n) time complexity in all cases. Although it requires extra space for merging, this trade-off is acceptable for its predictable and reliable behavior during external sorting.\n\nHence, Merge Sort is preferred because it is stable, efficient for disk I/O, predictable in performance, and well-suited for sorting large datasets like patient records stored on external memory.",
+    "rubric": [
+      {
+        "name": "Understanding of External Sorting Context",
+        "levels": {
+          "4": "Clearly explains disk-based data and external sorting need.",
+          "3": "Mentions large data/disk context briefly.",
+          "2": "Generic reference to data size only.",
+          "1": "No link to external sorting."
+        }
+      },
+      {
+        "name": "Sequential Access Advantage",
+        "levels": {
+          "4": "Explains sequential disk I/O reducing random access cost.",
+          "3": "Mentions efficiency but lacks I/O detail.",
+          "2": "Vague or partial efficiency statement.",
+          "1": "No or incorrect reason for efficiency."
+        }
+      },
+      {
+        "name": "Stability and Relevance to Patient Data",
+        "levels": {
+          "4": "Connects stability to preserving patient record order.",
+          "3": "Mentions stability with limited context.",
+          "2": "Generic mention of stability.",
+          "1": "Omits or misdefines stability."
+        }
+      },
+      {
+        "name": "Time and Space Complexity Analysis",
+        "levels": {
+          "4": "States O(n log n) time, notes space trade-off, relates to reliability.",
+          "3": "Mentions correct complexity but no insight.",
+          "2": "Gives incomplete or general complexity info.",
+          "1": "Incorrect or missing complexity."
+        }
+      },
+      {
+        "name": "Conclusion / Justification of Preference",
+        "levels": {
+          "4": "Integrates all factors into a clear preference statement.",
+          "3": "Concludes correctly but lacks full reasoning.",
+          "2": "Weak or partial conclusion.",
+          "1": "No valid justification."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "NQ009_R1",
+        "text": "Merge Sort would be preferred for sorting patient records stored on disk because it works really well with large amounts of data that don’t fit entirely into main memory. Unlike algorithms like Quick Sort, Merge Sort doesn’t rely heavily on random access of data. Instead, it reads and writes sequentially, which is much faster on disk. In simple terms: since patient records are usually large and stored externally (on hard drives), Merge Sort’s “divide and merge” approach reduces disk input/output operations and ensures stable sorting. This makes it efficient, reliable, and practical for handling big datasets like hospital records."
+      },
+      {
+        "id": "NQ009_R2",
+        "text": "Merge Sort is preferred for sorting patient records stored on disk because it is an external sorting algorithm that efficiently handles large datasets that don’t fit entirely in memory. It minimizes disk I/O by dividing data into manageable chunks, sorting them in memory, and then merging sorted chunks sequentially, which is ideal for disk-based storage."
+      },
+      {
+        "id": "NQ009_R3",
+        "text": "Merge Sort is a good choice for sorting patient records stored on a disk because it’s designed to handle very large amounts of data that don’t fit in memory. It works by reading and writing data in large, continuous chunks, which is much faster on a disk than jumping around randomly. It’s also a stable algorithm, so if two patients have the same key (like the same last name), their original order is preserved — which is often important in records. Plus, it gives reliable performance and is easy to break into smaller parts and merge later, making it very efficient for sorting data stored outside of main memory.\n\n"
+      },
+      {
+        "id": "NQ009_R4",
+        "text": "Merge Sort is preferred because it minimizes disk I/O, handles large datasets efficiently, and maintains record stability—making it perfect for sorting massive patient record files stored on disk."
+      },
+      {
+        "id": "NQ009_R5",
+        "text": "Handles large datasets: Merge Sort works well for patient records that cannot fit entirely in memory.\nExternal sorting friendly: It processes data in chunks and merges them, making it suitable for disk storage.\nSequential disk access: Minimizes slow random access by reading and writing data sequentially.\nStable sorting: Maintains the relative order of records with equal keys, important for patient data integrity.\nConsistent performance: Has a predictable time complexity of O(n log n) in all cases.\n"
+      }
+    ]
+  }
+]

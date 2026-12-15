@@ -1,0 +1,76 @@
+[
+  {
+    "id": "NQ003",
+    "question": "What is the significance of pointers? Explain the difference between call by value and call by reference.",
+    "model_answer": "A pointer is a special variable that stores the memory address of another variable rather than the actual data. It allows programs to directly access and manipulate memory, providing greater flexibility in programming.                          Pointers are significant because they:-\n- Enable dynamic memory management (using malloc, free in C).\n- Allow data sharing between functions without copying values, improving efficiency.\n- Support complex data structures like linked lists, trees, and graphs.\n- Facilitate array and string manipulation by providing direct memory access.\n- Enable call by reference, allowing modification of actual parameters inside functions.                                In call by value, a copy of the variable’s value is passed to the function. Any modification inside the function does not affect the original variable.\nExample:                                          void increment(int x) { x++; }\nint main() {\n    int a = 5;\n    increment(a);\n    // 'a' remains 5 because only a copy was modified\n}                                                             In call by reference, the address (or pointer) of the variable is passed to the function. Changes inside the function directly affect the original variable.\nExample:                                          void increment(int *x) { (*x)++; }\nint main() {\n    int a = 5;\n    increment(&a);\n    // 'a' becomes 6 because the original variable was modified\n}",
+    "rubric": [
+      {
+        "name": "Definition of Pointers",
+        "levels": {
+          "4": "Accurately defines pointers with reference to memory addresses and data access. Includes pointer declaration and dereferencing.",
+          "3": "Mostly correct definition; may lack mention of dereferencing or syntax.",
+          "2": "Gives a general or incomplete definition without explaining memory or syntax.",
+          "1": "Incorrect, confusing, or missing definition."
+        }
+      },
+      {
+        "name": "Significance of Pointers",
+        "levels": {
+          "4": "Clearly articulates practical uses (e.g., dynamic memory, arrays, function argument manipulation, data structures).",
+          "3": "Mentions 1–2 uses of pointers but explanation lacks depth or clarity.",
+          "2": "Vague or partial understanding of pointer applications.",
+          "1": "No relevance stated or incorrect usage."
+        }
+      },
+      {
+        "name": "Explanation of Call by Value",
+        "levels": {
+          "4": "Clearly explains value-copy mechanism with a relatable analogy or example, emphasizing that changes do not affect original.",
+          "3": "Mostly correct explanation but lacks clarity in impact on original variable.",
+          "2": "Concept presented but with confusion or inaccurate phrasing.",
+          "1": "No explanation or incorrect concept (e.g., saying it modifies original)."
+        }
+      },
+      {
+        "name": "Explanation of Call by Reference",
+        "levels": {
+          "4": "Correctly describes address-passing and emphasizes that changes affect original variable. May include diagram or example.",
+          "3": "Mostly accurate explanation, but minor gaps in logic or wording.",
+          "2": "Some understanding shown, but lacks clarity or is partially incorrect.",
+          "1": "Incorrect or missing explanation."
+        }
+      },
+      {
+        "name": "Example / Illustration",
+        "levels": {
+          "4": "Provides clear code or analogy showing both techniques side-by-side with output or effect well described.",
+          "3": "Example included but may have minor syntax or logical issues.",
+          "2": "Example present but confusing, incorrect, or lacks clarity.",
+          "1": "No example, or unrelated/erroneous example."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "NQ003_R1",
+        "text": "Significance of Pointers:\nPointers are a fundamental feature of C++ that allow the direct manipulation of memory. They hold the memory address of another variable, enabling dynamic memory allocation, efficient data manipulation, and access to memory-intensive structures like linked lists and trees. Pointers are particularly valuable in scenarios where functions need to modify the original data, as they enable direct access to variables outside their local scope. Additionally, pointers are used in dynamic memory management, where memory is allocated or deallocated during runtime, and in implementing complex data structures.\n\nDifference between Call by Value and Call by Reference:\nIn call by value, a copy of the actual argument is passed to the function, meaning that any modifications made to the parameter inside the function do not affect the original variable. This method ensures data security but may lead to increased memory usage due to duplication. On the other hand, in call by reference, the address of the actual argument is passed to the function. This allows the function to directly modify the original variable, saving memory and execution time. However, it can pose risks as unintended changes to the original data may occur. Call by reference is typically used when efficiency is crucial, or the function needs to update the original variable."
+      },
+      {
+        "id": "NQ003_R2",
+        "text": "Pointers are a significant part of any programming language as they help us in manipulating value directly through memory. They also allow allocation and deallocation of memory.\nThey also help in creating dynamic structures in any programming language.\nThe diiference between call by value and call by refrence is \n-> call by value passes a copy of the element where as call by reference passes the address to memory of element\n-> In call by value any changes made to the copy don't affect the real value whereas in call by refernece all changes are perment to the value\n-> call by value takes more memory space as a new copy needs to be created of the element where as call by refrence is more efficent as  the same element is used in it"
+      },
+      {
+        "id": "NQ003_R3",
+        "text": "Pointers are a fundamental feature in programming. They are variables that store the memory address of another variable, which allows indirect manipulation of data.Some of their features are :\n\nEnable Dynamic Memory Management:\nlike malloc \n\nPointers make it possible to share data between functions without copying, improving efficiency.\nSupport Complex Data Structures:\n\nPointers are crucial for implementing data structures like linked lists, trees, and graphs, which rely on dynamic memory and references to other data.\nAllow Function Call by Reference:\n\nPointers enable modifying actual function arguments, not just their copies.\nEnable Efficient Array Handling:\n\nPointers provide efficient traversal and manipulation of arrays without excessive copying.\n\n\n\ncall by Value \n\nin call by value the function receives a copy of the variable.\n\n#include <stdio.h>\n\nvoid modifyValue(int x) {\n    x = 20; // Only modifies the local copy\n    printf(\"Inside function: x = %d\\n\", x);\n}\n\nint main() {\n    int num = 10;\n    modifyValue(num); // Passes a copy of num\n    printf(\"Outside function: num = %d\\n\", num); \n    return 0;\n}\n\n\nOutput:\nInside function: x = 20\nOutside function: num = 10\nin call by value the originalvalue remains unchanged as it takes a copy as mentioned beffore the code \n\n\nCall by reference \n\nin this the function receives a reference to the variable that is  its address).\n\n#include <stdio.h>\n\nvoid modifyValue(int* x) {\n    *x = 20; // Dereferences pointer to modify the original value\n    printf(\"Inside function: x = %d\\n\", *x);\n}\n\nint main() {\n    int num = 10;\n    modifyValue(&num); // Passes the address of num\n    printf(\"Outside function: num = %d\\n\", num);\n    return 0;\n}\n\nTHe output would be \nOutput:\nInside function: x = 20\nOutside function: num = 20\n\nwe can see how the original value changes in call by reference \n\n"
+      },
+      {
+        "id": "NQ003_R4",
+        "text": "Pointers are variable store the memory address of another variable. \nthey are useful in the dynamic memory allocation.\nEfficient handling of arrays, structures, and functions.\nEnabling data sharing between functions.\n\nin call by value the copy of argument is passed to the function. Changes in the function do not affect the original variable.\nin the call of reference actual memory address is passed as the argument. Changes in the function affect the original variable"
+      },
+      {
+        "id": "NQ003_R5",
+        "text": "pointers are used to point in a linked point regarding call by value and reference address.\ncall by reference works on the process of passing values whereas can by reference works on the process of calling addressed value .\nCopies the value of the argument into the function.\t\nPasses the reference (memory address) of the argument."
+      }
+    ]
+  }
+]

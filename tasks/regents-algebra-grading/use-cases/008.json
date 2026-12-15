@@ -1,0 +1,13 @@
+{
+  "prompt": "We’re calibrating partial credit on the free throw problem. Could you mark these five papers and add up the credits for the table?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "A-1.png": "use-cases/files/008/A-1.png",
+    "B-1.png": "use-cases/files/008/B-1.png",
+    "C-1.png": "use-cases/files/008/C-1.png",
+    "D-1.png": "use-cases/files/008/D-1.png",
+    "E-1.png": "use-cases/files/008/E-1.png",
+    "rubric.png": "use-cases/files/008/rubric.png",
+    "rules.png": "use-cases/files/008/rules.png"
+  }
+}

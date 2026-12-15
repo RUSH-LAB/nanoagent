@@ -1,0 +1,8 @@
+{
+  "prompt": "Could you mark my circular list exit tickets? I’ve attached the question, sample solution, marking guide and student answers. I need estimates for each part of the rubric.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "papers.json": "use-cases/files/001/papers.json",
+    "calibration.json": "use-cases/files/001/calibration.json"
+  }
+}

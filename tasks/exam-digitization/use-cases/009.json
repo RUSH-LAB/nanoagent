@@ -1,0 +1,8 @@
+{
+  "prompt": "Our OCR draft of the screening test question looks suspect. Please proofread it against the scanned page and digitize the corrected item. Check the percentages carefully.",
+  "files": {
+    "scan.png": "use-cases/files/009/scan.png",
+    "draft.txt": "use-cases/files/009/draft.txt"
+  },
+  "verifier": "verifiers/verifier_009.py"
+}

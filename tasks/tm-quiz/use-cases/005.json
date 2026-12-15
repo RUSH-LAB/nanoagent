@@ -1,0 +1,11 @@
+{
+  "prompt": "I'm reusing last term's two decider problems over a and b, 10 points each: the a's followed by the same number of b's, and palindromes. Some wrong student machines from last term are the JFLAP files in this folder, and the autograder has to catch all of them this time. Key, test inputs and a fresh handout please.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "p1_dkim.jff": "use-cases/files/005/p1_dkim.jff",
+    "p1_jwu.jff": "use-cases/files/005/p1_jwu.jff",
+    "p1_mrossi.jff": "use-cases/files/005/p1_mrossi.jff",
+    "p2_kpatel.jff": "use-cases/files/005/p2_kpatel.jff",
+    "p2_soyelaran.jff": "use-cases/files/005/p2_soyelaran.jff"
+  }
+}

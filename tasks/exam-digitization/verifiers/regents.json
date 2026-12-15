@@ -1,0 +1,24 @@
+{
+  "003": {
+    "path": "algebraone/625/algone-62025-exam.pdf",
+    "sha256": "e622d0014b8ffd89585b18b725d115aea728bdad0eec3bf1fd095206ca5d4aae"
+  },
+  "006": {
+    "path": "algebratwo/625/algtwo-62025-exam.pdf",
+    "sha256": "03adb35c2d87760a8b8d8e802a8e9c8f6bf2008e686e4b708fbbbc30ce2770f1"
+  },
+  "007": {
+    "path": "geometryre/625/geom-62025-exam.pdf",
+    "sha256": "04434d530a31c1a99f0cb3711cc1989f291c0f9ae8508a39ae53264336e03563"
+  },
+  "008": {
+    "path": "hsela/624/reela-62024-exam.pdf",
+    "sha256": "da49a70537e8fcfc3c9a46c733394e80cf6a65191eca69576775b35c4be06483",
+    "excerpt_sha256": "170f05ee9343e9597bf710c5f274d256024972dda4d5396640687b441c68c7cf",
+    "pages": [2, 3, 4, 5]
+  },
+  "010": {
+    "path": "life_science_biology/625/lsbiology-62025-exam.pdf",
+    "sha256": "2d162bf19fcda8666232167b7c77a360931e5e320bd68b0a6fd01d3a390092a1"
+  }
+}

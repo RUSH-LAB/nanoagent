@@ -1,0 +1,7 @@
+{
+  "prompt": "HW6 is already posted, the file is in the folder. Can you make the answer key, with a grammar and autograder test strings for each of its four problems? Please leave the handout itself alone.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "hw6.tex": "use-cases/files/004/hw6.tex"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "prompt": "Our department chose the driving practice problem for the last round of moderation. Please read the work on both plans and give me a score for each paper and a batch total.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "A-1.png": "use-cases/files/010/A-1.png",
+    "B-1.png": "use-cases/files/010/B-1.png",
+    "C-1.png": "use-cases/files/010/C-1.png",
+    "D-1.png": "use-cases/files/010/D-1.png",
+    "E-1.png": "use-cases/files/010/E-1.png",
+    "rubric.png": "use-cases/files/010/rubric.png",
+    "rules.png": "use-cases/files/010/rules.png"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "For the ambiguity lecture I want four show-this-grammar-is-ambiguous problems over a and b, 10 points each. Pick grammars that look innocent so students actually have to hunt for the string. Key with the two derivations for each, plus the handout.",
+  "verifier": "verifiers/verifier_002.py"
+}

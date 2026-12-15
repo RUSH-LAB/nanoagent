@@ -1,0 +1,76 @@
+[
+  {
+    "id": "NQ001",
+    "question": "State the advantages of circular list over doubly linked list.",
+    "model_answer": "A circular linked list offers advantage of efficient traversal from the last to the first node without needing additional checks or pointers, as the last node automatically links back to the first. This structure is ideal for applications requiring continuous looping, such as in round-robin scheduling. In contrast, a doubly linked list, though more flexible for bidirectional traversal, it requires more memory and complex pointers management, hence making circular lists simpler for certain use cases.",
+    "rubric": [
+      {
+        "name": "Explanation",
+        "levels": {
+          "4": "Accurately states 1+ correct advantage(s) specific to circular lists without error.",
+          "3": "States a valid advantage, minor phrasing or clarity issues.",
+          "2": "States a general advantage, but lacks accuracy or relevance.",
+          "1": "Incorrect or no advantage stated."
+        }
+      },
+      {
+        "name": "Comparison",
+        "levels": {
+          "4": "Correctly identifies a clear structural or functional difference between circular and doubly linked lists.",
+          "3": "Identifies a difference, but lacks clarity or detail.",
+          "2": "Vague mention of difference, not clearly linked to either list type.",
+          "1": "No comparison or incorrect comparison provided."
+        }
+      },
+      {
+        "name": "Terminology",
+        "levels": {
+          "4": "Uses accurate terms such as tail pointer, last node links to first, bidirectional.",
+          "3": "Uses mostly correct terms with minor imprecision.",
+          "2": "Uses general terms; lacks DSA-specific vocabulary.",
+          "1": "No technical terms used or used incorrectly."
+        }
+      },
+      {
+        "name": "Logical Flow",
+        "levels": {
+          "4": "Answer is clearly written, concise, and logically structured.",
+          "3": "Mostly clear with minor lapses in organization.",
+          "2": "Some structure, but unclear or awkward phrasing.",
+          "1": "Disorganized or very difficult to follow."
+        }
+      },
+      {
+        "name": "Use Case",
+        "levels": {
+          "4": "Clearly mentions a realistic or appropriate use case of circular linked list (e.g., circular buffer, task scheduling).",
+          "3": "Mentions a valid example or use case, though briefly or with minor vagueness.",
+          "2": "Gives a generic or somewhat unclear reference to usage.",
+          "1": "No use case mentioned or example is irrelevant."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "NQ001_R1",
+        "text": "A circular list allows for efficient traversal from the last node back to the first, enabling continuous looping without needing extra checks, unlike a doubly linked list."
+      },
+      {
+        "id": "NQ001_R2",
+        "text": "Memmory efficiency,simplified deletion,continues looping,ease traversal etc."
+      },
+      {
+        "id": "NQ001_R3",
+        "text": "circular linked list is more memory efficient than doubly linked list because doubly linked list contains pointers to both next and previous nodes along with data field but whereas circular linked just has data in both previous and next nodes"
+      },
+      {
+        "id": "NQ001_R4",
+        "text": "1-No End : Circular lists loop back to the start, so there's no end to worry about.\n2-Easy Rotation: You can easily cycle through the list repeatedly.\n3-Simpler Traversal: No need to handle end cases; just keep moving around.\n4-Good for Repeats: Ideal for tasks that need to repeat in a cycle.\n5-Fits Queues Well: Perfect for making circular queues."
+      },
+      {
+        "id": "NQ001_R5",
+        "text": "Circular linked is easier to traverse, it is more memory efficient, insertion and deletion is more , it has dynamic resizing which allows for flexibility in a data structure. Circular linked is preferred as it performs better in real-time applications."
+      }
+    ]
+  }
+]

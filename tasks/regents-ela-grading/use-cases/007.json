@@ -1,0 +1,12 @@
+{
+  "prompt": "I have three makeup papers on The Intelligence Test. Could you mark them and send the breakdown to me before I enter the levels?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "P3-A-1.png": "use-cases/files/007/P3-A-1.png",
+    "P3-A-2.png": "use-cases/files/007/P3-A-2.png",
+    "P3-C-1.png": "use-cases/files/007/P3-C-1.png",
+    "P3-E-1.png": "use-cases/files/007/P3-E-1.png",
+    "P3-rubric.png": "use-cases/files/007/P3-rubric.png",
+    "exam.pdf": "use-cases/files/007/exam.pdf"
+  }
+}

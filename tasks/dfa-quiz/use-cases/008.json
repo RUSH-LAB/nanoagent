@@ -1,0 +1,4 @@
+{
+  "prompt": "For the closure properties lecture I want a short DFA quiz: four problems over a and b, 10 points each, and two of them should be complements of each other so students notice they can just flip the accepting states. Key, test strings and handout, please.",
+  "verifier": "verifiers/verifier_008.py"
+}

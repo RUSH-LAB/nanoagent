@@ -1,0 +1,7 @@
+{
+  "prompt": "I’m building a short Algebra I quiz from the June booklet. Please import questions 4 through 6 with all the choices. I’d like a page proof too so I can check the score table in the original layout.",
+  "files": {
+    "regents.pdf": "use-cases/files/003/regents.pdf"
+  },
+  "verifier": "verifiers/verifier_003.py"
+}

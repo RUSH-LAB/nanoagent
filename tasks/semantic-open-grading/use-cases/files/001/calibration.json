@@ -1,0 +1,510 @@
+[
+  {
+    "id": "NQ002",
+    "question": "Explain the operation for traversing a singly linked list. Write the algorithm with example.",
+    "model_answer": "Operation for Traversing a Singly Linked List\nTraversal in a singly linked list involves visiting each node one by one, starting from the head node and moving along the next pointers until the end of the list (where next is NULL). During traversal, operations such as displaying data, counting nodes, or searching for a specific value can be performed.\nSteps for Traversal:\n1) Start from the head node.\n2) Repeat until the current node is NULL:\n- Access and process the data in the current node.\n- Move to the next node by updating the current pointer to the next node.\n3) End the traversal when the pointer becomes NULL.\nAlgorithm\nAlgorithm TraverseLinkedList(head)\n    1. Set current = head\n    2. While current is not NULL:\n         a. Print or process current.data\n         b. Move current to current.next\n    3. End\nExample\nLet's consider the following linked list:\n10 -> 20 -> 30 -> 40 -> NULL\nhead points to the node containing 10.\nTraversal Process\n1) Start at the head (10).\n2) Process 10 → Move to the next node (20).\n3) Process 20 → Move to the next node (30).\n4) Process 30 → Move to the next node (40).\n5) Process 40 → Move to NULL (end of the list).\n",
+    "rubric": [
+      {
+        "name": "Conceptual Explanation of Traversal",
+        "levels": {
+          "4": "Accurately explains traversal from head to null, visiting all nodes and clarifying traversal purpose (e.g., search or display).",
+          "3": "Generally explains traversal logic with minor omissions or assumptions.",
+          "2": "Partial understanding with unclear or incomplete logic of visiting nodes.",
+          "1": "Incorrect or confused explanation of how traversal works."
+        }
+      },
+      {
+        "name": "Correctness of Algorithm",
+        "levels": {
+          "4": "Step-wise, logically ordered, accurate traversal algorithm (e.g., while loop with pointer movement).",
+          "3": "Mostly correct, but may include a minor logical issue or unclear pointer usage.",
+          "2": "Major procedural gaps or incorrect loop/pointer usage.",
+          "1": "Missing, incomplete, or entirely incorrect algorithm."
+        }
+      },
+      {
+        "name": "Example Clarity and Relevance",
+        "levels": {
+          "4": "Example directly supports the algorithm (e.g., output of a list traversal); values clearly represent the process.",
+          "3": "Example is included and mostly aligns with algorithm.",
+          "2": "Weak or confusing example that only loosely connects to algorithm.",
+          "1": "No example or irrelevant to the algorithm."
+        }
+      },
+      {
+        "name": "Terminology Usage",
+        "levels": {
+          "4": "Uses terms like head, node, pointer, next, null accurately and consistently.",
+          "3": "Minor misuse or inconsistency in one or two technical terms.",
+          "2": "Uses generic language or mixes up pointer-related terms.",
+          "1": "Little to no use of correct DSA terminology."
+        }
+      },
+      {
+        "name": "Presentation and Clarity",
+        "levels": {
+          "4": "Response is clearly structured with indentation, logical steps, and minimal redundancy; easy to follow.",
+          "3": "Reasonably structured but minor formatting/flow issues.",
+          "2": "Difficult to follow due to poor layout or logical jumps.",
+          "1": "Disorganized, illegible, or hard to interpret."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "text": "To traverse a singly linked list, start at the head and iterate through each node until the end is reached, processing each node's data.\n Algorithm:\n1. Initialize a pointer `current` to the head.\n2. While `current` is not `NULL`:\n    - Process `current`'s data.\n    - Move `current` to the next node.\n3. Done.\n\nExample:\nGiven list: `1 -> 2 -> 3 -> NULL`\n- Start at `1`\n- Process `1`, move to `2`\n- Process `2`, move to `3`\n- Process `3`, end (NULL)",
+        "ratings": {
+          "Conceptual Explanation of Traversal": [
+            2,
+            3,
+            4,
+            4,
+            4
+          ],
+          "Correctness of Algorithm": [
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "Example Clarity and Relevance": [
+            3,
+            3,
+            4,
+            4,
+            4
+          ],
+          "Terminology Usage": [
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "Presentation and Clarity": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "text": "Initialize a Pointer: Start with a pointer set to the head of the list.\nCheck for Empty List: If the head is NULL, the list is empty.\nTraverse the List:\nWhile the pointer is not NULL:\nAccess and process the data of the current node.\nMove the pointer to the next node.",
+        "ratings": {
+          "Conceptual Explanation of Traversal": [
+            1,
+            2,
+            3,
+            3,
+            3
+          ],
+          "Correctness of Algorithm": [
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "Example Clarity and Relevance": [
+            1,
+            2,
+            2,
+            2,
+            3
+          ],
+          "Terminology Usage": [
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "Presentation and Clarity": [
+            2,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "text": "traversing in singly linked list involves traversing through the each node one by one and getting the data that is being present in the node. Here is the algorithm:\n\nvoid linkedlist_traversal(struct Node* ptr){//declaration of a pointer named ptr\n  while(ptr!=NULL){//till ptr becomes null\n  printf(\"ELEMENT :%d\\n\",ptr->data);//give the data of current node to ptr\n  ptr=ptr->next;//later update the value of ptr to next\n  }\n}",
+        "ratings": {
+          "Conceptual Explanation of Traversal": [
+            3,
+            3,
+            3,
+            3,
+            4
+          ],
+          "Correctness of Algorithm": [
+            3,
+            3,
+            4,
+            4,
+            4
+          ],
+          "Example Clarity and Relevance": [
+            1,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Terminology Usage": [
+            3,
+            3,
+            4,
+            4,
+            4
+          ],
+          "Presentation and Clarity": [
+            3,
+            3,
+            3,
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "text": "Traversing a singly linked list involves visiting each node in the list from the beginning to the end. The operation is typically used to read, print, or process the data stored in each node.\n-------------------------------------------------------------------------------------------------------------------------------------------------\n\nAlgorithm\nInitialize: Set a pointer to the head of the list.\nIterate Through the List:\nWhile the pointer is not NULL:\nProcess the data in the current node.\nMove the pointer to the next node.\nEnd: The traversal ends when the pointer becomes NULL, indicating the end of the list.\n-------------------------------------------------------------------------------------------------------------------------------------------------\nExample\nSuppose you have a singly linked list with the following nodes:\n\nList: 5 → 10 → 15 → 20 → NULL\nSteps to Traverse:\n\nInitialize:\n\ncurrent = head (pointing to the first node, 5).\nIterate and Process:\n\nCurrent Node: 5\nPrint 5\nMove to the next node (10)\nCurrent Node: 10\nPrint 10\nMove to the next node (15)\nCurrent Node: 15\nPrint 15\nMove to the next node (20)\nCurrent Node: 20\nPrint 20\nMove to the next node (NULL)\nEnd:\n\nThe pointer is now NULL, and traversal ends",
+        "ratings": {
+          "Conceptual Explanation of Traversal": [
+            2,
+            2,
+            4,
+            4,
+            4
+          ],
+          "Correctness of Algorithm": [
+            3,
+            3,
+            4,
+            4,
+            4
+          ],
+          "Example Clarity and Relevance": [
+            2,
+            3,
+            4,
+            4,
+            4
+          ],
+          "Terminology Usage": [
+            1,
+            2,
+            2,
+            4,
+            4
+          ],
+          "Presentation and Clarity": [
+            2,
+            3,
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "text": "1)Initialize\n2)Loop:\nWhile the current node is not null or None:\nProcess the data in the current node (e.g., print it).\nMove to the next node by updating the current node to its Next pointer.\n3)End: When the loop terminates, you have traversed the entire list.\nexample:\nHead -> [10|Next] -> [20|Next] -> [30|Next] -> null\n\nHere's how the algorithm works:\n\nStart at the head node (which has the data 10).\nPrint 10.\nMove to the next node, which has the data 20.\nPrint 20.\nMove to the next node, which has the data 30.\nPrint 30.\nMove to the next node, which is null. The traversal ends.",
+        "ratings": {
+          "Conceptual Explanation of Traversal": [
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "Correctness of Algorithm": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "Example Clarity and Relevance": [
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "Terminology Usage": [
+            2,
+            2,
+            2,
+            3,
+            3
+          ],
+          "Presentation and Clarity": [
+            1,
+            1,
+            2,
+            3,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "NQ004",
+    "question": "Explain the usage of stack in recursive algorithm implementation.",
+    "model_answer": "A stack is a linear data structure that follows the LIFO (Last In, First Out) principle, where the last item added is the first to be removed.\nIn recursion, each function call is treated as a separate instance, and these instances are managed using a call stack.\nWhen a function calls itself recursively, the current state of the function (local variables, parameters, and return address) is pushed onto the stack, and control transfers to the new function call.\nWhen the function completes, its record is popped from the stack, and control returns to the previous function call.                                   During recursion:\n-Each recursive call creates a new stack frame that stores parameters, local variables, and the return address.\n-The stack grows as deeper recursive calls are made (push operation).\n-When the base condition is met, functions start returning (pop operation), unwinding the stack.\nThis mechanism allows recursion to track multiple pending calls and restore previous states correctly.  Example: Recursive Factorial    int factorial(int n) {\n    if (n == 0) return 1;\n    else return n * factorial(n - 1);\n}                                           Explanation of Stack Behavior:                                                         Step  |    Function Call   |   Action   \n| 1      |   factorial(3)          | pushed           \n| 2      |   factorial(2)          | pushed             \n| 3      |   factorial(1)          | pushed             \n| 4 | factorial(0) | pushed – base case \n| 5 | factorial(0) returns 1  | popped             \n| 6 | factorial(1) returns 1×1 | popped             \n| 7 | factorial(2) returns 2×1 | popped             \n| 8 | factorial(3) returns 3×2×1 | popped                                            Each level of recursion is stored temporarily in the stack until the base condition is met and then resolved in reverse order.       ",
+    "rubric": [
+      {
+        "name": "Explanation of Stack Concept",
+        "levels": {
+          "4": "Clearly and thoroughly explains the stack’s role in recursion — storing return addresses, local variables, maintaining call context.",
+          "3": "Explains key points well, may miss minor details (e.g., local scope preservation).",
+          "2": "Partially correct; vague mention of stack but without proper linkage to recursion.",
+          "1": "No explanation or incorrect association (e.g., confusion with loops or memory types)."
+        }
+      },
+      {
+        "name": "Understanding of Recursive Behavior",
+        "levels": {
+          "4": "Demonstrates understanding of function call flow (e.g., last-in-first-out nature, call nesting, stack growth/shrinkage).",
+          "3": "Shows reasonable grasp but lacks clarity on push/pop sequence or nested behavior.",
+          "2": "Mentions recursion but doesn't relate it meaningfully to stack behavior.",
+          "1": "No mention or incorrect explanation of recursive behavior."
+        }
+      },
+      {
+        "name": "Use of Correct Terminology",
+        "levels": {
+          "4": "Appropriately uses terms such as call stack, LIFO, activation record, return address, stack frame, etc.",
+          "3": "Uses most terms accurately but may misapply one or two.",
+          "2": "Uses some terminology loosely or inconsistently.",
+          "1": "No relevant technical terms or major misuse."
+        }
+      },
+      {
+        "name": "Clarity and Coherence",
+        "levels": {
+          "4": "Answer is logically organized, well-structured, and builds understanding progressively.",
+          "3": "Mostly clear, but some parts may jump or repeat concepts.",
+          "2": "Hard to follow due to lack of structure or clarity.",
+          "1": "Confused, disorganized response without meaningful progression."
+        }
+      },
+      {
+        "name": "Optional Example or Illustration",
+        "levels": {
+          "4": "Example like factorial or Fibonacci with diagram or dry run enhances the concept.",
+          "3": "Example present (e.g., factorial), but explanation or linkage is not thorough.",
+          "2": "Attempted example lacks correctness, clarity, or relevance.",
+          "1": "No example or off-topic/incorrect one."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "text": "In recursive algorithms, a stack stores function call information, preserving the state of each call. This allows the program to backtrack and continue from the correct state after recursion.",
+        "ratings": {
+          "Explanation of Stack Concept": [
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "Understanding of Recursive Behavior": [
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "Use of Correct Terminology": [
+            1,
+            1,
+            1,
+            2,
+            3
+          ],
+          "Clarity and Coherence": [
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "Optional Example or Illustration": [
+            1,
+            1,
+            2,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "text": "Function Call Management: When a recursive function is called, the current state (including local variables, return address, etc.) is pushed onto the stack. This allows the function to resume correctly after the recursive call completes1.\nBacktracking: Stacks help in backtracking by storing the state of each recursive call. When a base condition is met, the function returns, and the stack unwinds, restoring the previous state\nMemory Management: Each recursive call uses stack space to store its execution context. This is managed automatically by the system stack, ensuring that each call has its own context.",
+        "ratings": {
+          "Explanation of Stack Concept": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "Understanding of Recursive Behavior": [
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "Use of Correct Terminology": [
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "Clarity and Coherence": [
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "Optional Example or Illustration": [
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "text": "when the computer calls the recursive function the stack is used to keep in memory the track of all function calls and the outcoming result ",
+        "ratings": {
+          "Explanation of Stack Concept": [
+            1,
+            1,
+            1,
+            2,
+            3
+          ],
+          "Understanding of Recursive Behavior": [
+            1,
+            1,
+            2,
+            3,
+            3
+          ],
+          "Use of Correct Terminology": [
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "Clarity and Coherence": [
+            1,
+            1,
+            1,
+            2,
+            3
+          ],
+          "Optional Example or Illustration": [
+            1,
+            1,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "text": "1-Save State: It stores each function call’s state (variables, return point).\n2-Manage Calls: Each new call adds a layer (stack frame) to the stack.\n3-Unwind: When a base case is reached, it removes layers one by one, returning results in the correct order.\n4-Handle Order: Ensures the most recent call finishes before earlier ones resume.\n\n\n\n\n\n",
+        "ratings": {
+          "Explanation of Stack Concept": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "Understanding of Recursive Behavior": [
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "Use of Correct Terminology": [
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "Clarity and Coherence": [
+            2,
+            2,
+            2,
+            3,
+            3
+          ],
+          "Optional Example or Illustration": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "text": "A stack is a data structure that operates on a Last In, First Out (LIFO) principle, meaning that the last element added is the first one removed. The stack manages the control of the function call in the recursive algorithm by saving the state of each call—involving the local variables and the returning point. Each recursive call adds a new frame to the stack, which is popped off when each of the calls are finished and return to their caller. Management on the stack guarantees every different call to a function; its private context allows recursion to proceed and unwind correctly. However, if it becomes too deep, the call may result in a potential stack overflow with excessive recursion.",
+        "ratings": {
+          "Explanation of Stack Concept": [
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "Understanding of Recursive Behavior": [
+            2,
+            2,
+            2,
+            3,
+            4
+          ],
+          "Use of Correct Terminology": [
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "Clarity and Coherence": [
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "Optional Example or Illustration": [
+            1,
+            1,
+            2,
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  }
+]

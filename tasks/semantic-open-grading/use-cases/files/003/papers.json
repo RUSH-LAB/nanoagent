@@ -1,0 +1,76 @@
+[
+  {
+    "id": "NQ005",
+    "question": "Write an algorithm to insert a node at the beginning of singly linked list?",
+    "model_answer": "A singly linked list is a linear data structure in which each node contains:\n-Data (information stored in the node), and\n-A pointer (next) that refers to the next node in the list.\nThe head pointer always refers to the first node of the list.\nTo insert a node at the beginning, we must:\n-Create a new node,\n-Point its next to the current head, and\n-Update the head to this new node.                                                Algorithm: InsertAtBeginning(SinglyLinkedList, new_data)                                                                          1. START\n2. CREATE a new node NEWNODE\n3. SET NEWNODE.data ← new_data\n4. SET NEWNODE.next ← HEAD       // Link new node to current first node\n5. SET HEAD ← NEWNODE             // Update head to point to new node\n6. STOP                                                                   Example (Illustration)                                                Initial list:\nHEAD → [10] → [20] → [30] → NULL\nInsert(5):\n-Create node [5]\n-Set [5].next = HEAD\n-Update HEAD = [5]\nResulting list:\nHEAD → [5] → [10] → [20] → [30] → NULL     Explanation of Pointer Updates :-                               Step | Operation  | Head | New Node | Result        1    | Create node (5) | 10   | 5→NULL   | Temporary new node                \n| 2    | Link new node   | 10   | 5→10     | [5].next = HEAD                 \n| 3    | Update HEAD     | 5    | 5→10     | Head now points to new first node |             ",
+    "rubric": [
+      {
+        "name": "Understanding of Linked List Concept",
+        "levels": {
+          "4": "Clearly explains node structure and how head pointer is used in insertion.",
+          "3": "Shows general idea but may miss small details (e.g., null handling).",
+          "2": "Basic understanding; may confuse concepts like pointers or memory references.",
+          "1": "No explanation or inaccurate concept."
+        }
+      },
+      {
+        "name": "Correctness of Algorithm Logic",
+        "levels": {
+          "4": "All steps of insertion are logically and sequentially correct.",
+          "3": "Minor logic flaw or missing safety check (e.g., null pointer case).",
+          "2": "Major logic errors; but some intent of insertion present.",
+          "1": "Incorrect or illogical steps."
+        }
+      },
+      {
+        "name": "Use of Proper Pointers/References",
+        "levels": {
+          "4": "Accurately updates new node’s next pointer and reassigns head.",
+          "3": "Mostly correct but may have minor pointer misuse.",
+          "2": "Pointers used but not handled correctly.",
+          "1": "Pointer handling is incorrect or absent."
+        }
+      },
+      {
+        "name": "Syntax and Structure (if code is required)",
+        "levels": {
+          "4": "Algorithm or pseudocode is syntactically correct and easy to follow.",
+          "3": "Slight formatting or indentation issues.",
+          "2": "Algorithm is present but unstructured or partially written.",
+          "1": "Not written or unreadable."
+        }
+      },
+      {
+        "name": "Clarity and Presentation",
+        "levels": {
+          "4": "Clearly labeled steps or comments, presented in clean format.",
+          "3": "Mostly readable; may miss labels or comments.",
+          "2": "Disorganized structure, unclear formatting.",
+          "1": "Poor presentation, hard to understand."
+        }
+      }
+    ],
+    "responses": [
+      {
+        "id": "NQ005_R1",
+        "text": "1. Create a new node.\n2. Set new node's next to the current head.\n3. Update the head to the new node.\n4. Done with insertion"
+      },
+      {
+        "id": "NQ005_R2",
+        "text": "Algorithm InsertAtBeginning(head, new_data)\n    1. Create a new node\n       new_node = allocate memory\n       new_node.data = new_data\n    2. Set the next pointer of the new node to the current head\n       new_node.next = head\n    3. Update the head to point to the new node\n       head = new_node\n    4. Return the updated head\n"
+      },
+      {
+        "id": "NQ005_R3",
+        "text": "struct Node *insertatFirst(struct Node * head,int data ){\n  struct Node * ptr= (struct Node *)malloc(sizeof(struct Node));\n  ptr->next=head;\n  ptr->data=data;\n  return ptr;\n}"
+      },
+      {
+        "id": "NQ005_R4",
+        "text": "Suppose you have the following singly linked list initially:\n\nList: NULL (empty list)\nAnd you want to insert a node with the data 10 at the beginning.\n\nBefore Insertion:\n\nList: NULL (empty list)\nStart: NULL\nCall insertAtBeginning():\n\nMemory Allocation: Allocate memory for a new node.\nUser Input: Enter 10 as data.\nNode Creation:\nnew_node->data = 10\nnew_node->next = start (which is NULL)\nUpdate Start:\n\nstart = new_node\nList: 10 → NULL\nInsert Additional Nodes:\n\nCall insertAtBeginning() again and enter 20:\nMemory Allocation: Allocate memory for another node.\nUser Input: Enter 20 as data.\nNode Creation:\nnew_node->data = 20\nnew_node->next = start (which points to the node with 10)\nUpdate Start:\nstart = new_node\nList: 20 → 10 → NULL\n\nCODE TO  to insert a node at the beginning of the linked list :\nvoid insertAtBeginning() {\n    struct node* new_node;\n    new_node = (struct node*)malloc(sizeof(struct node));\n    printf(\"Enter the data: \");\n    scanf(\"%d\", &new_node->data);\n    \n    \n    new_node->next = start;\n    start = new_node;\n}"
+      },
+      {
+        "id": "NQ005_R5",
+        "text": "1)Create a New Node:\nAllocate memory for the new node.\nSet the new node’s data to the value you want to insert.\n\n2)Link the New Node:\nSet the new node’s Next pointer to point to the current head of the list.\n\n3)Update the Head:\nUpdate the head pointer to point to the new node.\n\n4)End:\nThe new node is now the first node in the list."
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "prompt": "Could you grade the graph search answers for my tutorial? The students were asked to compare depth first and breadth first search, and I’m preparing the marks for moderation.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "papers.json": "use-cases/files/005/papers.json",
+    "calibration.json": "use-cases/files/001/calibration.json"
+  }
+}
