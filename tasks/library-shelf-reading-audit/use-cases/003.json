@@ -1,0 +1,8 @@
+{
+  "prompt": "Could you send the reshelving cart an audit of the textile arts shelf? The volunteer put the returns away before I ran the barcode scanner, and I'd like to know where the order needs a second look.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "Catalog shelf list.csv": "use-cases/files/003/Catalog shelf list.csv",
+    "Shelf scan 01.csv": "use-cases/files/003/Shelf scan 01.csv"
+  }
+}

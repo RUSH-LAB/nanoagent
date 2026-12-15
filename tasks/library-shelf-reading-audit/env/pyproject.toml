@@ -1,0 +1,6 @@
+[project]
+name = "library-shelf-reading-audit"
+version = "0.1.0"
+description = "Python environment for the library shelf reading audit."
+requires-python = ">=3.13"
+dependencies = []

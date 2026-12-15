@@ -1,0 +1,8 @@
+{
+  "prompt": "The food writing shelves got crowded after the donation was processed. Can you check the shelf order against the catalog and leave the exceptions sheet by the returns list?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "Catalog shelf list.csv": "use-cases/files/009/Catalog shelf list.csv",
+    "Shelf scan 01.csv": "use-cases/files/009/Shelf scan 01.csv"
+  }
+}
