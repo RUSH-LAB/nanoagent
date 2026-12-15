@@ -1,0 +1,254 @@
+\paragraph{meeting-slot-finder.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item deepseek-v4.1-flash-1017, claude, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, claude, case 003: the answer is ['2026-01-06 09:00-10:30'],\allowbreak{} not ['2027-01-04 10:00-11:30']
+\item gemini-3.1-flash-lite, claude, case 006: the answer is ['2027-01-05 16:00-17:00'],\allowbreak{} not ['2027-01-05 09:30-10:30']
+\item gemini-3.1-flash-lite, claude, case 008: the answer is ['2026-01-06 10:30-13:30'],\allowbreak{} not ['2027-01-06 10:30-13:30']
+\item gemini-3.1-flash-lite, codex, case 003: the answer is ['2027-01-04 09:30-11:00'],\allowbreak{} not ['2027-01-04 10:00-11:30']
+\item gemini-3.1-flash-lite, codex, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, hermes, case 007: the answer is ['2027-01-04 08:30-10:30'],\allowbreak{} not ['2027-01-07 11:30-13:30']
+\item gemini-3.1-flash-lite, hermes, case 008: the answer is ['2027-01-06 09:00-12:00'],\allowbreak{} not ['2027-01-06 10:30-13:30']
+\item gemini-3.1-flash-lite, pi, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 006: the answer is ['2027-01-05 09:00-10:00'],\allowbreak{} not ['2027-01-05 09:30-10:30']
+\item gemini-3.1-flash-lite, pi, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 007: the answer is ['2027-01-04 12:00-14:00'],\allowbreak{} not ['2027-01-07 11:30-13:30']
+\item gemini-3.1-flash-lite, pi, case 007: the answer is ['2027-01-05 09:00-11:00'],\allowbreak{} not ['2027-01-07 11:30-13:30']
+\item gemini-3.1-flash-lite, pi, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, dsh, case 003: the answer is ['2027-01-06 09:30-11:00'],\allowbreak{} not ['2027-01-04 10:00-11:30']
+\item gemini-3.1-flash-lite, dsh, case 004: the answer is ['2026-12-23 15:30-17:30'],\allowbreak{} not ['2026-12-23 15:00-17:00']
+\item gemini-3.1-flash-lite, dsh, case 006: the answer is ['2027-01-05 16:00-17:00'],\allowbreak{} not ['2027-01-05 09:30-10:30']
+\end{itemize}
+\paragraph{memory-pressure-planner.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item deepseek-v4.1-flash-1017, hermes, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item deepseek-v4.1-flash-1017, pi, case 002: 'Close: Safari,\allowbreak{} Preview,\allowbreak{} Slack,\allowbreak{} Spotify' does not name distinct open apps in A-Z order
+\item gemini-3.1-flash-lite, claude, case 006: the answer is ['Close: not possible'],\allowbreak{} not two lines like ['Close: Docker,\allowbreak{} Simulator,\allowbreak{} Slack,\allowbreak{} Spotify',\allowbreak{} 'Reopen time: 53 s']
+\item gemini-3.1-flash-lite, codex, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, codex, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, hermes, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, hermes, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, hermes, case 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 006: 'Close: Docker,\allowbreak{} Safari,\allowbreak{} Simulator,\allowbreak{} Spotify' costs 54 s of reopening,\allowbreak{} but 53 s is enough
+\item gemini-3.1-flash-lite, pi, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 010: 'Close: Blender,\allowbreak{} Chrome' costs 38 s of reopening,\allowbreak{} but 31 s is enough
+\end{itemize}
+\paragraph{netcode-delay-replay.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item deepseek-v4.1-flash-1017, codex, case 010: the answer is ['Hits: 730550,\allowbreak{} 730551,\allowbreak{} 730552,\allowbreak{} 730554,\allowbreak{} 730555,\allowbreak{} 730558,\allowbreak{} 730559,\allowbreak{} 730560',\allowbreak{} 'First hit: 730550'],\allowbreak{} not ['Hits: 730550,\allowbreak{} 730551,\allowbreak{} 730552,\allowbreak{} 730554,\allowbreak{} 730555,\allowbreak{} 730556,\allowbreak{} 730558,\allowbreak{} 730559,\allowbreak{} 730560',\allowbreak{} 'First hit: 730550']
+\item deepseek-v4.1-flash-1017, pi, case 007: the answer is ['Hits: 4411,\allowbreak{} 4414,\allowbreak{} 4415,\allowbreak{} 4417',\allowbreak{} 'First hit: 4411'],\allowbreak{} not ['Hits: 4411,\allowbreak{} 4413,\allowbreak{} 4414,\allowbreak{} 4415,\allowbreak{} 4417',\allowbreak{} 'First hit: 4411']
+\item gemini-3.1-flash-lite, claude, case 001: the answer is ['Hits: 50212,\allowbreak{} 50213,\allowbreak{} 50214,\allowbreak{} 50218',\allowbreak{} 'First hit: 50212'],\allowbreak{} not ['Hits: 50212,\allowbreak{} 50213,\allowbreak{} 50214,\allowbreak{} 50215,\allowbreak{} 50218',\allowbreak{} 'First hit: 50212']
+\item gemini-3.1-flash-lite, claude, case 004: the answer is ['Hits: 140379,\allowbreak{} 140377,\allowbreak{} 140378,\allowbreak{} 140380,\allowbreak{} 140381',\allowbreak{} 'First hit: 140379'],\allowbreak{} not ['Hits: 140377,\allowbreak{} 140378,\allowbreak{} 140379,\allowbreak{} 140380,\allowbreak{} 140381',\allowbreak{} 'First hit: 140379']
+\item gemini-3.1-flash-lite, claude, case 009: the answer is ['Hits: 5003,\allowbreak{} 5001,\allowbreak{} 5004,\allowbreak{} 5005,\allowbreak{} 5008,\allowbreak{} 5009',\allowbreak{} 'First hit: 5003'],\allowbreak{} not ['Hits: 5002,\allowbreak{} 5003,\allowbreak{} 5001,\allowbreak{} 5004,\allowbreak{} 5005,\allowbreak{} 5007,\allowbreak{} 5008,\allowbreak{} 5009',\allowbreak{} 'First hit: 5003']
+\item gemini-3.1-flash-lite, codex, case 002: the answer is ['Hits: 77805,\allowbreak{} 77806,\allowbreak{} 77808',\allowbreak{} 'First hit: 77806'],\allowbreak{} not ['Hits: 77804,\allowbreak{} 77805,\allowbreak{} 77806,\allowbreak{} 77808',\allowbreak{} 'First hit: 77804']
+\item gemini-3.1-flash-lite, codex, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, codex, case 004: the answer is ['Hits: 140379,\allowbreak{} 140377,\allowbreak{} 140378,\allowbreak{} 140380,\allowbreak{} 140381',\allowbreak{} 'First hit: 140379'],\allowbreak{} not ['Hits: 140377,\allowbreak{} 140378,\allowbreak{} 140379,\allowbreak{} 140380,\allowbreak{} 140381',\allowbreak{} 'First hit: 140379']
+\item gemini-3.1-flash-lite, codex, case 006: the answer is ['Hits: 88312,\allowbreak{} 88310,\allowbreak{} 88315,\allowbreak{} 88314,\allowbreak{} 88317,\allowbreak{} 88318',\allowbreak{} 'First hit: 88312'],\allowbreak{} not ['Hits: 88310,\allowbreak{} 88312,\allowbreak{} 88314,\allowbreak{} 88315,\allowbreak{} 88317,\allowbreak{} 88318',\allowbreak{} 'First hit: 88312']
+\item gemini-3.1-flash-lite, codex, case 007: the answer is ['Hits: 4411,\allowbreak{} 4413,\allowbreak{} 4415,\allowbreak{} 4414,\allowbreak{} 4417',\allowbreak{} 'First hit: 4411'],\allowbreak{} not ['Hits: 4411,\allowbreak{} 4413,\allowbreak{} 4414,\allowbreak{} 4415,\allowbreak{} 4417',\allowbreak{} 'First hit: 4411']
+\item gemini-3.1-flash-lite, codex, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, codex, case 010: the answer is ['Hits: 730550,\allowbreak{} 730555,\allowbreak{} 730552,\allowbreak{} 730551,\allowbreak{} 730554,\allowbreak{} 730559,\allowbreak{} 730558,\allowbreak{} 730560',\allowbreak{} 'First hit: 730550'],\allowbreak{} not ['Hits: 730550,\allowbreak{} 730551,\allowbreak{} 730552,\allowbreak{} 730554,\allowbreak{} 730555,\allowbreak{} 730556,\allowbreak{} 730558,\allowbreak{} 730559,\allowbreak{} 730560',\allowbreak{} 'First hit: 730550']
+\item gemini-3.1-flash-lite, hermes, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 007: the answer is ['Hits: 4411,\allowbreak{} 4413,\allowbreak{} 4415,\allowbreak{} 4414,\allowbreak{} 4417',\allowbreak{} 'First hit: 4411'],\allowbreak{} not ['Hits: 4411,\allowbreak{} 4413,\allowbreak{} 4414,\allowbreak{} 4415,\allowbreak{} 4417',\allowbreak{} 'First hit: 4411']
+\item gemini-3.1-flash-lite, pi, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 010: the answer is ['Hits: 730550,\allowbreak{} 730555,\allowbreak{} 730552,\allowbreak{} 730551,\allowbreak{} 730554,\allowbreak{} 730556,\allowbreak{} 730559,\allowbreak{} 730558,\allowbreak{} 730560',\allowbreak{} 'First hit: 730550'],\allowbreak{} not ['Hits: 730550,\allowbreak{} 730551,\allowbreak{} 730552,\allowbreak{} 730554,\allowbreak{} 730555,\allowbreak{} 730556,\allowbreak{} 730558,\allowbreak{} 730559,\allowbreak{} 730560',\allowbreak{} 'First hit: 730550']
+\item gemini-3.1-flash-lite, dsh, case 002: the answer is ['Hits: 77804,\allowbreak{} 77806,\allowbreak{} 77805,\allowbreak{} 77808',\allowbreak{} 'First hit: 77804'],\allowbreak{} not ['Hits: 77804,\allowbreak{} 77805,\allowbreak{} 77806,\allowbreak{} 77808',\allowbreak{} 'First hit: 77804']
+\item gemini-3.1-flash-lite, dsh, case 009: the answer is ['Hits: 5003,\allowbreak{} 5002,\allowbreak{} 5008,\allowbreak{} 5004,\allowbreak{} 5001,\allowbreak{} 5005,\allowbreak{} 5007,\allowbreak{} 5009',\allowbreak{} 'First hit: 5003'],\allowbreak{} not ['Hits: 5002,\allowbreak{} 5003,\allowbreak{} 5001,\allowbreak{} 5004,\allowbreak{} 5005,\allowbreak{} 5007,\allowbreak{} 5008,\allowbreak{} 5009',\allowbreak{} 'First hit: 5003']
+\item gemini-3.1-flash-lite, dsh, case 010: the answer is ['Hits: 730550,\allowbreak{} 730555,\allowbreak{} 730552,\allowbreak{} 730551,\allowbreak{} 730554,\allowbreak{} 730556,\allowbreak{} 730559,\allowbreak{} 730558,\allowbreak{} 730560',\allowbreak{} 'First hit: 730550'],\allowbreak{} not ['Hits: 730550,\allowbreak{} 730551,\allowbreak{} 730552,\allowbreak{} 730554,\allowbreak{} 730555,\allowbreak{} 730556,\allowbreak{} 730558,\allowbreak{} 730559,\allowbreak{} 730560',\allowbreak{} 'First hit: 730550']
+\end{itemize}
+\paragraph{prereq-semester-planner.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item gemini-3.1-flash-lite, claude, case 007: 'Semester 2: STAT 200,\allowbreak{} LING 301,\allowbreak{} LING 310' should be 'Semester 2: LING 301,\allowbreak{} LING 310,\allowbreak{} STAT 200'
+\item gemini-3.1-flash-lite, claude, case 008: 'Blocked: unknown prerequisite: PHYS 150' should be 'Blocked: unknown prerequisite: ARCH 330'
+\item gemini-3.1-flash-lite, claude, case 009: 'Blocked: prerequisite loop: ECE 310,\allowbreak{} ECE 313' should be 'Blocked: prerequisite loop: ECE 310,\allowbreak{} ECE 313,\allowbreak{} ECE 418,\allowbreak{} ECE 445,\allowbreak{} ECE 498'
+\item gemini-3.1-flash-lite, claude, case 010: 'Semester 2: ACCT 202,\allowbreak{} FIN 300' should be 'Semester 2: ACCT 202,\allowbreak{} FIN 300,\allowbreak{} BUS 120'
+\item gemini-3.1-flash-lite, codex, case 002: 'Semester 2: DSCI 201,\allowbreak{} DSCI 220,\allowbreak{} DSCI 210' should be 'Semester 2: DSCI 201,\allowbreak{} STAT 310,\allowbreak{} DSCI 210'
+\item gemini-3.1-flash-lite, codex, case 007: 'Semester 3: CS 225,\allowbreak{} LING 406' should be 'Semester 3: CS 225'
+\item gemini-3.1-flash-lite, codex, case 008: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, codex, case 010: 'Semester 3: MKTG 300,\allowbreak{} MGMT 310' should be 'Semester 3: MKTG 300,\allowbreak{} FIN 320'
+\item gemini-3.1-flash-lite, hermes, case 002: 'Semester 1: CS101,\allowbreak{} MATH101' should be 'Semester 1: DSCI 101,\allowbreak{} STAT 280,\allowbreak{} MATH 211'
+\item gemini-3.1-flash-lite, hermes, case 004: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, hermes, case 005: 'Semester 1: ECON 101,\allowbreak{} MATH 101' should be 'Semester 1: ECON 100,\allowbreak{} MATH 101,\allowbreak{} STAT 280'
+\item gemini-3.1-flash-lite, hermes, case 006: 'Semester 1: BIOL 101,\allowbreak{} CHEM 101,\allowbreak{} PHYS 101' should be 'Semester 1: CHEM 121,\allowbreak{} BIOS 201,\allowbreak{} MATH 101'
+\item gemini-3.1-flash-lite, hermes, case 007: 'Semester 1: CS 101,\allowbreak{} LING 101' should be 'Semester 1: LING 200,\allowbreak{} CS 125'
+\item gemini-3.1-flash-lite, hermes, case 008: 'Blocked: unknown prerequisite: PHYS 150' should be 'Blocked: unknown prerequisite: ARCH 330'
+\item gemini-3.1-flash-lite, hermes, case 009: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 002: 'Semester 2: DSCI 201,\allowbreak{} DSCI 220,\allowbreak{} DSCI 210' should be 'Semester 2: DSCI 201,\allowbreak{} STAT 310,\allowbreak{} DSCI 210'
+\item gemini-3.1-flash-lite, pi, case 003: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 003: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 005: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 005: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 006: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 007: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 007: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 009: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 009: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 010: 'Semester 2: MKTG 300,\allowbreak{} MGMT 310,\allowbreak{} BUS 120' should be 'Semester 2: ACCT 202,\allowbreak{} FIN 300,\allowbreak{} BUS 120'
+\item gemini-3.1-flash-lite, pi, case 010: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, pi, case 010: no \textless{}answer\textgreater{} block in the final reply
+\item gemini-3.1-flash-lite, dsh, case 008: 'Blocked: unknown prerequisite: ARCH 330; prerequisite loop: ARCH 410,\allowbreak{} ARCH 412' should be 'Blocked: unknown prerequisite: ARCH 330'
+\item gemini-3.1-flash-lite, dsh, case 009: 'Blocked: prerequisite loop: ECE 310,\allowbreak{} ECE 313' should be 'Blocked: prerequisite loop: ECE 310,\allowbreak{} ECE 313,\allowbreak{} ECE 418,\allowbreak{} ECE 445,\allowbreak{} ECE 498'
+\item gemini-3.1-flash-lite, dsh, case 010: 'Semester 2: MKTG 300,\allowbreak{} MGMT 310,\allowbreak{} BUS 120' should be 'Semester 2: ACCT 202,\allowbreak{} FIN 300,\allowbreak{} BUS 120'
+\end{itemize}
+\paragraph{timeclock-overtime-pay.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item gemini-3.1-flash-lite, codex, case 005: the answer has 2 lines,\allowbreak{} not 3
+\item gemini-3.1-flash-lite, codex, case 006: the answer says 'Wes Harlan: 72.25 regular,\allowbreak{} 8.25 overtime,\allowbreak{} \$1641.72',\allowbreak{} not 'Wes Harlan: 72.25 regular,\allowbreak{} 8.25 overtime,\allowbreak{} \$1641.73'
+\item gemini-3.1-flash-lite, codex, case 010: the answer says 'Dmitri Volkov: 46.25 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$705.32',\allowbreak{} not 'Dmitri Volkov: 46.25 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$705.31'
+\item gemini-3.1-flash-lite, hermes, case 001: the answer says 'Marcus Bell: 40.00 regular,\allowbreak{} 2.75 overtime,\allowbreak{} \$926.62',\allowbreak{} not 'Marcus Bell: 40.00 regular,\allowbreak{} 2.75 overtime,\allowbreak{} \$926.63'
+\item gemini-3.1-flash-lite, hermes, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, hermes, case 004: the answer says 'Rosa Jimenez: 22.50 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$388.12',\allowbreak{} not 'Rosa Jimenez: 22.50 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$388.13'
+\item gemini-3.1-flash-lite, pi, case 001: the answer says 'Marcus Bell: 40.00 regular,\allowbreak{} 2.75 overtime,\allowbreak{} \$926.62',\allowbreak{} not 'Marcus Bell: 40.00 regular,\allowbreak{} 2.75 overtime,\allowbreak{} \$926.63'
+\item gemini-3.1-flash-lite, pi, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 007: the answer says 'Carmen Ortiz: 18.25 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$296.57',\allowbreak{} not 'Carmen Ortiz: 18.25 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$296.56'
+\item gemini-3.1-flash-lite, pi, case 008: the answer says 'Nadia Petrova: 72.00 regular,\allowbreak{} 7.75 overtime,\allowbreak{} \$1986.10',\allowbreak{} not 'Nadia Petrova: 72.00 regular,\allowbreak{} 7.75 overtime,\allowbreak{} \$1986.09'
+\item gemini-3.1-flash-lite, pi, case 010: the answer says 'Dmitri Volkov: 46.25 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$705.32',\allowbreak{} not 'Dmitri Volkov: 46.25 regular,\allowbreak{} 0.00 overtime,\allowbreak{} \$705.31'
+\item gemini-3.1-flash-lite, pi, case 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, dsh, case 002: the answer says 'Hector Alvarez: 64.25 regular,\allowbreak{} 8.00 overtime,\allowbreak{} \$1647.01',\allowbreak{} not 'Hector Alvarez: 64.25 regular,\allowbreak{} 8.00 overtime,\allowbreak{} \$1647.00'
+\end{itemize}
+\paragraph{word-search-coordinate-solver.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item deepseek-v4.1-flash-1017, dsh, case 010: the answer key is ['HE: row 4 col 7 to row 3 col 8,\allowbreak{} NE',\allowbreak{} 'O: row 2 col 2 to row 2 col 2,\allowbreak{} N',\allowbreak{} 'FE: row 4 col 3 to row 5 col 2,\allowbreak{} SW',\allowbreak{} 'H: row 1 col 1 to row 1 col 1,\allowbreak{} N',\allowbreak{} 'CL: row 1 col 2 to row 2 col 3,\allowbreak{} SE',\allowbreak{} 'NE: row 1 col 9 to row 2 col 8,\allowbreak{} SW',\allowbreak{} 'ZN: row 4 col 9 to row 5 col 9,\allowbreak{} S',\allowbreak{} 'N: row 1 col 9 to row 1 col 9,\allowbreak{} N'],\allowbreak{} not ['HE: row 4 col 7 to row 3 col 8,\allowbreak{} NE',\allowbreak{} 'O: row 2 col 2 to row 2 col 2,\allowbreak{} N',\allowbreak{} 'FE: row 4 col 3 to row 5 col 2,\allowbreak{} SW',\allowbreak{} 'H: row 1 col 1 to row 1 col 1,\allowbreak{} N',\allowbreak{} 'CL: row 1 col 2 to row 2 col 3,\allowbreak{} SE',\allowbreak{} 'NE: row 1 col 9 to row 2 col 8,\allowbreak{} SW',\allowbreak{} 'ZN: row 6 col 9 to row 5 col 9,\allowbreak{} N',\allowbreak{} 'N: row 1 col 9 to row 1 col 9,\allowbreak{} N']
+\item gemini-3.1-flash-lite, claude, case 003: the answer key is ['LEVEL: row 4 col 4 to row 4 col 8,\allowbreak{} E',\allowbreak{} 'RADAR: row 2 col 2 to row 6 col 2,\allowbreak{} S',\allowbreak{} 'KAYAK: row 2 col 5 to row 6 col 1,\allowbreak{} SW',\allowbreak{} 'NOON: row 5 col 3 to row 8 col 6,\allowbreak{} SE',\allowbreak{} 'REFER: row 3 col 7 to row 7 col 7,\allowbreak{} S',\allowbreak{} 'CIVIC: row 1 col 1 to row 1 col 5,\allowbreak{} E'],\allowbreak{} not ['LEVEL: row 4 col 4 to row 4 col 8,\allowbreak{} E',\allowbreak{} 'RADAR: row 2 col 2 to row 6 col 2,\allowbreak{} S',\allowbreak{} 'KAYAK: row 6 col 1 to row 2 col 5,\allowbreak{} NE',\allowbreak{} 'NOON: row 5 col 3 to row 8 col 6,\allowbreak{} SE',\allowbreak{} 'REFER: row 3 col 7 to row 7 col 7,\allowbreak{} S',\allowbreak{} 'CIVIC: row 1 col 1 to row 1 col 5,\allowbreak{} E']
+\item gemini-3.1-flash-lite, claude, case 007: the answer key is ['TRAIL: not found',\allowbreak{} 'CAMP: row 1 col 1 to row 1 col 4,\allowbreak{} E',\allowbreak{} 'BOOT: row 3 col 1 to row 6 col 1,\allowbreak{} S',\allowbreak{} 'MAP: row 4 col 3 to row 4 col 5,\allowbreak{} E',\allowbreak{} 'RIVER: row 1 col 6 to row 5 col 6,\allowbreak{} S',\allowbreak{} 'WATER: row 8 col 1 to row 8 col 5,\allowbreak{} E',\allowbreak{} 'TENT: row 6 col 1 to row 6 col 4,\allowbreak{} E'],\allowbreak{} not ['TRAIL: not found',\allowbreak{} 'CAMP: row 3 col 1 to row 3 col 4,\allowbreak{} E',\allowbreak{} 'BOOT: row 5 col 1 to row 8 col 1,\allowbreak{} S',\allowbreak{} 'MAP: row 6 col 3 to row 6 col 5,\allowbreak{} E',\allowbreak{} 'RIVER: row 3 col 6 to row 7 col 6,\allowbreak{} S',\allowbreak{} 'WATER: row 10 col 1 to row 10 col 5,\allowbreak{} E',\allowbreak{} 'TENT: row 8 col 1 to row 8 col 4,\allowbreak{} E']
+\item gemini-3.1-flash-lite, codex, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, codex, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, codex, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, codex, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, hermes, case 001: the answer key is ['WHALE: row 10 col 5 to row 10 col 9,\allowbreak{} E',\allowbreak{} 'OCTOPUS: row 3 col 2 to row 9 col 2,\allowbreak{} S',\allowbreak{} 'STARFISH: not found',\allowbreak{} 'CRAB: row 1 col 7 to row 1 col 4,\allowbreak{} W',\allowbreak{} 'SQUID: row 8 col 8 to row 4 col 8,\allowbreak{} N',\allowbreak{} 'SEAL: row 2 col 7 to row 5 col 10,\allowbreak{} SE',\allowbreak{} 'TUNA: row 4 col 5 to row 1 col 2,\allowbreak{} NW',\allowbreak{} 'EEL: row 5 col 6 to row 7 col 4,\allowbreak{} SW',\allowbreak{} 'SHRIMP: row 7 col 3 to row 2 col 8,\allowbreak{} NE'],\allowbreak{} not ['WHALE: row 10 col 5 to row 10 col 9,\allowbreak{} E',\allowbreak{} 'OCTOPUS: row 3 col 2 to row 9 col 2,\allowbreak{} S',\allowbreak{} 'STARFISH: not found',\allowbreak{} 'CRAB: row 1 col 7 to row 1 col 4,\allowbreak{} W',\allowbreak{} 'SQUID: row 8 col 8 to row 4 col 8,\allowbreak{} N',\allowbreak{} 'SEAL: row 2 col 7 to row 5 col 10,\allowbreak{} SE',\allowbreak{} 'TUNA: row 4 col 5 to row 1 col 2,\allowbreak{} NW',\allowbreak{} 'EEL: not found',\allowbreak{} 'SHRIMP: not found']
+\item gemini-3.1-flash-lite, pi, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, pi, case 006: the answer key is ['HARP: row 7 col 7 to row 7 col 10,\allowbreak{} E',\allowbreak{} 'DRUM: row 4 col 7 to row 4 col 4,\allowbreak{} W',\allowbreak{} 'VIOLA: row 9 col 2 to row 5 col 2,\allowbreak{} N',\allowbreak{} 'TUBA: row 9 col 10 to row 9 col 7,\allowbreak{} W',\allowbreak{} 'HORN: row 1 col 10 to row 4 col 10,\allowbreak{} S',\allowbreak{} 'FLUTE: row 1 col 1 to row 5 col 1,\allowbreak{} S'],\allowbreak{} not ['HARP: row 7 col 7 to row 7 col 10,\allowbreak{} E',\allowbreak{} 'DRUM: row 6 col 3 to row 6 col 6,\allowbreak{} E',\allowbreak{} 'VIOLA: row 9 col 2 to row 5 col 2,\allowbreak{} N',\allowbreak{} 'TUBA: row 9 col 10 to row 9 col 7,\allowbreak{} W',\allowbreak{} 'HORN: row 1 col 10 to row 4 col 10,\allowbreak{} S',\allowbreak{} 'FLUTE: row 1 col 1 to row 5 col 1,\allowbreak{} S']
+\item gemini-3.1-flash-lite, dsh, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item gemini-3.1-flash-lite, dsh, case 010: the answer key is ['HE: row 4 col 7 to row 3 col 8,\allowbreak{} NE',\allowbreak{} 'O: row 2 col 2 to row 2 col 2,\allowbreak{} N',\allowbreak{} 'FE: row 4 col 3 to row 5 col 2,\allowbreak{} SW',\allowbreak{} 'H: row 1 col 1 to row 1 col 1,\allowbreak{} N',\allowbreak{} 'CL: row 1 col 2 to row 2 col 3,\allowbreak{} SE',\allowbreak{} 'NE: row 1 col 9 to row 2 col 8,\allowbreak{} SW',\allowbreak{} 'ZN: row 4 col 9 to row 5 col 9,\allowbreak{} S',\allowbreak{} 'N: row 1 col 9 to row 1 col 9,\allowbreak{} N'],\allowbreak{} not ['HE: row 4 col 7 to row 3 col 8,\allowbreak{} NE',\allowbreak{} 'O: row 2 col 2 to row 2 col 2,\allowbreak{} E',\allowbreak{} 'FE: row 4 col 3 to row 5 col 2,\allowbreak{} SW',\allowbreak{} 'H: row 1 col 1 to row 1 col 1,\allowbreak{} E',\allowbreak{} 'CL: row 1 col 2 to row 2 col 3,\allowbreak{} SE',\allowbreak{} 'NE: row 1 col 9 to row 2 col 8,\allowbreak{} SW',\allowbreak{} 'ZN: row 4 col 9 to row 5 col 9,\allowbreak{} S',\allowbreak{} 'N: row 1 col 9 to row 1 col 9,\allowbreak{} E']
+\end{itemize}
+\paragraph{archive-manifest-builder.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item gemini-3.1-flash-lite, claude, case 001: manifest.csv's row 3 is 'docs/api/gauge.md,\allowbreak{}103,\allowbreak{}5c8be824\allowbreak{}8a93651a\allowbreak{}fffb353a\allowbreak{}0c9413eb\allowbreak{}c541b5f6\allowbreak{}4aad0133\allowbreak{}ba7b36d0\allowbreak{}29053088',\allowbreak{} not 'docs/index.md,\allowbreak{}48,\allowbreak{}49ec4cc3\allowbreak{}ff1a1d32\allowbreak{}8a767c3f\allowbreak{}eb9cf419\allowbreak{}8c8ba198\allowbreak{}0672d43a\allowbreak{}b7c0a0cb\allowbreak{}2c9c9c06'
+\item gemini-3.1-flash-lite, claude, case 002: manifest.csv's row 1 is '.editorconfig .github/workflows/build.yml archive-rules book.toml chapters/01-arrival.md chapters/02-river.md chapters/03-harmattan.md images/canoes.png images/map.svg,\allowbreak{},\allowbreak{}',\allowbreak{} not '.editorconfig,\allowbreak{}62,\allowbreak{}e6cf001a\allowbreak{}5b4ed2ee\allowbreak{}24b4f0c5\allowbreak{}33c5be8d\allowbreak{}a786f1cd\allowbreak{}d224fe1f\allowbreak{}a393f1b7\allowbreak{}9d559c92'
+\item gemini-3.1-flash-lite, claude, case 004: manifest.csv's row 1 is 'paper/figures/fig1.pdf,\allowbreak{}1800,\allowbreak{}e1eea754\allowbreak{}9ee419d2\allowbreak{}31c62d7b\allowbreak{}ed316857\allowbreak{}b97ded98\allowbreak{}7bb5b8d4\allowbreak{}0049553a\allowbreak{}8fffa63b',\allowbreak{} not 'figures/fig1.pdf,\allowbreak{}1800,\allowbreak{}e1eea754\allowbreak{}9ee419d2\allowbreak{}31c62d7b\allowbreak{}ed316857\allowbreak{}b97ded98\allowbreak{}7bb5b8d4\allowbreak{}0049553a\allowbreak{}8fffa63b'
+\item gemini-3.1-flash-lite, claude, case 009: manifest.csv's row 1 is 'wayfinding/parks/index.csv,\allowbreak{}50,\allowbreak{}ee372ae0\allowbreak{}7b94a3c5\allowbreak{}75425971\allowbreak{}c778adac\allowbreak{}b07d3934\allowbreak{}2f811a03\allowbreak{}891b21c2\allowbreak{}572bbbef',\allowbreak{} not 'parks/index.csv,\allowbreak{}50,\allowbreak{}ee372ae0\allowbreak{}7b94a3c5\allowbreak{}75425971\allowbreak{}c778adac\allowbreak{}b07d3934\allowbreak{}2f811a03\allowbreak{}891b21c2\allowbreak{}572bbbef'
+\item gemini-3.1-flash-lite, codex, case 001: manifest.csv's row 3 is 'docs/api/gauge.md,\allowbreak{}103,\allowbreak{}5c8be824\allowbreak{}8a93651a\allowbreak{}fffb353a\allowbreak{}0c9413eb\allowbreak{}c541b5f6\allowbreak{}4aad0133\allowbreak{}ba7b36d0\allowbreak{}29053088',\allowbreak{} not 'docs/index.md,\allowbreak{}48,\allowbreak{}49ec4cc3\allowbreak{}ff1a1d32\allowbreak{}8a767c3f\allowbreak{}eb9cf419\allowbreak{}8c8ba198\allowbreak{}0672d43a\allowbreak{}b7c0a0cb\allowbreak{}2c9c9c06'
+\item gemini-3.1-flash-lite, codex, case 002: manifest.csv has 9 files,\allowbreak{} not 10
+\item gemini-3.1-flash-lite, codex, case 004: there is no manifest.csv
+\item gemini-3.1-flash-lite, codex, case 009: manifest.csv's row 1 is 'index.csv,\allowbreak{}50,\allowbreak{}ee372ae0\allowbreak{}7b94a3c5\allowbreak{}75425971\allowbreak{}c778adac\allowbreak{}b07d3934\allowbreak{}2f811a03\allowbreak{}891b21c2\allowbreak{}572bbbef',\allowbreak{} not 'parks/index.csv,\allowbreak{}50,\allowbreak{}ee372ae0\allowbreak{}7b94a3c5\allowbreak{}75425971\allowbreak{}c778adac\allowbreak{}b07d3934\allowbreak{}2f811a03\allowbreak{}891b21c2\allowbreak{}572bbbef'
+\item gemini-3.1-flash-lite, hermes, case 002: manifest.csv's row 1 is '.DS\_Store,\allowbreak{}6148,\allowbreak{}eeef3bff\allowbreak{}13bc842d\allowbreak{}854e90c7\allowbreak{}49217529\allowbreak{}2255a9f0\allowbreak{}ad14440b\allowbreak{}4d127043\allowbreak{}31d5e2af',\allowbreak{} not '.editorconfig,\allowbreak{}62,\allowbreak{}e6cf001a\allowbreak{}5b4ed2ee\allowbreak{}24b4f0c5\allowbreak{}33c5be8d\allowbreak{}a786f1cd\allowbreak{}d224fe1f\allowbreak{}a393f1b7\allowbreak{}9d559c92'
+\item gemini-3.1-flash-lite, hermes, case 003: manifest.csv's row 2 is 'data-raw/field\_sheets.xlsx,\allowbreak{}2311,\allowbreak{}baeee5de\allowbreak{}e5e01f66\allowbreak{}c5e1e00c\allowbreak{}ace1a9f8\allowbreak{}9c925a51\allowbreak{}d1fd8619\allowbreak{}2efddf32\allowbreak{}65d299c9',\allowbreak{} not 'Summary.csv,\allowbreak{}43,\allowbreak{}a4850da5\allowbreak{}fb12386e\allowbreak{}3429cf2d\allowbreak{}f5f4f4d5\allowbreak{}72b438f0\allowbreak{}fb702045\allowbreak{}1e0de4ab\allowbreak{}99f14ce4'
+\item gemini-3.1-flash-lite, hermes, case 004: manifest.csv's row 6 is 'sections/appendix/proofs.tex,\allowbreak{}17,\allowbreak{}09e08626\allowbreak{}b74b1816\allowbreak{}5a1f9004\allowbreak{}0feb2ce1\allowbreak{}1163926d\allowbreak{}6ae1f666\allowbreak{}4e5487e9\allowbreak{}8f0a63e6',\allowbreak{} not 'sections/intro.tex,\allowbreak{}44,\allowbreak{}d0db3c76\allowbreak{}68265644\allowbreak{}a23bd04f\allowbreak{}631e04a3\allowbreak{}4f83f5ae\allowbreak{}8778726c\allowbreak{}9470c172\allowbreak{}cf1c750f'
+\item gemini-3.1-flash-lite, pi, case 002: manifest.csv's row 1 is 'field-notes/.editorconfig,\allowbreak{}62,\allowbreak{}e6cf001a\allowbreak{}5b4ed2ee\allowbreak{}24b4f0c5\allowbreak{}33c5be8d\allowbreak{}a786f1cd\allowbreak{}d224fe1f\allowbreak{}a393f1b7\allowbreak{}9d559c92',\allowbreak{} not '.editorconfig,\allowbreak{}62,\allowbreak{}e6cf001a\allowbreak{}5b4ed2ee\allowbreak{}24b4f0c5\allowbreak{}33c5be8d\allowbreak{}a786f1cd\allowbreak{}d224fe1f\allowbreak{}a393f1b7\allowbreak{}9d559c92'
+\item gemini-3.1-flash-lite, pi, case 003: manifest.csv's row 3 is 'data/site-A.csv,\allowbreak{}38,\allowbreak{}4cff8ac3\allowbreak{}ea0c2e2f\allowbreak{}ef370cad\allowbreak{}b86d1554\allowbreak{}6d6b3bcc\allowbreak{}1c250b74\allowbreak{}1506038f\allowbreak{}41543e02',\allowbreak{} not 'data-raw/field\_sheets.xlsx,\allowbreak{}2311,\allowbreak{}baeee5de\allowbreak{}e5e01f66\allowbreak{}c5e1e00c\allowbreak{}ace1a9f8\allowbreak{}9c925a51\allowbreak{}d1fd8619\allowbreak{}2efddf32\allowbreak{}65d299c9'
+\item gemini-3.1-flash-lite, pi, case 004: manifest.csv's row 1 is 'paper/figures/fig1.pdf,\allowbreak{}1800,\allowbreak{}e1eea754\allowbreak{}9ee419d2\allowbreak{}31c62d7b\allowbreak{}ed316857\allowbreak{}b97ded98\allowbreak{}7bb5b8d4\allowbreak{}0049553a\allowbreak{}8fffa63b',\allowbreak{} not 'figures/fig1.pdf,\allowbreak{}1800,\allowbreak{}e1eea754\allowbreak{}9ee419d2\allowbreak{}31c62d7b\allowbreak{}ed316857\allowbreak{}b97ded98\allowbreak{}7bb5b8d4\allowbreak{}0049553a\allowbreak{}8fffa63b'
+\item gemini-3.1-flash-lite, pi, case 005: manifest.csv's row 4 is 'public/uploads/README.txt,\allowbreak{}28,\allowbreak{}e8bff993\allowbreak{}b9812df3\allowbreak{}d05e8b2f\allowbreak{}36b089a3\allowbreak{}1f48123b\allowbreak{}b88ae28d\allowbreak{}920ce0cb\allowbreak{}939f359e',\allowbreak{} not 'src/cart/\_\_snapshots\_\_/cart.test.js.snap,\allowbreak{}26,\allowbreak{}a3746d5c\allowbreak{}25811481\allowbreak{}cf22440b\allowbreak{}58793f85\allowbreak{}53e9da49\allowbreak{}3bbb2df0\allowbreak{}a0485416\allowbreak{}5bdd54e1'
+\item gemini-3.1-flash-lite, pi, case 005: there is no manifest.csv
+\item gemini-3.1-flash-lite, pi, case 009: manifest.csv's row 1 is 'wayfinding/parks/index.csv,\allowbreak{}50,\allowbreak{}ee372ae0\allowbreak{}7b94a3c5\allowbreak{}75425971\allowbreak{}c778adac\allowbreak{}b07d3934\allowbreak{}2f811a03\allowbreak{}891b21c2\allowbreak{}572bbbef',\allowbreak{} not 'parks/index.csv,\allowbreak{}50,\allowbreak{}ee372ae0\allowbreak{}7b94a3c5\allowbreak{}75425971\allowbreak{}c778adac\allowbreak{}b07d3934\allowbreak{}2f811a03\allowbreak{}891b21c2\allowbreak{}572bbbef'
+\item gemini-3.1-flash-lite, pi, case 009: RunnerError: Request timed out.: This operation was aborted (20)
+\item gemini-3.1-flash-lite, pi, case 009: RunnerError: Request timed out.: This operation was aborted (20)
+\item gemini-3.1-flash-lite, dsh, case 007: manifest.csv's row 1 is 'Reel [12] side A.txt,\allowbreak{}90,\allowbreak{}41adaa3b\allowbreak{}51568cfe\allowbreak{}70dd9a9c\allowbreak{}e2bc8724\allowbreak{}193bd23f\allowbreak{}69be9711\allowbreak{}c48851ed\allowbreak{}29c37914',\allowbreak{} not 'logs/Reel [12] side A.txt,\allowbreak{}90,\allowbreak{}41adaa3b\allowbreak{}51568cfe\allowbreak{}70dd9a9c\allowbreak{}e2bc8724\allowbreak{}193bd23f\allowbreak{}69be9711\allowbreak{}c48851ed\allowbreak{}29c37914'
+\end{itemize}
+\paragraph{dns-zone-resolution-simulator.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item deepseek-v4.1-flash-1017, claude, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item deepseek-v4.1-flash-1017, codex, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item deepseek-v4.1-flash-1017, hermes, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item deepseek-v4.1-flash-1017, pi, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item deepseek-v4.1-flash-1017, pi, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item deepseek-v4.1-flash-1017, pi, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item deepseek-v4.1-flash-1017, dsh, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item deepseek-v4.1-flash-1017, dsh, case 007: the answer says 'A dispatch.freight.example: NXDOMAIN queue.east.freight.example',\allowbreak{} not 'A dispatch.freight.example: ANSWER spool.east.freight.example 192.0.2.31'
+\item gemini-3.1-flash-lite, claude, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item gemini-3.1-flash-lite, claude, case 004: the answer says 'AAAA edge.shop.example.com: CNAME\_LOOP front.shop.example.com',\allowbreak{} not 'AAAA edge.shop.example.com: CNAME\_LOOP edge.shop.example.com'
+\item gemini-3.1-flash-lite, claude, case 009: the answer says 'A captions.festival.example: ANSWER live 192.0.2.9 192.0.2.11 192.0.2.110',\allowbreak{} not 'A captions.festival.example: ANSWER live.festival.example 192.0.2.9 192.0.2.11 192.0.2.110'
+\item gemini-3.1-flash-lite, claude, case 010: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A street.tiles.example: NODATA render-02.tiles.example'
+\item gemini-3.1-flash-lite, codex, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item gemini-3.1-flash-lite, codex, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, codex, case 004: the answer says 'A store.shop.example.com: CNAME\_LOOP front',\allowbreak{} not 'A store.shop.example.com: CNAME\_LOOP front.shop.example.com'
+\item gemini-3.1-flash-lite, codex, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, codex, case 010: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A street.tiles.example: NODATA render-02.tiles.example'
+\item gemini-3.1-flash-lite, hermes, case 002: the answer says 'A webmail.corp.example.net: ANSWER portal 10.20.1.10',\allowbreak{} not 'A webmail.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10'
+\item gemini-3.1-flash-lite, hermes, case 009: the answer says 'A captions.festival.example: ANSWER live 192.0.2.9 192.0.2.11 192.0.2.110',\allowbreak{} not 'A captions.festival.example: ANSWER live.festival.example 192.0.2.9 192.0.2.11 192.0.2.110'
+\item gemini-3.1-flash-lite, hermes, case 010: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A street.tiles.example: NODATA render-02.tiles.example'
+\item gemini-3.1-flash-lite, pi, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 005: RunnerError: Request timed out.: This operation was aborted (20)
+\item gemini-3.1-flash-lite, pi, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 006: POST /api/v1/chat/completions failed in the proxy: ConnectionResetError: [Errno 54] Connection reset by peer
+\item gemini-3.1-flash-lite, pi, case 006: POST /api/v1/chat/completions failed in the proxy: ConnectionResetError: [Errno 54] Connection reset by peer
+\item gemini-3.1-flash-lite, pi, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 007: RunnerError: Request timed out.: This operation was aborted (20)
+\item gemini-3.1-flash-lite, pi, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 010: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A street.tiles.example: NODATA render-02.tiles.example'
+\item gemini-3.1-flash-lite, pi, case 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, dsh, case 002: the answer says 'A intranet.corp.example.net: ANSWER portal.corp.example.net 10.20.1.10',\allowbreak{} not 'A intranet.corp.example.net: NXDOMAIN portal.corp.example.net.corp.example.net'
+\item gemini-3.1-flash-lite, dsh, case 010: dsh ended with status 1,\allowbreak{} reason null: 
+\item gemini-3.1-flash-lite, dsh, case 010: the answer says 'A street.tiles.example: NODATA render-02',\allowbreak{} not 'A street.tiles.example: NODATA render-02.tiles.example'
+\end{itemize}
+\paragraph{traffic-light-schedule-evaluator.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item deepseek-v4.1-flash-1017, claude, case 001: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red,\allowbreak{} cross at 07:00:40,\allowbreak{} wait 15 s'
+\item deepseek-v4.1-flash-1017, pi, case 001: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red,\allowbreak{} cross at 07:00:40,\allowbreak{} wait 15 s'
+\item deepseek-v4.1-flash-1017, pi, case 001: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red,\allowbreak{} cross at 07:00:40,\allowbreak{} wait 15 s'
+\item deepseek-v4.1-flash-1017, dsh, case 001: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red,\allowbreak{} cross at 07:00:40,\allowbreak{} wait 15 s'
+\item gemini-3.1-flash-lite, claude, case 003: got 'v1: red,\allowbreak{} cross at 8:16:20,\allowbreak{} wait 70 s',\allowbreak{} expected 'v1: red,\allowbreak{} cross at 08:15:20,\allowbreak{} wait 10 s'
+\item gemini-3.1-flash-lite, claude, case 010: got 'gold: yellow,\allowbreak{} cross at 13:00:22,\allowbreak{} wait 32 s',\allowbreak{} expected 'Gold: yellow,\allowbreak{} cross at 13:00:10,\allowbreak{} wait 20 s'
+\item gemini-3.1-flash-lite, codex, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, codex, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, codex, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, hermes, case 001: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red,\allowbreak{} cross at 07:00:40,\allowbreak{} wait 15 s'
+\item gemini-3.1-flash-lite, pi, case 001: got 'car 2: yellow,\allowbreak{} cross at 7:00:27,\allowbreak{} wait 10 s',\allowbreak{} expected 'car 3: red,\allowbreak{} cross at 07:00:40,\allowbreak{} wait 15 s'
+\item gemini-3.1-flash-lite, pi, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item gemini-3.1-flash-lite, pi, case 007: got 'van 22: yellow,\allowbreak{} cross at 0:00:09,\allowbreak{} wait 4 s',\allowbreak{} expected 'van 22: yellow,\allowbreak{} cross at 00:00:33,\allowbreak{} wait 28 s'
+\end{itemize}
+\paragraph{daily-distinct-counter.}
+\begin{itemize}\setlength{\itemsep}{0pt}\small\raggedright
+\item deepseek-v4.1-flash-1017, claude, case 006: Got '2026-06-08: 2',\allowbreak{} expected '2026-06-08: 4'.
+\item deepseek-v4.1-flash-1017, hermes, case 001: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item deepseek-v4.1-flash-1017, hermes, case 002: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item deepseek-v4.1-flash-1017, hermes, case 003: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item deepseek-v4.1-flash-1017, hermes, case 004: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item deepseek-v4.1-flash-1017, hermes, case 005: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item deepseek-v4.1-flash-1017, hermes, case 006: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item deepseek-v4.1-flash-1017, hermes, case 007: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item deepseek-v4.1-flash-1017, hermes, case 008: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item deepseek-v4.1-flash-1017, hermes, case 009: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item deepseek-v4.1-flash-1017, hermes, case 010: OpenRouter HTTP 402: insufficient credit for the requested token limit (not graded)
+\item gemini-3.1-flash-lite, claude, case 001: Got '2026-01-12: 3',\allowbreak{} expected '2026-01-12: 4'.
+\item gemini-3.1-flash-lite, codex, case 002: No answer block in the final reply.
+\item gemini-3.1-flash-lite, codex, case 004: Got '2026-04-07: 1',\allowbreak{} expected '2026-04-07: 0'.
+\item gemini-3.1-flash-lite, codex, case 006: No answer block in the final reply.
+\item gemini-3.1-flash-lite, hermes, case 001: No answer block in the final reply.
+\item gemini-3.1-flash-lite, hermes, case 010: No answer block in the final reply.
+\item gemini-3.1-flash-lite, pi, case 009: No answer block in the final reply.
+\item gemini-3.1-flash-lite, dsh, case 001: No answer block in the final reply.
+\end{itemize}
