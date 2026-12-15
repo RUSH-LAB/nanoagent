@@ -1,0 +1,6 @@
+ticker,sector,weight
+AAPL,Tech,0.20
+MSFT,Tech,0.20
+PFE,Health,0.20
+JNJ,Health,0.1999995
+CASH,Cash,0.20

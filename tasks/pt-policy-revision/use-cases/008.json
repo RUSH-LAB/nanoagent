@@ -1,0 +1,7 @@
+{
+  "prompt": "At the end of November we considered going all the way to zero. Can you run the revision for Nov 30 2026 at 23:59 UTC with options 0, 50, 95 and 101? Current setting is 50. I need the winner, losses and supporting IDs.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "feedback.csv": "use-cases/files/008/feedback.csv"
+  }
+}
