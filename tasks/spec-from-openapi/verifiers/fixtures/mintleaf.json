@@ -1,0 +1,1046 @@
+{
+ "api": {
+  "GET /v4/companies": {
+   "records": "companies",
+   "paging": {
+    "type": "none"
+   },
+   "template": {
+    "companies": "@rows"
+   }
+  },
+  "GET /v3/employees": {
+   "records": "employees",
+   "required": [
+    "company_id"
+   ],
+   "filters": {
+    "company_id": {
+     "field": "company_id"
+    },
+    "status": {
+     "field": "employment_status"
+    }
+   },
+   "paging": {
+    "type": "page",
+    "param": "page",
+    "size": 10,
+    "size_param": "per_page",
+    "max": 100
+   },
+   "template": {
+    "employees": "@rows",
+    "page": "@page",
+    "total_pages": "@total_pages"
+   }
+  },
+  "GET /v4/employees": {
+   "records": "employees",
+   "required": [
+    "company_id"
+   ],
+   "filters": {
+    "company_id": {
+     "field": "company_id"
+    },
+    "employment_status": {
+     "field": "employment_status"
+    },
+    "hired_after": {
+     "field": "hired_on",
+     "op": "gte",
+     "pattern": "\\d{4}-\\d{2}-\\d{2}",
+     "error": "hired_after must be a date such as 2024-01-31, not {value!r}"
+    }
+   },
+   "paging": {
+    "type": "offset",
+    "param": "offset",
+    "size": 10,
+    "size_param": "limit",
+    "max": 200
+   },
+   "template": {
+    "employees": "@rows",
+    "offset": "@offset",
+    "limit": "@limit",
+    "total": "@total"
+   }
+  },
+  "GET /v4/pay-runs": {
+   "records": "pay_runs",
+   "required": [
+    "company_id"
+   ],
+   "filters": {
+    "company_id": {
+     "field": "company_id"
+    }
+   },
+   "paging": {
+    "type": "none"
+   },
+   "template": {
+    "pay_runs": "@rows"
+   }
+  }
+ },
+ "records": {
+  "companies": [
+   {
+    "id": "cmp_2Rk9xQ",
+    "name": "Harbor & Vine Ltd",
+    "location": "Portland, ME",
+    "pay_schedule": "biweekly"
+   },
+   {
+    "id": "cmp_7Lw3eT",
+    "name": "Northgate Cycle Works",
+    "location": "Burlington, VT",
+    "pay_schedule": "semimonthly"
+   },
+   {
+    "id": "cmp_4Np8sB",
+    "name": "Cedar Hollow Veterinary",
+    "location": "Concord, NH",
+    "pay_schedule": "weekly"
+   },
+   {
+    "id": "cmp_9Hd1mK",
+    "name": "Harborview Dental Group",
+    "location": "Portsmouth, NH",
+    "pay_schedule": "biweekly"
+   },
+   {
+    "id": "cmp_5Tz6uC",
+    "name": "Wicklow Print & Signs",
+    "location": "Salem, MA",
+    "pay_schedule": "semimonthly"
+   }
+  ],
+  "employees": [
+   {
+    "id": "emp_5100",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Ava",
+    "last_name": "Hollis",
+    "job_title": "Line cook",
+    "employment_status": "terminated",
+    "hired_on": "2019-03-04",
+    "terminated_on": "2019-12-29",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5169",
+    "company_id": "cmp_7Lw3eT",
+    "first_name": "Dev",
+    "last_name": "Thibodeau",
+    "job_title": "Mechanic",
+    "employment_status": "terminated",
+    "hired_on": "2019-04-04",
+    "terminated_on": "2020-10-08",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5238",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Priscilla",
+    "last_name": "Ortiz",
+    "job_title": "Dentist",
+    "employment_status": "active",
+    "hired_on": "2019-05-05",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5103",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Mateo",
+    "last_name": "Fairbanks",
+    "job_title": "Server",
+    "employment_status": "active",
+    "hired_on": "2019-06-09",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5172",
+    "company_id": "cmp_7Lw3eT",
+    "first_name": "Ines",
+    "last_name": "Hollis",
+    "job_title": "Sales associate",
+    "employment_status": "active",
+    "hired_on": "2019-07-10",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5241",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Luca",
+    "last_name": "Thibodeau",
+    "job_title": "Hygienist",
+    "employment_status": "active",
+    "hired_on": "2019-08-10",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5106",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "June",
+    "last_name": "Kerr",
+    "job_title": "Sommelier",
+    "employment_status": "active",
+    "hired_on": "2019-09-14",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5175",
+    "company_id": "cmp_7Lw3eT",
+    "first_name": "Arlo",
+    "last_name": "Fairbanks",
+    "job_title": "Frame builder",
+    "employment_status": "active",
+    "hired_on": "2019-10-15",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5244",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Grace",
+    "last_name": "Hollis",
+    "job_title": "Dental assistant",
+    "employment_status": "active",
+    "hired_on": "2019-11-15",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5109",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Jonah",
+    "last_name": "Pruitt",
+    "job_title": "Host",
+    "employment_status": "terminated",
+    "hired_on": "2019-12-20",
+    "terminated_on": "2020-11-17",
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5178",
+    "company_id": "cmp_7Lw3eT",
+    "first_name": "Maya",
+    "last_name": "Kerr",
+    "job_title": "Mechanic",
+    "employment_status": "active",
+    "hired_on": "2020-01-20",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5247",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Felix",
+    "last_name": "Fairbanks",
+    "job_title": "Office manager",
+    "employment_status": "on_leave",
+    "hired_on": "2020-02-20",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5112",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Esme",
+    "last_name": "Underhill",
+    "job_title": "Sous chef",
+    "employment_status": "active",
+    "hired_on": "2020-03-26",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5181",
+    "company_id": "cmp_7Lw3eT",
+    "first_name": "Sam",
+    "last_name": "Pruitt",
+    "job_title": "Sales associate",
+    "employment_status": "on_leave",
+    "hired_on": "2020-04-26",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5250",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Mia",
+    "last_name": "Kerr",
+    "job_title": "Dentist",
+    "employment_status": "terminated",
+    "hired_on": "2020-05-27",
+    "terminated_on": "2022-09-24",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5115",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Eli",
+    "last_name": "Moreau",
+    "job_title": "Dishwasher",
+    "employment_status": "on_leave",
+    "hired_on": "2020-07-01",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5184",
+    "company_id": "cmp_7Lw3eT",
+    "first_name": "Lena",
+    "last_name": "Underhill",
+    "job_title": "Frame builder",
+    "employment_status": "active",
+    "hired_on": "2020-08-01",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5253",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Kai",
+    "last_name": "Pruitt",
+    "job_title": "Hygienist",
+    "employment_status": "active",
+    "hired_on": "2020-09-01",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5118",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Nora",
+    "last_name": "Gallo",
+    "job_title": "Bartender",
+    "employment_status": "active",
+    "hired_on": "2020-10-06",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5187",
+    "company_id": "cmp_7Lw3eT",
+    "first_name": "Omar",
+    "last_name": "Moreau",
+    "job_title": "Mechanic",
+    "employment_status": "active",
+    "hired_on": "2020-11-06",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5256",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Chloe",
+    "last_name": "Underhill",
+    "job_title": "Dental assistant",
+    "employment_status": "active",
+    "hired_on": "2020-12-07",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5121",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Rowan",
+    "last_name": "Lambert",
+    "job_title": "General manager",
+    "employment_status": "active",
+    "hired_on": "2021-01-11",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5190",
+    "company_id": "cmp_7Lw3eT",
+    "first_name": "Ava",
+    "last_name": "Gallo",
+    "job_title": "Sales associate",
+    "employment_status": "terminated",
+    "hired_on": "2021-02-11",
+    "terminated_on": "2022-11-03",
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5259",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Dev",
+    "last_name": "Moreau",
+    "job_title": "Office manager",
+    "employment_status": "terminated",
+    "hired_on": "2021-03-14",
+    "terminated_on": "2023-08-14",
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5124",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Wren",
+    "last_name": "Quinlan",
+    "job_title": "Line cook",
+    "employment_status": "active",
+    "hired_on": "2021-04-18",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5193",
+    "company_id": "cmp_7Lw3eT",
+    "first_name": "Mateo",
+    "last_name": "Lambert",
+    "job_title": "Frame builder",
+    "employment_status": "active",
+    "hired_on": "2021-05-19",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5262",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Ines",
+    "last_name": "Gallo",
+    "job_title": "Dentist",
+    "employment_status": "active",
+    "hired_on": "2021-06-19",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5127",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Owen",
+    "last_name": "Vance",
+    "job_title": "Server",
+    "employment_status": "active",
+    "hired_on": "2021-07-24",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5196",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "June",
+    "last_name": "Quinlan",
+    "job_title": "Veterinarian",
+    "employment_status": "active",
+    "hired_on": "2021-08-24",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5265",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Arlo",
+    "last_name": "Lambert",
+    "job_title": "Hygienist",
+    "employment_status": "active",
+    "hired_on": "2021-09-24",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5130",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Isla",
+    "last_name": "Barros",
+    "job_title": "Sommelier",
+    "employment_status": "terminated",
+    "hired_on": "2021-10-29",
+    "terminated_on": "2022-12-13",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5199",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Jonah",
+    "last_name": "Vance",
+    "job_title": "Vet tech",
+    "employment_status": "terminated",
+    "hired_on": "2021-11-29",
+    "terminated_on": "2023-09-23",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5268",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Maya",
+    "last_name": "Quinlan",
+    "job_title": "Dental assistant",
+    "employment_status": "active",
+    "hired_on": "2021-12-30",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5133",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Caleb",
+    "last_name": "Haddad",
+    "job_title": "Host",
+    "employment_status": "active",
+    "hired_on": "2022-02-03",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5202",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Esme",
+    "last_name": "Barros",
+    "job_title": "Receptionist",
+    "employment_status": "active",
+    "hired_on": "2022-03-06",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5271",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Sam",
+    "last_name": "Vance",
+    "job_title": "Office manager",
+    "employment_status": "active",
+    "hired_on": "2022-04-06",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5136",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Hazel",
+    "last_name": "Mbeki",
+    "job_title": "Sous chef",
+    "employment_status": "active",
+    "hired_on": "2022-05-11",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5205",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Eli",
+    "last_name": "Haddad",
+    "job_title": "Veterinarian",
+    "employment_status": "active",
+    "hired_on": "2022-06-11",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5274",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Lena",
+    "last_name": "Barros",
+    "job_title": "Dentist",
+    "employment_status": "active",
+    "hired_on": "2022-07-12",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5139",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Liam",
+    "last_name": "Rossi",
+    "job_title": "Dishwasher",
+    "employment_status": "terminated",
+    "hired_on": "2022-08-16",
+    "terminated_on": "2023-11-02",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5208",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Nora",
+    "last_name": "Mbeki",
+    "job_title": "Vet tech",
+    "employment_status": "active",
+    "hired_on": "2022-09-16",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5277",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Omar",
+    "last_name": "Haddad",
+    "job_title": "Hygienist",
+    "employment_status": "active",
+    "hired_on": "2022-10-17",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5142",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Ruth",
+    "last_name": "Whitaker",
+    "job_title": "Bartender",
+    "employment_status": "active",
+    "hired_on": "2022-11-21",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5211",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Rowan",
+    "last_name": "Rossi",
+    "job_title": "Receptionist",
+    "employment_status": "active",
+    "hired_on": "2022-12-22",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5280",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Ava",
+    "last_name": "Mbeki",
+    "job_title": "Dental assistant",
+    "employment_status": "terminated",
+    "hired_on": "2023-01-22",
+    "terminated_on": "2025-09-08",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5145",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Theo",
+    "last_name": "Chen",
+    "job_title": "General manager",
+    "employment_status": "active",
+    "hired_on": "2023-02-26",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5214",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Wren",
+    "last_name": "Whitaker",
+    "job_title": "Veterinarian",
+    "employment_status": "on_leave",
+    "hired_on": "2023-03-29",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5283",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "Mateo",
+    "last_name": "Rossi",
+    "job_title": "Office manager",
+    "employment_status": "active",
+    "hired_on": "2023-04-29",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5148",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Priscilla",
+    "last_name": "Iverson",
+    "job_title": "Line cook",
+    "employment_status": "on_leave",
+    "hired_on": "2023-06-03",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5217",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Owen",
+    "last_name": "Chen",
+    "job_title": "Vet tech",
+    "employment_status": "active",
+    "hired_on": "2023-07-04",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5286",
+    "company_id": "cmp_9Hd1mK",
+    "first_name": "June",
+    "last_name": "Whitaker",
+    "job_title": "Dentist",
+    "employment_status": "active",
+    "hired_on": "2023-08-04",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5151",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Luca",
+    "last_name": "Nakamura",
+    "job_title": "Server",
+    "employment_status": "active",
+    "hired_on": "2023-09-08",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5220",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Isla",
+    "last_name": "Iverson",
+    "job_title": "Receptionist",
+    "employment_status": "terminated",
+    "hired_on": "2023-10-09",
+    "terminated_on": "2025-10-18",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5289",
+    "company_id": "cmp_5Tz6uC",
+    "first_name": "Jonah",
+    "last_name": "Chen",
+    "job_title": "Designer",
+    "employment_status": "terminated",
+    "hired_on": "2023-11-09",
+    "terminated_on": "2026-07-29",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5154",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Grace",
+    "last_name": "Sato",
+    "job_title": "Sommelier",
+    "employment_status": "active",
+    "hired_on": "2023-12-14",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5223",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Caleb",
+    "last_name": "Nakamura",
+    "job_title": "Veterinarian",
+    "employment_status": "active",
+    "hired_on": "2024-01-14",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5292",
+    "company_id": "cmp_5Tz6uC",
+    "first_name": "Esme",
+    "last_name": "Iverson",
+    "job_title": "Press operator",
+    "employment_status": "active",
+    "hired_on": "2024-02-14",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5157",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Felix",
+    "last_name": "Yildiz",
+    "job_title": "Host",
+    "employment_status": "active",
+    "hired_on": "2024-03-20",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5226",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Hazel",
+    "last_name": "Sato",
+    "job_title": "Vet tech",
+    "employment_status": "active",
+    "hired_on": "2024-04-20",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5295",
+    "company_id": "cmp_5Tz6uC",
+    "first_name": "Eli",
+    "last_name": "Nakamura",
+    "job_title": "Designer",
+    "employment_status": "active",
+    "hired_on": "2024-05-21",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5160",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Mia",
+    "last_name": "Doyle",
+    "job_title": "Sous chef",
+    "employment_status": "terminated",
+    "hired_on": "2024-06-25",
+    "terminated_on": "2025-11-27",
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5229",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Liam",
+    "last_name": "Yildiz",
+    "job_title": "Receptionist",
+    "employment_status": "terminated",
+    "hired_on": "2024-07-26",
+    "terminated_on": "2026-09-07",
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5298",
+    "company_id": "cmp_5Tz6uC",
+    "first_name": "Nora",
+    "last_name": "Sato",
+    "job_title": "Press operator",
+    "employment_status": "active",
+    "hired_on": "2024-08-26",
+    "terminated_on": null,
+    "pay_type": "salary"
+   },
+   {
+    "id": "emp_5163",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Kai",
+    "last_name": "Joyce",
+    "job_title": "Dishwasher",
+    "employment_status": "active",
+    "hired_on": "2024-09-30",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5232",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Ruth",
+    "last_name": "Doyle",
+    "job_title": "Veterinarian",
+    "employment_status": "active",
+    "hired_on": "2024-10-31",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5301",
+    "company_id": "cmp_5Tz6uC",
+    "first_name": "Rowan",
+    "last_name": "Yildiz",
+    "job_title": "Designer",
+    "employment_status": "active",
+    "hired_on": "2024-12-01",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5166",
+    "company_id": "cmp_2Rk9xQ",
+    "first_name": "Chloe",
+    "last_name": "Ortiz",
+    "job_title": "Bartender",
+    "employment_status": "active",
+    "hired_on": "2025-01-05",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5235",
+    "company_id": "cmp_4Np8sB",
+    "first_name": "Theo",
+    "last_name": "Joyce",
+    "job_title": "Vet tech",
+    "employment_status": "active",
+    "hired_on": "2025-02-05",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   },
+   {
+    "id": "emp_5304",
+    "company_id": "cmp_5Tz6uC",
+    "first_name": "Wren",
+    "last_name": "Doyle",
+    "job_title": "Press operator",
+    "employment_status": "active",
+    "hired_on": "2025-03-08",
+    "terminated_on": null,
+    "pay_type": "hourly"
+   }
+  ],
+  "pay_runs": [
+   {
+    "id": "pr_2Rk9xQ_08",
+    "company_id": "cmp_2Rk9xQ",
+    "period_start": "2026-08-01",
+    "period_end": "2026-08-15",
+    "pay_date": "2026-08-20",
+    "gross_total": 25558.0
+   },
+   {
+    "id": "pr_2Rk9xQ_09",
+    "company_id": "cmp_2Rk9xQ",
+    "period_start": "2026-09-01",
+    "period_end": "2026-09-15",
+    "pay_date": "2026-09-20",
+    "gross_total": 26471.5
+   },
+   {
+    "id": "pr_2Rk9xQ_10",
+    "company_id": "cmp_2Rk9xQ",
+    "period_start": "2026-10-01",
+    "period_end": "2026-10-15",
+    "pay_date": "2026-10-20",
+    "gross_total": 27385.0
+   },
+   {
+    "id": "pr_2Rk9xQ_11",
+    "company_id": "cmp_2Rk9xQ",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-15",
+    "pay_date": "2026-11-20",
+    "gross_total": 28298.5
+   },
+   {
+    "id": "pr_7Lw3eT_08",
+    "company_id": "cmp_7Lw3eT",
+    "period_start": "2026-08-01",
+    "period_end": "2026-08-15",
+    "pay_date": "2026-08-20",
+    "gross_total": 25769.0
+   },
+   {
+    "id": "pr_7Lw3eT_09",
+    "company_id": "cmp_7Lw3eT",
+    "period_start": "2026-09-01",
+    "period_end": "2026-09-15",
+    "pay_date": "2026-09-20",
+    "gross_total": 26682.5
+   },
+   {
+    "id": "pr_7Lw3eT_10",
+    "company_id": "cmp_7Lw3eT",
+    "period_start": "2026-10-01",
+    "period_end": "2026-10-15",
+    "pay_date": "2026-10-20",
+    "gross_total": 27596.0
+   },
+   {
+    "id": "pr_7Lw3eT_11",
+    "company_id": "cmp_7Lw3eT",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-15",
+    "pay_date": "2026-11-20",
+    "gross_total": 28509.5
+   },
+   {
+    "id": "pr_4Np8sB_08",
+    "company_id": "cmp_4Np8sB",
+    "period_start": "2026-08-01",
+    "period_end": "2026-08-15",
+    "pay_date": "2026-08-20",
+    "gross_total": 25980.0
+   },
+   {
+    "id": "pr_4Np8sB_09",
+    "company_id": "cmp_4Np8sB",
+    "period_start": "2026-09-01",
+    "period_end": "2026-09-15",
+    "pay_date": "2026-09-20",
+    "gross_total": 26893.5
+   },
+   {
+    "id": "pr_4Np8sB_10",
+    "company_id": "cmp_4Np8sB",
+    "period_start": "2026-10-01",
+    "period_end": "2026-10-15",
+    "pay_date": "2026-10-20",
+    "gross_total": 27807.0
+   },
+   {
+    "id": "pr_4Np8sB_11",
+    "company_id": "cmp_4Np8sB",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-15",
+    "pay_date": "2026-11-20",
+    "gross_total": 28720.5
+   },
+   {
+    "id": "pr_9Hd1mK_08",
+    "company_id": "cmp_9Hd1mK",
+    "period_start": "2026-08-01",
+    "period_end": "2026-08-15",
+    "pay_date": "2026-08-20",
+    "gross_total": 26191.0
+   },
+   {
+    "id": "pr_9Hd1mK_09",
+    "company_id": "cmp_9Hd1mK",
+    "period_start": "2026-09-01",
+    "period_end": "2026-09-15",
+    "pay_date": "2026-09-20",
+    "gross_total": 27104.5
+   },
+   {
+    "id": "pr_9Hd1mK_10",
+    "company_id": "cmp_9Hd1mK",
+    "period_start": "2026-10-01",
+    "period_end": "2026-10-15",
+    "pay_date": "2026-10-20",
+    "gross_total": 28018.0
+   },
+   {
+    "id": "pr_9Hd1mK_11",
+    "company_id": "cmp_9Hd1mK",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-15",
+    "pay_date": "2026-11-20",
+    "gross_total": 28931.5
+   },
+   {
+    "id": "pr_5Tz6uC_08",
+    "company_id": "cmp_5Tz6uC",
+    "period_start": "2026-08-01",
+    "period_end": "2026-08-15",
+    "pay_date": "2026-08-20",
+    "gross_total": 26402.0
+   },
+   {
+    "id": "pr_5Tz6uC_09",
+    "company_id": "cmp_5Tz6uC",
+    "period_start": "2026-09-01",
+    "period_end": "2026-09-15",
+    "pay_date": "2026-09-20",
+    "gross_total": 27315.5
+   },
+   {
+    "id": "pr_5Tz6uC_10",
+    "company_id": "cmp_5Tz6uC",
+    "period_start": "2026-10-01",
+    "period_end": "2026-10-15",
+    "pay_date": "2026-10-20",
+    "gross_total": 28229.0
+   },
+   {
+    "id": "pr_5Tz6uC_11",
+    "company_id": "cmp_5Tz6uC",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-15",
+    "pay_date": "2026-11-20",
+    "gross_total": 29142.5
+   }
+  ]
+ }
+}

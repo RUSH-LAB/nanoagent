@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm on the housing desk and we publish our data alongside the stories, so I can only use sources we're allowed to republish: CC0, CC BY, CC BY-SA or ODbL, nothing non-commercial or proprietary. We also don't have SQL credentials or a hub login, so it has to be a file download or a REST API. Can you go through the registry export and catalog every housing and finance source that works for us?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "registry_export.json": "use-cases/files/009/registry_export.json"
+  }
+}

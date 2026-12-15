@@ -1,0 +1,444 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Tidewater Freight Shipper API",
+    "version": "3.2.0",
+    "description": "Track ocean and air shipments booked with Tidewater Freight, list the carriers and ports we work with, and book new shipments.",
+    "contact": {
+      "name": "Tidewater integrations team",
+      "email": "integrations@tidewaterfreight.example"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api-v2.tidewaterfreight.example",
+      "description": "v2 gateway. Deprecated: sunset on 2026-09-30, it now returns 301 to the v3 host for some routes and 410 for the rest.",
+      "x-deprecated": true
+    },
+    {
+      "url": "https://api.tidewaterfreight.example",
+      "description": "Production (North America)"
+    },
+    {
+      "url": "https://eu.api.tidewaterfreight.example",
+      "description": "Production (EU data residency)"
+    }
+  ],
+  "security": [
+    {
+      "TidewaterKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Shipments"
+    },
+    {
+      "name": "Reference data"
+    },
+    {
+      "name": "Bookings"
+    }
+  ],
+  "paths": {
+    "/v3/shipments": {
+      "get": {
+        "tags": [
+          "Shipments"
+        ],
+        "operationId": "listShipments",
+        "summary": "List your shipments, most recently departed last",
+        "description": "Returns the shipments booked on your account. Page through them with offset and limit.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BOOKED",
+                "IN_TRANSIT",
+                "DELIVERED",
+                "EXCEPTION"
+              ]
+            },
+            "description": "Only shipments in this status"
+          },
+          {
+            "name": "origin_port",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only shipments leaving this port, as a UN/LOCODE such as CNSHA"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ocean",
+                "air"
+              ]
+            },
+            "description": "Only ocean or air shipments"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "How many shipments to skip"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10
+            },
+            "description": "Shipments per response"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Deprecated. The opaque token of the older token paging; use offset instead."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of shipments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "shipments": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Shipment"
+                      }
+                    },
+                    "offset": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/carriers": {
+      "get": {
+        "tags": [
+          "Reference data"
+        ],
+        "operationId": "listCarriers",
+        "summary": "List the carriers Tidewater books with",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Every carrier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "carriers": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Carrier"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/ports": {
+      "get": {
+        "tags": [
+          "Reference data"
+        ],
+        "operationId": "listPorts",
+        "summary": "List the ports Tidewater serves",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only ports in this ISO country code"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Every port",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ports": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Port"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/bookings": {
+      "post": {
+        "tags": [
+          "Bookings"
+        ],
+        "operationId": "createBooking",
+        "summary": "Book a new shipment",
+        "security": [
+          {
+            "TidewaterOAuth": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The booking",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "booking": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "TidewaterKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-TW-Api-Key",
+        "description": "Your account's API key, from Settings > Developers, sent as X-TW-Api-Key: twf_live_8c1d93ab47e2f05d6b1c. Hosts keep it in the credential named TIDEWATER_API_KEY.",
+        "x-credential-ref": "TIDEWATER_API_KEY"
+      },
+      "TidewaterOAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "An OAuth access token with the bookings:write scope. Hosts keep it in the credential named TIDEWATER_BOOKINGS_TOKEN.",
+        "x-credential-ref": "TIDEWATER_BOOKINGS_TOKEN"
+      }
+    },
+    "schemas": {
+      "Shipment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "BOOKED",
+              "IN_TRANSIT",
+              "DELIVERED",
+              "EXCEPTION"
+            ]
+          },
+          "mode": {
+            "type": "string"
+          },
+          "carrier": {
+            "type": "string"
+          },
+          "origin_port": {
+            "type": "string"
+          },
+          "destination_port": {
+            "type": "string"
+          },
+          "departed_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "eta": {
+            "type": "string",
+            "format": "date"
+          },
+          "containers": {
+            "type": "integer"
+          },
+          "gross_weight_kg": {
+            "type": "number"
+          }
+        }
+      },
+      "Carrier": {
+        "type": "object",
+        "properties": {
+          "scac": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "modes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Port": {
+        "type": "object",
+        "properties": {
+          "locode": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        }
+      },
+      "BookingRequest": {
+        "type": "object",
+        "properties": {
+          "origin_port": {
+            "type": "string"
+          },
+          "destination_port": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "ready_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "reference": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

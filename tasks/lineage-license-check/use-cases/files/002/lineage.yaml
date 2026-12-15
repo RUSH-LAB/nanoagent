@@ -1,0 +1,60 @@
+# Climate & Health Unit: dataset lineage
+# One entry per dataset we build. Inputs are either our own datasets
+# (dataset:) or registered external sources (source: <catalogue id>).
+# Last tidied by RA, Nov 2026.
+datasets:
+  - name: heat_vulnerability_index
+    title: Heat Vulnerability Index, Greater Manchester LSOAs
+    owner: climate-health-unit
+    description: Composite HVI (exposure x sensitivity / adaptive capacity), 2021 LSOAs, deciles.
+    inputs:
+      - dataset: exposure_layer
+      - dataset: sensitivity_layer
+      - dataset: adaptive_capacity_layer
+
+  - name: exposure_layer
+    title: Heat exposure layer
+    owner: climate-health-unit
+    inputs:
+      - dataset: land_surface_temp_lsoa
+      - dataset: building_density_lsoa
+
+  - name: land_surface_temp_lsoa
+    title: Summer land surface temperature by LSOA
+    owner: climate-health-unit
+    description: Mean daytime LST from cloud-free Landsat 8/9 scenes, Jun-Aug 2022-2024.
+    inputs:
+      - source: usgs-landsat-c2-l2-st
+      - source: ons-lsoa-2021-bgc
+
+  - name: building_density_lsoa
+    title: Building footprint density by LSOA
+    owner: climate-health-unit
+    inputs:
+      - source: osm-gm-buildings-2025
+      - source: ons-lsoa-2021-bgc
+
+  - name: sensitivity_layer
+    title: Heat sensitivity layer
+    owner: climate-health-unit
+    description: Share of residents 75+, living alone 65+, and heat-related admissions rate.
+    inputs:
+      - source: ons-census21-ts007a
+      - source: ons-census21-ts011
+      - source: gm-icb-heat-admissions
+
+  - name: adaptive_capacity_layer
+    title: Adaptive capacity layer
+    owner: climate-health-unit
+    inputs:
+      - source: ons-census21-ts054
+      - source: os-open-greenspace
+      - source: ons-lsoa-2021-bgc
+
+  - name: air_quality_exposure
+    title: NO2 and PM2.5 exposure by LSOA
+    owner: climate-health-unit
+    inputs:
+      - source: defra-pcm-2023
+      - source: cams-europe-reanalysis
+      - source: ons-lsoa-2021-bgc

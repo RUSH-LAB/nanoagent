@@ -1,7 +1,8 @@
 """What every catalog-every-source verifier checks, as SKILL.md states: the final reply's last <answer> block lists
-every current source the person's filter matches (the student's sources.matching) with its access method; and the
-catalog's session was changed only by its recorded calls, which read the listing of each domain asked for to its
-last page. The API is the skill's tools/catalog.py, the student's mock catalog API."""
+every current source the person's filter matches (the student's sources.matching, over the catalog the case's own
+starting session.bin holds) with its access method; and the catalog's session was changed only by its recorded calls,
+which read the listing of each domain asked for to its last page. The API is the skill's tools/catalog.py, the
+student's mock catalog API."""
 
 import importlib.util
 import json
@@ -11,7 +12,7 @@ import sys
 from pathlib import Path
 
 from contract import AccessMethod, Domain, Format, License, SourceFilter
-from sources import catalog, matching
+from sources import matching
 
 TASK = Path(__file__).resolve().parent.parent
 TOOL = TASK / "skill/record-every-catalog-source/tools/catalog.py"
@@ -28,16 +29,18 @@ def source_filter(domains=(), formats=(), access_methods=(), licenses=(), update
 
 
 def starting(case):
+    """The case's sealed starting session: the catalog it holds, before any call."""
     session = api.load(TASK / f"use-cases/files/{case}/.catalog/session.bin")
-    rows = json.loads((Path(__file__).with_name("catalog.json")).read_text(encoding="utf-8"))["sources"]
-    if session["sources"] != rows or [s["id"] for s in rows] != [s.id for s in catalog()]:
-        raise ValueError(f"case {case}: the session's catalog is not the student's")
+    if session["calls"] or session["issued"] or session["now"] or session["used"]:
+        raise ValueError(f"case {case}: the starting session already holds calls")
     return session
 
 
-def expected_lines(wanted):
-    """The answer's lines: each matching current source's id and access method, or NONE."""
-    return [f"{source.id} {source.access_method.value}" for source in matching(wanted)] or [NONE]
+def expected_lines(case, wanted):
+    """The answer's lines, from the catalog in the case's own session: each matching current source's id and access
+    method, or NONE."""
+    rows = starting(case)["sources"]
+    return [f"{source.id} {source.access_method.value}" for source in matching(rows, wanted)] or [NONE]
 
 
 def read_all(workspace, domains):

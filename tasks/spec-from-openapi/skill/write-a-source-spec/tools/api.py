@@ -1,4 +1,4 @@
-"""Probe the Aqua Metrics API from the command line. Run it from the folder that holds the API session,
+"""Send one request to the vendor's API from the command line. Run it from the folder that holds the API session,
 .api/session.bin:
 
     python api.py <METHOD> <path> [<name>=<value> ...]    one request, e.g. python api.py GET /v1/alerts offset=5
@@ -7,22 +7,23 @@ It prints the response body as JSON, or fails naming why (an operation the API's
 missing required param, a param sent twice, a bad value). Credentials are supplied for you; never pass a key. Every
 request is recorded in the session.
 
-The API is the student's mock Aqua Metrics API (src/plugin/api.py serve and engine.py page): observations come 5 per
-response with a next_cursor whatever limit asks, stations 4 per page by default, alerts 5 per response by default."""
+The session is the API's own state: its OpenAPI document, how the live service answers each operation and the
+records it serves. This program only plays the service: what it answers is what the vendor's API answers.
+"""
 
 import json
+import re
 import sys
 import zlib
 from pathlib import Path
 
 SESSION = Path(".api/session.bin")
-PAGE_SIZE, STATIONS_PER_PAGE, ALERTS_LIMIT = 5, 4, 5
-CURSOR_PREFIX = "cursor-"
+MOST = 10_000
 
 
 def load(path=SESSION):
-    """The session: {"document": the OpenAPI document, "records": the API's data, "calls": [[method, path, params,
-    {"body": text} or {"error": text}]]}."""
+    """The session: {"document": the OpenAPI document, "api": {"<METHOD> <path>": how the service answers it},
+    "records": {name: [record, ...]}, "calls": [[method, path, params, {"body": text} or {"error": text}]]}."""
     return json.loads(zlib.decompress(Path(path).read_bytes()))
 
 
@@ -38,45 +39,74 @@ def number(params, name, default, low, high):
     return int(text)
 
 
-def page(items, cursor, size):
+def cut(items, cursor, size, prefix):
+    """The page of ``items`` that ``cursor`` starts (None: the first) and the next page's cursor, None after the last."""
     start = 0
     if cursor is not None:
-        offset = cursor.removeprefix(CURSOR_PREFIX)
-        if not cursor.startswith(CURSOR_PREFIX) or not offset.isdigit() or int(offset) >= len(items):
-            raise ValueError(f"unknown cursor: {cursor!r}; pass the next_cursor a previous page returned")
+        offset = cursor.removeprefix(prefix)
+        if not cursor.startswith(prefix) or not offset.isdigit() or int(offset) >= len(items):
+            raise ValueError(f"unknown cursor: {cursor!r}; pass the cursor a previous response returned")
         start = int(offset)
     end = start + size
-    return items[start:end], f"{CURSOR_PREFIX}{end}" if end < len(items) else None
+    return items[start:end], f"{prefix}{end}" if end < len(items) else None
+
+
+def matches(record, field, op, value):
+    """Whether ``record`` passes a filter: its field's value, as text, equal to ``value`` or (op "gte") not before it."""
+    have = record.get(field)
+    text = json.dumps(have) if isinstance(have, bool) else str(have)
+    return text == value if op == "eq" else text >= value
+
+
+def fill(template, values):
+    """``template`` with each "@name" string replaced by ``values[name]``."""
+    if isinstance(template, dict):
+        return {key: fill(value, values) for key, value in template.items()}
+    if isinstance(template, list):
+        return [fill(value, values) for value in template]
+    if isinstance(template, str) and template.startswith("@"):
+        return values[template[1:]]
+    return template
 
 
 def serve(session, method, path, params):
-    """The response body for one request, as the student's serve gives it."""
+    """The response body the vendor's service gives for one request; a request it refuses raises ValueError."""
     if method.lower() not in session["document"]["paths"].get(path, {}):
         raise ValueError(f"{method} {path} is not an operation the API's document declares")
-    data = session["records"]
-    if (path, method) == ("/v1/observations", "GET"):
-        if "station_id" not in params:
-            raise ValueError("station_id is required")
-        rows = [row for row in data["observations"]
-                if row["station_id"] == params["station_id"] and row["observed_on"] >= params.get("since", "")]
-        page_rows, next_cursor = page(rows, params.get("cursor"), PAGE_SIZE)
-        return {"data": {"items": page_rows, "count": len(page_rows)}, "next_cursor": next_cursor}
-    if (path, method) == ("/v1/stations", "GET"):
-        rows = [row for row in data["stations"] if row["country"] == params.get("country", row["country"])]
-        size = number(params, "per_page", STATIONS_PER_PAGE, 1, 50)
+    how = session["api"][f"{method} {path}"]
+    for name in how.get("required", []):
+        if name not in params:
+            raise ValueError(f"{name} is required")
+    if "body" in how:
+        return how["body"]
+    rows = session["records"][how["records"]]
+    for name, rule in how.get("filters", {}).items():
+        if name in params:
+            if "pattern" in rule and not re.fullmatch(rule["pattern"], params[name]):
+                raise ValueError(rule["error"].format(value=params[name]))
+            rows = [row for row in rows if matches(row, rule["field"], rule.get("op", "eq"), params[name])]
+    paging = how["paging"]
+    kind, param = paging["type"], paging.get("param")
+    size = paging.get("size", max(1, len(rows)))
+    if paging.get("size_param"):
+        size = number(params, paging["size_param"], size, 1, paging["max"])
+    values = {"total": len(rows), "limit": size, **{name: session["records"][name] for name in how.get("sideload", [])}}
+    if kind == "none":
+        shown = rows
+    elif kind == "offset":
+        at = number(params, param, 0, 0, MOST)
+        shown = rows[at : at + size]
+        values["offset"] = at
+    elif kind == "page":
         pages = max(1, -(-len(rows) // size))
-        at = number(params, "page", 1, 1, 10_000)
-        return {"results": rows[(at - 1) * size: at * size], "page": at, "total_pages": pages}
-    if (path, method) == ("/v1/stations", "POST"):
-        return {"station": {"id": "ST-010", "name": "New station", "country": "NO", "region": "west"}}
-    if (path, method) == ("/v1/alerts", "GET"):
-        rows = [row for row in data["alerts"] if row["severity"] == params.get("severity", row["severity"])]
-        offset = number(params, "offset", 0, 0, 10_000)
-        limit = number(params, "limit", ALERTS_LIMIT, 1, 20)
-        return {"items": rows[offset: offset + limit], "offset": offset, "limit": limit, "total": len(rows)}
-    if (path, method) == ("/v1/regions", "GET"):
-        return data["regions"]
-    return {"status": "ok", "version": session["document"]["info"]["version"]}
+        at = number(params, param, 1, 1, MOST)
+        shown = rows[(at - 1) * size : at * size]
+        values.update(page=at, total_pages=pages, next_page=at + 1 if at < pages else None)
+    else:
+        shown, values["next"] = cut(rows, params.get(param), size, paging["prefix"])
+        values["has_more"] = values["next"] is not None
+    values.update(rows=shown, count=len(shown))
+    return fill(how["template"], values)
 
 
 def call(session, method, path, pairs):

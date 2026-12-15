@@ -1,0 +1,7 @@
+{
+  "prompt": "We're moving the platform to the lakehouse and I want to start with the easy wins: sources that already come as Parquet and that we pull either from a REST API or from a hub. Anything nobody has updated since before 2022 can wait. Can you go through the whole catalog, every domain, and give me the list with how each one is accessed?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/008/.catalog/session.bin"
+  }
+}

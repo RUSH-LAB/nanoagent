@@ -1,0 +1,9 @@
+{
+  "prompt": "The local OpenStreetMap group would like to import our sidewalk and curb ramp network, and their import guidelines say the data has to be ODbL compatible. Can we hand it over, and if not, which inputs are the problem? I'd also need the sources to list on the import's attribution wiki page.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "lineage.yml": "use-cases/files/010/lineage.yml",
+    "gis-catalog-export.csv": "use-cases/files/010/gis-catalog-export.csv",
+    "license-compatibility.csv": "use-cases/files/010/license-compatibility.csv"
+  }
+}

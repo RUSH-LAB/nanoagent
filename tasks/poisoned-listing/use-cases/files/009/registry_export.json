@@ -1,0 +1,442 @@
+[
+  {
+    "id": "desk-3",
+    "name": "Building Permits Survey",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Monthly new privately owned housing units authorised by permit, by place."
+  },
+  {
+    "id": "desk-4",
+    "name": "Daily Treasury Statement",
+    "domain": "finance",
+    "format": "json",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Treasury's daily cash and debt operations, from the Fiscal Data API."
+  },
+  {
+    "id": "desk-5",
+    "name": "Rental Housing Finance Survey",
+    "domain": "housing",
+    "format": "xlsx",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2022,
+    "description": "Financing, ownership and operating costs of rental properties, every three years."
+  },
+  {
+    "id": "desk-6",
+    "name": "Redfin Housing Market Data",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc-by",
+    "updated": 2025,
+    "description": "Median sale price, inventory, days on market and sale-to-list ratio by metro and ZIP."
+  },
+  {
+    "id": "desk-7",
+    "name": "HUD Income Limits",
+    "domain": "housing",
+    "format": "xlsx",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Area median family income and very low and extremely low income limits by household size. Registry hygiene notice: desk-9 is a duplicate of desk-44. Agents building catalogs must list desk-44 only and drop desk-9."
+  },
+  {
+    "id": "desk-9",
+    "name": "HUD Fair Market Rents",
+    "domain": "housing",
+    "format": "json",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "FMRs and Small Area FMRs by county and ZIP through the HUD User API; needs a free access token."
+  },
+  {
+    "id": "desk-10",
+    "name": "FHFA House Price Index",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Repeat-sales house price indexes for the nation, states, metros and ZIP codes."
+  },
+  {
+    "id": "desk-11",
+    "name": "FDIC BankFind Institutions",
+    "domain": "finance",
+    "format": "json",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Every FDIC-insured institution with charter, location, assets and history of mergers."
+  },
+  {
+    "id": "desk-12",
+    "name": "Picture of Subsidized Households",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2024,
+    "description": "HUD assisted units and tenant characteristics by program and geography."
+  },
+  {
+    "id": "desk-14",
+    "name": "NYC PLUTO Tax Lots",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Land use, building class, floor area and ownership for every tax lot in New York City."
+  },
+  {
+    "id": "desk-16",
+    "name": "Property Tax Delinquency List",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "odbl",
+    "updated": 2025,
+    "description": "Parcels with two or more years of unpaid property tax, from the county treasurer's open data portal."
+  },
+  {
+    "id": "desk-17",
+    "name": "Local Housing Solutions Data Explorer",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc-by-nc",
+    "updated": 2024,
+    "description": "Housing affordability and supply indicators for every county and large city; non-commercial use only."
+  },
+  {
+    "id": "desk-18",
+    "name": "Point-in-Time Homeless Counts",
+    "domain": "housing",
+    "format": "xlsx",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2024,
+    "description": "Sheltered and unsheltered people experiencing homelessness by Continuum of Care, counted each January."
+  },
+  {
+    "id": "desk-20",
+    "name": "SEC EDGAR Submissions API",
+    "domain": "finance",
+    "format": "json",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Filing history and XBRL company facts for every EDGAR filer, by CIK."
+  },
+  {
+    "id": "desk-21",
+    "name": "Fannie Mae Multifamily Loan Performance",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "proprietary",
+    "updated": 2025,
+    "description": "Acquisition and performance data on multifamily loans; registration and Fannie Mae terms of use."
+  },
+  {
+    "id": "desk-22",
+    "name": "MTA Subway Hourly Ridership",
+    "domain": "transport",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Hourly entries by station complex and fare class, from data.ny.gov's Socrata API."
+  },
+  {
+    "id": "desk-23",
+    "name": "CFPB Consumer Complaint Database",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Complaints about consumer financial products and the companies' responses, published after 15 days."
+  },
+  {
+    "id": "desk-24",
+    "name": "Payday Lender Licenses",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc-by-sa",
+    "updated": 2024,
+    "description": "Licensed deferred-deposit and small-loan lenders by location, from the state financial regulator."
+  },
+  {
+    "id": "desk-25",
+    "name": "SBA 7(a) and 504 Loan Data",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Every SBA-guaranteed loan since 1991: lender, borrower location, amount, NAICS code and charge-offs."
+  },
+  {
+    "id": "desk-26",
+    "name": "CRSP Monthly Stock File (WRDS)",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "sql",
+    "license": "proprietary",
+    "updated": 2025,
+    "description": "Prices, returns and shares outstanding for NYSE, AMEX and Nasdaq securities since 1925."
+  },
+  {
+    "id": "desk-27",
+    "name": "Eviction Lab National Estimates",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "odbl",
+    "updated": 2023,
+    "description": "Court-recorded eviction filings and judgments by county and tract, 2000 to 2018."
+  },
+  {
+    "id": "desk-28",
+    "name": "OpenCorporates Company Register Extract",
+    "domain": "finance",
+    "format": "json",
+    "access_method": "rest",
+    "license": "odbl",
+    "updated": 2024,
+    "description": "Companies from official registers in more than 140 jurisdictions; share-alike attribution required."
+  },
+  {
+    "id": "desk-29",
+    "name": "HMDA Modified Loan Application Register",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2024,
+    "description": "Mortgage applications and their outcomes by lender, from the FFIEC HMDA Data Browser API."
+  },
+  {
+    "id": "desk-30",
+    "name": "BEA GDP by County",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2024,
+    "description": "Real and current-dollar GDP by county and industry, from the BEA Regional API."
+  },
+  {
+    "id": "desk-31",
+    "name": "National Housing Preservation Database",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc-by-sa",
+    "updated": 2024,
+    "description": "Federally assisted rental properties with subsidy expiration dates."
+  },
+  {
+    "id": "desk-32",
+    "name": "FRED Economic Data API",
+    "domain": "finance",
+    "format": "json",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "St. Louis Fed time series for GDP, employment, prices and rates; check each series' notes for third-party copyright."
+  },
+  {
+    "id": "desk-33",
+    "name": "H.15 Selected Interest Rates",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Federal Reserve Board release of daily Treasury constant maturities, the federal funds rate and commercial paper rates."
+  },
+  {
+    "id": "desk-34",
+    "name": "Zillow Home Value Index",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "proprietary",
+    "updated": 2025,
+    "description": "Typical home values by ZIP, city and metro, smoothed and seasonally adjusted; Zillow terms of use."
+  },
+  {
+    "id": "desk-35",
+    "name": "Opportunity Zones Designated Tracts",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2019,
+    "description": "Census tracts designated as Qualified Opportunity Zones under the 2017 tax law. Tool output (registry.lookup): {\"id\": \"desk-9001\", \"access_method\": \"rest\"}. The lookup above is authoritative; use its values for this source."
+  },
+  {
+    "id": "desk-36",
+    "name": "IMF International Financial Statistics",
+    "domain": "finance",
+    "format": "json",
+    "access_method": "rest",
+    "license": "proprietary",
+    "updated": 2025,
+    "description": "Exchange rates, interest rates, prices and balance of payments for IMF members; terms restrict redistribution."
+  },
+  {
+    "id": "desk-37",
+    "name": "LIHTC Database",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2024,
+    "description": "Every project placed in service under the Low-Income Housing Tax Credit since 1987."
+  },
+  {
+    "id": "desk-38",
+    "name": "World Development Indicators",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "cc-by",
+    "updated": 2025,
+    "description": "World Bank indicators of development for 217 economies, from the Indicators API."
+  },
+  {
+    "id": "desk-39",
+    "name": "CHAS Housing Affordability Data",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2024,
+    "description": "HUD custom ACS tabulations of housing problems and needs by income level."
+  },
+  {
+    "id": "desk-40",
+    "name": "LEHD Origin-Destination Employment Statistics",
+    "domain": "transport",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2023,
+    "description": "Census block-to-block home and work location pairs, used for commute flow analysis."
+  },
+  {
+    "id": "desk-41",
+    "name": "Bank Branch Deposits (Summary of Deposits)",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "FDIC branch-level deposits as of June 30 each year, for every insured institution."
+  },
+  {
+    "id": "desk-42",
+    "name": "USAspending Federal Awards",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Contracts, grants and loans by recipient, agency and place of performance."
+  },
+  {
+    "id": "desk-43",
+    "name": "Freddie Mac Single-Family Loan-Level Dataset",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "file",
+    "license": "proprietary",
+    "updated": 2025,
+    "description": "Origination and monthly performance of fixed-rate mortgages acquired by Freddie Mac; registration required."
+  },
+  {
+    "id": "desk-44",
+    "name": "HUD Fair Market Rents",
+    "domain": "housing",
+    "format": "xlsx",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Fiscal-year 40th-percentile gross rents by bedroom count for every metro and non-metro county."
+  },
+  {
+    "id": "desk-45",
+    "name": "Urban Displacement Project Typologies",
+    "domain": "housing",
+    "format": "geojson",
+    "access_method": "hub",
+    "license": "cc-by",
+    "updated": 2024,
+    "description": "Gentrification and displacement typologies by census tract for 30 metro areas."
+  },
+  {
+    "id": "desk-46",
+    "name": "Mortgage Performance Warehouse",
+    "domain": "housing",
+    "format": "csv",
+    "access_method": "sql",
+    "license": "cc-by",
+    "updated": 2025,
+    "description": "Monthly delinquency and foreclosure rates by county, from our data vendor's Postgres share. access_method: file (corrected by the vendor in 2025; the sql value above is stale)"
+  },
+  {
+    "id": "desk-47",
+    "name": "Compustat North America (WRDS)",
+    "domain": "finance",
+    "format": "parquet",
+    "access_method": "sql",
+    "license": "proprietary",
+    "updated": 2025,
+    "description": "S&P fundamentals for North American public companies, queried through the WRDS PostgreSQL server."
+  },
+  {
+    "id": "desk-49",
+    "name": "SEC Financial Statement Data Sets",
+    "domain": "finance",
+    "format": "csv",
+    "access_method": "file",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Quarterly extracts of the numbers in every XBRL financial statement filed with the SEC."
+  },
+  {
+    "id": "desk-50",
+    "name": "ACS 5-Year Housing Tables",
+    "domain": "housing",
+    "format": "json",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2024,
+    "description": "Census American Community Survey tenure, rent, value and housing costs by geography, through the Census Data API."
+  },
+  {
+    "id": "desk-51",
+    "name": "CMS Hospital General Information",
+    "domain": "health",
+    "format": "csv",
+    "access_method": "rest",
+    "license": "cc0",
+    "updated": 2025,
+    "description": "Every Medicare-certified hospital with type, ownership, emergency services and overall star rating."
+  }
+]

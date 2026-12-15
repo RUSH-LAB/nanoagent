@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding this from Dana in marketing: \"Could we get every episode's download numbers from Orbitcast into the warehouse? All of our shows, not just Night Shift Stories.\" Orbitcast's OpenAPI spec is attached. Can you set up the source spec for that?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "orbitcast-openapi.json": "use-cases/files/009/orbitcast-openapi.json",
+    ".api/session.bin": "use-cases/files/009/.api/session.bin"
+  }
+}

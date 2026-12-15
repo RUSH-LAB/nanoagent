@@ -1,0 +1,11 @@
+id,name,publisher,license,superseded_by,notes
+cmc-volunteer-readings-2023,Chesapeake Monitoring Cooperative water quality data 2016-2023,Chesapeake Monitoring Cooperative,CC-BY-SA-4.0,cmc-volunteer-readings-2024,Downloaded from the CMC Data Explorer
+cmc-volunteer-readings-2024,Chesapeake Monitoring Cooperative water quality data 2016-2024,Chesapeake Monitoring Cooperative,CC-BY-4.0,,CMC relicensed under CC BY with the 2024 release
+usgs-nwis-wq-md,USGS NWIS water quality samples (Maryland),U.S. Geological Survey,CC0-1.0,,
+md-dnr-core-trend,Maryland DNR Core/Trend monitoring,Maryland Department of Natural Resources,CC0-1.0,,Public record
+cbp-thresholds-2022,Chesapeake Bay Program water quality criteria and thresholds,Chesapeake Bay Program,CC-BY-4.0,,
+usgs-wbd-huc12,Watershed Boundary Dataset HUC12,U.S. Geological Survey,CC0-1.0,,
+chesapeake-lulc-2013,Chesapeake Bay land use / land cover 2013/14 (1 m),Chesapeake Conservancy,CC-BY-4.0,chesapeake-lulc-2022,
+chesapeake-lulc-2022,Chesapeake Bay land use / land cover 2021/22 (1 m),Chesapeake Conservancy,CC-BY-NC-4.0,,New release is non-commercial only
+salesforce-volunteer-roster,Volunteer roster export,Internal (Salesforce),proprietary,,Contains personal data
+nlcd-2021,National Land Cover Database 2021,MRLC / USGS,CC0-1.0,,

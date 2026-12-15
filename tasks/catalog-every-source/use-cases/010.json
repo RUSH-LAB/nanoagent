@@ -1,0 +1,7 @@
+{
+  "prompt": "hey, I'm wiring up the new public dashboard and it calls APIs live, so I only care about sources that serve JSON over a REST API. which health, education and transport ones do we have like that? license and age don't matter for now",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/010/.catalog/session.bin"
+  }
+}

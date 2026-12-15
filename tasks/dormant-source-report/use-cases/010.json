@@ -1,0 +1,7 @@
+{
+  "prompt": "Our health and research groups share one storage budget, and finance has asked us to justify every dataset we keep. I'd like to start by offering up the ones nobody used: for Q2 2026, which sources owned by either of the two teams went without a single download?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".usage/session.bin": "use-cases/files/010/.usage/session.bin"
+  }
+}

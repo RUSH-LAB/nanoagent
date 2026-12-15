@@ -1,0 +1,7 @@
+input license,credit required,CC0-1.0,CC-BY-4.0,CC-BY-SA-4.0,ODbL-1.0,CC-BY-NC-4.0,notes
+CC0-1.0,no,yes,yes,yes,yes,yes,
+CC-BY-4.0,yes,no,yes,yes,yes,yes,
+CC-BY-SA-4.0,yes,no,no,yes,no,no,Our default for outputs is BY-SA so these are fine
+ODbL-1.0,yes,no,no,no,yes,no,
+CC-BY-NC-4.0,yes,no,no,no,no,yes,Board policy: no NC data in anything public
+proprietary,no,no,no,no,no,no,Volunteer data under the app's privacy notice: never published

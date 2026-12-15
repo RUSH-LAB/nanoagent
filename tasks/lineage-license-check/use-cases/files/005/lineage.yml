@@ -1,0 +1,53 @@
+# Lineage manifest: GIS & Analytics, East Africa programme
+# Sources use the ids in the data catalogue export.
+datasets:
+  - name: facility_travel_time_ken
+    title: Travel Time to Nearest Health Facility, Kenya
+    owner: gis-analytics
+    description: >
+      Walking and motorised travel time (minutes) from every 100 m cell to the
+      nearest public health facility, with population counts per band.
+    inputs:
+      - dataset: friction_surface
+      - dataset: facility_points
+      - dataset: population_bands
+
+  - name: friction_surface
+    title: Friction surface (walking and motorised)
+    owner: gis-analytics
+    inputs:
+      - dataset: road_graph
+      - source: esa-worldcover-2021
+      - source: srtm-gl1
+
+  - name: road_graph
+    title: Routable road graph
+    owner: gis-analytics
+    description: OSM highways merged with KeRRA rural roads where OSM has gaps.
+    inputs:
+      - source: osm-kenya-2025-06
+      - source: kerra-rural-roads
+
+  - name: facility_points
+    title: Public health facilities, cleaned
+    owner: gis-analytics
+    description: MoH master facility list joined to healthsites.io points, snapped to the road graph.
+    inputs:
+      - source: kmhfl-facilities-2025
+      - source: healthsites-ken
+      - dataset: road_graph
+
+  - name: population_bands
+    title: Population by travel time band
+    owner: gis-analytics
+    inputs:
+      - source: worldpop-ken-2020-constrained
+      - source: geoboundaries-ken-adm2
+
+  - name: chw_coverage
+    title: Community health worker coverage
+    owner: gis-analytics
+    description: CHW household visits per sub-county (partner data, internal).
+    inputs:
+      - source: echis-visits-2024
+      - source: geoboundaries-ken-adm2

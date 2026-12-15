@@ -1,0 +1,9 @@
+{
+  "prompt": "The board wants the data behind this year's stream health report card released under CC BY on the same day as the report. Can we do that, and whom do we need to credit? Our lineage, the data catalog and the compatibility table are in here.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "lineage.yml": "use-cases/files/003/lineage.yml",
+    "data-catalog.csv": "use-cases/files/003/data-catalog.csv",
+    "license-compatibility.csv": "use-cases/files/003/license-compatibility.csv"
+  }
+}

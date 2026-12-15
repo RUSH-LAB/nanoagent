@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm doing the finance team's year-end tidy-up. Did any of our finance sources go without a single download in Q4 2025? If so, which ones?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".usage/session.bin": "use-cases/files/004/.usage/session.bin"
+  }
+}

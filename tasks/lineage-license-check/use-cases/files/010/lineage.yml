@@ -1,0 +1,60 @@
+# City of Madison Traffic Engineering - GIS dataset lineage
+# Update when a model in the FME/Python pipeline changes inputs.
+datasets:
+  - name: osm_import_pedestrian_network
+    title: Sidewalk and Curb Ramp Network (OSM import package)
+    owner: te-gis
+    description: >
+      Sidewalk centerlines, crossings and curb ramps tagged to the OSM
+      pedestrian schema, split into import tasks by aldermanic district.
+    inputs:
+      - dataset: sidewalk_network
+      - dataset: crossings
+
+  - name: sidewalk_network
+    title: Sidewalk network
+    owner: te-gis
+    inputs:
+      - dataset: sidewalk_centerlines
+      - dataset: curb_ramps
+
+  - name: sidewalk_centerlines
+    title: Sidewalk centerlines
+    owner: te-gis
+    description: Centerlines derived from the planimetric sidewalk polygons, clipped where buildings overlap.
+    inputs:
+      - source: madison-sidewalk-polygons-2024
+      - source: ms-us-building-footprints
+      - dataset: street_centerlines
+
+  - name: street_centerlines
+    title: Street centerlines (merged)
+    owner: te-gis
+    description: City centerlines, with WisDOT centerlines filling the annexed areas.
+    inputs:
+      - source: madison-street-centerlines
+      - source: wisdot-local-roads
+
+  - name: curb_ramps
+    title: Curb ramps with ADA attributes
+    owner: te-gis
+    inputs:
+      - source: madison-curb-ramps-2022
+      - source: mapillary-detections-madison
+
+  - name: crossings
+    title: Marked crossings
+    owner: te-gis
+    description: Crosswalk lines traced from 2025 leaf-off imagery, joined to signal locations.
+    inputs:
+      - dataset: street_centerlines
+      - source: madison-traffic-signals
+      - source: nearmap-leafoff-2025
+
+  - name: pavement_condition_2025
+    title: Pavement condition index 2025
+    owner: te-streets
+    inputs:
+      - source: madison-pci-2025
+      - source: cyvl-pavement-scan-2025
+      - dataset: street_centerlines

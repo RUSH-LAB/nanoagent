@@ -1,0 +1,12 @@
+id,name,publisher,license,superseded_by,steward,last_reviewed
+madison-sidewalk-polygons-2024,Sidewalk polygons (planimetric 2024),City of Madison Engineering,CC0-1.0,,R. Lindqvist,2025-03-04
+ms-us-building-footprints,US Building Footprints,Microsoft,ODbL-1.0,,R. Lindqvist,2025-03-04
+madison-street-centerlines,Street centerlines,City of Madison Engineering,CC0-1.0,,T. Okafor,2025-01-22
+wisdot-local-roads,WISLR local roads centerlines,Wisconsin Department of Transportation,CC-BY-4.0,,T. Okafor,2025-01-22
+madison-curb-ramps-2022,Curb ramp inventory 2022,City of Madison Traffic Engineering,CC0-1.0,madison-curb-ramps-2025,R. Lindqvist,2024-11-30
+madison-curb-ramps-2025,Curb ramp inventory 2025 (contractor survey),City of Madison Traffic Engineering / contractor,CC-BY-4.0,,R. Lindqvist,2025-10-08
+mapillary-detections-madison,Mapillary map feature detections (curb ramps),Mapillary / Meta,CC-BY-SA-4.0,,R. Lindqvist,2025-02-17
+madison-traffic-signals,Traffic signals,City of Madison Traffic Engineering,CC0-1.0,,T. Okafor,2025-01-22
+nearmap-leafoff-2025,Nearmap leaf-off imagery 2025,Nearmap,proprietary,,T. Okafor,2025-05-01
+madison-pci-2025,Pavement condition ratings 2025,City of Madison Streets,CC0-1.0,,P. Haugen,2025-09-12
+cyvl-pavement-scan-2025,Cyvl pavement scan 2025,Cyvl Inc.,proprietary,,P. Haugen,2025-09-12

@@ -1,0 +1,415 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Mintleaf Payroll API",
+    "version": "4.3.0",
+    "description": "Payroll for small businesses and the accountants who run it for them. An accountant's token sees every client company the firm manages."
+  },
+  "servers": [
+    {
+      "url": "https://payroll.mintleaf.example",
+      "description": "Original host. Deprecated: serves API v3 only and is switched off on 2027-03-31.",
+      "x-deprecated": true
+    },
+    {
+      "url": "https://api.mintleaf.example",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "MintleafToken": []
+    }
+  ],
+  "paths": {
+    "/v4/companies": {
+      "get": {
+        "tags": [
+          "Companies"
+        ],
+        "operationId": "listCompanies",
+        "summary": "List the companies your token can see",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Companies",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "companies": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Company"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/employees": {
+      "get": {
+        "tags": [
+          "Employees"
+        ],
+        "operationId": "listEmployeesV3",
+        "summary": "List employees (v3)",
+        "deprecated": true,
+        "description": "Deprecated: use GET /v4/employees. Removed with the original host on 2027-03-31.",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The company whose employees to list"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "terminated",
+                "on_leave"
+              ]
+            },
+            "description": "Only employees in this status"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "The page to return, from 1"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Employees per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Employees",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "employees": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Employee"
+                      }
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "total_pages": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/employees": {
+      "get": {
+        "tags": [
+          "Employees"
+        ],
+        "operationId": "listEmployees",
+        "summary": "List employees, earliest hired first",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only this company's employees. Optional: without it you get every company your token can see."
+          },
+          {
+            "name": "employment_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "terminated",
+                "on_leave"
+              ]
+            },
+            "description": "Only employees in this status"
+          },
+          {
+            "name": "hired_after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Only employees hired on or after this date"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "How many employees to skip"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 10
+            },
+            "description": "Employees per response"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Employees",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "employees": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Employee"
+                      }
+                    },
+                    "offset": {
+                      "type": "integer"
+                    },
+                    "limit": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/pay-runs": {
+      "get": {
+        "tags": [
+          "Payroll"
+        ],
+        "operationId": "listPayRuns",
+        "summary": "List a company's pay runs",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The company whose pay runs to list"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pay runs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pay_runs": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PayRun"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "MintleafToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A firm or company access token, sent as a bearer token. Hosts keep it in the credential named MINTLEAF_ACCESS_TOKEN.",
+        "x-credential-ref": "MINTLEAF_ACCESS_TOKEN"
+      }
+    },
+    "schemas": {
+      "Company": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "pay_schedule": {
+            "type": "string"
+          }
+        }
+      },
+      "Employee": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "company_id": {
+            "type": "string"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "job_title": {
+            "type": "string"
+          },
+          "employment_status": {
+            "type": "string"
+          },
+          "hired_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "terminated_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "pay_type": {
+            "type": "string"
+          }
+        }
+      },
+      "PayRun": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "company_id": {
+            "type": "string"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date"
+          },
+          "pay_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "gross_total": {
+            "type": "number"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+input license,credit required,CC0-1.0,CC-BY-4.0,CC-BY-SA-4.0,ODbL-1.0,CC-BY-NC-4.0,notes
+CC0-1.0,no,yes,yes,yes,yes,yes,Public domain. Credit is courteous but not required.
+CC-BY-4.0,yes,no,yes,yes,yes,yes,Name the source in the README and the metadata. Cannot go into a CC0 release.
+CC-BY-SA-4.0,yes,no,no,yes,no,no,Share-alike: anything built on it must itself be CC-BY-SA.
+ODbL-1.0,yes,no,no,no,yes,no,Database share-alike (OpenStreetMap). The derived database must stay ODbL.
+CC-BY-NC-4.0,yes,no,no,no,no,yes,Non-commercial only. Fine for NC releases.
+proprietary,no,no,no,no,no,no,Vendor terms. Never republish; ask the city attorney's office.
