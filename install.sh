@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The only setup step, for the benchmark's side, all from lockfiles: its Python environment (uv.lock), the npm
-# harnesses (benchmark/harnesses-npm), pi's runner and the run viewer's page. Each task's own Python environment is fetched before a run of it starts.
+# harnesses (benchmark/harnesses-npm), pi's runner, the run viewer's page and waveform's plugins (a pinned commit). Each task's own Python environment is fetched before a run of it starts.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -28,3 +28,16 @@ uv sync
 (cd benchmark/harnesses-npm && npm ci)
 (cd benchmark/pi-runner && npm ci && npm run build)
 (cd benchmark/viewer && npm ci && npm run build)
+
+# waveform's plugins (harnesses.WAVEFORM_FORK): the fork of dsh's repository at the commit waveform's runs name, only the plugins'
+# bundles, waveform/dist, each a self-contained module that a variant's dsh_patch loads by path.
+WAVEFORM_COMMIT=8442e812d8ed644b56676747f06139fd8c9b30dc
+if [[ ! -e benchmark/waveform-fork ]]; then
+    git init -q benchmark/waveform-fork
+    git -C benchmark/waveform-fork remote add origin https://github.com/hosung-k1m/waveform.git
+    git -C benchmark/waveform-fork sparse-checkout set waveform/dist
+fi
+if [[ $(git -C benchmark/waveform-fork rev-parse -q --verify HEAD || true) != "$WAVEFORM_COMMIT" ]]; then
+    git -C benchmark/waveform-fork fetch -q --depth 1 --filter=blob:none origin "$WAVEFORM_COMMIT"
+    git -C benchmark/waveform-fork checkout -q --detach "$WAVEFORM_COMMIT"
+fi

@@ -1,0 +1,765 @@
+\newcommand{\ClaudeDeepseekVFourOneFlashOneZeroOneSevenRuns}{150}
+\newcommand{\ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{144}
+\newcommand{\ClaudeDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{96}
+\newcommand{\ClaudeDeepseekVFourOneFlashOneZeroOneSevenCached}{52,931}
+\newcommand{\ClaudeDeepseekVFourOneFlashOneZeroOneSevenInput}{68,376}
+\newcommand{\ClaudeDeepseekVFourOneFlashOneZeroOneSevenOutput}{5,130}
+\newcommand{\ClaudeDeepseekVFourOneFlashOneZeroOneSevenCalls}{6.5}
+\newcommand{\ClaudeDeepseekVFourOneFlashOneZeroOneSevenSeconds}{27.1}
+\newcommand{\ClaudeDeepseekVFourOneFlashOneZeroOneSevenCost}{0.0111}
+\newcommand{\ClaudeGlmFiveThreeFlashRuns}{150}
+\newcommand{\ClaudeGlmFiveThreeFlashRight}{99}
+\newcommand{\ClaudeGlmFiveThreeFlashAccuracy}{66}
+\newcommand{\ClaudeGlmFiveThreeFlashCached}{24,464}
+\newcommand{\ClaudeGlmFiveThreeFlashInput}{44,871}
+\newcommand{\ClaudeGlmFiveThreeFlashOutput}{2,066}
+\newcommand{\ClaudeGlmFiveThreeFlashCalls}{5.2}
+\newcommand{\ClaudeGlmFiveThreeFlashSeconds}{27.3}
+\newcommand{\ClaudeGlmFiveThreeFlashCost}{0.0023}
+\newcommand{\CodexDeepseekVFourOneFlashOneZeroOneSevenRuns}{150}
+\newcommand{\CodexDeepseekVFourOneFlashOneZeroOneSevenRight}{144}
+\newcommand{\CodexDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{96}
+\newcommand{\CodexDeepseekVFourOneFlashOneZeroOneSevenCached}{33,785}
+\newcommand{\CodexDeepseekVFourOneFlashOneZeroOneSevenInput}{39,230}
+\newcommand{\CodexDeepseekVFourOneFlashOneZeroOneSevenOutput}{5,217}
+\newcommand{\CodexDeepseekVFourOneFlashOneZeroOneSevenCalls}{5.6}
+\newcommand{\CodexDeepseekVFourOneFlashOneZeroOneSevenSeconds}{18.5}
+\newcommand{\CodexDeepseekVFourOneFlashOneZeroOneSevenCost}{0.0081}
+\newcommand{\CodexGlmFiveThreeFlashRuns}{150}
+\newcommand{\CodexGlmFiveThreeFlashRight}{89}
+\newcommand{\CodexGlmFiveThreeFlashAccuracy}{59}
+\newcommand{\CodexGlmFiveThreeFlashCached}{12,430}
+\newcommand{\CodexGlmFiveThreeFlashInput}{24,608}
+\newcommand{\CodexGlmFiveThreeFlashOutput}{1,652}
+\newcommand{\CodexGlmFiveThreeFlashCalls}{4.1}
+\newcommand{\CodexGlmFiveThreeFlashSeconds}{18.5}
+\newcommand{\CodexGlmFiveThreeFlashCost}{0.0016}
+\newcommand{\HermesDeepseekVFourOneFlashOneZeroOneSevenRuns}{150}
+\newcommand{\HermesDeepseekVFourOneFlashOneZeroOneSevenRight}{144}
+\newcommand{\HermesDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{96}
+\newcommand{\HermesDeepseekVFourOneFlashOneZeroOneSevenCached}{60,023}
+\newcommand{\HermesDeepseekVFourOneFlashOneZeroOneSevenInput}{71,849}
+\newcommand{\HermesDeepseekVFourOneFlashOneZeroOneSevenOutput}{3,487}
+\newcommand{\HermesDeepseekVFourOneFlashOneZeroOneSevenCalls}{5.3}
+\newcommand{\HermesDeepseekVFourOneFlashOneZeroOneSevenSeconds}{32.1}
+\newcommand{\HermesDeepseekVFourOneFlashOneZeroOneSevenCost}{0.0081}
+\newcommand{\HermesGlmFiveThreeFlashRuns}{150}
+\newcommand{\HermesGlmFiveThreeFlashRight}{86}
+\newcommand{\HermesGlmFiveThreeFlashAccuracy}{57}
+\newcommand{\HermesGlmFiveThreeFlashCached}{57,680}
+\newcommand{\HermesGlmFiveThreeFlashInput}{64,575}
+\newcommand{\HermesGlmFiveThreeFlashOutput}{2,145}
+\newcommand{\HermesGlmFiveThreeFlashCalls}{5.3}
+\newcommand{\HermesGlmFiveThreeFlashSeconds}{37.0}
+\newcommand{\HermesGlmFiveThreeFlashCost}{0.0019}
+\newcommand{\PiDeepseekVFourOneFlashOneZeroOneSevenRuns}{150}
+\newcommand{\PiDeepseekVFourOneFlashOneZeroOneSevenRight}{145}
+\newcommand{\PiDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{97}
+\newcommand{\PiDeepseekVFourOneFlashOneZeroOneSevenCached}{15,718}
+\newcommand{\PiDeepseekVFourOneFlashOneZeroOneSevenInput}{20,913}
+\newcommand{\PiDeepseekVFourOneFlashOneZeroOneSevenOutput}{3,570}
+\newcommand{\PiDeepseekVFourOneFlashOneZeroOneSevenCalls}{5.1}
+\newcommand{\PiDeepseekVFourOneFlashOneZeroOneSevenSeconds}{18.2}
+\newcommand{\PiDeepseekVFourOneFlashOneZeroOneSevenCost}{0.0059}
+\newcommand{\PiGlmFiveThreeFlashRuns}{150}
+\newcommand{\PiGlmFiveThreeFlashRight}{78}
+\newcommand{\PiGlmFiveThreeFlashAccuracy}{52}
+\newcommand{\PiGlmFiveThreeFlashCached}{12,260}
+\newcommand{\PiGlmFiveThreeFlashInput}{19,746}
+\newcommand{\PiGlmFiveThreeFlashOutput}{1,821}
+\newcommand{\PiGlmFiveThreeFlashCalls}{4.5}
+\newcommand{\PiGlmFiveThreeFlashSeconds}{18.8}
+\newcommand{\PiGlmFiveThreeFlashCost}{0.0011}
+\newcommand{\DshDeepseekVFourOneFlashOneZeroOneSevenRuns}{450}
+\newcommand{\DshDeepseekVFourOneFlashOneZeroOneSevenRight}{432}
+\newcommand{\DshDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{96}
+\newcommand{\DshDeepseekVFourOneFlashOneZeroOneSevenCached}{38,531}
+\newcommand{\DshDeepseekVFourOneFlashOneZeroOneSevenInput}{42,525}
+\newcommand{\DshDeepseekVFourOneFlashOneZeroOneSevenOutput}{3,596}
+\newcommand{\DshDeepseekVFourOneFlashOneZeroOneSevenCalls}{6.0}
+\newcommand{\DshDeepseekVFourOneFlashOneZeroOneSevenSeconds}{16.0}
+\newcommand{\DshDeepseekVFourOneFlashOneZeroOneSevenCost}{0.0057}
+\newcommand{\DshGlmFiveThreeFlashRuns}{450}
+\newcommand{\DshGlmFiveThreeFlashRight}{303}
+\newcommand{\DshGlmFiveThreeFlashAccuracy}{67}
+\newcommand{\DshGlmFiveThreeFlashCached}{18,432}
+\newcommand{\DshGlmFiveThreeFlashInput}{33,093}
+\newcommand{\DshGlmFiveThreeFlashOutput}{2,042}
+\newcommand{\DshGlmFiveThreeFlashCalls}{5.3}
+\newcommand{\DshGlmFiveThreeFlashSeconds}{24.2}
+\newcommand{\DshGlmFiveThreeFlashCost}{0.0018}
+\newcommand{\WaveformDeepseekVFourOneFlashOneZeroOneSevenRuns}{450}
+\newcommand{\WaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{432}
+\newcommand{\WaveformDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{96}
+\newcommand{\WaveformDeepseekVFourOneFlashOneZeroOneSevenCached}{18,206}
+\newcommand{\WaveformDeepseekVFourOneFlashOneZeroOneSevenInput}{21,271}
+\newcommand{\WaveformDeepseekVFourOneFlashOneZeroOneSevenOutput}{3,190}
+\newcommand{\WaveformDeepseekVFourOneFlashOneZeroOneSevenCalls}{3.7}
+\newcommand{\WaveformDeepseekVFourOneFlashOneZeroOneSevenSeconds}{18.1}
+\newcommand{\WaveformDeepseekVFourOneFlashOneZeroOneSevenCost}{0.0049}
+\newcommand{\WaveformGlmFiveThreeFlashRuns}{450}
+\newcommand{\WaveformGlmFiveThreeFlashRight}{269}
+\newcommand{\WaveformGlmFiveThreeFlashAccuracy}{60}
+\newcommand{\WaveformGlmFiveThreeFlashCached}{6,385}
+\newcommand{\WaveformGlmFiveThreeFlashInput}{12,795}
+\newcommand{\WaveformGlmFiveThreeFlashOutput}{1,553}
+\newcommand{\WaveformGlmFiveThreeFlashCalls}{3.0}
+\newcommand{\WaveformGlmFiveThreeFlashSeconds}{20.5}
+\newcommand{\WaveformGlmFiveThreeFlashCost}{0.0009}
+\newcommand{\DinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{80}
+\newcommand{\DinnerPlanVerifierClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{7/10}
+\newcommand{\DinnerPlanVerifierCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{7/10}
+\newcommand{\DinnerPlanVerifierHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{7/10}
+\newcommand{\DinnerPlanVerifierPiDeepseekVFourOneFlashOneZeroOneSevenRight}{8/10}
+\newcommand{\DinnerPlanVerifierDshDeepseekVFourOneFlashOneZeroOneSevenRight}{25/30}
+\newcommand{\DinnerPlanVerifierWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{26/30}
+\newcommand{\DinnerPlanVerifierGlmFiveThreeFlashAccuracy}{44}
+\newcommand{\DinnerPlanVerifierClaudeGlmFiveThreeFlashRight}{6/10}
+\newcommand{\DinnerPlanVerifierCodexGlmFiveThreeFlashRight}{6/10}
+\newcommand{\DinnerPlanVerifierHermesGlmFiveThreeFlashRight}{2/10}
+\newcommand{\DinnerPlanVerifierPiGlmFiveThreeFlashRight}{2/10}
+\newcommand{\DinnerPlanVerifierDshGlmFiveThreeFlashRight}{15/30}
+\newcommand{\DinnerPlanVerifierWaveformGlmFiveThreeFlashRight}{13/30}
+\newcommand{\MinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{98}
+\newcommand{\MinesweeperVerifierClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{9/10}
+\newcommand{\MinesweeperVerifierCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\MinesweeperVerifierHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\MinesweeperVerifierPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\MinesweeperVerifierDshDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30}
+\newcommand{\MinesweeperVerifierWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\MinesweeperVerifierGlmFiveThreeFlashAccuracy}{27}
+\newcommand{\MinesweeperVerifierClaudeGlmFiveThreeFlashRight}{4/10}
+\newcommand{\MinesweeperVerifierCodexGlmFiveThreeFlashRight}{1/10}
+\newcommand{\MinesweeperVerifierHermesGlmFiveThreeFlashRight}{4/10}
+\newcommand{\MinesweeperVerifierPiGlmFiveThreeFlashRight}{3/10}
+\newcommand{\MinesweeperVerifierDshGlmFiveThreeFlashRight}{8/30}
+\newcommand{\MinesweeperVerifierWaveformGlmFiveThreeFlashRight}{7/30}
+\newcommand{\PogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{98}
+\newcommand{\PogoCalculateVerifierClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\PogoCalculateVerifierCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\PogoCalculateVerifierHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\PogoCalculateVerifierPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\PogoCalculateVerifierDshDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30}
+\newcommand{\PogoCalculateVerifierWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30}
+\newcommand{\PogoCalculateVerifierGlmFiveThreeFlashAccuracy}{92}
+\newcommand{\PogoCalculateVerifierClaudeGlmFiveThreeFlashRight}{9/10}
+\newcommand{\PogoCalculateVerifierCodexGlmFiveThreeFlashRight}{10/10}
+\newcommand{\PogoCalculateVerifierHermesGlmFiveThreeFlashRight}{7/10}
+\newcommand{\PogoCalculateVerifierPiGlmFiveThreeFlashRight}{10/10}
+\newcommand{\PogoCalculateVerifierDshGlmFiveThreeFlashRight}{29/30}
+\newcommand{\PogoCalculateVerifierWaveformGlmFiveThreeFlashRight}{27/30}
+\newcommand{\RsuNextVestDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{100}
+\newcommand{\RsuNextVestClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\RsuNextVestCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\RsuNextVestHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\RsuNextVestPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\RsuNextVestDshDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\RsuNextVestWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\RsuNextVestGlmFiveThreeFlashAccuracy}{71}
+\newcommand{\RsuNextVestClaudeGlmFiveThreeFlashRight}{5/10}
+\newcommand{\RsuNextVestCodexGlmFiveThreeFlashRight}{7/10}
+\newcommand{\RsuNextVestHermesGlmFiveThreeFlashRight}{6/10}
+\newcommand{\RsuNextVestPiGlmFiveThreeFlashRight}{7/10}
+\newcommand{\RsuNextVestDshGlmFiveThreeFlashRight}{25/30}
+\newcommand{\RsuNextVestWaveformGlmFiveThreeFlashRight}{21/30}
+\newcommand{\TetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{96}
+\newcommand{\TetrisVerifierClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\TetrisVerifierCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\TetrisVerifierHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{9/10}
+\newcommand{\TetrisVerifierPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\TetrisVerifierDshDeepseekVFourOneFlashOneZeroOneSevenRight}{28/30}
+\newcommand{\TetrisVerifierWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30}
+\newcommand{\TetrisVerifierGlmFiveThreeFlashAccuracy}{50}
+\newcommand{\TetrisVerifierClaudeGlmFiveThreeFlashRight}{4/10}
+\newcommand{\TetrisVerifierCodexGlmFiveThreeFlashRight}{3/10}
+\newcommand{\TetrisVerifierHermesGlmFiveThreeFlashRight}{2/10}
+\newcommand{\TetrisVerifierPiGlmFiveThreeFlashRight}{7/10}
+\newcommand{\TetrisVerifierDshGlmFiveThreeFlashRight}{18/30}
+\newcommand{\TetrisVerifierWaveformGlmFiveThreeFlashRight}{16/30}
+\newcommand{\AccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{100}
+\newcommand{\AccessControlPolicyEvaluatorClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\AccessControlPolicyEvaluatorCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\AccessControlPolicyEvaluatorHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\AccessControlPolicyEvaluatorPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\AccessControlPolicyEvaluatorDshDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\AccessControlPolicyEvaluatorWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\AccessControlPolicyEvaluatorGlmFiveThreeFlashAccuracy}{79}
+\newcommand{\AccessControlPolicyEvaluatorClaudeGlmFiveThreeFlashRight}{10/10}
+\newcommand{\AccessControlPolicyEvaluatorCodexGlmFiveThreeFlashRight}{9/10}
+\newcommand{\AccessControlPolicyEvaluatorHermesGlmFiveThreeFlashRight}{9/10}
+\newcommand{\AccessControlPolicyEvaluatorPiGlmFiveThreeFlashRight}{5/10}
+\newcommand{\AccessControlPolicyEvaluatorDshGlmFiveThreeFlashRight}{24/30}
+\newcommand{\AccessControlPolicyEvaluatorWaveformGlmFiveThreeFlashRight}{22/30}
+\newcommand{\DependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{90}
+\newcommand{\DependencyOrderAnalyzerClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{9/10}
+\newcommand{\DependencyOrderAnalyzerCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{9/10}
+\newcommand{\DependencyOrderAnalyzerHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\DependencyOrderAnalyzerPiDeepseekVFourOneFlashOneZeroOneSevenRight}{8/10}
+\newcommand{\DependencyOrderAnalyzerDshDeepseekVFourOneFlashOneZeroOneSevenRight}{27/30}
+\newcommand{\DependencyOrderAnalyzerWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{27/30}
+\newcommand{\DependencyOrderAnalyzerGlmFiveThreeFlashAccuracy}{40}
+\newcommand{\DependencyOrderAnalyzerClaudeGlmFiveThreeFlashRight}{5/10}
+\newcommand{\DependencyOrderAnalyzerCodexGlmFiveThreeFlashRight}{4/10}
+\newcommand{\DependencyOrderAnalyzerHermesGlmFiveThreeFlashRight}{2/10}
+\newcommand{\DependencyOrderAnalyzerPiGlmFiveThreeFlashRight}{3/10}
+\newcommand{\DependencyOrderAnalyzerDshGlmFiveThreeFlashRight}{14/30}
+\newcommand{\DependencyOrderAnalyzerWaveformGlmFiveThreeFlashRight}{12/30}
+\newcommand{\GroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{98}
+\newcommand{\GroceryBasketOptimizerClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\GroceryBasketOptimizerCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\GroceryBasketOptimizerHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\GroceryBasketOptimizerPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\GroceryBasketOptimizerDshDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\GroceryBasketOptimizerWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{28/30}
+\newcommand{\GroceryBasketOptimizerGlmFiveThreeFlashAccuracy}{68}
+\newcommand{\GroceryBasketOptimizerClaudeGlmFiveThreeFlashRight}{7/10}
+\newcommand{\GroceryBasketOptimizerCodexGlmFiveThreeFlashRight}{8/10}
+\newcommand{\GroceryBasketOptimizerHermesGlmFiveThreeFlashRight}{6/10}
+\newcommand{\GroceryBasketOptimizerPiGlmFiveThreeFlashRight}{3/10}
+\newcommand{\GroceryBasketOptimizerDshGlmFiveThreeFlashRight}{24/30}
+\newcommand{\GroceryBasketOptimizerWaveformGlmFiveThreeFlashRight}{20/30}
+\newcommand{\LibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{94}
+\newcommand{\LibraryShelfReadingAuditClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\LibraryShelfReadingAuditCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\LibraryShelfReadingAuditHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{8/10}
+\newcommand{\LibraryShelfReadingAuditPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\LibraryShelfReadingAuditDshDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30}
+\newcommand{\LibraryShelfReadingAuditWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{27/30}
+\newcommand{\LibraryShelfReadingAuditGlmFiveThreeFlashAccuracy}{67}
+\newcommand{\LibraryShelfReadingAuditClaudeGlmFiveThreeFlashRight}{6/10}
+\newcommand{\LibraryShelfReadingAuditCodexGlmFiveThreeFlashRight}{5/10}
+\newcommand{\LibraryShelfReadingAuditHermesGlmFiveThreeFlashRight}{9/10}
+\newcommand{\LibraryShelfReadingAuditPiGlmFiveThreeFlashRight}{6/10}
+\newcommand{\LibraryShelfReadingAuditDshGlmFiveThreeFlashRight}{23/30}
+\newcommand{\LibraryShelfReadingAuditWaveformGlmFiveThreeFlashRight}{18/30}
+\newcommand{\ScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{100}
+\newcommand{\ScheduleChangeReconcilerClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\ScheduleChangeReconcilerCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\ScheduleChangeReconcilerHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\ScheduleChangeReconcilerPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\ScheduleChangeReconcilerDshDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\ScheduleChangeReconcilerWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\ScheduleChangeReconcilerGlmFiveThreeFlashAccuracy}{73}
+\newcommand{\ScheduleChangeReconcilerClaudeGlmFiveThreeFlashRight}{9/10}
+\newcommand{\ScheduleChangeReconcilerCodexGlmFiveThreeFlashRight}{7/10}
+\newcommand{\ScheduleChangeReconcilerHermesGlmFiveThreeFlashRight}{8/10}
+\newcommand{\ScheduleChangeReconcilerPiGlmFiveThreeFlashRight}{5/10}
+\newcommand{\ScheduleChangeReconcilerDshGlmFiveThreeFlashRight}{24/30}
+\newcommand{\ScheduleChangeReconcilerWaveformGlmFiveThreeFlashRight}{20/30}
+\newcommand{\BaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{100}
+\newcommand{\BaseballEliminationProofClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\BaseballEliminationProofCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\BaseballEliminationProofHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\BaseballEliminationProofPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\BaseballEliminationProofDshDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\BaseballEliminationProofWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\BaseballEliminationProofGlmFiveThreeFlashAccuracy}{84}
+\newcommand{\BaseballEliminationProofClaudeGlmFiveThreeFlashRight}{8/10}
+\newcommand{\BaseballEliminationProofCodexGlmFiveThreeFlashRight}{9/10}
+\newcommand{\BaseballEliminationProofHermesGlmFiveThreeFlashRight}{9/10}
+\newcommand{\BaseballEliminationProofPiGlmFiveThreeFlashRight}{9/10}
+\newcommand{\BaseballEliminationProofDshGlmFiveThreeFlashRight}{26/30}
+\newcommand{\BaseballEliminationProofWaveformGlmFiveThreeFlashRight}{23/30}
+\newcommand{\ChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{92}
+\newcommand{\ChordChartTransposeClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{9/10}
+\newcommand{\ChordChartTransposeCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\ChordChartTransposeHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\ChordChartTransposePiDeepseekVFourOneFlashOneZeroOneSevenRight}{9/10}
+\newcommand{\ChordChartTransposeDshDeepseekVFourOneFlashOneZeroOneSevenRight}{26/30}
+\newcommand{\ChordChartTransposeWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{28/30}
+\newcommand{\ChordChartTransposeGlmFiveThreeFlashAccuracy}{19}
+\newcommand{\ChordChartTransposeClaudeGlmFiveThreeFlashRight}{2/10}
+\newcommand{\ChordChartTransposeCodexGlmFiveThreeFlashRight}{0/10}
+\newcommand{\ChordChartTransposeHermesGlmFiveThreeFlashRight}{4/10}
+\newcommand{\ChordChartTransposePiGlmFiveThreeFlashRight}{3/10}
+\newcommand{\ChordChartTransposeDshGlmFiveThreeFlashRight}{6/30}
+\newcommand{\ChordChartTransposeWaveformGlmFiveThreeFlashRight}{4/30}
+\newcommand{\CrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{100}
+\newcommand{\CrosswordGridNumberingClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\CrosswordGridNumberingCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\CrosswordGridNumberingHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\CrosswordGridNumberingPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\CrosswordGridNumberingDshDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\CrosswordGridNumberingWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\CrosswordGridNumberingGlmFiveThreeFlashAccuracy}{76}
+\newcommand{\CrosswordGridNumberingClaudeGlmFiveThreeFlashRight}{9/10}
+\newcommand{\CrosswordGridNumberingCodexGlmFiveThreeFlashRight}{5/10}
+\newcommand{\CrosswordGridNumberingHermesGlmFiveThreeFlashRight}{6/10}
+\newcommand{\CrosswordGridNumberingPiGlmFiveThreeFlashRight}{5/10}
+\newcommand{\CrosswordGridNumberingDshGlmFiveThreeFlashRight}{25/30}
+\newcommand{\CrosswordGridNumberingWaveformGlmFiveThreeFlashRight}{26/30}
+\newcommand{\DegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{95}
+\newcommand{\DegreeAuditCheckerClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\DegreeAuditCheckerCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{8/10}
+\newcommand{\DegreeAuditCheckerHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\DegreeAuditCheckerPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\DegreeAuditCheckerDshDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30}
+\newcommand{\DegreeAuditCheckerWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{28/30}
+\newcommand{\DegreeAuditCheckerGlmFiveThreeFlashAccuracy}{50}
+\newcommand{\DegreeAuditCheckerClaudeGlmFiveThreeFlashRight}{6/10}
+\newcommand{\DegreeAuditCheckerCodexGlmFiveThreeFlashRight}{6/10}
+\newcommand{\DegreeAuditCheckerHermesGlmFiveThreeFlashRight}{4/10}
+\newcommand{\DegreeAuditCheckerPiGlmFiveThreeFlashRight}{3/10}
+\newcommand{\DegreeAuditCheckerDshGlmFiveThreeFlashRight}{16/30}
+\newcommand{\DegreeAuditCheckerWaveformGlmFiveThreeFlashRight}{15/30}
+\newcommand{\SecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenAccuracy}{100}
+\newcommand{\SecretSantaMatcherClaudeDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\SecretSantaMatcherCodexDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\SecretSantaMatcherHermesDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\SecretSantaMatcherPiDeepseekVFourOneFlashOneZeroOneSevenRight}{10/10}
+\newcommand{\SecretSantaMatcherDshDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\SecretSantaMatcherWaveformDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30}
+\newcommand{\SecretSantaMatcherGlmFiveThreeFlashAccuracy}{84}
+\newcommand{\SecretSantaMatcherClaudeGlmFiveThreeFlashRight}{9/10}
+\newcommand{\SecretSantaMatcherCodexGlmFiveThreeFlashRight}{9/10}
+\newcommand{\SecretSantaMatcherHermesGlmFiveThreeFlashRight}{8/10}
+\newcommand{\SecretSantaMatcherPiGlmFiveThreeFlashRight}{7/10}
+\newcommand{\SecretSantaMatcherDshGlmFiveThreeFlashRight}{26/30}
+\newcommand{\SecretSantaMatcherWaveformGlmFiveThreeFlashRight}{25/30}
+\newcommand{\TaskCount}{15}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenInputBase}{42,525}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenInputMethod}{21,271}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-50.0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenInputLow}{-61.5}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenInputHigh}{-30.5}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenUncachedBase}{3,994}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenUncachedMethod}{3,064}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenUncachedDelta}{-23.3}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenUncachedLow}{-28.2}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenUncachedHigh}{-18.0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenOutputBase}{3,596}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenOutputMethod}{3,190}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenOutputDelta}{-11.3}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenOutputLow}{-17.3}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenOutputHigh}{-5.3}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCallsBase}{6.0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCallsMethod}{3.7}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCallsDelta}{-38.3}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCallsLow}{-42.8}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCallsHigh}{-32.2}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCostBase}{0.0057}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCostMethod}{0.0049}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-15.5}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCostLow}{-21.1}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCostHigh}{-9.3}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenSecondsBase}{16.0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenSecondsMethod}{18.1}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenSecondsDelta}{+12.6}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenSecondsLow}{+3.0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenSecondsHigh}{+23.6}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenRightBase}{96.0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenRightMethod}{96.0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenRightDelta}{+0.0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenRightLow}{-2.3}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenRightHigh}{+2.1}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenCases}{150}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenNoToolRunsBase}{0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenNoToolRightBase}{0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenWrongBase}{18}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenNoToolRunsMethod}{60}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenNoToolRightMethod}{55}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenWrongMethod}{18}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenSpeedBase}{395}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenSpeedMethod}{250}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenRunsBase}{450}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenRunsMethod}{450}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenRightBaseRuns}{432}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenRightMethodRuns}{432}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrials}{three}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialOneInputDelta}{-55.6}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialOneCostDelta}{-16.9}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialOneCallsDelta}{-39.9}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialOneRightBase}{146}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialOneRightMethod}{145}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialTwoInputDelta}{-63.5}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialTwoCostDelta}{-21.9}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialTwoCallsDelta}{-43.7}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialTwoRightBase}{142}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialTwoRightMethod}{145}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialThreeInputDelta}{-28.6}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialThreeCostDelta}{-7.3}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialThreeCallsDelta}{-30.7}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialThreeRightBase}{144}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenTrialThreeRightMethod}{142}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenBloomFalsePositives}{0}
+\newcommand{\CmpDeepseekVFourOneFlashOneZeroOneSevenPluginMillis}{8}
+\newcommand{\PluginSchemaTrimDeepseekVFourOneFlashOneZeroOneSevenTimes}{900}
+\newcommand{\PluginSchemaTrimDeepseekVFourOneFlashOneZeroOneSevenChars}{559,800}
+\newcommand{\PluginPathRelativizeDeepseekVFourOneFlashOneZeroOneSevenTimes}{362}
+\newcommand{\PluginPathRelativizeDeepseekVFourOneFlashOneZeroOneSevenChars}{115,919}
+\newcommand{\PluginLineDedupDeepseekVFourOneFlashOneZeroOneSevenTimes}{327}
+\newcommand{\PluginLineDedupDeepseekVFourOneFlashOneZeroOneSevenChars}{220,728}
+\newcommand{\PluginOutputCapDeepseekVFourOneFlashOneZeroOneSevenTimes}{6}
+\newcommand{\PluginOutputCapDeepseekVFourOneFlashOneZeroOneSevenChars}{18,543}
+\newcommand{\PluginTableSketchDeepseekVFourOneFlashOneZeroOneSevenTimes}{38}
+\newcommand{\PluginTableSketchDeepseekVFourOneFlashOneZeroOneSevenChars}{256,461}
+\newcommand{\TaskDinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-76}
+\newcommand{\TaskDinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-8}
+\newcommand{\TaskDinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenRight}{25/30 and 26/30}
+\newcommand{\TaskDinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenCalls}{5.1 and 2.0}
+\newcommand{\TaskDinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenInput}{44.6k and 10.8k}
+\newcommand{\TaskDinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenMedian}{31.7k and 3.7k}
+\newcommand{\TaskDinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenMax}{284k and 58k}
+\newcommand{\TaskDinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenNoTool}{15}
+\newcommand{\TaskDinnerPlanVerifierDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{14}
+\newcommand{\TaskMinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-73}
+\newcommand{\TaskMinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-6}
+\newcommand{\TaskMinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30 and 30/30}
+\newcommand{\TaskMinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenCalls}{5.8 and 2.6}
+\newcommand{\TaskMinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenInput}{33.1k and 9.1k}
+\newcommand{\TaskMinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenMedian}{31.9k and 8.4k}
+\newcommand{\TaskMinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenMax}{56k and 21k}
+\newcommand{\TaskMinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenNoTool}{1}
+\newcommand{\TaskMinesweeperVerifierDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{1}
+\newcommand{\TaskPogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{+52}
+\newcommand{\TaskPogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{+0}
+\newcommand{\TaskPogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30 and 29/30}
+\newcommand{\TaskPogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenCalls}{7.8 and 6.9}
+\newcommand{\TaskPogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenInput}{48.9k and 74.4k}
+\newcommand{\TaskPogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenMedian}{41.9k and 16.0k}
+\newcommand{\TaskPogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenMax}{208k and 1,711k}
+\newcommand{\TaskPogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenNoTool}{0}
+\newcommand{\TaskPogoCalculateVerifierDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{0}
+\newcommand{\TaskRsuNextVestDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-60}
+\newcommand{\TaskRsuNextVestDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-15}
+\newcommand{\TaskRsuNextVestDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30 and 30/30}
+\newcommand{\TaskRsuNextVestDeepseekVFourOneFlashOneZeroOneSevenCalls}{5.8 and 3.5}
+\newcommand{\TaskRsuNextVestDeepseekVFourOneFlashOneZeroOneSevenInput}{35.8k and 14.4k}
+\newcommand{\TaskRsuNextVestDeepseekVFourOneFlashOneZeroOneSevenMedian}{34.6k and 11.1k}
+\newcommand{\TaskRsuNextVestDeepseekVFourOneFlashOneZeroOneSevenMax}{70k and 39k}
+\newcommand{\TaskRsuNextVestDeepseekVFourOneFlashOneZeroOneSevenNoTool}{0}
+\newcommand{\TaskRsuNextVestDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{0}
+\newcommand{\TaskTetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-38}
+\newcommand{\TaskTetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-10}
+\newcommand{\TaskTetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenRight}{28/30 and 29/30}
+\newcommand{\TaskTetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenCalls}{11.0 and 9.0}
+\newcommand{\TaskTetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenInput}{113.5k and 70.5k}
+\newcommand{\TaskTetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenMedian}{90.2k and 53.2k}
+\newcommand{\TaskTetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenMax}{365k and 242k}
+\newcommand{\TaskTetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenNoTool}{0}
+\newcommand{\TaskTetrisVerifierDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{0}
+\newcommand{\TaskAccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-46}
+\newcommand{\TaskAccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{+2}
+\newcommand{\TaskAccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30 and 30/30}
+\newcommand{\TaskAccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenCalls}{6.9 and 4.5}
+\newcommand{\TaskAccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenInput}{52.3k and 28.4k}
+\newcommand{\TaskAccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenMedian}{49.0k and 23.8k}
+\newcommand{\TaskAccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenMax}{136k and 68k}
+\newcommand{\TaskAccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenNoTool}{0}
+\newcommand{\TaskAccessControlPolicyEvaluatorDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{0}
+\newcommand{\TaskDependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-75}
+\newcommand{\TaskDependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-31}
+\newcommand{\TaskDependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenRight}{27/30 and 27/30}
+\newcommand{\TaskDependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenCalls}{4.0 and 1.7}
+\newcommand{\TaskDependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenInput}{19.2k and 4.8k}
+\newcommand{\TaskDependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenMedian}{18.6k and 4.7k}
+\newcommand{\TaskDependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenMax}{27k and 10k}
+\newcommand{\TaskDependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenNoTool}{12}
+\newcommand{\TaskDependencyOrderAnalyzerDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{10}
+\newcommand{\TaskGroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-74}
+\newcommand{\TaskGroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-33}
+\newcommand{\TaskGroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30 and 28/30}
+\newcommand{\TaskGroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenCalls}{4.1 and 1.9}
+\newcommand{\TaskGroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenInput}{20.5k and 5.3k}
+\newcommand{\TaskGroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenMedian}{20.5k and 5.4k}
+\newcommand{\TaskGroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenMax}{25k and 11k}
+\newcommand{\TaskGroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenNoTool}{9}
+\newcommand{\TaskGroceryBasketOptimizerDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{9}
+\newcommand{\TaskLibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-55}
+\newcommand{\TaskLibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-33}
+\newcommand{\TaskLibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30 and 27/30}
+\newcommand{\TaskLibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenCalls}{6.8 and 4.9}
+\newcommand{\TaskLibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenInput}{45.7k and 20.7k}
+\newcommand{\TaskLibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenMedian}{34.7k and 13.9k}
+\newcommand{\TaskLibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenMax}{280k and 146k}
+\newcommand{\TaskLibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenNoTool}{0}
+\newcommand{\TaskLibraryShelfReadingAuditDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{0}
+\newcommand{\TaskScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-68}
+\newcommand{\TaskScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-29}
+\newcommand{\TaskScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30 and 30/30}
+\newcommand{\TaskScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenCalls}{5.0 and 2.3}
+\newcommand{\TaskScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenInput}{32.6k and 10.3k}
+\newcommand{\TaskScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenMedian}{31.9k and 8.5k}
+\newcommand{\TaskScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenMax}{53k and 53k}
+\newcommand{\TaskScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenNoTool}{9}
+\newcommand{\TaskScheduleChangeReconcilerDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{9}
+\newcommand{\TaskBaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-62}
+\newcommand{\TaskBaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-43}
+\newcommand{\TaskBaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30 and 30/30}
+\newcommand{\TaskBaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenCalls}{8.3 and 5.8}
+\newcommand{\TaskBaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenInput}{81.6k and 31.4k}
+\newcommand{\TaskBaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenMedian}{72.3k and 24.4k}
+\newcommand{\TaskBaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenMax}{175k and 107k}
+\newcommand{\TaskBaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenNoTool}{0}
+\newcommand{\TaskBaseballEliminationProofDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{0}
+\newcommand{\TaskChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-61}
+\newcommand{\TaskChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-5}
+\newcommand{\TaskChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenRight}{26/30 and 28/30}
+\newcommand{\TaskChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenCalls}{5.9 and 3.2}
+\newcommand{\TaskChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenInput}{37.2k and 14.7k}
+\newcommand{\TaskChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenMedian}{34.4k and 10.8k}
+\newcommand{\TaskChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenMax}{81k and 67k}
+\newcommand{\TaskChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenNoTool}{2}
+\newcommand{\TaskChordChartTransposeDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{1}
+\newcommand{\TaskCrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-62}
+\newcommand{\TaskCrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-22}
+\newcommand{\TaskCrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30 and 30/30}
+\newcommand{\TaskCrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenCalls}{5.0 and 3.2}
+\newcommand{\TaskCrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenInput}{27.8k and 10.5k}
+\newcommand{\TaskCrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenMedian}{25.4k and 7.8k}
+\newcommand{\TaskCrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenMax}{62k and 49k}
+\newcommand{\TaskCrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenNoTool}{1}
+\newcommand{\TaskCrosswordGridNumberingDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{1}
+\newcommand{\TaskDegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-68}
+\newcommand{\TaskDegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-4}
+\newcommand{\TaskDegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenRight}{29/30 and 28/30}
+\newcommand{\TaskDegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenCalls}{4.6 and 1.9}
+\newcommand{\TaskDegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenInput}{28.0k and 8.9k}
+\newcommand{\TaskDegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenMedian}{25.6k and 8.8k}
+\newcommand{\TaskDegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenMax}{53k and 18k}
+\newcommand{\TaskDegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenNoTool}{7}
+\newcommand{\TaskDegreeAuditCheckerDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{6}
+\newcommand{\TaskSecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenInputDelta}{-72}
+\newcommand{\TaskSecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenCostDelta}{-21}
+\newcommand{\TaskSecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenRight}{30/30 and 30/30}
+\newcommand{\TaskSecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenCalls}{3.5 and 1.9}
+\newcommand{\TaskSecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenInput}{17.2k and 4.8k}
+\newcommand{\TaskSecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenMedian}{14.1k and 5.1k}
+\newcommand{\TaskSecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenMax}{34k and 6k}
+\newcommand{\TaskSecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenNoTool}{4}
+\newcommand{\TaskSecretSantaMatcherDeepseekVFourOneFlashOneZeroOneSevenNoToolRight}{4}
+\newcommand{\CmpGlmFiveThreeFlashInputBase}{33,093}
+\newcommand{\CmpGlmFiveThreeFlashInputMethod}{12,795}
+\newcommand{\CmpGlmFiveThreeFlashInputDelta}{-61.3}
+\newcommand{\CmpGlmFiveThreeFlashInputLow}{-69.3}
+\newcommand{\CmpGlmFiveThreeFlashInputHigh}{-51.9}
+\newcommand{\CmpGlmFiveThreeFlashUncachedBase}{14,661}
+\newcommand{\CmpGlmFiveThreeFlashUncachedMethod}{6,410}
+\newcommand{\CmpGlmFiveThreeFlashUncachedDelta}{-56.3}
+\newcommand{\CmpGlmFiveThreeFlashUncachedLow}{-61.1}
+\newcommand{\CmpGlmFiveThreeFlashUncachedHigh}{-51.1}
+\newcommand{\CmpGlmFiveThreeFlashOutputBase}{2,042}
+\newcommand{\CmpGlmFiveThreeFlashOutputMethod}{1,553}
+\newcommand{\CmpGlmFiveThreeFlashOutputDelta}{-24.0}
+\newcommand{\CmpGlmFiveThreeFlashOutputLow}{-34.3}
+\newcommand{\CmpGlmFiveThreeFlashOutputHigh}{-12.4}
+\newcommand{\CmpGlmFiveThreeFlashCallsBase}{5.3}
+\newcommand{\CmpGlmFiveThreeFlashCallsMethod}{3.0}
+\newcommand{\CmpGlmFiveThreeFlashCallsDelta}{-44.1}
+\newcommand{\CmpGlmFiveThreeFlashCallsLow}{-49.7}
+\newcommand{\CmpGlmFiveThreeFlashCallsHigh}{-38.2}
+\newcommand{\CmpGlmFiveThreeFlashCostBase}{0.0018}
+\newcommand{\CmpGlmFiveThreeFlashCostMethod}{0.0009}
+\newcommand{\CmpGlmFiveThreeFlashCostDelta}{-48.8}
+\newcommand{\CmpGlmFiveThreeFlashCostLow}{-55.1}
+\newcommand{\CmpGlmFiveThreeFlashCostHigh}{-42.1}
+\newcommand{\CmpGlmFiveThreeFlashSecondsBase}{24.2}
+\newcommand{\CmpGlmFiveThreeFlashSecondsMethod}{20.5}
+\newcommand{\CmpGlmFiveThreeFlashSecondsDelta}{-15.5}
+\newcommand{\CmpGlmFiveThreeFlashSecondsLow}{-30.3}
+\newcommand{\CmpGlmFiveThreeFlashSecondsHigh}{+5.6}
+\newcommand{\CmpGlmFiveThreeFlashRightBase}{67.3}
+\newcommand{\CmpGlmFiveThreeFlashRightMethod}{59.8}
+\newcommand{\CmpGlmFiveThreeFlashRightDelta}{-11.2}
+\newcommand{\CmpGlmFiveThreeFlashRightLow}{-18.0}
+\newcommand{\CmpGlmFiveThreeFlashRightHigh}{-4.5}
+\newcommand{\CmpGlmFiveThreeFlashCases}{150}
+\newcommand{\CmpGlmFiveThreeFlashNoToolRunsBase}{0}
+\newcommand{\CmpGlmFiveThreeFlashNoToolRightBase}{0}
+\newcommand{\CmpGlmFiveThreeFlashWrongBase}{147}
+\newcommand{\CmpGlmFiveThreeFlashNoToolRunsMethod}{113}
+\newcommand{\CmpGlmFiveThreeFlashNoToolRightMethod}{42}
+\newcommand{\CmpGlmFiveThreeFlashWrongMethod}{181}
+\newcommand{\CmpGlmFiveThreeFlashSpeedBase}{136}
+\newcommand{\CmpGlmFiveThreeFlashSpeedMethod}{135}
+\newcommand{\CmpGlmFiveThreeFlashRunsBase}{450}
+\newcommand{\CmpGlmFiveThreeFlashRunsMethod}{450}
+\newcommand{\CmpGlmFiveThreeFlashRightBaseRuns}{303}
+\newcommand{\CmpGlmFiveThreeFlashRightMethodRuns}{269}
+\newcommand{\CmpGlmFiveThreeFlashTrials}{three}
+\newcommand{\CmpGlmFiveThreeFlashTrialOneInputDelta}{-51.5}
+\newcommand{\CmpGlmFiveThreeFlashTrialOneCostDelta}{-43.4}
+\newcommand{\CmpGlmFiveThreeFlashTrialOneCallsDelta}{-38.1}
+\newcommand{\CmpGlmFiveThreeFlashTrialOneRightBase}{99}
+\newcommand{\CmpGlmFiveThreeFlashTrialOneRightMethod}{87}
+\newcommand{\CmpGlmFiveThreeFlashTrialTwoInputDelta}{-72.4}
+\newcommand{\CmpGlmFiveThreeFlashTrialTwoCostDelta}{-53.2}
+\newcommand{\CmpGlmFiveThreeFlashTrialTwoCallsDelta}{-51.3}
+\newcommand{\CmpGlmFiveThreeFlashTrialTwoRightBase}{104}
+\newcommand{\CmpGlmFiveThreeFlashTrialTwoRightMethod}{90}
+\newcommand{\CmpGlmFiveThreeFlashTrialThreeInputDelta}{-59.2}
+\newcommand{\CmpGlmFiveThreeFlashTrialThreeCostDelta}{-49.6}
+\newcommand{\CmpGlmFiveThreeFlashTrialThreeCallsDelta}{-42.5}
+\newcommand{\CmpGlmFiveThreeFlashTrialThreeRightBase}{100}
+\newcommand{\CmpGlmFiveThreeFlashTrialThreeRightMethod}{92}
+\newcommand{\CmpGlmFiveThreeFlashBloomFalsePositives}{0}
+\newcommand{\CmpGlmFiveThreeFlashPluginMillis}{6}
+\newcommand{\PluginSchemaTrimGlmFiveThreeFlashTimes}{898}
+\newcommand{\PluginSchemaTrimGlmFiveThreeFlashChars}{558,556}
+\newcommand{\PluginLineDedupGlmFiveThreeFlashTimes}{158}
+\newcommand{\PluginLineDedupGlmFiveThreeFlashChars}{122,644}
+\newcommand{\PluginPathRelativizeGlmFiveThreeFlashTimes}{193}
+\newcommand{\PluginPathRelativizeGlmFiveThreeFlashChars}{58,512}
+\newcommand{\PluginTableSketchGlmFiveThreeFlashTimes}{29}
+\newcommand{\PluginTableSketchGlmFiveThreeFlashChars}{197,795}
+\newcommand{\PluginOutputCapGlmFiveThreeFlashTimes}{1}
+\newcommand{\PluginOutputCapGlmFiveThreeFlashChars}{4,048}
+\newcommand{\TaskDinnerPlanVerifierGlmFiveThreeFlashInputDelta}{+48}
+\newcommand{\TaskDinnerPlanVerifierGlmFiveThreeFlashCostDelta}{+20}
+\newcommand{\TaskDinnerPlanVerifierGlmFiveThreeFlashRight}{15/30 and 13/30}
+\newcommand{\TaskDinnerPlanVerifierGlmFiveThreeFlashCalls}{3.0 and 3.4}
+\newcommand{\TaskDinnerPlanVerifierGlmFiveThreeFlashInput}{17.5k and 25.9k}
+\newcommand{\TaskDinnerPlanVerifierGlmFiveThreeFlashMedian}{8.1k and 5.5k}
+\newcommand{\TaskDinnerPlanVerifierGlmFiveThreeFlashMax}{115k and 359k}
+\newcommand{\TaskDinnerPlanVerifierGlmFiveThreeFlashNoTool}{13}
+\newcommand{\TaskDinnerPlanVerifierGlmFiveThreeFlashNoToolRight}{5}
+\newcommand{\TaskMinesweeperVerifierGlmFiveThreeFlashInputDelta}{-77}
+\newcommand{\TaskMinesweeperVerifierGlmFiveThreeFlashCostDelta}{-46}
+\newcommand{\TaskMinesweeperVerifierGlmFiveThreeFlashRight}{8/30 and 7/30}
+\newcommand{\TaskMinesweeperVerifierGlmFiveThreeFlashCalls}{4.0 and 1.6}
+\newcommand{\TaskMinesweeperVerifierGlmFiveThreeFlashInput}{17.5k and 4.1k}
+\newcommand{\TaskMinesweeperVerifierGlmFiveThreeFlashMedian}{16.5k and 2.4k}
+\newcommand{\TaskMinesweeperVerifierGlmFiveThreeFlashMax}{38k and 14k}
+\newcommand{\TaskMinesweeperVerifierGlmFiveThreeFlashNoTool}{18}
+\newcommand{\TaskMinesweeperVerifierGlmFiveThreeFlashNoToolRight}{1}
+\newcommand{\TaskPogoCalculateVerifierGlmFiveThreeFlashInputDelta}{-83}
+\newcommand{\TaskPogoCalculateVerifierGlmFiveThreeFlashCostDelta}{-71}
+\newcommand{\TaskPogoCalculateVerifierGlmFiveThreeFlashRight}{29/30 and 27/30}
+\newcommand{\TaskPogoCalculateVerifierGlmFiveThreeFlashCalls}{7.8 and 4.4}
+\newcommand{\TaskPogoCalculateVerifierGlmFiveThreeFlashInput}{67.8k and 11.5k}
+\newcommand{\TaskPogoCalculateVerifierGlmFiveThreeFlashMedian}{34.6k and 10.3k}
+\newcommand{\TaskPogoCalculateVerifierGlmFiveThreeFlashMax}{404k and 23k}
+\newcommand{\TaskPogoCalculateVerifierGlmFiveThreeFlashNoTool}{0}
+\newcommand{\TaskPogoCalculateVerifierGlmFiveThreeFlashNoToolRight}{0}
+\newcommand{\TaskRsuNextVestGlmFiveThreeFlashInputDelta}{-62}
+\newcommand{\TaskRsuNextVestGlmFiveThreeFlashCostDelta}{-46}
+\newcommand{\TaskRsuNextVestGlmFiveThreeFlashRight}{25/30 and 21/30}
+\newcommand{\TaskRsuNextVestGlmFiveThreeFlashCalls}{5.0 and 2.9}
+\newcommand{\TaskRsuNextVestGlmFiveThreeFlashInput}{24.8k and 9.4k}
+\newcommand{\TaskRsuNextVestGlmFiveThreeFlashMedian}{24.0k and 8.4k}
+\newcommand{\TaskRsuNextVestGlmFiveThreeFlashMax}{40k and 48k}
+\newcommand{\TaskRsuNextVestGlmFiveThreeFlashNoTool}{0}
+\newcommand{\TaskRsuNextVestGlmFiveThreeFlashNoToolRight}{0}
+\newcommand{\TaskTetrisVerifierGlmFiveThreeFlashInputDelta}{-56}
+\newcommand{\TaskTetrisVerifierGlmFiveThreeFlashCostDelta}{-44}
+\newcommand{\TaskTetrisVerifierGlmFiveThreeFlashRight}{18/30 and 16/30}
+\newcommand{\TaskTetrisVerifierGlmFiveThreeFlashCalls}{12.8 and 8.3}
+\newcommand{\TaskTetrisVerifierGlmFiveThreeFlashInput}{124.3k and 54.4k}
+\newcommand{\TaskTetrisVerifierGlmFiveThreeFlashMedian}{74.7k and 20.0k}
+\newcommand{\TaskTetrisVerifierGlmFiveThreeFlashMax}{412k and 298k}
+\newcommand{\TaskTetrisVerifierGlmFiveThreeFlashNoTool}{1}
+\newcommand{\TaskTetrisVerifierGlmFiveThreeFlashNoToolRight}{0}
+\newcommand{\TaskAccessControlPolicyEvaluatorGlmFiveThreeFlashInputDelta}{-42}
+\newcommand{\TaskAccessControlPolicyEvaluatorGlmFiveThreeFlashCostDelta}{-29}
+\newcommand{\TaskAccessControlPolicyEvaluatorGlmFiveThreeFlashRight}{24/30 and 22/30}
+\newcommand{\TaskAccessControlPolicyEvaluatorGlmFiveThreeFlashCalls}{7.2 and 4.6}
+\newcommand{\TaskAccessControlPolicyEvaluatorGlmFiveThreeFlashInput}{47.6k and 27.4k}
+\newcommand{\TaskAccessControlPolicyEvaluatorGlmFiveThreeFlashMedian}{42.7k and 13.1k}
+\newcommand{\TaskAccessControlPolicyEvaluatorGlmFiveThreeFlashMax}{92k and 162k}
+\newcommand{\TaskAccessControlPolicyEvaluatorGlmFiveThreeFlashNoTool}{0}
+\newcommand{\TaskAccessControlPolicyEvaluatorGlmFiveThreeFlashNoToolRight}{0}
+\newcommand{\TaskDependencyOrderAnalyzerGlmFiveThreeFlashInputDelta}{-83}
+\newcommand{\TaskDependencyOrderAnalyzerGlmFiveThreeFlashCostDelta}{-79}
+\newcommand{\TaskDependencyOrderAnalyzerGlmFiveThreeFlashRight}{14/30 and 12/30}
+\newcommand{\TaskDependencyOrderAnalyzerGlmFiveThreeFlashCalls}{3.9 and 1.2}
+\newcommand{\TaskDependencyOrderAnalyzerGlmFiveThreeFlashInput}{16.0k and 2.7k}
+\newcommand{\TaskDependencyOrderAnalyzerGlmFiveThreeFlashMedian}{16.5k and 2.3k}
+\newcommand{\TaskDependencyOrderAnalyzerGlmFiveThreeFlashMax}{17k and 4k}
+\newcommand{\TaskDependencyOrderAnalyzerGlmFiveThreeFlashNoTool}{24}
+\newcommand{\TaskDependencyOrderAnalyzerGlmFiveThreeFlashNoToolRight}{8}
+\newcommand{\TaskGroceryBasketOptimizerGlmFiveThreeFlashInputDelta}{-80}
+\newcommand{\TaskGroceryBasketOptimizerGlmFiveThreeFlashCostDelta}{-68}
+\newcommand{\TaskGroceryBasketOptimizerGlmFiveThreeFlashRight}{24/30 and 20/30}
+\newcommand{\TaskGroceryBasketOptimizerGlmFiveThreeFlashCalls}{4.0 and 1.4}
+\newcommand{\TaskGroceryBasketOptimizerGlmFiveThreeFlashInput}{16.9k and 3.4k}
+\newcommand{\TaskGroceryBasketOptimizerGlmFiveThreeFlashMedian}{16.8k and 2.3k}
+\newcommand{\TaskGroceryBasketOptimizerGlmFiveThreeFlashMax}{21k and 9k}
+\newcommand{\TaskGroceryBasketOptimizerGlmFiveThreeFlashNoTool}{18}
+\newcommand{\TaskGroceryBasketOptimizerGlmFiveThreeFlashNoToolRight}{10}
+\newcommand{\TaskLibraryShelfReadingAuditGlmFiveThreeFlashInputDelta}{-78}
+\newcommand{\TaskLibraryShelfReadingAuditGlmFiveThreeFlashCostDelta}{-73}
+\newcommand{\TaskLibraryShelfReadingAuditGlmFiveThreeFlashRight}{23/30 and 18/30}
+\newcommand{\TaskLibraryShelfReadingAuditGlmFiveThreeFlashCalls}{5.4 and 2.1}
+\newcommand{\TaskLibraryShelfReadingAuditGlmFiveThreeFlashInput}{25.6k and 5.5k}
+\newcommand{\TaskLibraryShelfReadingAuditGlmFiveThreeFlashMedian}{23.8k and 5.3k}
+\newcommand{\TaskLibraryShelfReadingAuditGlmFiveThreeFlashMax}{35k and 8k}
+\newcommand{\TaskLibraryShelfReadingAuditGlmFiveThreeFlashNoTool}{0}
+\newcommand{\TaskLibraryShelfReadingAuditGlmFiveThreeFlashNoToolRight}{0}
+\newcommand{\TaskScheduleChangeReconcilerGlmFiveThreeFlashInputDelta}{-62}
+\newcommand{\TaskScheduleChangeReconcilerGlmFiveThreeFlashCostDelta}{-45}
+\newcommand{\TaskScheduleChangeReconcilerGlmFiveThreeFlashRight}{24/30 and 20/30}
+\newcommand{\TaskScheduleChangeReconcilerGlmFiveThreeFlashCalls}{4.1 and 1.8}
+\newcommand{\TaskScheduleChangeReconcilerGlmFiveThreeFlashInput}{18.3k and 6.9k}
+\newcommand{\TaskScheduleChangeReconcilerGlmFiveThreeFlashMedian}{17.4k and 2.7k}
+\newcommand{\TaskScheduleChangeReconcilerGlmFiveThreeFlashMax}{41k and 81k}
+\newcommand{\TaskScheduleChangeReconcilerGlmFiveThreeFlashNoTool}{18}
+\newcommand{\TaskScheduleChangeReconcilerGlmFiveThreeFlashNoToolRight}{11}
+\newcommand{\TaskBaseballEliminationProofGlmFiveThreeFlashInputDelta}{-67}
+\newcommand{\TaskBaseballEliminationProofGlmFiveThreeFlashCostDelta}{-57}
+\newcommand{\TaskBaseballEliminationProofGlmFiveThreeFlashRight}{26/30 and 23/30}
+\newcommand{\TaskBaseballEliminationProofGlmFiveThreeFlashCalls}{5.9 and 3.9}
+\newcommand{\TaskBaseballEliminationProofGlmFiveThreeFlashInput}{37.1k and 12.1k}
+\newcommand{\TaskBaseballEliminationProofGlmFiveThreeFlashMedian}{32.9k and 11.3k}
+\newcommand{\TaskBaseballEliminationProofGlmFiveThreeFlashMax}{68k and 36k}
+\newcommand{\TaskBaseballEliminationProofGlmFiveThreeFlashNoTool}{0}
+\newcommand{\TaskBaseballEliminationProofGlmFiveThreeFlashNoToolRight}{0}
+\newcommand{\TaskChordChartTransposeGlmFiveThreeFlashInputDelta}{-63}
+\newcommand{\TaskChordChartTransposeGlmFiveThreeFlashCostDelta}{-45}
+\newcommand{\TaskChordChartTransposeGlmFiveThreeFlashRight}{6/30 and 4/30}
+\newcommand{\TaskChordChartTransposeGlmFiveThreeFlashCalls}{4.1 and 2.2}
+\newcommand{\TaskChordChartTransposeGlmFiveThreeFlashInput}{20.2k and 7.4k}
+\newcommand{\TaskChordChartTransposeGlmFiveThreeFlashMedian}{19.9k and 6.0k}
+\newcommand{\TaskChordChartTransposeGlmFiveThreeFlashMax}{30k and 22k}
+\newcommand{\TaskChordChartTransposeGlmFiveThreeFlashNoTool}{2}
+\newcommand{\TaskChordChartTransposeGlmFiveThreeFlashNoToolRight}{0}
+\newcommand{\TaskCrosswordGridNumberingGlmFiveThreeFlashInputDelta}{-65}
+\newcommand{\TaskCrosswordGridNumberingGlmFiveThreeFlashCostDelta}{-61}
+\newcommand{\TaskCrosswordGridNumberingGlmFiveThreeFlashRight}{25/30 and 26/30}
+\newcommand{\TaskCrosswordGridNumberingGlmFiveThreeFlashCalls}{5.6 and 3.1}
+\newcommand{\TaskCrosswordGridNumberingGlmFiveThreeFlashInput}{29.7k and 10.5k}
+\newcommand{\TaskCrosswordGridNumberingGlmFiveThreeFlashMedian}{21.0k and 4.3k}
+\newcommand{\TaskCrosswordGridNumberingGlmFiveThreeFlashMax}{237k and 139k}
+\newcommand{\TaskCrosswordGridNumberingGlmFiveThreeFlashNoTool}{0}
+\newcommand{\TaskCrosswordGridNumberingGlmFiveThreeFlashNoToolRight}{0}
+\newcommand{\TaskDegreeAuditCheckerGlmFiveThreeFlashInputDelta}{-72}
+\newcommand{\TaskDegreeAuditCheckerGlmFiveThreeFlashCostDelta}{-52}
+\newcommand{\TaskDegreeAuditCheckerGlmFiveThreeFlashRight}{16/30 and 15/30}
+\newcommand{\TaskDegreeAuditCheckerGlmFiveThreeFlashCalls}{4.0 and 1.4}
+\newcommand{\TaskDegreeAuditCheckerGlmFiveThreeFlashInput}{18.3k and 5.1k}
+\newcommand{\TaskDegreeAuditCheckerGlmFiveThreeFlashMedian}{18.1k and 3.4k}
+\newcommand{\TaskDegreeAuditCheckerGlmFiveThreeFlashMax}{25k and 8k}
+\newcommand{\TaskDegreeAuditCheckerGlmFiveThreeFlashNoTool}{17}
+\newcommand{\TaskDegreeAuditCheckerGlmFiveThreeFlashNoToolRight}{6}
+\newcommand{\TaskSecretSantaMatcherGlmFiveThreeFlashInputDelta}{-62}
+\newcommand{\TaskSecretSantaMatcherGlmFiveThreeFlashCostDelta}{-51}
+\newcommand{\TaskSecretSantaMatcherGlmFiveThreeFlashRight}{26/30 and 25/30}
+\newcommand{\TaskSecretSantaMatcherGlmFiveThreeFlashCalls}{3.1 and 2.4}
+\newcommand{\TaskSecretSantaMatcherGlmFiveThreeFlashInput}{14.8k and 5.6k}
+\newcommand{\TaskSecretSantaMatcherGlmFiveThreeFlashMedian}{7.9k and 4.1k}
+\newcommand{\TaskSecretSantaMatcherGlmFiveThreeFlashMax}{108k and 29k}
+\newcommand{\TaskSecretSantaMatcherGlmFiveThreeFlashNoTool}{2}
+\newcommand{\TaskSecretSantaMatcherGlmFiveThreeFlashNoToolRight}{1}
+\newcommand{\AblationWaveformDedupExactRight}{57/60}
+\newcommand{\AblationWaveformDedupMinhashRight}{58/60}
+\newcommand{\AblationWaveformToolSelectRight}{56/60}
+\newcommand{\AblationWaveformHashlineRight}{58/60}
+\newcommand{\AblationWaveformAllowlistRight}{56/60}
+\newcommand{\AblationWaveformSkillPreloadRight}{57/60}
+\newcommand{\AblationWaveformSchemaTrimRight}{57/60}
+\newcommand{\AblationWaveformWorkspacePreviewRight}{57/60}
+\newcommand{\AblationWaveformHintsRight}{54/60}
+\newcommand{\AblationWaveformFinalRight}{171/180}
+\newcommand{\AblationWaveformFinalWpRight}{175/180}
+\newcommand{\AblationWaveformFinalWpProbRight}{176/180}
+\newcommand{\AblationWaveformRight}{171/180}
+\newcommand{\AblationDshRight}{172/180}
+\newcommand{\HeldoutArxivSourceInputDelta}{-77}
+\newcommand{\HeldoutArxivSourceCostDelta}{-45}
+\newcommand{\HeldoutArxivSourceCallsDelta}{-46}
+\newcommand{\HeldoutArxivSourceMedianBase}{59k}
+\newcommand{\HeldoutArxivSourceMedianMethod}{15k}
+\newcommand{\HeldoutMetroRoutePlannerInputDelta}{+49}
+\newcommand{\HeldoutMetroRoutePlannerCostDelta}{+16}
+\newcommand{\HeldoutMetroRoutePlannerCallsDelta}{+17}
+\newcommand{\HeldoutMetroRoutePlannerMedianBase}{122k}
+\newcommand{\HeldoutMetroRoutePlannerMedianMethod}{87k}

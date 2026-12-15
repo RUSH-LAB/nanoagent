@@ -46,6 +46,15 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  # Pearl Research: on 2026-12-14 OpenRouter listed it for glm-5.3-flash with tools, reasoning effort, 100% uptime over
+  # the last day, the model's whole context and output (fp4: 943718 of 1048576), at flat list prices and no cache
+  # write price. The second model of Task 0.
+  z-ai/glm-5.3-flash:
+    provider: pearl-research
+    max_output_tokens: 943718
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.07, cached_input: 0.015, cache_write: 0.07, output: 0.24}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
@@ -63,3 +72,5 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}
+  # dsh with plugins from its fork (benchmark/waveform-fork), run as dsh is.
+  waveform-base: {sandbox: danger-full-access, skills: .agents/skills}

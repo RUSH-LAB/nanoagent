@@ -1,0 +1,38 @@
+# The final optimization: waveform-final-wp, with bash's description trimmed and relative paths, plus the probabilistic
+# plugins table-sketch (Count-Min TopK), line-dedup (Bloom filter) and output-cap (seeded sampling)
+# (github.com/hosung-k1m/waveform, waveform/plugins).
+base: waveform-base
+dsh_patch: |
+  - insert:
+      - id: waveform-tool-allowlist
+        name: '$WAVEFORM_FORK/waveform/dist/tool-allowlist.mjs'
+        config: {allow: [bash, read, write, skill, read_image], statsFile: !!js process.env.DSH_HOME + '/waveform/tool-allowlist.jsonl'}
+      - id: waveform-skill-preload
+        name: '$WAVEFORM_FORK/waveform/dist/skill-preload.mjs'
+        config: {maxSkills: 1, dropCatalog: true, statsFile: !!js process.env.DSH_HOME + '/waveform/skill-preload.jsonl'}
+      - id: waveform-schema-trim
+        name: '$WAVEFORM_FORK/waveform/dist/schema-trim.mjs'
+        config: {dropParams: {'*': [sandbox_permissions, justification], bash: [description]}, statsFile: !!js process.env.DSH_HOME + '/waveform/schema-trim.jsonl'}
+      - id: waveform-run-hints
+        name: '$WAVEFORM_FORK/waveform/dist/run-hints.mjs'
+        config:
+          hints:
+            - 'There is no /tmp here: write any scratch files in the current working directory.'
+            - 'Commands start in the working directory: use relative paths, without cd.'
+            - 'Your final reply is only what the skill''s output format asks for, with no summary or explanation around it.'
+          statsFile: !!js process.env.DSH_HOME + '/waveform/run-hints.jsonl'
+      - id: waveform-workspace-preview
+        name: '$WAVEFORM_FORK/waveform/dist/workspace-preview.mjs'
+        config: {maxDepth: 2, maxEntries: 60, maxFileBytes: 4096, maxTotalBytes: 12288, relativePaths: true, statsFile: !!js process.env.DSH_HOME + '/waveform/workspace-preview.jsonl'}
+      - id: waveform-path-relativize
+        name: '$WAVEFORM_FORK/waveform/dist/path-relativize.mjs'
+        config: {statsFile: !!js process.env.DSH_HOME + '/waveform/path-relativize.jsonl'}
+      - id: waveform-table-sketch
+        name: '$WAVEFORM_FORK/waveform/dist/table-sketch.mjs'
+        config: {statsFile: !!js process.env.DSH_HOME + '/waveform/table-sketch.jsonl'}
+      - id: waveform-line-dedup
+        name: '$WAVEFORM_FORK/waveform/dist/line-dedup.mjs'
+        config: {statsFile: !!js process.env.DSH_HOME + '/waveform/line-dedup.jsonl'}
+      - id: waveform-output-cap
+        name: '$WAVEFORM_FORK/waveform/dist/output-cap.mjs'
+        config: {statsFile: !!js process.env.DSH_HOME + '/waveform/output-cap.jsonl'}
