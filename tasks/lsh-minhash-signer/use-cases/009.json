@@ -1,0 +1,7 @@
+{
+  "prompt": "For my lecture demo I shingled the Gettysburg Address into lowercase four-word windows, dump attached. With 24 hash functions and seed 1863, what signature should my implementation produce?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "shingles.json": "use-cases/files/009/shingles.json"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "With 8 bands of 8 rows on these 64-value signatures from my shop listings, is anything a candidate for mug-speckled-12oz-oatmeal? The 16 oz listing is almost word for word the same, so I'd expect that one at least.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "signatures.jsonl": "use-cases/files/007/signatures.jsonl"
+  }
+}

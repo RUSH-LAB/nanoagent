@@ -1,0 +1,7 @@
+{
+  "prompt": "Our inbox deduper treats this forwarded email oddly, so I dumped its shingles. The meeting announcement is in there twice, once in my forwarding note pasted from Outlook and once in Priya's original underneath. How many distinct shingles does it have, and what's its signature with 10 hashes and seed 99?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "shingles.json": "use-cases/files/007/shingles.json"
+  }
+}

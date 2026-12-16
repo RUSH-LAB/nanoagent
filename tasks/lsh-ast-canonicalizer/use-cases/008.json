@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm making slides on how code-similarity tools see a program once the names are gone, and I'd like to use our api_helpers.py as the example. Can you produce its canonical version next to it?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "api_helpers.py": "use-cases/files/008/api_helpers.py"
+  }
+}

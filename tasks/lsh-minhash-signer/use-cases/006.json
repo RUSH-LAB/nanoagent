@@ -1,0 +1,7 @@
+{
+  "prompt": "Our plagiarism checker flagged a student's homework, and the student swears they wrote it alone. Before I take this any further I'd like to be sure our MinHash code isn't at fault. I've attached the AST shingles the checker pulled from the program. What signature should it get with 16 hash functions and seed 1729?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "shingles.json": "use-cases/files/006/shingles.json"
+  }
+}

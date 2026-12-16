@@ -1,0 +1,7 @@
+{
+  "prompt": "Our clone detector runs every file in the package through 5-shingles, even the init file that does nothing but set the version string. Could you make its shingles.csv so the set is complete?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "__init__.py": "use-cases/files/006/__init__.py"
+  }
+}

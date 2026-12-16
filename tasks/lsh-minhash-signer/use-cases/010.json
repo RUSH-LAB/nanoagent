@@ -1,0 +1,7 @@
+{
+  "prompt": "Our catalog dedup keeps treating two listings of the same album as different. Here are the shingles of the first listing's track list. Can you give me its signature with 12 hashes and seed 8, and the number of distinct shingles?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "shingles.json": "use-cases/files/010/shingles.json"
+  }
+}

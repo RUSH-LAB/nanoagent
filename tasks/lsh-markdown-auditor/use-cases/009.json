@@ -1,0 +1,7 @@
+{
+  "prompt": "TA here. Students say they get errors when they copy code out of the lab 6 handout. Check every Python block in it please.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "lab6.md": "use-cases/files/009/lab6.md"
+  }
+}
