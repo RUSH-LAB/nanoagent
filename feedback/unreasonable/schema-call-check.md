@@ -46,3 +46,13 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #56 (23saraw, NetID not given in the PR; Sara Wan): Add use cases 006-010 to bill-split, meal-plan-grocery, schema-call-check, tool-index and word-guess
+- Merged: yes
+- What changed: added use cases 006-010 (30-38-call logs from five agent domains: shopping, cloud ops with PascalCase parameters, analytics arrays, travel enums, a coding agent; one with an integer enum written 1.0; verifier_006.py-010.py). Skill, cases 001-005 and the solver unchanged.
+- Review points it touches:
+  - Decision (drop: developer-only, any JSON Schema validator does it, author's own error names): not addressed.
+  - Difficulty: PR's Codex pilot 10/10 right, 4.0 mean tool calls.
+- Your update:

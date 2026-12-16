@@ -49,3 +49,13 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #56 (23saraw, NetID not given in the PR; Sara Wan): Add use cases 006-010 to bill-split, meal-plan-grocery, schema-call-check, tool-index and word-guess
+- Merged: yes
+- What changed: added use cases 006-010 (larger household recipe books; one case cooks from two books; one has a pantry item in a family the recipes do not use). verifiers/groceries.py: recipes() and expected() take the starting files to read (default recipes.txt), so a case can use two books; cases 001-005 and their expected answers unchanged. Skill unchanged.
+- Review points it touches:
+  - Decision (revise: no conversion between volume, weight and counts, so answers like flour in millilitres): not addressed; the skill and unit rules are unchanged.
+  - Difficulty: PR's Codex pilot 10/10 right, 4.5 mean tool calls.
+- Your update:

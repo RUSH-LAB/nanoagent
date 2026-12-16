@@ -46,3 +46,13 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #56 (23saraw, NetID not given in the PR; Sara Wan): Add use cases 006-010 to bill-split, meal-plan-grocery, schema-call-check, tool-index and word-guess
+- Merged: yes
+- What changed: added use cases 006-010 (18-25-tool exports; two cases merge three server exports; one has "U.S." ending a sentence). verifiers/index.py: expected() takes the tool lists to read (default tools.json); cases 001-005 and their expected answers unchanged. Skill unchanged.
+- Review points it touches:
+  - Decision (drop: developer-only text formatting under the author's own rules): not addressed.
+  - Difficulty: PR's Codex pilot 10/10 right, 5.3 mean tool calls.
+- Your update:

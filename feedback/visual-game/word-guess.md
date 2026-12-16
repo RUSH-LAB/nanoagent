@@ -46,3 +46,13 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #56 (23saraw, NetID not given in the PR; Sara Wan): Add use cases 006-010 to bill-split, meal-plan-grocery, schema-call-check, tool-index and word-guess
+- Merged: yes
+- What changed: added use cases 006-010 (guesses taken from an app event log, a support ticket, an in-app bug report, a debug replay and a multi-player CSV export; the hidden word looked up in a puzzle schedule (puzzles.csv) where needed, one answer not in the allowed-word list; verifier_006.py-010.py). Skill, cases 001-005 and referee.py unchanged.
+- Review points it touches:
+  - Decision (drop: refereeing a Wordle-style game is developer testing and a game): not addressed; the new cases recast it as support and QA work on logs.
+  - Difficulty: PR's Codex pilot 7/10 right, 5.5 mean tool calls (005, 008, 009 wrong: attempts miscounted).
+- Your update:
