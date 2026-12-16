@@ -1,17 +1,17 @@
 ---
 name: review-verifier
-description: Fill the "Deterministic verifier judged by LLMs" part of one task's review in feedback/<file>.md, once a human has filled the rest. Use when asked to review or judge a task's verifier.
+description: Fill the "Deterministic verifier judged by LLMs" part of one task's review in feedback/<verdict>/<task>.md, once a human has filled the rest. Use when asked to review or judge a task's verifier.
 ---
 
 # Review a task's verifier
 
-The argument is a task's review section in `feedback/<file>.md`, given by its `@feedback/<file>.md#L<from>-<to>` lines or by `<file> <task>`. The section starts at `## [ ] <task>` and runs to the next `## `. Its task is `tasks/<task>/`.
+The argument is a task's review file `feedback/<verdict>/<task>.md`, given by its `@feedback/<verdict>/<task>.md` path or by `<verdict> <task>`. The file starts at `# [ ] <task>`. Its task is `tasks/<task>/`.
 
 This skill helps a human reviewer. It does not judge whether a run is right; that is still the job of the deterministic verifier.
 
 ## 1. The human goes first
 
-Run this skill only after a human has filled every field before `Deterministic verifier judged by LLMs:`: in `### [ ] Task prompt`, Example, Natural or too structured and its Reason; in `### [ ] Skills`, every field and Reason; in `### [ ] Verifier`, the `No LLM involved in the verifier` check mark, ticked `[x]`. `N/A` counts as filled. Tool bundle or custom's Reason is filled when both `Why custom:` and `Why bundle:` under it are. If any is empty, stop, name the empty fields, and change nothing.
+Run this skill only after a human has filled every field before `Deterministic verifier judged by LLMs:`: in `## [ ] Task prompt`, Example, Natural or too structured and its Reason; in `## [ ] Skills`, every field and Reason; in `## [ ] Verifier`, the `No LLM involved in the verifier` check mark, ticked `[x]`. `N/A` counts as filled. Tool bundle or custom's Reason is filled when both `Why custom:` and `Why bundle:` under it are. If any is empty, stop, name the empty fields, and change nothing.
 
 ## 2. Read the task
 

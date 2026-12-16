@@ -1,0 +1,51 @@
+# [ ] pt-constraint-check
+
+**Decision: Revise. A real need (an adviser checks a proposal against the client's limits before sending it), but case 002's prompt lists NVTX, ORBL, QNTM, HLXA and PWRG while its verifier uses NVDA, AAPL, MSFT, UNH and XOM, so an agent that follows the prompt is marked wrong; make the two match, with real tickers**
+
+Author: Lijia Huang (lijiahuang1998)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
+
+Type: validation, portfolio limits
+
+Difficulty: Easy
+  - Reason: Each check is a comparison with a limit given in the prompt; the only traps are adding up each industry's weights, a weight exactly at its limit being fine, a negative weight, weights that do not add up to 100%, and an all-cash portfolio
+
+Skill summary: Before sending a client a proposed portfolio, an adviser checks it against the limits agreed with that client, such as at most 25% in any one stock, at most 45% in one industry, at least 5% kept in cash and only the stocks the client allows; it lists every limit the proposal breaks and which stock, industry or cash line breaks it; for example, 27% in Coinbase breaks the 25% cap, Coinbase is not on the allowed list, and 2% cash is under the 5% minimum
+
+Background (non-technical general description): Investment advisers and fund managers agree limits with each client, such as how much may sit in one stock or one industry sector and how much must stay in cash, and they check each proposed portfolio against those limits before trading. A compliance analyst or portfolio manager would need this check done. The rules are summarized in the skill.
+
+## [ ] Task prompt
+
+- Example: Our moderate-risk client's proposed allocation is attached (the CASH row is the cash weight). Their limits: max 25% in any one position, max 45% per sector, at least 5% cash, and they only allow NVDA, AAPL, MSFT, UNH, JNJ, XOM and CVX. Does it comply? List anything it breaks.
+- Natural or too structured: Natural
+  - Reason: N/A
+
+## [ ] Skills
+
+- Tool bundle or custom: Bundle
+  - Reason:
+    - Why custom: N/A
+    - Why bundle: Any adviser or portfolio manager who checks a proposed allocation against client limits can use it, and it can work together with other skills
+- Unique and specific to the task prompt: No
+  - Reason: It works for any allocation and any set of investor limits, not just this prompt
+- Reasonable: Yes
+  - Reason: Advisers really check a proposal against a client's limits before sending it
+- Why this specific skill: The rule names, what each rule's subject is and the at-the-limit tolerance are fixed by this skill
+- Could other common skills do it: N/A
+  - Reason: This skill is already general
+
+## [ ] Verifier
+
+- [x] No LLM involved in the verifier
+
+Deterministic verifier judged by LLMs:
+
+- Reasonable: Partly
+  - Reason: It checks the verdict and every violation line, and the expected lines are computed by the solver in verifiers/rules.py from the limits and holdings, and every format rule it enforces is in the skill's Output format. But use case 002's prompt lists the holdings NVTX, ORBL, QNTM, HLXA and PWRG while verifier_002.py:6 uses NVDA, AAPL, MSFT, UNH and XOM, so it expects a compliant answer where the prompt's own tickers are all outside the allowed list
+- Too vague, what it would miss: Not too vague; it compares the verdict line exactly and the set of violation lines exactly, and rejects a missing, extra or repeated line
+- Corner cases: Use case 002 as above: an agent that follows the prompt reports five disallowed-ticker violations and is marked wrong. Otherwise at-the-limit values are handled with a 1e-9 tolerance and sums are rounded to 12 decimals, and the empty-holdings case 004 is covered; matching is case-sensitive, so "violation:" or a lower-case subject is rejected
+
+Feedback from human on verifiers:
+
+TBA

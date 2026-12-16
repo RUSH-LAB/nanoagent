@@ -1,0 +1,48 @@
+# [ ] tonylexfi-vintage-guard
+
+**Decision: Drop. Not concrete enough as an everyday need: finding which version of a number was the latest known at a past moment is niche forecasting work (backtesting a model), the St. Louis Fed's ALFRED database already gives past versions of public figures for any date, and with the release log attached it is a basic filter (versions published by the moment, the latest for each month), like pt-news-asof and pt-purged-walkforward**
+
+Author: tonylexfi
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
+
+Type: data cleaning, economic data
+
+Skill summary: It finds which version of a number was the latest one known at a given moment in the past: government figures such as the monthly US jobs count are first published as an estimate and then corrected in later months; an economist testing a forecast model asks what each month's figure was believed to be at a past moment, so the model is judged only on what it could have known then; from a log of every version published and when, it picks for each month the latest version published by that moment; for example, total US jobs for August 2024 were first published on September 6 as 158,779 thousand, corrected on October 4 at 12:30 UTC to 158,851 and on November 1 to 158,770, so at 12:30 UTC on October 4 the figure was 158,851 (a version published at exactly the moment counts)
+
+Background (non-technical general description): Economic statistics such as employment or inflation figures are published and then revised several times, so the number known for a month changes as time passes. Forecasters testing a model on past data must use only what was known at the time, because using later revisions gives them an unfair advantage called look-ahead bias. This task rebuilds the data as it stood at a chosen past moment
+
+## [ ] Task prompt
+
+- Example: I'm backtesting our nowcast and need payrolls and housing starts exactly as they stood at 12:30 UTC on October 4, 2024, the moment the September jobs report came out. Attached is the release log our data team keeps, every release and revision. Which value was current for each month at that point?
+- Natural or too structured: Natural
+  - Reason: N/A
+
+## [ ] Skills
+
+- Tool bundle or custom: Both
+  - Reason:
+    - Why custom: The skill assumes the team's own release log columns and its rule for which release is current
+    - Why bundle: Any forecaster or economist backtesting can use it, and it can work together with other data skills
+- Unique and specific to the task prompt: No
+  - Reason: It works for any series, cutoff and release log in this format
+- Reasonable: No
+  - Reason: Niche backtesting work that a public tool (ALFRED) already does; with the log attached it is a basic filter
+- Why this specific skill: The current release depends on latest publication, then revision, then release id as text, and on the cutoff counting
+- Could other common skills do it: No
+  - Reason: The tie rules (a revision never beats a later publication, ids compared as text) exist only in the skill
+
+## [ ] Verifier
+
+- [x] No LLM involved in the verifier
+
+Deterministic verifier judged by LLMs:
+
+- Reasonable: Yes
+  - Reason: It checks the current release of each series and month the prompt asks for. The expected lines are computed by vintage.current from the case's log, with the cutoff typed into each verifier already converted to UTC (case 005 is 13:30Z for 8:30 in New York in December, which is right). The line format is stated in the skill
+- Too vague, what it would miss: Not too vague; every line with release id and value is compared exactly and in order
+- Corner cases: Timestamps are compared as strings (vintage.py:34), which works only because every log uses the same YYYY-MM-DDTHH:MM:SSZ form. Case 004's duplicate rows have ids 10000-10002 against R34-R36, so the text comparison of ids decides, which the skill states. The none answer is not tested
+
+Feedback from human on verifiers:
+
+TBA

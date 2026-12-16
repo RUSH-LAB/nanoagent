@@ -1,0 +1,49 @@
+# [ ] retirement-planner
+
+Author: vedant-80
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
+
+Type: simulation, retirement planning
+
+Difficulty: Easy
+  - Reason: A year-by-year loop; the traps are someone who can already retire now (case 003), savings that run out because spending is above income (case 004), never reaching the goal by 100 at a low return (case 005), and using the person's own rates over the defaults
+
+Skill summary: Someone asks "when can I retire?"; using the 4% rule (you can stop once your savings are 25 times your yearly spending), it grows their savings year by year from their age, savings, take-home pay and spending, with their expected returns, raises and inflation, and finds the first birthday they reach it, or says when it never happens; for example, at 50 with $2.2M invested, $200k take-home and $100k spending, they can retire at 52
+
+Background (non-technical general description): The 4% rule is a popular retirement guideline saying a person can sustainably withdraw about 4% of their invested savings each year, which means they need roughly 25 times their annual spending saved. People planning for financial independence use it to estimate the earliest age they could stop working. The rules are summarized in the skill.
+
+## [ ] Task prompt
+
+- Example: Just turned 50 and my wife keeps asking when I can stop working. We've got $2.2M invested, I take home about $200k a year after tax, and we spend around $100k. Going by the 4% rule, what age are we looking at?
+- Natural or too structured: Natural
+  - Reason: N/A
+
+## [ ] Skills
+
+- Tool bundle or custom: Bundle
+  - Reason:
+    - Why custom: N/A
+    - Why bundle: Anyone planning retirement can use it, and it can work together with other personal finance skills
+- Unique and specific to the task prompt: No
+  - Reason: It works for any age, savings, income and spending
+- Reasonable: Yes
+  - Reason: People really ask when they can stop working under the 4% rule
+- Why this specific skill: It fixes the exact year-by-year steps, the defaults and the cent rounding so the answer is one number
+- Could other common skills do it: N/A
+  - Reason: This skill is already general
+
+## [ ] Verifier
+
+- [x] No LLM involved in the verifier
+
+Deterministic verifier judged by LLMs:
+
+- Reasonable: Yes
+  - Reason: It checks the age, reason and balances the prompt leads to. The expected lines come from a Decimal replay (oracle.py) of the facts typed in each verifier, which match the prompts, and every line format is in the skill
+- Too vague, what it would miss: Not too vague; it compares every line exactly, down to the cent of Investments and Required
+- Corner cases: The checker also compares the final balance to the cent, which depends on the skill's own order of growth and rounding, though the person asked only for the age; and case 001 gives no rates, so its answer rests on the skill's default 9% return, a higher return than most retirement calculators assume. None found; the cent-exact balance depends on the rounding and order the skill states. A dollar sign or a thousands separator in the money lines is rejected, as the skill says
+
+Feedback from human on verifiers:
+
+TBA
