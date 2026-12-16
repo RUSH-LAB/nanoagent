@@ -55,5 +55,5 @@ Feedback from human on verifiers:
 - What changed: new task (replaces the dropped mbpp-verified-solver). Skill compare-harness-runs: from RUSH Lab benchmark run exports (runs.json), per harness passes/scored, unscored, mean input/output tokens, mean time per case and input-token change against a baseline; a case's result is its last attempt, a case with no verdict is unscored and out of every mean, harnesses pooled over all exports. 10 cases with real run exports (one to six runs.json each), shared solver verifiers/compare.py, env/ with no dependencies.
 - Review points it touches: every field is new (no earlier review).
   - Verifier: EXPECTED = compare.summary(case, baseline) computed from the case's runs.json files; no model.
-  - Difficulty: PR's Codex pilot reported in the PR body.
+  - Difficulty: PR's Codex pilot 10/10 right, 6.2 mean tool calls.
 - Your update:

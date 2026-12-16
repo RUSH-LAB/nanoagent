@@ -56,5 +56,5 @@ TBA
   - Decision (drop: developer job the tracing tools already show, general coding exercise): not addressed.
   - Skills: the cost rule now states half-up rounding.
   - Verifier: cost is computed exactly instead of with floats; the review's corner case (cost accepted within 0.0000005 and any digits, 0.0013684 passes) is unchanged, since check_answer is untouched.
-  - Difficulty: PR's Codex pilot reported for this task (see PR body).
+  - Difficulty: PR's Codex pilot 10/10 right, 4.3 mean tool calls.
 - Your update:
