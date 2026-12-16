@@ -1,0 +1,7 @@
+{
+  "prompt": "I may have pasted the weather word list onto last week's beach puzzle. Before I send the handout to the print shop, could you check every word on the list and mark where it is or that it's missing?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "rainy_day_handout.txt": "use-cases/files/008/rainy_day_handout.txt"
+  }
+}

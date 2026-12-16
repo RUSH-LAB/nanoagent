@@ -1,0 +1,7 @@
+{
+  "prompt": "We synchronized the clocks for the cycleway survey. At 07:30:29 Ada reached Canal Gate, Ben reached Market Gate and Jo reached Lock Gate. The observers wrote down three different colors. Using the attached timing sheet, can you reconstruct each rider's light, first chance to cross and wait?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "gate_timings.csv": "use-cases/files/006/gate_timings.csv"
+  }
+}

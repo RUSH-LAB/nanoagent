@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm annotating the shuttle GPS export for the depot. Each bus has several stop-line observations on its loop. Could you put the signal color, crossing time and delay alongside each observation from the attached timings? Keep the GPS rows in their original order so I can paste the results back.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "shuttle_plans.csv": "use-cases/files/008/shuttle_plans.csv",
+    "stop_line_log.csv": "use-cases/files/008/stop_line_log.csv"
+  }
+}

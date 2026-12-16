@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm leaving this instrument puzzle for the substitute who has my band class on Friday. Could you make her an answer key? A student spotted DRUM in three places, but there's only room for one set of coordinates beside each instrument.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "band_warmup.txt": "use-cases/files/006/band_warmup.txt"
+  }
+}

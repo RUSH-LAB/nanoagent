@@ -1,0 +1,7 @@
+{
+  "prompt": "The parcel hub sent a test cart out once a minute for the signal survey. They all reached Dock Road at the same second on the clock, but the later drivers reported a stop. A green began at 10:00:00 and the plan repeats 26 seconds green, 3 yellow and 30 red. What should each cart in the dispatch log have seen, and when could it go?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "dispatch_log.csv": "use-cases/files/009/dispatch_log.csv"
+  }
+}

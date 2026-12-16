@@ -1,0 +1,5 @@
+{
+  "prompt": "The reading room switched to a directory export that includes the branch in each reader's login. How many different readers used the terminals on June 8 and 9, 2026? I attached the sign-in export from the front desk.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {"terminal_signins.csv": "use-cases/files/006/terminal_signins.csv"}
+}
