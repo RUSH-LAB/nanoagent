@@ -1,0 +1,7 @@
+{
+  "prompt": "Which customers have a shipped order of more than $160? I just need a query that gives their customer ids, each one only once, highest id first.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "bookstore.db": "use-cases/files/009/bookstore.db"
+  }
+}

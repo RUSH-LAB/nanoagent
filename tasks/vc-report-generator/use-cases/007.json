@@ -1,0 +1,7 @@
+{
+  "prompt": "Lucira Health pitched us in 2015, the same year they went through YC. Can you redo the screening numbers as of then from the attached directory export? Competitors, risk score and recommendation.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

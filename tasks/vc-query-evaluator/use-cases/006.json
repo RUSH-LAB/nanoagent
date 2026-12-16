@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one: is anyone else in that YC export based in the same place as Lucira Health? If there are a few I'd do a day of founder coffees out there.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "companies.csv": "use-cases/files/006/companies.csv"
+  }
+}

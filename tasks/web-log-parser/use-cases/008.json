@@ -1,0 +1,7 @@
+{
+  "prompt": "The ticketing site fell over during the opening night of The Tempest, the night of March 14th. The theatre wants a breakdown of what went wrong between 11 pm and 1 am. Error log attached, times are server time.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "error.log": "use-cases/files/008/error.log"
+  }
+}

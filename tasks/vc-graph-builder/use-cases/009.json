@@ -1,0 +1,7 @@
+{
+  "prompt": "Our B2B software portfolio review wants a graph of Segment, Lever, Heap, Checkr, Deel, Amplitude and Weave, kept in that order. Could you give me the full edge list from the YC export attached, including any competition between them?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

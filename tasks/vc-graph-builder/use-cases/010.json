@@ -1,0 +1,7 @@
+{
+  "prompt": "hard tech section of the graph: oklo, rigetti, momentus, embark trucks, cruise. edges from the attached yc export",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding from Dana: \"Checkr's batchmates could be a warm intro path, but I only care about the hard-tech ones, the companies YC tags Industrials.\" Can you pull those out of the attached list for her?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "companies.csv": "use-cases/files/007/companies.csv"
+  }
+}

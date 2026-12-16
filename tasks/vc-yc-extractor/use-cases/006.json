@@ -1,0 +1,7 @@
+{
+  "prompt": "We're starting a proptech and construction thesis. On the YC directory page I saved (attached), which companies are listed under real estate and construction?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}

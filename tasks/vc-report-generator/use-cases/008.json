@@ -1,0 +1,7 @@
+{
+  "prompt": "clipboard, the shift covering app. from the attached yc export, competitors plus score and rec for 2026 please",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

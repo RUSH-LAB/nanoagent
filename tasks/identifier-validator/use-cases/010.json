@@ -1,0 +1,4 @@
+{
+  "prompt": "Weird one. Our Dublin supplier sent the same invoice twice, and the IBAN is different on each copy. The first says IE29 AIBK 9311 5212 3456 78 and the second says IE29 AIBK 9311 5221 3456 78. Can you check both and tell me which one is right?",
+  "verifier": "verifiers/verifier_010.py"
+}

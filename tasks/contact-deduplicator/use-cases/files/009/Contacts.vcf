@@ -1,0 +1,60 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//macOS 15.2//EN
+N:Albright;Ben;;;
+FN:Ben Albright
+EMAIL;type=INTERNET;type=HOME;type=pref:ben@albrightcycles.com
+TEL;type=CELL;type=VOICE;type=pref:415.555.0123
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//macOS 15.2//EN
+N:Nguyen;Chloe;;;
+FN:Chloe Nguyen
+EMAIL;type=INTERNET;type=HOME;type=pref:chloe.nguyen@gmail.com
+TEL;type=CELL;type=VOICE;type=pref:(510) 555-0186
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//macOS 15.2//EN
+N:;Albright Cycles;;;
+FN:Albright Cycles
+EMAIL;type=INTERNET;type=HOME;type=pref:  BEN@AlbrightCycles.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//macOS 15.2//EN
+N:(bike shop);Ben;;;
+FN:Ben (bike shop)
+TEL;type=CELL;type=VOICE;type=pref:(415) 555-0123
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//macOS 15.2//EN
+N:Lee;Marcus;;;
+FN:Marcus Lee
+EMAIL;type=INTERNET;type=HOME;type=pref:marcus.lee@protonmail.com
+TEL;type=CELL;type=VOICE;type=pref:510-555-0199
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//macOS 15.2//EN
+N:N.;Chloe;;;
+FN:Chloe N.
+EMAIL;type=INTERNET;type=HOME;type=pref:chloe.nguyen@berkeley.edu
+TEL;type=CELL;type=VOICE;type=pref:510 555 0186
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//macOS 15.2//EN
+N:;Grandma;;;
+FN:Grandma
+TEL;type=CELL;type=VOICE;type=pref:+1 707 555 0132
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//macOS 15.2//EN
+N:Rose;Grandma;;;
+FN:Grandma Rose
+TEL;type=CELL;type=VOICE;type=pref:707 555 0132
+END:VCARD

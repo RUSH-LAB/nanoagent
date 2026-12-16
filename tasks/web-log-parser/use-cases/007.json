@@ -1,0 +1,7 @@
+{
+  "prompt": "On call last night. The shipments API started failing around 3 and I restarted nginx at 3:30, server time. Using the attached error log, how many errors of each kind were there from 3 o'clock up to the restart? I don't want anything from the restart itself onward.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "error.log": "use-cases/files/007/error.log"
+  }
+}
