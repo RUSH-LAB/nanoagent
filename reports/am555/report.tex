@@ -1,5 +1,5 @@
 % The final report. From the repo's top:
-%   uv run --with matplotlib reports/am555/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   uv run --with matplotlib reports/am555/make_numbers.py    (writes numbers.tex, compare.tex, task0.tex, task0_tasks.tex, main_plot.pdf)
 %   cd reports/am555 && latexmk -pdf report.tex               (writes report.pdf; tectonic report.tex works too)
 % Every number in sections 0-9 is a macro from numbers.tex: never type one by hand. The appendix's numbers come from
 % the Empiric runs it names.
@@ -9,6 +9,16 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+% Fewer pages holding only floats.
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.8}
+\usepackage{needspace}
+% Lets \texttt task names break at their hyphens, so lines need no \sloppy.
+\usepackage[htt]{hyphenat}
+% hyphenat would also hyphenate after an underscore; break there without a hyphen instead.
+\renewcommand{\_}{\textunderscore\allowbreak}
 \input{numbers.tex}
 \newcommand{\DS}{DeepSeek V4.1 Flash}
 \newcommand{\QW}{Qwen 3.7 Flash}
@@ -32,6 +42,18 @@
 \begin{document}
 \maketitle
 
+\begin{abstract}
+\noindent Every call a coding agent makes re-sends its whole conversation, so a harness that takes fewer turns should read
+fewer tokens. We test this on Claude Code with \texttt{claude-onepass}, a variant whose three added lines of system
+prompt ask the agent to read every given file in one command, compute the answer in one script and reply as soon as the
+script answers. Over our ten data-engineering tasks (\D{Cases} cases, three runs each) on \DS{}, it changed input tokens
+by \D{InputChange}\% (95\% interval \D{InputLow}\% to \D{InputHigh}\%) and cost by \D{CostChange}\%, at \D{VariantRight}
+of \D{VariantRuns} runs right against the base's \D{BaseRight}. The saving held on the 50 cases not used to write the
+instruction, and it appears where the base explores above its minimum number of calls. On \QW{}, which follows such
+instructions less reliably, it had no measurable effect on calls or cost. Splitting the base's input by source shows
+that Claude Code's own tool definitions are its largest part, which points to the next change.
+\end{abstract}
+
 \section*{0. Explore and Evaluate the Benchmark (Task 0)}
 We ran every case of our tasks once on each of the benchmark's five reference harnesses (\texttt{claude}, \texttt{codex},
 \texttt{hermes}, \texttt{pi} and \texttt{dsh}, at the releases the benchmark pins), at benchmark version 0.6.2, on two
@@ -45,9 +67,13 @@ limits and prices OpenRouter lists for it). The commands:
 (claude's runs of fs72's tasks come from the comparison's sweeps in section 5, and the other four harnesses' from the
 same two commands restricted to \texttt{harnesses=[codex,hermes,pi,dsh]}.)
 
-Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency,
-and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{}
-runs cost \$\TotalCost{} in all.
+Table~\ref{tab:task0} gives, over all ten tasks, for each model and reference harness, the mean per run of cached, input
+(cached included) and output tokens and of latency, and the runs right. Appendix A gives the same table for each task
+separately, and under it where and why each failed run failed, by kind (the 900-second limit, a provider's 429, no answer
+block, no output file, a wrong answer), with its cases and, for wrong answers, the first one's verifier reason. The
+variant's runs are in section 8. The report's \TotalRuns{} runs, the comparison's included, cost \$\TotalCost{} in all.
+
+\input{task0.tex}
 
 \paragraph{What the runs show.} The reference harnesses have one run of every case, except claude, which has three
 from the comparison of sections 5--8. On \DS{} the harnesses answered almost every case right: claude
@@ -84,8 +110,6 @@ per call runs from \PiQwenThreeSevenFlashInputPerCall{} tokens for pi to \Hermes
 hermes, so input per run differs \QwenThreeSevenFlashInputSpread{}-fold between
 \QwenThreeSevenFlashMostInputHarness{} and \QwenThreeSevenFlashFewestInputHarness{}, and the harness with the most model
 calls per case, claude (\ClaudeQwenThreeSevenFlashModelCalls{}), is also the least accurate.
-
-{\sloppy\input{task0.tex}\par}
 
 \section*{1. Task Selection}
 Each of us contributes five tasks of our own, each a plain-text skill and ten use cases, so the report covers ten tasks
@@ -184,10 +208,10 @@ the saving appears and where it does not. Every task has cases built around an e
 saves calls by skipping a check shows up as wrong answers rather than as a saving. The prompts, files and verifiers are
 exactly as committed; only the harness changes.
 
-{\sloppy We wrote the variant's instruction by looking at four of am555's cases (\texttt{tonylexfi-evidence-audit} 002 and 009,
+We wrote the variant's instruction by looking at four of am555's cases (\texttt{tonylexfi-evidence-audit} 002 and 009,
 \texttt{tonylexfi-facility-link} 003, \texttt{tonylexfi-vintage-guard} 006); they are among the cases the comparison
 counts, and dropping them changes the direction of no task's result on either model. fs72's 50 cases played no part in
-writing it: he ran the finished variant on them, so they are a held-out test of the instruction.\par}
+writing it: he ran the finished variant on them, so they are a held-out test of the instruction.
 
 \section*{5. Baseline and Fair Comparisons}
 The baselines are the benchmark's reference harnesses as pinned in \texttt{benchmark/harnesses-npm/} and
@@ -280,7 +304,13 @@ appears where the base makes calls well above its minimum, and there it comes fr
 separate reads and repeated scripts on the file tasks, hand-paged calls on the API tasks. It reverses on the three tasks
 where the base works near the four-call minimum (\texttt{tonylexfi-drift-plan}, \texttt{tonylexfi-facility-link} and
 \texttt{lineage-license-check}): there the base mostly reads the files and answers without running a script at all, and
-the instruction to compute in one script adds a call rather than merging two.
+the instruction to compute in one script adds a call rather than merging two. Table~\ref{tab:compare} gives each task on each model, and Figure~\ref{fig:main} the runs right and input per task of every harness on \DS{}.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run (log scale), by task and harness, on \DS{} (\texttt{make\_numbers.py}).}\label{fig:main}
+\end{figure}
 
 \input{compare.tex}
 
@@ -299,7 +329,7 @@ runs a script more often (\D{TonylexfiDriftPlanVariantScripts}), which nets out 
 both misses are case 007, where the answer's lines must be sorted in plain character order and the variant's script put
 \texttt{Region} before \texttt{Email}.
 
-\paragraph{tonylexfi-evidence-audit.} The largest absolute saving: from \D{TonylexfiEvidenceAuditBaseCalls} to
+\paragraph{tonylexfi-evidence-audit.} The largest absolute saving among am555's tasks: from \D{TonylexfiEvidenceAuditBaseCalls} to
 \D{TonylexfiEvidenceAuditVariantCalls} calls and \D{TonylexfiEvidenceAuditInputChange}\% input tokens, every run right in
 both. The base reads the draft and the capture log in separate calls (\D{TonylexfiEvidenceAuditBaseReads} reads) and runs
 \D{TonylexfiEvidenceAuditBaseScripts} scripts, often a second one to compare characters; the variant makes
@@ -366,7 +396,7 @@ the \texttt{<answer>} block the skill asks for (\Q{BaseNoBlock} and \Q{VariantNo
 and \Q{VariantWrong}) and errors (\Q{BaseErrors} and \Q{VariantErrors}). On am555's tasks the input tokens moved in both
 directions, driven by a few long runs rather than by the instruction:
 
-{\sloppy\begin{itemize}
+\begin{itemize}
 \item \texttt{tonylexfi-evidence-audit}: \Q{TonylexfiEvidenceAuditInputChange}\% input tokens, because a few variant runs
   went on for up to \Q{TonylexfiEvidenceAuditVariantMaxCalls} calls and \Q{TonylexfiEvidenceAuditVariantMaxInput} input
   tokens, against the base's longest run of \Q{TonylexfiEvidenceAuditBaseMaxCalls} calls; the variant still answered
@@ -376,10 +406,10 @@ directions, driven by a few long runs rather than by the instruction:
   \Q{TonylexfiVintageGuardVariantRight} of \Q{TonylexfiVintageGuardRuns} right against the base's
   \Q{TonylexfiVintageGuardBaseRight}, and the loss is formatting: \Q{TonylexfiVintageGuardVariantNoBlock} replies without
   the answer block against \Q{TonylexfiVintageGuardBaseNoBlock}.
-\item \texttt{tonylexfi-facility-link} (\Q{TonylexfiFacilityLinkInputChange}\%), \texttt{tonylexfi-drift-plan}
-  (\Q{TonylexfiDriftPlanInputChange}\%) and \texttt{tonylexfi-budget-portfolio} (\Q{TonylexfiBudgetPortfolioInputChange}\%)
-  saved some input at about the same number of right answers.
-\end{itemize}\par}
+\item The other three, facility-link (\Q{TonylexfiFacilityLinkInputChange}\%), drift-plan
+  (\Q{TonylexfiDriftPlanInputChange}\%) and budget-portfolio (\Q{TonylexfiBudgetPortfolioInputChange}\%), saved some input
+  at about the same number of right answers.
+\end{itemize}
 \QW{} follows a system-prompt instruction about how to work far less reliably than \DS{}: on neither member's tasks did
 it cut its calls. Its main weakness on am555's tasks, ending without the answer block, is one the instruction does not
 address. Nor is that weakness only a matter of format: of the \RescueQwenThreeSevenFlashRuns{} replies of either harness without
@@ -406,15 +436,10 @@ definitions by size are tools no run called on am555's tasks (\MD{\Am UnusedName
 on \QW{} runs called \texttt{ToolSearch} \MQ{Searches} times per run, loading more tool definitions into every later
 call.
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\linewidth]{main_plot.pdf}
-  \caption{Runs right and mean input tokens per run (log scale), by task and harness, on \DS{} (\texttt{make\_numbers.py}).}
-\end{figure}
 
 \section*{9. Conclusion}
 On \DS{}, three lines of system prompt that ask Claude Code to read everything at once, compute in one script and stop
-when the script answers cut its input tokens by \D{InputChange}\% (\D{InputLow}\% to \D{InputHigh}\%) and its cost by
+when the script answers changed its input tokens by \D{InputChange}\% (\D{InputLow}\% to \D{InputHigh}\%) and its cost by
 \D{CostChange}\% (\D{CostLow}\% to \D{CostHigh}\%) over our \D{Cases} cases, at \D{VariantRight} of \D{VariantRuns} runs
 right against \D{BaseRight}. The saving held on fs72's 50 cases, which played no part in writing the instruction
 (\D{\Fs InputChange}\% input tokens), and was larger there, where the base makes more calls. The evidence ties it to the
@@ -434,7 +459,14 @@ the pages out of the context by summarizing the stream in code is where the cour
 stream outgrows memory.
 
 \appendix
-\section*{Appendix: an earlier study on the NanoAgent plugins}
+\section*{Appendix A: Task 0 by task}
+For each task, the mean per run of each measurement for every model and reference harness, and the runs right; below it,
+the failed runs by kind with their cases (a case that failed in more than one of claude's three runs carries its count),
+and for wrong answers the first one's verifier reason, cut to a line.
+
+\input{task0_tasks.tex}
+
+\section*{Appendix B: an earlier study on the NanoAgent plugins}
 Before the benchmark was rebuilt as plain-text skills, our tasks were NanoAgent plugins: data-sourcing jobs against
 mock APIs that page, rate-limit and fail transiently. On them we tested \texttt{tool\_retry}, a NanoAgent option that
 answers tool errors which name their own remedy (``rate limited: wait 60 seconds'', a 503 asking for the same call

@@ -3,7 +3,8 @@
     uv run --with matplotlib reports/<NetID>/make_numbers.py
 
 It reads report.yaml beside it (overrides as key=value after the script) and writes, beside it, numbers.tex (a macro for
-every number the report states), task0.tex (one table per task) and main_plot.pdf. A run counts when it is of its task's
+every number the report states), task0.tex (Task 0 over all tasks), task0_tasks.tex (one table per task, with its failed
+runs), compare.tex (the variant against its base, per task) and main_plot.pdf. A run counts when it is of its task's
 current code and the benchmark's current version, as in ./run.sh view. Every case of every task needs at least one such
 run on every harness and model listed, or the script fails naming the first missing one. A run that ended in an error
 (a 429 from the provider, say) is a failure, with its error as the reason.
@@ -171,28 +172,73 @@ def numbers(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
     return "\n".join(lines) + "\n"
 
 
-def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> str:
-    """One table per task: a row per model and harness with the mean of each measurement over its runs and the runs right,
-    then every failed run with the verifier's reason or the harness's error."""
+def failure_kind(result: dict) -> str:
+    """Why a failed run failed, in a few words: the benchmark's time limit, a provider's rate limit, another harness
+    error, a reply without the answer block, a missing output file, or a wrong answer."""
+    error = result["result"]["error"]
+    if error is not None:
+        return "900 s limit" if "timed out" in error else "provider 429" if " with 429" in error else "harness error"
+    reason = result["result"]["check"]["reason"]
+    if "has no <answer>" in reason:
+        return "no answer block"
+    return "no output file" if "missing from the working folder" in reason or "there is no " in reason else "wrong answer"
+
+
+def clip(text: str, width: int = 80) -> str:
+    """A verifier reason on one line, cut at a word to about ``width`` characters and set in LaTeX, with an ellipsis if cut."""
+    text = " ".join(text.split())
+    return tex(text) if len(text) <= width else tex(text[:width].rsplit(" ", 1)[0]) + "\\,\\ldots"
+
+
+def cases(results: list[dict]) -> str:
+    """The cases of some runs in order, a case that failed more than once with its count: 002, 004 x3."""
+    counts: dict[str, int] = {}
+    for r in sorted(results, key=lambda r: r["run"]["case"]):
+        counts[r["run"]["case"]] = counts.get(r["run"]["case"], 0) + 1
+    return ", ".join(case + (f"\\,$\\times${n}" if n > 1 else "") for case, n in counts.items())
+
+
+def task0(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> tuple[str, str]:
+    """Task 0 over the reference harnesses (the variant's runs are the comparison's): a table over all tasks (task0.tex),
+    and one table per task (task0_tasks.tex), each a block per model with a row per harness, giving the mean of each measurement over its runs
+    and the runs right, and below it where the failed runs failed and why: per harness and model, the failures by kind
+    with their cases, and the first wrong answer's verifier reason as an example."""
+    reference = [h for h in config.harnesses if h != config.variant]
+    head = ["\\begin{center}\\small", "\\begin{tabular}{lrrrcr}\\toprule",
+            "Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule"]
+
+    def block(tasks: list[str]) -> list[str]:
+        rows = []
+        for i, model in enumerate(config.models):
+            rows += (["\\midrule"] if i else []) + [f"\\multicolumn{{6}}{{l}}{{\\textit{{{tex(short(model))}}}}} \\\\"]
+            for harness in reference:
+                s = stats([r for task in tasks for r in grouped[task, harness, model]])
+                rows.append(f"\\quad {tex(harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & "
+                            f"{s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
+        return [*head, *rows, "\\bottomrule\\end{tabular}\\end{center}"]
+
+    summary = "\n".join(["\\begin{table}[tbp]", "\\caption{Task 0 over all tasks: the mean per run of cached, input and output tokens "
+                         "and of latency, and the runs right, for each model and reference harness.}\\label{tab:task0}",
+                         *block(config.tasks), "\\end{table}"]) + "\n"
     parts = []
     for task in config.tasks:
-        rows, failures = [], []
+        failures = []
         for model in config.models:
-            for harness in config.harnesses:
+            for harness in reference:
                 made = grouped[task, harness, model]
-                s = stats(made)
-                rows.append(f"{tex(short(model))} & {tex(harness)} & {s['cached']:,.0f} & {s['input']:,.0f} & {s['output']:,.0f} & {s['right']}/{s['runs']} & {s['seconds']:.1f} \\\\")
-                failures += [f"{tex(short(model))}, {tex(harness)}, case {r['run']['case']}: {tex(why(r))}" for r in made if not right(r)]
-        parts += [
-            f"\\paragraph{{{tex(task)}.}}",
-            "\\begin{center}\\small",
-            "\\begin{tabular}{llrrrcr}\\toprule",
-            "Model & Harness & Cached & Input (incl.\\ cached) & Output & Right & Latency (s) \\\\\\midrule",
-            *rows,
-            "\\bottomrule\\end{tabular}\\end{center}",
-            "\\noindent Failures: " + ("; ".join(failures) if failures else "none") + ".\n",
-        ]
-    return "\n".join(parts)
+                failed = [r for r in made if not right(r)]
+                if not failed:
+                    continue
+                kinds: dict[str, list[dict]] = {}
+                for r in failed:
+                    kinds.setdefault(failure_kind(r), []).append(r)
+                pieces = [f"{kind} ({cases(runs)})" + (f", e.g.\\ \\emph{{{clip(why(runs[0]))}}}" if kind == "wrong answer" else "")
+                          for kind, runs in kinds.items()]
+                failures.append(f"\\item {tex(harness)}, {tex(short(model))}, {len(failed)} of {len(made)}: " + "; ".join(pieces) + ".")
+        parts += ["\\needspace{18\\baselineskip}", f"\\paragraph{{\\texttt{{{tex(task)}}}.}}", *block([task])]
+        parts += (["\\needspace{5\\baselineskip}{\\footnotesize\\noindent Failed runs (cases):", "\\begin{itemize}\\setlength{\\itemsep}{0pt}\\setlength{\\parskip}{0pt}",
+                   *failures, "\\end{itemize}}"] if failures else ["{\\footnotesize\\noindent No failed runs.\\par}"]) + [""]
+    return summary, "\n".join(parts)
 
 
 def figure(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> None:
@@ -299,7 +345,8 @@ def pooled(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]
 def compare(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]]) -> tuple[str, str]:
     """The variant against its base, per model over all tasks (macros such as \\CmpQwenThreeSevenFlashInputChange, a
     percent change of the mean, with a 95% bootstrap interval over cases), over each member's tasks (the same keys after
-    the member's NetID, as in \\CmpQwenThreeSevenFlashFsSevenTwoInputChange) and per task (compare.tex, one table per model)."""
+    the member's NetID, as in \\CmpQwenThreeSevenFlashFsSevenTwoInputChange) and per task (compare.tex, one table with a
+    block per model)."""
     lines, parts = [], []
     for model in config.models:
         name = "Cmp" + macro(short(model))
@@ -323,11 +370,13 @@ def compare(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
             rows.append(f"{tex(task)} & {b['right']}/{b['runs']} $\\to$ {v['right']}/{v['runs']} & {b['calls']:.1f} $\\to$ {v['calls']:.1f} & "
                         f"{b['input']:,.0f} $\\to$ {v['input']:,.0f} & {100 * (v['input'] - b['input']) / b['input']:+.0f}\\% & "
                         f"{1000 * b['cost'] / b['runs']:.2f} $\\to$ {1000 * v['cost'] / v['runs']:.2f} \\\\")
-        parts += [f"\\paragraph{{{tex(short(model))}: {tex(config.base)} $\\to$ {tex(config.variant)}.}}",
-                  "\\begin{center}\\small", "\\begin{tabular}{lccrrc}\\toprule",
-                  "Task & Right & Model calls & Input tokens & Change & Cost (\\$/1000 runs) \\\\\\midrule", *rows,
-                  "\\bottomrule\\end{tabular}\\end{center}\n"]
-    return "\n".join(lines) + "\n", "\n".join(parts)
+        parts += (["\\midrule"] if parts else []) + [f"\\multicolumn{{6}}{{l}}{{\\textit{{{tex(short(model))}}}}} \\\\", *rows]
+    table = ["\\begin{table}[tbp]\\centering\\small\\setlength{\\tabcolsep}{4pt}",
+             f"\\caption{{\\texttt{{{tex(config.base)}}} $\\to$ \\texttt{{{tex(config.variant)}}} per task and model: runs right, mean model "
+             "calls and input tokens per run, the change in input, and cost per 1,000 runs.}\\label{tab:compare}",
+             "\\begin{tabular}{lccrrc}\\toprule", "Task & Right & Model calls & Input tokens & Change & Cost (\\$/1k runs) \\\\\\midrule",
+             *parts, "\\bottomrule\\end{tabular}\\end{table}\n"]
+    return "\n".join(lines) + "\n", "\n".join(table)
 
 
 CONFIDENCE = 0.95
@@ -484,18 +533,25 @@ def rescued(config: ReportConfig, grouped: dict[tuple[str, str, str], list[dict]
     return "\n".join(lines) + "\n"
 
 
+def minus(text: str) -> str:
+    """Negative numbers set with a minus sign rather than a hyphen: a hyphen that starts a number, not one inside a name."""
+    return re.sub(r"(?<![\w-])-(?=\d)", r"\\textminus{}", text)
+
+
 def main(config: ReportConfig) -> None:
     grouped = runs(config)
     if config.base and config.variant:
         macros, tables = compare(config, grouped)
         macros += bounds(config, grouped) + input_mix(config, grouped) + rescued(config, grouped)
-        (HERE / "compare.tex").write_text(tables, encoding="utf-8")
+        (HERE / "compare.tex").write_text(minus(tables), encoding="utf-8")
     else:
         macros = ""
-    (HERE / "numbers.tex").write_text(numbers(config, grouped) + macros, encoding="utf-8")
-    (HERE / "task0.tex").write_text(task0(config, grouped), encoding="utf-8")
+    (HERE / "numbers.tex").write_text(minus(numbers(config, grouped) + macros), encoding="utf-8")
+    summary, by_task = task0(config, grouped)
+    (HERE / "task0.tex").write_text(summary, encoding="utf-8")
+    (HERE / "task0_tasks.tex").write_text(by_task, encoding="utf-8")
     figure(config, grouped)
-    print(f"wrote numbers.tex, task0.tex and main_plot.pdf in {HERE}")
+    print(f"wrote numbers.tex, compare.tex, task0.tex, task0_tasks.tex and main_plot.pdf in {HERE}")
 
 
 if __name__ == "__main__":

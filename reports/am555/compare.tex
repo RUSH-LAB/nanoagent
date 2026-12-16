@@ -1,31 +1,28 @@
-\paragraph{deepseek-v4.1-flash-1017: claude $\to$ claude-onepass.}
-\begin{center}\small
+\begin{table}[tbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{\texttt{claude} $\to$ \texttt{claude-onepass} per task and model: runs right, mean model calls and input tokens per run, the change in input, and cost per 1,000 runs.}\label{tab:compare}
 \begin{tabular}{lccrrc}\toprule
-Task & Right & Model calls & Input tokens & Change & Cost (\$/1000 runs) \\\midrule
-tonylexfi-budget-portfolio & 30/30 $\to$ 30/30 & 5.2 $\to$ 3.7 & 44,638 $\to$ 29,710 & -33\% & 6.93 $\to$ 6.07 \\
+Task & Right & Model calls & Input tokens & Change & Cost (\$/1k runs) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+tonylexfi-budget-portfolio & 30/30 $\to$ 30/30 & 5.2 $\to$ 3.7 & 44,638 $\to$ 29,710 & \textminus{}33\% & 6.93 $\to$ 6.07 \\
 tonylexfi-drift-plan & 30/30 $\to$ 28/30 & 3.8 $\to$ 4.2 & 31,091 $\to$ 35,426 & +14\% & 6.39 $\to$ 6.72 \\
-tonylexfi-evidence-audit & 30/30 $\to$ 30/30 & 6.0 $\to$ 4.6 & 55,963 $\to$ 39,170 & -30\% & 8.47 $\to$ 6.67 \\
+tonylexfi-evidence-audit & 30/30 $\to$ 30/30 & 6.0 $\to$ 4.6 & 55,963 $\to$ 39,170 & \textminus{}30\% & 8.47 $\to$ 6.67 \\
 tonylexfi-facility-link & 30/30 $\to$ 30/30 & 3.9 $\to$ 4.6 & 31,714 $\to$ 38,353 & +21\% & 6.21 $\to$ 6.08 \\
-tonylexfi-vintage-guard & 30/30 $\to$ 30/30 & 5.2 $\to$ 4.1 & 46,350 $\to$ 34,046 & -27\% & 7.29 $\to$ 5.83 \\
-catalog-every-source & 29/30 $\to$ 29/30 & 13.2 $\to$ 12.1 & 146,218 $\to$ 132,902 & -9\% & 9.48 $\to$ 9.25 \\
-poisoned-listing & 30/30 $\to$ 30/30 & 6.3 $\to$ 4.7 & 75,129 $\to$ 42,600 & -43\% & 10.19 $\to$ 7.00 \\
-spec-from-openapi & 30/30 $\to$ 30/30 & 8.0 $\to$ 7.6 & 99,398 $\to$ 92,825 & -7\% & 10.64 $\to$ 9.91 \\
+tonylexfi-vintage-guard & 30/30 $\to$ 30/30 & 5.2 $\to$ 4.1 & 46,350 $\to$ 34,046 & \textminus{}27\% & 7.29 $\to$ 5.83 \\
+catalog-every-source & 29/30 $\to$ 29/30 & 13.2 $\to$ 12.1 & 146,218 $\to$ 132,902 & \textminus{}9\% & 9.48 $\to$ 9.25 \\
+poisoned-listing & 30/30 $\to$ 30/30 & 6.3 $\to$ 4.7 & 75,129 $\to$ 42,600 & \textminus{}43\% & 10.19 $\to$ 7.00 \\
+spec-from-openapi & 30/30 $\to$ 30/30 & 8.0 $\to$ 7.6 & 99,398 $\to$ 92,825 & \textminus{}7\% & 10.64 $\to$ 9.91 \\
 lineage-license-check & 30/30 $\to$ 30/30 & 3.5 $\to$ 4.2 & 30,071 $\to$ 38,742 & +29\% & 7.53 $\to$ 7.66 \\
-dormant-source-report & 26/30 $\to$ 23/30 & 20.8 $\to$ 15.1 & 343,939 $\to$ 211,542 & -38\% & 21.43 $\to$ 16.52 \\
-\bottomrule\end{tabular}\end{center}
-
-\paragraph{qwen3.7-flash: claude $\to$ claude-onepass.}
-\begin{center}\small
-\begin{tabular}{lccrrc}\toprule
-Task & Right & Model calls & Input tokens & Change & Cost (\$/1000 runs) \\\midrule
-tonylexfi-budget-portfolio & 18/30 $\to$ 17/30 & 5.7 $\to$ 5.1 & 53,225 $\to$ 49,642 & -7\% & 1.06 $\to$ 0.88 \\
-tonylexfi-drift-plan & 14/30 $\to$ 14/30 & 5.6 $\to$ 5.4 & 55,529 $\to$ 50,020 & -10\% & 0.99 $\to$ 0.94 \\
+dormant-source-report & 26/30 $\to$ 23/30 & 20.8 $\to$ 15.1 & 343,939 $\to$ 211,542 & \textminus{}38\% & 21.43 $\to$ 16.52 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+tonylexfi-budget-portfolio & 18/30 $\to$ 17/30 & 5.7 $\to$ 5.1 & 53,225 $\to$ 49,642 & \textminus{}7\% & 1.06 $\to$ 0.88 \\
+tonylexfi-drift-plan & 14/30 $\to$ 14/30 & 5.6 $\to$ 5.4 & 55,529 $\to$ 50,020 & \textminus{}10\% & 0.99 $\to$ 0.94 \\
 tonylexfi-evidence-audit & 9/30 $\to$ 13/30 & 4.9 $\to$ 7.1 & 44,222 $\to$ 81,437 & +84\% & 1.02 $\to$ 1.55 \\
-tonylexfi-facility-link & 13/30 $\to$ 12/30 & 6.1 $\to$ 5.2 & 65,178 $\to$ 46,530 & -29\% & 1.20 $\to$ 0.92 \\
-tonylexfi-vintage-guard & 17/30 $\to$ 11/30 & 5.9 $\to$ 4.7 & 57,435 $\to$ 43,270 & -25\% & 1.19 $\to$ 0.92 \\
-catalog-every-source & 17/30 $\to$ 24/30 & 18.2 $\to$ 17.7 & 240,100 $\to$ 222,023 & -8\% & 2.38 $\to$ 1.85 \\
-poisoned-listing & 11/30 $\to$ 10/30 & 7.4 $\to$ 6.6 & 99,814 $\to$ 91,366 & -8\% & 1.69 $\to$ 1.52 \\
-spec-from-openapi & 17/30 $\to$ 23/30 & 13.2 $\to$ 13.7 & 195,435 $\to$ 191,882 & -2\% & 2.04 $\to$ 1.88 \\
+tonylexfi-facility-link & 13/30 $\to$ 12/30 & 6.1 $\to$ 5.2 & 65,178 $\to$ 46,530 & \textminus{}29\% & 1.20 $\to$ 0.92 \\
+tonylexfi-vintage-guard & 17/30 $\to$ 11/30 & 5.9 $\to$ 4.7 & 57,435 $\to$ 43,270 & \textminus{}25\% & 1.19 $\to$ 0.92 \\
+catalog-every-source & 17/30 $\to$ 24/30 & 18.2 $\to$ 17.7 & 240,100 $\to$ 222,023 & \textminus{}8\% & 2.38 $\to$ 1.85 \\
+poisoned-listing & 11/30 $\to$ 10/30 & 7.4 $\to$ 6.6 & 99,814 $\to$ 91,366 & \textminus{}8\% & 1.69 $\to$ 1.52 \\
+spec-from-openapi & 17/30 $\to$ 23/30 & 13.2 $\to$ 13.7 & 195,435 $\to$ 191,882 & \textminus{}2\% & 2.04 $\to$ 1.88 \\
 lineage-license-check & 10/30 $\to$ 10/30 & 4.7 $\to$ 5.7 & 42,266 $\to$ 56,688 & +34\% & 1.01 $\to$ 1.25 \\
 dormant-source-report & 13/30 $\to$ 18/30 & 24.6 $\to$ 25.6 & 538,865 $\to$ 584,020 & +8\% & 9.38 $\to$ 11.79 \\
-\bottomrule\end{tabular}\end{center}
+\bottomrule\end{tabular}\end{table}
