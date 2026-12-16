@@ -1,0 +1,11 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+tasks: [tc82-dialect-corpus-filter, tc82-habitual-be-tabulator, tc82-transcript-normalizer, tc82-cms-error-auditor, tc82-text-stream-cleaner]
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017]
+# The harnesses of your runs: the reference harnesses for Task 0, then your own.
+harnesses: [codex, codex-tc82]
+# The comparison: the harness the idea builds on, and the harness with the idea, on the first model.
+baseline: codex
+method: codex-tc82

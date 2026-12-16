@@ -1,0 +1,143 @@
+% The final report. From the repo's top:
+%   uv run --with matplotlib reports/tc82/make_numbers.py    (writes numbers.tex, task0.tex, comparison.tex, stability.tex and the figures)
+%   cd reports/tc82 && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+
+
+\title{Autono-Linguist: Inspect Once, Script Once\\[2pt]\large An inspect-first workflow for Codex on sociolinguistic corpus tasks}
+\author{Trisha Chinnimeni (NetID: tc82)}
+\date{}
+
+\emergencystretch=2em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Autono-Linguist is a set of \Tasks{} benchmark tasks from computational sociolinguistics: filtering dialect posts, tallying grammatical markers in interview transcripts, merging multi-platform chat exports into one UTC timeline, auditing a Count-Min Sketch, and running a configurable text-cleaning pipeline. On them I compare Codex (\BaseVersion) with \texttt{codex-tc82}, the same Codex given one extra MCP tool, \texttt{inspect\_workspace}, and a three-step workflow added to the system prompt. Over \TotalRuns{} runs (\Tasks{} tasks $\times$ \CasesPerTask{} cases $\times$ \Repeats{} repeats $\times$ 2 harnesses) on \path{deepseek/deepseek-v4.1-flash-1017}, \texttt{codex-tc82} changed the mean per run of input tokens by \AllChangeInput\%, output tokens \AllChangeOutput\%, cost \AllChangeCostPerRun\%, latency \AllChangeSeconds\% and tool calls \AllChangeToolCalls\%. Its pass rate was \AllMethodPass\% against the baseline's \AllBasePass\% (\AllMethodRight{} and \AllBaseRight{} of \AllRuns{} runs).
+\end{abstract}
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+I ran each of the \Tasks{} tasks with the Codex reference harness and with my variant, on \path{deepseek/deepseek-v4.1-flash-1017}, with \Repeats{} runs of every case:
+\begin{center}\small
+\verb|./run.sh sweep 'tasks=[tc82-dialect-corpus-filter,tc82-habitual-be-tabulator,|\\
+\verb|  tc82-transcript-normalizer,tc82-cms-error-auditor,tc82-text-stream-cleaner]'|\\
+\verb|  'harnesses=[codex,codex-tc82]' repeats=3|
+\end{center}
+Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{} runs cost \$\TotalCost{} in all. Task~0 asks for every reference harness (claude, codex, hermes, pi, dsh) on at least two models; this report covers Codex on one model only. The class shared a single OpenRouter API key, and \$3.05 remained on it after the main sweep. With that budget, I chose a controlled comparison stable enough to support conclusions: \TotalRuns{} runs of \texttt{codex} against \texttt{codex-tc82}, with \Repeats{} repeats of every case on \path{deepseek/deepseek-v4.1-flash-1017}, plus a smoke test of the variant on \texttt{web-log-parser}. I did not use up the shared key on all five reference harnesses and several models over all five tasks.
+
+\input{task0.tex}
+
+\section*{1. Task Selection}
+The project's domain is the everyday data work of a sociolinguistics lab studying regional and African American English online and in recorded speech. Its \Tasks{} tasks are steps of one pipeline. \textbf{dialect-corpus-filter} pulls from captured social-media streams the original posts (not reposts or quote posts) that use an \emph{active} term of a region's dialect lexicon, matched on whole words after links and @mentions are removed. \textbf{habitual-be-tabulator} counts grammatical markers (habitual \emph{be}, negative concord, \emph{finna}, multiple modals) per speaker and per transcript from a pattern sheet with wildcards and \texttt{not\_after} exclusions. It leaves out interviewers, transcriber notes and reported speech in quotes, counts overlapping matches of one marker once, and flags speakers at or above a threshold. \textbf{transcript-normalizer} merges Zoom WebVTT transcripts, Android WhatsApp exports, DiscordChatExporter CSVs and lab field transcripts into one \texttt{merged.jsonl}. Every turn is mapped to a study ID through a platform-aware roster and converted to UTC, with daylight saving, Zoom's file-name start times and second truncation handled. The merged turns are then sorted with a fixed tie-break and deduplicated. \textbf{cms-error-auditor} recounts tokens exactly from capture shards under a sketch's own normalization config. It then checks each estimate against the two Count-Min Sketch guarantees (no underestimate; error at most $\varepsilon N$) and reports stale query terms the ingest could never produce. \textbf{text-stream-cleaner} runs a configurable cleaning pipeline (URL, mention and hashtag stripping, quote normalization, contraction expansion, stopword removal, in the configured order, sparing protected dialect terms), writes the cleaned shards and reports each shard's token reduction.
+
+These tasks fit my hypothesis because each one has the same shape. The answer is fully determined by a folder of several files in different formats (CSV lexicons and rosters, JSON and YAML configs, bracketed capture logs, VTT, chat exports). It is best computed by one deterministic program, and the many rules in the skill each change the answer. An agent's cost here is dominated by how it gets to that program: exploring the files, writing a script, running it, and fixing it. That is exactly the part my harness change targets. None of the tasks is easy: the baseline averaged between \TcEightTwoDialectCorpusFilterBaseToolCalls{} (dialect-corpus-filter) and \TcEightTwoTranscriptNormalizerBaseToolCalls{} (transcript-normalizer) tool calls per run, all in the benchmark's ``hard'' band.
+
+\section*{2. Task Validation}
+Each task has one solver module that its \CasesPerTask{} verifiers share (\texttt{dialect.py}, \texttt{markers.py}, \texttt{timeline.py}, \texttt{cms.py}, \texttt{cleaner.py}, in \path{tasks/<task>/verifiers/}). The solver implements the skill's rules directly in Python, without an LLM, and reads the case's original starting files from \path{tasks/<task>/use-cases/files/NNN/}, never the run's workspace. A case's verifier only adds what the prompt says in words: the region or category asked for, the markers and the flag threshold, the phone's time zone. EXPECTED is therefore recomputed from the inputs, so editing a starting file changes the answer.
+
+The checks are exact. For the filter, tabulator and auditor, the lines of the final reply's last \texttt{<answer>} block must equal EXPECTED line by line, whitespace and blank lines ignored, and the reason names the first mismatching line. The normalizer compares every line of the written \texttt{merged.jsonl}, parsed as JSON, with the computed timeline, and names the first wrong line and what it should be. The cleaner checks both the answer lines and every cleaned shard file. Arithmetic that the skill rounds is done exactly: the sketch's bound $\varepsilon N$ with \texttt{Decimal} and half-up rounding, the cleaner's reductions with \texttt{Fraction}, so a case built on an exact half (one cleaner case lands on 56.25\%) is decided correctly.
+
+The cases are built so that each overlooked rule changes the answer. Examples: a term active for one region and inactive for another, a lexicon re-saved from Excel, and category-only requests (filter); unclosed quotes, modal \texttt{not\_after} contexts and overlapping matches counted once (tabulator); a Zoom start that is the next day in UTC, a WhatsApp chat across the end of daylight saving with 12~AM/PM times, a cue at \texttt{.999} seconds, damaged dates and two phones exporting one chat (normalizer); a case-sensitive config, a day ingested twice, a \texttt{width} that disagrees with \texttt{epsilon}, and curly apostrophes (auditor); step orders that look wrong but must be kept, ``\texttt{RT @}'' matched exactly, and upper-case \texttt{HTTPS} links (cleaner). As a check on the verifiers in use, I read the reason for every rejection among the \TotalRuns{} runs (section~8). Each is a real departure from the skill, not a verifier error.
+
+\textbf{How the verifiers were developed and checked.} I wrote each task in a fresh Claude Code session with the benchmark's \texttt{/write-task <task-name>} skill. I gave it a concise spec of the domain and an explicit constraint on the verifiers: ``Every verifier must compute the expected answer purely in Python by reading the case's starting files directly (no hardcoded answers and no LLM calls).'' Each task then passed \texttt{./run.sh check} on cases 001--005, the cases that command accepts. I also mutation-tested the verifiers of all ten cases (001--010) directly in Python. Each verifier had to accept the exact answer and the same answer wrapped in free text, and reject both a run with a single value changed and an answer made stale by an edit to a starting file.
+
+\section*{3. My Idea and Hypothesis}
+Reading the baseline's transcripts, Codex spends its tool calls on two kinds of avoidable work. First, it explores the folder piece by piece: \texttt{ls}, then \texttt{head} or \texttt{cat} on one file, then another. Every call is a further model round trip that re-sends the whole growing context, so input tokens grow faster than the number of calls. Second, it habitually writes its solution script to \texttt{/tmp}. The benchmark's sandbox gives the harness no \texttt{/tmp} (it appears not to exist), so the write fails, the following \texttt{python3 /tmp/x.py} fails, and the model has to notice and redo the work. In the baseline runs, \BaseFailedOnTmp{} shell calls naming \texttt{/tmp} failed, in \BaseRunsFailedOnTmp{} of \AllRuns{} runs (\BaseFailedOnTmpPerRun{} per run).
+
+My idea is an \emph{inspect-once, script-once} workflow. One tool call, \texttt{inspect\_workspace}, returns every file in the workspace with its size, line count and first lines. A short system-prompt addition then tells the model to (1) look at the files once with that tool, (2) write one self-contained Python script in the working directory (not \texttt{/tmp}) that computes the whole answer, and (3) check the output against the skill's rules before answering. \textbf{Hypothesis:} on the same model and cases, this cuts the tool calls and model round trips per run, and with them the input tokens, output tokens, cost and latency per run, with no drop in pass rate beyond run-to-run noise. The mechanism is fewer round trips over a growing context (input tokens), less incremental reasoning between small exploratory steps (output tokens, which include reasoning), and no failed \texttt{/tmp} attempts.
+
+\section*{4. Dataset Design and Variation}
+The comparison uses \Cases{} distinct cases (\Tasks{} tasks $\times$ \CasesPerTask{}), each run \Repeats{} times per harness. The tasks differ in input format (bracketed capture logs; transcripts with timestamps, quotes and notes; VTT, WhatsApp, Discord CSV and field transcripts; JSON and YAML configs; word lists), in output form (answer lines only; a JSONL file only; files and answer lines), and in the kind of computation (word matching, pattern matching with exclusions, time-zone arithmetic and sorting, exact counting with bounds, ordered text transforms). Within each task, the cases differ in substance: different regions, thresholds, file counts and rules that decide the answer. The workflow prompt mentions no task, file name or rule, so a gain that appears on all \Tasks{} tasks is unlikely to come from fitting one of them.
+
+To measure the idea and nothing else, both harnesses run the same Codex release, the same model, provider, reasoning effort and system prompt (``You are a helpful assistant.'', to which the variant only appends its workflow), the same sandbox and the same unmodified prompts, starting files and verifiers. The task code hashes are identical across both harnesses' runs. Only runs at the current task code and benchmark version count. I also report pass rate next to every efficiency measure, so a saving cannot come from doing less of the job.
+
+\section*{5. Baseline and Fair Comparisons}
+The baseline is the benchmark's Codex reference harness, OpenAI Codex CLI \BaseVersion{} (\url{https://github.com/openai/codex}), run by the benchmark's runner with its pinned settings. My method is the variant \texttt{codex-tc82}, version \MethodVersion{} (Codex's release plus the code hash of \path{harnesses/codex-tc82/}). Both ran \path{deepseek/deepseek-v4.1-flash-1017} through OpenRouter, pinned to the single provider in \texttt{benchmark/config.yaml}, at that file's reasoning effort and prices, with no change to \texttt{benchmark/config.yaml}. The sweep ran at most \PeakConcurrent{} runs at once, measured from the runs' start times and durations. All \TotalRuns{} runs together cost \$\TotalCost{}.
+
+\begin{table}[!tbp]
+\centering\small
+\input{comparison.tex}
+\caption{The baseline and the method on \texttt{deepseek/deepseek-v4.1-flash-1017}: the mean per run over all tasks and per task. Change is in percent of the baseline, and in percentage points (pp) for pass rate.}
+\label{tab:comparison}
+\end{table}
+
+\section*{6. Harness Modifications}
+I changed no Codex code and no benchmark code. \texttt{codex-tc82} is a benchmark \emph{variant} (\path{harnesses/codex-tc82/harness.yaml}): it names \texttt{base: codex} and adds two things, which the benchmark's runner installs when it starts Codex in the run's sandbox.
+\begin{itemize}
+\item \textbf{An MCP server, \texttt{inspect\_server.py}} (standard library only), which Codex starts with \texttt{python3}. It speaks JSON-RPC 2.0 over stdio (\texttt{initialize}, \texttt{tools/list}, \texttt{tools/call}, \texttt{ping}) and offers one tool, \texttt{inspect\_workspace(path=".", preview\_lines=5)}. The tool walks the folder recursively (skipping \texttt{.git}, \verb|__pycache__|, \texttt{node\_modules}, \texttt{.venv}) and returns each file's relative path, size in bytes, line count and first 0--20 lines, each cut at 200 characters. Binary files are marked as such, and output stops at 200 files. It replaces a series of \texttt{ls}/\texttt{wc}/\texttt{head}/\texttt{cat} calls with one call.
+\item \textbf{A system-prompt addition}, appended after the benchmark's system prompt, with three steps: look at the files once with \texttt{inspect\_workspace}, without further \texttt{ls}, \texttt{head} or \texttt{cat} unless something is unclear; read the skill's rules and write one self-contained Python script in the working directory that computes the whole answer, ``\emph{/tmp is not writable}''; check its output against the skill's rules and fix the script if needed, then answer.
+\end{itemize}
+\textbf{The \texttt{/tmp} sandbox fix.} The sentence ``Write the script in the working directory: /tmp is not writable'' was added after a first version of the prompt without it (harness version \path{0.167.0+2f89f483}). That version was piloted on the cases of a different task, \texttt{web-log-parser}, which are not part of this comparison. With the sentence, failed \texttt{/tmp} calls fell from \BaseFailedOnTmp{} in the baseline to \MethodFailedOnTmp{} (\BaseFailedOnTmpPerRun{} to \MethodFailedOnTmpPerRun{} per run).
+
+\textbf{How Codex exposes the tool.} Codex does not put MCP tools in the model's initial tool list. It lists them in a namespace (\texttt{mcp\_\_inspect}) that the model loads by calling Codex's built-in \texttt{tool\_search}, which is why step 1 says to \emph{search for} the tool. The model called \texttt{tool\_search} \MethodSearches{} times in \AllRuns{} runs and \texttt{inspect\_workspace} in \MethodRunsUsingInspectWorkspace{} of them. Section~8 discusses the cost of that extra call.
+
+\section*{7. Evaluation Metrics}
+My primary metrics are \textbf{input tokens per run} (the quantity the mechanism acts on: fewer round trips over a growing context), \textbf{cost per run} in USD (what the benchmark computes from the provider's prices for cached input, uncached input and output, so it weighs each token as it is billed), and \textbf{tool calls per run} (the behaviour the workflow changes). \textbf{Pass rate} is the guardrail: an efficiency gain only counts if it does not lose correct answers. I also report output tokens (which include reasoning) and wall-clock latency. All are means over runs, taken from each run's \texttt{result.json}.
+
+\textbf{Stability.} Table~\ref{tab:stability} shows each repeat on its own: the method's mean is below the baseline's on every efficiency measure in every repeat. Per case (mean over its \Repeats{} repeats), the method was cheaper in \CasesLowerCostPerRun{} of \Cases{} cases, used fewer output tokens in \CasesLowerOutput{}, fewer input tokens in \CasesLowerInput{}, was faster in \CasesLowerSeconds{} and made fewer tool calls in \CasesLowerToolCalls{}. The whiskers in Figure~\ref{fig:comparison} show the spread of the repeats' means per task.
+
+\textbf{Other sources of variation.} Latency depends on provider load, which changes over the day. In the time window in which both harnesses had runs starting, the baseline's \BaseSharedRuns{} runs averaged \BaseSharedSeconds{}\,s against the method's \MethodSharedRuns{} at \MethodSharedSeconds{}\,s, close to the overall means, so the latency gap is not a time-of-day effect. Prompt caching makes input tokens a poor proxy for cost on their own (most input is served from the cache, see the Task~0 tables), which is why cost is a primary metric too. Sampling is not seeded; the repeats estimate its effect. With pass rates near 100\%, the comparison cannot detect a change in accuracy smaller than a few runs.
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{stability.tex}
+\caption{Each repeat over all \Cases{} cases: the runs right and the mean per run. A case's repeats are numbered in the order they started.}
+\label{tab:stability}
+\end{table}
+
+\section*{8. Experimental Results}
+Over all tasks (Table~\ref{tab:comparison}), \texttt{codex-tc82} lowered every efficiency measure: tool calls from \AllBaseToolCalls{} to \AllMethodToolCalls{} (\AllChangeToolCalls\%), input tokens from \AllBaseInput{} to \AllMethodInput{} (\AllChangeInput\%), output tokens from \AllBaseOutput{} to \AllMethodOutput{} (\AllChangeOutput\%), cost from \$\AllBaseCostPerRun{} to \$\AllMethodCostPerRun{} (\AllChangeCostPerRun\%) and latency from \AllBaseSeconds{}\,s to \AllMethodSeconds{}\,s (\AllChangeSeconds\%). Its pass rate was \AllMethodPass\% against \AllBasePass\% (\AllMethodRight{} and \AllBaseRight{} of \AllRuns{}). The tool-call mix (Figure~\ref{fig:tools}) shows where the savings come from. The baseline's \AllBaseToolCalls{} calls per run are all shell calls, \BaseFailedOnTmpPerRun{} of them failed \texttt{/tmp} attempts. The method spends calls on the new route (\MethodToolSearchPerRun{} \texttt{tool\_search} and \MethodInspectWorkspacePerRun{} \texttt{inspect\_workspace} per run) and in return makes only \MethodExecCommandPerRun{} shell commands (plus \MethodWriteStdinPerRun{} writes to a running one). The net tool-call saving is therefore smaller than the token savings: the larger effect is fewer, more decisive steps, with less reasoning between them.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{comparison_plot.pdf}
+  \caption{Each measure by task and harness: the mean over all runs, and whiskers from the lowest to the highest of the repeats' means.}
+  \label{fig:comparison}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{tools_plot.pdf}
+  \caption{Mean tool calls per run by kind. ``Failed on /tmp'' is a shell call that names \texttt{/tmp} and exits non-zero.}
+  \label{fig:tools}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\paragraph{dialect-corpus-filter.} The smallest gain: tool calls \TcEightTwoDialectCorpusFilterBaseToolCalls{} $\to$ \TcEightTwoDialectCorpusFilterMethodToolCalls{} (\TcEightTwoDialectCorpusFilterChangeToolCalls\%), input tokens \TcEightTwoDialectCorpusFilterChangeInput\%, but output tokens \TcEightTwoDialectCorpusFilterChangeOutput\%, cost \TcEightTwoDialectCorpusFilterChangeCostPerRun\% and latency \TcEightTwoDialectCorpusFilterChangeSeconds\%. Both harnesses were right in every run. Its files come in only two simple formats (a lexicon and capture logs), and the baseline made fewer tool calls here than on any other task. The calls the method spends on \texttt{tool\_search} and \texttt{inspect\_workspace} nearly cancel the exploration it saves, and the gain comes mostly from fewer output tokens, that is, less reasoning.
+
+\paragraph{habitual-be-tabulator.} Similar: tool calls \TcEightTwoHabitualBeTabulatorChangeToolCalls\%, input tokens \TcEightTwoHabitualBeTabulatorChangeInput\%, output tokens \TcEightTwoHabitualBeTabulatorChangeOutput\%, cost \TcEightTwoHabitualBeTabulatorChangeCostPerRun\%, latency \TcEightTwoHabitualBeTabulatorChangeSeconds\%, all runs right on both. I read the smaller saving as a sign that the tabulator's difficulty lies in its matching rules (wildcards, exclusions, quotes, overlaps) rather than in its files, which an inspect tool does not help with.
+
+\paragraph{transcript-normalizer.} The largest gain: tool calls \TcEightTwoTranscriptNormalizerBaseToolCalls{} $\to$ \TcEightTwoTranscriptNormalizerMethodToolCalls{} (\TcEightTwoTranscriptNormalizerChangeToolCalls\%), input tokens \TcEightTwoTranscriptNormalizerBaseInput{} $\to$ \TcEightTwoTranscriptNormalizerMethodInput{} (\TcEightTwoTranscriptNormalizerChangeInput\%), cost \TcEightTwoTranscriptNormalizerChangeCostPerRun\%, latency \TcEightTwoTranscriptNormalizerChangeSeconds\%. This task mixes the most file formats, and the baseline made more tool calls on it than on any other task. That fits the mechanism: here one \texttt{inspect\_workspace} call replaced the most file-by-file exploration. It is also the one task where the method lost a run (\TcEightTwoTranscriptNormalizerMethodRight{} of \TcEightTwoTranscriptNormalizerRuns{} against \TcEightTwoTranscriptNormalizerBaseRight{}): a missed tie-breaker, discussed below.
+
+\paragraph{cms-error-auditor.} Tool calls \TcEightTwoCmsErrorAuditorChangeToolCalls\%, input tokens \TcEightTwoCmsErrorAuditorChangeInput\%, output tokens \TcEightTwoCmsErrorAuditorChangeOutput\%, cost \TcEightTwoCmsErrorAuditorChangeCostPerRun\%, latency \TcEightTwoCmsErrorAuditorChangeSeconds\%. Each harness failed one run (\TcEightTwoCmsErrorAuditorBaseRight{} and \TcEightTwoCmsErrorAuditorMethodRight{} of \TcEightTwoCmsErrorAuditorRuns{}), and both failures were the same formatting slip, unrelated to the harness change.
+
+\paragraph{text-stream-cleaner.} A large gain: tool calls \TcEightTwoTextStreamCleanerBaseToolCalls{} $\to$ \TcEightTwoTextStreamCleanerMethodToolCalls{} (\TcEightTwoTextStreamCleanerChangeToolCalls\%), input tokens \TcEightTwoTextStreamCleanerChangeInput\%, output tokens \TcEightTwoTextStreamCleanerChangeOutput\%, cost \TcEightTwoTextStreamCleanerChangeCostPerRun\%, latency \TcEightTwoTextStreamCleanerChangeSeconds\%, all runs right on both. Its folders hold the most files of the five tasks (a config, two word lists and several shards), and the answer includes written files. The baseline also had the most failed \texttt{/tmp} attempts per run here (Figure~\ref{fig:tools}).
+
+\subsection*{Failure cases and variance}
+Of the \TotalRuns{} runs, \BaseFailures{} of the baseline's and \MethodFailures{} of the method's failed (each is listed with its reason in section~0).
+\begin{itemize}
+\item \textbf{Formatting slip (cms-error-auditor, baseline case 008 and method case 001).} The model wrote the opening tag as inline code, \verb|`<answer>`|, so the answer block began with a backtick. The skill requires each tag on a line of its own, and the verifier rejected the first line. With the backticks removed, both answers equal EXPECTED line for line: the computation was right on both harnesses. This happened once on each harness, so it says nothing about the idea.
+\item \textbf{Missed tie-breaker (transcript-normalizer, method case 005).} A Discord message at \texttt{12:31:00.402-06:00} and a WhatsApp message at 12:31~PM fall in the same UTC second. The skill sorts turns at the same second by file name, so the Discord export (``\texttt{Third Ward Stories - zoom-chat \ldots.csv}'') comes before ``\texttt{WhatsApp Chat \ldots.txt}''. The method's script sorted on the full timestamp, keeping the \texttt{.402} seconds, and dropped the fraction only when it wrote the time, so the Discord turn came second. This is a real reasoning error. The workflow's step~3 (check against the skill's rules) did not catch it. A single run in \TcEightTwoTranscriptNormalizerRuns{} is within run-to-run noise, but it is the one place where the method lost accuracy.
+\item \textbf{Unrecorded run.} \Unrecorded{} baseline attempt (transcript-normalizer, case 004) stopped in the benchmark's own recorder (``tool call \ldots{} came from model call 12, which the proxy has no clock for'') and wrote no \texttt{result.json}. Like \texttt{./run.sh view}, the analysis does not count it, and the sweep made a replacement run, so every case has \Repeats{} recorded runs per harness.
+\end{itemize}
+\textbf{\texttt{tool\_search} overhead.} Because Codex loads MCP tools on demand, the method pays about one extra tool call per run (\MethodToolSearchPerRun) before it can call \texttt{inspect\_workspace}. In \MethodSearchesSharingAModelCall{} of the \MethodSearches{} searches, though, the model issued \texttt{tool\_search} in the same model call as another tool call (usually reading the skill), so it rarely costs an extra round trip. It still adds to the tool-call count and to the context, and it explains why the tool-call savings (\AllChangeToolCalls\%) are the smallest of the efficiency changes.
+
+\subsection*{Limitations}
+(1) One model and one baseline: the effect may differ on stronger models, which may explore less to begin with, and on other harnesses. (2) No ablation: the inspect tool, the one-script workflow and the \texttt{/tmp} sentence were tested together, so I cannot attribute the gain among them. The tool-call mix suggests the \texttt{/tmp} sentence alone removes about \BaseFailedOnTmpPerRun{} failed calls per run, but not how much of the token saving it accounts for. (3) The workflow suits tasks whose answer is a deterministic computation over local files, which all benchmark tasks are; it may be a poor fit for open-ended or interactive work. (4) Pass rates are near the ceiling, so small accuracy differences cannot be resolved with \Repeats{} repeats. (5) The tasks and the harness change have the same author, although the prompt names no task, file or rule.
+
+\section*{9. Conclusion}
+Giving Codex one MCP tool that shows the whole workspace in a single call, together with a three-step inspect--script--check workflow and a note that \texttt{/tmp} is not writable, made it markedly cheaper and faster on all \Tasks{} Autono-Linguist tasks without changing its code, model or settings. The mean per run changed by \AllChangeCostPerRun\% in cost, \AllChangeInput\% in input tokens, \AllChangeOutput\% in output tokens and \AllChangeSeconds\% in latency, at a pass rate of \AllMethodPass\% against \AllBasePass\%. The evidence supports the hypothesis because the saving appears on every task and in every repeat, and per case it holds for cost in \CasesLowerCostPerRun{} of \Cases{} cases. The tool-call mix also shows the mechanism I predicted: fewer shell calls, almost no failed \texttt{/tmp} attempts. The accuracy cost was a single missed tie-breaker in \AllRuns{} runs, and the result holds for one model and baseline until it is replicated on others with an ablation of the three parts.
+
+\end{document}

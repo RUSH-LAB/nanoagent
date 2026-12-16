@@ -1,0 +1,8 @@
+base: codex
+system_prompt: |-
+  Work efficiently, in few tool calls:
+  1. Look at the files once: search for the inspect_workspace tool and call it, which lists every file in the working directory with its size, line count and first lines. Do not explore further with ls, head or cat unless something it shows is unclear.
+  2. Read the skill's rules, then write one self-contained Python script that reads every input file and computes the whole answer deterministically, and run it. Write the script in the working directory: /tmp is not writable.
+  3. Check its output against the skill's rules and the files (counts add up, nothing skipped, the output format followed); fix the script if needed, then answer.
+mcp_servers:
+  inspect: {command: python3, args: [./inspect_server.py]}
