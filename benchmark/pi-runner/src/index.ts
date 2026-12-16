@@ -11,11 +11,18 @@ import {appendFileSync, writeFileSync} from "node:fs";
 import {homedir} from "node:os";
 import {join} from "node:path";
 import {Profiler} from "./profile.js";
+import {pythonTool} from "./repl.js";
 
 export {Profiler};
 
 // The version of PI the bundle holds, defined at build time (build.mjs).
 declare const PI_VERSION: string;
+// The first 8 hex of src/repl.ts's SHA-256, defined at build time (build.mjs): pi-repl's version is PI's and this.
+declare const REPL_HASH: string;
+// The version the runner reports: PI's, or pi-repl's (run.harness_version).
+let version = PI_VERSION;
+// Ends the python tool's interpreter, when the run has one.
+let closePython: (() => void) | undefined;
 
 interface RunnerRequest {
   input: string;
@@ -54,6 +61,8 @@ export interface PiOptions {
   mcpServers: Record<string, {command: string; args: string[]}>;
   // The run's folder of raw records, where the runner keeps PI's events and messages as PI gives them.
   raw: string;
+  // pi-repl ("stateful"): the python tool (repl.ts), its interpreter kept for the run, in place of PI's coding tools.
+  python?: "stateful";
 }
 
 // The runner ships as one bundle (build.mjs), so Bedrock's implementation is bundled rather than
@@ -84,6 +93,9 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
   const tools = value.tools;
   const mcpServers = value.mcp_servers === undefined ? {} : JSON.parse(String(value.mcp_servers));
   const raw = value.raw;
+  const python = value.python;
+  if (python !== undefined && python !== "stateful") throw new Error("PI option 'python' must be 'stateful' when set");
+  if (python !== undefined && value.tools !== "coding") throw new Error("PI option 'python' replaces the coding tools: it needs tools 'coding'");
   if (typeof raw !== "string" || !raw) throw new Error("PI option 'raw' is required");
   if (typeof provider !== "string" || !provider) throw new Error("PI option 'provider' is required");
   if (typeof model !== "string" || !model) throw new Error("PI option 'model' is required");
@@ -126,6 +138,7 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
     tools,
     mcpServers,
     raw,
+    python: python as PiOptions["python"],
   };
 }
 
@@ -177,6 +190,12 @@ export function promptText(request: RunnerRequest): string {
 function codingTools(options: PiOptions, request: RunnerRequest) {
   if (options.tools !== "coding") return [];
   if (!request.workspace) throw new Error("PI's coding tools need request.workspace");
+  if (options.python) {
+    // pi-repl: the python tool alone, in place of read, bash, edit and write, with one interpreter for the run.
+    const {tool, close} = pythonTool(request.workspace, true);
+    closePython = close;
+    return [tool];
+  }
   return createCodingTools(request.workspace);
 }
 
@@ -214,7 +233,8 @@ function codingSection(options: PiOptions, request: RunnerRequest): string {
   if (options.tools !== "coding") return "";
   const {skills, diagnostics} = loadSkills({cwd: request.workspace!, agentDir: join(homedir(), ".pi", "agent"), skillPaths: [], includeDefaults: true});
   if (diagnostics.length) throw new Error(`PI could not load its skills: ${diagnostics.map((entry) => `${entry.path}: ${entry.message}`).join("; ")}`);
-  return `${formatSkillsForPrompt(skills)}\nCurrent working directory: ${request.workspace!.replace(/\\/g, "/")}\n`;
+  // With the python tool there is no read tool to name: PI's own wording for that case ("indirect").
+  return `${formatSkillsForPrompt(skills, options.python ? "indirect" : "read")}\nCurrent working directory: ${request.workspace!.replace(/\\/g, "/")}\n`;
 }
 
 /** A tool's result: its text parts as they are, any other part (an image) as its JSON. */
@@ -245,6 +265,7 @@ async function main(): Promise<void> {
   try {
     const envelope = await readEnvelope();
     const options = parseOptions(envelope.options);
+    if (options.python) version = `${PI_VERSION}+repl.${REPL_HASH}`;
     if (options.awsRegion) process.env.AWS_REGION = options.awsRegion;
     if (options.awsProfile) process.env.AWS_PROFILE = options.awsProfile;
     const models = builtinModels();
@@ -389,13 +410,13 @@ async function main(): Promise<void> {
     );
     if (!final) throw new Error("PI completed without an assistant message");
     if (final.stopReason === "error" || final.stopReason === "aborted") {
-      write({type: "error", code: `pi_${final.stopReason}`, version: PI_VERSION, error: final.errorMessage ?? final.stopReason});
+      write({type: "error", code: `pi_${final.stopReason}`, version, error: final.errorMessage ?? final.stopReason});
       return;
     }
     const profile = profiler.finish();
     write({
       type: "done",
-      version: PI_VERSION,
+      version,
       answer: messageText(final),
       steps: (profile.steps as unknown[]).length,
       usage: profile.usage,
@@ -404,8 +425,9 @@ async function main(): Promise<void> {
       metrics: {...profile, reported: {cost}},
     });
   } catch (error) {
-    write({type: "error", code: "pi_error", version: PI_VERSION, error: error instanceof Error ? error.message : String(error)});
+    write({type: "error", code: "pi_error", version, error: error instanceof Error ? error.message : String(error)});
   } finally {
+    closePython?.();
     await Promise.all(clients.map((client) => client.close()));
   }
 }

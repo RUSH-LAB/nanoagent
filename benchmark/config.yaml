@@ -46,6 +46,15 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  # Z.ai, the model's own provider: on 2026-12-07 OpenRouter listed it for glm-5.3-flash with tools and reasoning effort,
+  # 100% uptime, a 1048576-token context and 131072 output tokens, at $0.15 input, $0.03 cached input and $0.50 output
+  # per million tokens (cache writes at the input price: no cache write price was listed); it takes text and images.
+  z-ai/glm-5.3-flash:
+    provider: z-ai
+    max_output_tokens: 131072
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.15, cached_input: 0.03, cache_write: 0.15, output: 0.50}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
@@ -62,4 +71,5 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   hermes: {skills: .hermes/skills}
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
+  pi-repl: {tools: coding, skills: .pi/agent/skills, python: stateful}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}
