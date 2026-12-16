@@ -1,0 +1,48 @@
+# [ ] svg-chart-qa
+
+**Decision: Drop. The charts are of well-known public data (Paris 2024 golds, Ohio's electoral votes, Federer's Grand Slams), which anyone looks up rather than measures off a chart; measuring the bars is a coding exercise (parse the SVG, divide by pixels per unit), and like shape-scene-qa it tests chart reading rather than a skill**
+
+Author: Itamar Bar-Yossef (itamarbaryossef)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
+
+Type: parsing, chart reading
+
+Skill summary: It answers questions about a vertical bar chart that has no value labels by measuring the bars against the chart's axis scale
+
+Background (non-technical general description): SVG is a standard format for vector graphics on the web, and charts are often published as SVG files. When a bar chart has no value labels, the only way to read a value is to measure the bars against the axis scale, which is what an analyst or accessibility reviewer might need to do
+
+## [ ] Task prompt
+
+- Example: Our designer sent over this chart of the Paris 2024 gold medal table for the newsletter, but stripped the numbers off the bars. How many more golds did Japan win than Great Britain?
+- Natural or too structured: Natural
+  - Reason: N/A
+
+## [ ] Skills
+
+- Tool bundle or custom: Both
+  - Reason:
+    - Why custom: It depends on how these charts are drawn in SVG (rect bars, light gridlines, tick text anchored at the end, labels anchored in the middle)
+    - Why bundle: Anyone with an unlabeled SVG bar chart can use it, and it can work together with other skills
+- Unique and specific to the task prompt: No
+  - Reason: It works for any chart of this form and any question about it
+- Reasonable: No
+  - Reason: Public data anyone looks up; measuring the SVG is a coding exercise
+- Why this specific skill: It says which gridline to use as the top, since the picture height and the tick text are off by a few pixels
+- Could other common skills do it: N/A
+  - Reason: This skill is already general
+
+## [ ] Verifier
+
+- [x] No LLM involved in the verifier
+
+Deterministic verifier judged by LLMs:
+
+- Reasonable: Yes
+  - Reason: It checks the one value, difference, count or label the prompt asks for. The expected answer is computed from the case's chart.svg geometry (chart.py read_chart) and the answer format is in the skill
+- Too vague, what it would miss: Not too vague; it compares the answer exactly, though case is ignored for labels
+- Corner cases: Label case is ignored (casefold), which the skill does not say. A tie for largest or smallest label would pick the first bar, but no case asks for a label
+
+Feedback from human on verifiers:
+
+TBA

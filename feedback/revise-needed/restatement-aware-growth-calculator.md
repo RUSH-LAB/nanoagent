@@ -1,0 +1,51 @@
+# [ ] restatement-aware-growth-calculator
+
+**Decision: Revise. Real filings and a real need (revenue growth as it could be known on a date, after a company restated a year), but the attached tracker export already lists every filing's figure and date, leaving a filter and a division; have the person ask only the question and the agent find the original and amended 10-K filings on SEC EDGAR itself, keeping the traps (a restatement replaces the original only once published, units in thousands or millions)**
+
+Author: Thomas Wu (Thomas-Wu-01)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
+
+Type: calculation, company financials
+
+Difficulty: TBA
+  - Reason: TBA
+
+Skill summary: It works out a company's year-over-year revenue growth as of a given date from its filings, using the restated figures published by then and putting thousands and millions on the same scale
+
+Background (non-technical general description): Public companies file financial reports with regulators, and they sometimes later publish an amended filing that restates earlier figures. Filings may also state amounts in units, thousands or millions. Financial analysts compute year-over-year revenue growth and need to use the figures that were known as of a particular date
+
+## [ ] Task prompt
+
+- Example: Spire Global: revenue growth from fiscal 2023 to fiscal 2024, as things stood on July 1, 2025. The export from our filings tracker is attached.
+- Natural or too structured: Too structured
+  - Reason: An investor would not have a filings tracker export listing every filing's revenue and date
+
+## [ ] Skills
+
+- Tool bundle or custom: Both
+  - Reason:
+    - Why custom: It reads the tracker's filings.csv columns and follows its restatement and as-of date rules
+    - Why bundle: Any analyst working with company filings can use it, and it can work together with other finance skills
+- Unique and specific to the task prompt: No
+  - Reason: It works for any company, years and as-of date in the export
+- Reasonable: No
+  - Reason: The need is real, but the attached export already does the hard part, finding each filing's figure
+- Why this specific skill: The rule that a later amended filing replaces the original, and the statuses for missing or undefined cases
+- Could other common skills do it: No
+  - Reason: The picking rule, the status names, the rounding and the answer format are only in the skill
+
+## [ ] Verifier
+
+- [x] No LLM involved in the verifier
+
+Deterministic verifier judged by LLMs:
+
+- Reasonable: Yes
+  - Reason: It checks status, filings, currency and growth. The expected lines are computed from the case's filings.csv by a solver (growth.py), and the format rules are all in the skill
+- Too vague, what it would miss: Not too vague; it compares every line exactly, with only the number of decimals free on Earlier and Later
+- Corner cases: A tiny negative growth rounds to -0.00 in the solver (the Decimal keeps its sign) while the skill does not say how to write it. Two filings with the same published date would also pick the first row, which the skill does not say
+
+Feedback from human on verifiers:
+
+TBA

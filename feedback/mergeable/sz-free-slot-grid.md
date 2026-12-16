@@ -1,0 +1,51 @@
+# [ ] sz-free-slot-grid
+
+**Decision: Mergeable into meeting-slot-finder, which is kept. Same job (find times that fit a meeting into free time without clashing with the calendar), here every start time on a fixed grid (every half hour, every 20 minutes) within one person's window, for a client call, a physio appointment, a band soundcheck or a lab instrument. The author gets credit**
+
+Author: Shitian Zhao (zhaoshitian)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
+
+Type: scheduling, meeting calendars
+
+Difficulty: TBA
+  - Reason: TBA
+
+Skill summary: Someone who books appointments (a physio clinic, a client call, a band's soundcheck, a lab instrument) says when they are available, how long the appointment is, how often an appointment may start (every half hour, every 20 minutes) and what is already booked; it lists every start time they can offer, where the whole appointment fits before closing and overlaps nothing booked; for example, a physio free 1:10 to 5:30 with 20-minute start times, 40-minute appointments and three bookings can offer 2:10, 3:30 and 4:50
+
+Background (non-technical general description): Scheduling meetings means finding times that fit inside someone's available window and do not clash with anything already on their calendar. Assistants, schedulers and booking tools do this routinely, typically offering start times on a regular grid such as every half hour
+
+## [ ] Task prompt
+
+- Example: Trying to find times to offer a client for a 45 minute call tomorrow. I'm working 9am to 5pm, and our booking page only offers start times on the hour and the half hour. Already in my calendar: standup 10 to 10:30, a design review that runs 10:15 to 11, a reminder at 12:30 that has no length, a workshop 2 to 3, a one-on-one from 3 to 3:30, and the school run 4 to 4:30. Which slots can I give them?
+- Natural or too structured: Natural
+  - Reason: N/A
+
+## [ ] Skills
+
+- Tool bundle or custom: Bundle
+  - Reason:
+    - Why custom: N/A
+    - Why bundle: Anyone who books meetings or equipment can use it, and it can work together with other skills
+- Unique and specific to the task prompt: No
+  - Reason: It works for any window, length, step and calendar
+- Reasonable: Yes
+  - Reason: People do look for open slots on a grid
+- Why this specific skill: It states that the grid counts from the window's opening and that zero-length entries block nothing
+- Could other common skills do it: N/A
+  - Reason: This skill is already general
+
+## [ ] Verifier
+
+- [x] No LLM involved in the verifier
+
+Deterministic verifier judged by LLMs:
+
+- Reasonable: Yes
+  - Reason: It checks the open slots and the total. The expected slots are computed by a solver (slots.py expected) from the window, length, step and blocks typed in from the prompt. The format is in the skill
+- Too vague, what it would miss: Not too vague; the list of slots and the total are compared exactly
+- Corner cases: Hours without a leading zero and an en dash are normalized, so "9:00 - 9:45" is accepted though the skill asks for HH:MM-HH:MM. The blocks are typed in by hand in 24-hour time, so a misread of "2 to 3" would not show
+
+Feedback from human on verifiers:
+
+TBA

@@ -1,0 +1,48 @@
+# [ ] pt-policy-revision
+
+**Decision: Drop. Quant-desk work tuning a trading model's confidence cut-off; the costs (1 for a skipped signal, 0 for a right trade, 3 for a wrong one) and the tie-break are the made-up desk's own rules, and with them written out it is filtering and counting any model can code without the skill**
+
+Author: Lijia Huang and Jinzhe Xu (gitaher)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
+
+Type: optimization, signal calibration
+
+Skill summary: A trading signal comes with a confidence score; it picks the confidence cut-off for acting on the signal that would have cost the least in past results, given a fixed cost for each kind of mistake
+
+Background (non-technical general description): Systematic trading models produce signals with a confidence strength, and the firm sets a threshold above which the signal is acted on. Quant teams periodically review that threshold by looking at how past forecasts turned out, using only outcomes that were already known at the review date. The rules are summarized in the skill.
+
+## [ ] Task prompt
+
+- Example: Time for the quarterly look at our signal's confidence threshold. I've attached everything the journal has so far. Go by what had resolved as of midnight UTC on October 1. We're running at 70 right now, and the options on the table are 0, 40, 70, 100 and 101. Where should it sit?
+- Natural or too structured: Natural
+  - Reason: N/A
+
+## [ ] Skills
+
+- Tool bundle or custom: Custom
+  - Reason:
+    - Why custom: It uses one signal desk's own feedback journal format and its fixed error costs of 1, 0 and 3
+    - Why bundle: N/A
+- Unique and specific to the task prompt: No
+  - Reason: It works for any cutoff, candidate list and journal in this format
+- Reasonable: No
+  - Reason: Only a trading firm's quant team would ask, and the costs are made up
+- Why this specific skill: The costs, the maturity rule and the tie-break are this desk's own rules
+- Could other common skills do it: No
+  - Reason: The cost of 1 for abstaining and 3 for a wrong trade, and the tie-break by distance to the current threshold, exist only in the skill
+
+## [ ] Verifier
+
+- [x] No LLM involved in the verifier
+
+Deterministic verifier judged by LLMs:
+
+- Reasonable: Yes
+  - Reason: It checks the threshold, the cost at every candidate and the rows used, the expected lines come from the solver in verifiers/policy.py run on each feedback.csv, and all the lines are stated in the skill's Output format
+- Too vague, what it would miss: Not too vague; it compares every line exactly, including each candidate's cost and the list of row ids
+- Corner cases: Rows resolved exactly at the cutoff count (case 005), a holdout row is dropped, and with no mature rows every cost is 0 and Rows used is none (case 004). Ids sort as plain text, which the skill says. Times are compared as strings, which is fine for this fixed UTC format; a candidate list in a different order in the answer is rejected
+
+Feedback from human on verifiers:
+
+TBA
