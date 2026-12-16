@@ -1,0 +1,7 @@
+{
+  "prompt": "Replay recall for the balanced SPY book in a bear market at 21:00 UTC on December 4, 2026. I'm checking whether a 90-day lifetime fills all eight slots.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "memories.csv": "use-cases/files/006/memories.csv"
+  }
+}

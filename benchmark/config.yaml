@@ -90,12 +90,15 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1000000
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.03, cached_input: 0.006, cache_write: 0.03, output: 0.13}
+  # DeepInfra: on 2026-12-13 OpenRouter listed it for gpt-oss-120b with tools, reasoning, 100% uptime, unquantized
+  # (bf16), the model's whole context and output (131072, 117964), at flat list prices (cache writes at the input price:
+  # no cache write price was listed). gpt-oss-120b is in pi-ai's catalog, which pi and dsh need (qwen4-35b-a3b is not).
   openai/gpt-oss-120b:
-    provider: coreweave
+    provider: deepinfra
     max_output_tokens: 117964
     context_window: 131072
     input_modalities: [text]
-    prices > run.Prices: {input: 0.03, cached_input: 0.03, cache_write: 0.03, output: 0.17}
+    prices > run.Prices: {input: 0.037, cached_input: 0.0185, cache_write: 0.037, output: 0.17}
   openai/gpt-5-nano:
     provider: azure
     max_output_tokens: 360000

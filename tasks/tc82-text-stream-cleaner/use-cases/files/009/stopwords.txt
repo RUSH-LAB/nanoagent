@@ -1,0 +1,45 @@
+# Boston project stopword list (trimmed from nltk, Sept 2026)
+# keep "wicked" OFF this list!!
+
+  I
+  ME
+  MY
+  WE
+  OUR
+  YOU
+  YOUR
+  HE
+  SHE
+  IT
+  IT'S
+  THEY
+  THEM
+  THE
+  A
+  AN
+  AND
+  BUT
+  OR
+  SO
+  TO
+  OF
+  IN
+  ON
+  AT
+  FOR
+  WITH
+  IS
+  ARE
+  WAS
+  WERE
+  BE
+  BEEN
+  THIS
+  THAT
+  JUST
+  DO
+  NOT
+  DON'T
+  HAVE
+  HAS
+  GOT

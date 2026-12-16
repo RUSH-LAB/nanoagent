@@ -1,0 +1,12 @@
+{
+  "prompt": "Here's the folder for the national pronoun sketch. Is it behaving? I want to know that none of the estimates come in under the real count or drift past the error bound.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "cms_config.json": "use-cases/files/004/cms_config.json",
+    "estimates.csv": "use-cases/files/004/estimates.csv",
+    "national-2026-11-16.txt": "use-cases/files/004/national-2026-11-16.txt",
+    "national-2026-11-17.txt": "use-cases/files/004/national-2026-11-17.txt",
+    "national-2026-11-18.txt": "use-cases/files/004/national-2026-11-18.txt",
+    "national-2026-11-19.txt": "use-cases/files/004/national-2026-11-19.txt"
+  }
+}

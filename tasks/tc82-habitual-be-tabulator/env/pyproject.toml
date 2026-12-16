@@ -1,0 +1,6 @@
+[project]
+name = "tc82-habitual-be-tabulator"
+version = "0.1.0"
+description = "The Python environment of every run of the tc82-habitual-be-tabulator task."
+requires-python = ">=3.13"
+dependencies = []

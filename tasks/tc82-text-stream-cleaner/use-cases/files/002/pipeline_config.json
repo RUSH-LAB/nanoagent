@@ -1,0 +1,18 @@
+{
+  "shards": ["stream-2026-11-09.txt", "stream-2026-11-10.txt"],
+  "output_dir": "clean",
+  "stopwords": "stopwords.txt",
+  "protected_terms": "protected_terms.txt",
+  "drop_reposts": false,
+  "steps": ["strip_urls", "strip_mentions", "strip_hashtags", "normalize_quotes", "lowercase", "strip_punctuation", "remove_stopwords"],
+  "contractions": {
+    "don't": "do not",
+    "can't": "can not",
+    "won't": "will not",
+    "it's": "it is",
+    "that's": "that is",
+    "i'm": "i am",
+    "you're": "you are",
+    "yinz're": "yinz are"
+  }
+}

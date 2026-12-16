@@ -1,0 +1,10 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+tasks: [college-savings, mortgage-payoff, retirement-planner, debt-payoff-plan, tax-refund-estimate]
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b]
+# The harnesses of your runs: the reference harnesses for Task 0, then your own.
+harnesses: [claude, codex, hermes, pi, dsh, dsh-pyrun]
+# The comparison: the baseline harness, then the variant built on it.
+compare: [dsh, dsh-pyrun]

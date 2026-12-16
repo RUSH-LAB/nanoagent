@@ -1,0 +1,11 @@
+{
+  "prompt": "Boston sketch audit, please. The capture went down most of Sunday, and then the ingest hung and I had to rerun it Monday night, so I'm honestly not sure what made it in. Which estimates can I trust?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "boston-2026-12-05.txt": "use-cases/files/007/boston-2026-12-05.txt",
+    "boston-2026-12-06.txt": "use-cases/files/007/boston-2026-12-06.txt",
+    "boston-2026-12-07.txt": "use-cases/files/007/boston-2026-12-07.txt",
+    "cms_config.yaml": "use-cases/files/007/cms_config.yaml",
+    "estimates.csv": "use-cases/files/007/estimates.csv"
+  }
+}

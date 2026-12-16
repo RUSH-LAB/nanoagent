@@ -49,3 +49,17 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #89 (gitaher, x1): Add cases 006–010 for ten PersonalTrader tasks
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged. Each case attaches a proposal.csv and states the caps, cash minimum and approved list in the prompt (typed into the verifier): 006 a rounded cash balance, 007 a utility replaced by a bank, 008 a hedge, 009 a small residual, 010 five names with a full exception list
+- Review points it touches: Decision (Revise: case 002's prompt tickers differ from its verifier's): case 002 is not changed, so the mismatch stays. The new cases use real tickers in both prompt and verifier. Task prompt: five more prompts
+- Your update:
+
+### PR #101 (lijiahuang1998, lh111): codex-lean: Codex with batching instructions, compared with Codex on the PersonalTrader tasks (lh111, x1)
+- Merged: no: `uv run ruff check .` fails on the merged result: "F541 f-string without any placeholders --> reports/lh111/make_numbers.py:233:9 ... Found 1 error", so the merge was undone. The PR also adds harnesses/codex-lean (codex plus six system-prompt lines on batching reads and scripts), the model anthropic/claude-haiku-5.5 (provider claude-on-aws) in benchmark/run.py and benchmark/config.yaml, and reports/lh111/
+- What changed: no task change beyond PR #89: it carries #89's cases 006-010 for this task, identical to what #89 merged
+- Review points it touches: none beyond PR #89's; its report notes every harness fails pt-constraint-check case 002, whose verifier uses different tickers from its prompt
+- Your update:

@@ -1,0 +1,7 @@
+{
+  "prompt": "Is this hedge proposal compliant? Only XOM, CVX and KO are authorized. We cap a name at 40% and an industry sector at 50%, with at least 15% cash.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "proposal.csv": "use-cases/files/008/proposal.csv"
+  }
+}

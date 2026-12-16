@@ -1,0 +1,11 @@
+{
+  "prompt": "I shrank the eastern Kentucky sketch last week to save memory. Are its numbers still within spec?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "cms_config.yaml": "use-cases/files/010/cms_config.yaml",
+    "eky-2026-12-09.txt": "use-cases/files/010/eky-2026-12-09.txt",
+    "eky-2026-12-10.txt": "use-cases/files/010/eky-2026-12-10.txt",
+    "eky-2026-12-11.txt": "use-cases/files/010/eky-2026-12-11.txt",
+    "estimates.csv": "use-cases/files/010/estimates.csv"
+  }
+}

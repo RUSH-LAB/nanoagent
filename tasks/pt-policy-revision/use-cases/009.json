@@ -1,0 +1,7 @@
+{
+  "prompt": "I have a July audit that predates most of this export. Rebuild the decision for July 5 2026 at 00:00 UTC. Our old cutoff was 73 and the shortlist was 71, 75 and 85. What won, at what costs and on which evidence?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "feedback.csv": "use-cases/files/009/feedback.csv"
+  }
+}

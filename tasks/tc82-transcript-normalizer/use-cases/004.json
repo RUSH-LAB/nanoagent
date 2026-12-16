@@ -1,0 +1,10 @@
+{
+  "prompt": "Before I start coding the Ramírez family data I need it all in one timeline: the family group chat from Saturday night into Sunday, the project Discord, and Sunday afternoon's kitchen recording. The chat export is from my phone, which is on Chicago time like everyone else's.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Pilsen Voices Project - chisme [1210078512944103424].csv": "use-cases/files/004/Pilsen Voices Project - chisme [1210078512944103424].csv",
+    "WhatsApp Chat with Familia Ramírez 🏠.txt": "use-cases/files/004/WhatsApp Chat with Familia Ramírez 🏠.txt",
+    "ramirez-kitchen-2026-03-08.txt": "use-cases/files/004/ramirez-kitchen-2026-03-08.txt",
+    "speakers.csv": "use-cases/files/004/speakers.csv"
+  }
+}

@@ -1,0 +1,6 @@
+article_id,story_id,tickers,published_utc,received_utc,source,headline
+a8,r2,AMD,2026-03-09T12:59:00Z,2026-03-09T13:01:00Z,MarketWire,Chip orders recover
+a9,r2,AMD,2026-03-09T13:02:00Z,2026-03-09T13:10:00Z,MarketWire,Chip orders recover
+a2,r4,AMD,2026-03-09T13:01:00Z,2026-03-09T13:40:00Z,MarketWire,AMD announces new server part
+a5,r4,AMD,2026-03-09T13:10:00Z,2026-03-09T13:20:00Z,MarketWire,AMD announces new server part
+a6,r6,NVDA,2026-03-09T13:22:00Z,2026-03-09T13:25:00Z,MarketWire,AI workloads rise

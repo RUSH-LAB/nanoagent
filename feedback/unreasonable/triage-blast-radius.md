@@ -46,3 +46,17 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #90 (vxanonymous, vtn6): vtn6: use cases 006-010 for the five triage tasks
+- Merged: no: the PR only adds use cases to the five triage tasks, all dropped by the staff review (feedback/unreasonable/), and does not address the drop reason (IT-only on-call work that log and incident tools already do)
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged; the data comes from seeded generators kept outside the repository. Each case attaches an access log CSV of 11,000-20,000 rows. Traps the PR lists: two endpoints tied on users; users counted once across endpoints; a scraper behind NAT; 599 and 501 counting as 5xx; a retry storm
+- Review points it touches: Decision (Drop: IT-only on-call work log tools answer with one query, a basic data exercise): not addressed; the new cases are of the same kind. Task prompt: five more prompts
+- Your update:
+
+### PR #107 (vxanonymous, vtn6): data-query: a pi variant with one exact query tool, and a v2 prompt follow-up (depends on #90)
+- Merged: no: it is built on PR #90 and carries its commit d4a75f056 (cases 006-010 for the five dropped triage tasks), which was not merged, so merging #107 would bring those cases in; its harness work is only measured on these dropped tasks. The PR also adds harnesses/data-query and harnesses/data-query-v2 (pi variants with an MCP server query_server.py, one exact-count query tool over CSV, JSONL or text files), the model qwen/qwen3.7-flash in benchmark/run.py and benchmark/config.yaml, and reports/vtn6/
+- What changed: no task change beyond PR #90: it carries #90's cases 006-010 for this task, identical to #90
+- Review points it touches: none beyond PR #90's
+- Your update:

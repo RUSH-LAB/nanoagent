@@ -1,0 +1,10 @@
+{
+  "prompt": "hey can you merge the Mott Haven stuff into one timeline for me? it's the group chat off my phone (New York time), the Discord, and Friday's open mic transcript. roster IDs for everybody",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "Autono Lab - mott-haven [1257746920315408384].csv": "use-cases/files/007/Autono Lab - mott-haven [1257746920315408384].csv",
+    "WhatsApp Chat with Mott Haven Mic Check 🎤.txt": "use-cases/files/007/WhatsApp Chat with Mott Haven Mic Check 🎤.txt",
+    "mott-haven-open-mic-1106.txt": "use-cases/files/007/mott-haven-open-mic-1106.txt",
+    "speakers.csv": "use-cases/files/007/speakers.csv"
+  }
+}
