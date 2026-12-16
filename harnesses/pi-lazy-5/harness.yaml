@@ -1,0 +1,5 @@
+# Lazy tool loading experiment: pi with 5 extra tools offered lazily (see tool_server.py's docstring).
+base: pi
+system_prompt: You also have extra tools from the `tools` MCP server, listed in the description of its load_tool tool. To use one, first load it with load_tool to see its parameters, then run it with call_tool. Use one when it does a step more reliably than writing code yourself.
+mcp_servers:
+  tools: {command: python3, args: [./tool_server.py, --mode, lazy, --n, '5']}

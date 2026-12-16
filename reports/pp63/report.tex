@@ -1,0 +1,341 @@
+% The final report. From the repo's top:
+%   uv run --with matplotlib reports/pp63/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf, repeats.tex,
+%                                                             repeats_plot.pdf, census.tex, batch.tex)
+%   cd reports/pp63 && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex, repeats.tex, census.tex or batch.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+% Let long task names in \nolinkurl break after a hyphen.
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\-}\makeatother
+\tolerance=1000
+\setlength{\emergencystretch}{2em}
+\input{numbers.tex}
+\input{repeats.tex}
+\input{census.tex}
+\input{batch.tex}
+
+% The base harness and the variant, on the default model.
+\newcommand{\Base}[1]{\csname PiDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\Cache}[1]{\csname PiToolcacheDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+% Version 4 of the variant, pi-toolcache-batch, and the base: on DeepSeek (\Batch, \Base) and on Gemini (\BatchG, \BaseG);
+% version 4's change from the base in percent (\Chg, \ChgG); and how each used its tools (\Use, \UseG, \UseBase, \UseBaseG).
+\newcommand{\Batch}[1]{\csname PiToolcacheBatchDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\BaseG}[1]{\csname PiGeminiThreeOneFlashLite#1\endcsname}
+\newcommand{\BatchG}[1]{\csname PiToolcacheBatchGeminiThreeOneFlashLite#1\endcsname}
+\newcommand{\Chg}[1]{\csname ComparePiToolcacheBatchDeepseekVFourOneFlashOneZeroOneSeven#1Change\endcsname}
+\newcommand{\ChgG}[1]{\csname ComparePiToolcacheBatchGeminiThreeOneFlashLite#1Change\endcsname}
+\newcommand{\Use}[1]{\csname BatchPiToolcacheBatchDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\UseG}[1]{\csname BatchPiToolcacheBatchGeminiThreeOneFlashLite#1\endcsname}
+\newcommand{\UseBase}[1]{\csname BatchPiDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\UseBaseG}[1]{\csname BatchPiGeminiThreeOneFlashLite#1\endcsname}
+% Version 5, pi-toolcache-v5, the same way: on DeepSeek (\Five) and Gemini (\FiveG), its change from the base (\ChgF,
+% \ChgFG), and how it used its tools (\UseF, \UseFG).
+\newcommand{\Five}[1]{\csname PiToolcacheVFiveDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\FiveG}[1]{\csname PiToolcacheVFiveGeminiThreeOneFlashLite#1\endcsname}
+\newcommand{\ChgF}[1]{\csname ComparePiToolcacheVFiveDeepseekVFourOneFlashOneZeroOneSeven#1Change\endcsname}
+\newcommand{\ChgFG}[1]{\csname ComparePiToolcacheVFiveGeminiThreeOneFlashLite#1Change\endcsname}
+\newcommand{\UseF}[1]{\csname BatchPiToolcacheVFiveDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\UseFG}[1]{\csname BatchPiToolcacheVFiveGeminiThreeOneFlashLite#1\endcsname}
+% The spread of runs right and input across the repeats for versions 4 (\SpB, \SpBG) and 5 (\SpF, \SpFG).
+\newcommand{\SpB}[1]{\csname SpreadPiToolcacheBatchDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\SpBG}[1]{\csname SpreadPiToolcacheBatchGeminiThreeOneFlashLite#1\endcsname}
+\newcommand{\SpF}[1]{\csname SpreadPiToolcacheVFiveDeepseekVFourOneFlashOneZeroOneSeven#1\endcsname}
+\newcommand{\SpFG}[1]{\csname SpreadPiToolcacheVFiveGeminiThreeOneFlashLite#1\endcsname}
+% Fisher's p from its macro, which is a number or "< 0.001".
+\makeatletter
+\newcommand{\Pval}[1]{\edef\pv@value{#1}\expandafter\pv@split\pv@value\@nil}
+\def\pv@split#1#2\@nil{\if<#1$p<#2$\else$p=#1#2$\fi}
+% Start a new page unless #1 of space is left, so a heading stays with its table.
+\newcommand{\NeedSpace}[1]{\par\begingroup\dimen@=#1\relax\advance\dimen@\pagetotal
+  \ifdim\dimen@>\pagegoal\ifdim\pagetotal>\z@\newpage\fi\fi\endgroup}
+\makeatother
+% Codex's mean tool calls per case on a task, on the default model: the course's difficulty measure.
+\newcommand{\CodexCalls}[1]{\csname CodexDeepseekVFourOneFlashOneZeroOneSeven#1Calls\endcsname}
+
+\title{Sound Tool-Call Caching for Agent Harnesses}
+\author{Pahchan Garg (NetID: pp63) \and Raghav Bollam (NetID: rrb6)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+We ran the five reference harnesses (\texttt{claude}, \texttt{codex}, \texttt{hermes}, \texttt{pi}, \texttt{dsh}) on all ten tasks. Each harness saw the same ten cases per task on each of \ModelNames{} through OpenRouter. The reference sweep was:
+\begin{quote}\small\raggedright\texttt{\SweepTaskZero}\end{quote}
+In each task's first table, ``Right'' is the number of correct answers out of the number of recorded attempts, not of distinct cases. The other columns are means per attempt; cached tokens are already included in input tokens. We keep the extra \texttt{pi} trials from the comparisons and every recorded error and retry, so denominators can differ across rows. The second table lists the failed attempts: the cases, how many attempts of each failed, and why, in short. Appendix~A gives every failed attempt's full reason. All \TotalRuns{} recorded attempts in this report cost \$\TotalCost{}. That count covers Task 0 and the comparisons of Sections 5 and 8.
+
+On DeepSeek, \DeepseekVFourOneFlashOneZeroOneSevenFailures{} of \DeepseekVFourOneFlashOneZeroOneSevenRuns{} reference attempts did not pass; on Gemini, \GeminiThreeOneFlashLiteFailures{} of \GeminiThreeOneFlashLiteRuns{} did not pass. The verifier diagnosed a missing answer block in \GeminiThreeOneFlashLiteNoAnswer{} Gemini attempts. That is a formatting failure: it does not establish that the calculation was wrong. Other failures were substantive. In DNS case 002, treating a CNAME target without a trailing dot as absolute returned an address for a name that did not exist. In Archive Manifest case 009, including the project directory in a path, or dropping a required subdirectory, produced the wrong manifest even when the file size and hash matched. Pahchan's cases exposed different failures, including out-of-order hits and missed hits at the edge of the hit radius in the shot replay, and a course plan naming courses absent from the degree audit.
+
+The reference totals include \DeepseekVFourOneFlashOneZeroOneSevenErrors{} DeepSeek execution errors and \GeminiThreeOneFlashLiteErrors{} Gemini execution errors. OpenRouter rejected the first Hermes/DeepSeek attempt on each Daily Distinct Counter case for insufficient credit; the retries all passed. On Gemini, \texttt{dsh} exited before grading DNS case 010; the retry was graded wrong because it returned an unqualified canonical name. Neither retry replaces the original error in the tables. Three earlier \texttt{dsh} setup runs on Pahchan's machine were deleted before the team adopted this retention policy; they are not in the totals.
+
+\begingroup\let\TaskHeading\paragraph\renewcommand{\paragraph}{\NeedSpace{16\baselineskip}\TaskHeading}
+\input{task0.tex}
+\endgroup
+
+\section*{1. Task Selection}
+Pahchan's five tasks are these:
+\begin{itemize}\itemsep0pt
+\item \texttt{meeting-slot-finder}: find a common opening across calendar exports.
+\item \texttt{memory-pressure-planner}: choose apps to close at minimum reopening cost.
+\item \texttt{netcode-delay-replay}: resolve hits from shot logs and position histories.
+\item \texttt{prereq-semester-planner}: schedule courses from a degree audit.
+\item \texttt{timeclock-overtime-pay}: compute weekly pay from punches.
+\end{itemize}
+Payroll replaces the dropped \texttt{commit-semver-bump}. These tasks vary in how much a read can cost. The planner may need only a short process export and notes, whereas a single scheduling decision can draw on several calendars.
+
+Raghav's five tasks are these:
+\begin{itemize}\itemsep0pt
+\item \nolinkurl{word-search-coordinate-solver}: locate words in a grid.
+\item \nolinkurl{archive-manifest-builder}: select files and write their paths, sizes and hashes.
+\item \nolinkurl{dns-zone-resolution-simulator}: resolve queries against a zone.
+\item \nolinkurl{traffic-light-schedule-evaluator}: compute the light, crossing time and wait at each arrival.
+\item \nolinkurl{daily-distinct-counter}: count distinct users per UTC day across CSV exports.
+\end{itemize}
+Daily Distinct Counter replaces the dropped \nolinkurl{gitignore-decision-explainer}. Reading a different export or hashing another file is necessary work, even when the calls look alike. Reading the same unchanged input again is the opportunity the cache targets.
+
+The original memory planner could be solved from its prompt alone. The revised task puts the process-level memory figures and reopening times in files without changing the optimization problem. Below are the mean tool calls per case in the default Codex pilot. The course classifies a mean above two as medium and above four as hard; all ten tasks qualified.
+\begin{center}\small
+\begin{tabular}{lr@{\qquad}lr}\toprule
+pp63 & Calls & rrb6 & Calls \\\midrule
+Meeting Slot & \CodexCalls{MeetingSlotFinder} & Word Search & \CodexCalls{WordSearchCoordinateSolver} \\
+Memory Pressure & \CodexCalls{MemoryPressurePlanner} & Archive Manifest & \CodexCalls{ArchiveManifestBuilder} \\
+Netcode Replay & \CodexCalls{NetcodeDelayReplay} & DNS Resolution & \CodexCalls{DnsZoneResolutionSimulator} \\
+Prerequisite Planner & \CodexCalls{PrereqSemesterPlanner} & Traffic Light & \CodexCalls{TrafficLightScheduleEvaluator} \\
+Timeclock Pay & \CodexCalls{TimeclockOvertimePay} & Daily Distinct & \CodexCalls{DailyDistinctCounter} \\
+\bottomrule\end{tabular}\end{center}
+
+\section*{2. Task Validation}
+Each verifier computes the expected result from the case inputs without an LLM. Most compare it with the final reply's \texttt{<answer>} block; Archive Manifest instead grades a file in the run workspace. For Pahchan's four retained tasks, the shared solvers are \texttt{calendars.py}, \texttt{apps.py}, \texttt{shots.py} and \texttt{planner.py}. The revised memory verifier sums processes by app and reads reopening times from the notes; the protected-app and minimum-cost rules did not change. Cases 006--010 use the same solvers with their own inputs.
+
+For payroll, \texttt{payroll.py} reads the export, rounds each punch to the nearest quarter hour, handles overnight shifts and meal deductions, and splits paid minutes at 40 hours per Sunday-to-Saturday workweek. Only final pay is rounded to the cent. A shift without a clock-out is unpaid and reported as a missing punch.
+
+For Raghav's retained tasks, \texttt{wordsearch.py} solves the puzzle and checks the start, end and direction of each word, independent of line order. \texttt{manifest.py} applies inclusion and exclusion rules to the original project tree, then checks the header and ordered path, byte-size and SHA-256 fields of the submitted \texttt{manifest.csv}. A diagnostic change reports the actual bad header without changing which files pass. \texttt{zone.py} expands names against the active origin and compares each query's status, canonical name and addresses. \texttt{crossings.py} evaluates arrivals against the signal timing and compares light, crossing time and wait; it accepts either padded or unpadded clock hours.
+
+For Daily Distinct Counter, \texttt{daily.py} opens the original CSV exports, not copies the agent might have edited. It skips invalid records, converts each valid timestamp to UTC \emph{before} selecting its date, and inserts the trimmed, case-sensitive user ID into that day's set across all files. Initializing a set for every requested date means a day with no valid events must still appear with count zero. The verifier checks the dates, counts, order and number of rows.
+
+The authoring guide was the course's \texttt{/write-task} instruction with the task name. The benchmark checker tests both acceptance of the computed answer and rejection of a deliberately corrupted answer. \texttt{./run.sh check} accepts only cases 001--005, so Pahchan also checked the new five in temporarily renumbered copies. Pahchan also tested shortcuts, such as pooling overtime across weeks or closing the largest app rather than the cheapest set. Raghav checked the first five before extending each task, then ran the per-case verifier checks offline on all ten using the original case IDs. The live Codex pilots above measure how much work the agent did; they are not verifier tests.
+
+\section*{3. Your Idea and Hypothesis}
+Our hypothesis is that agents repeat tool calls they have already made. They re-read files, re-list folders and re-run the same checks after nothing they depend on has changed. Each repeat puts the full output in the context once more, and every later model call pays for it again as input. Following the feedback on our abstract, we first measure the repeats. We sort every tool call of every run into four buckets:
+\begin{itemize}\itemsep0pt
+\item an \emph{exact} repeat has the same tool and the same arguments as an earlier call;
+\item a \emph{normalized} repeat is the same once the arguments are normalized in a way that cannot change what the call does;
+\item a \emph{near} repeat is within a few bits of SimHash of an earlier call of the same tool;
+\item a \emph{legitimate} repeat is an exact or normalized repeat whose answer really changed: its output differs from the earlier one, or the call writes.
+\end{itemize}
+The other exact and normalized repeats are \emph{reducible}, meaning a cache would have been right to answer them. We then rerun the same cases with a cache. It answers a reducible repeat with a one-line pointer instead of the output, such as ``\texttt{[cached] Unchanged: same result as toolcache call 7 above.}'' It does so only when it can prove the answer would be identical. We aim to halve the reducible repeats the agent executes, with no stale answer.
+
+A literature check found that similarity lookup with locality-sensitive hashing is not new in itself. Our contribution is keeping the cache correct (sound) for tools that change state, and auditing that it is.
+
+The mechanism is sound invalidation. Before every call the cache takes a snapshot of the workspace (each file's size, modification time and inode) and compares it with the previous one. Every changed, new or deleted path goes into a Bloom filter of writes (2{,}048 bits, 4 hashes), tagged with the current epoch. A cached file read is reused only if two things hold. The Bloom filter must show no write to its path in any epoch since the entry was made, and the file's SHA-256 must still match. A Bloom filter has no false negatives, so a changed file is never served stale. A false positive only costs a miss. A cached command is reused only if no file at all changed since it ran. A command that itself changed files is never cached.
+
+Near repeats are found with a 64-bit SimHash over each call's tokens and character trigrams. Locality-sensitive hashing with 21 bands of 3 bits makes any two calls within 20 bits share a band. Near repeats are never served, because two commands a few bits apart can print different things. An example is the same \texttt{echo} with different spacing inside its quotes. We measure how often this happens. Finally, the cache audits itself. Right after answering from the cache, it runs the call again and compares the outputs, so a stale answer would show as a false serve.
+
+We expect three results. Reducible repeats executed and input tokens per run should fall, at the same accuracy. The savings should be largest on tasks whose inputs are large and reread (payroll exports, calendars, position histories), and zero where the agent never repeats itself. The false-serve rate should be zero.
+
+\paragraph{Version 4: fewer turns instead of fewer repeats.} Measuring first, as the feedback on our abstract asked, refuted this hypothesis on our tasks (Section 8). With DeepSeek, no reference harness made a single reducible repeat. Agents repeat more with Gemini, but a cache that answered every reducible repeat could have saved at most \CensusBoundMax\% of a harness's input (\texttt{\CensusBoundMaxHarness} on \texttt{\CensusBoundMaxModel}).
+
+The same runs show where the input goes. Every model call sends the setup again: the system prompt as \texttt{pi} sends it and its tool definitions (\UseBase{SetupChars} characters). It also sends the whole conversation so far. \texttt{pi} made \Base{ModelCalls} model calls per run with DeepSeek and \BaseG{ModelCalls} with Gemini. Of the turns in which it called tools, \UseBase{ReadTurns} and \UseBaseG{ReadTurns} per run only read. They read the skill, a listing of the folder, and the input files one at a time.
+
+Our second hypothesis is that a harness saves more input by cutting turns than by cutting repeats. An agent that reads its skill and every input file in its first tool call saves the turns it spends finding and reading them. Each saved turn also saves the setup and the conversation that turn would have sent again.
+
+Version 4 of our variant, \texttt{pi-toolcache-batch}, gives \texttt{pi} one read tool that takes any number of paths, folders included. Four sentences of system prompt ask the model to read its skill's \texttt{SKILL.md} and the working directory in one call first. After that, it should compute in one script and answer. The cache stays where a batch read makes it useful. A file read again unchanged comes back as a one-line note (\texttt{[cached] unchanged since your earlier read}). A run of at least 8 lines that the agent has already been shown is replaced by one line saying where it was shown. That earlier showing can be in another file or in an earlier read of the same file. Such runs are found with a 64-bit fingerprint of every 8-line window shown so far. Each match is then checked line by line, so a fingerprint collision can never hide a line. We expect fewer model calls and fewer input tokens per run at the same accuracy. The savings should be largest where \texttt{pi} takes the most turns (with Gemini) and smallest where it already reads everything in its first turn.
+
+\paragraph{Version 5: no turns after the answer.} With Gemini, version 4 removed \texttt{pi}'s read turns but not its other turns (Section 8). Its transcripts show where they went. Version 4 made \BatchG{ModelCalls} model calls per run. Of these, \UseG{AfterAnswer} came after a command had already computed and printed a result without an error, against \UseBaseG{AfterAnswer} for \texttt{pi}. That mean is over the \UseG{AnswerRuns} of its \UseG{Runs} runs that had such a command. In these turns the model reread input files already in its context and ran its script again, or a new one, to check it. It also wrote its thoughts as shell comments. In \UseG{InstallRuns} runs it tried to install or import a package the sandbox does not have, such as a calendar parser for \texttt{meeting-slot-finder}. With version 4, each of these turns also resends every input file. Our third hypothesis is that these turns, not the reading, are what is left for a harness to cut.
+
+Version 5, \texttt{pi-toolcache-v5}, keeps version 4's tool unchanged and only changes its system prompt. The model should compute the answer in one inline Python program with the standard library, and check the result inside that program. It should reply as soon as the program has printed the answer. We expect fewer model calls and input tokens than version 4 with Gemini, at the same accuracy. We expect little change with DeepSeek, which already answered after one program.
+
+\section*{4. Dataset Design and Variation}
+The \SpreadBaseCases{} cases vary both what can be reused and what must be read afresh. A word-search puzzle can be loaded once and queried in memory; a calendar intersection or a daily user count needs information from several files. Archive Manifest goes one step further: the required result is itself a file, and two files with the same bytes but different paths can both belong in it. The dataset includes empty results, such as a header-only manifest, a zero-user day, no common meeting slot or no feasible set of apps to close. In each, returning nothing is different from returning the correct empty result.
+
+Other cases separate similar-looking inputs that have different answers. Examples are an absent word versus one that would match only by wrapping across a grid edge, and DNS \texttt{NODATA} versus \texttt{NXDOMAIN}. Others are a signal whose cycle is one second short of a minute, and two local timestamps that fall on the same UTC day. Payroll week boundaries, inclusive hit radii and cancelled calendar events provide analogous tests in the other five tasks. We did not insert duplicate tool calls; the model chose whether to inspect the same data again. This lets us measure whether reuse arises naturally in these short jobs, but does not estimate its frequency in long debugging sessions. Within each task we kept the prompts, files and verifiers fixed and report accuracy alongside resource use. Appendix B lists every case's prompt and starting files. The variants change only the harness. Version 3 adds two tools and five sentences of system prompt. Version 4 adds one tool and four sentences. Version 5 adds the same tool and six sentences, the first two the same as version 4's.
+
+\section*{5. Baseline and Fair Comparisons}
+Our baseline is the benchmark's unmodified \href{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark/benchmark/pi-runner}{\texttt{pi} runner}. We compare it with \texttt{pi-toolcache} using \texttt{deepseek/deepseek-v4.1-flash-1017} through Nebius, with the same model settings, sandbox and task versions. Each of the \SpreadBaseCases{} cases has \CompareRepeats{} attempts per harness; matching plain-\texttt{pi} runs from Task~0 count as the first repeat, not as additional trials. This comparison does not pool Gemini runs or runs of the separate batch-read variant.
+\begin{quote}\small\raggedright\texttt{\SweepCompare}\end{quote}
+We chose \texttt{pi} because it offers MCP tools directly. The \texttt{claude} and \texttt{codex} harnesses defer MCP tools behind a tool search. That would add a call and tool definitions to every run and confound the comparison.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+ & \texttt{pi} & \texttt{pi-toolcache} & Change (\%) \\\midrule
+Runs right & \Base{Right}/\Base{Runs} & \Cache{Right}/\Cache{Runs} & \\
+Runs that ended in an error & \Base{Errors} & \Cache{Errors} & \\
+Input tokens per run & \Base{Input} & \Cache{Input} & \CompareInputChange \\
+\quad cached by the provider & \Base{Cached} & \Cache{Cached} & \CompareCachedChange \\
+\quad not cached & \Base{Uncached} & \Cache{Uncached} & \CompareUncachedChange \\
+Output tokens per run & \Base{Output} & \Cache{Output} & \CompareOutputChange \\
+Model calls per run & \Base{ModelCalls} & \Cache{ModelCalls} & \CompareModelCallsChange \\
+Input tokens per model call & \Base{InputPerCall} & \Cache{InputPerCall} & \CompareInputPerCallChange \\
+Tool calls per run & \Base{Calls} & \Cache{Calls} & \CompareCallsChange \\
+Seconds per run & \Base{Seconds} & \Cache{Seconds} & \CompareSecondsChange \\
+\quad of them in tools (\%) & \Base{ToolShare} & \Cache{ToolShare} & \\
+Cost per run (\$) & \Base{CostPerRun} & \Cache{CostPerRun} & \CompareCostPerRunChange \\
+Cost in all (\$) & \Base{Cost} & \Cache{Cost} & \\
+\bottomrule\end{tabular}\end{center}
+In \Cache{Errors} of \texttt{pi-toolcache}'s runs, OpenRouter reset the connection while the benchmark's proxy relayed a model call (\texttt{ConnectionResetError}), and the run ended in an error. These were all \CompareRepeats{} runs of \texttt{meeting-slot-finder} case 005, which ran at the same moment, and \texttt{netcode-delay-replay} cases 002 and 003 ten minutes later. As the course asks, they count as failures, with the tokens and time they used before the error. Run again once, each was answered right, but those reruns are not counted. One more reset hit a run's first model call before the proxy had recorded it. The benchmark records that as a failed setup rather than a run, so the sweep made that run again. Apart from the errors, \texttt{pi} answered \Base{Wrong} runs wrong and \texttt{pi-toolcache} \Cache{Wrong}.
+
+Input per run rose from \Base{Input} to \Cache{Input} tokens (\CompareInputChange\%). Provider-cached input changed by \CompareCachedChange\%, uncached input by \CompareUncachedChange\%, and cost per run by \CompareCostPerRunChange\%. Provider caching discounts previously seen model input; it is not a hit in our tool cache. The variant made more model calls (\CompareModelCallsChange\%) and each carried more input (\CompareInputPerCallChange\%). Mean wall times rounded to \Base{Seconds} and \Cache{Seconds} seconds respectively, although individual tasks differed.
+
+\paragraph{Versions 4 and 5.} We compared versions 4 and 5 with \texttt{pi} on both models, again with the same cases and repeats:
+\begin{quote}\small\raggedright\texttt{\SweepComparePiToolcacheBatch}\\[2pt]\texttt{\SweepComparePiToolcacheVFive}\end{quote}
+On Gemini, \texttt{pi}'s runs are the three repeats of Task 0's sweep and of this one; on DeepSeek, the runs above.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{\texttt{deepseek-v4.1-flash-1017}} & \multicolumn{3}{c}{\texttt{gemini-3.1-flash-lite}} \\
+ & \texttt{pi} & v4 & v5 & \texttt{pi} & v4 & v5 \\\midrule
+Runs right & \Base{Right}/\Base{Runs} & \Batch{Right}/\Batch{Runs} & \Five{Right}/\Five{Runs} & \BaseG{Right}/\BaseG{Runs} & \BatchG{Right}/\BatchG{Runs} & \FiveG{Right}/\FiveG{Runs} \\
+Runs that ended in an error & \Base{Errors} & \Batch{Errors} & \Five{Errors} & \BaseG{Errors} & \BatchG{Errors} & \FiveG{Errors} \\
+Input tokens per run & \Base{Input} & \Batch{Input} & \Five{Input} & \BaseG{Input} & \BatchG{Input} & \FiveG{Input} \\
+\quad cached by the provider & \Base{Cached} & \Batch{Cached} & \Five{Cached} & \BaseG{Cached} & \BatchG{Cached} & \FiveG{Cached} \\
+\quad not cached & \Base{Uncached} & \Batch{Uncached} & \Five{Uncached} & \BaseG{Uncached} & \BatchG{Uncached} & \FiveG{Uncached} \\
+Output tokens per run & \Base{Output} & \Batch{Output} & \Five{Output} & \BaseG{Output} & \BatchG{Output} & \FiveG{Output} \\
+Model calls per run & \Base{ModelCalls} & \Batch{ModelCalls} & \Five{ModelCalls} & \BaseG{ModelCalls} & \BatchG{ModelCalls} & \FiveG{ModelCalls} \\
+Tool calls per run & \Base{Calls} & \Batch{Calls} & \Five{Calls} & \BaseG{Calls} & \BatchG{Calls} & \FiveG{Calls} \\
+Seconds per run & \Base{Seconds} & \Batch{Seconds} & \Five{Seconds} & \BaseG{Seconds} & \BatchG{Seconds} & \FiveG{Seconds} \\
+Cost per run (\$) & \Base{CostPerRun} & \Batch{CostPerRun} & \Five{CostPerRun} & \BaseG{CostPerRun} & \BatchG{CostPerRun} & \FiveG{CostPerRun} \\
+Cost per run right (\$) & \Base{CostPerRight} & \Batch{CostPerRight} & \Five{CostPerRight} & \BaseG{CostPerRight} & \BatchG{CostPerRight} & \FiveG{CostPerRight} \\
+Cost in all (\$) & \Base{Cost} & \Batch{Cost} & \Five{Cost} & \BaseG{Cost} & \BatchG{Cost} & \FiveG{Cost} \\
+\bottomrule\end{tabular}\end{center}
+Cost per run right is the cost of all of a harness's runs divided by the runs it answered right: what one right answer cost.
+
+With DeepSeek, no run of the three harnesses ended in an error. With Gemini, \BaseG{Errors} runs of \texttt{pi}, \BatchG{Errors} of version 4 and \FiveG{Errors} of version 5 did. Every one was a model request that timed out or a connection that failed in the benchmark's proxy, never a crash of a harness. Most of version 5's errors came while the computer running the sweep was asleep. That includes \FiveG{NetcodeDelayReplayErrors} of its \FiveG{NetcodeDelayReplayRuns} runs of \texttt{netcode-delay-replay}, which ran in one such window. As the course asks, every error counts as a failure, with the tokens and time used before it. Apart from the errors, \texttt{pi} answered \BaseG{Wrong} Gemini runs wrong, version 4 \BatchG{Wrong} and version 5 \FiveG{Wrong}.
+
+\section*{6. Harness Modifications}
+We changed nothing in \texttt{pi}. In \texttt{benchmark/} we only added the second model of Task 0, as the course's Step 4 describes: its id in \texttt{run.py}'s \texttt{Model}, and its provider, limits and prices in \texttt{config.yaml}. Our variant is the folder \texttt{harnesses/pi-toolcache/} (Path B of \texttt{/write-harness}). Its \texttt{harness.yaml} names \texttt{base: pi} and adds five sentences to the system prompt. It also starts one MCP server, \texttt{toolcache\_server.py}. The server is standard-library Python, about 420 lines, run by the task's own \texttt{python3} inside the run's sandbox. It offers two tools. \texttt{mcp\_\_toolcache\_\_read} reads a file, optionally a line range. \texttt{mcp\_\_toolcache\_\_run} runs a shell command that only reads or computes, with \texttt{fresh: true} to force a rerun. The system prompt asks the model to use them instead of its own read and bash tools for reading and for read-only commands. The model keeps its own tools for writing and editing. \texttt{pi}'s own tools stay available, so a model that ignores the cache behaves exactly as the baseline.
+
+Inside the server, each call gets an exact key (its arguments as given) and a normalized key. For a read, the path is resolved against the workspace, and the default offset and limit are made explicit. For a command, runs of unquoted spaces and tabs become one space and its lines are trimmed, which bash reads the same way. This step is skipped when the command holds a comment, a backquote, a here-document, a \texttt{\$'...'} string or a \texttt{\$\char`\{...\char`\}} expansion, where spacing can be data. A repeat under either key is answered from the cache only when the invalidation of Section 3 allows it. A near repeat (SimHash within 20 bits) is executed as usual. It is logged with the earlier call it is near to and whether its output is the same. After each cached answer the server runs the call again and records whether the output matches. It skips this audit if a file changed meanwhile.
+
+The server keeps one record per call: its tool, bucket, the earlier call it repeats, whether it was served, whether its output matched, and the audit's result. A record holds no arguments and no outputs. The server writes the records to \texttt{.toolcache\_log.jsonl} in the workspace only when the run ends. So the log is kept with the run but is never visible to the agent while it works. Every cached answer is also visible in the transcript as a tool result starting with \texttt{[cached]}. A command runs under bash with no stdin, in a process group of its own that is killed whole after 20~s. This matters because the server's stdin is the client's stream of requests, and \texttt{pi}'s MCP client waits 30~s for each answer.
+
+This is the third version of the variant. Version 1 had neither normalized keys nor near-repeat detection nor the audit. It also logged to a temp folder that the benchmark deletes. On our tasks' current code, version 1 answered \RepOldOneServed{} calls from the cache in \RepOldOneRuns{} runs, and version 2 answered \RepOldTwoServed{} in \RepOldTwoRuns{} runs. Two of their runs, one of each version, stalled in \texttt{pi}'s own write tool. In both, the model tried to write a script to \texttt{/tmp} with a here-document. Version 1 did this through \texttt{pi}'s bash, and version 2 through \texttt{mcp\_\_toolcache\_\_run}. The sandbox refused, and \texttt{pi}'s write tool, tried next on the same path, never returned. We stopped the first run by hand, and the second reached the benchmark's 15-minute limit. In all, \RepOldErrors{} of the earlier versions' runs ended in an error. No \texttt{pi} run used its write tool outside the workspace.
+
+Version 3 adds the fifth sentence of the system prompt. It tells the agent to write every file inside the working directory with its own write tool, and never in \texttt{/tmp}. Version 3 also gives commands no stdin and stops them, with their process group, after 20~s. Until then a command inherited the server's stdin, which is the client's stream of requests. So a command that read stdin, such as \texttt{grep} with no file, could swallow the next requests. We reproduced that, but no run met it: \RepOldTimedOut{} of the earlier versions' cache calls reached their 120~s timeout. A first build of version 3 without the fifth sentence made \RepOldThreeRuns{} runs on \RepOldThreeTasks{} tasks (with \RepOldThreeServed{} answers from the cache) before we added it. Those runs count with the earlier versions. In version 3's runs no command stalled and no file was written outside the workspace.
+Version 4 is a separate variant, the folder \texttt{harnesses/pi-toolcache-batch/}, so that version 3's runs keep counting under their own code. Its \texttt{harness.yaml} names \texttt{base: pi} and adds four sentences to the system prompt:
+\begin{quote}\small Every turn sends the whole conversation to the model again, so finish in as few turns as you can. Make your first call one mcp\_\_toolcache\_\_read of your skill's SKILL.md and "." (the working directory) together: it returns the skill and every input file at once. Then work out the answer, with a single script if it needs computing, and reply. Never call a tool only to think.\end{quote}
+It also starts \texttt{toolcache\_server.py} (standard-library Python, about 260 lines). The server offers one tool, \texttt{mcp\_\_toolcache\_\_read}, with one argument, \texttt{paths}: a list of files, folders or globs. Its definition takes 360 characters, against 1{,}025 for version 3's two tools. With it, the setup \texttt{pi} sends with every call grows from \UseBase{SetupChars} to \Use{SetupChars} characters. A folder stands for every regular file under it, hidden ones included. So the agent sees every file a task gives it, such as a source tree's \texttt{.gitignore}. Each file comes back after a \texttt{==> path <==} header. A file returns up to 2{,}000 lines when named and 300 when found in a folder, and a binary file returns only its size. An answer stops before 60{,}000 characters and says how many files it left for another call.
+
+The server keeps the SHA-256 of every file it returned in full. It answers a later read of the same unchanged file with the one-line note. The hash is taken of the file as it is at that later read, so a note never stands for text that changed. A file returned only in part never gets a note. For every 8-line window it has shown as text, the server also keeps the window's fingerprint (64 bits of BLAKE2b) and where it was shown. Suppose a window of a file it is about to return has a known fingerprint and the same lines as the earlier window. Then the match is extended line by line, over lines that were shown as text. The matched run is replaced by one line such as \texttt{[lines 1-86 are lines 1-86 of your earlier read of this file]}. Like version 3, the server writes one record per call to \texttt{.toolcache\_log.jsonl} when the run ends. A record counts the paths asked, files returned, notes and pointers, and the characters returned and saved. It holds no paths and no text. We tested it offline on every case of our five tasks and of Raghav's four. There its first answer, the skill and the whole folder, held from about 2{,}400 to 12{,}000 characters, with nothing left out.
+Version 5 is the folder \texttt{harnesses/pi-toolcache-v5/}, with the same \texttt{toolcache\_server.py}, byte for byte, and six sentences of system prompt, the first two the same as version 4's:
+\begin{quote}\small Every turn sends the whole conversation to the model again, so finish in as few turns as you can. Make your first call one mcp\_\_toolcache\_\_read of your skill's SKILL.md and "." (the working directory) together: it returns the skill and every input file at once. Then compute the answer with one bash call that runs a Python program inline (python3 - <{}<'EOF' ... EOF), using only the standard library: do not install packages. Compute every value in the program, never by hand, and check the result inside the same program. If the program fails, fix it and run it again. Once it has printed the answer, reply with it: do not reread files or rerun programs to check, and never call a tool only to think.\end{quote}
+They make the setup sent with every call \UseF{SetupChars} characters, against \Use{SetupChars} for version 4. Versions 4 and 5 thus differ only in the prompt, so their difference measures the prompt alone; neither changes how a file is read.
+Sections 5 to 9 report version 3 first, then versions 4 and 5. \texttt{make\_numbers.py} counts a variant's runs only when they were made with its current code.
+
+\section*{7. Evaluation Metrics}
+Our primary metrics follow the abstract:
+\begin{enumerate}\itemsep0pt
+\item reducible repeats executed per run, the base against the cache, which the cache should halve;
+\item mean input tokens per run, including cached ones, which is what the repeated outputs inflate;
+\item the false-serve rate: cached answers whose audit found a different output, out of all audited ones.
+\end{enumerate}
+Runs right are the guard, so that a saving bought with wrong answers is visible. \texttt{reports/pp63/repeats.py} computes the buckets from every run's \texttt{transcript.json}, the benchmark's normalized record of what the harness did. It uses the server's own normalization and SimHash, so both harnesses are measured the same way. Within a run, a call is a repeat when an earlier call of the same tool has the same exact or normalized key. A repeat is reducible when its output equals the earlier call's and it does not write. Writes are the write and edit tools and any command that may write: a redirection to a file, \texttt{tee}, \texttt{rm}, \texttt{mv}, \texttt{cp}, \texttt{mkdir}, \texttt{touch}, \texttt{sed -i} or an install. Other repeats are legitimate. A call answered \texttt{[cached]} is a served reducible repeat.
+
+We also report cost per run in dollars, which weighs cached and uncached input and output at the provider's prices. We report output tokens, latency, and the share of the run time spent in tools. That share bounds the time a cache of these tools could save. Each case runs \CompareRepeats{} times on each harness, and we report the mean and the spread across the three repeats per task. We count the hit rate (cached answers out of all cache tool calls) from the transcripts. It checks that a saving comes from the cache and not from chance. The model's sampling is a source of variation, which the repeats cover. The provider is fixed to one by the benchmark's configuration. The run date only moves the dates of relative cases, never their answers.
+
+Taking each case's runs in the order they started gives three repeats of all \SpreadBaseCases{} cases. Across those repeats, the runs right ranged from \SpreadBaseRightLow{} to \SpreadBaseRightHigh{} on \texttt{pi} and from \SpreadCacheRightLow{} to \SpreadCacheRightHigh{} on \texttt{pi-toolcache}. Mean input tokens per run ranged from \SpreadBaseInputLow{} to \SpreadBaseInputHigh{} and from \SpreadCacheInputLow{} to \SpreadCacheInputHigh{}. Per task:
+
+\SpreadTable
+Over all tasks, even the lowest cache-arm repeat used more input per run than the highest baseline repeat. That separation does not hold within every task: the repeat ranges overlap on Word Search and Timeclock Pay. The accuracy totals include both verifier rejections and the connection resets described in Section~5.
+
+Versions 4 and 5 were as stable across the repeats. With DeepSeek, \texttt{pi}'s runs right ranged from \SpB{BaseRightLow} to \SpB{BaseRightHigh}, version 4's from \SpB{VariantRightLow} to \SpB{VariantRightHigh} and version 5's from \SpF{VariantRightLow} to \SpF{VariantRightHigh}. Mean input per run ranged from \SpB{BaseInputLow} to \SpB{BaseInputHigh} for \texttt{pi}, from \SpB{VariantInputLow} to \SpB{VariantInputHigh} for version 4 and from \SpF{VariantInputLow} to \SpF{VariantInputHigh} for version 5. With Gemini, \texttt{pi}'s runs right ranged from \SpBG{BaseRightLow} to \SpBG{BaseRightHigh}, version 4's from \SpBG{VariantRightLow} to \SpBG{VariantRightHigh} and version 5's from \SpFG{VariantRightLow} to \SpFG{VariantRightHigh}. Its mean input ranged from \SpBG{BaseInputLow} to \SpBG{BaseInputHigh} for \texttt{pi}, from \SpBG{VariantInputLow} to \SpBG{VariantInputHigh} for version 4 and from \SpFG{VariantInputLow} to \SpFG{VariantInputHigh} for version 5. So on both models the ranges of the three harnesses do not overlap, in runs right or in input, except for runs right of \texttt{pi} and version 5 with DeepSeek.
+
+\section*{8. Experimental Results}
+In the DeepSeek comparison, \texttt{pi} made \RepBaseCallsTotal{} tool calls and the cache arm made \RepCacheCallsTotal{}. Their transcripts contained \RepBaseRepeatsTotal{} and \RepCacheRepeatsTotal{} exact or normalized repeats respectively; none qualified as reducible under Section~7's rule. No transcript showed a cached answer (\RepCacheServedTotal{} serves). Server logs were available locally for \RepLogs{} of \RepCacheRuns{} cache-arm runs; missing logs are not negative audits. With \RepAudited{} audited serves, the false-serve rate is undefined, not zero. Of the cache arm's calls, \RepCacheNativeShare\% still went to \texttt{pi}'s own tools, and \RepCacheRunsWithoutCacheTools{} runs called no cache tool.
+
+\RepBucketTable
+
+\subsection*{Raghav's five tasks}
+
+\paragraph{\texttt{word-search-coordinate-solver}.} Both harnesses solved every trial (\Base{WordSearchCoordinateSolverRight}/\Base{WordSearchCoordinateSolverRuns} for plain \texttt{pi}, \Cache{WordSearchCoordinateSolverRight}/\Cache{WordSearchCoordinateSolverRuns} for the cache). The grid supports many word queries, but those queries do not require reading the puzzle file again. Neither harness made a reducible repeat. The cache arm used \Cache{WordSearchCoordinateSolverInput} input tokens per run against \Base{WordSearchCoordinateSolverInput}, yet finished faster on average (\Cache{WordSearchCoordinateSolverSeconds} versus \Base{WordSearchCoordinateSolverSeconds} seconds). With no served calls, that timing difference is not a cache-hit saving.
+
+\paragraph{\texttt{archive-manifest-builder}.} Plain \texttt{pi} and the cache arm both produced correct manifests in all \Base{ArchiveManifestBuilderRuns} trials per harness. This task looks promising for caching because it touches many paths. But inspecting a different file is new work, and neither harness repeated an exact or normalized call. The variant averaged \Cache{ArchiveManifestBuilderCalls} tool calls against \Base{ArchiveManifestBuilderCalls}; input rose from \Base{ArchiveManifestBuilderInput} to \Cache{ArchiveManifestBuilderInput} tokens per run with no improvement in the artifact.
+
+\paragraph{\texttt{dns-zone-resolution-simulator}.} Both harnesses scored \Base{DnsZoneResolutionSimulatorRight}/\Base{DnsZoneResolutionSimulatorRuns}. The baseline failed case 002 on every repeat. The cache arm also mishandled relative names, but its errors were split between cases 002 and 003. A cached read cannot correct how the model interprets a zone origin; the cache served \RepCacheDnsZoneResolutionSimulatorServedTotal{} calls and used \Cache{DnsZoneResolutionSimulatorInput} rather than \Base{DnsZoneResolutionSimulatorInput} input tokens per run.
+
+\paragraph{\texttt{traffic-light-schedule-evaluator}.} The cache arm scored \Cache{TrafficLightScheduleEvaluatorRight}/\Cache{TrafficLightScheduleEvaluatorRuns} against \Base{TrafficLightScheduleEvaluatorRight}/\Base{TrafficLightScheduleEvaluatorRuns}. All wrong runs were on case 001, where the reported sequence did not match the expected vehicle crossings. Neither harness repeated a call. The small difference in correct answers therefore does not show a benefit from cache hits; the variant also used more input (\Cache{TrafficLightScheduleEvaluatorInput} versus \Base{TrafficLightScheduleEvaluatorInput} tokens per run).
+
+\paragraph{\texttt{daily-distinct-counter}.} Both harnesses answered all \Base{DailyDistinctCounterRuns} trials correctly, including the cases with duplicates across exports. Duplicate \emph{events} do not imply duplicate \emph{reads}: neither harness repeated an exact or normalized call. With the cache offered, tool calls per run rose from \Base{DailyDistinctCounterCalls} to \Cache{DailyDistinctCounterCalls} and input from \Base{DailyDistinctCounterInput} to \Cache{DailyDistinctCounterInput} tokens. The model still had to inspect the separate exports to learn which users occurred in both.
+
+\subsection*{Pahchan's five tasks}
+\paragraph{\texttt{meeting-slot-finder}.} \texttt{pi} answered \Base{MeetingSlotFinderRight}/\Base{MeetingSlotFinderRuns} runs right and \texttt{pi-toolcache} \Cache{MeetingSlotFinderRight}/\Cache{MeetingSlotFinderRuns}. The cache arm's \Cache{MeetingSlotFinderErrors} failures are the connection resets of case 005. Both harnesses read the calendars one person at a time. \texttt{Olga.ics} and \texttt{Wes.ics} look alike to SimHash but hold different calendars, so these reads are near repeats, not reducible ones. The one exact repeat, \texttt{python3 compute.py} after an edit, printed something new. With nothing to serve, the cache only added tool calls (\Cache{MeetingSlotFinderCalls} against \Base{MeetingSlotFinderCalls} per run) and input (\CompareMeetingSlotFinderInputChange\%), the largest rise in tokens of these five tasks.
+
+\paragraph{\texttt{memory-pressure-planner}.} \texttt{pi} answered \Base{MemoryPressurePlannerRight}/\Base{MemoryPressurePlannerRuns} runs right and \texttt{pi-toolcache} \Cache{MemoryPressurePlannerRight}/\Cache{MemoryPressurePlannerRuns}. \texttt{pi}'s one failure listed the apps out of A--Z order. Both harnesses read the short process export and the reopen-time notes once and solved the knapsack in one script. This task has the fewest tool calls (\Base{MemoryPressurePlannerCalls} and \Cache{MemoryPressurePlannerCalls} per run) and no repeat at all. The cache arm still used more input (\Cache{MemoryPressurePlannerInput} against \Base{MemoryPressurePlannerInput} tokens, \CompareMemoryPressurePlannerInputChange\%). Where the agent reads each input once, a cache can save nothing.
+
+\paragraph{\texttt{netcode-delay-replay}.} \texttt{pi} answered \Base{NetcodeDelayReplayRight}/\Base{NetcodeDelayReplayRuns} runs right and \texttt{pi-toolcache} \Cache{NetcodeDelayReplayRight}/\Cache{NetcodeDelayReplayRuns}. \texttt{pi} missed case 007 once. The cache arm missed cases 007 and 010, which \texttt{codex} misses too, and lost \Cache{NetcodeDelayReplayErrors} runs to connection resets. Each of these misses falls into the same trap, the rule the cases were built to test. The shot is exactly at the hit radius, and the target's position between two ticks falls exactly on a half, such as $-712.5$ in case 007. Rounded halves up, as the task says, that is $-712$ and the shot hits. Rounded to even, as Python's \texttt{round()} does, or away from zero, or not at all, the shot can miss. The agent reads the shot log and the position history one after the other. Our analysis counts these as near repeats, but each read returns new data. Neither harness repeated a call. The cache arm used more input (\CompareNetcodeDelayReplayInputChange\%) but less uncached input (\CompareNetcodeDelayReplayUncachedChange\%), so its cost per run was lower (\CompareNetcodeDelayReplayCostPerRunChange\%).
+
+Over every run of this task, of every harness and version on both models, the wrong answers have two causes, and the task's skill states both rules with examples. With DeepSeek, all 14 wrong answers missed a shot at the radius on a half, as above. With Gemini, 12 of 25 wrong answers listed the right hits in game-time order, not in the log's order that the answer format asks for. Five more missed a shot exactly at the radius, and 8 had no answer block. We left the task as it is. Rewording it now would make it easier after we had seen the results, and every run on it would have to be redone.
+
+\paragraph{\texttt{prereq-semester-planner}.} Both harnesses answered all \Base{PrereqSemesterPlannerRuns} runs right. The agent reads the degree audit and plans in one script, so there is almost nothing to repeat, and neither harness made a repeat. Here the cache's overhead shows most. \texttt{pi-toolcache} used \Cache{PrereqSemesterPlannerInput} input tokens per run against \Base{PrereqSemesterPlannerInput} (\ComparePrereqSemesterPlannerInputChange\%), for no call it could answer.
+
+\paragraph{\texttt{timeclock-overtime-pay}.} Both harnesses answered all \Base{TimeclockOvertimePayRuns} runs right. This task has the largest input of these five, a two-week time clock export, and on \texttt{pi} the most tool calls (\Base{TimeclockOvertimePayCalls} per run). It is also where the agent repeated itself most. Every repeat was legitimate: the agent ran its payroll script again after editing it, and the output changed each time. The cache arm's input rose least here (\CompareTimeclockOvertimePayInputChange\%). The hypothesis expected the agent to reread the long export, but it never did.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{repeats_plot.pdf}
+  \caption{Tool calls per run by task, split into first calls, near repeats and exact or normalized repeats, for \texttt{pi} (left) and \texttt{pi-toolcache} (right). Exact or normalized calls are candidates for reuse, not necessarily safe to serve.}
+\end{figure}
+
+Near repeats were \RepNearPairs{} calls in both harnesses' runs, and \RepNearDiffer\% of them printed something different from the earlier call they were near to. The table gives, for each SimHash distance, how many near pairs fall within it and how often their outputs differ. That share is the false-serve rate a cache would have had if it served near repeats within that distance.
+
+\RepNearTable
+
+Even at the smallest distance in the table, most near pairs with known outputs differed. A calendar per person or a script and its revision can look similar without carrying the same information. Distance alone was not a safe basis for returning a previous output.
+
+What a cache saves in a run is the number of reducible repeats times what one of them costs. That cost is the repeat's output, sent again as input with every later model call, and the time to run it. On our tasks both are small. \texttt{pi} executed \RepBaseExecuted{} reducible repeats per run and spent \Base{ToolShare}\% of its run time in tools. What offering the cache costs is paid on every call. That price is its tool definitions and instructions (\Base{InputPerCall} input tokens per model call for \texttt{pi}, \Cache{InputPerCall} for \texttt{pi-toolcache}), plus a different way of working. The model was asked to write its scripts with its own write tool and run them through the cache. So it made \RepCacheToolWrite{} write calls, where \texttt{pi} made \RepBaseToolWrite{} because it ran its scripts inline as here-documents in bash. It also read its inputs one file per call: \RepCacheToolMcpToolcacheRead{} cache reads and \RepCacheToolRead{} with \texttt{pi}'s own read. \texttt{pi} made \RepBaseToolRead{} reads and often printed several files with one \texttt{cat}. These more than account for the cache arm's extra tool calls, since it made fewer shell calls. It made \RepCacheToolBash{} bash calls and \RepCacheToolMcpToolcacheRun{} cache runs, against \RepBaseToolBash{} bash calls for \texttt{pi}. The same sound invalidation pays where a repeated call is expensive. Examples are a test suite or a build run again after an edit that changed none of its inputs, or a paid API queried again with the same arguments. There, one served repeat saves seconds or cents rather than a few hundred tokens.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\paragraph{How much any cache could save.} To check that the lack of repeats is not a property of \texttt{pi}, we counted every reference harness's calls on both models with the same buckets (\texttt{repeats.py}, \texttt{census.tex}). We also bound what a cache could save. Suppose every reducible repeat had been answered with a one-line note. Then its output (at 4 characters per token) would not have been sent again with any later model call of its run. The bound is generous, so a real cache could answer at most these. A command's repeat key keeps only the normalized command, not its working directory or a stated justification. And a reducible repeat only needs the same output.
+
+\CensusTable
+
+With DeepSeek no reference harness made a reducible repeat. With Gemini, agents repeat more, but a cache that answered every reducible repeat could have saved at most \CensusBoundMax\% of a harness's input tokens (\texttt{\CensusBoundMaxHarness} on \texttt{\CensusBoundMaxModel}). On these tasks a tool-call cache, however sound, has almost nothing to save.
+
+\paragraph{Version 4.} With DeepSeek, version 4 did what we expected. It made \Batch{ModelCalls} model calls per run against \Base{ModelCalls} for \texttt{pi} (\Chg{ModelCalls}\%) and used \Batch{Input} input tokens against \Base{Input} (\Chg{Input}\%). Its cost per run changed by \Chg{CostPerRun}\%. In \Use{FirstBatch}\% of its runs the first call read the skill and the whole folder, and its read-only turns fell from \UseBase{ReadTurns} to \Use{ReadTurns} per run. It saved most on \texttt{dns-zone-resolution-simulator} (\Chg{DnsZoneResolutionSimulatorInput}\% input), \texttt{word-search-coordinate-solver} (\Chg{WordSearchCoordinateSolverInput}\%) and \texttt{timeclock-overtime-pay} (\Chg{TimeclockOvertimePayInput}\%). On \texttt{meeting-slot-finder} its input rose (\Chg{MeetingSlotFinderInput}\%), because the calendars, our largest inputs, ride along with every call from the first one. It answered \Batch{Right} runs right against \Base{Right}. Most of the difference is on \texttt{netcode-delay-replay} (\Batch{NetcodeDelayReplayRight} against \Base{NetcodeDelayReplayRight} of 30). Each of its six wrong runs there read everything once and computed the hits in one script. In each, a position fell exactly on a half and the script did not round it halves up, so a shot exactly at the hit radius missed (see \texttt{netcode-delay-replay} under Pahchan's tasks). Nothing was cut from their input. Over all tasks, Fisher's exact test gives \Pval{\Chg{RightP}} for the difference in runs right. So it may be chance, but it goes against the variant and we count it. Its runs took longer (\Chg{Seconds}\%), nearly all of it waiting for the model (\Batch{ToolShare}\% in tools).
+
+\CompareTablePiToolcacheBatchDeepseekVFourOneFlashOneZeroOneSeven
+
+With Gemini, version 4 answered \BatchG{Right} runs right against \BaseG{Right} for \texttt{pi} (\Pval{\ChgG{RightP}}). It answered more runs right than \texttt{pi} on every one of the ten tasks. The largest gains were on \texttt{dns-zone-resolution-simulator} (\BatchG{DnsZoneResolutionSimulatorRight} against \BaseG{DnsZoneResolutionSimulatorRight}) and \texttt{memory-pressure-planner} (\BatchG{MemoryPressurePlannerRight} against \BaseG{MemoryPressurePlannerRight}). But it did not save tokens. Its model calls hardly changed (\ChgG{ModelCalls}\%), so the inputs it read in its first call rode along with \BatchG{ModelCalls} calls per run. Its input changed by \ChgG{Input}\%, and by \ChgG{MeetingSlotFinderInput}\% on \texttt{meeting-slot-finder}. Its read-only turns fell from \UseBaseG{ReadTurns} to \UseG{ReadTurns} per run. But the turns after a first answer rose from \UseBaseG{AfterAnswer} to \UseG{AfterAnswer}. Because it answered many more runs right, its cost per run right changed by \ChgG{CostPerRight}\%.
+
+\CompareTablePiToolcacheBatchGeminiThreeOneFlashLite
+
+In both models' runs the cache itself did almost nothing, in version 4 as in version 5. A run made \Use{ReadCalls} read call of \Use{Files} files on average, and no file was read twice (\Use{CachedNotesTotal} notes in all). Pointers to repeated lines saved \Use{SavedChars} characters per run. The savings came from fewer turns, not from the cache.
+
+\paragraph{Version 5.} With Gemini, version 5 cut the turns that version 4 left. It made \FiveG{ModelCalls} model calls per run, against \BaseG{ModelCalls} for \texttt{pi} (\ChgFG{ModelCalls}\%) and \BatchG{ModelCalls} for version 4. Its input fell to \FiveG{Input} tokens per run (\ChgFG{Input}\% against \texttt{pi}), and its cost per run changed by \ChgFG{CostPerRun}\%. The turns after a first answer fell from \UseG{AfterAnswer} with version 4 to \UseFG{AfterAnswer}, but they did not disappear: despite the prompt, Gemini still checked its answer in later turns. Fewer runs tried to install or import a missing package (\UseFG{InstallRuns} against \UseG{InstallRuns}).
+
+Version 5 answered \FiveG{Right} Gemini runs right, against \BaseG{Right} for \texttt{pi} (\Pval{\ChgFG{RightP}}) and \BatchG{Right} for version 4. The gap to version 4 comes from errors, not wrong answers. Of version 5's runs, \FiveG{Errors} ended in a network error (Section 5), and only \FiveG{Wrong} were answered wrong, against \BatchG{Wrong} for version 4. The errors also lower its means, because a run that ends early uses less input. On \texttt{netcode-delay-replay}, where \FiveG{NetcodeDelayReplayErrors} of its runs ended in an error, its input change (\ChgFG{NetcodeDelayReplayInput}\%) is not a fair measure. On tasks where none of its runs failed, it still saved input where \texttt{pi} took many turns: \ChgFG{TimeclockOvertimePayInput}\% on \texttt{timeclock-overtime-pay}, \ChgFG{WordSearchCoordinateSolverInput}\% on \texttt{word-search-coordinate-solver} and \ChgFG{DailyDistinctCounterInput}\% on \texttt{daily-distinct-counter}. On \texttt{prereq-semester-planner} its model calls did not fall (\FiveG{PrereqSemesterPlannerModelCalls} against \BaseG{PrereqSemesterPlannerModelCalls}), so reading every file first only added input (\ChgFG{PrereqSemesterPlannerInput}\%). On \texttt{meeting-slot-finder} the calendars, read in full at the start, rode along with every later call (\ChgFG{MeetingSlotFinderInput}\%).
+
+\CompareTablePiToolcacheVFiveGeminiThreeOneFlashLite
+
+With DeepSeek, version 5 kept most of version 4's savings and answered as many runs right as \texttt{pi}: \Five{Right} against \Base{Right} (\Pval{\ChgF{RightP}}), and \Batch{Right} for version 4. Against \texttt{pi}, its model calls changed by \ChgF{ModelCalls}\%, its input by \ChgF{Input}\% and its cost per run by \ChgF{CostPerRun}\%. On \texttt{netcode-delay-replay}, where version 4 lost most, it answered \Five{NetcodeDelayReplayRight} of 30 right, against \Base{NetcodeDelayReplayRight} for \texttt{pi}. Its four misses there fell into the same rounding trap. It used more input than version 4 (\Five{Input} against \Batch{Input} tokens), mostly on \texttt{dns-zone-resolution-simulator}. There it answered all \Five{DnsZoneResolutionSimulatorRuns} runs right, but made \Five{DnsZoneResolutionSimulatorModelCalls} model calls per run against \Batch{DnsZoneResolutionSimulatorModelCalls} for version 4, and its input changed by \ChgF{DnsZoneResolutionSimulatorInput}\% against \texttt{pi}.
+
+\CompareTablePiToolcacheVFiveDeepseekVFourOneFlashOneZeroOneSeven
+
+\section*{9. Conclusion}
+On these ten tasks, repeated work in the underlying problem rarely meant a repeated tool call. Plain \texttt{pi} on DeepSeek executed \RepBaseReducibleTotal{} reducible repeats, so our sound cache (version 3) had nothing to answer. It served \RepCacheServedTotal{} calls and only added input, from \Base{Input} to \Cache{Input} tokens per run. The census agrees: with any reference harness and either model, a perfect cache could have saved at most \CensusBoundMax\% of the input. Most near-repeat pairs with known outputs differed (\RepNearDiffer\%), so serving them on similarity alone would usually have been wrong. What does cost input is turns, since every model call sends the setup and the whole conversation again. Reading everything in the first call (version 4) changed DeepSeek's input by \Chg{Input}\% and its cost per run by \Chg{CostPerRun}\%. With Gemini it raised input by \ChgG{Input}\%, because Gemini kept taking turns after the read. Asking the model to compute and check in one program and then stop (version 5) changed Gemini's model calls by \ChgFG{ModelCalls}\%, its input by \ChgFG{Input}\% and its cost per run by \ChgFG{CostPerRun}\%. With DeepSeek it kept most of the savings (\ChgF{Input}\% input, \ChgF{CostPerRun}\% cost) at \Five{Right} runs right against \Base{Right}. Both versions also answered far more Gemini runs right than \texttt{pi} (\BatchG{Right} and \FiveG{Right} against \BaseG{Right}), although version 5 lost \FiveG{Errors} runs to network errors. A tool-call cache pays only where an agent repeats expensive calls. On short data-processing jobs like ours, the saving comes from fewer turns.
+
+\section*{Availability}
+The three variants (\texttt{harnesses/pi-toolcache}, \texttt{pi-toolcache-batch} and \texttt{pi-toolcache-v5}) and this report's folder, \texttt{reports/pp63/} with the scripts that make every number, table and figure, are in our harness pull request to RUSH-LAB/nanoagent. A copy of both, with one row per run (\texttt{results/runs.csv}) in place of the run folders, is in \url{https://github.com/pahchangarg/comp580-project}, in the folder \texttt{student-benchmark/}. The ten tasks with all their cases are in our forks of the course repository: Pahchan's on the branch \texttt{tasks-10-cases}, and Raghav's on the branch \texttt{rrb6}. Raghav's five are submitted to the course as pull request \#98 (\url{https://github.com/RUSH-LAB/nanoagent/pull/98}). We have also packaged version 3's cache as a standalone MCP server, \texttt{toolcache-mcp}, so that any coding agent that supports MCP can use it outside the benchmark. It is not public yet. That package turns the log and the audit off by default. It also watches Git's own files, so that a cached \texttt{git status} cannot go stale after a commit.
+
+\section*{Team contributions}
+\textbf{Pahchan Garg (pp63)} wrote \nolinkurl{meeting-slot-finder}, \nolinkurl{memory-pressure-planner}, \nolinkurl{netcode-delay-replay} and \nolinkurl{prereq-semester-planner}, which the course kept from our submissions. Pahchan also wrote the new \nolinkurl{timeclock-overtime-pay} with its verifier (\texttt{payroll.py}), added cases 006--010 to each task, and revised \nolinkurl{memory-pressure-planner} after the Codex pilot. Pahchan built the variants: \texttt{pi-toolcache} (versions 1 to 3), \nolinkurl{pi-toolcache-batch} (version 4) and \texttt{pi-toolcache-v5} (version 5). Pahchan wrote the analysis scripts: \texttt{repeats.py} with the census, \texttt{batch.py}, \texttt{cases.py} and the additions to \texttt{make\_numbers.py}. Pahchan added the second model to the benchmark's configuration. Pahchan made the runs of Task 0 and of every comparison on Pahchan's five tasks, and the runs of versions 4 and 5 on all ten.
+
+\textbf{Raghav Bollam (rrb6)} wrote \nolinkurl{word-search-coordinate-solver}, \nolinkurl{archive-manifest-builder}, \nolinkurl{dns-zone-resolution-simulator} and \nolinkurl{traffic-light-schedule-evaluator}, which the course kept. Raghav also wrote the new \nolinkurl{daily-distinct-counter} with its verifier (\texttt{daily.py}), replacing \nolinkurl{gitignore-decision-explainer}. Raghav added cases 006--010 to each task, made the manifest verifier report the actual bad header, and submitted the five tasks as pull request \#98. Raghav made the Task 0 runs on these five tasks with both models, and the runs of \texttt{pi} against \texttt{pi-toolcache} on them with DeepSeek. Raghav rewrote the report for the team: Sections 0, 1, 2 and 4, the results on these tasks, and the reporting of credit errors and long failure reasons in \texttt{make\_numbers.py}.
+
+\appendix
+\section*{Appendix A. Every failed Task 0 attempt}
+This appendix lists every attempt that failed, for each task, model and reference harness. Each comes with the verifier's whole reason or the harness's whole error, as \texttt{make\_numbers.py} reads it from the run's \texttt{result.json}.
+\input{task0_failures.tex}
+
+\section*{Appendix B. The cases}
+This appendix shows every case of the ten tasks as the agent gets it. Each case has its starting files and its prompt, word for word, from \texttt{tasks/<task>/use-cases/} (\texttt{cases.py}). The expected answers are not listed. Each case's verifier computes its answer from these files with code (Section 2).
+\input{cases.tex}
+
+\end{document}

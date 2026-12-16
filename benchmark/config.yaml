@@ -46,6 +46,50 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  # OpenAI (standard tier): on 2026-12-08 OpenRouter listed it for gpt-6-luna with tools and reasoning, 100% uptime
+  # over the last 30 minutes, the model's whole context (1050000) and 128000 output tokens, at list prices with a
+  # cache write price of 0.125. Smoke-tested as Task 0's second model (Codex only).
+  openai/gpt-6-luna:
+    provider: openai
+    max_output_tokens: 128000
+    context_window: 1050000
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.10, cached_input: 0.01, cache_write: 0.125, output: 0.50}
+  # Google AI Studio (standard tier): on 2026-12-08 OpenRouter listed it for gemini-3.1-flash-lite with tools and
+  # reasoning, 100% uptime over the last 30 minutes, the model's whole context (1048576) and 65536 output tokens,
+  # at list prices with a cache write price of 0.0833. Smoke-tested as Task 0's second model (Codex only).
+  google/gemini-3.1-flash-lite:
+    provider: google-ai-studio
+    max_output_tokens: 65536
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.25, cached_input: 0.025, cache_write: 0.0833, output: 1.50}
+  # Google AI Studio (standard tier): on 2026-12-08 OpenRouter listed it for gemini-3.5-flash-lite with tools and
+  # reasoning, 100% uptime over the last 30 minutes, the model's whole context (1048576) and 65536 output tokens,
+  # at list prices with a cache write price of 0.0833. Task 0's second model, and the comparison's second.
+  google/gemini-3.5-flash-lite:
+    provider: google-ai-studio
+    max_output_tokens: 65536
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.30, cached_input: 0.03, cache_write: 0.0833, output: 2.50}
+  # Task 0's second model (an127, od20): Parasail, its only OpenRouter provider (bf16), with tool calls; no cache-write
+  # price is listed there, so cache_write is its input price, as README.md says.
+  qwen/qwen3-coder-next:
+    provider: parasail
+    max_output_tokens: 235929
+    context_window: 262144
+    input_modalities: [text]
+    prices > run.Prices: {input: 0.12, cached_input: 0.07, cache_write: 0.12, output: 0.80}
+  # Alibaba: on 2026-12-11 OpenRouter listed it as qwen3.7-flash's only provider, with tools, reasoning, a 1M context,
+  # 65536 output tokens and image input, at $0.03 input, $0.006 cached and $0.13 output per million tokens (no cache
+  # write price listed, so the input price).
+  qwen/qwen3.7-flash:
+    provider: alibaba
+    max_output_tokens: 65536
+    context_window: 1000000
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.03, cached_input: 0.006, cache_write: 0.03, output: 0.13}
   # DeepInfra: on 2026-12-13 OpenRouter listed it for gpt-oss-120b with tools, reasoning, 100% uptime, unquantized
   # (bf16), the model's whole context and output (131072, 117964), at flat list prices (cache writes at the input price:
   # no cache write price was listed). gpt-oss-120b is in pi-ai's catalog, which pi and dsh need (qwen4-35b-a3b is not).
@@ -55,6 +99,28 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 131072
     input_modalities: [text]
     prices > run.Prices: {input: 0.037, cached_input: 0.0185, cache_write: 0.037, output: 0.17}
+  openai/gpt-5-nano:
+    provider: azure
+    max_output_tokens: 360000
+    context_window: 400000
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.05, cached_input: 0.01, cache_write: 0.05, output: 0.40}
+  # Alibaba's OpenRouter endpoint: https://openrouter.ai/api/v1/models/qwen/qwen3.5-flash-02-23/endpoints
+  qwen/qwen3.5-flash-02-23:
+    provider: alibaba
+    max_output_tokens: 65536
+    context_window: 1000000
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.065, cached_input: 0.065, cache_write: 0.065, output: 0.26}
+  # Z.ai, the model's own provider: on 2026-12-07 OpenRouter listed it for glm-5.3-flash with tools and reasoning effort,
+  # 100% uptime, a 1048576-token context and 131072 output tokens, at $0.15 input, $0.03 cached input and $0.50 output
+  # per million tokens (cache writes at the input price: no cache write price was listed); it takes text and images.
+  z-ai/glm-5.3-flash:
+    provider: z-ai
+    max_output_tokens: 131072
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.15, cached_input: 0.03, cache_write: 0.15, output: 0.50}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
@@ -69,6 +135,9 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   claude: {skills: .claude/skills}
   codex: {sandbox: danger-full-access, skills: .agents/skills}
   hermes: {skills: .hermes/skills}
+  # Hermes, leaner for one-shot tasks (harnesses.run_hermes_lean); it reads its skill from the same folder.
+  hermes-lean: {skills: .hermes/skills}
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
+  pi-repl: {tools: coding, skills: .pi/agent/skills, python: stateful}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}

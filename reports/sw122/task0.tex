@@ -1,0 +1,262 @@
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{bill-split}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 35,597 & 48,725 & 3,902 & 8/10 & 16.4 \\
+ & codex & 21,440 & 25,893 & 4,172 & 20/20 & 13.2 \\
+ & hermes & 34,496 & 44,926 & 2,410 & 10/10 & 13.7 \\
+ & pi & 5,820 & 11,712 & 2,913 & 28/30 & 8.8 \\
+ & dsh & 21,773 & 24,276 & 2,476 & 9/10 & 11.5 \\
+\midrule
+gpt-oss-120b & claude & 3,053 & 14,056 & 2,131 & 0/10 & 69.3 \\
+ & codex & 3,040 & 18,592 & 2,442 & 1/10 & 71.4 \\
+ & hermes & 3,731 & 36,918 & 2,941 & 0/10 & 81.7 \\
+ & pi & 2,240 & 12,087 & 3,070 & 4/10 & 81.1 \\
+ & dsh & 3,898 & 14,071 & 2,989 & 5/10 & 86.8 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{bill-split}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{deepseek-v4.1-flash-1017, claude}: case 003: line 1 is 'Jo: 0.45', expected 'Jo: \$0.45'; case 009: line 1 is 'Bea: 48.58', expected 'Bea: \$48.58'
+\item \textbf{deepseek-v4.1-flash-1017, pi}: case 007 (2 runs): line 1 is 'Beatriz: \$110.98', expected 'Beatriz: \$109.16'
+\item \textbf{deepseek-v4.1-flash-1017, dsh}: case 007: line 1 is 'Beatriz: \$110.98', expected 'Beatriz: \$109.16'
+\item \textbf{gpt-oss-120b, claude}: cases 001, 003, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; case 002: line 1 is 'Lena: \$18.25', expected 'Lena: \$18.24'; case 004: line 1 is 'Ana: \$60.88', expected 'Ana: \$67.42'
+\item \textbf{gpt-oss-120b, codex}: cases 001, 002, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; case 004: line 1 is 'Ana: \$75.40', expected 'Ana: \$67.42'
+\item \textbf{gpt-oss-120b, hermes}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item \textbf{gpt-oss-120b, pi}: case 002: line 1 is 'Lena: \$13.46', expected 'Lena: \$18.24'; cases 003, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item \textbf{gpt-oss-120b, dsh}: case 002: line 1 is 'Lena: \$13.46', expected 'Lena: \$18.24'; cases 006, 007, 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; case 010: line 1 is 'Delphine: \$55.61', expected 'Delphine: \$0.00'
+\end{itemize}}
+
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{meal-plan-grocery}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 27,674 & 42,259 & 3,468 & 10/10 & 13.9 \\
+ & codex & 20,787 & 25,483 & 4,582 & 10/10 & 13.6 \\
+ & hermes & 52,134 & 63,294 & 3,035 & 10/10 & 16.1 \\
+ & pi & 7,458 & 11,888 & 2,942 & 30/30 & 8.9 \\
+ & dsh & 20,902 & 24,007 & 2,514 & 10/10 & 11.3 \\
+\midrule
+gpt-oss-120b & claude & 4,765 & 16,846 & 1,809 & 0/10 & 41.1 \\
+ & codex & 3,267 & 12,521 & 1,964 & 0/10 & 43.0 \\
+ & hermes & 8,906 & 62,400 & 2,455 & 0/10 & 58.2 \\
+ & pi & 1,373 & 7,495 & 2,050 & 4/10 & 44.2 \\
+ & dsh & 4,675 & 30,643 & 2,081 & 5/10 & 54.7 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{meal-plan-grocery}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{gpt-oss-120b, claude}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
+\item \textbf{gpt-oss-120b, codex}: cases 001, 003, 004, 005, 006, 007, 008, 010: no \textless{}answer\textgreater{} block in the final reply; case 002: 'Buy: onion 2 count' is not one of ['Buy: flour 188 ml', 'Buy: milk 157 ml', 'Buy: oil 8 ml', 'Buy: onion 1 count', 'Buy: stock 250 ml', 'Flag: butter', 'Flag: egg', 'Flag: sugar']; case 009: 'Buy: milk 2300 ml' is not one of ['Buy: atta 750 ml', 'Buy: cream 60 ml', 'Buy: cucumber 1 count', 'Buy: cumin seeds 25 ml', 'Buy: garam masala 5 ml', 'Buy: garlic 9 count', 'Buy: ginger 58 ml', 'Buy: milk 1250 ml', 'Buy: oil 23 ml', 'Buy: paneer 250 g', 'Buy: spinach 500 g', 'Buy: sugar 140 ml', 'Buy: tea leaves 70 ml', 'Buy: tomato 3 count', 'Buy: turmeric 4 ml', 'Buy: yogurt 400 g', 'Flag: basmati rice']
+\item \textbf{gpt-oss-120b, hermes}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
+\item \textbf{gpt-oss-120b, pi}: cases 003, 005, 008, 010: no \textless{}answer\textgreater{} block in the final reply; case 006: 'Buy: oats 625 ml' is not one of ['Buy: baking powder 15 ml', 'Buy: bell pepper 3 count', 'Buy: broccoli 400 g', 'Buy: chicken thigh 681 g', 'Buy: chili powder 45 ml', 'Buy: cornmeal 250 ml', 'Buy: crushed tomatoes 794 g', 'Buy: cumin 10 ml', 'Buy: garlic 7 count', 'Buy: ginger 15 ml', 'Buy: ground turkey 908 g', 'Buy: kidney beans 800 g', 'Buy: milk 500 ml', 'Buy: oats 1250 ml', 'Buy: oil 60 ml', 'Buy: soy sauce 45 ml', 'Buy: sugar 63 ml', 'Buy: yogurt 625 ml', 'Flag: butter', 'Flag: flour']; case 007: 'Buy: yeast 12 ml' is not one of ['Buy: apple 4 count', 'Buy: baking soda 5 ml', 'Buy: banana 3 count', 'Buy: brown sugar 188 ml', 'Buy: cannellini beans 400 g', 'Buy: carrot 2 count', 'Buy: celery 2 count', 'Buy: crushed tomatoes 400 g', 'Buy: flour 1500 ml', 'Buy: lemon 1 count', 'Buy: oil 30 ml', 'Buy: onion 1 count', 'Buy: parmesan 29 g', 'Buy: pasta 150 g', 'Buy: pecans 375 ml', 'Buy: salt 10 ml', 'Buy: stock 1500 ml', 'Buy: sweet potato 2722 g', 'Buy: yeast 23 ml', 'Buy: zucchini 1 count', 'Flag: butter']
+\item \textbf{gpt-oss-120b, dsh}: cases 005, 007, 008, 010: no \textless{}answer\textgreater{} block in the final reply; case 006: 'Flag: carrot' is not one of ['Buy: baking powder 15 ml', 'Buy: bell pepper 3 count', 'Buy: broccoli 400 g', 'Buy: chicken thigh 681 g', 'Buy: chili powder 45 ml', 'Buy: cornmeal 250 ml', 'Buy: crushed tomatoes 794 g', 'Buy: cumin 10 ml', 'Buy: garlic 7 count', 'Buy: ginger 15 ml', 'Buy: ground turkey 908 g', 'Buy: kidney beans 800 g', 'Buy: milk 500 ml', 'Buy: oats 1250 ml', 'Buy: oil 60 ml', 'Buy: soy sauce 45 ml', 'Buy: sugar 63 ml', 'Buy: yogurt 625 ml', 'Flag: butter', 'Flag: flour']
+\end{itemize}}
+
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{schema-call-check}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 19,123 & 35,634 & 2,932 & 10/10 & 11.8 \\
+ & codex & 19,072 & 24,681 & 3,868 & 10/10 & 9.9 \\
+ & hermes & 43,200 & 56,662 & 2,489 & 10/10 & 14.4 \\
+ & pi & 5,252 & 11,214 & 3,009 & 29/30 & 10.8 \\
+ & dsh & 26,163 & 30,974 & 2,494 & 10/10 & 10.5 \\
+\midrule
+gpt-oss-120b & claude & 4,330 & 21,941 & 1,930 & 0/10 & 36.9 \\
+ & codex & 4,739 & 23,767 & 2,249 & 0/10 & 42.4 \\
+ & hermes & 10,867 & 125,656 & 4,546 & 0/10 & 83.1 \\
+ & pi & 1,942 & 10,092 & 2,230 & 4/10 & 39.5 \\
+ & dsh & 5,981 & 28,633 & 2,291 & 6/10 & 50.9 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{schema-call-check}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{deepseek-v4.1-flash-1017, pi}: case 007: the answer has 'call\_1: valid' where 'tooluse\_JUJB1p2VoNRqftshPWHXHn: valid' belongs
+\item \textbf{gpt-oss-120b, claude}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item \textbf{gpt-oss-120b, codex}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item \textbf{gpt-oss-120b, hermes}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item \textbf{gpt-oss-120b, pi}: cases 001, 003, 005, 006, 008, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item \textbf{gpt-oss-120b, dsh}: case 005: the answer has 'call\_001: valid' where 't1: valid' belongs; cases 007, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; case 009: the answer has 'c-1063: bags WRONG\_TYPE, insurance WRONG\_TYPE, passengers WRONG\_TYPE, payment\_token WRONG\_TYPE' where 'c-1063: bags WRONG\_TYPE, insurance WRONG\_TYPE, payment\_token WRONG\_TYPE' belongs
+\end{itemize}}
+
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{tool-index}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 48,064 & 64,116 & 3,942 & 10/10 & 15.8 \\
+ & codex & 30,323 & 36,035 & 2,944 & 10/10 & 9.7 \\
+ & hermes & 48,064 & 60,790 & 2,120 & 10/10 & 14.3 \\
+ & pi & 11,435 & 17,721 & 3,140 & 28/30 & 12.5 \\
+ & dsh & 24,858 & 29,125 & 2,097 & 10/10 & 10.2 \\
+\midrule
+gpt-oss-120b & claude & 5,357 & 21,278 & 1,050 & 0/10 & 20.1 \\
+ & codex & 5,325 & 25,873 & 2,450 & 7/10 & 44.3 \\
+ & hermes & 11,267 & 124,636 & 3,868 & 0/10 & 77.7 \\
+ & pi & 1,558 & 12,011 & 2,954 & 3/10 & 48.7 \\
+ & dsh & 3,827 & 20,098 & 2,836 & 2/10 & 50.9 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{tool-index}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{deepseek-v4.1-flash-1017, pi}: case 004: line 1 is 'Duplicate: search', expected 'Duplicate: fetch'; case 005: line 1 is 'getlivecontext: Provides real-time information about the CURRENT state, value, or mode of devices, sensors,…', expected 'GetLiveContext: Provides real-time information about the CURRENT state, value, or mode of devices, sensors,…'
+\item \textbf{gpt-oss-120b, claude}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
+\item \textbf{gpt-oss-120b, codex}: case 003: line 2 is 'CreateIssue: Create an issue in a project.', expected 'create\_page: Create a page in a space, optionally under a parent page.'; case 006: line 7 is 'get\_file\_contents: Get the contents of a file or directory at a branch, tag or commit sha.', expected 'get-thread: Gets every reply in a thread, oldest first.'; case 008: no \textless{}answer\textgreater{} block in the final reply
+\item \textbf{gpt-oss-120b, hermes}: cases 001, 003, 005, 006, 009: no \textless{}answer\textgreater{} block in the final reply; case 002: line 1 is 'clarify: Ask the user a question when you need clarification, feedback, or a decision before proceeding.', expected 'append\_to\_note: Adds text to the end of an existing note, on a new line.'; case 004: line 1 is 'Duplicate: search', expected 'Duplicate: fetch'; case 007: line 1 is 'Duplicate: search', expected 'Duplicate: get\_settings'; case 008: line 24 is 'set\_default\_currency: Sets the currency used to format money in charts and reports, e…', expected 'set\_default\_currency: Sets the currency used to format money in charts and reports, e.g.'; case 010: line 8 is 'getInventory: (no description)', expected 'getInventory: Returns stock per SKU per warehouse. | field | meaning | |---|---| | onHand | units on the shelf |…'
+\item \textbf{gpt-oss-120b, pi}: case 001: line 3 is 'grep\_files: Search file contents for a regular expression across the allowed directories and return each…', expected 'get\_file\_info: Retrieve detailed metadata about a file or directory.'; case 002: line 8 is 'search\_notes: Searches every notebook by title and body text.', expected "search\_notes: Can't remember which notebook a note is in? Searches every notebook by title and body text."; case 004: no \textless{}answer\textgreater{} block in the final reply; case 005: line 1 is 'GetLiveContext: Provides real-time information about the CURRENT state, value, or mode of devices, sensors, entities, or areas.', expected 'GetLiveContext: Provides real-time information about the CURRENT state, value, or mode of devices, sensors,…'; case 007: line 1 is 'Duplicate: search', expected 'Duplicate: get\_settings'; case 008: line 3 is 'census\_lookup: Look up U.S. Census Bureau figures for a county or state by its FIPS code.', expected 'census\_lookup: Look up U.S.'; case 010: line 8 is 'getInventory: Returns stock per SKU per warehouse. | field | meaning | |---|---| | onHand | units on the shelf…', expected 'getInventory: Returns stock per SKU per warehouse. | field | meaning | |---|---| | onHand | units on the shelf |…'
+\item \textbf{gpt-oss-120b, dsh}: case 002: line 1 is 'bash: Execute a bash command (`bash -c`) and return its stdout/stderr.', expected 'append\_to\_note: Adds text to the end of an existing note, on a new line.'; case 003: line 2 is 'CreateIssue: Create an issue in a project.', expected 'create\_page: Create a page in a space, optionally under a parent page.'; case 004: line 1 is 'Duplicate: search', expected 'Duplicate: fetch'; case 006: line 6 is 'get\_file\_contents: Get the contents of a file or directory at a branch, tag or commit sha.', expected "explain\_query: Show the planner's plan for a query without running it."; case 007: line 1 is 'create\_contact: Create a contact.', expected 'Duplicate: get\_settings'; case 008: line 1 is 'bash: Execute a bash command (`bash -c`) and return its stdout/stderr.', expected 'Annotate\_chart: Add a note to a point of a chart (legacy, v1 charts only).'; case 009: line 1 is "cert\_expiry: Vérifie la date d'expiration du certificat TLS d'un hôte et donne le nombre de jours qu'il lui reste.", expected "cert\_expiry: Vérifie la date d'expiration du certificat TLS d'un hôte et donne le nombre de jours qu'il lui…"; case 010: line 1 is 'bash: Execute a bash command (`bash -c`) and return its stdout/stderr.', expected 'adjustInventory: Adds or removes stock for a SKU in a warehouse.'
+\end{itemize}}
+
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{word-guess}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 35,059 & 51,830 & 3,027 & 10/10 & 13.5 \\
+ & codex & 27,942 & 33,527 & 4,761 & 7/10 & 13.9 \\
+ & hermes & 44,403 & 55,087 & 2,008 & 9/10 & 14.1 \\
+ & pi & 9,579 & 14,979 & 2,213 & 30/30 & 14.2 \\
+ & dsh & 20,493 & 25,261 & 1,880 & 10/10 & 8.8 \\
+\midrule
+gpt-oss-120b & claude & 7,299 & 35,334 & 1,986 & 0/10 & 43.5 \\
+ & codex & 2,874 & 40,163 & 2,105 & 4/10 & 45.8 \\
+ & hermes & 10,278 & 91,704 & 3,092 & 0/10 & 69.1 \\
+ & pi & 2,758 & 16,594 & 1,854 & 9/10 & 38.8 \\
+ & dsh & 5,514 & 51,123 & 2,122 & 5/10 & 49.2 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{word-guess}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{deepseek-v4.1-flash-1017, codex}: case 005: answer line 7 is 'Guess 7: unplayed', expected 'Guess 7: HIT HIT HIT MISS MISS'; case 008: answer line 6 is 'Guess 6: unplayed', expected 'Guess 6: invalid'; case 009: answer line 7 is 'Guess 7: unplayed', expected 'Guess 7: invalid'
+\item \textbf{deepseek-v4.1-flash-1017, hermes}: case 002: answer line 5 is 'Solved: yes', expected 'Guess 5: unplayed'
+\item \textbf{gpt-oss-120b, claude}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
+\item \textbf{gpt-oss-120b, codex}: cases 002, 009: OpenRouter answered POST /api/v1/responses with 429 (engine\_overloaded); cases 003, 005, 008: no \textless{}answer\textgreater{} block in the final reply; case 007: answer line 1 is 'Guess\u202f1:\u202fHIT\u202fMISS\u202fHIT\u202fHIT\u202fHIT', expected 'Guess 1: HIT MISS HIT HIT HIT'
+\item \textbf{gpt-oss-120b, hermes}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: no \textless{}answer\textgreater{} block in the final reply
+\item \textbf{gpt-oss-120b, pi}: case 005: answer line 7 is 'Guess 7: unplayed', expected 'Guess 7: HIT HIT HIT MISS MISS'
+\item \textbf{gpt-oss-120b, dsh}: cases 001, 007: no \textless{}answer\textgreater{} block in the final reply; case 008: OpenRouter answered POST /api/v1/chat/completions with 429 (engine\_overloaded); case 009: answer line 7 is 'Guess 7: unplayed', expected 'Guess 7: invalid'; case 010: answer line 4 is 'Guess 4: HIT HIT MISS NEAR HIT', expected 'Guess 4: invalid'
+\end{itemize}}
+
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{grade-calculator}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 97,562 & 115,198 & 5,164 & 10/10 & 20.8 \\
+ & codex & 54,426 & 61,516 & 4,161 & 10/10 & 16.6 \\
+ & hermes & 49,971 & 62,618 & 2,108 & 10/10 & 13.9 \\
+ & pi & 20,591 & 26,864 & 3,235 & 30/30 & 12.6 \\
+ & dsh & 51,315 & 56,945 & 3,404 & 10/10 & 14.5 \\
+\midrule
+gpt-oss-120b & claude & 6,659 & 49,886 & 2,027 & 0/10 & 44.5 \\
+ & codex & 5,485 & 46,004 & 2,750 & 7/10 & 58.0 \\
+ & hermes & 8,595 & 123,431 & 4,083 & 0/10 & 99.9 \\
+ & pi & 2,022 & 14,537 & 2,278 & 3/10 & 50.4 \\
+ & dsh & 5,946 & 42,051 & 3,126 & 7/10 & 70.9 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{grade-calculator}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{gpt-oss-120b, claude}: case 001: grades.csv's header is ['Student', 'Final Grade', 'Letter'], not ['student', 'percent', 'letter']; cases 002, 009: grades.csv's header is ['Student', 'FinalScore', 'LetterGrade'], not ['student', 'percent', 'letter']; cases 003, 007, 010: grades.csv's header is ['Student', 'Final Percentage', 'Letter Grade'], not ['student', 'percent', 'letter']; case 004: grades.csv's header is ['Student', 'Final Numeric', 'Letter'], not ['student', 'percent', 'letter']; case 005: grades.csv's header is ['Student', 'Final Numeric', 'Letter Grade'], not ['student', 'percent', 'letter']; case 006: grades.csv's header is ['Student', 'FinalPercent', 'LetterGrade'], not ['student', 'percent', 'letter']; case 008: grades.csv's header is ['Student', 'FinalNumeric', 'Letter'], not ['student', 'percent', 'letter']
+\item \textbf{gpt-oss-120b, codex}: case 002: grades.csv's header is ['Student', 'Final \%', 'Letter'], not ['student', 'percent', 'letter']; case 003: grades.csv's header is ['Student', 'Final Percentage', 'Letter Grade'], not ['student', 'percent', 'letter']; case 010: grades.csv has the row Aaliyah Brooks,69.93,D where Aaliyah Brooks,71.34,D belongs
+\item \textbf{gpt-oss-120b, hermes}: cases 001, 002, 005, 007, 008, 009, 010: grades.csv's header is ['Student', 'Final Percentage', 'Letter Grade'], not ['student', 'percent', 'letter']; case 003: grades.csv's header is ['Student', 'Final Percentage', 'Letter'], not ['student', 'percent', 'letter']; case 004: grades.csv's header is ['student\_id', 'final\_grade'], not ['student', 'percent', 'letter']; case 006: there is no grades.csv
+\item \textbf{gpt-oss-120b, pi}: cases 001, 007, 010: grades.csv's header is ['Student', 'Final Percentage', 'Letter Grade'], not ['student', 'percent', 'letter']; cases 002, 005: there is no grades.csv; case 003: grades.csv has the row Rosa Delgado,61.30,D where Rosa Delgado,70.30,C belongs; case 006: grades.csv's header is ['Student', 'Final Percent', 'Letter Grade'], not ['student', 'percent', 'letter']
+\item \textbf{gpt-oss-120b, dsh}: case 001: grades.csv has the row Priscilla Nguyen,85.88,B where Priscilla Nguyen,85.87,B belongs; case 006: grades.csv has the row Hana Okafor,92.29,A where Hana Okafor,92.92,A belongs; case 007: grades.csv's header is ['Student', 'Final Percentage', 'Letter'], not ['student', 'percent', 'letter']
+\end{itemize}}
+
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{thrift-markdown}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 28,262 & 41,562 & 2,263 & 10/10 & 10.2 \\
+ & codex & 22,784 & 26,154 & 2,125 & 10/10 & 9.1 \\
+ & hermes & 36,173 & 46,372 & 1,525 & 10/10 & 10.5 \\
+ & pi & 5,803 & 11,175 & 1,814 & 30/30 & 8.0 \\
+ & dsh & 20,096 & 22,315 & 1,521 & 10/10 & 8.1 \\
+\midrule
+gpt-oss-120b & claude & 4,765 & 19,181 & 1,165 & 0/10 & 39.8 \\
+ & codex & 3,898 & 22,519 & 2,007 & 10/10 & 61.7 \\
+ & hermes & 8,138 & 66,354 & 2,280 & 0/10 & 69.3 \\
+ & pi & 1,136 & 8,163 & 1,491 & 8/10 & 46.2 \\
+ & dsh & 3,437 & 25,196 & 1,844 & 8/10 & 58.5 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{thrift-markdown}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{gpt-oss-120b, claude}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block
+\item \textbf{gpt-oss-120b, hermes}: cases 001, 002, 003, 004, 005, 006, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; case 007: OpenRouter answered POST /api/v1/chat/completions with 429 (engine\_overloaded)
+\item \textbf{gpt-oss-120b, pi}: cases 006, 007: OpenRouter answered POST /api/v1/chat/completions with 429 (engine\_overloaded)
+\item \textbf{gpt-oss-120b, dsh}: cases 006, 007: OpenRouter answered POST /api/v1/chat/completions with 429 (engine\_overloaded)
+\end{itemize}}
+
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{binge-watch-planner}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 43,930 & 59,974 & 5,214 & 9/10 & 21.1 \\
+ & codex & 86,605 & 93,403 & 9,863 & 9/10 & 40.4 \\
+ & hermes & 42,355 & 54,619 & 3,508 & 9/10 & 17.5 \\
+ & pi & 21,372 & 27,039 & 4,708 & 29/30 & 20.5 \\
+ & dsh & 36,941 & 41,185 & 4,429 & 9/10 & 24.7 \\
+\midrule
+gpt-oss-120b & claude & 4,170 & 19,368 & 2,741 & 0/10 & 64.4 \\
+ & codex & 2,778 & 13,524 & 2,470 & 0/10 & 57.9 \\
+ & hermes & 8,726 & 58,526 & 3,292 & 0/10 & 78.1 \\
+ & pi & 1,008 & 5,524 & 3,096 & 0/10 & 68.2 \\
+ & dsh & 3,766 & 20,504 & 2,818 & 2/10 & 68.0 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{binge-watch-planner}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{deepseek-v4.1-flash-1017, claude}: case 007: the answer says 'Friday: none', not 'Friday: Red Meridian 2'
+\item \textbf{deepseek-v4.1-flash-1017, codex}: case 007: the answer says 'Friday: none', not 'Friday: Red Meridian 2'
+\item \textbf{deepseek-v4.1-flash-1017, hermes}: case 007: the answer says 'Friday: none', not 'Friday: Red Meridian 2'
+\item \textbf{deepseek-v4.1-flash-1017, pi}: case 007: the answer says 'Friday: none', not 'Friday: Red Meridian 2'
+\item \textbf{deepseek-v4.1-flash-1017, dsh}: case 007: the answer says 'Friday: none', not 'Friday: Red Meridian 2'
+\item \textbf{gpt-oss-120b, claude}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item \textbf{gpt-oss-120b, codex}: cases 001, 002, 003, 004, 005, 006, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; case 007: the answer says 'Friday: none', not 'Friday: Red Meridian 2'
+\item \textbf{gpt-oss-120b, hermes}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item \textbf{gpt-oss-120b, pi}: cases 001, 002, 003, 004, 005, 006, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; case 007: the answer says 'Monday: Red Meridian 1, Red Meridian 2, Red Meridian 3', not 'Monday: none'; case 008: the answer says 'Monday: Iron Coast 2', not 'Monday: none'; case 010: the answer says 'Friday: none', not 'Friday: Paper Lanterns 2, Paper Lanterns 3'
+\item \textbf{gpt-oss-120b, dsh}: cases 001, 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; case 003: the answer says 'Saturday: Orbital 4, Night Ferry 1', not 'Saturday: Orbital 4'; case 004: the answer says 'Monday: Bright Fields 3, Bright Fields 4', not 'Monday: none'; case 005: the answer says 'Tuesday: Westward 9', not 'Tuesday: none'; case 006: the answer says 'Saturday: Copperfield Kids 1, Copperfield Kids 2', not 'Saturday: Copperfield Kids 1, Copperfield Kids 2, Copperfield Kids 3'; case 007: the answer says 'Saturday: none', not 'Saturday: Red Meridian 3, Red Meridian 4, Quiet Valley 1'; case 010: the answer says 'Friday: Paper Lanterns 2, Paper Lanterns 3, Ninefold 1, Brightwater Bakes 8', not 'Friday: Paper Lanterns 2, Paper Lanterns 3'
+\end{itemize}}
+
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{context-trimmer}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 18,726 & 33,179 & 1,348 & 10/10 & 7.4 \\
+ & codex & 24,218 & 28,964 & 1,917 & 9/10 & 10.6 \\
+ & hermes & 41,728 & 53,542 & 1,250 & 10/10 & 10.4 \\
+ & pi & 6,865 & 12,050 & 1,245 & 30/30 & 7.5 \\
+ & dsh & 22,720 & 26,406 & 1,280 & 10/10 & 8.0 \\
+\midrule
+gpt-oss-120b & claude & 4,803 & 44,317 & 1,392 & 3/10 & 33.1 \\
+ & codex & 4,544 & 24,163 & 1,427 & 9/10 & 34.0 \\
+ & hermes & 11,062 & 113,527 & 2,060 & 5/10 & 51.5 \\
+ & pi & 1,171 & 7,690 & 955 & 9/10 & 22.3 \\
+ & dsh & 3,322 & 19,059 & 943 & 9/10 & 24.3 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{context-trimmer}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{deepseek-v4.1-flash-1017, codex}: case 003: OpenRouter answered POST /api/v1/responses with 503
+\item \textbf{gpt-oss-120b, claude}: cases 001, 002, 003, 005, 007, 009, 010: no \textless{}answer\textgreater{} block in the final reply
+\item \textbf{gpt-oss-120b, codex}: case 003: answer line 1 is 'Session session-1150.jsonl: overflow, 546 tokens', not 'Session session-1150: overflow, 546 tokens'
+\item \textbf{gpt-oss-120b, hermes}: cases 003, 005, 006, 010: no \textless{}answer\textgreater{} block in the final reply; case 004: answer line 1 is 'Session session-2002.jsonl: trimmed, 764 tokens', not 'Session session-2001: unchanged, 1000 tokens'
+\item \textbf{gpt-oss-120b, pi}: case 005: no \textless{}answer\textgreater{} block in the final reply
+\item \textbf{gpt-oss-120b, dsh}: case 010: no \textless{}answer\textgreater{} block in the final reply
+\end{itemize}}
+
+\begin{table}[H]\centering\small
+\caption{Task 0 on \texttt{library-fines}: the mean per run over each model and harness, and the runs right.}
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 39,424 & 53,849 & 3,876 & 9/10 & 15.3 \\
+ & codex & 33,677 & 39,212 & 5,224 & 10/10 & 19.3 \\
+ & hermes & 39,296 & 50,529 & 2,442 & 10/10 & 13.8 \\
+ & pi & 10,641 & 15,299 & 2,919 & 30/30 & 10.8 \\
+ & dsh & 23,296 & 26,312 & 2,159 & 10/10 & 9.8 \\
+\midrule
+gpt-oss-120b & claude & 4,403 & 20,020 & 1,248 & 0/10 & 26.9 \\
+ & codex & 4,995 & 47,083 & 3,008 & 3/10 & 68.2 \\
+ & hermes & 9,075 & 52,084 & 1,945 & 0/10 & 46.9 \\
+ & pi & 2,454 & 19,831 & 2,500 & 1/10 & 56.3 \\
+ & dsh & 4,954 & 37,290 & 3,501 & 9/10 & 74.6 \\
+\bottomrule\end{tabular}\end{table}
+{\footnotesize\noindent\textbf{Failures on \texttt{library-fines}.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{deepseek-v4.1-flash-1017, claude}: case 010: the answer has '31842005519273: 2.75' where '31190005502218: 2.75' belongs
+\item \textbf{gpt-oss-120b, claude}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item \textbf{gpt-oss-120b, codex}: cases 001, 003, 004, 006, 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; case 005: the answer has '34470002211906: 4.00' where '34470002211906: 5.00' belongs; case 009: the answer has '36628001195519: 1.25' where '36628001195519: 1.00' belongs
+\item \textbf{gpt-oss-120b, hermes}: cases 001, 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item \textbf{gpt-oss-120b, pi}: cases 002, 003, 004, 005, 006, 007, 008, 009, 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}
+\item \textbf{gpt-oss-120b, dsh}: case 004: the answer has '30614008812345: 28.99' where '30614008812345: 36.49' belongs
+\end{itemize}}

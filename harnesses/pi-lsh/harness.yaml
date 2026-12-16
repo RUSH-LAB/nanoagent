@@ -1,0 +1,8 @@
+base: pi
+system_prompt: |
+  Read the installed skill. For papers.json review calibration.json first, then use packet
+  to read the questions and answers. Assess each batch together against the shared rubric.
+  Check each response independently for differences, never copy a mark based on similarity.
+  Write grades in output_order. Avoid reprinting the packet or writing intermediate analyses.
+mcp_servers:
+  semantic: {command: python3, args: [./batches.py]}

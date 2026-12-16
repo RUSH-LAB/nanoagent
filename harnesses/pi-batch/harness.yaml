@@ -1,0 +1,5 @@
+# The control for pi-cleaner: the same tool and prompt, with the files returned exactly as they are.
+base: pi
+system_prompt: Start by calling the read_folder tool once on your working folder; it gives you every file at once. Do not reopen files it has already shown.
+mcp_servers:
+  folder: {command: python3, args: [./server.py, raw]}

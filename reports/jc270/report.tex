@@ -1,0 +1,207 @@
+% From the project root, uv run --with matplotlib reports/jc270/make_numbers.py
+% Then latexmk -pdf -cd reports/jc270/report.tex
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.82in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,graphicx,xcolor}
+\definecolor{ink}{HTML}{164563}
+\definecolor{accent}{HTML}{A73E17}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Does Codex benefit from workspace guidance?},pdfauthor={JC Cheng and Letian Li}]{hyperref}
+\input{numbers.tex}
+\makeatletter
+\let\tableinput\@@input
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\topic}[1]{\section*{\color{ink}#1}}
+\newcommand{\taskheading}[1]{{\small\color{accent}\sffamily TASK 0 \enspace / \enspace REFERENCE RUNS}\par{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\lead}[1]{\par\textbf{\color{ink}#1}\enspace}
+\begin{document}
+{\sffamily\bfseries\color{accent}STUDENT BENCHMARK \enspace / \enspace FINAL PROJECT}\par
+{\huge\bfseries\color{ink}Does Codex benefit from workspace guidance?\par}
+{\large JC Cheng (\texttt{jc270}) \quad Letian Li (\texttt{ll151})}\par
+\smallskip\hrule
+\topic{0. Explore and Evaluate the Benchmark}
+We ran the five reference harnesses on the same \PilotCases{} cases before modifying Codex. The strongest contrast was between models. DeepSeek completed almost every job correctly. GPT-OSS had frequent request errors, especially on the Responses API. We added GPT-5 Nano to check whether another model could complete requests that GPT-OSS struggled with. Nano usually reached a final reply but often omitted the required answer block.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Model & Correct & Execution errors & No answer block\\\midrule
+DeepSeek & \DeepSeekRefRight/\DeepSeekRefN & \DeepSeekRefErrors & \DeepSeekRefMissing\\
+GPT-OSS & \GPTOSSRefRight/\GPTOSSRefN & \GPTOSSRefErrors & \GPTOSSRefMissing\\
+Nano & \NanoRefRight/\NanoRefN & \NanoRefErrors & \NanoRefMissing\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\textbf{Reading the tables.} Each row reports one run per case on a fixed harness and model. Token counts and elapsed seconds are means including errors. Input includes cached tokens. Right counts verifier passes. A recorded model or harness error always fails. We group identical reasons by case ID, summarize long diagnostics and omit request payloads and account identifiers. A missing answer block says nothing about whether the agent found a correct solution.
+
+\textbf{Reproduction.} We used course benchmark \BenchmarkVersion{} and the task revisions in section 1. The commands below reproduce the final coverage from the project root. The initial two-model sweep ran with six workers on the original nine tasks. After replacing the retired AVL task with file permissions, we added the third model and filled missing combinations at default concurrency. Repeating a sweep only filled missing records. We kept every scored failure.
+\begin{small}
+\begin{verbatim}
+TASKS="tasks=[deadlock-doctor,chess-forced-mate,database-crash-recovery,\
+trace-router-packet,file-permission-check,ca-overtime-payroll,\
+complementary-or-contrastive,shortest-path-grid,whs-handicap-index,word-ladder]"
+MODELS="models=[deepseek/deepseek-v4.1-flash-1017,openai/gpt-oss-120b,\
+openai/gpt-5-nano]"
+./run.sh sweep "$TASKS" 'harnesses=[codex]'
+./run.sh sweep "$TASKS" "$MODELS"
+\end{verbatim}
+\end{small}
+The tables cover \ReferenceRuns{} reference results. The first Codex runs also count toward the repeated comparisons. Across both studies, the \TotalRuns{} distinct evaluated records report \textbf{\$\TotalCost{}} in charges. This total excludes interrupted attempts and the superseded prompt tests.
+
+\input{task0.tex}
+
+\clearpage
+\topic{Run accounting}
+The benchmark created \Attempts{} additional folders with a setup error and no result file. We count these as failed attempts and show every available charge below. The benchmark still required a finished record for each affected combination, so we ran the missing combinations again. The timestamps are local start times in HHMMSS order.
+\begingroup\small\raggedright\setlength{\parskip}{2pt}\input{attempts.tex}\endgroup
+
+\topic{1. Task Selection}
+JC's tasks cover a lock snapshot, a forced-mate search, database restart logs, packet routing across configurations and file access from Linux account records. Recovery and routing frequently require temporary scripts, while chess lets us observe long commands. File permissions adds cases where a single access control list (ACL) entry can change a decision.
+
+Letian's payroll and golf tasks join exports and apply rules in date order. Phonology combines worksheets with requests that allow alternative evidence. The weighted grid and word ladder problems accept alternative optimal paths. They help us measure the overhead of guidance on shorter jobs. In the default Codex pilot, \PilotRight{} of \PilotCases{} answers passed with \PilotCalls{} calls per case.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrl@{}}\toprule
+Task & Code hash & Pilot calls per case & Difficulty\\\midrule
+\tableinput pilot.tex
+\bottomrule\end{tabular*}
+\end{center}
+
+\clearpage
+\topic{2. Task Validation}
+Each case invokes its own Python verifier. Task-specific code computes the expected result from the original files and the facts in the request. It reads the last answer block in the final reply. No verifier calls a language model or executes the agent's proposed code. We used the course checker on isolated copies of the first five cases, then exercised the additional verifiers with the same positive and changed-value checks. These probes cover the stated cases and cannot prove a parser correct for arbitrary future inputs.
+
+\lead{Deadlock doctor} A wait-for graph separates cycles from sessions blocked behind them. Each cycle loses its eligible session with the fewest modified rows, breaking ties by identifier. A fully protected cycle rules out a partial fix.
+
+\lead{Chess} A legal-move search tries increasing mate depths. A winning first move must succeed against every defense. The solver checks stalemate and insufficient material and collects all shortest winning moves, including special moves.
+
+\lead{Database recovery} The log parser reconstructs transaction state and dirty pages. The solver derives the redo starting point, follows the undo chains and checks the undo order and final page contents.
+
+\lead{Routing} The verifier parses each router's interfaces and routes, applies filtering and address translation in order, and follows next hops. It checks the stopping point, loops, path and final addresses.
+
+\lead{File permissions} The solver resolves requested paths in the listings and checks group membership, directory traversal, ownership, ACL masks and sticky bits. It checks the first denied step in the required order. Editing an input in a temporary copy of each case changed at least one decision in every case.
+
+\lead{Payroll} Matching punches split at midnight. Daily, weekly and seventh-day rules assign each minute once. Exact rates determine the pay for hourly employees, excluding exempt staff.
+
+\lead{Phonology} The verifier reads the requested sounds and forms from the selected problem or prompt. It accepts any valid minimal pair in either order. For complementary distributions, each blank must have a unique prediction.
+
+\lead{Grid} A minimum-cost search includes the starting cell. The submitted path must have legal neighboring steps, open cells, matching endpoints and optimal cost. Unreachable targets are checked separately.
+
+\lead{Handicap} The verifier matches courses and tees, sorts rounds, applies scoring adjustments and reductions, and recomputes the index from eligible recent differentials using the specified rounding rules.
+
+\lead{Word ladder} Breadth-first search finds the shortest chain in the skill dictionary. The checker verifies endpoints, word membership, single-letter steps and length. It accepts alternative shortest paths.
+
+\clearpage
+\topic{Validator development prompts}
+We retained the existing chess solver and added cases. For the tasks we wrote or revised, the following are the relevant instructions from our project conversation. We used the course's \texttt{write-task} checklist for layout, input provenance, determinism and the one-value mutation check. Our team used no additional validator prompts.
+\begin{quote}\small
+“I want you to try and complete my use cases, fix, and extend tasks.”
+
+“Make sure they all have a unique validators that are static programs to validate success. The validator cannot call any llm.”
+
+“Each verifier computes the answer with code from the case's input, never with an LLM and never as a hand-typed answer. It reads the case's starting files itself, never a copy of their data pasted into the verifier, so editing a file changes the answer. It accepts every answer the skill allows, and it catches a run with one value changed.”
+
+“file-permission-check is a new task that replaces avl-tree-operations. it is a task in the tasks folder that needs to be incorporated into the report and testing and harness improvement”
+\end{quote}
+
+\topic{3. Idea and Hypothesis}
+In \PilotPath{} pilot runs, a shell command failed because it tried to use \texttt{/tmp}. Codex recovered and passed the verifier in every one of those runs. We also observed \PilotPoll{} polling calls across the pilot. We expected that directing scratch work to the workspace, waiting longer for computations and checking the answer format would reduce mean output tokens and elapsed time while preserving verifier accuracy.
+
+The first mechanism should reduce failed writes. The second should cut repeated status checks. The third should reduce missing answer blocks. We tested the instructions together, so the study estimates their joint effect. Each diagnostic helps explain the results but cannot isolate the effect of a single instruction.
+
+\topic{4. Dataset Design and Variation}
+We fixed all \TaskCount{} tasks after their pilots and used every case. No input, expected answer or verifier changed during the comparison. The report script checks the task hash, benchmark and harness versions, and verifies matching prompts, skills and expected results. Single-file and multi-file inputs, search tasks, explicit output ordering and alternative valid answers stress different parts of the proposed guidance. A result confined to long scripts would be visible in the short tasks. The cases come from our own projects and the pilot helped motivate the intervention. They support a within-suite comparison, with no claim that the effect transfers to arbitrary production jobs.
+
+\clearpage
+\topic{5. Baseline and Fair Comparisons}
+Our baseline was the benchmark's \href{https://github.com/RUSH-LAB/nanoagent/blob/ddce1dbcbdfa271242b5c5665d86098f406f3bd0/benchmark/harnesses.py}{reference runner} for \href{https://github.com/openai/codex}{OpenAI Codex} \BaseVersion. The variant used that runner, the same tools, sandbox, user requests and scoring code. Within each model we held the provider, context and output limits, and medium reasoning effort fixed. We compared DeepSeek as the course default and Nano because it often submitted no answer block. GPT-OSS remains in Task 0 because of its frequent API failures.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+Model & Arm & Right & Mean input & Mean output & Seconds & Total USD\\\midrule
+DeepSeek & Base & \DeepSeekBaseRight/\DeepSeekBaseN & \DeepSeekBaseInput & \DeepSeekBaseOutput & \DeepSeekBaseSeconds & \DeepSeekBaseCost\\
+DeepSeek & Variant & \DeepSeekVariantRight/\DeepSeekVariantN & \DeepSeekVariantInput & \DeepSeekVariantOutput & \DeepSeekVariantSeconds & \DeepSeekVariantCost\\
+Nano & Base & \NanoBaseRight/\NanoBaseN & \NanoBaseInput & \NanoBaseOutput & \NanoBaseSeconds & \NanoBaseCost\\
+Nano & Variant & \NanoVariantRight/\NanoVariantN & \NanoVariantInput & \NanoVariantOutput & \NanoVariantSeconds & \NanoVariantCost\\\bottomrule
+\end{tabular*}
+\end{center}
+The model IDs in section 0 map respectively to Nebius, CoreWeave and Azure. We added the latter two model definitions to the benchmark configuration and model list for Task 0. The original DeepSeek settings stayed fixed. To run the comparison, use the same task list as in section 0.
+\begin{small}
+\begin{verbatim}
+./run.sh sweep "$TASKS" 'harnesses=[codex,codex-workspace]' \
+  'models=[deepseek/deepseek-v4.1-flash-1017,openai/gpt-5-nano]' repeats=3
+\end{verbatim}
+\end{small}
+
+\topic{6. Harness Modifications}
+The benchmark appends the following text from \texttt{harnesses/codex-workspace/harness.yaml} to the common system prompt. Codex receives it before the skill instructions. This variant has version \texttt{\VariantVersion}. We made no changes to the runner, tools or evaluation loop.
+\begin{quote}\small
+Read the applicable SKILL.md and check the current directory for the user's files before asking for input.
+
+The sandbox blocks /tmp. Always run scratch code inline (e.g. \texttt{python3 - \textless\textless'PY'}) or use a new relative path in the current directory (e.g. \texttt{./scratch.py}).
+
+For long computations, set \texttt{yield\_time\_ms} to 30000 on the initial command and on any necessary follow-up polls.
+
+Check your final reply against the skill's Output format. When it calls for an answer block, put \texttt{\textless answer\textgreater} and \texttt{\textless /answer\textgreater} on separate lines without Markdown fences or backticks. Include exactly the requested content between them.
+\end{quote}
+An earlier prompt said to avoid the system temporary folder. During development, a recovery run still tried to write there. We clarified the restriction and repeated the checks on recovery and permissions. Only the final version contributed to the comparison. We saw these cases during development, so this is an exploratory evaluation.
+
+\clearpage
+\topic{7. Evaluation Metrics}
+Our primary measures are \textbf{output tokens} per run for generation effort, \textbf{elapsed seconds} per run for user wait time and \textbf{verifier passes} for useful outcomes. All runs count. A short refusal can use few tokens while solving nothing. We also track total price, input including cache hits, tool calls, failed scratch paths, polling and answer blocks.
+
+We grouped the \TrialCount{} trials by start order within each case, model and arm. The first baseline trial reuses Task 0. Later trials are a check on that timing difference. DeepSeek output was lower with the variant in every trial group, while Nano output was higher in every group. Concurrency, cache state, earlier pilot timing, machine sleep and provider delays can affect latency. Repeats on the same cases are dependent. These are descriptive comparisons.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+Model & Arm & Trial & Right & Output & Seconds & Calls\\\midrule
+\tableinput trials.tex
+\bottomrule\end{tabular*}
+\end{center}
+
+\topic{8. Experimental Results}
+DeepSeek used \DeepSeekChangeOutput\% fewer output tokens and took \DeepSeekChangeSeconds\% less time on average. Its total cost fell by \DeepSeekChangeCost\%. Both arms passed \DeepSeekBaseRight{} of \DeepSeekBaseN{} runs, with different failures. Runs with a temporary path error fell from \DeepSeekBasePath{} to \DeepSeekVariantPath{}. Polls rose from \DeepSeekBasePoll{} to \DeepSeekVariantPoll{}, which goes against our polling hypothesis.
+
+Nano passed \NanoVariantRight{} of \NanoVariantN{} runs with the variant, up from \NanoBaseRight{}. Verifier rejections for missing blocks fell from \NanoBaseMissing{} to \NanoVariantMissing{}, but many formatted answers remained incorrect. Mean output increased by \NanoChangeOutput\%, mean time by \NanoChangeSeconds\% and total cost by \NanoChangeCost\%. Neither arm showed the temporary path error on Nano.
+
+\textbf{Table key.} Err counts execution errors. No block counts verifier rejections specifically attributed to a missing block. Calls, output and seconds are per-run means. Path counts runs with a tool result containing \texttt{no such file or directory: /tmp/} after lowercasing. Poll counts all \texttt{write\_stdin} calls, a proxy that can also include input to a running process.
+
+\clearpage
+\begingroup
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{0.96}
+\input{comparison.tex}
+\endgroup
+
+\clearpage
+{\large\bfseries\color{ink}How the same guidance changed each task}\par
+\begin{center}
+\includegraphics[width=\linewidth]{main_plot.pdf}
+\end{center}
+{\small\textbf{Figure.} Blue circles show Codex and orange diamonds show the variant. Each line connects means on the same task and model. Overlapping points indicate a tie. The first two columns use independent scales by model. Lower values favor efficiency. The right column shows verifier success, where higher is better.}
+
+\lead{Deadlock doctor} Both DeepSeek arms solved every snapshot. The variant produced shorter answers and returned sooner even though neither arm saw a failed scratch path. Nano attempted more tool calls and gained a small number of correct answers at higher token cost.
+
+\lead{Chess} The baseline missed the shortest forced mate on a DeepSeek run. The variant solved every DeepSeek position, but polling increased and average time rose despite eliminating temporary path errors. Both Nano arms failed every case, and the variant incurred a timeout.
+
+\lead{Database recovery} DeepSeek maintained perfect recovery accuracy while failed scratch paths and mean tool calls declined. Both output and latency fell by roughly half. Nano obtained some correct results with the variant, but used substantially more generation and time.
+
+\clearpage
+\lead{Packet tracing} The DeepSeek variant eliminated the observed path failures and a missing-block failure, with fewer calls and shorter waits. Nano also solved more traces. Its tool use and mean time rose as it attempted more work.
+
+\lead{File permissions} The DeepSeek variant was faster and used fewer output tokens. It lost a pass because it listed Zoe's create decision ahead of her list decision, even though both decisions were correct. Nano eliminated missing blocks without producing a correct answer. Formatting alone was insufficient.
+
+\lead{Payroll} DeepSeek had fewer scratch errors and used less time with the variant. A submitted payroll began with the wrong employee and failed validation. The Nano variant took longer, and neither Nano arm produced a correct payroll. On case \texttt{002} (third trial) and case \texttt{008} (second trial), the variant's Codex runner reported a JSON parsing error before the verifier could score the answer.
+
+\lead{Phonology} The baseline's DeepSeek runner failed while parsing a response. The variant passed every case and averaged fewer tokens and seconds. The long baseline times make the mean sensitive to individual runs. Nano returned more answer blocks, yet none passed the verifier.
+
+\lead{Weighted grid} DeepSeek preserved perfect accuracy and used fewer tool calls. The variant reduced path errors but did not eliminate them. Nano found several valid paths with the variant while using more tokens and more than twice the mean time.
+
+\lead{Handicap index} DeepSeek used less time and output despite making more tool calls. The variant returned an incorrect final handicap in one trial. The Nano variant produced an occasional correct index and took longer on average. On cases \texttt{001} and \texttt{005}, its Codex runner reported a JSON parsing error before scoring in the second trial of each case.
+
+\lead{Word ladder} Both DeepSeek arms passed every case. Their mean tool counts matched and the output saving was small. Nano gained correct ladders and its measured time declined slightly. The baseline included a connection reset, which weakens a timing interpretation.
+
+\topic{9. Conclusion}
+The combined instructions reduced generation, time and cost on DeepSeek while preserving aggregate accuracy. The steep drop in failed scratch paths supports the workspace explanation, but some savings appeared even without path failures, and the polling count rose. Nano returned answer blocks more reliably yet still rarely solved the task and cost more. We would keep the guidance for these DeepSeek workloads and test its components independently before recommending it for other models.
+
+\end{document}

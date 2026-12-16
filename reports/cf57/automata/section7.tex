@@ -1,0 +1,88 @@
+\newcommand{\failureRow}[3]{#1 & #2 & #3 & \ifnum#3>#2\relax+\fi\number\numexpr#3-#2\relax\\}
+\begin{table}[p]\centering\tablestyle
+\tabletitle{pi and pi-automata on DeepSeek V4.1 Flash, the latest 3 runs of every case. Time in seconds; cost in US dollars per run; tokens and calls are means per run; tool calls in parentheses are calls to the automata tools.}
+\label{tab:sec7-ds}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Harness & Pass & Med s & Mean s $\pm$ SD & \$/run & Input & Output & Model calls & Tool calls \\\midrule
+\taskrow{9}{Finite automata}
+pi & 27/30 & 52.2 & 55.4 $\pm$ 19.0 & 0.0265 & \SecDsDfaBaseInput & \SecDsDfaBaseOutput & 13.8 & 13.3 (0.0) \\
+pi-automata & 28/30 & 32.1 & 32.7 $\pm$ 9.0 & 0.0204 & \SecDsDfaToolsInput & \SecDsDfaToolsOutput & 11.0 & 26.9 (20.2) \\
+\emph{Change} & +3 pts & -39\% & -41\% & -23\% & -35\% & -28\% & -20\% & +102\% \\\midrule
+\taskrow{9}{Regular expressions}
+pi & 30/30 & 81.6 & 81.8 $\pm$ 23.2 & 0.0407 & \SecDsRegexBaseInput & \SecDsRegexBaseOutput & 17.3 & 16.9 (0.0) \\
+pi-automata & 30/30 & 40.8 & 40.0 $\pm$ 13.0 & 0.0206 & \SecDsRegexToolsInput & \SecDsRegexToolsOutput & 11.0 & 26.2 (19.5) \\
+\emph{Change} & +0 pts & -50\% & -51\% & -49\% & -61\% & -53\% & -36\% & +55\% \\\midrule
+\taskrow{9}{Pumping lemma}
+pi & 30/30 & 48.2 & 47.6 $\pm$ 12.6 & 0.0245 & \SecDsPumpingBaseInput & \SecDsPumpingBaseOutput & 12.5 & 11.9 (0.0) \\
+pi-automata & 30/30 & 40.1 & 41.4 $\pm$ 11.7 & 0.0231 & \SecDsPumpingToolsInput & \SecDsPumpingToolsOutput & 10.8 & 32.4 (26.3) \\
+\emph{Change} & +0 pts & -17\% & -13\% & -6\% & -18\% & -6\% & -14\% & +172\% \\\midrule
+\taskrow{9}{Context-free grammars}
+pi & 29/30 & 80.0 & 178.2 $\pm$ 216.2 & 0.0353 & \SecDsCfgBaseInput & \SecDsCfgBaseOutput & 16.2 & 16.0 (0.0) \\
+pi-automata & 29/30 & 63.1 & 75.2 $\pm$ 73.5 & 0.0285 & \SecDsCfgToolsInput & \SecDsCfgToolsOutput & 16.2 & 30.8 (19.7) \\
+\emph{Change} & +0 pts & -21\% & -58\% & -19\% & -9\% & -21\% & +0\% & +93\% \\\midrule
+\taskrow{9}{Turing machines}
+pi & 26/30 & 83.4 & 116.2 $\pm$ 113.5 & 0.0403 & \SecDsTmBaseInput & \SecDsTmBaseOutput & 13.8 & 13.2 (0.0) \\
+pi-automata & 29/30 & 65.4 & 69.2 $\pm$ 42.3 & 0.0398 & \SecDsTmToolsInput & \SecDsTmToolsOutput & 13.3 & 20.3 (11.9) \\
+\emph{Change} & +10 pts & -22\% & -40\% & -1\% & -5\% & -6\% & -4\% & +53\% \\\midrule
+\taskrow{9}{All five tasks}
+pi & 142/150 & 66.4 & 95.8 $\pm$ 118.7 & 0.0335 & \SecDsAllBaseInput & \SecDsAllBaseOutput & 14.7 & 14.3 (0.0) \\
+pi-automata & 146/150 & 40.1 & 51.7 $\pm$ 42.1 & 0.0265 & \SecDsAllToolsInput & \SecDsAllToolsOutput & 12.5 & 27.3 (19.5) \\
+\emph{Change} & +3 pts & -40\% & -46\% & -21\% & -26\% & -24\% & -15\% & +91\% \\
+\bottomrule\end{tabular*}\end{table}
+
+\begin{table}[p]\centering\tablestyle
+\tabletitle{DeepSeek V4.1 Flash. Failure counts for the attempts in Table~\ref{tab:sec7-ds}. Change is the count for pi-automata minus the count for pi.}
+\label{tab:sec7-ds-fail}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+First failure & pi & pi-automata & Change \\\midrule
+\failureRow{Execution error or timeout}{\SecDsFailBaseError}{\SecDsFailToolsError}
+\failureRow{Missing \texttt{key.json}}{\SecDsFailBaseNoKey}{\SecDsFailToolsNoKey}
+\failureRow{Incorrect answer or proof}{\SecDsFailBaseWrong}{\SecDsFailToolsWrong}
+\failureRow{Rubric misses a mistake}{\SecDsFailBaseRubric}{\SecDsFailToolsRubric}
+\failureRow{False claim in the rubric or key}{\SecDsFailBaseClaim}{\SecDsFailToolsClaim}
+\failureRow{Malformed key, handout, points or summary}{\SecDsFailBaseFormat}{\SecDsFailToolsFormat}
+\bottomrule\end{tabular*}\end{table}
+
+\begin{table}[p]\centering\tablestyle
+\tabletitle{pi and pi-automata on Qwen 3.5 Flash, the latest 3 runs of every case. Time in seconds; cost in US dollars per run; tokens and calls are means per run; tool calls in parentheses are calls to the automata tools.}
+\label{tab:sec7-qw}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Harness & Pass & Med s & Mean s $\pm$ SD & \$/run & Input & Output & Model calls & Tool calls \\\midrule
+\taskrow{9}{Finite automata}
+pi & 0/30 & 76.1 & 94.9 $\pm$ 68.8 & 0.0171 & \SecQwDfaBaseInput & \SecQwDfaBaseOutput & 13.6 & 13.0 (0.0) \\
+pi-automata & 0/30 & 103.9 & 108.1 $\pm$ 49.4 & 0.0290 & \SecQwDfaToolsInput & \SecQwDfaToolsOutput & 28.9 & 28.0 (14.1) \\
+\emph{Change} & +0 pts & +36\% & +14\% & +69\% & +90\% & -6\% & +112\% & +116\% \\\midrule
+\taskrow{9}{Regular expressions}
+pi & 0/30 & 65.6 & 93.8 $\pm$ 95.7 & 0.0196 & \SecQwRegexBaseInput & \SecQwRegexBaseOutput & 14.4 & 13.6 (0.0) \\
+pi-automata & 2/30 & 84.3 & 86.1 $\pm$ 39.0 & 0.0243 & \SecQwRegexToolsInput & \SecQwRegexToolsOutput & 27.1 & 26.6 (16.3) \\
+\emph{Change} & +7 pts & +29\% & -8\% & +24\% & +34\% & -24\% & +89\% & +95\% \\\midrule
+\taskrow{9}{Pumping lemma}
+pi & 1/30 & 46.8 & 70.6 $\pm$ 63.0 & 0.0127 & \SecQwPumpingBaseInput & \SecQwPumpingBaseOutput & 12.4 & 11.5 (0.0) \\
+pi-automata & 7/30 & 114.4 & 118.8 $\pm$ 59.7 & 0.0426 & \SecQwPumpingToolsInput & \SecQwPumpingToolsOutput & 38.7 & 37.9 (26.7) \\
+\emph{Change} & +20 pts & +145\% & +68\% & +235\% & +284\% & +40\% & +212\% & +229\% \\\midrule
+\taskrow{9}{Context-free grammars}
+pi & 0/30 & 101.6 & 142.0 $\pm$ 116.0 & 0.0281 & \SecQwCfgBaseInput & \SecQwCfgBaseOutput & 17.8 & 16.8 (0.0) \\
+pi-automata & 0/30 & 107.9 & 115.9 $\pm$ 66.9 & 0.0377 & \SecQwCfgToolsInput & \SecQwCfgToolsOutput & 33.5 & 32.5 (18.4) \\
+\emph{Change} & +0 pts & +6\% & -18\% & +34\% & +43\% & -18\% & +89\% & +93\% \\\midrule
+\taskrow{9}{Turing machines}
+pi & 0/30 & 93.4 & 235.7 $\pm$ 240.7 & 0.0732 & \SecQwTmBaseInput & \SecQwTmBaseOutput & 25.1 & 24.3 (0.0) \\
+pi-automata & 2/30 & 177.0 & 256.2 $\pm$ 225.2 & 0.0897 & \SecQwTmToolsInput & \SecQwTmToolsOutput & 36.1 & 35.5 (11.9) \\
+\emph{Change} & +7 pts & +90\% & +9\% & +23\% & +25\% & +3\% & +44\% & +46\% \\\midrule
+\taskrow{9}{All five tasks}
+pi & 1/150 & 72.4 & 127.4 $\pm$ 144.4 & 0.0302 & \SecQwAllBaseInput & \SecQwAllBaseOutput & 16.7 & 15.8 (0.0) \\
+pi-automata & 11/150 & 102.8 & 137.0 $\pm$ 126.1 & 0.0447 & \SecQwAllToolsInput & \SecQwAllToolsOutput & 32.9 & 32.1 (17.5) \\
+\emph{Change} & +7 pts & +42\% & +8\% & +48\% & +57\% & -3\% & +97\% & +103\% \\
+\bottomrule\end{tabular*}\end{table}
+
+\begin{table}[p]\centering\tablestyle
+\tabletitle{Qwen 3.5 Flash. Failure counts for the attempts in Table~\ref{tab:sec7-qw}. Change is the count for pi-automata minus the count for pi.}
+\label{tab:sec7-qw-fail}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+First failure & pi & pi-automata & Change \\\midrule
+\failureRow{Execution error or timeout}{\SecQwFailBaseError}{\SecQwFailToolsError}
+\failureRow{Missing \texttt{key.json}}{\SecQwFailBaseNoKey}{\SecQwFailToolsNoKey}
+\failureRow{Incorrect answer or proof}{\SecQwFailBaseWrong}{\SecQwFailToolsWrong}
+\failureRow{Rubric misses a mistake}{\SecQwFailBaseRubric}{\SecQwFailToolsRubric}
+\failureRow{False claim in the rubric or key}{\SecQwFailBaseClaim}{\SecQwFailToolsClaim}
+\failureRow{Malformed key, handout, points or summary}{\SecQwFailBaseFormat}{\SecQwFailToolsFormat}
+\bottomrule\end{tabular*}\end{table}

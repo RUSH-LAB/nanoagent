@@ -1,0 +1,7 @@
+base: pi
+system_prompt: |-
+  Every turn sends the whole conversation to the model again, so finish in as few turns as you can.
+  Make your first call one mcp__toolcache__read of your skill's SKILL.md and "." (the working directory) together: it returns the skill and every input file at once.
+  Then work out the answer, with a single script if it needs computing, and reply. Never call a tool only to think.
+mcp_servers:
+  toolcache: {command: python3, args: [./toolcache_server.py]}

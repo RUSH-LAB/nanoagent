@@ -1,0 +1,516 @@
+\clearpage
+\taskheading{deadlock-doctor}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 26,688 & 40,276 & 2,747 & 10/10 & 29.9 \\
+DeepSeek & codex & 22,963 & 26,702 & 3,261 & 10/10 & 37.6 \\
+DeepSeek & hermes & 37,133 & 47,621 & 2,070 & 9/10 & 52.8 \\
+DeepSeek & pi & 5,952 & 9,512 & 2,016 & 10/10 & 15.3 \\
+DeepSeek & dsh & 18,317 & 20,647 & 1,566 & 9/10 & 27.6 \\
+\midrule
+GPT-OSS & claude & 14,925 & 19,924 & 1,182 & 0/10 & 26.9 \\
+GPT-OSS & codex & 650 & 1,813 & 539 & 0/10 & 13.5 \\
+GPT-OSS & hermes & 58,118 & 75,499 & 2,252 & 3/10 & 62.2 \\
+GPT-OSS & pi & 4,867 & 9,151 & 1,526 & 5/10 & 18.0 \\
+GPT-OSS & dsh & 13,107 & 17,776 & 1,534 & 6/10 & 35.8 \\
+\midrule
+Nano & claude & 2,355 & 6,362 & 2,229 & 0/10 & 32.1 \\
+Nano & codex & 3,968 & 7,051 & 3,724 & 0/10 & 34.8 \\
+Nano & hermes & 16,474 & 22,654 & 4,721 & 0/10 & 70.2 \\
+Nano & pi & 1,421 & 3,479 & 3,407 & 1/10 & 22.0 \\
+Nano & dsh & 11,174 & 14,616 & 4,245 & 5/10 & 53.9 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{DeepSeek / hermes} 007\quad Verifier line 2 is 'Kill: 992', expected 'Kill: 1003'\par
+\noindent\textbf{DeepSeek / dsh} 004\quad Verifier line 2 is 'Kill: 7310', expected 'Kill: 7302'\par
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 002, 003, 005, 007, 008, 010\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / codex} 004, 006, 009\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 001, 002, 003, 004, 005, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 002, 003, 005, 006, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 003, 008, 009\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 006\quad Verifier line 4 is 'Locks freed: printers:3, labels:447, jobs:3185', expec ... cks freed: jobs:3185, labels:447, printers:3'\par
+\noindent\textbf{Nano / claude} 001, 002, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 003\quad Verifier line 1 is 'Status: waiting-for-snapshot', expected 'Status: stuck'\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 001, 002, 003, 004, 005, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 006\quad Verifier line 2 is 'Kill: 2207, 2219', expected 'Kill: 1764'\par
+\noindent\textbf{Nano / pi} 001, 003, 004, 006, 008\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 002\quad Verifier line 1 is 'Status: deadlock', expected 'Status: no deadlock'\par
+\noindent\textbf{Nano / pi} 005\quad Verifier line 1 is 'Status: ...', expected 'Status: deadlock'\par
+\noindent\textbf{Nano / pi} 007\quad Verifier line 1 is '...', expected 'Status: deadlock'\par
+\noindent\textbf{Nano / pi} 010\quad Verifier line 2 is 'Kill: 2207, 2219', expected 'Kill: 8891, 8958, 9152'\par
+\noindent\textbf{Nano / dsh} 004, 006, 008\quad Verifier found no answer block\par
+\noindent\textbf{Nano / dsh} 007\quad Verifier line 4 is 'Locks freed: seats:9, orders:672, seats:102', expected 'Locks freed: orders:672, seats:102, seats:9'\par
+\noindent\textbf{Nano / dsh} 010\quad Verifier line 1 is 'Status: no deadlock', expected 'Status: deadlock'\par
+\endgroup
+\clearpage
+\taskheading{chess-forced-mate}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 78,733 & 93,231 & 7,403 & 10/10 & 104.1 \\
+DeepSeek & codex & 79,859 & 84,281 & 7,806 & 10/10 & 50.8 \\
+DeepSeek & hermes & 88,730 & 100,620 & 6,362 & 9/10 & 131.8 \\
+DeepSeek & pi & 16,755 & 20,691 & 3,871 & 10/10 & 72.4 \\
+DeepSeek & dsh & 95,322 & 101,305 & 7,554 & 9/10 & 156.4 \\
+\midrule
+GPT-OSS & claude & 8,653 & 15,805 & 6,095 & 0/10 & 92.1 \\
+GPT-OSS & codex & 186 & 1,478 & 2,164 & 0/10 & 37.1 \\
+GPT-OSS & hermes & 93,859 & 130,314 & 8,924 & 0/10 & 262.1 \\
+GPT-OSS & pi & 5,043 & 12,694 & 2,187 & 4/10 & 128.9 \\
+GPT-OSS & dsh & 11,616 & 26,016 & 2,970 & 7/10 & 79.5 \\
+\midrule
+Nano & claude & 7,462 & 12,607 & 16,681 & 1/10 & 80.5 \\
+Nano & codex & 22,963 & 27,955 & 13,067 & 0/10 & 58.6 \\
+Nano & hermes & 25,446 & 30,692 & 20,681 & 0/10 & 148.9 \\
+Nano & pi & 14,349 & 21,695 & 15,450 & 4/10 & 150.9 \\
+Nano & dsh & 20,109 & 22,339 & 11,910 & 2/10 & 66.0 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{DeepSeek / hermes} 009\quad Verifier answer line 1 is 'Matein:3' (whitespace removed), not 'Matein:none'\par
+\noindent\textbf{DeepSeek / dsh} 005\quad Harness timed out after 900 s\par
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 005, 007, 008, 009, 010\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / codex} 002, 003, 004, 006\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 001, 002, 003, 004, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 005\quad Harness timed out after 900 s\par
+\noindent\textbf{GPT-OSS / pi} 003\quad Verifier answer line 2 is 'Firstmoves:h4b4,h4e1,h4e4' (whitespace removed), not 'Firstmoves:h4e1,h4e4'\par
+\noindent\textbf{GPT-OSS / pi} 004\quad Verifier answer line 1 is 'Matein:2' (whitespace removed), not 'Matein:1'\par
+\noindent\textbf{GPT-OSS / pi} 005\quad Harness timed out after 900 s\par
+\noindent\textbf{GPT-OSS / pi} 007, 008, 009\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 007\quad dsh rejected malformed tool arguments\par
+\noindent\textbf{GPT-OSS / dsh} 009\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 010\quad Verifier answer line 1 is 'Matein:2' (whitespace removed), not 'Matein:4'\par
+\noindent\textbf{Nano / claude} 001\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:2'\par
+\noindent\textbf{Nano / claude} 002\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:3'\par
+\noindent\textbf{Nano / claude} 003, 004, 005, 006, 007, 008\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 010\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:4'\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 003\quad Verifier answer line 2 is 'Firstmoves:h4b4,h4e1,h4e4' (whitespace removed), not 'Firstmoves:h4e1,h4e4'\par
+\noindent\textbf{Nano / pi} 004\quad Verifier answer line 2 is 'Firstmoves:g3f1' (whitespace removed), not 'Firstmoves:f2f1n,g3f1'\par
+\noindent\textbf{Nano / pi} 006\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:1'\par
+\noindent\textbf{Nano / pi} 007\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:2'\par
+\noindent\textbf{Nano / pi} 009\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 010\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:4'\par
+\noindent\textbf{Nano / dsh} 001, 007\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:2'\par
+\noindent\textbf{Nano / dsh} 002\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:3'\par
+\noindent\textbf{Nano / dsh} 003\quad Verifier answer line 1 is 'Matein:2' (whitespace removed), not 'Matein:3'\par
+\noindent\textbf{Nano / dsh} 004\quad Verifier answer line 2 is 'Firstmoves:g3f1' (whitespace removed), not 'Firstmoves:f2f1n,g3f1'\par
+\noindent\textbf{Nano / dsh} 005, 010\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:4'\par
+\noindent\textbf{Nano / dsh} 006\quad Verifier answer line 1 is 'Matein:none' (whitespace removed), not 'Matein:1'\par
+\endgroup
+\clearpage
+\taskheading{database-crash-recovery}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 64,614 & 81,040 & 6,910 & 10/10 & 35.3 \\
+DeepSeek & codex & 34,726 & 42,545 & 7,157 & 10/10 & 25.8 \\
+DeepSeek & hermes & 62,528 & 75,225 & 4,774 & 10/10 & 46.0 \\
+DeepSeek & pi & 17,152 & 22,354 & 4,820 & 10/10 & 18.9 \\
+DeepSeek & dsh & 44,659 & 49,650 & 4,733 & 10/10 & 29.2 \\
+\midrule
+GPT-OSS & claude & 7,674 & 18,406 & 2,093 & 0/10 & 45.7 \\
+GPT-OSS & codex & 38 & 1,819 & 142 & 0/10 & 7.8 \\
+GPT-OSS & hermes & 46,627 & 78,666 & 5,790 & 2/10 & 124.6 \\
+GPT-OSS & pi & 323 & 4,743 & 3,660 & 0/10 & 68.0 \\
+GPT-OSS & dsh & 6,979 & 20,684 & 2,840 & 3/10 & 69.7 \\
+\midrule
+Nano & claude & 12,160 & 15,628 & 5,330 & 0/10 & 36.9 \\
+Nano & codex & 3,968 & 6,020 & 3,935 & 0/10 & 24.6 \\
+Nano & hermes & 16,742 & 19,388 & 3,798 & 0/10 & 54.0 \\
+Nano & pi & 1,088 & 3,487 & 3,890 & 0/10 & 17.9 \\
+Nano & dsh & 14,080 & 17,273 & 7,447 & 4/10 & 54.9 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 002, 003, 004, 006, 007, 008, 009, 010\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / codex} 005\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 001, 003, 004, 005, 006, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 001, 002\quad dsh rejected malformed tool arguments\par
+\noindent\textbf{GPT-OSS / dsh} 004, 006, 007, 009\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 008\quad Verifier line 4 is 'Final: P1 111, P10 1010, P11 1100, P12 1212, P2 230, P ... P8 800, P9 900, P10 1010, P11 1100, P12 1212'\par
+\noindent\textbf{Nano / claude} 001, 003, 005, 007, 009\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 002\quad Verifier line 3 is 'Undo: 17, 14, 8, 6', expected 'Undo: 24, 22, 16, 8, 6'\par
+\noindent\textbf{Nano / claude} 004\quad Verifier line 1 is 'Losers: X, Y, Z', expected 'Losers: T7, T9, T11'\par
+\noindent\textbf{Nano / claude} 006\quad Verifier line 1 is 'Losers: T3', expected 'Losers: none'\par
+\noindent\textbf{Nano / claude} 008\quad Verifier line 1 is 'Losers: ...', expected 'Losers: T3, T4, T9, T10'\par
+\noindent\textbf{Nano / claude} 010\quad Verifier line 2 is 'Redo starts at: 1', expected 'Redo starts at: none'\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 001\quad Verifier line 1 is 'Losers: T2, T5', expected 'Losers: T2, T4'\par
+\noindent\textbf{Nano / hermes} 002, 005, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 003\quad Verifier line 1 is 'Losers: ...', expected 'Losers: T2, T4'\par
+\noindent\textbf{Nano / hermes} 004\quad Verifier line 1 is 'Losers: \textless{}comma-separated transaction IDs or none\textgreater{}', expected 'Losers: T7, T9, T11'\par
+\noindent\textbf{Nano / hermes} 006\quad Verifier line 1 is 'Losers: \textless{}transactions that are not committed/aborting  ...  analysis\textgreater{}, or none', expected 'Losers: none'\par
+\noindent\textbf{Nano / hermes} 007\quad Verifier line 1 is 'block:', expected 'Losers: T3, T5, T6'\par
+\noindent\textbf{Nano / pi} 001\quad Verifier line 1 is 'block in the required format.', expected 'Losers: T2, T4'\par
+\noindent\textbf{Nano / pi} 002\quad Verifier line 1 is 'Losers: T2, T5', expected 'Losers: T3, T5, T6'\par
+\noindent\textbf{Nano / pi} 003, 004, 005, 006, 007, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 009\quad Verifier line 1 is 'Losers: ...', expected 'Losers: T2, T4'\par
+\noindent\textbf{Nano / dsh} 001\quad Verifier line 1 is '...', expected 'Losers: T2, T4'\par
+\noindent\textbf{Nano / dsh} 002, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / dsh} 004\quad Verifier line 1 is 'Losers: none', expected 'Losers: T7, T9, T11'\par
+\noindent\textbf{Nano / dsh} 008\quad Verifier line 1 is 'Losers: [transaction numbers in increasing order, or "none"]', expected 'Losers: T3, T4, T9, T10'\par
+\endgroup
+\clearpage
+\taskheading{trace-router-packet}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 98,534 & 115,296 & 7,604 & 10/10 & 46.1 \\
+DeepSeek & codex & 64,128 & 72,893 & 8,676 & 10/10 & 19.4 \\
+DeepSeek & hermes & 66,061 & 80,206 & 4,906 & 10/10 & 52.2 \\
+DeepSeek & pi & 10,547 & 17,142 & 2,491 & 10/10 & 12.1 \\
+DeepSeek & dsh & 61,414 & 69,248 & 4,793 & 10/10 & 34.2 \\
+\midrule
+GPT-OSS & claude & 13,526 & 36,885 & 1,858 & 0/10 & 53.2 \\
+GPT-OSS & codex & 54 & 1,830 & 190 & 0/10 & 9.0 \\
+GPT-OSS & hermes & 35,773 & 71,814 & 2,086 & 1/10 & 76.4 \\
+GPT-OSS & pi & 4,890 & 14,178 & 1,488 & 5/10 & 34.1 \\
+GPT-OSS & dsh & 14,586 & 36,456 & 1,822 & 5/10 & 54.3 \\
+\midrule
+Nano & claude & 13,082 & 16,779 & 4,155 & 0/10 & 33.9 \\
+Nano & codex & 4,198 & 6,430 & 4,346 & 0/10 & 27.8 \\
+Nano & hermes & 21,837 & 23,466 & 6,479 & 1/10 & 75.0 \\
+Nano & pi & 2,445 & 5,712 & 3,838 & 0/10 & 75.6 \\
+Nano & dsh & 28,851 & 33,701 & 6,429 & 3/10 & 63.0 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 002, 003, 005, 006, 007, 008, 009, 010\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / codex} 004\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 004, 005, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 008\quad Verifier line 1 is 'Result: dropped', expected 'Result: loop'\par
+\noindent\textbf{GPT-OSS / dsh} 004, 005, 010\quad Verifier line 1 is 'Result: dropped', expected 'Result: delivered'\par
+\noindent\textbf{GPT-OSS / dsh} 007\quad Verifier line 1 is 'Result: left the network', expected 'Result: delivered'\par
+\noindent\textbf{GPT-OSS / dsh} 008\quad Verifier line 1 is 'Result: dropped', expected 'Result: loop'\par
+\noindent\textbf{Nano / claude} 001, 002, 003, 004, 005, 006, 007, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 008\quad Verifier line 1 is 'Result: dropped', expected 'Result: loop'\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 001, 002, 003, 004, 005, 006, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 001, 002, 003, 004, 005, 006, 007, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 008\quad Harness RunnerError: terminated: Body Timeout Error (UND\_ERR\_BODY\_TIMEOUT)\par
+\noindent\textbf{Nano / dsh} 001, 003, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / dsh} 004\quad Verifier line 1 is 'Result: dropped', expected 'Result: delivered'\par
+\noindent\textbf{Nano / dsh} 006\quad Verifier line 2 is 'Path: OFFICE-EDGE', expected 'Path: OFFICE-CORE, OFFICE-EDGE'\par
+\noindent\textbf{Nano / dsh} 008\quad Verifier line 1 is 'Result: dropped', expected 'Result: loop'\par
+\endgroup
+\clearpage
+\taskheading{file-permission-check}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 15,450 & 28,930 & 1,855 & 10/10 & 9.7 \\
+DeepSeek & codex & 12,160 & 16,640 & 3,029 & 10/10 & 34.0 \\
+DeepSeek & hermes & 26,125 & 37,489 & 1,482 & 10/10 & 23.9 \\
+DeepSeek & pi & 4,147 & 8,712 & 1,545 & 9/10 & 6.3 \\
+DeepSeek & dsh & 14,746 & 18,135 & 1,378 & 10/10 & 10.1 \\
+\midrule
+GPT-OSS & claude & 14,701 & 22,530 & 1,276 & 0/10 & 14.1 \\
+GPT-OSS & codex & 198 & 1,836 & 165 & 0/10 & 3.9 \\
+GPT-OSS & hermes & 118,755 & 133,753 & 2,998 & 0/10 & 156.6 \\
+GPT-OSS & pi & 2,150 & 4,586 & 1,036 & 0/10 & 9.3 \\
+GPT-OSS & dsh & 10,864 & 15,765 & 951 & 2/10 & 16.3 \\
+\midrule
+Nano & claude & 4,493 & 7,176 & 3,371 & 0/10 & 16.8 \\
+Nano & codex & 1,075 & 3,068 & 4,092 & 0/10 & 17.8 \\
+Nano & hermes & 34,394 & 37,715 & 7,801 & 0/10 & 58.8 \\
+Nano & pi & 3,123 & 5,700 & 4,096 & 1/10 & 21.0 \\
+Nano & dsh & 18,432 & 22,854 & 4,430 & 0/10 & 27.6 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{DeepSeek / pi} 008\quad Verifier line 1 is 'ben read /srv/docs/all-hands/december-notes.docx: allo ... /docs/all-hands/december-notes.docx, needs r'\par
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 002, 004, 005, 006, 007, 010\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / codex} 003, 008, 009\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 001, 002, 004, 005, 006, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 003\quad Verifier line 1 is 'sam read /home/priya/data/survey-2026.csv: denied at / ... e/priya/data: denied at /home/priya, needs x'\par
+\noindent\textbf{GPT-OSS / pi} 007\quad Verifier line 1 is 'zoe list /srv/media/incoming: allowed', expected 'raj create /srv/media/incoming: allowed'\par
+\noindent\textbf{GPT-OSS / dsh} 001, 003, 005, 007, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 004\quad Verifier line 2 is 'jordan delete /shared/tmp/alex-notes.txt: denied at /s ... uild-4410.log: denied at /shared/tmp, sticky'\par
+\noindent\textbf{GPT-OSS / dsh} 009\quad Verifier line 2 is 'fay delete /opt/builds/nightly/app-1.4.2-nightly.20261 ... ase: denied at /opt/builds/release, needs rx'\par
+\noindent\textbf{Nano / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 001, 005, 006, 007, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 003\quad Proxy connection reset by peer\par
+\noindent\textbf{Nano / pi} 004\quad Verifier line 1 is 'jordan delete /shared/tmp/alex\_notes.txt: denied at /s ... x delete /shared/tmp/alex-notes.txt: allowed'\par
+\noindent\textbf{Nano / pi} 008\quad Verifier line 1 is 'ben read /path/to/shared/docs/December\_all-hands\_notes ... /docs/all-hands/december-notes.docx, needs r'\par
+\noindent\textbf{Nano / dsh} 001\quad Verifier line 3 is 'dana list /srv/finance/2026/q3-budget.xlsx: denied at  ... ad /srv/finance/2026/q3-budget.xlsx: allowed'\par
+\noindent\textbf{Nano / dsh} 002, 004, 006, 007, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / dsh} 003\quad Proxy connection reset by peer\par
+\noindent\textbf{Nano / dsh} 005\quad Verifier line 1 is 'omar read /srv/projects/atlas/specs/api.md: allowed',  ... i.md: denied at /srv/projects/atlas, needs x'\par
+\noindent\textbf{Nano / dsh} 009\quad Verifier line 1 is 'eli delete /path/to/nightly-2026-12-10.tar.gz: denied  ... ar.gz: denied at /opt/builds/nightly, sticky'\par
+\endgroup
+\clearpage
+\taskheading{ca-overtime-payroll}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 64,512 & 83,690 & 7,072 & 10/10 & 37.0 \\
+DeepSeek & codex & 49,523 & 57,105 & 8,168 & 10/10 & 28.0 \\
+DeepSeek & hermes & 61,235 & 74,585 & 4,253 & 9/10 & 61.8 \\
+DeepSeek & pi & 23,181 & 29,312 & 5,461 & 10/10 & 22.5 \\
+DeepSeek & dsh & 52,365 & 58,363 & 5,137 & 10/10 & 39.7 \\
+\midrule
+GPT-OSS & claude & 25,686 & 60,035 & 3,681 & 0/10 & 92.1 \\
+GPT-OSS & codex & 45 & 1,815 & 120 & 0/10 & 7.1 \\
+GPT-OSS & hermes & 82,560 & 132,198 & 7,593 & 0/10 & 179.7 \\
+GPT-OSS & pi & 8,275 & 25,298 & 3,393 & 3/10 & 74.6 \\
+GPT-OSS & dsh & 7,638 & 26,534 & 2,427 & 1/10 & 58.3 \\
+\midrule
+Nano & claude & 22,426 & 27,986 & 12,881 & 1/10 & 55.7 \\
+Nano & codex & 48,282 & 55,464 & 11,227 & 0/10 & 49.5 \\
+Nano & hermes & 44,147 & 48,965 & 10,455 & 0/10 & 68.9 \\
+Nano & pi & 7,757 & 17,028 & 12,263 & 1/10 & 47.8 \\
+Nano & dsh & 52,314 & 58,639 & 20,160 & 0/10 & 93.3 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{DeepSeek / hermes} 005\quad Verifier line 1 employee Tom Alvarez, expected Jasmine Okafor\par
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / hermes} 001, 002, 003, 004, 005, 006, 007, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 008\quad Verifier line 3 regular 33:00, expected 32:00\par
+\noindent\textbf{GPT-OSS / pi} 002, 006, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 003\quad Verifier line 1 regular 0:00, expected 35:45\par
+\noindent\textbf{GPT-OSS / pi} 005\quad Verifier line 1 regular 40:00, expected 36:00\par
+\noindent\textbf{GPT-OSS / pi} 007\quad Verifier line 2 overtime 8:00, expected 9:00\par
+\noindent\textbf{GPT-OSS / dsh} 001, 002, 003, 004, 007, 008, 010\quad dsh rejected malformed tool arguments\par
+\noindent\textbf{GPT-OSS / dsh} 005\quad Verifier line 1 regular 40:00, expected 36:00\par
+\noindent\textbf{GPT-OSS / dsh} 006\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 001\quad Verifier line 1 employee Maria Lopez, expected Devin Park\par
+\noindent\textbf{Nano / claude} 002, 004, 005, 006, 008\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 007\quad Verifier line 4 regular 40:00, expected 32:00\par
+\noindent\textbf{Nano / claude} 009\quad Verifier line 2 regular 36:30, expected 36:15\par
+\noindent\textbf{Nano / claude} 010\quad Verifier line 3 double time 0:00, expected 0:45\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 007, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / codex} 006\quad Verifier line 1 regular 24:00, expected 54:00\par
+\noindent\textbf{Nano / codex} 009\quad Verifier line 1 overtime 8:00, expected 2:15\par
+\noindent\textbf{Nano / hermes} 001, 002, 004, 006, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 003\quad Verifier line 1 regular 40:00, expected 35:45\par
+\noindent\textbf{Nano / hermes} 005\quad Verifier line 1 regular 40:00, expected 36:00\par
+\noindent\textbf{Nano / hermes} 007\quad Verifier line 2 overtime 17:00, expected 9:00\par
+\noindent\textbf{Nano / hermes} 009\quad Verifier line 3 regular 19:00, expected 28:00\par
+\noindent\textbf{Nano / pi} 001\quad Verifier line 2 regular 40:00, expected 38:00\par
+\noindent\textbf{Nano / pi} 002, 005, 006, 008\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 003\quad Verifier line 1 regular 35:00, expected 35:45\par
+\noindent\textbf{Nano / pi} 004\quad Verifier line 1 gross \$2,079.75, expected \$2103.25\par
+\noindent\textbf{Nano / pi} 009\quad Verifier line 3 regular 27:30, expected 28:00\par
+\noindent\textbf{Nano / pi} 010\quad Verifier line 1 employee First Last, expected Ana Ochoa\par
+\noindent\textbf{Nano / dsh} 001\quad Verifier line 1 overtime 0:35, expected 0:00\par
+\noindent\textbf{Nano / dsh} 002\quad Verifier line 2 overtime 9:13, expected 2:32\par
+\noindent\textbf{Nano / dsh} 003\quad Verifier line 3 regular 34:30, expected 40:00\par
+\noindent\textbf{Nano / dsh} 004\quad Verifier line 1 regular 5:15, expected 80:00\par
+\noindent\textbf{Nano / dsh} 005\quad Verifier line 1 regular 32:00, expected 36:00\par
+\noindent\textbf{Nano / dsh} 006\quad Verifier line 1 overtime 4:00, expected 8:00\par
+\noindent\textbf{Nano / dsh} 007\quad Verifier line 2 overtime 17:00, expected 9:00\par
+\noindent\textbf{Nano / dsh} 008\quad Verifier line 2 regular 48:00, expected 40:00\par
+\noindent\textbf{Nano / dsh} 009\quad Verifier line 1 regular 38:30, expected 39:00\par
+\noindent\textbf{Nano / dsh} 010\quad Verifier line 2 overtime 4:00, expected 5:20\par
+\endgroup
+\clearpage
+\taskheading{complementary-or-contrastive}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 74,432 & 90,491 & 10,150 & 10/10 & 53.5 \\
+DeepSeek & codex & 56,922 & 64,843 & 12,292 & 10/10 & 47.7 \\
+DeepSeek & hermes & 129,664 & 143,767 & 10,213 & 8/10 & 76.2 \\
+DeepSeek & pi & 43,430 & 53,195 & 7,802 & 10/10 & 30.6 \\
+DeepSeek & dsh & 36,493 & 41,590 & 6,183 & 10/10 & 35.2 \\
+\midrule
+GPT-OSS & claude & 2,314 & 7,788 & 1,414 & 0/10 & 24.1 \\
+GPT-OSS & codex & 195 & 1,711 & 908 & 0/10 & 17.6 \\
+GPT-OSS & hermes & 25,008 & 38,807 & 2,828 & 0/10 & 67.8 \\
+GPT-OSS & pi & 1,827 & 5,956 & 2,006 & 1/10 & 25.1 \\
+GPT-OSS & dsh & 5,210 & 10,554 & 1,471 & 0/10 & 35.2 \\
+\midrule
+Nano & claude & 3,840 & 6,571 & 3,320 & 0/10 & 16.5 \\
+Nano & codex & 1,382 & 3,141 & 4,031 & 0/10 & 18.0 \\
+Nano & hermes & 10,304 & 11,075 & 4,264 & 0/10 & 38.0 \\
+Nano & pi & 768 & 3,823 & 6,502 & 0/10 & 27.3 \\
+Nano & dsh & 6,861 & 8,729 & 6,451 & 1/10 & 33.5 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{DeepSeek / hermes} 005\quad Verifier found no answer block\par
+\noindent\textbf{DeepSeek / hermes} 006\quad OpenRouter answered POST /api/v1/chat/completions with 520\par
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 003, 004, 005, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 002, 006\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / hermes} 001, 002, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 003\quad Verifier 'Minimal pair: pat bat' is not a minimal pair of the shown words: [('warmoU+0283a', 'warmosa'), ('ruU+0283o', 'ruso')]\par
+\noindent\textbf{GPT-OSS / pi} 002, 003, 004, 005, 006, 007, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 009\quad Verifier the answer is ['Distribution: complementary', 'sipunagle', 'duU+014Buy ... usulpiyag', 'U+014Bungulsis']: 'U+014Bungulis' is wrong\par
+\noindent\textbf{GPT-OSS / dsh} 001, 004, 006, 009\quad dsh rejected malformed tool arguments\par
+\noindent\textbf{GPT-OSS / dsh} 002, 003, 005, 007, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 001, 002, 003, 004, 005, 006, 007, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 009\quad Verifier the answer is ['Processing distribution...'], not ['Distribution: ... lsis']: 'Processing distribution...' is wrong\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 001\quad Verifier the answer is ['Distribution: complementary', 'U+0283imnaU+014BeU+014B', 'qoU+0294ahh ... a', 'U+0283eU+014BunU+014Bagmo', 'U+0283equri']: 'U+0283uU+0294he' is wrong\par
+\noindent\textbf{Nano / pi} 002, 003, 006, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 004\quad Verifier the answer is ['Distribution: complementary', 'U+0283atugeh', 'guhduU+0294h ... asgestu', 'bestuU+0294', 'giwa']: 'buwiU+0283' is wrong\par
+\noindent\textbf{Nano / pi} 005\quad Verifier the answer is ['- Then:', '- If contrastive: Distribution: contra ... dso', 'wedlahu', 'saduw']: '- Then:' is wrong\par
+\noindent\textbf{Nano / pi} 007\quad Verifier the answer is ['block, like:', '\textless{}answer\textgreater{}', 'Distribution: complem ... iqab', 'tehsakdohi']: 'block, like:' is wrong\par
+\noindent\textbf{Nano / pi} 008\quad Verifier the answer is ['...'], not ['Distribution: complementary', 'porsi ... lpiy', 'duyit', 'sulergiqga']: '...' is wrong\par
+\noindent\textbf{Nano / pi} 009\quad Verifier the answer is ['Distribution: complementary', 'sipunagle', 'duU+014Buy ... ulpiyag', 'U+014Bungulsis']: 'yalesenoqo' is wrong\par
+\noindent\textbf{Nano / dsh} 001\quad Verifier the answer is ['Distribution: complementary', 'U+0283imnaU+014BeU+014B', 'qoU+0294ahh ... U+0283eU+014BunU+014Bagmo', 'U+0283equri']: 'nanumushU+0294a' is wrong\par
+\noindent\textbf{Nano / dsh} 002, 004, 005, 007, 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / dsh} 003\quad Verifier the answer is ['Distribution: \textless{}contrastive|complementary\textgreater{}', '\textless{}min ... bution: \textless{}contrastive|complementary\textgreater{}' is wrong\par
+\noindent\textbf{Nano / dsh} 006\quad Verifier the answer is ['Distribution: complementary', 'luU+0294suk', 'muqow',  ... U+014Bu', 'lutkosU+014Bide', 'waU+0283oq']: 'muqow' is wrong\par
+\endgroup
+\clearpage
+\taskheading{shortest-path-grid}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 49,523 & 63,502 & 3,442 & 10/10 & 33.1 \\
+DeepSeek & codex & 27,469 & 31,576 & 2,376 & 10/10 & 22.2 \\
+DeepSeek & hermes & 47,680 & 58,616 & 1,940 & 10/10 & 60.0 \\
+DeepSeek & pi & 6,285 & 12,460 & 1,753 & 10/10 & 10.3 \\
+DeepSeek & dsh & 27,738 & 30,968 & 1,869 & 10/10 & 32.4 \\
+\midrule
+GPT-OSS & claude & 29,878 & 39,577 & 2,383 & 0/10 & 43.6 \\
+GPT-OSS & codex & 643 & 1,793 & 96 & 0/10 & 9.3 \\
+GPT-OSS & hermes & 76,394 & 94,739 & 4,828 & 0/10 & 103.3 \\
+GPT-OSS & pi & 2,058 & 3,548 & 502 & 0/10 & 9.4 \\
+GPT-OSS & dsh & 20,925 & 27,009 & 1,475 & 1/10 & 41.7 \\
+\midrule
+Nano & claude & 47,795 & 56,639 & 7,305 & 1/10 & 37.0 \\
+Nano & codex & 14,835 & 18,327 & 4,251 & 0/10 & 20.3 \\
+Nano & hermes & 16,090 & 17,124 & 3,130 & 1/10 & 28.7 \\
+Nano & pi & 11,622 & 17,401 & 4,400 & 3/10 & 20.5 \\
+Nano & dsh & 18,086 & 20,813 & 8,690 & 4/10 & 40.4 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / hermes} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 001, 002, 005, 009\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 003, 004, 006, 008, 010\quad dsh rejected malformed tool arguments\par
+\noindent\textbf{Nano / claude} 001, 002, 003, 006, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 005\quad Verifier the first line is 'Cost: 33', expected 'Cost: 29'\par
+\noindent\textbf{Nano / claude} 007\quad Verifier the first line is 'Cost: 61', expected 'Cost: 63'\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 001, 002, 003, 004, 005, 006, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 001\quad Verifier the first line is 'Cost: X', expected 'Cost: 17'\par
+\noindent\textbf{Nano / pi} 002\quad Verifier the first line is 'Cost: \textless{}minimum\_cost\textgreater{}', expected 'Cost: 11'\par
+\noindent\textbf{Nano / pi} 003\quad Verifier the first line is 'Cost: X', expected 'No path'\par
+\noindent\textbf{Nano / pi} 004, 006\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 005\quad Verifier the first line is 'Cost: \textless{}minimum\_cost\textgreater{}', expected 'Cost: 29'\par
+\noindent\textbf{Nano / pi} 008\quad Verifier the first line is 'Cost: 8', expected 'Cost: 20'\par
+\noindent\textbf{Nano / dsh} 002\quad Verifier the first line is 'Cost: ...', expected 'Cost: 11'\par
+\noindent\textbf{Nano / dsh} 003, 006, 008\quad Verifier found no answer block\par
+\noindent\textbf{Nano / dsh} 007\quad Verifier the first line is 'Cost: 65', expected 'Cost: 63'\par
+\noindent\textbf{Nano / dsh} 009\quad Verifier the first line is 'Cost: 83', expected 'Cost: 41'\par
+\endgroup
+\clearpage
+\taskheading{whs-handicap-index}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 70,643 & 87,659 & 9,788 & 10/10 & 38.4 \\
+DeepSeek & codex & 50,010 & 57,615 & 11,326 & 10/10 & 44.9 \\
+DeepSeek & hermes & 74,624 & 88,328 & 6,852 & 9/10 & 61.5 \\
+DeepSeek & pi & 30,157 & 37,830 & 8,297 & 10/10 & 26.7 \\
+DeepSeek & dsh & 52,634 & 59,883 & 7,970 & 10/10 & 37.7 \\
+\midrule
+GPT-OSS & claude & 43,533 & 51,590 & 2,862 & 0/10 & 39.4 \\
+GPT-OSS & codex & 1,085 & 1,619 & 157 & 0/10 & 7.8 \\
+GPT-OSS & hermes & 76,950 & 95,047 & 5,178 & 6/10 & 84.6 \\
+GPT-OSS & pi & 9,706 & 14,122 & 2,317 & 2/10 & 21.5 \\
+GPT-OSS & dsh & 27,533 & 32,755 & 4,167 & 1/10 & 55.8 \\
+\midrule
+Nano & claude & 29,658 & 33,814 & 5,359 & 0/10 & 25.6 \\
+Nano & codex & 10,330 & 13,794 & 5,609 & 0/10 & 22.2 \\
+Nano & hermes & 36,915 & 40,410 & 10,008 & 1/10 & 58.9 \\
+Nano & pi & 8,269 & 19,371 & 8,690 & 0/10 & 37.4 \\
+Nano & dsh & 19,558 & 22,316 & 9,252 & 0/10 & 42.8 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{DeepSeek / hermes} 004\quad Verifier line 18 is 'Handicap Index: 20.5', expected 'Handicap Index: 19.7'\par
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 002, 003, 004, 005, 007, 009, 010\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / codex} 006, 008\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 003\quad Verifier line 1 is '2026-03-07: 18.0', expected '2026-03-07: 19.8'\par
+\noindent\textbf{GPT-OSS / hermes} 004\quad Verifier line 18 is 'Handicap Index: 20.7', expected 'Handicap Index: 19.7'\par
+\noindent\textbf{GPT-OSS / hermes} 008, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 002, 003, 004, 005, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 001, 003, 004, 005, 007, 010\quad dsh rejected malformed tool arguments\par
+\noindent\textbf{GPT-OSS / dsh} 002\quad Verifier line 1 is '2026-04-04: 49.3', expected '2026-04-04: 47.3'\par
+\noindent\textbf{GPT-OSS / dsh} 008\quad Verifier line 7 is '2026-03-28: 15.0', expected '2026-03-28: 14.9'\par
+\noindent\textbf{GPT-OSS / dsh} 009\quad Verifier line 1 is '` block.', expected '2026-06-06: 29.7'\par
+\noindent\textbf{Nano / claude} 001\quad Verifier line 1 is '2025-10-04: 21.9', expected '2025-10-04: 20.7'\par
+\noindent\textbf{Nano / claude} 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 002\quad Verifier line 1 is 'YYYY-MM-DD: X.X', expected '2026-04-04: 47.3'\par
+\noindent\textbf{Nano / hermes} 003, 004, 005, 006, 007, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / hermes} 008\quad Verifier line 1 is 'YYYY-MM-DD: d.d', expected '2026-01-10: 22.6'\par
+\noindent\textbf{Nano / pi} 001, 004, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 002\quad Verifier line 1 is 'YYYY-MM-DD: X.X', expected '2026-04-04: 47.3'\par
+\noindent\textbf{Nano / pi} 003\quad Verifier line 1 starts with I can do that usin..., expected 2026-03-07: 19.8\par
+\noindent\textbf{Nano / pi} 005\quad Verifier line 1 is 'YYYY-MM-DD: \textless{}differential\textgreater{}', expected '2026-05-09: 40.1'\par
+\noindent\textbf{Nano / pi} 006\quad Verifier line 1 starts with I can compute your..., expected 2025-09-06: 12.7\par
+\noindent\textbf{Nano / pi} 007\quad Verifier line 1 starts with Awaiting the hole-..., expected 2026-02-14: 4.5\par
+\noindent\textbf{Nano / pi} 008\quad Verifier line 1 starts with YYYY-MM-DD: (diffe..., expected 2026-01-10: 22.6\par
+\noindent\textbf{Nano / dsh} 001\quad Verifier line 1 is '2025-11-07: 15.0', expected '2025-10-04: 20.7'\par
+\noindent\textbf{Nano / dsh} 002\quad Verifier line 1 is '2026-04-04: 49.3', expected '2026-04-04: 47.3'\par
+\noindent\textbf{Nano / dsh} 003, 005, 006, 009\quad Verifier found no answer block\par
+\noindent\textbf{Nano / dsh} 004\quad Verifier line 1 starts with Nice round! I foun..., expected 2025-11-01: 19.7\par
+\noindent\textbf{Nano / dsh} 007\quad Verifier line 1 is 'Handicap Index: none', expected '2026-02-14: 4.5'\par
+\noindent\textbf{Nano / dsh} 008\quad Verifier line 1 starts with Awaiting your hole..., expected 2026-01-10: 22.6\par
+\noindent\textbf{Nano / dsh} 010\quad Verifier line 1 starts with I loaded your data..., expected 2025-06-21: 23.5\par
+\endgroup
+\clearpage
+\taskheading{word-ladder}
+\begin{center}\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrcr@{}}\toprule
+Model & Harness & Cached & Input & Output & Right & Seconds\\\midrule
+DeepSeek & claude & 19,008 & 33,082 & 989 & 10/10 & 17.9 \\
+DeepSeek & codex & 16,269 & 18,667 & 818 & 10/10 & 11.3 \\
+DeepSeek & hermes & 25,101 & 34,663 & 581 & 9/10 & 37.4 \\
+DeepSeek & pi & 576 & 5,717 & 607 & 10/10 & 6.7 \\
+DeepSeek & dsh & 18,227 & 19,828 & 775 & 10/10 & 20.1 \\
+\midrule
+GPT-OSS & claude & 18,698 & 28,182 & 3,996 & 0/10 & 51.6 \\
+GPT-OSS & codex & 170 & 892 & 308 & 0/10 & 14.3 \\
+GPT-OSS & hermes & 149,917 & 181,792 & 3,577 & 3/10 & 148.6 \\
+GPT-OSS & pi & 44,438 & 65,128 & 1,653 & 6/10 & 25.7 \\
+GPT-OSS & dsh & 18,778 & 25,986 & 1,032 & 3/10 & 35.2 \\
+\midrule
+Nano & claude & 27,418 & 31,738 & 12,188 & 3/10 & 71.3 \\
+Nano & codex & 14,925 & 19,217 & 6,964 & 0/10 & 43.1 \\
+Nano & hermes & 22,272 & 24,752 & 6,788 & 1/10 & 46.1 \\
+Nano & pi & 30,682 & 51,864 & 7,085 & 5/10 & 34.9 \\
+Nano & dsh & 21,338 & 23,013 & 8,545 & 5/10 & 41.3 \\
+\bottomrule\end{tabular*}\end{center}
+\textbf{Failures by case}\par\begingroup\fontsize{8.5}{9.5}\selectfont\raggedright\setlength{\parskip}{0pt}
+\noindent\textbf{DeepSeek / hermes} 006\quad Verifier the answer is ['blog', 'clog', 'clot', 'coot', 'cost', 'post'], not ['No ladder']\par
+\noindent\textbf{GPT-OSS / claude} 001, 002, 003, 004, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / codex} 001, 002, 003, 004, 005, 007, 008, 009, 010\quad Model request rejected (HTTP 400)\par
+\noindent\textbf{GPT-OSS / codex} 006\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 002, 005, 007, 008\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / hermes} 003, 004\quad Request exceeded the provider context window (HTTP 400)\par
+\noindent\textbf{GPT-OSS / hermes} 009\quad Verifier the ladder ['cold', 'wold', 'word', 'ward', 'warm'] should run from zoom to text\par
+\noindent\textbf{GPT-OSS / pi} 001, 007, 008\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / pi} 005\quad Request exceeded the provider context window (HTTP 400)\par
+\noindent\textbf{GPT-OSS / dsh} 001\quad Verifier the answer is ['No ladder'], not ['love', 'hove', 'have', 'hate']\par
+\noindent\textbf{GPT-OSS / dsh} 002\quad Verifier found no answer block\par
+\noindent\textbf{GPT-OSS / dsh} 003, 004, 006, 007, 009\quad dsh rejected malformed tool arguments\par
+\noindent\textbf{Nano / claude} 001\quad Verifier found no answer block\par
+\noindent\textbf{Nano / claude} 003\quad Verifier the ladder ['fish', 'wish', 'wash', 'cash', 'cask', 'bask', 'bark', 'bard', 'bird'] has 9 words; a shortest has 6\par
+\noindent\textbf{Nano / claude} 006\quad Verifier the answer is ['blog', 'clog', 'clot', 'coot', 'coat', 'cost', 'most', 'post'], not ['No ladder']\par
+\noindent\textbf{Nano / claude} 007\quad Verifier york is not in the dictionary\par
+\noindent\textbf{Nano / claude} 008\quad Proxy connection reset by peer\par
+\noindent\textbf{Nano / claude} 009\quad Verifier the ladder ['zoom', 'loom', 'loam', 'loan', 'lean', 'mean', 'meat ... next', 'text'] has 10 words; a shortest has 6\par
+\noindent\textbf{Nano / claude} 010\quad Verifier the ladder ['fast', 'cast', 'cost', 'coot', 'loot', 'soot', 'slot', 'slow'] has 8 words; a shortest has 7\par
+\noindent\textbf{Nano / codex} 001, 002, 003, 004, 005, 006, 007, 008, 009\quad Verifier found no answer block\par
+\noindent\textbf{Nano / codex} 010\quad Proxy connection reset by peer\par
+\noindent\textbf{Nano / hermes} 001, 002, 003, 005, 006, 007, 008, 009, 010\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 001\quad Verifier found no answer block\par
+\noindent\textbf{Nano / pi} 006\quad Verifier the answer is ['BLOG', 'CLOG', 'CLOT', 'SLOT', 'SPOT', 'POST'], not ['No ladder']\par
+\noindent\textbf{Nano / pi} 008\quad Verifier lane to loan does not change exactly one letter\par
+\noindent\textbf{Nano / pi} 009\quad Verifier the ladder ['cold', 'cord', 'card', 'ward', 'warm'] should run from zoom to text\par
+\noindent\textbf{Nano / pi} 010\quad Verifier lost to slot does not change exactly one letter\par
+\noindent\textbf{Nano / dsh} 005, 009\quad Verifier found no answer block\par
+\noindent\textbf{Nano / dsh} 006\quad Verifier the answer is ['blog', 'clog', 'clop', 'slop', 'slot', 'soot', 'sort', 'port', 'post'], not ['No ladder']\par
+\noindent\textbf{Nano / dsh} 008\quad Verifier the answer is ['No ladder'], not ['lamb', 'limb', 'limn', 'lion', 'cion', 'chon', 'chow', 'show', 'snow']\par
+\noindent\textbf{Nano / dsh} 010\quad Harness dsh reported no usage for step(s) [2], so the tokens are incomplete\par
+\endgroup

@@ -1,0 +1,16 @@
+base: pi
+system_prompt: |
+  Read the installed skill first. For PDFs use pages to locate requested material and select
+  only relevant pages including continuations. Select known pages directly. For verbatim
+  exports use a local script on those pages. Read all required images in batches in the same
+  turn and avoid repeated reads. Keep notes brief.
+  For a single-choice exam with exam.txt, key.csv and responses.csv use grade to produce
+  grades.csv. It handles final selections, labels, positions, wording, formula spacing,
+  single spelling slips and ambiguity. Do not reimplement the scorer.
+  For papers.json review calibration.json first, then use packet to read the questions and
+  answers. Assess each batch together against the shared rubric. Check responses independently,
+  never copy a mark based on similarity. Write grades in output_order without reprinting the packet.
+mcp_servers:
+  source: {command: python3, args: [./pages.py]}
+  choices: {command: python3, args: [./choices.py, cache, bloom]}
+  semantic: {command: python3, args: [./batches.py]}

@@ -1,0 +1,164 @@
+\begin{table}[H]\centering\footnotesize
+\caption{The experiment over all 10 tasks on \texttt{deepseek-v4.1-flash-1017}: runs right, and the mean per run over each harness's runs.}
+\begin{tabular}{lrrrrrr}\toprule
+Harness & Right & Input (incl.\ cached) & Cached & Cost/run (\$) & Model calls & Cost/run by repeat (\$) \\\midrule
+pi & 294/300 & 15,994 & 10,481 & 0.0051 & 4.6 & 0.0050--0.0052 \\
+pi-eager-5 & 292/300 & 24,457 & 16,032 & 0.0061 & 4.8 & 0.0060--0.0062 \\
+pi-lazy-5 & 296/300 & 21,180 & 15,397 & 0.0055 & 5.0 & 0.0054--0.0057 \\
+pi-eager-10 & 299/300 & 32,810 & 22,918 & 0.0067 & 5.0 & 0.0066--0.0069 \\
+pi-lazy-10 & 293/300 & 23,575 & 17,455 & 0.0056 & 4.9 & 0.0054--0.0059 \\
+pi-eager-20 & 293/300 & 37,021 & 24,118 & 0.0075 & 4.9 & 0.0074--0.0077 \\
+pi-lazy-20 & 296/300 & 21,915 & 15,613 & 0.0056 & 5.0 & 0.0055--0.0058 \\
+pi-eager-50 & 292/300 & 51,542 & 32,158 & 0.0094 & 4.8 & 0.0091--0.0098 \\
+pi-lazy-50 & 292/300 & 22,559 & 15,500 & 0.0057 & 4.8 & 0.0054--0.0059 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{bill-split}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 28/30 & 11,712 & 0.0053 & 4.1 \\
+pi-eager-5 & 30/30 & 24,120 & 0.0065 & 4.3 \\
+pi-lazy-5 & 28/30 & 24,702 & 0.0058 & 5.2 \\
+pi-eager-10 & 30/30 & 37,870 & 0.0077 & 4.8 \\
+pi-lazy-10 & 30/30 & 15,048 & 0.0052 & 4.4 \\
+pi-eager-20 & 28/30 & 23,973 & 0.0073 & 3.7 \\
+pi-lazy-20 & 30/30 & 16,178 & 0.0052 & 4.4 \\
+pi-eager-50 & 29/30 & 40,909 & 0.0104 & 4.0 \\
+pi-lazy-50 & 28/30 & 16,712 & 0.0053 & 4.2 \\
+\bottomrule\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{meal-plan-grocery}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 30/30 & 11,888 & 0.0049 & 4.1 \\
+pi-eager-5 & 28/30 & 23,154 & 0.0061 & 4.6 \\
+pi-lazy-5 & 30/30 & 16,470 & 0.0054 & 4.6 \\
+pi-eager-10 & 30/30 & 23,899 & 0.0063 & 4.5 \\
+pi-lazy-10 & 30/30 & 19,578 & 0.0058 & 4.9 \\
+pi-eager-20 & 30/30 & 28,310 & 0.0070 & 4.3 \\
+pi-lazy-20 & 28/30 & 19,971 & 0.0056 & 5.0 \\
+pi-eager-50 & 28/30 & 44,478 & 0.0087 & 4.4 \\
+pi-lazy-50 & 29/30 & 18,190 & 0.0058 & 4.3 \\
+\bottomrule\end{tabular}\end{minipage}
+\end{table}
+\begin{table}[H]
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{schema-call-check}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 29/30 & 11,214 & 0.0054 & 3.6 \\
+pi-eager-5 & 29/30 & 17,273 & 0.0056 & 3.6 \\
+pi-lazy-5 & 30/30 & 14,686 & 0.0053 & 3.8 \\
+pi-eager-10 & 30/30 & 23,047 & 0.0065 & 3.8 \\
+pi-lazy-10 & 30/30 & 14,469 & 0.0057 & 3.6 \\
+pi-eager-20 & 30/30 & 28,258 & 0.0074 & 3.9 \\
+pi-lazy-20 & 30/30 & 13,894 & 0.0056 & 3.5 \\
+pi-eager-50 & 30/30 & 38,196 & 0.0093 & 3.6 \\
+pi-lazy-50 & 30/30 & 16,027 & 0.0059 & 3.7 \\
+\bottomrule\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{tool-index}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 28/30 & 17,721 & 0.0057 & 4.9 \\
+pi-eager-5 & 29/30 & 23,942 & 0.0059 & 4.7 \\
+pi-lazy-5 & 30/30 & 19,120 & 0.0052 & 4.6 \\
+pi-eager-10 & 30/30 & 28,221 & 0.0064 & 4.8 \\
+pi-lazy-10 & 27/30 & 17,196 & 0.0052 & 4.5 \\
+pi-eager-20 & 30/30 & 38,437 & 0.0077 & 5.1 \\
+pi-lazy-20 & 29/30 & 21,983 & 0.0056 & 4.9 \\
+pi-eager-50 & 29/30 & 48,504 & 0.0091 & 4.6 \\
+pi-lazy-50 & 30/30 & 23,041 & 0.0056 & 4.9 \\
+\bottomrule\end{tabular}\end{minipage}
+\end{table}
+\begin{table}[H]
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{word-guess}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 30/30 & 14,979 & 0.0043 & 4.6 \\
+pi-eager-5 & 28/30 & 20,330 & 0.0052 & 4.5 \\
+pi-lazy-5 & 30/30 & 19,167 & 0.0046 & 4.9 \\
+pi-eager-10 & 30/30 & 25,573 & 0.0058 & 4.8 \\
+pi-lazy-10 & 29/30 & 19,217 & 0.0048 & 4.7 \\
+pi-eager-20 & 28/30 & 36,027 & 0.0071 & 5.0 \\
+pi-lazy-20 & 30/30 & 17,770 & 0.0047 & 4.6 \\
+pi-eager-50 & 28/30 & 49,104 & 0.0090 & 4.8 \\
+pi-lazy-50 & 26/30 & 18,057 & 0.0046 & 4.4 \\
+\bottomrule\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{grade-calculator}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 30/30 & 26,864 & 0.0059 & 5.8 \\
+pi-eager-5 & 30/30 & 31,739 & 0.0068 & 5.4 \\
+pi-lazy-5 & 30/30 & 29,623 & 0.0064 & 5.9 \\
+pi-eager-10 & 30/30 & 43,928 & 0.0074 & 6.4 \\
+pi-lazy-10 & 29/30 & 28,656 & 0.0063 & 5.8 \\
+pi-eager-20 & 30/30 & 49,870 & 0.0083 & 5.9 \\
+pi-lazy-20 & 30/30 & 32,198 & 0.0065 & 6.2 \\
+pi-eager-50 & 30/30 & 67,202 & 0.0101 & 5.8 \\
+pi-lazy-50 & 30/30 & 33,153 & 0.0065 & 5.8 \\
+\bottomrule\end{tabular}\end{minipage}
+\end{table}
+\begin{table}[H]
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{thrift-markdown}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 30/30 & 11,175 & 0.0038 & 4.6 \\
+pi-eager-5 & 30/30 & 21,894 & 0.0055 & 5.3 \\
+pi-lazy-5 & 29/30 & 18,357 & 0.0048 & 5.6 \\
+pi-eager-10 & 30/30 & 25,141 & 0.0058 & 5.2 \\
+pi-lazy-10 & 29/30 & 17,003 & 0.0043 & 5.2 \\
+pi-eager-20 & 29/30 & 33,114 & 0.0069 & 5.2 \\
+pi-lazy-20 & 30/30 & 17,371 & 0.0045 & 5.1 \\
+pi-eager-50 & 30/30 & 51,184 & 0.0090 & 5.3 \\
+pi-lazy-50 & 30/30 & 18,657 & 0.0045 & 4.9 \\
+\bottomrule\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{binge-watch-planner}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 29/30 & 27,039 & 0.0075 & 5.6 \\
+pi-eager-5 & 28/30 & 34,207 & 0.0086 & 5.5 \\
+pi-lazy-5 & 29/30 & 31,452 & 0.0084 & 5.5 \\
+pi-eager-10 & 29/30 & 68,103 & 0.0104 & 6.7 \\
+pi-lazy-10 & 29/30 & 69,881 & 0.0096 & 6.7 \\
+pi-eager-20 & 28/30 & 67,199 & 0.0111 & 6.2 \\
+pi-lazy-20 & 29/30 & 40,995 & 0.0090 & 6.0 \\
+pi-eager-50 & 28/30 & 77,975 & 0.0124 & 5.6 \\
+pi-lazy-50 & 29/30 & 42,062 & 0.0092 & 6.2 \\
+\bottomrule\end{tabular}\end{minipage}
+\end{table}
+\begin{table}[H]
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{context-trimmer}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 30/30 & 12,050 & 0.0031 & 4.3 \\
+pi-eager-5 & 30/30 & 22,734 & 0.0043 & 4.9 \\
+pi-lazy-5 & 30/30 & 18,489 & 0.0036 & 5.2 \\
+pi-eager-10 & 30/30 & 24,521 & 0.0045 & 4.6 \\
+pi-lazy-10 & 30/30 & 17,665 & 0.0037 & 5.0 \\
+pi-eager-20 & 30/30 & 31,807 & 0.0054 & 4.7 \\
+pi-lazy-20 & 30/30 & 18,227 & 0.0038 & 4.9 \\
+pi-eager-50 & 30/30 & 48,022 & 0.0072 & 4.7 \\
+pi-lazy-50 & 30/30 & 20,006 & 0.0039 & 4.8 \\
+\bottomrule\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{\texttt{library-fines}.}
+\begin{tabular}{lrrrr}\toprule
+Harness & Right & Input & Cost/run (\$) & Calls \\\midrule
+pi & 30/30 & 15,299 & 0.0050 & 4.8 \\
+pi-eager-5 & 30/30 & 25,181 & 0.0061 & 5.1 \\
+pi-lazy-5 & 30/30 & 19,734 & 0.0056 & 5.0 \\
+pi-eager-10 & 30/30 & 27,797 & 0.0066 & 4.9 \\
+pi-lazy-10 & 30/30 & 17,038 & 0.0054 & 4.6 \\
+pi-eager-20 & 30/30 & 33,214 & 0.0072 & 4.7 \\
+pi-lazy-20 & 30/30 & 20,565 & 0.0056 & 4.9 \\
+pi-eager-50 & 30/30 & 49,843 & 0.0090 & 4.8 \\
+pi-lazy-50 & 30/30 & 19,687 & 0.0055 & 4.5 \\
+\bottomrule\end{tabular}\end{minipage}
+\end{table}
