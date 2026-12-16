@@ -55,3 +55,9 @@ Feedback from human on verifiers:
 - What changed: New task replacing the author's dropped etf-finder and houston-concerts: env/, skill/plan-debt-payoff/SKILL.md, use-cases/001-010.json each attaching the person's own debt CSV (headings vary; a totals row and paid-off debts are left out), verifiers/debts.py simulating the skill's month loop, avalanche by default or snowball when asked, and verifier_001-010.py naming each CSV's column headings and the monthly amount from the prompt. Author's pilot: codex 10/10
 - Review points it touches: New task with no staff review yet; every field above is empty
 - Your update:
+
+### PR #93 (vedant-80, vjb5): vjb5: dsh-pyrun harness (run_python tool), gpt-oss-120b model, and final report
+- Merged: yes (it adds harnesses/dsh-pyrun, a dsh variant with an MCP run_python tool, the model openai/gpt-oss-120b on DeepInfra in benchmark/run.py and benchmark/config.yaml, and reports/vjb5/). Checks on the merged result: uv run ruff check . passes; this task passes check with the case list widened to 001-010, and plain check fails only on the expected 001-005 line
+- What changed: no task change beyond PR #92: it carries #92's task commits, identical to what #92 merged
+- Review points it touches: none beyond PR #92's
+- Your update:
