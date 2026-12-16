@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding from Jan, our manager: \"White tags are half off all week to shift the winter stock, please reprice the seasonal rail first thing.\" The seasonal rail's export is attached. What should each item be today, and what has to come off?",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "tagged_items.csv": "use-cases/files/010/tagged_items.csv"
+  }
+}

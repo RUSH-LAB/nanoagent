@@ -1,0 +1,8 @@
+{
+  "prompt": "Could you calculate final grades for my SPAN 201 class and save them as grades.csv? Everything's in the syllabus and gradebook here. Heads up that one student missed the oral exam entirely and hasn't made it up yet, and a few people skipped some homework.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "gradebook.csv": "use-cases/files/008/gradebook.csv",
+    "syllabus.txt": "use-cases/files/008/syllabus.txt"
+  }
+}

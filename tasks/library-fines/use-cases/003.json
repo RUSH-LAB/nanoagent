@@ -1,0 +1,8 @@
+{
+  "prompt": "Riverbend sent me a notice about overdue fines from around Thanksgiving. I know the Oppenheimer DVD sat in my car way too long, that one's on me. The library was closed for a few days over the holiday though, so I want to make sure the rest of it is right. History and fines page attached, what's the correct amount?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/003/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/003/fines-policy.txt"
+  }
+}

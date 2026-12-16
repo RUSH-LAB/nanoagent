@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding this from my sister: \"Pinecrest says my account is blocked because of fines and a lost book. My son definitely lost one of his Dog Man books, I'll own that. The library's closed Sundays and Mondays though so I think they're overcharging me for the movie.\" Her borrowing history and the library's fines page are in here. What does she owe?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/007/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/007/fines-policy.txt"
+  }
+}

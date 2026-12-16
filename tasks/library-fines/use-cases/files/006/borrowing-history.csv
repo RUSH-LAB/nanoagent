@@ -1,0 +1,9 @@
+Date,Activity,Barcode,Title,Format,Amount
+06/01/2026,Checked out,37712004418809,The Very Hungry Caterpillar,Children's book,
+06/01/2026,Checked out,37712005521177,Bluey: The Movie,Children's DVD,
+06/01/2026,Checked out,37712003312460,Where the Crawdads Sing,Book,
+06/08/2026,Checked out,37712006610025,Inside Out 2,DVD,
+06/18/2026,Returned,37712006610025,Inside Out 2,DVD,
+06/25/2026,Returned,37712003312460,Where the Crawdads Sing,Book,
+07/10/2026,Returned,37712005521177,Bluey: The Movie,Children's DVD,
+08/03/2026,Returned,37712004418809,The Very Hungry Caterpillar,Children's book,
