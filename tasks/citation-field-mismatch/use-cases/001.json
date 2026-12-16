@@ -1,0 +1,10 @@
+{
+  "prompt": "Before I submit, can you check the reference list in this folder against PubMed?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "references.txt": "use-cases/files/001/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

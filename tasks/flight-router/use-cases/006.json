@@ -1,0 +1,8 @@
+{
+  "prompt": "My parents want to celebrate their anniversary in Zermatt next year and they'd be flying from Boston. I downloaded the OpenFlights airports and routes files, they're in this folder. Going only by those, what's the smallest number of flights that gets them there, and which way?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}

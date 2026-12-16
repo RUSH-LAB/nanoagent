@@ -1,0 +1,8 @@
+Task,Owner,Status,Depends on
+Set up the backend,Wei,In progress,
+Build the sign-up API,Wei,Not started,Set up the backend
+Build the onboarding screens,Priyanka,Not started,Final onboarding designs; Build the sign-up API
+Add analytics,Priyanka,Not started,Build the onboarding screens
+Internal beta,Wei,Not started,Add analytics; Design the app icon
+Fix beta bugs,Priyanka,Not started,Internal beta
+Submit to the app stores,Wei,Not started,Fix beta bugs; Make the store screenshots

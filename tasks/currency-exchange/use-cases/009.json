@@ -1,0 +1,8 @@
+{
+  "prompt": "Estonia switched to the euro on New Year's Day 2011 and my dad changed his 25,000 kroons at the bank that very day. What were they worth in euros at the ECB reference rate?",
+  "verifier": "verifiers/verifier_009.py",
+  "hosts": [
+    "www.ecb.europa.eu",
+    "data-api.ecb.europa.eu"
+  ]
+}

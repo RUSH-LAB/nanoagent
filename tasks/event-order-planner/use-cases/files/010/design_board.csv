@@ -1,0 +1,8 @@
+Task,Owner,Status,Depends on
+Run the user interviews,Amara,Not started,
+Write the design brief,Amara,Not started,Run the user interviews
+Sketch the onboarding flow,Jonas,Not started,Write the design brief
+Final onboarding designs,Jonas,Not started,Sketch the onboarding flow; Pick the brand colours
+Pick the brand colours,Amara,Not started,Write the design brief
+Design the app icon,Jonas,Not started,Pick the brand colours
+Make the store screenshots,Jonas,Not started,Build the onboarding screens; Design the app icon

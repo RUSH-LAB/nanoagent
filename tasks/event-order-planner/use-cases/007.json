@@ -1,0 +1,7 @@
+{
+  "prompt": "fun run board export attached. what order do we do these in",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "fun_run_tasks.csv": "use-cases/files/007/fun_run_tasks.csv"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "We're staying up in Whistler and wondered if we could just fly to Seattle instead of driving down. Going only by the OpenFlights airport and route files in this folder, how many flights would it take and which way?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}

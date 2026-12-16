@@ -1,0 +1,2 @@
+1. Polack FP, Thomas SJ, Kitchin N, et al. Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine. The New England Journal of Medicine. 2020;383(27):2603-15. doi:10.1056/NEJMoa2034577
+2. Watson JD, Crick FH. Molecular structure of nucleic acids; a structure for deoxyribose nucleic acid. Nature. 1952;171(4356):737-8. doi:10.1038/171737a0

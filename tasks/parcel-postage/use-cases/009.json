@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding this from Dana in our warehouse: \"Four boxes of trade show stuff need to go to the convention center in Vegas, 89109, Ground Advantage retail. They're numbered 1 to 4 on the side. Box 1 is 40 by 20 by 14 and weighs 38 lb, box 2 is 40 by 20 by 14 and a quarter, also 38 lb, box 3 is 46 by 21 by 21 at 52 lb, and box 4 is 46 by 21 by 21 and a quarter, 52 lb.\" We ship from Boston, 02210. The retail price table and our zone chart are attached. How much is each box?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "prices.csv": "use-cases/files/009/prices.csv",
+    "zone_chart.csv": "use-cases/files/009/zone_chart.csv"
+  }
+}

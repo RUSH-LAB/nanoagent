@@ -1,0 +1,7 @@
+{
+  "prompt": "We're moving from Toronto to Lisbon next summer and my partner keeps our to-do list in her notes app, it's attached. Each item says what has to happen before it. Can you turn it into one order we can just follow top to bottom?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "moving_to_lisbon.md": "use-cases/files/009/moving_to_lisbon.md"
+  }
+}

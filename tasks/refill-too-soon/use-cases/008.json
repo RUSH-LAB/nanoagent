@@ -1,0 +1,7 @@
+{
+  "prompt": "Frank takes a malaria medicine and a combination pain tablet. Can you check his fills?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "dispensing.csv": "use-cases/files/008/dispensing.csv"
+  }
+}

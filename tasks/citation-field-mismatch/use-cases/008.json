@@ -1,0 +1,10 @@
+{
+  "prompt": "Our methods section cites the protein assay and the RNAi paper. I may have dropped an initial. The list is in the folder. Check it against PubMed.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "references.txt": "use-cases/files/008/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

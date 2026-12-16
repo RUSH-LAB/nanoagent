@@ -1,0 +1,7 @@
+{
+  "prompt": "How many authors does PubMed list on the WormBook chapter Genetic and Environmental Regulation of Dauer Larva Development?",
+  "verifier": "verifiers/verifier_009.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

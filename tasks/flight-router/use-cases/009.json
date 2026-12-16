@@ -1,0 +1,8 @@
+{
+  "prompt": "Dream trip planning, no budget limits in my head: I want to go from Bora Bora all the way to Svolvaer in the Lofoten Islands. Using only the OpenFlights airports and routes files I've attached, what's the minimum number of flights and what route would that be?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}

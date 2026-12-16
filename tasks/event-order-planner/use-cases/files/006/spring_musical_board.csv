@@ -1,0 +1,21 @@
+ID,Task,Assignee,Due,Status,Depends on,Notes
+MUS-14,Design the poster,Art club,Nov 7,To do,Set the performance dates; Post the cast list,
+MUS-8,Order the scripts,Ms. Brennan,Oct 3,To do,Get the performance licence,One per cast member plus 6 spares
+MUS-11,Measure the cast for costumes,Ms. Brennan,Oct 21,To do,Post the cast list,
+MUS-12,Make the costumes,Ms. Brennan,Feb 6,To do,Measure the cast for costumes,Parent volunteers - sewing group
+MUS-20,Opening night,Everyone,Feb 26,To do,Dress rehearsal; Open ticket sales; Print the programmes,
+MUS-3,Set the performance dates,Mr. Haddad,Sep 19,To do,Choose the show,Avoid the week of mock exams
+MUS-4,Book the school hall,Mr. Haddad,Sep 26,To do,Set the performance dates,"Ask the bursar, not the caretaker"
+MUS-13,Hire the lighting rig,Mr. Haddad,Nov 14,To do,Set the performance dates,Quote from StageCraft Hire was too high; try the college
+MUS-17,Technical rehearsal,Mr. Haddad,Feb 20,To do,Build the set; Hire the lighting rig; Start rehearsals,
+MUS-9,Design the set,Mr. Lindqvist,Oct 24,To do,Choose the show,Art club wants to help
+MUS-10,Build the set,Mr. Lindqvist,Jan 30,To do,Design the set; Book the school hall,
+MUS-15,Print the posters,Office,Nov 21,To do,Design the poster,
+MUS-16,Open ticket sales,Office,Nov 28,To do,Design the poster; Book the school hall,Use the school payments app
+MUS-19,Print the programmes,Office,Feb 13,To do,Post the cast list; Design the poster,Cast bios due from students by Jan 31
+MUS-1,Choose the show,Ms. Okonkwo,Sep 12,To do,,"Shortlist: Into the Woods JR, Annie JR, The Little Mermaid JR"
+MUS-2,Get the performance licence,Ms. Okonkwo,Sep 26,To do,Choose the show,Apply through the licensing site; needs the school's tax number
+MUS-5,Hold auditions,Ms. Okonkwo,Oct 10,To do,Get the performance licence,Two afternoons in the music room
+MUS-6,Post the cast list,Ms. Okonkwo,Oct 14,To do,Hold auditions,
+MUS-7,Start rehearsals,Ms. Okonkwo,Oct 17,To do,Post the cast list; Book the school hall,"Tue/Thu after school, Sat mornings in Feb"
+MUS-18,Dress rehearsal,Ms. Okonkwo,Feb 24,To do,Technical rehearsal; Make the costumes,

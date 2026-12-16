@@ -34,6 +34,13 @@ def read_prices(case):
     return tiers, oversized
 
 
+def orders(case, name, columns=("Order", "Ship to ZIP", "Weight (lb)", "Length (in)", "Width (in)", "Height (in)")):
+    """Each parcel of the case's order file, as its cells name it: order, ship-to ZIP, weight in pounds, then the three
+    sides in inches, read from ``columns`` of the file, in the file's order."""
+    with open(FILES / case / name, newline="", encoding="utf-8") as handle:
+        return [[row[column] for column in columns] for row in csv.DictReader(handle)]
+
+
 def span(written):
     first, _, last = written.partition("---")
     return int(first), int(last or first)

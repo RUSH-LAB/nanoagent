@@ -1,0 +1,13 @@
+Task,Owner,Status,Depends on
+Get the council permit,Marta,In progress,
+Agree the route,Dev,In progress,
+Measure the course,Dev,Not started,Agree the route
+Book the marshals,Siobhan,Not started,Get the council permit; Agree the route
+Confirm the sponsor,Marta,In progress,
+Order the medals,Siobhan,Not started,Confirm the sponsor; Order the medals
+Order the race bibs,Dev,Not started,Confirm the sponsor
+Open entries,Marta,Not started,Get the council permit; Measure the course
+Close entries,Marta,Not started,Open entries
+Print the bib labels,Siobhan,Not started,Close entries; Order the race bibs
+Set up the water stations,Dev,Not started,Book the marshals; Measure the course
+Send the runner info email,Marta,Not started,Close entries; Book the marshals

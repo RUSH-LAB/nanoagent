@@ -1,0 +1,7 @@
+{
+  "prompt": "Which films won Best Actress at the Oscars ceremony held in April 1969?",
+  "verifier": "verifiers/verifier_007.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "Packing up this week's Etsy orders here in Portland, Maine (04101) to take to the post office for Ground Advantage at the counter. The order list is attached, with USPS's retail price table and the zone chart for my ZIP. What's the postage on each order?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "prices.csv": "use-cases/files/006/prices.csv",
+    "zone_chart.csv": "use-cases/files/006/zone_chart.csv",
+    "etsy_orders.csv": "use-cases/files/006/etsy_orders.csv"
+  }
+}

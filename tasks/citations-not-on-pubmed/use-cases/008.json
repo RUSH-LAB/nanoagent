@@ -1,0 +1,10 @@
+{
+  "prompt": "I cleaned the attached reference list up by hand before sending it to the journal. Is there anything in it PubMed can't match?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "references.txt": "use-cases/files/008/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

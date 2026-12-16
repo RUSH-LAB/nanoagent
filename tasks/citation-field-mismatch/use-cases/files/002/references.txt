@@ -1,0 +1,4 @@
+1. Polack FP, Thomas SJ, Kitchin N, et al. Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine. N Engl J Med. 2020;383(27):2603-15. doi:10.1056/NEJMoa2034577
+2. Fire A, Xu SQ, Montgomery MK, Kostas SA, Driver SE, Mello CC. Potent and specific genetic interference by double-stranded RNA in Caenorhabditis elegans. Nature. 1998;391(6669):806-11. doi:10.1038/35888
+3. Hanahan D. Hallmarks of cancer: the next generation. Cell. 2011;144(5):646-74. doi:10.1016/j.cell.2011.02.013
+4. Zhou P, Yang XL, Wang XG, et al. A pneumonia outbreak associated with a new coronavirus of probable bat origin. Nature. 2020;579(7798):270-3. doi:10.1038/s41586-020-2012-7

@@ -1,0 +1,8 @@
+{
+  "prompt": "My landlord in Bergen refunded my 3,750 kroner deposit on 1 April 2024, and for my Polish tax return I have to show it in zloty at the ECB reference rate. What figure do I put down?",
+  "verifier": "verifiers/verifier_006.py",
+  "hosts": [
+    "www.ecb.europa.eu",
+    "data-api.ecb.europa.eu"
+  ]
+}

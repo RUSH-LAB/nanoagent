@@ -1,0 +1,8 @@
+{
+  "prompt": "Going through my late aunt's papers. She sold 85,000 Icelandic kronur on 15 August 2012, according to her bank slip. What would that have been in euros at the European Central Bank's reference rate that day?",
+  "verifier": "verifiers/verifier_007.py",
+  "hosts": [
+    "www.ecb.europa.eu",
+    "data-api.ecb.europa.eu"
+  ]
+}

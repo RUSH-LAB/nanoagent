@@ -1,0 +1,7 @@
+{
+  "prompt": "The register printed these out of order. Can you check the attached log anyway?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "dispensing.csv": "use-cases/files/009/dispensing.csv"
+  }
+}

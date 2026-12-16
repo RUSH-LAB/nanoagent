@@ -1,0 +1,2 @@
+1. Zhou P, Yang X, Wang XG, et al. An influenza outbreak associated with a new coronavirus of probable bat origin. Nature. 2020;579(7798):270-3. doi:10.1038/s41586-020-2012-7
+2. Fire A, Xu S, Montgomery MK, Kostas SA, Driver SE. Potent and specific genetic interference by double-stranded RNA in Caenorhabditis elegans. Nature. 1998;391(6669):806-11. doi:10.1038/35888

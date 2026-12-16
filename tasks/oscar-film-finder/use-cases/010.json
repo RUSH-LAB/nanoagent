@@ -1,0 +1,7 @@
+{
+  "prompt": "Trivia night question: which films have won both Best Actor and Best Actress?",
+  "verifier": "verifiers/verifier_010.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

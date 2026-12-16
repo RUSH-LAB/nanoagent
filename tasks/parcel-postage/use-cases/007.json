@@ -1,0 +1,8 @@
+{
+  "prompt": "Both my kids are deployed right now and I'm mailing care packages from Phoenix, 85016, Ground Advantage at the post office. My son's APO is 09180 and his box is 3 pounds, 12 by 10 by 6 inches. My daughter's FPO is 96349 and hers is just 12 ounces, 9 by 6 by 2. The retail price table and the zone chart for my ZIP are attached. What will each one cost me?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "prices.csv": "use-cases/files/007/prices.csv",
+    "zone_chart.csv": "use-cases/files/007/zone_chart.csv"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "These are the references from the coronavirus paragraph, plus the RNAi paper. Please check the list against PubMed.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "references.txt": "use-cases/files/009/references.txt"
+  },
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "Before I print labels for today's batch: the export from our order system is attached, along with the Ground Advantage retail prices and the zone chart for our warehouse ZIP, 55401 in Minneapolis. What's the postage on each order? Flag anything that can't go out as it is.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "prices.csv": "use-cases/files/008/prices.csv",
+    "zone_chart.csv": "use-cases/files/008/zone_chart.csv",
+    "shipments_export.csv": "use-cases/files/008/shipments_export.csv"
+  }
+}

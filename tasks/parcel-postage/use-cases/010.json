@@ -1,0 +1,9 @@
+{
+  "prompt": "This week's eBay sales are in the attached export, and I added each box's weight and size in the last columns. I'm in Miami, 33131, and drop everything off for Ground Advantage at the counter. USPS's retail price table and my zone chart are attached too. What's the postage for each sale? Go by the sales record numbers.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "prices.csv": "use-cases/files/010/prices.csv",
+    "zone_chart.csv": "use-cases/files/010/zone_chart.csv",
+    "ebay_sales_week48.csv": "use-cases/files/010/ebay_sales_week48.csv"
+  }
+}

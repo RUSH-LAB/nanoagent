@@ -1,0 +1,7 @@
+{
+  "prompt": "My podcast co-host sent me this for next week's episode: \"Which 1980s films were up for Best Picture, Best Director and Best Actor and walked away with none of the three?\" Can you get me the list?",
+  "verifier": "verifiers/verifier_009.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

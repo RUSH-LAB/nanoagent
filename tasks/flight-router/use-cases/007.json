@@ -1,0 +1,8 @@
+{
+  "prompt": "My friend in Berlin texted me this: \"I always fly out of BER now, how many flights would it take me to get to Reykjavik?\" I have the OpenFlights airport and route data downloaded here. Can you answer her from that?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}

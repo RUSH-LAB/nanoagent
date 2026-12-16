@@ -1,0 +1,7 @@
+{
+  "prompt": "Friday's window was short, and two of the fills share a date. Please check the attached log.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "dispensing.csv": "use-cases/files/007/dispensing.csv"
+  }
+}

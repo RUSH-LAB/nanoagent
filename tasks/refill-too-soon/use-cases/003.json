@@ -1,0 +1,7 @@
+{
+  "prompt": "One refill was kicked back and they dispensed again later. The log is attached. Can you check it?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "dispensing.csv": "use-cases/files/003/dispensing.csv"
+  }
+}

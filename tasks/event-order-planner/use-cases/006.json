@@ -1,0 +1,7 @@
+{
+  "prompt": "I've taken over the spring musical from a colleague who left at half term, and this is her planning board, exported from the planner app. Could you work out an order to tackle the tasks in, so we never start something before the things it depends on are done?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "spring_musical_board.csv": "use-cases/files/006/spring_musical_board.csv"
+  }
+}

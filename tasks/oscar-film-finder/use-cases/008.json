@@ -1,0 +1,7 @@
+{
+  "prompt": "Making a playlist for a party: Oscar-winning songs from films that were also nominated for Best Picture but didn't win it, anything from 1970 through 2020. Which films are those?",
+  "verifier": "verifiers/verifier_008.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

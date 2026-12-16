@@ -1,0 +1,7 @@
+{
+  "prompt": "My granddad insists Bicycle Thieves won the Oscar for best foreign language film. Can you list every film that won that award from 1947 to 1960?",
+  "verifier": "verifiers/verifier_006.py",
+  "hosts": [
+    "raw.githubusercontent.com"
+  ]
+}

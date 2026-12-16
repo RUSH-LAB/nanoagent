@@ -1,0 +1,8 @@
+{
+  "prompt": "Design and engineering each keep their own board for the app launch, so I exported both and put them here. A few of the engineering tasks are waiting on design work and the other way round. Can you give me one order for everything across both boards?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "design_board.csv": "use-cases/files/010/design_board.csv",
+    "engineering_board.csv": "use-cases/files/010/engineering_board.csv"
+  }
+}

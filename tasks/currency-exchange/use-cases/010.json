@@ -1,0 +1,11 @@
+{
+  "prompt": "Attached is the email with my hotel bill from the Budapest trip. Work reimburses in pounds at the ECB reference rate for the day I checked out. What should I put on the expense claim?",
+  "verifier": "verifiers/verifier_010.py",
+  "hosts": [
+    "www.ecb.europa.eu",
+    "data-api.ecb.europa.eu"
+  ],
+  "files": {
+    "Your invoice - Szirom Residence.eml": "use-cases/files/010/Your invoice - Szirom Residence.eml"
+  }
+}

@@ -1,0 +1,6 @@
+[project]
+name = "refill-too-soon"
+version = "0.1.0"
+description = "The Python environment of every run of the refill-too-soon task."
+requires-python = ">=3.13"
+dependencies = []

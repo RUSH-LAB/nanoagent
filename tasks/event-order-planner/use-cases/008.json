@@ -1,0 +1,4 @@
+{
+  "prompt": "We're finally redoing the back garden this spring and I want to line the jobs up properly. The jobs are clearing the old beds, laying the patio, building the raised beds, putting in the drip irrigation, and planting. The patio can only go down once the old beds are cleared, the raised beds sit on the patio so they come after it, the irrigation runs through the raised beds so it has to wait for them, and the planting can't happen until the irrigation is in and the topsoil delivery has come. What order should I do it all in?",
+  "verifier": "verifiers/verifier_008.py"
+}

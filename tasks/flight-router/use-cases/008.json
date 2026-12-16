@@ -1,0 +1,8 @@
+{
+  "prompt": "Writing a pub quiz and the answers have to come from the OpenFlights data, both files are here. Fewest flights from Sydney to Halifax, and the route?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "airports.dat": "use-cases/files/001/airports.dat",
+    "routes.dat": "use-cases/files/001/routes.dat"
+  }
+}

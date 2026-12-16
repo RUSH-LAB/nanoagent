@@ -1,0 +1,7 @@
+{
+  "prompt": "Does PubMed have free full text for the Watson and Crick 1953 Nature letter PMID 13054692, the Fire RNAi paper PMID 9486653, or Laemmli's bacteriophage paper doi 10.1038/227680a0?",
+  "verifier": "verifiers/verifier_007.py",
+  "hosts": [
+    "eutils.ncbi.nlm.nih.gov"
+  ]
+}
