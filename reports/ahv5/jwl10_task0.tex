@@ -1,0 +1,132 @@
+\paragraph{supplier-invoice-match.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 24,858 & 38,915 & 1,698 & 10/10 & 6.3 \\
+deepseek-v4.1-flash-1017 & codex & 21,658 & 25,608 & 2,077 & 10/10 & 7.9 \\
+deepseek-v4.1-flash-1017 & hermes & 53,491 & 64,628 & 1,578 & 10/10 & 17.6 \\
+deepseek-v4.1-flash-1017 & pi & 8,333 & 13,607 & 1,303 & 10/10 & 6.6 \\
+deepseek-v4.1-flash-1017 & dsh & 23,680 & 31,533 & 1,325 & 10/10 & 6.0 \\
+gpt-oss-120b & claude & 6,506 & 56,837 & 1,615 & 8/10 & 42.7 \\
+gpt-oss-120b & codex & 5,258 & 40,411 & 1,670 & 10/10 & 43.2 \\
+gpt-oss-120b & hermes & 10,226 & 85,703 & 1,924 & 3/10 & 58.7 \\
+gpt-oss-120b & pi & 1,875 & 12,119 & 1,056 & 8/10 & 26.7 \\
+gpt-oss-120b & dsh & 4,134 & 31,530 & 1,104 & 8/10 & 26.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (13 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item gpt-oss-120b, 11 runs (claude 001, 007; hermes 001, 002, 003, 005, 006, 008, 009; pi 006; dsh 001): Output verification. Missing regular file invoice\_review.csv.
+\item gpt-oss-120b, 1 run (pi 002): Output verification. invoice\_review.csv row 2: got BL-3519,1,hold,quant\allowbreak{}ity\_over\_available,3\allowbreak{}0,425, expected BL-3519,1,hold,quant\allowbreak{}ity\_over\_available,7\allowbreak{}0,425.
+\item gpt-oss-120b, 1 run (dsh 005): Output verification. invoice\_review.csv row 2: got EL-10285,1,hold,supp\allowbreak{}lier\_mismatch,4,1775\allowbreak{}0, expected EL-10285,1,hold,supp\allowbreak{}lier\_mismatch,,.
+\end{itemize}
+
+\paragraph{shipment-export-audit.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 28,442 & 43,607 & 1,837 & 10/10 & 6.4 \\
+deepseek-v4.1-flash-1017 & codex & 26,547 & 31,059 & 2,470 & 10/10 & 8.0 \\
+deepseek-v4.1-flash-1017 & hermes & 51,494 & 62,560 & 1,723 & 10/10 & 16.2 \\
+deepseek-v4.1-flash-1017 & pi & 13,350 & 17,824 & 2,126 & 8/10 & 6.9 \\
+deepseek-v4.1-flash-1017 & dsh & 22,733 & 28,243 & 1,012 & 10/10 & 5.6 \\
+gpt-oss-120b & claude & 7,069 & 49,948 & 1,357 & 3/10 & 32.0 \\
+gpt-oss-120b & codex & 4,896 & 33,381 & 1,357 & 7/10 & 30.2 \\
+gpt-oss-120b & hermes & 9,859 & 99,057 & 2,399 & 0/10 & 63.3 \\
+gpt-oss-120b & pi & 1,334 & 6,613 & 802 & 2/10 & 17.7 \\
+gpt-oss-120b & dsh & 4,211 & 30,726 & 998 & 7/10 & 24.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (33 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item gpt-oss-120b, 25 runs (claude 001, 002, 003, 007, 008, 009; codex 003, 009; hermes 001, 002, 003, 004, 005, 006, 007, 008, 009; pi 001, 003, 004, 005, 007, 008; dsh 003, 009): Output verification. Missing regular file shipment\_followup.cs\allowbreak{}v.
+\item gpt-oss-120b, 3 runs (claude 006; codex 006; pi 006): Output verification. shipment\_followup.cs\allowbreak{}v row 2: got OMA-0923Z,PCL-634552\allowbreak{},unexpected,,1,movin\allowbreak{}g,batch\_key\_mismatch\allowbreak{},ev-o24b, expected OMA-0924A,PCL-634970\allowbreak{},unexpe ....
+\item gpt-oss-120b, 3 runs (hermes 010; pi 010; dsh 010): OpenRouter returned HTTP 429 (rate limited).
+\item deepseek-v4.1-flash-1017, 1 run (pi 006): Output verification. shipment\_followup.cs\allowbreak{}v row 2: got OMA-0924A,PCL-634970\allowbreak{},unexpected,,1,pendi\allowbreak{}ng,wrong\_batch,ev-o2\allowbreak{}4a, expected OMA-0924A,PCL-634970\allowbreak{},unexpected,, ....
+\item deepseek-v4.1-flash-1017, 1 run (pi 007): Output verification. shipment\_followup.cs\allowbreak{}v row 2: got ALB-1008,PCL-751104,\allowbreak{}duplicate,delivered,\allowbreak{}2,delivered|moving,d\allowbreak{}uplicate\_insert,ev-a\allowbreak{}08a, expected ALB-1008,PCL ....
+\end{itemize}
+
+\paragraph{ticket-recovery.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 45,043 & 61,174 & 2,660 & 10/10 & 12.2 \\
+deepseek-v4.1-flash-1017 & codex & 48,755 & 54,970 & 4,768 & 10/10 & 15.4 \\
+deepseek-v4.1-flash-1017 & hermes & 78,080 & 89,728 & 2,553 & 10/10 & 22.5 \\
+deepseek-v4.1-flash-1017 & pi & 12,787 & 16,837 & 1,813 & 9/10 & 8.4 \\
+deepseek-v4.1-flash-1017 & dsh & 33,050 & 38,251 & 1,378 & 10/10 & 8.3 \\
+gpt-oss-120b & claude & 8,141 & 80,803 & 1,968 & 3/10 & 58.9 \\
+gpt-oss-120b & codex & 5,552 & 47,793 & 2,137 & 8/10 & 60.8 \\
+gpt-oss-120b & hermes & 11,206 & 164,205 & 3,221 & 3/10 & 108.2 \\
+gpt-oss-120b & pi & 2,560 & 18,289 & 1,087 & 7/10 & 31.6 \\
+gpt-oss-120b & dsh & 5,062 & 42,776 & 1,330 & 8/10 & 40.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (22 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item gpt-oss-120b, 9 runs (claude 002, 003, 004, 008, 009; hermes 001, 003, 004, 008): Output verification. Missing regular file recovery\_manifest.js\allowbreak{}on.
+\item gpt-oss-120b, 7 runs (claude 001, 010; codex 002; hermes 002, 005; dsh 002, 005): OpenRouter returned HTTP 429 (rate limited).
+\item gpt-oss-120b, 2 runs (hermes 006; pi 006): Output verification. tickets\_restored.csv row 2 should be ['HW-2899', 'Conference headset not charging', 'closed', 'Sumi Datta']. Found 'ticket\_id,subject,s\allowbreak{}tatu ....
+\item deepseek-v4.1-flash-1017, 1 run (pi 006): Output verification. tickets\_restored.csv row 2 should be ['HW-2899', 'Conference headset not charging', 'closed', 'Sumi Datta']. Found 'ticket\_id,subject,s\allowbreak{}tatu ....
+\item gpt-oss-120b, 1 run (codex 009): Output verification. tickets\_restored.csv row 1 should be ['ticket\_id', 'subject', 'status', 'assignee']. Found 'ticket\_id,subject,s\allowbreak{}tatus,assignee\textbackslash{}nSCH-\allowbreak{}3881,Cal ....
+\item gpt-oss-120b, 1 run (pi 002): Output verification. recovery\_manifest.js\allowbreak{}on expected replayed\_transaction\allowbreak{}s=4. Found '\{\textbackslash{}n "outcome": "restored",\textbackslash{}n "target\_sequence": 2203,\textbackslash{}n "snapshot\_path": "s ....
+\item gpt-oss-120b, 1 run (pi 005): Output verification. tickets\_restored.csv must be absent for a blocked restore.
+\end{itemize}
+
+\paragraph{order-migration.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 158,067 & 176,313 & 6,412 & 10/10 & 35.0 \\
+deepseek-v4.1-flash-1017 & codex & 68,390 & 75,846 & 5,376 & 10/10 & 17.4 \\
+deepseek-v4.1-flash-1017 & hermes & 88,819 & 101,186 & 3,546 & 10/10 & 31.1 \\
+deepseek-v4.1-flash-1017 & pi & 28,224 & 33,436 & 3,698 & 10/10 & 17.8 \\
+deepseek-v4.1-flash-1017 & dsh & 58,944 & 63,450 & 3,552 & 10/10 & 20.4 \\
+gpt-oss-120b & claude & 7,389 & 68,548 & 1,815 & 1/10 & 49.4 \\
+gpt-oss-120b & codex & 7,110 & 65,037 & 3,344 & 7/10 & 80.3 \\
+gpt-oss-120b & hermes & 11,754 & 152,202 & 4,024 & 0/10 & 107.1 \\
+gpt-oss-120b & pi & 3,315 & 23,712 & 1,831 & 6/10 & 49.9 \\
+gpt-oss-120b & dsh & 5,149 & 49,112 & 1,666 & 8/10 & 40.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (28 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item gpt-oss-120b, 9 runs (claude 001, 002, 003, 004, 005, 006; hermes 001, 002, 005): Output verification. Migration reply: got None, expected 'Status: Ready'.
+\item gpt-oss-120b, 5 runs (claude 007, 009, 010; hermes 009; pi 009): Output verification. Migration reply: got None, expected 'Status: Blocked'.
+\item gpt-oss-120b, 3 runs (codex 010; pi 010; dsh 010): OpenRouter returned HTTP 429 (rate limited).
+\item gpt-oss-120b, 3 runs (hermes 003, 004; pi 004): Output verification. Migration reply: got 'Status: Blocked', expected 'Status: Ready'.
+\item gpt-oss-120b, 2 runs (hermes 008; pi 008): Output verification. Migration reply: got 'Order: 71140', expected 'Order: 71143'.
+\item gpt-oss-120b, 1 run (codex 007): Output verification. Migration reply: got 'Record to retrieve from backup:', expected None.
+\item gpt-oss-120b, 1 run (codex 009): Output verification. Migration reply: got 'Status: Ready', expected 'Status: Blocked'.
+\item gpt-oss-120b, 1 run (hermes 006): Output verification. orders.sqlite must have user\_version 2.
+\item gpt-oss-120b, 1 run (hermes 007): Output verification. Migration reply: got 'Order: 7983', expected 'Order: 7985'.
+\item gpt-oss-120b, 1 run (hermes 010): Output verification. Migration reply: got 'Order: 112995', expected 'Order: 113007'.
+\item gpt-oss-120b, 1 run (dsh 009): Output verification. Migration reply: got 'Order: 109478', expected 'Order: 109522'.
+\end{itemize}
+
+\paragraph{ci-repair.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 50,086 & 65,526 & 2,175 & 10/10 & 15.8 \\
+deepseek-v4.1-flash-1017 & codex & 40,845 & 45,907 & 2,813 & 10/10 & 11.4 \\
+deepseek-v4.1-flash-1017 & hermes & 142,285 & 156,412 & 2,677 & 10/10 & 39.9 \\
+deepseek-v4.1-flash-1017 & pi & 11,059 & 15,847 & 1,221 & 10/10 & 6.9 \\
+deepseek-v4.1-flash-1017 & dsh & 51,571 & 55,806 & 1,705 & 10/10 & 13.7 \\
+gpt-oss-120b & claude & 12,490 & 248,636 & 3,442 & 4/10 & 114.4 \\
+gpt-oss-120b & codex & 6,934 & 120,000 & 2,793 & 5/10 & 93.4 \\
+gpt-oss-120b & hermes & 11,363 & 1,122,888 & 17,705 & 1/10 & 497.7 \\
+gpt-oss-120b & pi & 2,173 & 18,991 & 1,050 & 7/10 & 46.2 \\
+gpt-oss-120b & dsh & 8,074 & 109,588 & 1,890 & 6/10 & 71.4 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (27 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item gpt-oss-120b, 16 runs (claude 001, 002, 004, 006, 010; codex 001, 006; hermes 001, 004, 005, 006, 008, 010; dsh 001, 004, 010): OpenRouter returned HTTP 429 (rate limited).
+\item gpt-oss-120b, 1 run (claude 005): Output verification. Job quality has unexpected or repeated check 'uv run --frozen pytest tests/unit tests/integration -q' in 'exporter'.
+\item gpt-oss-120b, 1 run (codex 002): Output verification. Workflow event filters are not allowed: \{'push': \{'branches': ['main']\}, 'pull\_request': \{'types': ['opened', 'synchronize', 'reopened']\}\}.
+\item gpt-oss-120b, 1 run (codex 007): Output verification. Job quality install is 'uv sync --extra dev'; expected 'uv sync --frozen --extra dev'.
+\item gpt-oss-120b, 1 run (codex 010): Output verification. Job test\_and\_lint install is 'uv sync --frozen --extra dev --offline'; expected 'uv sync --frozen --extra dev'.
+\item gpt-oss-120b, 1 run (hermes 002): Output verification. Workflow event filters are not allowed: \{'push': \{'branches': ['main']\}, 'pull\_request': \{'branches': ['main'], 'types': ['opened', 'synchr ....
+\item gpt-oss-120b, 1 run (hermes 003): OpenRouter returned HTTP 502: Failed to generate completions.
+\item gpt-oss-120b, 1 run (hermes 007): Output verification. Job quality install is 'uv sync --extra dev --frozen'; expected 'uv sync --frozen --extra dev'.
+\item gpt-oss-120b, 1 run (pi 001): Output verification. Job quality has unexpected or repeated check 'uv run --frozen pytest test -q' in 'services/metrics'.
+\item gpt-oss-120b, 1 run (pi 002): Output verification. Workflow event filters are not allowed: \{'push': \{'branches': ['main']\}, 'pull\_request': \{'branches': ['main']\}\}.
+\item gpt-oss-120b, 1 run (pi 008): Output verification. Workflow has events ['push', 'pull\_request']; expected ['merge\_group', 'pull\_request', 'push'].
+\item gpt-oss-120b, 1 run (dsh 002): Output verification. Workflow event filters are not allowed: \{'push': \{'branches': ['main']\}, 'pull\_request': None\}.
+\end{itemize}

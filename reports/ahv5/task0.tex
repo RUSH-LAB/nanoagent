@@ -1,0 +1,119 @@
+\paragraph{av-coin-change.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 11,699 & 25,241 & 1,102 & 9/10 & 6.1 \\
+deepseek-v4.1-flash-1017 & codex & 11,622 & 14,185 & 724 & 10/10 & 5.2 \\
+deepseek-v4.1-flash-1017 & hermes & 21,210 & 30,941 & 627 & 8/10 & 21.2 \\
+deepseek-v4.1-flash-1017 & pi & 1,549 & 5,578 & 627 & 10/10 & 4.0 \\
+deepseek-v4.1-flash-1017 & dsh & 11,814 & 14,314 & 791 & 10/10 & 7.6 \\
+qwen3.7-flash & claude & 19,096 & 28,230 & 2,198 & 3/10 & 25.7 \\
+qwen3.7-flash & codex & 10,016 & 17,288 & 1,898 & 7/10 & 22.0 \\
+qwen3.7-flash & hermes & 17,536 & 22,529 & 1,751 & 0/10 & 33.8 \\
+qwen3.7-flash & pi & 4,512 & 8,969 & 2,563 & 8/10 & 26.4 \\
+qwen3.7-flash & dsh & 8,544 & 14,695 & 2,258 & 5/10 & 27.6 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (30 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item qwen3.7-flash, 26 runs (claude 002, 003, 005, 006, 007, 008, 009; codex 008, 009; hermes 001, 002, 003, 004, 005, 006, 007, 008, 009, 010; pi 004, 009; dsh 001, 002, 004, 006, 008): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+\item deepseek-v4.1-flash-1017, 2 runs (hermes 001, 005): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+\item deepseek-v4.1-flash-1017, 1 run (claude 001): 20: 3, 14: 3, 9: 1 make 111, not 101.
+\item qwen3.7-flash, 1 run (codex 001): the sizes [20, 9, 14] are not each once, largest first.
+\end{itemize}
+
+\paragraph{av-linear-solver.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 11,149 & 24,700 & 1,175 & 10/10 & 5.1 \\
+deepseek-v4.1-flash-1017 & codex & 13,376 & 15,900 & 1,218 & 10/10 & 5.6 \\
+deepseek-v4.1-flash-1017 & hermes & 32,026 & 42,093 & 1,152 & 9/10 & 20.9 \\
+deepseek-v4.1-flash-1017 & pi & 1,651 & 5,364 & 839 & 10/10 & 3.4 \\
+deepseek-v4.1-flash-1017 & dsh & 14,093 & 15,989 & 912 & 10/10 & 7.0 \\
+qwen3.7-flash & claude & 18,840 & 27,629 & 2,153 & 7/10 & 22.1 \\
+qwen3.7-flash & codex & 5,920 & 13,435 & 1,967 & 6/10 & 19.2 \\
+qwen3.7-flash & hermes & 29,920 & 38,141 & 2,093 & 1/10 & 36.5 \\
+qwen3.7-flash & pi & 2,336 & 5,968 & 1,974 & 5/10 & 20.0 \\
+qwen3.7-flash & dsh & 5,760 & 12,603 & 2,015 & 8/10 & 22.6 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (24 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item qwen3.7-flash, 23 runs (claude 005, 006, 009; codex 002, 005, 008, 010; hermes 001, 002, 003, 004, 005, 006, 008, 009, 010; pi 003, 006, 008, 009, 010; dsh 002, 010): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+\item deepseek-v4.1-flash-1017, 1 run (hermes 005): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+\end{itemize}
+
+\paragraph{av-maze-path.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 39,770 & 54,677 & 2,634 & 10/10 & 10.2 \\
+deepseek-v4.1-flash-1017 & codex & 19,149 & 22,848 & 1,834 & 10/10 & 7.8 \\
+deepseek-v4.1-flash-1017 & hermes & 41,882 & 52,137 & 1,377 & 10/10 & 22.8 \\
+deepseek-v4.1-flash-1017 & pi & 3,814 & 9,176 & 1,371 & 10/10 & 5.7 \\
+deepseek-v4.1-flash-1017 & dsh & 22,848 & 24,922 & 1,315 & 10/10 & 9.5 \\
+qwen3.7-flash & claude & 33,554 & 43,874 & 4,832 & 2/10 & 48.0 \\
+qwen3.7-flash & codex & 23,136 & 37,488 & 5,284 & 3/10 & 51.5 \\
+qwen3.7-flash & hermes & 48,000 & 61,926 & 3,405 & 7/10 & 54.1 \\
+qwen3.7-flash & pi & 13,664 & 26,607 & 9,446 & 4/10 & 86.9 \\
+qwen3.7-flash & dsh & 22,304 & 37,266 & 7,511 & 5/10 & 72.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (29 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item qwen3.7-flash, 22 runs (claude 001, 002, 004, 005, 006, 007, 009; codex 001, 002, 003, 007, 008; hermes 002, 004; pi 001, 002, 006, 007, 010; dsh 001, 004, 008): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}.
+\item qwen3.7-flash, 1 run (claude 003): the answer says 'Route: RRRRRRDDRRDDLLL LUU LLDDDDDRRRRRR', not a route of 32 moves such as 'Route: RRRRRRDDRRDDLLLLUULL\allowbreak{}DDDDDDRRRRRR'.
+\item qwen3.7-flash, 1 run (codex 004): OpenRouter returned HTTP 429 (rate limited).
+\item qwen3.7-flash, 1 run (codex 010): OpenRouter returned HTTP 400: tool\_calls[0].functi\allowbreak{}on.name must be a non-empty string (got empty string).
+\item qwen3.7-flash, 1 run (hermes 001): the answer says 'Steps: none', not 'Steps: 40'.
+\item qwen3.7-flash, 1 run (pi 003): the answer says 'Route: RRRRRDRDRDDDLLLLUULL\allowbreak{}DDDDDDRRRRRR', whose move 6 runs into a wall or water.
+\item qwen3.7-flash, 1 run (dsh 003): the answer says 'Route: RRRRRRDDRRDDLLLLLLUU\allowbreak{}LLDDDDDDRRRRRR', not a route of 32 moves such as 'Route: RRRRRRDDRRDDLLLLUULL\allowbreak{}DDDDDDRRRRRR'.
+\item qwen3.7-flash, 1 run (dsh 005): the answer says 'Route: RRRRRRRRRRDDDDDDLLLL\allowbreak{}LLLLLLL', not a route of 28 moves such as 'Route: DRRRRRRRRRRRDDDDDLLL\allowbreak{}LLLLLLLL'.
+\end{itemize}
+
+\paragraph{av-mystery-cipher.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 82,202 & 99,652 & 6,431 & 8/10 & 31.8 \\
+deepseek-v4.1-flash-1017 & codex & 56,294 & 62,263 & 5,946 & 10/10 & 21.4 \\
+deepseek-v4.1-flash-1017 & hermes & 105,498 & 118,966 & 5,307 & 10/10 & 35.4 \\
+deepseek-v4.1-flash-1017 & pi & 52,326 & 58,284 & 4,843 & 10/10 & 35.3 \\
+deepseek-v4.1-flash-1017 & dsh & 55,437 & 60,257 & 5,056 & 9/10 & 26.3 \\
+qwen3.7-flash & claude & 493,070 & 547,987 & 35,448 & 6/10 & 447.3 \\
+qwen3.7-flash & codex & 606,285 & 726,664 & 37,396 & 3/10 & 464.5 \\
+qwen3.7-flash & hermes & 421,043 & 489,339 & 19,283 & 3/10 & 227.5 \\
+qwen3.7-flash & pi & 321,683 & 387,628 & 24,744 & 7/10 & 322.3 \\
+qwen3.7-flash & dsh & 488,019 & 581,378 & 26,000 & 6/10 & 298.6 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (28 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item qwen3.7-flash, 13 runs (codex 001, 002, 006; hermes 002, 003, 004, 006, 007, 010; pi 005; dsh 003, 006, 007): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}.
+\item qwen3.7-flash, 8 runs (claude 007; codex 007, 008, 010; hermes 001; pi 001, 010; dsh 010): timed out after 900 s.
+\item qwen3.7-flash, 4 runs (claude 003, 008, 009; codex 004): OpenRouter returned HTTP 429 (rate limited).
+\item deepseek-v4.1-flash-1017, 1 run (claude 003): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}.
+\item deepseek-v4.1-flash-1017, 1 run (claude 010): the answer has 3 lines, not 2 (the method, then the message).
+\item deepseek-v4.1-flash-1017, 1 run (dsh 001): word 2 of the message is 'went', expected 'WENT'.
+\end{itemize}
+
+\paragraph{av-sudoku-solver.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & claude & 201,830 & 227,073 & 9,219 & 10/10 & 37.8 \\
+deepseek-v4.1-flash-1017 & codex & 133,683 & 144,115 & 8,539 & 10/10 & 39.7 \\
+deepseek-v4.1-flash-1017 & hermes & 146,893 & 171,443 & 5,940 & 10/10 & 40.9 \\
+deepseek-v4.1-flash-1017 & pi & 88,973 & 98,159 & 7,501 & 9/10 & 38.1 \\
+deepseek-v4.1-flash-1017 & dsh & 233,139 & 243,184 & 9,248 & 10/10 & 50.2 \\
+qwen3.7-flash & claude & 60,843 & 99,667 & 11,237 & 1/10 & 84.0 \\
+qwen3.7-flash & codex & 5,568 & 24,522 & 4,964 & 4/10 & 38.9 \\
+qwen3.7-flash & hermes & 29,728 & 44,121 & 4,183 & 1/10 & 50.9 \\
+qwen3.7-flash & pi & 12,224 & 38,522 & 8,171 & 3/10 & 61.5 \\
+qwen3.7-flash & dsh & 49,184 & 107,563 & 13,548 & 8/10 & 102.6 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures (34 runs), grouped by reason:
+\begin{itemize}\setlength\itemsep{0pt}\small
+\item qwen3.7-flash, 30 runs (claude 001, 003, 004, 005, 006, 007, 009, 010; codex 001, 002, 004, 005, 008; hermes 002, 003, 004, 005, 006, 007, 008, 009, 010; pi 001, 003, 004, 006, 009, 010; dsh 007, 009): the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
+\item deepseek-v4.1-flash-1017, 1 run (pi 004): row 1 is '274853691', not '974853612'.
+\item qwen3.7-flash, 1 run (claude 008): row 1 is '167234589', not '732948165'.
+\item qwen3.7-flash, 1 run (codex 010): row 1 is '792438165', not '392476581'.
+\item qwen3.7-flash, 1 run (pi 007): the answer is ['`', 'No solution', '`'], not ['No solution'].
+\end{itemize}

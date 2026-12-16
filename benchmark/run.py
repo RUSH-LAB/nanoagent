@@ -161,6 +161,7 @@ class Model(Enum):
     GEMINI_3_1_FLASH_LITE = "google/gemini-3.1-flash-lite"
     GEMINI_3_5_FLASH_LITE = "google/gemini-3.5-flash-lite"
     QWEN3_CODER_NEXT = "qwen/qwen3-coder-next"
+    QWEN3_7_FLASH = "qwen/qwen3.7-flash"
 
 
 @dataclass

@@ -81,6 +81,15 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 262144
     input_modalities: [text]
     prices > run.Prices: {input: 0.12, cached_input: 0.07, cache_write: 0.12, output: 0.80}
+  # Alibaba: on 2026-12-11 OpenRouter listed it as qwen3.7-flash's only provider, with tools, reasoning, a 1M context,
+  # 65536 output tokens and image input, at $0.03 input, $0.006 cached and $0.13 output per million tokens (no cache
+  # write price listed, so the input price).
+  qwen/qwen3.7-flash:
+    provider: alibaba
+    max_output_tokens: 65536
+    context_window: 1000000
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.03, cached_input: 0.006, cache_write: 0.03, output: 0.13}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
