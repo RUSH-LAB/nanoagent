@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #68 (TheMissingPower, ll151): Add ca-overtime-payroll and whs-handicap-index
+- Merged: no: the PR is one commit across five tasks and cannot be merged in part. Its complementary-or-contrastive cases 006-010 are built from the submission's made-up-language word sets, which the staff Revise decision replaces with real languages, and against the solver the staff rebuilt after the PR's base (47d2a858e, 7cf3bca14): on a trial merge all five fail to compute EXPECTED (verifier_006.py: phonology.solve(*WORDS, "k", "q") raises "ValueError: too many values to unpack (expected 2)", the same in 007-010). It also changes shortest-path-grid (unreasonable/, Drop) and word-ladder (visual-game/, Drop) without addressing their drop reasons. On the same trial merge the 10-case check passes for ca-overtime-payroll, whs-handicap-index, shortest-path-grid and word-ladder.
+- What changed: cases 006-010 added (use-cases/006-010.json, files for 007, 008 and 010, verifier_006-010.py): 006 k and q in pasted words, q after some vowels; 007 t and ʔ from a worksheet, ʔ word-finally; 008 o and u from a quiz, turning on syllables; 009 d and l in pasted words, d word-initially; 010 k and q in the last of three problems, contrastive. The words are from made-up languages (for example susillodki 'grass', ŋaqu 'seed'). No change to the skill or solver.
+- Review points it touches: Decision (Revise: rebuild on real words from real languages): not addressed by the new cases, which are made-up languages; the staff rebuild on Korean, Spanish, Hindi, German and Japanese already on this branch is not changed by the PR. Verifier: the new verifiers call the pre-rebuild solver interface and fail on this branch.
+- Your update:
