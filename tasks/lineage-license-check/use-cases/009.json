@@ -1,0 +1,9 @@
+{
+  "prompt": "Before the board signs off, I need to confirm we can publish the pollinator habitat suitability map for Ireland under our usual CC BY-SA, and get the full list of data providers we have to acknowledge. Can you go through it? The files are attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "lineage.yml": "use-cases/files/009/lineage.yml",
+    "sources-catalogue.csv": "use-cases/files/009/sources-catalogue.csv",
+    "license-compatibility.csv": "use-cases/files/009/license-compatibility.csv"
+  }
+}

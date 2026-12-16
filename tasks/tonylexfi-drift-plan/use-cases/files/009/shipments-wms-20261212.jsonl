@@ -1,0 +1,40 @@
+{"shipment_id": "SHP-24-01451", "carrier": "Old Dominion", "weight_kg": 310.0, "pallets": 1, "hazmat": false, "eta_days": 2, "seal_no": "SL884200"}
+{"shipment_id": "SHP-24-01452", "carrier": "Saia", "weight_kg": 2788.5, "pallets": 8, "hazmat": false, "eta_days": 3, "seal_no": "SL884213"}
+{"shipment_id": "SHP-24-01453", "carrier": "Southeastern Freight", "weight_kg": 2329.0, "pallets": 6, "hazmat": false, "eta_days": 1, "seal_no": "SL884226"}
+{"shipment_id": "SHP-24-01454", "carrier": "XPO Logistics", "weight_kg": 1721.5, "pallets": 4, "hazmat": false, "eta_days": 4, "seal_no": "SL884239"}
+{"shipment_id": "SHP-24-01455", "carrier": "ABF Freight", "weight_kg": 636.0, "pallets": 2, "hazmat": true, "eta_days": 2, "seal_no": "SL884252"}
+{"shipment_id": "SHP-24-01456", "carrier": "Estes Express", "weight_kg": 3207.5, "pallets": 9, "hazmat": false, "eta_days": 3, "seal_no": "SL884265"}
+{"shipment_id": "SHP-24-01457", "carrier": "R+L Carriers", "weight_kg": 2769.0, "pallets": 7, "hazmat": false, "eta_days": 5, "seal_no": "SL884278"}
+{"shipment_id": "SHP-24-01458", "carrier": "Old Dominion", "weight_kg": 2182.5, "pallets": 5, "hazmat": false, "eta_days": 2, "seal_no": "SL884291"}
+{"shipment_id": "SHP-24-01459", "carrier": "Saia", "weight_kg": 978.0, "pallets": 3, "hazmat": false, "eta_days": 1, "seal_no": "SL884304"}
+{"shipment_id": "SHP-24-01460", "carrier": "Southeastern Freight", "weight_kg": 375.5, "pallets": 1, "hazmat": false, "eta_days": 3, "seal_no": "SL884317"}
+{"shipment_id": "SHP-24-01461", "carrier": "XPO Logistics", "weight_kg": 3225.0, "pallets": 8, "hazmat": false, "eta_days": 2, "seal_no": "SL884330"}
+{"shipment_id": "SHP-24-01462", "carrier": "ABF Freight", "weight_kg": 2659.5, "pallets": 6, "hazmat": false, "eta_days": 3, "seal_no": "SL884343"}
+{"shipment_id": "SHP-24-01463", "carrier": "Estes Express", "weight_kg": 1336.0, "pallets": 4, "hazmat": false, "eta_days": 1, "seal_no": "SL884356"}
+{"shipment_id": "SHP-24-01464", "carrier": "R+L Carriers", "weight_kg": 754.5, "pallets": 2, "hazmat": false, "eta_days": 4, "seal_no": "SL884369"}
+{"shipment_id": "SHP-24-01465", "carrier": "Old Dominion", "weight_kg": 3697.0, "pallets": 9, "hazmat": false, "eta_days": 2, "seal_no": "SL884382"}
+{"shipment_id": "SHP-24-01466", "carrier": "Saia", "weight_kg": 3152.5, "pallets": 7, "hazmat": true, "eta_days": 3, "seal_no": "SL884395"}
+{"shipment_id": "SHP-24-01467", "carrier": "Southeastern Freight", "weight_kg": 1710.0, "pallets": 5, "hazmat": false, "eta_days": 2.5, "seal_no": "SL884408"}
+{"shipment_id": "SHP-24-01468", "carrier": "XPO Logistics", "weight_kg": 1149.5, "pallets": 3, "hazmat": false, "eta_days": 2, "seal_no": "SL884421"}
+{"shipment_id": "SHP-24-01469", "carrier": "ABF Freight", "weight_kg": 441.0, "pallets": 1, "hazmat": false, "eta_days": 1, "seal_no": "SL884434"}
+{"shipment_id": "SHP-24-01470", "carrier": "Estes Express", "weight_kg": 2541.5, "pallets": 8, "hazmat": false, "eta_days": 3, "seal_no": "SL884447"}
+{"shipment_id": "SHP-24-01471", "carrier": "R+L Carriers", "weight_kg": 2100.0, "pallets": 6, "hazmat": false, "eta_days": 2, "seal_no": "SL884460"}
+{"shipment_id": "SHP-24-01472", "carrier": "Old Dominion", "weight_kg": 1560.5, "pallets": 4, "hazmat": false, "eta_days": 3, "seal_no": "SL884473"}
+{"shipment_id": "SHP-24-01473", "weight_kg": 873.0, "pallets": 2, "hazmat": false, "eta_days": 1, "seal_no": "SL884486"}
+{"shipment_id": "SHP-24-01474", "carrier": "Southeastern Freight", "weight_kg": 2926.5, "pallets": 9, "hazmat": false, "eta_days": 4, "seal_no": "SL884499"}
+{"shipment_id": "SHP-24-01475", "carrier": "XPO Logistics", "weight_kg": 2506.0, "pallets": 7, "hazmat": false, "eta_days": 2, "seal_no": "SL884512"}
+{"shipment_id": "SHP-24-01476", "carrier": "ABF Freight", "weight_kg": 1987.5, "pallets": 5, "hazmat": false, "eta_days": 3, "seal_no": "SL884525"}
+{"shipment_id": "SHP-24-01477", "carrier": "Estes Express", "weight_kg": 1321.0, "pallets": 3, "hazmat": true, "eta_days": 5, "seal_no": "SL884538"}
+{"shipment_id": "SHP-24-01478", "carrier": "R+L Carriers", "weight_kg": 366.5, "pallets": 1, "hazmat": false, "eta_days": 2, "seal_no": "SL884551"}
+{"shipment_id": "SHP-24-01479", "carrier": "Old Dominion", "weight_kg": 2928.0, "pallets": 8, "hazmat": false, "eta_days": 1, "seal_no": "SL884564"}
+{"shipment_id": "SHP-24-01480", "carrier": "Saia", "weight_kg": 2430.5, "pallets": 6, "hazmat": false, "eta_days": 3, "seal_no": "SL884577"}
+{"shipment_id": "SHP-24-01481", "carrier": "Southeastern Freight", "weight_kg": "1,250", "pallets": 4, "hazmat": false, "eta_days": 2, "seal_no": "SL884590"}
+{"shipment_id": "SHP-24-01482", "carrier": "XPO Logistics", "weight_kg": 711.5, "pallets": 2, "hazmat": false, "eta_days": 3, "seal_no": "SL884603"}
+{"shipment_id": "SHP-24-01483", "carrier": "ABF Freight", "weight_kg": 3366.0, "pallets": 9, "hazmat": false, "eta_days": 1, "seal_no": "SL884616"}
+{"shipment_id": "SHP-24-01484", "carrier": "Estes Express", "weight_kg": 2889.5, "pallets": 7, "hazmat": false, "eta_days": 4, "seal_no": "SL884629"}
+{"shipment_id": "SHP-24-01485", "carrier": "R+L Carriers", "weight_kg": 2265.0, "pallets": 5, "hazmat": false, "eta_days": 2, "seal_no": "SL884642"}
+{"shipment_id": "SHP-24-01486", "carrier": "Old Dominion", "weight_kg": 1072.5, "pallets": 3, "hazmat": false, "eta_days": 3, "seal_no": "SL884655"}
+{"shipment_id": "SHP-24-01487", "carrier": "Saia", "weight_kg": 382.0, "pallets": 1, "hazmat": false, "eta_days": 5, "seal_no": "SL884668"}
+{"shipment_id": "SHP-24-01488", "carrier": "Southeastern Freight", "weight_kg": 3364.5, "pallets": 8, "hazmat": true, "eta_days": 2, "seal_no": "SL884681"}
+{"shipment_id": "SHP-24-01489", "carrier": "XPO Logistics", "weight_kg": 1921.0, "pallets": 6, "hazmat": false, "eta_days": 1, "seal_no": "SL884694"}
+{"shipment_id": "SHP-24-01490", "carrier": "ABF Freight", "weight_kg": 1449.5, "pallets": 4, "hazmat": false, "eta_days": 3, "seal_no": "SL884707"}

@@ -1,0 +1,8 @@
+input license,credit required,CC0-1.0,CC-BY-4.0,CC-BY-SA-4.0,ODbL-1.0,notes
+CC0-1.0,no,yes,yes,yes,yes,No conditions.
+OGL-UK-3.0,yes,no,yes,yes,yes,"Attribution statement required (""Contains public sector information licensed under the Open Government Licence v3.0""). Compatible with CC BY 4.0."
+CC-BY-4.0,yes,no,yes,yes,yes,Attribution required.
+CC-BY-SA-4.0,yes,no,no,yes,no,Share-alike.
+ODbL-1.0,yes,no,no,no,yes,"Share-alike for databases. Outputs that are a derivative database must be ODbL."
+CC-BY-NC-4.0,yes,no,no,no,no,Non-commercial. We never publish NC data openly; check the data share agreement.
+proprietary,no,no,no,no,no,Not for publication.

@@ -1,0 +1,5 @@
+{"respondent_id": 7001, "age": 34, "nps": 9, "comment": "Checkout was quick and the delivery came a day early.", "completed": true, "source": "email"}
+{"respondent_id": 7002, "age": "null", "nps": 6, "comment": "", "completed": true, "source": "sms"}
+{"respondent_id": 7003, "age": 51, "nps": 10, "comment": "Love the new app.", "completed": true, "source": "email"}
+{"respondent_id": 7004, "age": 27, "nps": 3, "comment": "", "completed": false, "source": "sms"}
+{"respondent_id": 7005, "age": null, "nps": 8, "comment": "Support answered within the hour.", "completed": true, "source": "email"}

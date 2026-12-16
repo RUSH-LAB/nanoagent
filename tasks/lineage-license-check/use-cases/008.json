@@ -1,0 +1,9 @@
+{
+  "prompt": "Reviewer 2 wants us to release the per port call emissions behind the 2023 North Sea paper. We were thinking CC BY-NC, given some of the AIS is licensed vendor data. Can we actually do that, and what has to go in the acknowledgements? The lab's lineage, catalogue and licence table are in the folder.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "lineage.yml": "use-cases/files/008/lineage.yml",
+    "catalogue.csv": "use-cases/files/008/catalogue.csv",
+    "license-compatibility.csv": "use-cases/files/008/license-compatibility.csv"
+  }
+}

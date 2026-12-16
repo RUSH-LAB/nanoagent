@@ -1,0 +1,6 @@
+input license,credit required,CC0-1.0,CC-BY-4.0,ODbL-1.0,notes
+CC0-1.0,no,yes,yes,yes,City default for open data
+CC-BY-4.0,yes,no,yes,no,"Not ODbL-compatible for OSM imports unless the publisher signs the OSMF waiver, and we have none on file"
+CC-BY-SA-4.0,yes,no,no,no,
+ODbL-1.0,yes,no,no,yes,
+proprietary,no,no,no,no,Vendor imagery and scans: tracing or republishing not permitted

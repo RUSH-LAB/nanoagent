@@ -1,0 +1,16 @@
+_ > make_numbers.ReportConfig:
+
+# Our tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/: am555's five, then fs72's.
+tasks: [tonylexfi-budget-portfolio, tonylexfi-drift-plan, tonylexfi-evidence-audit, tonylexfi-facility-link, tonylexfi-vintage-guard,
+        catalog-every-source, poisoned-listing, spec-from-openapi, lineage-license-check, dormant-source-report]
+# Each member's tasks, for the comparison's numbers per member.
+groups:
+  am555: [tonylexfi-budget-portfolio, tonylexfi-drift-plan, tonylexfi-evidence-audit, tonylexfi-facility-link, tonylexfi-vintage-guard]
+  fs72: [catalog-every-source, poisoned-listing, spec-from-openapi, lineage-license-check, dormant-source-report]
+# The models of our runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, qwen/qwen3.7-flash]
+# The harnesses of our runs: the reference harnesses for Task 0, then our own.
+harnesses: [claude, codex, hermes, pi, dsh, claude-onepass]
+# The harness comparison: our variant and the reference harness it builds on.
+base: claude
+variant: claude-onepass

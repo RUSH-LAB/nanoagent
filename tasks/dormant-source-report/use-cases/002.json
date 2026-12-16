@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! I look after the climate team's sources in the catalog. Could you check which of ours nobody downloaded in Q2 2026? I'd like to clean out the ones that are just sitting there.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".usage/session.bin": "use-cases/files/002/.usage/session.bin"
+  }
+}

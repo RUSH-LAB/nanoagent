@@ -1,0 +1,9 @@
+input license,credit required,CC0-1.0,CC-BY-4.0,CC-BY-SA-4.0,ODbL-1.0,notes
+CC0-1.0,no,yes,yes,yes,yes,
+CC-BY-4.0,yes,no,yes,yes,yes,
+OGL-Canada-2.0,yes,no,yes,yes,yes,Open Government Licence - Canada. Attribution statement required.
+OGL-Toronto,yes,no,yes,yes,yes,Open Government Licence - Toronto. Same as OGL Canada for our purposes.
+CC-BY-SA-4.0,yes,no,no,yes,no,
+ODbL-1.0,yes,no,yes,yes,yes,"Legal (Mar 2025): our tables and maps built from OSM are Produced Works under ODbL 4.3, so they can go out under any of our licences as long as OSM is credited. Republishing OSM data itself is a different matter."
+CC-BY-NC-4.0,yes,no,no,no,no,Commercial publisher: we cannot use NC data in anything we publish.
+proprietary,no,no,no,no,no,Ask legal.

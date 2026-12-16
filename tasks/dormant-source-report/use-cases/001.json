@@ -1,0 +1,7 @@
+{
+  "prompt": "Which of our sources had no downloads at all in Q3 2026? We're trying to retire whatever nobody is using before the storage contract renews, so I need the full list across every team, with who owns each one.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".usage/session.bin": "use-cases/files/001/.usage/session.bin"
+  }
+}

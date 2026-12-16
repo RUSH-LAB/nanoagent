@@ -1,0 +1,7 @@
+{
+  "prompt": "We model strike risk alongside job openings, and our mid-July 2024 update used a data snapshot taken at 10am Eastern on July 15. Can you rebuild the work stoppage counts and the job openings exactly as they stood then, from the attached release log?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "release_log.csv": "use-cases/files/007/release_log.csv"
+  }
+}

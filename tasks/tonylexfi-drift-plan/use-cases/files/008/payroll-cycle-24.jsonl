@@ -1,0 +1,3 @@
+{"employee_id": 10432, "gross_pay": 4820.5, "bonus": null, "cost_center": null, "is_contractor": "false", "overtime_hours": 6, "manager_id": 10017}
+{"employee_id": 10433, "gross_pay": 3960, "bonus": null, "cost_center": null, "is_contractor": "false", "overtime_hours": 0, "manager_id": "10017"}
+{"employee_id": 10511, "gross_pay": 5210.25, "bonus": null, "cost_center": null, "is_contractor": "true", "overtime_hours": 12, "manager_id": 10088}

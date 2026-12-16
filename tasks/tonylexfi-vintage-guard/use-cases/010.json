@@ -1,0 +1,7 @@
+{
+  "prompt": "payrolls vintage as of 12:30 UTC on November 1, 2024 please, release log attached",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "release_log.csv": "use-cases/files/010/release_log.csv"
+  }
+}

@@ -1,0 +1,68 @@
+# Maritime Decarbonisation Lab - dataset lineage
+# Maintained with the pipeline (pipelines/*/dag.py). One entry per dataset.
+# A source id is the id in the lab's data catalogue (catalogue.csv on the drive).
+datasets:
+  - name: port_call_emissions_2023
+    title: North Sea port call emissions 2023
+    owner: mdl
+    description: CO2, NOx, SOx and PM per port call (at berth and manoeuvring) for North Sea ports, 2023.
+    inputs:
+      - dataset: emissions_per_call_2023
+      - dataset: port_polygons
+
+  - name: emissions_per_call_2023
+    title: Emissions per call 2023 (STEAM-style bottom-up)
+    owner: mdl
+    inputs:
+      - dataset: voyages_2023
+      - dataset: vessel_particulars
+      - source: imo-ghg4-emission-factors
+
+  - name: voyages_2023
+    title: Voyages and port calls 2023
+    owner: mdl
+    description: Port calls detected where a vessel is inside a port polygon below 1 kn for 30 min or more.
+    inputs:
+      - dataset: ais_tracks_cleaned_2023
+      - dataset: port_polygons
+
+  - name: ais_tracks_cleaned_2023
+    title: AIS tracks, cleaned, 2023
+    owner: mdl
+    description: Speed/position outliers removed, gaps over 6 h split, 5 min resampling.
+    inputs:
+      - dataset: ais_merged_2023
+
+  - name: ais_merged_2023
+    title: AIS merged, 2023
+    owner: mdl
+    description: Terrestrial AIS from DMA and Kystverket, satellite AIS from Spire for offshore gaps.
+    inputs:
+      - source: dma-ais-2023
+      - source: kystverket-ais-2023
+      - source: spire-sat-ais-northsea-2023
+
+  - name: vessel_particulars
+    title: Vessel particulars
+    owner: mdl
+    description: Engine power, design speed and fuel type per IMO number.
+    inputs:
+      - source: eu-mrv-2023
+      - source: gfw-vessel-identity-v2
+
+  - name: port_polygons
+    title: Port polygons
+    owner: mdl
+    inputs:
+      - source: osm-port-areas-northsea
+      - source: nga-world-port-index
+
+  - name: port_call_emissions_2022
+    title: North Sea port call emissions 2022
+    owner: mdl
+    description: First version (conference paper). Built from MarineTraffic AIS.
+    inputs:
+      - source: marinetraffic-ais-2022
+      - source: gfw-vessel-identity-v1
+      - source: imo-ghg4-emission-factors
+      - dataset: port_polygons

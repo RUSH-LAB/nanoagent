@@ -1,0 +1,13 @@
+id,name,publisher,license,superseded_by,landing_page,registered_on
+biketown-trips-2025,BIKETOWN trip data 2025,Lyft Bikes and Scooters / PBOT,CC0-1.0,,https://www.biketownpdx.com/system-data,2025-02-03
+biketown-stations-2025,BIKETOWN station locations 2025,Lyft Bikes and Scooters / PBOT,CC0-1.0,,https://www.biketownpdx.com/system-data,2025-02-03
+pbot-bike-network,Bicycle Network,Portland Bureau of Transportation,CC-BY-4.0,,https://gis-pdx.opendata.arcgis.com/,2023-06-12
+noaa-ghcnd-usw00024229,GHCN-Daily Portland Intl Airport (USW00024229),NOAA NCEI,CC0-1.0,,https://www.ncei.noaa.gov/cdo-web/,2022-11-30
+openmeteo-hist-pdx,Open-Meteo historical weather (ERA5) Portland,Open-Meteo,CC-BY-4.0,,https://open-meteo.com/en/docs/historical-weather-api,2024-04-18
+acs-2023-5yr-tracts,ACS 2019-2023 5-year estimates (tracts),U.S. Census Bureau,CC0-1.0,,https://data.census.gov/,2025-01-07
+acs-2022-5yr-tracts,ACS 2018-2022 5-year estimates (tracts),U.S. Census Bureau,CC0-1.0,acs-2023-5yr-tracts,https://data.census.gov/,2024-01-09
+lodes8-or-wac-2022,LODES 8 Workplace Area Characteristics Oregon 2022,U.S. Census Bureau LEHD,CC0-1.0,,https://lehd.ces.census.gov/data/,2025-03-21
+pdx-311-requests,PDX 311 service requests,City of Portland,CC-BY-NC-4.0,,https://www.portland.gov/311,2024-09-02
+parkmobile-sessions-2025,ParkMobile parking sessions 2025,ParkMobile LLC,proprietary,,,2025-01-15
+osm-oregon-2025,OpenStreetMap Oregon extract,OpenStreetMap contributors / Geofabrik,ODbL-1.0,,https://download.geofabrik.de/north-america/us/oregon.html,2025-05-02
+trimet-gtfs-2025,TriMet GTFS feed,TriMet,CC-BY-4.0,,https://developer.trimet.org/,2025-01-10
