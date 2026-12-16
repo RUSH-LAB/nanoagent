@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #98 (raghavbollam, rrb6): Raghav Reddy Bollam (rrb6) - task submissions
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json, files/006-009/ (gate_timings.csv, night_shift.csv, shuttle_plans.csv with stop_line_log.csv, dispatch_log.csv; 010 has data in the prompt only) and verifiers/verifier_006-010.py added, each using the task's shared solver; skill, solver and cases 001-005 unchanged. 006 three riders at three gates with offset plans at one clock time; 007 a first green noted at 00:03:41 while the light cycled since midnight (work backwards); 008 several stop-line observations per bus, kept in GPS order; 009 carts arriving at the same second once a minute; 010 groups at the yellow/red boundary
+- Review points it touches: Decision: the task stays dropped (unreasonable/); the PR adds cases and does not change the job, so the drop reason (no one would ask an LLM this; clock arithmetic any model does; yellow-always-stops is the author's own convention) is not addressed. Task prompt: five more prompts; 006 has a hint sentence ('The observers wrote down three different colors')
+- Your update:

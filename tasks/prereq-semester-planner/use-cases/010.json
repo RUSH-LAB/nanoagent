@@ -1,0 +1,7 @@
+{
+  "prompt": "I work full time so I'm doing my business degree at night, 7 credits max per semester. What would my remaining semesters look like? Export from the planner attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/010/remaining_courses.csv"
+  }
+}

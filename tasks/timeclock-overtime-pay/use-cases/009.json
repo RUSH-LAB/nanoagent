@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding from the nurse manager: Hi, can you check the pay period punches before I submit? 12 hour shifts, lots of nights, and I know at least one person missed a clock out. I need regular, OT and gross for each nurse, plus which shifts need correcting.",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "nursing_punches.csv": "use-cases/files/009/nursing_punches.csv"
+  }
+}

@@ -1,0 +1,11 @@
+Process,App,Memory (MB)
+chrome,Chrome,1450
+chrome --type=renderer,Chrome,1080
+code,VS Code,810
+chrome --type=renderer,Chrome,570
+zoom,Zoom,540
+code --type=renderer,VS Code,410
+postman,Postman,400
+code --type=gpu-process,VS Code,380
+postman --type=renderer,Postman,300
+ZoomWebviewHost,Zoom,260

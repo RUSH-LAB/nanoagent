@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #99 (jackdzi, jd125): add cases 006-010 for baseball-elimination-proof, chord-chart-transpose, crossword-grid-numbering, degree-audit-checker, secret-santa-matcher
+- Merged: no: the task was dropped (visual-game/) and its folder deleted by staff in bccb901fe after the PR's base; the PR adds cases 006-010 to it without addressing the drop reason, so merging them would recreate a folder with no skill, env or 001-005 (./run.sh check task=crossword-grid-numbering: "problem: skill/ must hold exactly one <name>/SKILL.md, not 0"). These files were left out and the deletion kept; the rest of PR #99 is merged
+- What changed: use-cases/006-010.json with files/ and verifiers/verifier_006-010.py: 006 a 15x15 British blocked grid; 007 a 13x13 with two black squares added in the message (the verifier applies them in code); 008 a child's asymmetric 8x8 with a walled-in white square; 009 a 9x9 'X' described in words (the verifier builds it); 010 an 11x11 Google Sheets CSV with 'x' for black
+- Review points it touches: Decision: unchanged, the task stays dropped and deleted; nothing in the PR addresses its reason (crosswords are not a common puzzle; numbering an empty grid is a step crossword tools do automatically)
+- Your update:

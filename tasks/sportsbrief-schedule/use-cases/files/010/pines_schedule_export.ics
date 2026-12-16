@@ -1,0 +1,556 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cascade Hockey League//Team Schedules//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Port Alder Pines 2026-27
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:pines-event-01@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART;VALUE=DATE:20260926
+SUMMARY:Pines Select-a-Seat Open House
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-001@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261010T020500Z
+DTEND:20261010T043500Z
+SUMMARY:Salmon Bay Steelheads at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-002@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261011T020500Z
+DTEND:20261011T043500Z
+SUMMARY:Salmon Bay Steelheads at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-003@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261017T020500Z
+DTEND:20261017T043500Z
+SUMMARY:Port Alder Pines at Columbia Gorge Gales
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-004@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261018T020500Z
+DTEND:20261018T043500Z
+SUMMARY:Port Alder Pines at Columbia Gorge Gales
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-005@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261022T020500Z
+DTEND:20261022T043500Z
+SUMMARY:Port Alder Pines at Fraser Valley Foxes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-006@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261024T020500Z
+DTEND:20261024T043500Z
+SUMMARY:Bitterroot Bison at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-007@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261025T230500Z
+DTEND:20261026T013500Z
+SUMMARY:Rainier Ridge Rams at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-008@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261029T020500Z
+DTEND:20261029T043500Z
+SUMMARY:Port Alder Pines at Klamath Kings
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-009@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261101T020500Z
+DTEND:20261101T043500Z
+SUMMARY:Klamath Kings at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-010@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261102T000500Z
+DTEND:20261102T023500Z
+SUMMARY:Klamath Kings at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-011@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261105T030500Z
+DTEND:20261105T053500Z
+SUMMARY:Siskiyou Stags at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-012@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261107T030500Z
+DTEND:20261107T053500Z
+SUMMARY:Port Alder Pines at Rainier Ridge Rams
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-013@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261108T030500Z
+DTEND:20261108T053500Z
+SUMMARY:Port Alder Pines at Rainier Ridge Rams
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-014@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261112T030500Z
+DTEND:20261112T053500Z
+SUMMARY:Port Alder Pines at Salmon Bay Steelheads
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-015@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261114T030500Z
+DTEND:20261114T053500Z
+SUMMARY:Columbia Gorge Gales at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-016@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261115T030500Z
+DTEND:20261115T053500Z
+SUMMARY:Columbia Gorge Gales at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-017@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261119T030500Z
+DTEND:20261119T053500Z
+SUMMARY:Fraser Valley Foxes at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-018@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261121T030500Z
+DTEND:20261121T053500Z
+SUMMARY:Port Alder Pines at Bitterroot Bison
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-019@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261122T030500Z
+DTEND:20261122T053500Z
+SUMMARY:Port Alder Pines at Bitterroot Bison
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-020@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261126T030500Z
+DTEND:20261126T053500Z
+SUMMARY:Salmon Bay Steelheads at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-021@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261128T030500Z
+DTEND:20261128T053500Z
+SUMMARY:Port Alder Pines at Klamath Kings
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-022@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261129T030500Z
+DTEND:20261129T053500Z
+SUMMARY:Port Alder Pines at Siskiyou Stags
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-023@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261201T030500Z
+DTEND:20261201T053500Z
+SUMMARY:Port Alder Pines at Fraser Valley Foxes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-024@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261203T030500Z
+DTEND:20261203T053500Z
+SUMMARY:Port Alder Pines at Salmon Bay Steelheads
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-025@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261205T030500Z
+DTEND:20261205T053500Z
+SUMMARY:Rainier Ridge Rams at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-026@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261206T030500Z
+DTEND:20261206T053500Z
+SUMMARY:Bitterroot Bison at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-027@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261207T000500Z
+DTEND:20261207T023500Z
+SUMMARY:Bitterroot Bison at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-028@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261210T030500Z
+DTEND:20261210T053500Z
+SUMMARY:Port Alder Pines at Siskiyou Stags
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-029@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261212T030500Z
+DTEND:20261212T053500Z
+SUMMARY:Port Alder Pines at Klamath Kings
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-030@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261213T030500Z
+DTEND:20261213T053500Z
+SUMMARY:Port Alder Pines at Klamath Kings
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-031@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261217T030500Z
+DTEND:20261217T053500Z
+SUMMARY:Fraser Valley Foxes at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-032@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261219T030500Z
+DTEND:20261219T053500Z
+SUMMARY:Port Alder Pines at Columbia Gorge Gales
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-033@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261220T030500Z
+DTEND:20261220T053500Z
+SUMMARY:Columbia Gorge Gales at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-034@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261221T000500Z
+DTEND:20261221T023500Z
+SUMMARY:Port Alder Pines at Rainier Ridge Rams
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-035@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261227T030500Z
+DTEND:20261227T053500Z
+SUMMARY:Salmon Bay Steelheads at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-036@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261228T000500Z
+DTEND:20261228T023500Z
+SUMMARY:Siskiyou Stags at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-037@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261231T030500Z
+DTEND:20261231T053500Z
+SUMMARY:Port Alder Pines at Fraser Valley Foxes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-038@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270101T020500Z
+DTEND:20270101T043500Z
+SUMMARY:Klamath Kings at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-039@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270103T030500Z
+DTEND:20270103T053500Z
+SUMMARY:Port Alder Pines at Bitterroot Bison
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-040@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270104T000500Z
+DTEND:20270104T023500Z
+SUMMARY:Port Alder Pines at Bitterroot Bison
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-041@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270107T030500Z
+DTEND:20270107T053500Z
+SUMMARY:Port Alder Pines at Siskiyou Stags
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-042@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270110T030500Z
+DTEND:20270110T053500Z
+SUMMARY:Rainier Ridge Rams at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-043@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270114T030500Z
+DTEND:20270114T053500Z
+SUMMARY:Port Alder Pines at Salmon Bay Steelheads
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-044@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270116T030500Z
+DTEND:20270116T053500Z
+SUMMARY:Port Alder Pines at Columbia Gorge Gales
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-045@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270117T030500Z
+DTEND:20270117T053500Z
+SUMMARY:Port Alder Pines at Columbia Gorge Gales
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-046@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270121T030500Z
+DTEND:20270121T053500Z
+SUMMARY:Klamath Kings at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-047@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270123T030500Z
+DTEND:20270123T053500Z
+SUMMARY:Port Alder Pines at Fraser Valley Foxes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-048@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270124T030500Z
+DTEND:20270124T053500Z
+SUMMARY:Port Alder Pines at Rainier Ridge Rams
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-049@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270128T030500Z
+DTEND:20270128T053500Z
+SUMMARY:Siskiyou Stags at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-050@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270130T030500Z
+DTEND:20270130T053500Z
+SUMMARY:Port Alder Pines at Klamath Kings
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-game-051@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20270131T030500Z
+DTEND:20270131T053500Z
+SUMMARY:Bitterroot Bison at Port Alder Pines
+LOCATION:Alder Street Coliseum\, Port Alder
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:pines-event-02@schedule.example
+DTSTAMP:20260801T160000Z
+DTSTART:20261205T200000Z
+DTEND:20261205T220000Z
+SUMMARY:Teddy Bear Toss collection drive
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

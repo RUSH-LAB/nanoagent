@@ -1,0 +1,24 @@
+Late Bloom
+Key: Ab    Tempo: 120
+
+A
+| Abmaj7 | Fm7 | Bbm7 | Eb7 |
+| Abmaj7 | Ab7 | Dbmaj7 | Dbm6 |
+| Cm7 | F7b9 | Bbm7 | Eb7 |
+| Abmaj7 | Fm7 | Bbm7 | Eb7 |
+
+A
+| Abmaj7 | Fm7 | Bbm7 | Eb7 |
+| Abmaj7 | Ab7 | Dbmaj7 | Dbm6 |
+| Cm7 | F7b9 | Bbm7 Eb7 | Ab6 |
+
+B
+| Ebm7 | Ab7 | Dbmaj7 | % |
+| Dm7b5 | G7b9 | Cm7 | F7#5 |
+| Bbm7 | Eb7 | Abmaj7 | Gm7b5 C7 |
+| Fm7 | Bb7 | Bbm7 | Eb7sus4 Eb7 |
+
+A
+| Abmaj7 | Fm7 | Bbm7 | Eb7 |
+| Abmaj7 | Ab7 | Dbmaj7 | Dbm6 |
+| Cm7 | Bdim7 | Bbm7 Eb7 | Ab6 |

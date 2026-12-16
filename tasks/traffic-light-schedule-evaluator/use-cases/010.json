@@ -1,0 +1,4 @@
+{
+  "prompt": "I was on footfall duty outside the museum. The light went green at 12:59:37. It cycles through 12 seconds of green, 4 of yellow and 17 of red. The Blue group reached it at 12:59:48, Gold at 12:59:50, Teal and Rose both at 13:00:00, and Lime at 13:00:10. Could you finish my tally with the light each group met, when they could cross and how long they waited?",
+  "verifier": "verifiers/verifier_010.py"
+}

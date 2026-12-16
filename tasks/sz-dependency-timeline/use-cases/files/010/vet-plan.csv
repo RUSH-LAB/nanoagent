@@ -1,0 +1,6 @@
+Task,Duration,Predecessors,Not Before
+Vet Clearance,0,Vet Sample Run;Observation Window,
+Vet Sample Run,3,Collect Samples,
+Collect Samples,1,Habitat Inventory,
+Observation Window,4,Keeper Log,10
+Keeper Log,2,Habitat Inventory,

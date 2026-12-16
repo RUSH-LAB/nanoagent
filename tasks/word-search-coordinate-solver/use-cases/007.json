@@ -1,0 +1,7 @@
+{
+  "prompt": "These little word-search bookmarks are going in the trail maps at our visitor center. Can you make a key for the volunteers? I can see the first few letters of TRAIL near the top but can't tell if the whole word is actually there.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "trail_bookmark.txt": "use-cases/files/007/trail_bookmark.txt"
+  }
+}

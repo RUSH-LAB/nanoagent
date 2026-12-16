@@ -1,0 +1,9 @@
+{
+  "prompt": "Hannah and Joaquim want two and a half hours to do the annual stock audit together, on either {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%A %B %o}} or {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+4d|%A %B %o}}. The shop's core hours are 10am to 3pm and it has to happen inside those. Their calendars are attached. What's the earliest they can do it?",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "Hannah.ics": "use-cases/files/009/Hannah.ics",
+    "Joaquim.ics": "use-cases/files/009/Joaquim.ics"
+  }
+}

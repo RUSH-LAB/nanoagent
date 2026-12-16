@@ -57,3 +57,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #102 (pahchangarg, pp63): Pahchan Garg (pp63) - task submissions
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: skill/free-memory/SKILL.md: the apps now come from an exported process list, a CSV with one row per process (process, app, memory in MB), an app's memory the sum of its processes, and reopen times from the person's notes, one app per line; the rules (cheapest set, protected apps, not possible, 'a short script that tries them is the reliable way') are unchanged. Cases 001-005: the per-app numbers moved from the prompts into activity_monitor.csv / task_manager.csv / processes.csv and reopen_times.txt; each app's total equals its old prompt number, so their answers are unchanged. verifiers/apps.py: new listed_from_files sums rows by app and parses 'App: 12 s' lines; verifier_001-005 call it instead of a typed-in app list. Cases 006-010 added in the same form
+- Review points it touches: Decision: the task stays dropped (unreasonable/). The revision moves the same knapsack puzzle and its reopen times from the prompt into files and adds a per-app sum; the reopen times are still the person's own list (reopen_times.txt), and the skill still says a short script that tries combinations is the reliable way. Task prompt: every prompt now names its files (001 'I saved Activity Monitor's memory list as activity_monitor.csv … and reopen_times.txt is my note'); Activity Monitor and Task Manager do not export a CSV with an App column. Verifier: EXPECTED is now computed from the case's files instead of a typed-in list
+- Your update:

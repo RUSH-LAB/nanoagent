@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #99 (jackdzi, jd125): add cases 006-010 for baseball-elimination-proof, chord-chart-transpose, crossword-grid-numbering, degree-audit-checker, secret-santa-matcher
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/ (requirements.txt, transcript.txt) and verifiers/verifier_006-010.py added, each calling the shared degree.py/audit.py on the case's files; skill, solver and cases 001-005 unchanged. 006 a retaken course: the best grade counts and its credits count once, exactly 120 credits; 007 pass/fail, C- and D+ against 'C- or better' and 'any passing grade'; 008 a course that fits two requirements must go where everything completes; 009 a CS junior audited against the Economics page; 010 a course counts toward one requirement only, electives 6 credits short
+- Review points it touches: Verifier, Corner cases: adds retakes (006), pass/fail and grade thresholds (007), and a course placement that page order gets wrong (008). Task prompt: five more prompts
+- Your update:

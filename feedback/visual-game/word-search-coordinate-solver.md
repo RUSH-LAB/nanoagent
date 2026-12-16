@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #98 (raghavbollam, rrb6): Raghav Reddy Bollam (rrb6) - task submissions
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/ (a puzzle .txt each) and verifiers/verifier_006-010.py added, each using the task's shared solver; skill, solver and cases 001-005 unchanged. 006 DRUM found in three places, one answer per word; 007 a word whose first letters appear but not the whole word; 008 words from another puzzle's list (missing words); 009 words that read as other words backwards, two on the same squares (the start end matters); 010 one-letter element symbols in the bank
+- Review points it touches: Decision: the task stays in visual-game/ as dropped; the PR adds cases and does not change the job, so the drop reason (generators print the key; a textbook grid search) is not addressed. Task prompt: five more prompts; 010's 'The one-letter symbols in the bank are intentional' exists to steer past the edge case
+- Your update:

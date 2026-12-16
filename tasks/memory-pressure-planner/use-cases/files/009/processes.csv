@@ -1,0 +1,13 @@
+Process,App,Memory (MB)
+soffice.bin,LibreOffice Calc,950
+firefox,Firefox,920
+gimp-2.10,GIMP,760
+thunderbird,Thunderbird,650
+script-fu,GIMP,490
+Isolated Web Co,Firefox,440
+vlc,VLC,300
+obsidian --type=renderer,Obsidian,280
+obsidian,Obsidian,270
+signal-desktop --type=renderer,Signal,210
+signal-desktop,Signal,190
+Isolated Web Co,Firefox,90

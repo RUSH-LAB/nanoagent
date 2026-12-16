@@ -1,0 +1,15 @@
+event_id,user_id,event_time,event_name
+ev640071,u_5192,2027-03-09 08:12,search
+ev640013,u_4120,2027-03-08 09:03,article_open
+ev640017,u_5192,2027-03-08 09:22,article_open
+ev640021,u_4120,2027-03-08 09:43,related_article
+ev640026,u_4120,2027-03-08 10:22,article_open
+ev640081,u_5337,2027-03-09 11:02,article_feedback
+ev640054,u_5192,2027-03-08 17:08,accessibility_settings
+ev640044,u_4120,2027-03-08 11:03,article_feedback
+ev640053,u_5192,2027-03-08 16:28,search
+ev640069,u_4120,2027-03-09 09:03,article_open
+ev640078,u_5337,2027-03-09 10:22,search
+ev640083,u_5337,2027-03-09 11:42,article_open
+ev640094,u_5192,2027-03-09 08:53,article_open
+ev640032,u_5192,2027-03-08 10:02,article_feedback

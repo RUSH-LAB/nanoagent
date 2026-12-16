@@ -1,0 +1,20 @@
+Night Ferry
+Key: Gb    Tempo: 66
+
+Intro
+| Gbmaj7 | Cbmaj7 | Gbmaj7 | Cbmaj7 |
+
+Verse
+| Gb | Db/F | Ebm7 | Gb/Db |
+| Cb | Gb/Bb | Abm7 | Db7sus4 Db7 |
+| Gb | Bb7/D | Ebm | Gb7/Fb |
+| Cbmaj7 | Cbm6 | Gb/Db | Db7 |
+
+Chorus
+| Cb | Db | Bbm7 | Ebm7 |
+| Abm7 | Ab7 | Cb/Db | Db7 |
+| Cb | Db | Bbm7 Eb7 | Abm7 |
+| Fb | D | Db7sus4 | Gb |
+
+Outro
+| Gbmaj7 | % | Cbmaj7 | Gbadd9 |

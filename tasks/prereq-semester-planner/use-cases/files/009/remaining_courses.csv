@@ -1,0 +1,11 @@
+Course,Title,Credits,Prerequisites
+ECE 210,Analog Signal Processing,4,
+ECE 220,Computer Systems,4,
+ECE 310,Digital Signal Processing,3,ECE 210; ECE 313
+ECE 313,Probability with Engineering Applications,3,ECE 310
+ECE 385,Digital Systems Laboratory,3,ECE 220
+ECE 391,Computer Systems Engineering,4,ECE 220
+ECE 411,Computer Organization,4,ECE 391; ECE 385
+ECE 418,Image and Video Processing,3,ECE 310
+ECE 445,Senior Design,4,ECE 411; ECE 418
+ECE 498,Senior Thesis,3,ECE 445

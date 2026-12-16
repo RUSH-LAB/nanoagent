@@ -1,0 +1,10 @@
+Safari: 15 s
+Notes: 2 s
+Lightroom: 20 s
+Mail: 6 s
+Slack: 8 s
+Music: 5 s
+Premiere Pro: 10 s
+Maps: 4 s
+Docker Desktop: 25 s
+Numbers: 12 s

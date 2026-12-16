@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #100 (WyattBellinger, wb20): Wb20 task cases
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/ (a search-results .txt each) and verifiers/verifier_006-010.py added, each using the task's shared solver; skill, solver and cases 001-005 unchanged. 006 everything gluten free for a guest with coeliac disease; 007 milk, oat milk for a vegan flatmate and granola; 008 organic vegetables only, in one order; 009 a bulk pantry stock-up in kilos, litres and cans; 010 a youth-club barbecue with halal sausages and minimum counts
+- Review points it touches: Verifier, Corner cases: adds a dietary filter on every item (006, 008, 010), one filter on one item only (007) and quantities in mixed units (009). Task prompt: five more prompts
+- Your update:

@@ -1,0 +1,11 @@
+{
+  "prompt": "need a 2 hour block for tomasz, aiyana, felix and grace sometime {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon|%a %b %o}} through {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%a %b %o}}. our office day runs 8:30 to 5:30. calendars are the .ics files here. what's the earliest 2 hours all four are free",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "Aiyana.ics": "use-cases/files/007/Aiyana.ics",
+    "Felix.ics": "use-cases/files/007/Felix.ics",
+    "Grace.ics": "use-cases/files/007/Grace.ics",
+    "Tomasz.ics": "use-cases/files/007/Tomasz.ics"
+  }
+}

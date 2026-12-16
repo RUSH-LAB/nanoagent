@@ -1,0 +1,8 @@
+{
+  "prompt": "My old ThinkPad only has 8 GB and I need to start a 2 GB virtual machine, so used memory has to come down to 6000 MB or below first. The system takes 1800 MB. I'm working in a LibreOffice Calc sheet, and Obsidian has a note I haven't saved. The process list is in processes.csv and reopen_times.txt has how long each app takes to open again. What should I close to lose the least time?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "processes.csv": "use-cases/files/009/processes.csv",
+    "reopen_times.txt": "use-cases/files/009/reopen_times.txt"
+  }
+}

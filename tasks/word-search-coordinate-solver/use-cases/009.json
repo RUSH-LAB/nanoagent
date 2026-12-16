@@ -1,0 +1,7 @@
+{
+  "prompt": "My reading group is doing a puzzle about words that become other words backwards. Could you put together the answer sheet? The kids will draw arrows, so I need to know which end each arrow starts at, even when two arrows use the same squares.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "reverse_pairs.txt": "use-cases/files/009/reverse_pairs.txt"
+  }
+}

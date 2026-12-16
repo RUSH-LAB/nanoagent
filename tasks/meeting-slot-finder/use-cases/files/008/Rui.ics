@@ -1,0 +1,73 @@
+BEGIN:VCALENDAR
+PRODID:-//Microsoft Corporation//Outlook 16.0 MIMEDIR//EN
+VERSION:2.0
+METHOD:PUBLISH
+X-WR-CALNAME:Rui
+BEGIN:VTIMEZONE
+TZID:Pacific Standard Time
+BEGIN:STANDARD
+DTSTART:16011104T020000
+RRULE:FREQ=YEARLY;BYDAY=1SU;BYMONTH=11
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:16010311T020000
+RRULE:FREQ=YEARLY;BYDAY=2SU;BYMONTH=3
+TZOFFSETFROM:-0800
+TZOFFSETTO:-0700
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T093000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T103000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E00800000075B713C7B1E09712CC7BCA1797
+STATUS:CONFIRMED
+SUMMARY:Customer call - Brightwave
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T133000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T140000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E008000000499094B59F2C32FA3AA01E0A77
+STATUS:CONFIRMED
+SUMMARY:Expense approvals
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%Y%m%d}}T160000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%Y%m%d}}T170000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E00800000040AF6B21702B03169E5B100EF6
+STATUS:CONFIRMED
+SUMMARY:Team retro
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+4d|%Y%m%d}}T130000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+4d|%Y%m%d}}T150000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E008000000B2D2671ED5C4C943FBD8268F83
+STATUS:CONFIRMED
+SUMMARY:Quarterly security training
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+END:VCALENDAR

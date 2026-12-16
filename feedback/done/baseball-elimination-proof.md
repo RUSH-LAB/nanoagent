@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #99 (jackdzi, jd125): add cases 006-010 for baseball-elimination-proof, chord-chart-transpose, crossword-grid-numbering, degree-audit-checker, secret-santa-matcher
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/ (teams.csv, schedule.csv) and verifiers/verifier_006-010.py added, each calling the shared race.py on the case's files; skill, solver and cases 001-005 unchanged. 006 North: the Sandpipers out only because a pair of rivals' combined bound is 12.5 against their best of 12 (exact comparison, no rounding); 007 South: games against the Comets themselves don't count toward the rivals, the Comets are alive; 008 South with two weekends left: a postponed game already made up is not still to play, four of six teams out; 009 an 8-team North where only a group of four or more rivals proves the Anglers out; 010 the Ferrets finished tied for most wins but are eliminated because two rivals still play each other
+- Review points it touches: Verifier, Corner cases: adds a fractional bound compared exactly (006), a made-up postponed game (008), a proof that needs four rivals (009) and a team tied for the lead yet eliminated (010). Task prompt: five more prompts
+- Your update:

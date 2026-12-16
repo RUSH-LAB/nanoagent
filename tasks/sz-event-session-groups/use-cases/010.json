@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you reconstruct the sessions from the attached bike-share kiosk events? The operations report starts a new session after more than eight idle minutes.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "events.csv": "use-cases/files/010/events.csv"
+  }
+}

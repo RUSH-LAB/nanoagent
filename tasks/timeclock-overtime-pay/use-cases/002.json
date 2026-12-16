@@ -1,0 +1,8 @@
+{
+  "prompt": "Payroll is due tomorrow for the two week period that just ended at the warehouse. I've attached the punch export from the clock. Could you give me everyone's regular and overtime hours and their gross pay? A couple of people worked a lot of extra shifts in the first week and then took time off in the second, so I want to make sure that's handled right.",
+  "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
+  "files": {
+    "PayPeriod_Punches.csv": "use-cases/files/002/PayPeriod_Punches.csv"
+  }
+}

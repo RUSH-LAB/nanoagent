@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #100 (WyattBellinger, wb20): Wb20 task cases
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/ (schedule.csv, changes.csv) and verifiers/verifier_006-010.py added, each using the task's shared solver; skill, solver and cases 001-005 unchanged. 006 a Seattle meetup with venue and program changes in one log; 007 a conference's room sheets with a Slack change log; 008 three tracks entered from New York, Berlin and Singapore; 009 an Adelaide day with room shuffles; 010 a fintech day whose change log holds corrections
+- Review points it touches: Decision (Revise: give the program as published and the organizers' changes written naturally, not a CSV export and a command list): the new cases keep the old form; their changes.csv is a Message,Change list of commands such as 'Cancel S03.', 'Move S04 to room Rainier.', 'Reschedule S07 to 2027-10-08T00:30:00Z through 2027-10-08T01:15:00Z.', so the revision asked for is not made. Task prompt: five more prompts
+- Your update:

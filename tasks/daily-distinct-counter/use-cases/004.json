@@ -1,0 +1,5 @@
+{
+  "prompt": "We had a logging outage during the catalog rollout. I still need the daily user series for April 6 to 9, 2026 for the incident review. This is the partial export we recovered.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {"recovered_events.csv": "use-cases/files/004/recovered_events.csv"}
+}

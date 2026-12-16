@@ -1,0 +1,10 @@
+Process,App,Memory (MB)
+firefox,Firefox,1000
+caphost,Zoom,430
+Isolated Web Content,Firefox,420
+Isolated Web Content,Firefox,380
+zoom.us,Zoom,370
+Terminal,Terminal,300
+WebExtensions,Firefox,300
+Calendar,Calendar,110
+CalendarAgent,Calendar,90

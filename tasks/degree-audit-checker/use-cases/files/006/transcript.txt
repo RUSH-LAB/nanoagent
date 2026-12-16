@@ -1,0 +1,60 @@
+Unofficial Transcript
+Name: Priya Natarajan
+Program: B.S. in Computer Science
+
+Fall 2022
+  COMP 140  Computational Thinking                4   A-
+  ENGL 103  Academic Writing                      3   A
+  HIST 101  World History                         3   B
+  KINE 105  Fitness                               1   A
+  MATH 101  Calculus I                            3   B+
+
+Spring 2023
+  COMP 182  Algorithmic Thinking                  4   B
+  MATH 102  Calculus II                           3   B-
+  PHYS 101  Mechanics                             4   B+
+  PSYC 101  Introduction to Psychology            3   A
+  SPAN 101  Elementary Spanish                    3   A-
+
+Fall 2023
+  COMP 215  Program Design                        4   W
+  COMP 222  Computer Organization                 4   B+
+  PHIL 101  Introduction to Philosophy            3   A-
+  PHYS 102  Electricity and Magnetism             4   C+
+  SPAN 102  Elementary Spanish II                 3   B+
+
+Spring 2024
+  ARTS 150  Drawing                               3   A
+  COMP 215  Program Design                        4   A-
+  ENGL 220  Creative Writing                      3   W
+  SOCI 101  Introduction to Sociology             3   B+
+  STAT 310  Probability and Statistics            3   B
+
+Fall 2024
+  ANTH 201  Cultural Anthropology                 3   B+
+  COMP 321  Computer Systems                      4   B-
+  COMP 382  Reasoning about Algorithms            3   B
+  MATH 354  Linear Algebra                        3   C-
+  MUSI 110  Music Theory                          3   A-
+
+Spring 2025
+  COMP 310  Software Engineering                  3   A
+  COMP 412  Compiler Construction                 4   B+
+  FILM 220  Film History                          3   A-
+  GEOG 101  World Geography                       3   B
+  RELI 101  World Religions                       3   P
+
+Fall 2025
+  ASIA 101  Asian Civilizations                   3   A-
+  COMP 340  Human-Computer Interaction            3   A-
+  COMP 440  Artificial Intelligence               3   B+
+  HIST 230  History of Science                    3   A
+  LING 200  Introduction to Linguistics           3   B+
+
+Spring 2026
+  CLAS 110  Greek Myth                            3   A
+  COMP 447  Cryptography                          3   B
+  MATH 354  Linear Algebra                        3   D+
+  PHIL 205  Ethics                                3   B
+  THEA 101  Acting                                3   A
+  WGSS 101  Gender Studies                        3   B+

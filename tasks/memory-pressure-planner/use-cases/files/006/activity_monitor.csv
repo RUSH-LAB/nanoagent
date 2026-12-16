@@ -1,0 +1,22 @@
+Process,App,Memory (MB)
+Xcode,Xcode,3210
+Docker,Docker,1360
+Simulator,Simulator,1350
+SourceKitService,Xcode,1330
+Figma,Figma,1100
+Safari,Safari,740
+launchd_sim,Simulator,630
+SpringBoard,Simulator,620
+Slack,Slack,530
+com.docker.backend,Docker,440
+com.docker.virtualization,Docker,400
+Figma Helper (Renderer),Figma,390
+Spotify,Spotify,320
+Slack Helper (Renderer),Slack,280
+XCBBuildService,Xcode,260
+Safari Web Content,Safari,250
+Safari Web Content,Safari,230
+Figma Helper (GPU),Figma,210
+Spotify Helper (Renderer),Spotify,180
+Slack Helper (GPU),Slack,90
+Safari Networking,Safari,80

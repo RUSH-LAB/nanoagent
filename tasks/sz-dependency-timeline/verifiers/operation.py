@@ -37,7 +37,9 @@ def expected(v):
 
     def finish(key):
         if key not in cache:
-            cache[key] = jobs[key].duration + max((finish(n) for n in jobs[key].needs), default=0)
+            job = jobs[key]
+            ready = max((finish(n) for n in job.needs), default=0)
+            cache[key] = job.duration + max(ready, getattr(job, "not_before", 0))
         return cache[key]
 
     rows = [{"job_id": key, "start": finish(key) - jobs[key].duration, "finish": finish(key)} for key in sorted(jobs)]

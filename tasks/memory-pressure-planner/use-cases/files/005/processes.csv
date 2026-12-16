@@ -1,0 +1,11 @@
+Process,App,Memory (MB)
+blender,Blender,5200
+krita,Krita,1800
+Google Chrome,Chrome,620
+steam,Steam,600
+Discord Helper (Renderer),Discord,380
+Discord,Discord,320
+Google Chrome Helper (Renderer),Chrome,260
+Google Chrome Helper (GPU),Chrome,220
+steamwebhelper,Steam,160
+steamwebhelper,Steam,140

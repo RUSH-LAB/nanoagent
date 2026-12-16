@@ -1,0 +1,10 @@
+{
+  "prompt": "We're doing a three hour planning workshop with Lena, Okonkwo and Rui. It can be {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%A %B %o}}, {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%A %B %o}} or {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+4d|%A %B %o}}, within 9 to 5. I exported everyone's Outlook calendar into this folder. Please find me the earliest slot that fits all three.",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "Lena.ics": "use-cases/files/008/Lena.ics",
+    "Okonkwo.ics": "use-cases/files/008/Okonkwo.ics",
+    "Rui.ics": "use-cases/files/008/Rui.ics"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm writing a regression test for our rewind code and want a hand-checked expected result. Settings: interpolation delay 80 ms, maximum rewind 280 ms, hit radius 10 units. Positions are in centimetres. Which shots in the attached shots.csv hit the target in target_history.csv, and which hit has the earliest game time?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "shots.csv": "use-cases/files/009/shots.csv",
+    "target_history.csv": "use-cases/files/009/target_history.csv"
+  }
+}

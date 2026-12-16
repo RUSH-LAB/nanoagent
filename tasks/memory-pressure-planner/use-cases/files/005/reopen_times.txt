@@ -1,0 +1,5 @@
+Krita: 9 s
+Chrome: 5 s
+Blender: 35 s
+Discord: 8 s
+Steam: 20 s

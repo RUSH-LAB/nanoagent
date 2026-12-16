@@ -1,0 +1,60 @@
+Unofficial Transcript
+Name: Marcus Hale
+Program: B.S. in Computer Science
+
+Fall 2022
+  CHEM 121  General Chemistry I                   4   B
+  COMP 140  Computational Thinking                4   B+
+  ENGL 103  Academic Writing                      3   A-
+  HIST 101  World History                         3   B+
+  MATH 101  Calculus I                            3   A-
+
+Spring 2023
+  ARTS 150  Drawing                               3   A
+  CHEM 122  General Chemistry II                  4   B-
+  COMP 182  Algorithmic Thinking                  4   B
+  MATH 102  Calculus II                           3   B+
+  PSYC 101  Introduction to Psychology            3   A-
+
+Fall 2023
+  COMP 215  Program Design                        4   A-
+  KINE 105  Fitness                               1   A
+  MATH 354  Linear Algebra                        3   B
+  PHIL 101  Introduction to Philosophy            3   B+
+  SPAN 101  Elementary Spanish                    3   A
+
+Spring 2024
+  COMP 222  Computer Organization                 4   B+
+  ELEC 303  Random Signals                        3   B-
+  MUSI 120  Music History                         3   A
+  SOCI 101  Introduction to Sociology             3   P
+  SPAN 102  Elementary Spanish II                 3   A-
+
+Fall 2024
+  ANTH 201  Cultural Anthropology                 3   A-
+  COMP 321  Computer Systems                      4   B
+  COMP 382  Reasoning about Algorithms            3   B+
+  FILM 220  Film History                          3   A
+  GEOG 101  World Geography                       3   B
+
+Spring 2025
+  COMP 310  Software Engineering                  3   B+
+  COMP 410  Operating Systems                     4   A-
+  HIST 230  History of Science                    3   A-
+  LING 200  Introduction to Linguistics           3   B+
+  RELI 101  World Religions                       3   A
+
+Fall 2025
+  ASIA 101  Asian Civilizations                   3   B+
+  CLAS 110  Greek Myth                            3   A
+  COMP 440  Artificial Intelligence               3   A-
+  ENGL 210  American Literature                   3   B+
+  WGSS 101  Gender Studies                        3   A
+
+Spring 2026
+  AFAM 101  African American Studies              3   A
+  ARCH 101  Architecture and Society              3   B
+  ENGL 220  Creative Writing                      3   B+
+  PHIL 205  Ethics                                3   A-
+  SOCI 230  Urban Sociology                       3   A-
+  THEA 101  Acting                                3   A

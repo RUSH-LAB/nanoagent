@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #98 (raghavbollam, rrb6): Raghav Reddy Bollam (rrb6) - task submissions
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/ (a folder and its archive-rules each) and verifiers/verifier_006-010.py added, each calling the shared rules.build_manifest on the case's folder; verifiers/manifest.py: the header-mismatch reason now prints the header as comma-joined text instead of a Python list (no change to what is accepted); skill and cases 001-005 unchanged. 006 a handoff folder where nothing is cleared yet (header-only manifest); 007 a file name with square brackets ('Reel [12] side A.txt') next to other reels; 008 the same arrival.txt in several hall folders (same hash, different paths); 009 only the trail indexes across nested sector folders; 010 two readings.csv that look the same in a spreadsheet but differ in bytes (line endings)
+- Review points it touches: Verifier, Corner cases: adds an empty manifest (006), brackets in a file name as literal characters (007), identical files at several paths (008) and byte-level differences such as line endings (010). Verifier, Reason: the header-mismatch reason text changed; the comparison itself is unchanged. Task prompt: five more prompts
+- Your update:

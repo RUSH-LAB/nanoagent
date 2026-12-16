@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #105 (haotianxia, sz128): Tasks (hx50, sz128): cases 006-010 for nine kept tasks, and sportsbrief-schedule, a new task
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: skill/plan-timeline/SKILL.md: a new paragraph on reading the plan from planning-export CSVs (Task, Duration, Predecessors separated by ';', a Not Before time from plan start), a step starting at the latest of time 0, its predecessors' finishes and its not-before time, and the output naming steps as the export does; rule 3 shortened. verifiers/timeline.py: new solve_exports and named_steps; verifiers/operation.py: a step's finish now adds max(ready, getattr(job, 'not_before', 0)) (jobs from the JSON plans of 001-005 have no not_before). EXPECTED of 001-005 unchanged. Cases 006-010 added: two or three exports read as one plan, a step waiting on a step in another export, a not-before time, an updated duration, a milestone with no length, a closing job on its own branch that sets the end
+- Review points it touches: Skills: the skill now also reads CSV planning exports and a not-before time. Verifier: the solver gains the export reader and not-before; the getattr default of 0 covers jobs that have no not_before field. Task prompt: five more prompts in one shape (2-3 sheets, three named steps' start and finish, the total, and in four of five 'X is now N days'); the exports have integer Duration and Not Before columns, where tools such as MS Project export dates and row-number predecessors
+- Your update:

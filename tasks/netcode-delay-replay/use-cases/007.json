@@ -1,0 +1,8 @@
+{
+  "prompt": "Small LAN server, interp 50ms, rewind limit 150ms, hitbox radius 15. Attached are shots.csv and target_history.csv from one engagement. Tell me which shots count and which one hit first in game time",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "shots.csv": "use-cases/files/007/shots.csv",
+    "target_history.csv": "use-cases/files/007/target_history.csv"
+  }
+}

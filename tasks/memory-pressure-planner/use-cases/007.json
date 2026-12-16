@@ -1,0 +1,8 @@
+{
+  "prompt": "quick one. linux box, OS sits around 2500 MB. im typing in vs code right now. process list grouped by app is in processes.csv and how long stuff takes to come back is in reopen_times.txt. i want used memory at 9000 MB or under. what do i close",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "processes.csv": "use-cases/files/007/processes.csv",
+    "reopen_times.txt": "use-cases/files/007/reopen_times.txt"
+  }
+}

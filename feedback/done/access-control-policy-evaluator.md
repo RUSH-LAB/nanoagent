@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #100 (WyattBellinger, wb20): Wb20 task cases
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/policy.json and verifiers/verifier_006-010.py added, each using the task's shared solver on the case's policy.json; skill, solver and cases 001-005 unchanged. 006 a Finance group and a finance group after a directory migration (case-sensitive group ids); 007 a user and a group both named deploy; 008 a deny for rotation students that does not cover the folder Noor deleted from; 009 folders known only by number; 010 billing-admins and whether an admin there can read everything
+- Review points it touches: Verifier, Corner cases: adds group ids that differ only in case (006), a user and a group with one name (007) and a deny whose scope is narrower than the person thinks (008). Task prompt: five more prompts
+- Your update:

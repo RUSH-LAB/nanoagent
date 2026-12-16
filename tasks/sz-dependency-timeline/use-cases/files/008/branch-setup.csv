@@ -1,0 +1,12 @@
+Task,Duration,Predecessors,Not Before
+Library Reopen,0,Public Desk Setup;Collection Check;Safety Walk,
+Safety Walk,1,Network Live;Exit Signs,
+Exit Signs,2,New Keys,
+Public Desk Setup,2,Network Live;Desk Delivery,
+Network Live,1,Router Install;Service Activation,
+Router Install,2,New Keys,
+New Keys,0,,4
+Service Activation,1,,11
+Desk Delivery,6,,
+Collection Check,2,Shelving Transfer;Barcode Check,
+Barcode Check,1,Public Desk Setup,

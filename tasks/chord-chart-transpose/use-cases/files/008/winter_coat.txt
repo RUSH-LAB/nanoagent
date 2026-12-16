@@ -1,0 +1,22 @@
+Winter Coat
+Key: Am    Tempo: 69
+
+Intro
+| Am | Am(maj7)/G# | Am7/G | D/F# |
+| F | E7sus4 | E7 | % |
+
+Verse
+| Am | Am(maj7)/G# | Am7/G | D/F# |
+| Fmaj7 | Dm7 | E7sus4 | E7 |
+| Am | Am(maj7)/G# | Am7/G | D9/F# |
+| Dm6/F | Am/E | Bm7b5 E7b9 | Am |
+
+Chorus
+| C | G/B | Am | Am/G |
+| F | C/E | Dm7 | E7 |
+| C | G/B | Am7 | A7/C# |
+| Dm | Bb | E7sus4 | E7 |
+
+Outro
+| Am | Am(maj7)/G# | Am7/G | D/F# |
+| Fmaj7 | E7b9 | Am | % |

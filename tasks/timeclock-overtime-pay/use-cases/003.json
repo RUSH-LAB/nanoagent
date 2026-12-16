@@ -1,0 +1,8 @@
+{
+  "prompt": "Here's last week's clock report from the bar. Our clock doesn't store wages, so: Jess makes 15.50 an hour, Kofi 15.50, Lena 13.25 and Omar 18.00. Lots of the shifts go past closing at 2 or 3 in the morning. What does everyone get paid this week, with the overtime split out?",
+  "verifier": "verifiers/verifier_003.py",
+  "dates": "relative",
+  "files": {
+    "clock_report.csv": "use-cases/files/003/clock_report.csv"
+  }
+}

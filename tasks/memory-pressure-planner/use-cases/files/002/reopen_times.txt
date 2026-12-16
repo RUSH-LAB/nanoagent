@@ -1,0 +1,7 @@
+Xcode: 40 s
+Figma: 12 s
+Preview: 2 s
+Slack: 9 s
+Spotify: 4 s
+Simulator: 30 s
+Safari: 6 s

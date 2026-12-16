@@ -1,0 +1,7 @@
+{
+  "prompt": "I need a pick list for 37 boxes of the 100 count chlorine test strips going out on June 16, 2027. The warehouse export is attached. Can you send the lot breakdown and say if we can cover it?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "lot_inventory.csv": "use-cases/files/009/lot_inventory.csv"
+  }
+}

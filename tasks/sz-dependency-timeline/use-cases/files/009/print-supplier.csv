@@ -1,0 +1,9 @@
+Task,Duration,Predecessors,Not Before
+Proof Approval,0,Print Proof;Sponsor Artwork,
+Print Proof,2,Layout Programme;Badge List,
+Layout Programme,3,Session Order,
+Print Badges,2,Proof Approval,
+Badge Pickup,1,Print Badges;Loading Passes,
+Sponsor Artwork,3,Sponsor Briefs,
+Sponsor Briefs,1,,
+Sponsor Signs,1,Proof Approval,

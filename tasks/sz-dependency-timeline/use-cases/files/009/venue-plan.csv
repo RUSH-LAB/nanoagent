@@ -1,0 +1,9 @@
+Task,Duration,Predecessors,Not Before
+Doors Open,0,Sound Check;Registration Ready;Room Inspection,15
+Room Inspection,1,Stage Setup;Sponsor Signs,
+Stage Setup,2,Loading Passes,
+Sound Check,1,Stage Setup;Speaker Rehearsal,
+Speaker Rehearsal,1,Session Order,
+Loading Passes,1,Venue Contract,5
+Venue Contract,3,,
+Archive Run Sheet,2,Doors Open,

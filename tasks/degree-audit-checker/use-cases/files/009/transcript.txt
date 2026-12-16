@@ -1,0 +1,38 @@
+Unofficial Transcript
+Name: Ethan Kowalski
+Program: B.S. in Computer Science
+
+Fall 2023
+  COMP 140  Computational Thinking                4   A-
+  ENGL 103  Academic Writing                      3   A
+  KINE 105  Fitness                               1   A
+  MATH 101  Calculus I                            3   B
+  PSYC 101  Introduction to Psychology            3   A-
+
+Spring 2024
+  COMP 182  Algorithmic Thinking                  4   B-
+  HIST 102  Modern History                        3   P
+  MATH 102  Calculus II                           3   C+
+  PHYS 101  Mechanics                             4   B
+  SPAN 101  Elementary Spanish                    3   B+
+
+Fall 2024
+  COMP 215  Program Design                        4   B
+  ECON 100  Principles of Economics               3   B+
+  MATH 354  Linear Algebra                        3   D
+  PHIL 101  Introduction to Philosophy            3   A-
+  PHYS 102  Electricity and Magnetism             4   C
+
+Spring 2025
+  ARTS 160  Photography                           3   A
+  COMP 222  Computer Organization                 4   C+
+  COMP 310  Software Engineering                  3   B+
+  SPAN 102  Elementary Spanish II                 3   B
+  STAT 310  Probability and Statistics            3   B-
+
+Fall 2025
+  COMP 321  Computer Systems                      4   C-
+  COMP 382  Reasoning about Algorithms            3   B
+  COMP 440  Artificial Intelligence               3   F
+  FILM 220  Film History                          3   A
+  MUSI 110  Music Theory                          3   A-

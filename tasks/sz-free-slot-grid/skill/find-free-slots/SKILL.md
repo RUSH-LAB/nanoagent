@@ -8,6 +8,13 @@ description: List every meeting slot on a fixed start-time grid that fits in som
 The person says when their window opens and closes, how long the meeting is, how often a meeting may start, and
 what is already on their calendar. List every slot they could book.
 
+When the person gives calendar exports, use the supplied date and combine the events from all calendars
+they need to be free. The CSVs carry `Subject`, `Start Date`, `Start Time`, `End Date`, `End Time`,
+and `Show As`. Dates are year-month-day and times are local 24-hour times in the same time zone. Blank times
+on an all-day entry mean midnight at the start of the date in each column. Ignore entries marked Free.
+Busy, Tentative and Out of Office all block time. Use the actual start and end dates before clipping an
+event to the date being scheduled, so an overnight event still blocks the part on that date.
+
 ## Rules
 
 - Work in minutes of the day, with clock times read as the person means them (2 in an afternoon schedule is 14:00).

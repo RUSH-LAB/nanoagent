@@ -1,0 +1,149 @@
+{
+  "users": [
+    "grace.ho",
+    "ivan.rossi",
+    "kofi.asante",
+    "sam.patel"
+  ],
+  "actions": [
+    "admin",
+    "export",
+    "read",
+    "write"
+  ],
+  "groups": [
+    {
+      "group_id": "billing-admins",
+      "member_users": [
+        "grace.ho"
+      ]
+    },
+    {
+      "group_id": "billing-team",
+      "member_users": [
+        "ivan.rossi"
+      ],
+      "member_groups": [
+        "billing-admins"
+      ]
+    },
+    {
+      "group_id": "finance-readonly",
+      "member_users": [
+        "kofi.asante"
+      ],
+      "member_groups": [
+        "billing-admins"
+      ]
+    },
+    {
+      "group_id": "all-employees",
+      "member_users": [
+        "sam.patel"
+      ],
+      "member_groups": [
+        "billing-team",
+        "finance-readonly"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "billing",
+      "parent_id": null
+    },
+    {
+      "resource_id": "billing/customers",
+      "parent_id": "billing"
+    },
+    {
+      "resource_id": "billing/invoices",
+      "parent_id": "billing"
+    },
+    {
+      "resource_id": "reports",
+      "parent_id": null
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "R-ADMIN",
+      "principal_type": "group",
+      "principal_id": "billing-admins",
+      "resource_id": "billing",
+      "actions": [
+        "admin"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "R-TEAM-RW",
+      "principal_type": "group",
+      "principal_id": "billing-team",
+      "resource_id": "billing/invoices",
+      "actions": [
+        "read",
+        "write"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "R-GRACE-INV",
+      "principal_type": "user",
+      "principal_id": "grace.ho",
+      "resource_id": "billing/invoices",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": false
+    },
+    {
+      "rule_id": "R-ALL-REPORTS",
+      "principal_type": "group",
+      "principal_id": "all-employees",
+      "resource_id": "reports",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "R-FIN-EXPORT",
+      "principal_type": "group",
+      "principal_id": "finance-readonly",
+      "resource_id": "reports",
+      "actions": [
+        "export",
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    },
+    {
+      "rule_id": "R-CUST-NO-EXPORT",
+      "principal_type": "group",
+      "principal_id": "all-employees",
+      "resource_id": "billing/customers",
+      "actions": [
+        "export"
+      ],
+      "effect": "deny",
+      "propagate": true
+    },
+    {
+      "rule_id": "R-KOFI-CUST",
+      "principal_type": "user",
+      "principal_id": "kofi.asante",
+      "resource_id": "billing/customers",
+      "actions": [
+        "read"
+      ],
+      "effect": "allow",
+      "propagate": true
+    }
+  ]
+}
