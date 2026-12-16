@@ -160,6 +160,7 @@ class Model(Enum):
     GPT_6_LUNA = "openai/gpt-6-luna"
     GEMINI_3_1_FLASH_LITE = "google/gemini-3.1-flash-lite"
     GEMINI_3_5_FLASH_LITE = "google/gemini-3.5-flash-lite"
+    QWEN3_CODER_NEXT = "qwen/qwen3-coder-next"
 
 
 @dataclass

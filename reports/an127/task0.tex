@@ -1,0 +1,119 @@
+\paragraph{mbpp-concept-tagger.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 22,562 & 28,580 & 2,836 & 30/30 & 11.9 \\
+deepseek-v4.1-flash-1017 & pi & 4,851 & 9,667 & 1,438 & 10/10 & 8.7 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 24,593 & 31,621 & 2,924 & 30/30 & 11.0 \\
+qwen3-coder-next & codex & 44,698 & 51,715 & 1,428 & 1/10 & 38.9 \\
+qwen3-coder-next & pi & 2,189 & 4,041 & 236 & 1/10 & 7.4 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: qwen3-coder-next, codex, case 001: 'remove\_Occ.py: conditional, loop' should be 'remove\_Occ.py: loop, conditional'; qwen3-coder-next, codex, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 003: 'freq\_count.py: import, dict\_or\_set' should be 'freq\_count.py: dict\_or\_set, import'; qwen3-coder-next, codex, case 004: 'Node.py: class\_def, import, loop, conditional' should be 'Node.py: loop, conditional, class\_def, import'; qwen3-coder-next, codex, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 006: 'emails.py: import, regex' should be 'emails.py: dict\_or\_set, regex, import'; qwen3-coder-next, codex, case 007: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3-coder-next, codex, case 009: 'merge.py: conditional, loop' should be 'merge.py: loop, conditional, recursion'; qwen3-coder-next, pi, case 001: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 004: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3-coder-next, pi, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 007: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 010: HTTP 429: the provider (Parasail) rate-limited the model.
+
+\paragraph{prompt-context-packer.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 49,890 & 58,332 & 3,472 & 30/30 & 15.2 \\
+deepseek-v4.1-flash-1017 & pi & 26,432 & 32,844 & 3,173 & 9/10 & 14.4 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 28,087 & 35,648 & 2,591 & 30/30 & 10.6 \\
+qwen3-coder-next & codex & 46,656 & 54,032 & 2,045 & 1/10 & 61.7 \\
+qwen3-coder-next & pi & 1,325 & 3,033 & 260 & 0/10 & 8.5 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, case 002: the answer is ['` is below.', '\textless{}answer\textgreater{}', 'Examples: mbpp-912, mbpp-608, mbpp-918', 'Tokens: 772'], not ['Examples: mbpp-912, mbpp-608, mbpp-918', 'Tokens: 7...; qwen3-coder-next, codex, case 001: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 004: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 007: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 008: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 001: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 004: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 007: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 008: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 010: HTTP 429: the provider (Parasail) rate-limited the model.
+
+\paragraph{retrieval-metrics-auditor.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 22,511 & 27,735 & 2,034 & 30/30 & 8.7 \\
+deepseek-v4.1-flash-1017 & pi & 7,539 & 12,071 & 1,751 & 10/10 & 6.7 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 20,757 & 26,404 & 2,285 & 29/30 & 8.1 \\
+qwen3-coder-next & codex & 20,102 & 24,915 & 1,050 & 2/10 & 27.4 \\
+qwen3-coder-next & pi & 3,686 & 5,858 & 711 & 1/10 & 17.8 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, codex-few-calls, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3-coder-next, codex, case 003: 'Recall@5: 0.6937' should be 'Recall@5: 0.6938'; qwen3-coder-next, codex, case 004: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 007: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 008: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 010: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 001: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 004: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 007: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 008: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 010: HTTP 429: the provider (Parasail) rate-limited the model.
+
+\paragraph{llm-trace-auditor.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 20,800 & 25,911 & 2,104 & 30/30 & 8.1 \\
+deepseek-v4.1-flash-1017 & pi & 8,973 & 13,998 & 1,976 & 10/10 & 7.3 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 24,294 & 30,215 & 2,279 & 29/30 & 7.9 \\
+qwen3-coder-next & codex & 30,010 & 35,460 & 1,436 & 2/10 & 36.9 \\
+qwen3-coder-next & pi & 3,168 & 5,467 & 687 & 1/10 & 21.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, codex-few-calls, case 003: 'Latency ms: 4704.0' is wrong: it should be 'Latency ms: 4704'; qwen3-coder-next, codex, case 002: 'Critical path: run-03, run-01' is wrong: it should be 'Critical path: run-03, run-06'; qwen3-coder-next, codex, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3-coder-next, codex, case 004: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 008: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 010: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 001: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 007: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 008: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 010: HTTP 429: the provider (Parasail) rate-limited the model.
+
+\paragraph{harness-run-comparison.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 36,535 & 44,124 & 2,859 & 29/30 & 11.3 \\
+deepseek-v4.1-flash-1017 & pi & 21,683 & 28,153 & 2,905 & 10/10 & 13.0 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 32,081 & 39,601 & 2,943 & 29/30 & 9.9 \\
+qwen3-coder-next & codex & 51,149 & 59,881 & 2,098 & 1/10 & 71.4 \\
+qwen3-coder-next & pi & 3,168 & 5,217 & 281 & 0/10 & 11.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, codex, case 009: 'rush astra --variant stop: passed 1/3, unscored 0, input 34766, output 4088, time 74.4 s, vs baseline +0.0\%' should be 'rush astra --variant stop: passed 1/...; deepseek-v4.1-flash-1017, codex-few-calls, case 010: 'rush astra --variant base: passed 8/9, unscored 0, input 24742, output 4534, time 55.2 s, vs baseline 7.3\%' should be 'rush astra --variant base: passed 8/9...; qwen3-coder-next, codex, case 001: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 004: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 007: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 010: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 001: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 004: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3-coder-next, pi, case 008: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 010: HTTP 429: the provider (Parasail) rate-limited the model.
+
+\paragraph{lsh-ast-canonicalizer.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 367,782 & 398,916 & 51,114 & 27/30 & 160.3 \\
+deepseek-v4.1-flash-1017 & pi & 182,566 & 198,820 & 27,308 & 5/10 & 508.9 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 143,488 & 164,585 & 35,843 & 29/30 & 107.5 \\
+qwen3-coder-next & codex & 508,781 & 574,135 & 21,846 & 0/10 & 489.1 \\
+qwen3-coder-next & pi & 22,810 & 29,181 & 3,826 & 0/10 & 85.8 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, codex, case 001: word\_count\_canonical.py's code line 37 is '    global var\_15, var\_16', not '    global var\_16, var\_15'; deepseek-v4.1-flash-1017, codex, case 010: loans\_canonical.py's code line 16 is '    def func\_1(var\_7, var\_8):', not '    def func\_1(var\_7, date):'; deepseek-v4.1-flash-1017, codex, case 010: loans\_canonical.py's code line 16 is '    def func\_1(var\_7, var\_8):', not '    def func\_1(var\_7, date):'; deepseek-v4.1-flash-1017, pi, case 001: the harness timed out; deepseek-v4.1-flash-1017, pi, case 003: the harness timed out; deepseek-v4.1-flash-1017, pi, case 004: the harness timed out; deepseek-v4.1-flash-1017, pi, case 008: the harness timed out; deepseek-v4.1-flash-1017, pi, case 010: the harness timed out; deepseek-v4.1-flash-1017, codex-few-calls, case 002: maria\_lab4\_canonical.py's code line 9 is '    global var\_5, var\_6', not '    global var\_6, var\_5'; qwen3-coder-next, codex, case 001: word\_count\_canonical.py's code line 14 is 'class class\_0:', not 'class Summary:'; qwen3-coder-next, codex, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 004: the harness timed out; qwen3-coder-next, codex, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 006: the harness timed out; qwen3-coder-next, codex, case 007: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, codex, case 008: the harness timed out; qwen3-coder-next, codex, case 009: the connection to the provider was reset; qwen3-coder-next, codex, case 010: the connection to the provider was reset; qwen3-coder-next, pi, case 001: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 004: there is no report\_canonical.py; qwen3-coder-next, pi, case 005: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 006: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 007: log\_summary\_canonical.py's code line 9 is 'LINE = re.compile(', not 'var\_0 = re.compile('; qwen3-coder-next, pi, case 008: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 009: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 010: HTTP 429: the provider (Parasail) rate-limited the model.
+
+\paragraph{lsh-ast-shingler.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 39,671 & 45,153 & 2,394 & 30/30 & 12.9 \\
+deepseek-v4.1-flash-1017 & pi & 12,685 & 17,934 & 1,529 & 10/10 & 8.3 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 26,492 & 31,359 & 1,929 & 30/30 & 10.3 \\
+qwen3-coder-next & codex & 48,730 & 59,382 & 2,323 & 7/10 & 67.6 \\
+qwen3-coder-next & pi & 12,557 & 18,527 & 1,212 & 4/10 & 35.5 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: qwen3-coder-next, codex, case 001: line 2 is 'Module -\textgreater{} FunctionDef -\textgreater{} arguments,1', expected 'Module FunctionDef arguments,1'; qwen3-coder-next, codex, case 003: line 2 is '"(\'Module\', \'Assign\', \'Assign\', \'Assign\')",1', expected 'Module Assign Name Constant,1'; qwen3-coder-next, codex, case 004: line 1 is 'node\_type,count', expected 'shingle,count'; qwen3-coder-next, pi, case 001: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 002: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 004: line 5 is 'FunctionDef,4', expected 'Constant,2'; qwen3-coder-next, pi, case 006: the connection to the provider was reset; qwen3-coder-next, pi, case 007: line 2 is '"(\'Module\', \'ImportFrom\', \'ClassDef\', \'If\')",1', expected 'Module ImportFrom alias ClassDef,1'; qwen3-coder-next, pi, case 008: line 6 is 'Name Store,5', expected 'Name Subscript,1'.
+
+\paragraph{lsh-band-matcher.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 25,118 & 30,434 & 1,391 & 30/30 & 15.6 \\
+deepseek-v4.1-flash-1017 & pi & 10,893 & 17,827 & 1,208 & 10/10 & 8.1 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 22,775 & 30,107 & 1,468 & 30/30 & 13.1 \\
+qwen3-coder-next & codex & 762,106 & 803,438 & 6,524 & 5/10 & 151.7 \\
+qwen3-coder-next & pi & 49,248 & 75,666 & 2,116 & 6/10 & 128.0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: qwen3-coder-next, codex, case 001: no \textless{}answer\textgreater{} block in the final reply; qwen3-coder-next, codex, case 002: no \textless{}answer\textgreater{} block in the final reply; qwen3-coder-next, codex, case 003: no \textless{}answer\textgreater{} block in the final reply; qwen3-coder-next, codex, case 007: the harness timed out; qwen3-coder-next, codex, case 010: no \textless{}answer\textgreater{} block in the final reply; qwen3-coder-next, pi, case 002: the harness timed out; qwen3-coder-next, pi, case 003: HTTP 429: the provider (Parasail) rate-limited the model; qwen3-coder-next, pi, case 009: no \textless{}answer\textgreater{} block in the final reply; qwen3-coder-next, pi, case 010: no \textless{}answer\textgreater{} block in the final reply.
+
+\paragraph{lsh-markdown-auditor.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 37,939 & 43,961 & 4,769 & 30/30 & 18.9 \\
+deepseek-v4.1-flash-1017 & pi & 19,213 & 24,196 & 3,247 & 10/10 & 13.1 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 27,349 & 33,195 & 3,520 & 30/30 & 14.9 \\
+qwen3-coder-next & codex & 2,420,294 & 2,465,250 & 4,206 & 1/10 & 144.9 \\
+qwen3-coder-next & pi & 103,334 & 124,797 & 5,975 & 1/10 & 183.6 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: qwen3-coder-next, codex, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, codex, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, codex, case 003: got '6: syntax error on line 1', expected '13: ok'; qwen3-coder-next, codex, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, codex, case 005: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, codex, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, codex, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, codex, case 008: the harness timed out; qwen3-coder-next, codex, case 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, pi, case 001: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, pi, case 002: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, pi, case 004: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, pi, case 005: the harness timed out; qwen3-coder-next, pi, case 006: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, pi, case 007: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, pi, case 008: got 'l: ok', expected '20: ok'; qwen3-coder-next, pi, case 009: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{}; qwen3-coder-next, pi, case 010: got '- line 10: ok', expected '10: ok'.
+
+\paragraph{lsh-minhash-signer.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 23,936 & 27,978 & 1,408 & 30/30 & 8.8 \\
+deepseek-v4.1-flash-1017 & pi & 6,131 & 10,876 & 1,165 & 10/10 & 6.7 \\
+deepseek-v4.1-flash-1017 & codex-few-calls & 20,002 & 24,071 & 1,346 & 30/30 & 7.5 \\
+qwen3-coder-next & codex & 64,858 & 77,022 & 2,489 & 7/10 & 48.3 \\
+qwen3-coder-next & pi & 7,603 & 14,892 & 1,366 & 6/10 & 23.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: qwen3-coder-next, codex, case 002: the answer has 'h0: 231759777337394103' where 'h0: 23940920686238522' belongs; qwen3-coder-next, codex, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3-coder-next, codex, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3-coder-next, pi, case 003: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3-coder-next, pi, case 005: the answer has 'h0: 4341191351930729' where 'h0: 7015037191279400' belongs; qwen3-coder-next, pi, case 008: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block; qwen3-coder-next, pi, case 010: the final reply has no \textless{}answer\textgreater{} ... \textless{}/answer\textgreater{} block.
