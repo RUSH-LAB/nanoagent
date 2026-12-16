@@ -51,7 +51,7 @@ TBA
 
 ### PR #53 (Easy-Bob, zs56): Tasks: use cases 006-010 for four tasks and the new transit-fare-check task (zs56)
 - Merged: yes
-- What changed: added use cases 006-010 (five more field formats: a Canadian postal code, US phone numbers in exactly two forms, warehouse bin locations from a handbook section, and two more; verifier_006.py-010.py). Skill, cases 001-005 and the solver unchanged.
+- What changed: added use cases 006-010 (five more field formats: a Canadian postal code, US phone numbers in exactly two forms, a DD/MM birthday with only real days (29/02 allowed), a 0-100 discount percentage with at most two decimals, warehouse bin locations from a handbook section; verifier_006.py-010.py). Skill, cases 001-005 and the solver unchanged.
 - Review points it touches:
   - Decision (drop: developer-only, textbook regex exercises): not addressed.
   - Difficulty: PR's Codex pilot 10/10 right, 3.2 mean tool calls.
