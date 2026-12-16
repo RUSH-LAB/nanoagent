@@ -32,6 +32,8 @@
 \begin{document}
 \maketitle
 
+\noindent This report tests whether an exact data-query tool, added to the pi harness as the variant data-query, lets a coding agent answer five log-triage tasks with fewer model calls. On DeepSeek V4.1 Flash, over \cmp{DataQuery}{All}{\Ds}{Runs} runs per harness (fifty cases, three repeats each), data-query got \cmp{DataQuery}{All}{\Ds}{Right} right like pi, with \cmp{Change}{All}{\Ds}{Calls}\% fewer model calls and \cmp{Change}{All}{\Ds}{Seconds}\% less time, both significant by paired bootstrap tests. On Qwen 3.7 Flash runs right fell from pi's \cmp{Pi}{All}{\Qw}{Right} to \cmp{DataQuery}{All}{\Qw}{Right}, a loss significant only on blast-radius, where the model went to the tool without reading the skill's answer format. A follow-up prompt, written after those results, tells the model to read the skill first; on Qwen it got \cmp{DataQueryVTwo}{All}{\Qw}{Right} runs right against pi's \cmp{Pi}{All}{\Qw}{Right} ($p = \num{StatVTwoAll\Qw P}$), a lead that a held-out test has to confirm. In Task 0 every reference harness ran on both models, and dsh produced no comparable runs because of a proxy error in rebuilding its transcripts.
+
 \section*{0. Explore and Evaluate the Benchmark (Task 0)}
 % The reference harnesses on your tasks (5 per team member) on two or more models, with the sweep commands; what succeeds, what fails and why.
 The reference harnesses ran on my five triage tasks, ten cases each, on two models: \texttt{deepseek/\allowbreak deepseek-v4.1-flash-1017}, the benchmark's default, and \texttt{qwen/qwen3.7-flash}, which I added to \texttt{benchmark/config.yaml} (provider Alibaba, its list prices). One sweep per model, DeepSeek first:
@@ -82,6 +84,7 @@ All five ask for exact answers, and the access logs run to thousands or tens of 
 
 \paragraph{Difficulty.} By the course rule, a task's level is its mean tool calls over its cases with the reference Codex harness on the default model (easy at 2 or fewer, medium above 2 up to 4, hard above 4). The table takes each case's Codex run on DeepSeek from Task 0; no run was made for it.
 \input{difficulty.tex}
+\noindent These means differ from the pilot table in PR \#90 (heavy-hitters 4.0, log-templates 5.4, blast-radius 5.6, similar-incidents 4.8, root-cause 4.2) because the pilot counted tool calls the same way over other runs: Codex's pilot runs, on the same prompts and skills, made before cases 006 to 010 were committed (so under an earlier task code hash); with one run per case the mean moves from run to run, and the pilot put heavy-hitters at exactly 4.0, medium.
 
 \section*{2. Task Validation}
 % How each verifier computes the answer with code and why it catches every corner case; the prompts of verifiers you wrote or changed.
@@ -104,7 +107,7 @@ In the DeepSeek pilot, Codex never printed a whole file: it ran \texttt{head} an
 
 Hypothesis: on tasks whose answer is a count or a group-by over a table, the tool replaces the look-then-script loop, so the agent makes fewer model calls and finishes sooner, with no loss of accuracy since the counts are exact. On tasks the tool does not fit, it should cost a little: its definition and prompt add input tokens to every model call.
 
-\paragraph{Why the sketch idea was dropped.} My first idea, in the handoff prompt quoted in section 2, was a tool that profiles files with streaming sketches: Misra-Gries for the top values and HyperLogLog for distinct counts. I dropped it for three reasons. Every skill asks for an exact answer, such as an exact count of users or the one endpoint with the most errors, so an approximate count can make the answer wrong. The files are small enough to count exactly: the largest case file has \LargestFileLines{} lines, and one pass over it is cheap. And Task 0 showed that the cost lies in round trips: Codex and pi looked at a file's head and counted with scripts, and each model call resends the conversation. pi's DeepSeek runs averaged \cmp{Pi}{All}{\Ds}{Calls} model calls and \cmp{Pi}{All}{\Ds}{Input} input tokens per run, fewer tokens than the largest file has lines.
+\paragraph{Why the sketch idea was dropped.} My first idea, in the handoff prompt quoted in section 2, was a tool that profiles files with streaming sketches: Misra-Gries for the top values and HyperLogLog for distinct counts. I dropped it for three reasons. Every skill asks for an exact answer, such as an exact count of users or the one endpoint with the most errors, so an approximate count can make the answer wrong. The files are small enough to count exactly: the largest case file has \LargestFileLines{} lines, and one pass over it is cheap. And Task 0 showed that the cost lies in round trips: Codex and pi looked at a file's head and counted with scripts, and each model call resends the conversation. pi's DeepSeek runs averaged \cmp{Pi}{All}{\Ds}{Calls} model calls and \cmp{Pi}{All}{\Ds}{Input} input tokens per run.
 
 \section*{4. Dataset Design and Variation}
 % Why your tasks suffice, how they vary, and how the evaluation measures your idea and not something else.
