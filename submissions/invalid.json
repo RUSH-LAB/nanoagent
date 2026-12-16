@@ -99,11 +99,6 @@
     "category": "not a real request",
     "reason": "crosswords are not a common puzzle, and the task does not solve one: it only puts the clue numbers on an empty grid, a step every crossword-making tool does automatically, so no one would ask for it"
   },
-  "daily-distinct-counter": {
-    "valid": false,
-    "category": "general coding exercise",
-    "reason": "counting distinct (UTC day, ID) pairs in a CSV is a general coding exercise any model can do without the skill, and the skill's own rules that change answers (IDs kept as opaque strings in 003 and 006) go against what the prompts ask"
-  },
   "dead-end-escape-route": {
     "valid": false,
     "category": "general coding exercise",
