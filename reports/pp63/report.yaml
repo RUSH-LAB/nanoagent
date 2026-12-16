@@ -1,0 +1,14 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+tasks: [meeting-slot-finder, memory-pressure-planner, netcode-delay-replay, prereq-semester-planner, timeclock-overtime-pay, word-search-coordinate-solver, archive-manifest-builder, dns-zone-resolution-simulator, traffic-light-schedule-evaluator, daily-distinct-counter]
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, google/gemini-3.1-flash-lite]
+# The harnesses of your runs: the reference harnesses for Task 0, then your own.
+harnesses: [claude, codex, hermes, pi, dsh, pi-toolcache, pi-toolcache-batch, pi-toolcache-v5]
+# The harness the variant builds on, and the variant: repeats.tex compares them call by call (repeats.py).
+base: pi
+variant: pi-toolcache
+# The batch-read variants (versions 4 and 5), each compared with the base on each of these models; batch.tex reports their use.
+batch: [pi-toolcache-batch, pi-toolcache-v5]
+batch_models: [deepseek/deepseek-v4.1-flash-1017, google/gemini-3.1-flash-lite]
