@@ -1,0 +1,8 @@
+{
+  "prompt": "Final schedule for the fintech day please, from the attached export and our ops channel's change log. Several of the posts were corrections. I need the sessions, the cancellations and whatever clashes remain.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "schedule.csv": "use-cases/files/010/schedule.csv",
+    "changes.csv": "use-cases/files/010/changes.csv"
+  }
+}

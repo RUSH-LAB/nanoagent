@@ -1,0 +1,9 @@
+Message,Change
+LDN-01,Cancel S04.
+LDN-02,Swap rooms of S04 and S06.
+LDN-03,Reschedule S04 to 2027-06-17T09:30:00Z through 2027-06-17T10:00:00Z.
+LDN-04,Cancel S03.
+LDN-05,Move S07 to room Fleet.
+LDN-06,Reinstate S03.
+LDN-07,Reschedule S02 to 2027-06-17T10:45:00+01:00 through 2027-06-17T11:30:00+01:00.
+LDN-08,Cancel S03.

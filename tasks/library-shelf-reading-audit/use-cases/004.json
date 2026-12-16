@@ -1,0 +1,8 @@
+{
+  "prompt": "Forwarding the scan from the neighborhood history alcove. We just took down the display there. Can you prepare the exceptions sheet for the branch staff?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Catalog shelf list.csv": "use-cases/files/004/Catalog shelf list.csv",
+    "Shelf scan 01.csv": "use-cases/files/004/Shelf scan 01.csv"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "I had to swap batteries halfway down the field guide shelves and the scanner made another file when I restarted. Could you turn the two scans and the shelf list into one audit before I hand off to Priya?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "Catalog shelf list.csv": "use-cases/files/010/Catalog shelf list.csv",
+    "Shelf scan 01.csv": "use-cases/files/010/Shelf scan 01.csv",
+    "Shelf scan 02.csv": "use-cases/files/010/Shelf scan 02.csv"
+  }
+}

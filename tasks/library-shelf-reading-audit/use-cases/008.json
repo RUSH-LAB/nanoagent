@@ -1,0 +1,8 @@
+{
+  "prompt": "One of the repair manuals still has a sticker from the old library system. Could you check the makerspace scan and leave an exceptions sheet for whoever is on the desk next?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "Catalog shelf list.csv": "use-cases/files/008/Catalog shelf list.csv",
+    "Shelf scan 01.csv": "use-cases/files/008/Shelf scan 01.csv"
+  }
+}

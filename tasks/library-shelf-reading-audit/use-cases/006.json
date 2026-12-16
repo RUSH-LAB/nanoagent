@@ -1,0 +1,8 @@
+{
+  "prompt": "The display came back from the teaching garden and I need a search list for the books that still aren't accounted for. The catalog list and my inventory scan are attached. Could you make the shelf audit for the next volunteer?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "Catalog shelf list.csv": "use-cases/files/006/Catalog shelf list.csv",
+    "Shelf scan 01.csv": "use-cases/files/006/Shelf scan 01.csv"
+  }
+}
