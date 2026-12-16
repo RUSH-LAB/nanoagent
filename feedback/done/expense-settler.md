@@ -47,3 +47,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #53 (Easy-Bob, zs56): Tasks: use cases 006-010 for four tasks and the new transit-fare-check task (zs56)
+- Merged: yes
+- What changed: added use cases 006-010 (an already even roommate sheet where someone claims a few cents, fewest-payments traps, a camping trip described in words with a refund (008), a lake house shared by two families and a friend, leftover cents; files and verifier_006.py-010.py). Skill, cases 001-005 and the solver unchanged.
+- Review points it touches:
+  - Difficulty (hard): PR's Codex pilot 9/10 right, 5.7 mean tool calls.
+- Your update:

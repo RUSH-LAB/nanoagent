@@ -47,3 +47,13 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #53 (Easy-Bob, zs56): Tasks: use cases 006-010 for four tasks and the new transit-fare-check task (zs56)
+- Merged: yes
+- What changed: added use cases 006-010 (deadlines in Montreal, Quebec; Victoria, Australia; Wellington, New Zealand; France; Houston, Texas; verifier_006.py-010.py). verifiers/holidays.json gains CA, AU, NZ and FR public holidays for 2025-2026 from Nager.Date (entries added only, none changed). Skill, cases 001-005 and days.py/deadlines.py unchanged.
+- Review points it touches:
+  - Verifier: the saved holiday data now covers four more countries; the new cases rely on regional holidays (Quebec, Victoria, Wellington, Texas).
+  - Difficulty (medium): PR's Codex pilot 10/10 right, 3.4 mean tool calls.
+- Your update:

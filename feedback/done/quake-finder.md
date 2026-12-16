@@ -47,3 +47,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #53 (Easy-Bob, zs56): Tasks: use cases 006-010 for four tasks and the new transit-fare-check task (zs56)
+- Merged: yes
+- What changed: added use cases 006-010 (saved USGS event lists for Taipei (Chi-Chi 1999 aftershocks), Reykjavik twice, Tokyo 2005, Honolulu 2006; they include an empty year, a quake that falls in the next year in local time and one exactly at the minimum magnitude; files and verifier_006.py-010.py). Skill, cases 001-005 and the solver unchanged.
+- Review points it touches:
+  - Task prompt / Difficulty: the review says the agent queries the USGS catalog itself; the new cases attach saved event lists. PR's Codex pilot 10/10 right, 3.6 mean tool calls.
+- Your update:
