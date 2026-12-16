@@ -1,0 +1,7 @@
+{
+  "prompt": "need the climate and transport layers for the new city open data map. json or geojson only, through rest or the hub, updated 2022 onward. registry dump is in here, make the catalog",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "registry_export.json": "use-cases/files/010/registry_export.json"
+  }
+}

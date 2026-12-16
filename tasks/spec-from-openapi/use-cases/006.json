@@ -1,0 +1,8 @@
+{
+  "prompt": "We ship most of our furniture from Asia with Tidewater Freight, and the receiving team wants the shipments that are still on their way pulled into our warehouse so they can plan around them. Only the ones in transit, since we already track the delivered ones from the invoices. Their OpenAPI document is in the folder and you can query their API to check it. Could you write the source spec?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "tidewater-freight-openapi.json": "use-cases/files/006/tidewater-freight-openapi.json",
+    ".api/session.bin": "use-cases/files/006/.api/session.bin"
+  }
+}

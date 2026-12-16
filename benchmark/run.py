@@ -157,6 +157,7 @@ class Model(Enum):
 
     DEEPSEEK_V4_1_FLASH = "deepseek/deepseek-v4.1-flash-1017"
     GPT_OSS_120B = "openai/gpt-oss-120b"
+    QWEN3_7_FLASH = "qwen/qwen3.7-flash"
 
 
 @dataclass

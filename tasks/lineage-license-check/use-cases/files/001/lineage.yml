@@ -1,0 +1,61 @@
+# Lineage for the Active Transportation analytics products.
+# Keep this in sync with the dbt project: every model we publish or share
+# outside the bureau has an entry here. Sources are catalog ids.
+version: 3
+datasets:
+  - name: bikeshare_station_demand
+    title: Bike Share Station Demand 2025
+    owner: active-transportation-analytics
+    description: Hourly expected trip starts and ends per bike share station, with weather and neighbourhood context.
+    inputs:
+      - dataset: trips_cleaned
+      - dataset: station_context
+
+  - name: trips_cleaned
+    title: Bike share trips, cleaned
+    owner: active-transportation-analytics
+    description: Trips with test rides, rebalancing moves and trips under 60 seconds removed; matched to the bike network.
+    inputs:
+      - source: biketown-trips-2025
+      - source: pbot-bike-network
+      - dataset: weather_daily
+
+  - name: weather_daily
+    title: Daily weather, Portland
+    owner: active-transportation-analytics
+    description: Daily precipitation and max/min temperature at PDX, gaps filled from the reanalysis series.
+    inputs:
+      - source: noaa-ghcnd-usw00024229
+      - source: openmeteo-hist-pdx
+
+  - name: station_context
+    title: Station neighbourhood context
+    owner: active-transportation-analytics
+    description: Per-station 400 m buffer features (population, jobs, bike lanes nearby).
+    inputs:
+      - dataset: census_tract_features
+      - source: pbot-bike-network
+      - source: biketown-stations-2025
+
+  - name: census_tract_features
+    title: Census tract features
+    owner: active-transportation-analytics
+    description: Population, median income and zero-car households per tract.
+    inputs:
+      - source: acs-2023-5yr-tracts
+      - source: lodes8-or-wac-2022
+
+  - name: scooter_complaints_monthly
+    title: E-scooter complaints by month
+    owner: active-transportation-analytics
+    description: 311 complaints about e-scooters, by district and month. Internal only.
+    inputs:
+      - source: pdx-311-requests
+      - source: pbot-bike-network
+
+  - name: parking_occupancy_downtown
+    title: Downtown parking occupancy
+    owner: parking-ops
+    description: Occupancy by blockface from the payment vendor's sessions.
+    inputs:
+      - source: parkmobile-sessions-2025

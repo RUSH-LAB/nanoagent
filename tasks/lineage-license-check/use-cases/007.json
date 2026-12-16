@@ -1,0 +1,9 @@
+{
+  "prompt": "Hi, the School Streets air quality results for this school year are ready, and the team want them on Open Data Bristol under the Open Government Licence like everything else we publish. Could you check that every input actually lets us do that, and give me the list of attributions for the metadata? Our lineage, the catalogue export and the licence compatibility table are attached. Thanks, Priya",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "lineage.yml": "use-cases/files/007/lineage.yml",
+    "data-catalogue-export.csv": "use-cases/files/007/data-catalogue-export.csv",
+    "licence-compatibility.csv": "use-cases/files/007/licence-compatibility.csv"
+  }
+}

@@ -1,0 +1,66 @@
+# Bristol City Council - Insight, Performance & Intelligence
+# Dataset lineage for the Open Data Bristol pipeline.
+# inputs: dataset = one of ours below, source = id in the data catalogue
+datasets:
+  - name: school_streets_aq_2026
+    title: School Streets air quality monitoring, 2025/26
+    owner: ipi-environment
+    description: >
+      Hourly NO2 and PM2.5 at the 14 School Streets sites and their control
+      streets, before and after the closures, with traffic counts and weather.
+    inputs:
+      - dataset: sensor_readings_calibrated
+      - dataset: traffic_counts_hourly
+      - dataset: site_register
+      - dataset: street_context
+
+  - name: sensor_readings_calibrated
+    title: Low-cost sensor readings, calibrated
+    owner: ipi-environment
+    description: Raw sensor feeds co-located with the AURN reference site for calibration.
+    inputs:
+      - source: airly-sensor-feed-bristol
+      - source: defra-aurn-bristol-st-pauls
+      - dataset: weather_hourly
+      - dataset: site_register
+
+  - name: weather_hourly
+    title: Hourly weather, Bristol
+    owner: ipi-environment
+    inputs:
+      - source: metoffice-midas-open-filton
+      - source: uwe-rooftop-station
+
+  - name: traffic_counts_hourly
+    title: Hourly traffic counts at School Streets
+    owner: ipi-transport
+    inputs:
+      - source: bcc-atc-counts-2025
+      - source: dft-road-traffic-counts
+      - dataset: site_register
+
+  - name: site_register
+    title: School Streets site register
+    owner: ipi-transport
+    description: Sites, closure times and control streets, with school and street locations.
+    inputs:
+      - source: dfe-gias-establishments
+      - source: os-open-roads
+      - source: bcc-school-streets-orders
+
+  - name: street_context
+    title: Street context per site
+    owner: ipi-environment
+    description: Canopy cover and road class within 50 m of each sensor, for the street-canyon adjustment.
+    inputs:
+      - source: bristol-tree-canopy-2018
+      - source: os-open-roads
+      - dataset: site_register
+
+  - name: clean_air_zone_compliance
+    title: Clean Air Zone vehicle compliance
+    owner: ipi-transport
+    description: ANPR compliance rates. Restricted, personal data.
+    inputs:
+      - source: caz-anpr-2025
+      - source: os-open-roads

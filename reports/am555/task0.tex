@@ -1,0 +1,20 @@
+\begin{table}[tbp]
+\caption{Task 0 over all tasks: the mean per run of cached, input and output tokens and of latency, and the runs right, for each model and reference harness.}\label{tab:task0}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 72,113 & 90,451 & 2,934 & 295/300 & 49.8 \\
+\quad codex & 62,738 & 69,853 & 3,869 & 100/100 & 23.8 \\
+\quad hermes & 77,336 & 90,363 & 2,355 & 98/100 & 84.6 \\
+\quad pi & 25,992 & 32,511 & 2,438 & 99/100 & 28.8 \\
+\quad dsh & 43,922 & 50,943 & 2,023 & 98/100 & 28.7 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 121,646 & 139,207 & 4,976 & 139/300 & 63.0 \\
+\quad codex & 65,343 & 84,886 & 3,793 & 57/100 & 48.5 \\
+\quad hermes & 130,973 & 160,939 & 5,779 & 49/100 & 108.4 \\
+\quad pi & 55,094 & 69,707 & 3,865 & 59/100 & 49.3 \\
+\quad dsh & 85,474 & 106,494 & 4,556 & 68/100 & 54.4 \\
+\bottomrule\end{tabular}\end{center}
+\end{table}

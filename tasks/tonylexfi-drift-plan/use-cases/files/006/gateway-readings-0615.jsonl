@@ -1,0 +1,5 @@
+{"device_id": 1201, "temp_c": 21, "humidity": null, "lux": 850, "door_open": false, "battery_pct": 87}
+{"device_id": 1202, "temp_c": 22.5, "humidity": null, "lux": 1e3, "door_open": false, "battery_pct": 86.5}
+{"device_id": 1203, "temp_c": 19.8, "humidity": null, "lux": 640, "door_open": true, "battery_pct": 91}
+{"device_id": 1201, "temp_c": 21.4, "humidity": null, "lux": 1.2e3, "door_open": false, "battery_pct": 86}
+{"device_id": 1204, "temp_c": 23, "humidity": null, "lux": 910, "door_open": false, "battery_pct": 79.5}

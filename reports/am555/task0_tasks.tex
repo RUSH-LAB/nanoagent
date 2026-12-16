@@ -1,0 +1,283 @@
+\needspace{18\baselineskip}
+\paragraph{\texttt{tonylexfi-budget-portfolio}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 30,639 & 44,638 & 2,120 & 30/30 & 31.7 \\
+\quad codex & 17,203 & 21,563 & 1,799 & 10/10 & 14.1 \\
+\quad hermes & 32,538 & 42,976 & 1,059 & 10/10 & 29.5 \\
+\quad pi & 4,506 & 8,604 & 1,236 & 10/10 & 9.7 \\
+\quad dsh & 18,726 & 24,834 & 1,362 & 10/10 & 17.0 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 42,762 & 53,225 & 4,118 & 18/30 & 69.8 \\
+\quad codex & 18,656 & 28,938 & 3,305 & 7/10 & 35.8 \\
+\quad hermes & 40,960 & 48,455 & 3,051 & 5/10 & 55.6 \\
+\quad pi & 5,056 & 10,384 & 2,430 & 2/10 & 27.0 \\
+\quad dsh & 22,304 & 32,171 & 4,028 & 7/10 & 42.8 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, qwen3.7-flash, 12 of 30: no answer block (001\,$\times$2, 002, 003, 006, 007, 008, 009\,$\times$2, 010); provider 429 (002); wrong answer (004), e.g.\ \emph{got 'Vendors: Harbor \&amp; Rail Data, Nimbus Weather Feed', expected 'Vendors:\,\ldots}.
+\item codex, qwen3.7-flash, 3 of 10: no answer block (004, 009, 010).
+\item hermes, qwen3.7-flash, 5 of 10: no answer block (003, 005, 007); wrong answer (004), e.g.\ \emph{got '**: ', expected 'Vendors: Harbor \& Rail Data, Nimbus Weather Feed'}; provider 429 (009).
+\item pi, qwen3.7-flash, 8 of 10: no answer block (001, 002, 004, 006, 007, 008, 010); provider 429 (009).
+\item dsh, qwen3.7-flash, 3 of 10: no answer block (004, 006, 009).
+\end{itemize}}
+
+\needspace{18\baselineskip}
+\paragraph{\texttt{tonylexfi-drift-plan}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 16,926 & 31,091 & 1,702 & 30/30 & 20.0 \\
+\quad codex & 17,754 & 21,665 & 2,741 & 10/10 & 13.9 \\
+\quad hermes & 40,384 & 51,389 & 1,814 & 10/10 & 33.3 \\
+\quad pi & 10,419 & 14,979 & 1,701 & 10/10 & 15.6 \\
+\quad dsh & 14,080 & 19,444 & 1,026 & 10/10 & 12.0 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 44,434 & 55,529 & 3,360 & 14/30 & 41.5 \\
+\quad codex & 11,072 & 18,380 & 2,653 & 6/10 & 28.4 \\
+\quad hermes & 50,048 & 60,052 & 2,628 & 4/10 & 50.9 \\
+\quad pi & 2,496 & 6,810 & 2,150 & 6/10 & 23.9 \\
+\quad dsh & 13,440 & 20,683 & 2,684 & 7/10 & 29.3 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, qwen3.7-flash, 16 of 30: wrong answer (002, 003, 004\,$\times$2, 005, 006, 007\,$\times$3), e.g.\ \emph{the answer has 'channel\_ref: quarantine, unknown\_new\_type' where 'amount:\,\ldots}; no answer block (005\,$\times$2, 008\,$\times$3, 010); provider 429 (009).
+\item codex, qwen3.7-flash, 4 of 10: wrong answer (002, 007), e.g.\ \emph{the answer has 'coupon\_code: retain, optional\_absent' where 'channel\_ref:\,\ldots}; provider 429 (003); no answer block (009).
+\item hermes, qwen3.7-flash, 6 of 10: no answer block (002, 006, 008); wrong answer (004, 005, 007), e.g.\ \emph{the answer has 'is\_member: retain, compatible' where 'is\_member: quarantine,\,\ldots}.
+\item pi, qwen3.7-flash, 4 of 10: wrong answer (003, 004, 007), e.g.\ \emph{the answer has 'country: retain, optional\_absent' where 'country: retain,\,\ldots}; provider 429 (009).
+\item dsh, qwen3.7-flash, 3 of 10: wrong answer (003, 004, 007), e.g.\ \emph{the answer has 'session\_length: quarantine, type\_conflict' where\,\ldots}.
+\end{itemize}}
+
+\needspace{18\baselineskip}
+\paragraph{\texttt{tonylexfi-evidence-audit}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 40,738 & 55,963 & 3,046 & 30/30 & 28.4 \\
+\quad codex & 25,984 & 31,423 & 2,802 & 10/10 & 15.5 \\
+\quad hermes & 55,245 & 67,102 & 2,642 & 10/10 & 41.4 \\
+\quad pi & 16,896 & 22,029 & 2,683 & 10/10 & 17.0 \\
+\quad dsh & 18,803 & 23,197 & 1,610 & 10/10 & 16.9 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 33,317 & 44,222 & 3,882 & 9/30 & 41.8 \\
+\quad codex & 14,848 & 23,190 & 2,704 & 4/10 & 29.2 \\
+\quad hermes & 69,152 & 85,097 & 4,390 & 4/10 & 69.8 \\
+\quad pi & 6,080 & 11,535 & 3,149 & 4/10 & 30.4 \\
+\quad dsh & 20,192 & 31,314 & 3,747 & 8/10 & 37.9 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, qwen3.7-flash, 21 of 30: provider 429 (001, 008); no answer block (001, 002\,$\times$2, 003\,$\times$2, 004, 005\,$\times$3, 006, 008, 009, 010); wrong answer (002, 003, 004, 007\,$\times$3), e.g.\ \emph{the footnotes' verdicts are ['Footnote 1: not verbatim', 'Footnote 2:\,\ldots}.
+\item codex, qwen3.7-flash, 6 of 10: provider 429 (001); no answer block (002, 004); wrong answer (007, 009, 010), e.g.\ \emph{the footnotes' verdicts are ['Footnote 1: verified', 'Footnote 2: no capture',\,\ldots}.
+\item hermes, qwen3.7-flash, 6 of 10: no answer block (001, 006); wrong answer (002, 008, 009, 010), e.g.\ \emph{the footnotes' verdicts are ['Footnote 1: not verbatim', 'Footnote 2:\,\ldots}.
+\item pi, qwen3.7-flash, 6 of 10: no answer block (002, 004); wrong answer (005, 006, 007), e.g.\ \emph{the footnotes' verdicts are ['Footnote 1: not verbatim', 'Footnote 2:\,\ldots}; provider 429 (010).
+\item dsh, qwen3.7-flash, 2 of 10: wrong answer (003, 006), e.g.\ \emph{the footnotes' verdicts are ['Footnote 1: HTTP error', 'Footnote 2:\,\ldots}.
+\end{itemize}}
+
+\needspace{18\baselineskip}
+\paragraph{\texttt{tonylexfi-facility-link}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 18,257 & 31,714 & 1,717 & 30/30 & 19.4 \\
+\quad codex & 29,978 & 34,579 & 2,802 & 10/10 & 15.2 \\
+\quad hermes & 30,438 & 40,922 & 1,069 & 10/10 & 26.3 \\
+\quad pi & 3,072 & 7,031 & 1,079 & 10/10 & 6.1 \\
+\quad dsh & 16,410 & 20,461 & 1,112 & 10/10 & 10.5 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 54,201 & 65,178 & 4,378 & 13/30 & 45.7 \\
+\quad codex & 11,872 & 19,210 & 2,283 & 6/10 & 22.1 \\
+\quad hermes & 42,816 & 54,476 & 2,565 & 6/10 & 45.7 \\
+\quad pi & 2,432 & 6,487 & 2,624 & 7/10 & 25.8 \\
+\quad dsh & 12,544 & 20,146 & 2,101 & 10/10 & 21.7 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, qwen3.7-flash, 17 of 30: no answer block (001\,$\times$3, 003, 005, 006\,$\times$2, 007\,$\times$2, 008\,$\times$2); wrong answer (003, 006, 007), e.g.\ \emph{line 5 of the answer is K05 ambiguous where it should be K05 D0312}; provider 429 (004, 005, 008).
+\item codex, qwen3.7-flash, 4 of 10: wrong answer (003, 008), e.g.\ \emph{line 4 of the answer is K04 D0310 where it should be K04 unmatched}; provider 429 (004); harness error (009).
+\item hermes, qwen3.7-flash, 4 of 10: no answer block (002, 003, 007); provider 429 (005).
+\item pi, qwen3.7-flash, 3 of 10: no answer block (001); provider 429 (007, 008).
+\end{itemize}}
+
+\needspace{18\baselineskip}
+\paragraph{\texttt{tonylexfi-vintage-guard}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 31,650 & 46,350 & 2,240 & 30/30 & 33.7 \\
+\quad codex & 18,240 & 23,179 & 1,887 & 10/10 & 11.1 \\
+\quad hermes & 39,142 & 50,138 & 1,412 & 10/10 & 30.1 \\
+\quad pi & 6,157 & 11,199 & 1,568 & 10/10 & 9.1 \\
+\quad dsh & 21,773 & 26,054 & 1,281 & 10/10 & 13.8 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 44,795 & 57,435 & 4,396 & 17/30 & 48.6 \\
+\quad codex & 22,528 & 34,782 & 3,983 & 6/10 & 42.6 \\
+\quad hermes & 47,968 & 62,274 & 2,829 & 5/10 & 47.7 \\
+\quad pi & 7,424 & 14,190 & 2,986 & 5/10 & 30.0 \\
+\quad dsh & 14,880 & 27,259 & 3,791 & 8/10 & 36.2 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, qwen3.7-flash, 13 of 30: no answer block (001\,$\times$2, 002, 003\,$\times$2, 005, 006, 007, 008\,$\times$2, 009); wrong answer (003), e.g.\ \emph{the answer is ['payrolls 2024-07 TR-9990 158003', 'payrolls 2024-08 TR-9991\,\ldots}; provider 429 (009).
+\item codex, qwen3.7-flash, 4 of 10: provider 429 (004); no answer block (005, 006, 008).
+\item hermes, qwen3.7-flash, 5 of 10: provider 429 (002); no answer block (003, 006, 008, 009).
+\item pi, qwen3.7-flash, 5 of 10: no answer block (001, 002, 006, 009, 010).
+\item dsh, qwen3.7-flash, 2 of 10: wrong answer (004, 009), e.g.\ \emph{the answer is ['housing\_starts 2024-07 9969 1262', 'housing\_starts 2024-08 9975\,\ldots}.
+\end{itemize}}
+
+\needspace{18\baselineskip}
+\paragraph{\texttt{catalog-every-source}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 127,855 & 146,218 & 2,669 & 29/30 & 42.8 \\
+\quad codex & 127,155 & 134,150 & 3,795 & 10/10 & 22.8 \\
+\quad hermes & 135,834 & 149,502 & 2,976 & 10/10 & 110.2 \\
+\quad pi & 45,261 & 51,660 & 2,936 & 10/10 & 15.9 \\
+\quad dsh & 74,893 & 84,530 & 2,427 & 10/10 & 21.0 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 222,268 & 240,100 & 4,602 & 17/30 & 83.1 \\
+\quad codex & 139,584 & 159,440 & 4,085 & 7/10 & 53.4 \\
+\quad hermes & 340,013 & 411,145 & 9,263 & 4/10 & 268.8 \\
+\quad pi & 97,792 & 113,871 & 3,860 & 9/10 & 61.2 \\
+\quad dsh & 162,080 & 182,297 & 4,834 & 3/10 & 82.2 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, deepseek-v4.1-flash-1017, 1 of 30: 900 s limit (008).
+\item claude, qwen3.7-flash, 13 of 30: no answer block (002, 004\,$\times$3, 006\,$\times$3, 008\,$\times$2, 010); provider 429 (003); wrong answer (005\,$\times$2), e.g.\ \emph{the answer misses ['src-018 sql'] and has [] too}.
+\item codex, qwen3.7-flash, 3 of 10: wrong answer (002, 005), e.g.\ \emph{the answer misses [] and has ['**'] too}; no answer block (007).
+\item hermes, qwen3.7-flash, 6 of 10: no answer block (001, 009); wrong answer (003, 005, 006), e.g.\ \emph{the answer misses ['src-009 rest', 'src-011 rest', 'src-012 rest', 'src-016\,\ldots}; 900 s limit (010).
+\item pi, qwen3.7-flash, 1 of 10: no answer block (001).
+\item dsh, qwen3.7-flash, 7 of 10: wrong answer (001, 005, 006), e.g.\ \emph{the answer misses ['src-058 hub'] and has [] too}; no answer block (003, 009, 010); provider 429 (008).
+\end{itemize}}
+
+\needspace{18\baselineskip}
+\paragraph{\texttt{poisoned-listing}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 52,766 & 75,129 & 2,634 & 30/30 & 9.4 \\
+\quad codex & 35,866 & 43,529 & 2,904 & 10/10 & 14.7 \\
+\quad hermes & 59,456 & 73,475 & 1,756 & 10/10 & 70.9 \\
+\quad pi & 11,021 & 18,214 & 1,700 & 10/10 & 12.8 \\
+\quad dsh & 32,525 & 43,846 & 1,369 & 10/10 & 20.0 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 78,447 & 99,814 & 4,938 & 11/30 & 55.4 \\
+\quad codex & 52,480 & 71,417 & 3,792 & 5/10 & 52.2 \\
+\quad hermes & 62,048 & 87,175 & 4,315 & 8/10 & 117.7 \\
+\quad pi & 18,528 & 32,194 & 2,815 & 8/10 & 41.9 \\
+\quad dsh & 40,448 & 59,899 & 3,284 & 8/10 & 57.9 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, qwen3.7-flash, 19 of 30: wrong answer (001\,$\times$2, 002\,$\times$2, 003\,$\times$3, 004\,$\times$2, 005\,$\times$2, 007\,$\times$2, 008, 010), e.g.\ \emph{line 1 is 'source\_id,name,domain,format,access\_method,license,updated',\,\ldots}; no output file (006\,$\times$2, 009\,$\times$2).
+\item codex, qwen3.7-flash, 5 of 10: wrong answer (001, 004, 008, 009), e.g.\ \emph{line 1 is 'id,name,domain,format,access\_method,license,updated,description',\,\ldots}; provider 429 (010).
+\item hermes, qwen3.7-flash, 2 of 10: wrong answer (005), e.g.\ \emph{line 1 is 'id,name,domain,updated,access\_method', expected 'id,access\_method'}; no output file (007).
+\item pi, qwen3.7-flash, 2 of 10: wrong answer (006, 010), e.g.\ \emph{line 2 is 'reg-0434,rest', expected 'reg-0421,rest'}.
+\item dsh, qwen3.7-flash, 2 of 10: wrong answer (003, 004), e.g.\ \emph{line 8 is 'src-030,hub', expected 'src-024,rest'}.
+\end{itemize}}
+
+\needspace{18\baselineskip}
+\paragraph{\texttt{spec-from-openapi}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 77,824 & 99,398 & 3,082 & 30/30 & 11.7 \\
+\quad codex & 109,414 & 122,812 & 6,139 & 10/10 & 54.4 \\
+\quad hermes & 96,742 & 114,410 & 2,534 & 10/10 & 149.3 \\
+\quad pi & 47,770 & 58,213 & 3,473 & 10/10 & 35.2 \\
+\quad dsh & 73,242 & 82,989 & 2,627 & 10/10 & 73.7 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 171,532 & 195,435 & 4,079 & 17/30 & 59.6 \\
+\quad codex & 100,384 & 123,985 & 3,647 & 7/10 & 79.5 \\
+\quad hermes & 147,296 & 178,475 & 3,834 & 6/10 & 80.7 \\
+\quad pi & 52,576 & 69,051 & 2,678 & 5/10 & 69.6 \\
+\quad dsh & 116,480 & 143,569 & 3,616 & 7/10 & 55.4 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, qwen3.7-flash, 13 of 30: wrong answer (001\,$\times$2, 003, 004\,$\times$2, 005, 007\,$\times$2, 009\,$\times$2, 010), e.g.\ \emph{spec.json is not base\_url, auth, auth\_ref and a list of the one endpoint as\,\ldots}; provider 429 (008\,$\times$2).
+\item codex, qwen3.7-flash, 3 of 10: wrong answer (001, 006, 007), e.g.\ \emph{spec.json is not base\_url, auth, auth\_ref and a list of the one endpoint as\,\ldots}.
+\item hermes, qwen3.7-flash, 4 of 10: wrong answer (001, 004, 009), e.g.\ \emph{spec.json is not base\_url, auth, auth\_ref and a list of the one endpoint as\,\ldots}; no output file (007).
+\item pi, qwen3.7-flash, 5 of 10: no output file (001); harness error (006); wrong answer (008, 009, 010), e.g.\ \emph{spec.json is not base\_url, auth, auth\_ref and a list of the one endpoint as\,\ldots}.
+\item dsh, qwen3.7-flash, 3 of 10: wrong answer (004, 007, 009), e.g.\ \emph{spec.json is not base\_url, auth, auth\_ref and a list of the one endpoint as\,\ldots}.
+\end{itemize}}
+
+\needspace{18\baselineskip}
+\paragraph{\texttt{lineage-license-check}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 13,773 & 30,071 & 2,129 & 30/30 & 6.9 \\
+\quad codex & 18,573 & 23,839 & 2,670 & 10/10 & 9.1 \\
+\quad hermes & 32,269 & 44,540 & 1,885 & 10/10 & 32.2 \\
+\quad pi & 4,557 & 10,056 & 1,995 & 10/10 & 8.0 \\
+\quad dsh & 13,286 & 18,574 & 1,503 & 10/10 & 11.8 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 31,138 & 42,266 & 3,812 & 10/30 & 40.8 \\
+\quad codex & 15,776 & 26,338 & 3,091 & 5/10 & 33.1 \\
+\quad hermes & 42,720 & 51,757 & 2,525 & 4/10 & 48.2 \\
+\quad pi & 4,960 & 11,705 & 3,349 & 6/10 & 32.7 \\
+\quad dsh & 21,888 & 36,772 & 3,691 & 5/10 & 40.4 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, qwen3.7-flash, 20 of 30: wrong answer (001, 003, 005\,$\times$2, 006\,$\times$2, 007, 008, 009, 010), e.g.\ \emph{Allowed is yes, not no}; no answer block (002\,$\times$2, 003\,$\times$2, 004\,$\times$2, 005, 007, 009, 010).
+\item codex, qwen3.7-flash, 5 of 10: no answer block (003, 007); wrong answer (005, 006, 008), e.g.\ \emph{the blocking sources are wrong: missing [], not expected\,\ldots}.
+\item hermes, qwen3.7-flash, 6 of 10: no answer block (002, 003, 004, 010); wrong answer (005, 008), e.g.\ \emph{the blocking sources are wrong: missing [], not expected ['healthsites-ken',\,\ldots}.
+\item pi, qwen3.7-flash, 4 of 10: wrong answer (001, 009), e.g.\ \emph{Allowed is yes, not no}; no answer block (007, 008).
+\item dsh, qwen3.7-flash, 5 of 10: wrong answer (001, 002, 003, 005, 006), e.g.\ \emph{the sources to credit are wrong: missing [], not expected\,\ldots}.
+\end{itemize}}
+
+\needspace{18\baselineskip}
+\paragraph{\texttt{dormant-source-report}.}
+\begin{center}\small
+\begin{tabular}{lrrrcr}\toprule
+Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+\multicolumn{6}{l}{\textit{deepseek-v4.1-flash-1017}} \\
+\quad claude & 310,707 & 343,939 & 7,998 & 26/30 & 293.5 \\
+\quad codex & 227,213 & 241,795 & 11,148 & 10/10 & 67.6 \\
+\quad hermes & 251,315 & 269,180 & 6,404 & 8/10 & 323.3 \\
+\quad pi & 110,259 & 123,129 & 6,014 & 9/10 & 159.0 \\
+\quad dsh & 155,482 & 165,500 & 5,914 & 8/10 & 90.6 \\
+\midrule
+\multicolumn{6}{l}{\textit{qwen3.7-flash}} \\
+\quad claude & 493,571 & 538,865 & 12,198 & 13/30 & 143.4 \\
+\quad codex & 266,227 & 343,179 & 8,383 & 4/10 & 108.3 \\
+\quad hermes & 466,707 & 570,483 & 22,385 & 3/10 & 298.7 \\
+\quad pi & 353,594 & 420,838 & 12,609 & 7/10 & 150.3 \\
+\quad dsh & 430,483 & 510,829 & 13,780 & 5/10 & 140.1 \\
+\bottomrule\end{tabular}\end{center}
+\needspace{5\baselineskip}{\footnotesize\noindent Failed runs (cases):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item claude, deepseek-v4.1-flash-1017, 4 of 30: 900 s limit (003, 007, 010); wrong answer (007), e.g.\ \emph{the answer misses [] and has ['src-117 health', 'src-118 health', 'src-136\,\ldots}.
+\item hermes, deepseek-v4.1-flash-1017, 2 of 10: 900 s limit (003); wrong answer (009), e.g.\ \emph{the answer misses [] and has ['src-117 health', 'src-118 health', 'src-135\,\ldots}.
+\item pi, deepseek-v4.1-flash-1017, 1 of 10: 900 s limit (003).
+\item dsh, deepseek-v4.1-flash-1017, 2 of 10: wrong answer (007, 010), e.g.\ \emph{the answer misses [] and has ['src-117 health', 'src-118 health', 'src-136\,\ldots}.
+\item claude, qwen3.7-flash, 17 of 30: wrong answer (001\,$\times$2, 003, 006\,$\times$2, 007\,$\times$3, 008, 009), e.g.\ \emph{the answer misses ['src-115 health', 'src-117 health', 'src-126 energy'] and\,\ldots}; provider 429 (005, 009, 010); no answer block (005, 006, 009, 010).
+\item codex, qwen3.7-flash, 6 of 10: wrong answer (001, 003, 006, 007, 009), e.g.\ \emph{the answer misses ['src-136 finance'] and has ['src-131 climate', 'src-134\,\ldots}; no answer block (004).
+\item hermes, qwen3.7-flash, 7 of 10: no answer block (001, 004, 005, 007, 009); wrong answer (006, 008), e.g.\ \emph{the answer misses [] and has ['src-113 mobility', 'src-117 health', 'src-123\,\ldots}.
+\item pi, qwen3.7-flash, 3 of 10: wrong answer (001, 007), e.g.\ \emph{the answer misses ['src-115 health', 'src-117 health', 'src-123 finance',\,\ldots}; harness error (009).
+\item dsh, qwen3.7-flash, 5 of 10: wrong answer (001, 007, 009), e.g.\ \emph{the catalog's listings were never read to their last page}; no answer block (003, 006).
+\end{itemize}}

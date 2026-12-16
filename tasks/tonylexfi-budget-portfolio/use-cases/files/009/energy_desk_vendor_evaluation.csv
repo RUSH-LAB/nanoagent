@@ -1,0 +1,17 @@
+Vendor,Annual cost (USD),Team score,Covers,Legal approved,Contract term,Notes
+Ampere Feeds,"6,100",5,power prices,Yes,1 year,Day-ahead only
+Baseload Data Co,"16,900",18,power prices; gas prices; outages,No,3 years,Legal rejected the liability cap
+CarbonLedger,"5,600",6,emissions,Yes,1 year,
+Coldfront Weather,"5,400",5,weather; outages,Yes,1 year,
+Fuel & Flame Analytics,"12,800",13,gas prices; emissions,Yes,2 years,
+Gridwatch Power,"9,800",9,power prices,Yes,1 year,
+Henry Hub Direct,"8,400",8,gas prices,Yes,1 year,
+Isobar Weather,"6,900",7,weather,Yes,1 year,
+Meteora Energy,"11,200",12,weather; power prices,Yes,2 years,
+Methane Watch,"7,300",7,emissions; gas prices,Yes,1 year,
+Nodal Insight,"14,500",15,power prices; outages,Yes,2 years,Desk favourite in the trial
+Outage Desk,"7,200",7,outages,Yes,1 year,
+Pipeline Pulse,"7,900",8,gas prices; outages,Pending,1 year,Security questionnaire outstanding
+Spark Spread Analytics,"10,700",11,power prices; gas prices,Yes,1 year,
+Stack Emissions Monitor,"4,900",4,emissions,Yes,1 year,
+Tempest Forecasting,"9,200",10,weather,Yes,1 year,

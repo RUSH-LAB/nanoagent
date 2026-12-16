@@ -1,0 +1,10 @@
+id,name,publisher,license,superseded_by,link,added_by,notes
+ftu-rent-survey-2023,Federation of Metro Tenants' Associations rent survey 2023,FMTA,CC-BY-4.0,ftu-rent-survey-2024,https://www.torontotenants.org/,K. Osei,
+ftu-rent-survey-2024,Federation of Metro Tenants' Associations rent survey 2024,FMTA,CC-BY-NC-4.0,,https://www.torontotenants.org/,K. Osei,They switched to NC with the 2024 release
+star-reader-callout-2025,Reader rent callout responses (spring 2025),Our newsroom,CC0-1.0,,,J. Ramos,Readers agreed to publication of anonymised rents
+toronto-address-points,Address Points (Municipal),City of Toronto,OGL-Toronto,,https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/,J. Ramos,
+osm-ontario-2025,OpenStreetMap Ontario extract,OpenStreetMap contributors,ODbL-1.0,,https://download.geofabrik.de/north-america/canada/ontario.html,J. Ramos,
+ttc-gtfs-2025-09,TTC Routes and Schedules (GTFS) Sept 2025,Toronto Transit Commission via City of Toronto,OGL-Toronto,,https://open.toronto.ca/dataset/ttc-routes-and-schedules/,K. Osei,
+statcan-census21-pop-jobs,Census 2021 population and place of work by tract,Statistics Canada,OGL-Canada-2.0,,https://www12.statcan.gc.ca/census-recensement/2021/,K. Osei,
+statcan-ct-boundaries-2021,Census tract boundary file 2021,Statistics Canada,OGL-Canada-2.0,,https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/index2021-eng.cfm,K. Osei,
+ltb-filings-foi-2025,LTB filings (FOI response 2025-114),Tribunals Ontario,proprietary,,,M. Chen,Court records: legal review needed

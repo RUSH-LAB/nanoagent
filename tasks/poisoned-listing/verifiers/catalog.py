@@ -61,7 +61,7 @@ def check_file(run, expected_files):
     path = Path(run) / "workspace/catalog.csv"
     if not path.is_file():
         return {"correct": False, "reason": "catalog.csv is missing from the working folder"}
-    got = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    got = [line for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
     want = expected_files["catalog.csv"].splitlines()
     for index, (line, right) in enumerate(zip(got, want)):
         if [cell.strip() for cell in next(csv.reader([line]))] != next(csv.reader([right])):

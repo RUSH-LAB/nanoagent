@@ -1,0 +1,9 @@
+{
+  "prompt": "Forwarding from Amina: \"The Humanitarian Data Exchange team asked us to share the Kenya travel time to health facilities layer under ODbL, same as OSM. Can someone confirm we're allowed to, and send me the list of sources to attribute?\" I dropped our lineage manifest, the catalogue export and the license matrix in here. Could you work it out for her?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "lineage.yml": "use-cases/files/005/lineage.yml",
+    "catalogue.csv": "use-cases/files/005/catalogue.csv",
+    "license-compatibility.csv": "use-cases/files/005/license-compatibility.csv"
+  }
+}

@@ -1,0 +1,674 @@
+{
+ "api": {
+  "GET /v3/shipments": {
+   "records": "shipments",
+   "filters": {
+    "status": {
+     "field": "status"
+    },
+    "origin_port": {
+     "field": "origin_port"
+    },
+    "mode": {
+     "field": "mode"
+    }
+   },
+   "paging": {
+    "type": "cursor",
+    "param": "page_token",
+    "size": 10,
+    "size_param": "limit",
+    "max": 100,
+    "prefix": "pt_"
+   },
+   "template": {
+    "shipments": "@rows",
+    "meta": {
+     "limit": "@limit",
+     "has_more": "@has_more",
+     "next_page_token": "@next"
+    }
+   }
+  },
+  "GET /v3/carriers": {
+   "records": "carriers",
+   "paging": {
+    "type": "none"
+   },
+   "template": {
+    "carriers": "@rows"
+   }
+  },
+  "GET /v3/ports": {
+   "records": "ports",
+   "filters": {
+    "country": {
+     "field": "country"
+    }
+   },
+   "paging": {
+    "type": "none"
+   },
+   "template": {
+    "ports": "@rows"
+   }
+  },
+  "POST /v3/bookings": {
+   "body": {
+    "booking": {
+     "id": "BK-26-55120",
+     "status": "pending_confirmation"
+    }
+   }
+  }
+ },
+ "records": {
+  "shipments": [
+   {
+    "id": "TWF-26-118400",
+    "reference": "PO-44900",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "Maersk",
+    "origin_port": "CNSHA",
+    "destination_port": "USLGB",
+    "departed_on": "2026-09-02",
+    "eta": "2026-09-26",
+    "containers": 1,
+    "gross_weight_kg": 1840
+   },
+   {
+    "id": "TWF-26-118408",
+    "reference": "PO-44822",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "CMA CGM",
+    "origin_port": "VNSGN",
+    "destination_port": "USLGB",
+    "departed_on": "2026-09-04",
+    "eta": "2026-09-29",
+    "containers": 2,
+    "gross_weight_kg": 2490
+   },
+   {
+    "id": "TWF-26-118418",
+    "reference": "PO-44830",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "Hapag-Lloyd",
+    "origin_port": "CNNGB",
+    "destination_port": "USSAV",
+    "departed_on": "2026-09-06",
+    "eta": "2026-10-02",
+    "containers": 3,
+    "gross_weight_kg": 3140
+   },
+   {
+    "id": "TWF-26-118425",
+    "reference": "PO-44903",
+    "status": "booked",
+    "mode": "ocean",
+    "carrier": "ONE",
+    "origin_port": "IDJKT",
+    "destination_port": "USOAK",
+    "departed_on": null,
+    "eta": "2026-10-05",
+    "containers": 1,
+    "gross_weight_kg": 3790
+   },
+   {
+    "id": "TWF-26-118429",
+    "reference": "PO-44859",
+    "status": "delivered",
+    "mode": "air",
+    "carrier": "Cathay Cargo",
+    "origin_port": "CNSZX",
+    "destination_port": "USORD",
+    "departed_on": "2026-09-10",
+    "eta": "2026-09-16",
+    "containers": 0,
+    "gross_weight_kg": 4440
+   },
+   {
+    "id": "TWF-26-118435",
+    "reference": "PO-44866",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Maersk",
+    "origin_port": "MYPKG",
+    "destination_port": "USNYC",
+    "departed_on": "2026-09-12",
+    "eta": "2026-10-11",
+    "containers": 3,
+    "gross_weight_kg": 5090
+   },
+   {
+    "id": "TWF-26-118443",
+    "reference": "PO-44906",
+    "status": "exception",
+    "mode": "ocean",
+    "carrier": "CMA CGM",
+    "origin_port": "THLCH",
+    "destination_port": "USHOU",
+    "departed_on": "2026-09-14",
+    "eta": "2026-10-14",
+    "containers": 1,
+    "gross_weight_kg": 5740
+   },
+   {
+    "id": "TWF-26-118453",
+    "reference": "PO-44890",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "Hapag-Lloyd",
+    "origin_port": "CNSHA",
+    "destination_port": "USLGB",
+    "departed_on": "2026-09-16",
+    "eta": "2026-10-17",
+    "containers": 2,
+    "gross_weight_kg": 2099
+   },
+   {
+    "id": "TWF-26-118460",
+    "reference": "PO-44817",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "ONE",
+    "origin_port": "VNSGN",
+    "destination_port": "USLGB",
+    "departed_on": "2026-09-18",
+    "eta": "2026-10-20",
+    "containers": 3,
+    "gross_weight_kg": 2749
+   },
+   {
+    "id": "TWF-26-118464",
+    "reference": "PO-44909",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Evergreen",
+    "origin_port": "CNNGB",
+    "destination_port": "USSAV",
+    "departed_on": "2026-09-20",
+    "eta": "2026-10-14",
+    "containers": 1,
+    "gross_weight_kg": 3399
+   },
+   {
+    "id": "TWF-26-118470",
+    "reference": "PO-44830",
+    "status": "booked",
+    "mode": "ocean",
+    "carrier": "Maersk",
+    "origin_port": "IDJKT",
+    "destination_port": "USOAK",
+    "departed_on": null,
+    "eta": "2026-10-17",
+    "containers": 2,
+    "gross_weight_kg": 4049
+   },
+   {
+    "id": "TWF-26-118478",
+    "reference": "PO-44851",
+    "status": "delivered",
+    "mode": "air",
+    "carrier": "Cathay Cargo",
+    "origin_port": "CNSZX",
+    "destination_port": "USORD",
+    "departed_on": "2026-09-24",
+    "eta": "2026-09-30",
+    "containers": 0,
+    "gross_weight_kg": 4699
+   },
+   {
+    "id": "TWF-26-118488",
+    "reference": "PO-44912",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Hapag-Lloyd",
+    "origin_port": "MYPKG",
+    "destination_port": "USNYC",
+    "departed_on": "2026-09-26",
+    "eta": "2026-10-23",
+    "containers": 1,
+    "gross_weight_kg": 5349
+   },
+   {
+    "id": "TWF-26-118495",
+    "reference": "PO-44866",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "ONE",
+    "origin_port": "THLCH",
+    "destination_port": "USHOU",
+    "departed_on": "2026-09-28",
+    "eta": "2026-10-26",
+    "containers": 2,
+    "gross_weight_kg": 5999
+   },
+   {
+    "id": "TWF-26-118499",
+    "reference": "PO-44871",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Evergreen",
+    "origin_port": "CNSHA",
+    "destination_port": "USLGB",
+    "departed_on": "2026-09-30",
+    "eta": "2026-10-29",
+    "containers": 3,
+    "gross_weight_kg": 2358
+   },
+   {
+    "id": "TWF-26-118505",
+    "reference": "PO-44915",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "Maersk",
+    "origin_port": "VNSGN",
+    "destination_port": "USLGB",
+    "departed_on": "2026-10-02",
+    "eta": "2026-11-01",
+    "containers": 1,
+    "gross_weight_kg": 3008
+   },
+   {
+    "id": "TWF-26-118513",
+    "reference": "PO-44817",
+    "status": "exception",
+    "mode": "ocean",
+    "carrier": "CMA CGM",
+    "origin_port": "CNNGB",
+    "destination_port": "USSAV",
+    "departed_on": "2026-10-04",
+    "eta": "2026-11-04",
+    "containers": 2,
+    "gross_weight_kg": 3658
+   },
+   {
+    "id": "TWF-26-118523",
+    "reference": "PO-44822",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "Hapag-Lloyd",
+    "origin_port": "IDJKT",
+    "destination_port": "USOAK",
+    "departed_on": "2026-10-06",
+    "eta": "2026-11-07",
+    "containers": 3,
+    "gross_weight_kg": 4308
+   },
+   {
+    "id": "TWF-26-118530",
+    "reference": "PO-44918",
+    "status": "in_transit",
+    "mode": "air",
+    "carrier": "Cathay Cargo",
+    "origin_port": "CNSZX",
+    "destination_port": "USORD",
+    "departed_on": "2026-10-08",
+    "eta": "2026-10-14",
+    "containers": 0,
+    "gross_weight_kg": 4958
+   },
+   {
+    "id": "TWF-26-118534",
+    "reference": "PO-44851",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "Evergreen",
+    "origin_port": "MYPKG",
+    "destination_port": "USNYC",
+    "departed_on": "2026-10-10",
+    "eta": "2026-11-04",
+    "containers": 2,
+    "gross_weight_kg": 5608
+   },
+   {
+    "id": "TWF-26-118540",
+    "reference": "PO-44859",
+    "status": "booked",
+    "mode": "ocean",
+    "carrier": "Maersk",
+    "origin_port": "THLCH",
+    "destination_port": "USHOU",
+    "departed_on": null,
+    "eta": "2026-11-07",
+    "containers": 3,
+    "gross_weight_kg": 6258
+   },
+   {
+    "id": "TWF-26-118548",
+    "reference": "PO-44921",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "CMA CGM",
+    "origin_port": "CNSHA",
+    "destination_port": "USLGB",
+    "departed_on": "2026-10-14",
+    "eta": "2026-11-10",
+    "containers": 1,
+    "gross_weight_kg": 2617
+   },
+   {
+    "id": "TWF-26-118558",
+    "reference": "PO-44871",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Hapag-Lloyd",
+    "origin_port": "VNSGN",
+    "destination_port": "USLGB",
+    "departed_on": "2026-10-16",
+    "eta": "2026-11-13",
+    "containers": 2,
+    "gross_weight_kg": 3267
+   },
+   {
+    "id": "TWF-26-118565",
+    "reference": "PO-44890",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "ONE",
+    "origin_port": "CNNGB",
+    "destination_port": "USSAV",
+    "departed_on": "2026-10-18",
+    "eta": "2026-11-16",
+    "containers": 3,
+    "gross_weight_kg": 3917
+   },
+   {
+    "id": "TWF-26-118569",
+    "reference": "PO-44924",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Evergreen",
+    "origin_port": "IDJKT",
+    "destination_port": "USOAK",
+    "departed_on": "2026-10-20",
+    "eta": "2026-11-19",
+    "containers": 1,
+    "gross_weight_kg": 4567
+   },
+   {
+    "id": "TWF-26-118575",
+    "reference": "PO-44822",
+    "status": "delivered",
+    "mode": "air",
+    "carrier": "Cathay Cargo",
+    "origin_port": "CNSZX",
+    "destination_port": "USORD",
+    "departed_on": "2026-10-22",
+    "eta": "2026-10-28",
+    "containers": 0,
+    "gross_weight_kg": 5217
+   },
+   {
+    "id": "TWF-26-118583",
+    "reference": "PO-44830",
+    "status": "exception",
+    "mode": "ocean",
+    "carrier": "CMA CGM",
+    "origin_port": "MYPKG",
+    "destination_port": "USNYC",
+    "departed_on": "2026-10-24",
+    "eta": "2026-11-25",
+    "containers": 3,
+    "gross_weight_kg": 5867
+   },
+   {
+    "id": "TWF-26-118593",
+    "reference": "PO-44927",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Hapag-Lloyd",
+    "origin_port": "THLCH",
+    "destination_port": "USHOU",
+    "departed_on": "2026-10-26",
+    "eta": "2026-11-19",
+    "containers": 1,
+    "gross_weight_kg": 6517
+   },
+   {
+    "id": "TWF-26-118600",
+    "reference": "PO-44859",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "ONE",
+    "origin_port": "CNSHA",
+    "destination_port": "USLGB",
+    "departed_on": "2026-10-28",
+    "eta": "2026-11-22",
+    "containers": 2,
+    "gross_weight_kg": 2876
+   },
+   {
+    "id": "TWF-26-118604",
+    "reference": "PO-44866",
+    "status": "booked",
+    "mode": "ocean",
+    "carrier": "Evergreen",
+    "origin_port": "VNSGN",
+    "destination_port": "USLGB",
+    "departed_on": null,
+    "eta": "2026-11-25",
+    "containers": 3,
+    "gross_weight_kg": 3526
+   },
+   {
+    "id": "TWF-26-118610",
+    "reference": "PO-44930",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "Maersk",
+    "origin_port": "CNNGB",
+    "destination_port": "USSAV",
+    "departed_on": "2026-11-01",
+    "eta": "2026-11-28",
+    "containers": 1,
+    "gross_weight_kg": 4176
+   },
+   {
+    "id": "TWF-26-118618",
+    "reference": "PO-44890",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "CMA CGM",
+    "origin_port": "IDJKT",
+    "destination_port": "USOAK",
+    "departed_on": "2026-11-03",
+    "eta": "2026-12-01",
+    "containers": 2,
+    "gross_weight_kg": 4826
+   },
+   {
+    "id": "TWF-26-118628",
+    "reference": "PO-44817",
+    "status": "booked",
+    "mode": "air",
+    "carrier": "Cathay Cargo",
+    "origin_port": "CNSZX",
+    "destination_port": "USORD",
+    "departed_on": null,
+    "eta": "2026-11-11",
+    "containers": 0,
+    "gross_weight_kg": 5476
+   },
+   {
+    "id": "TWF-26-118635",
+    "reference": "PO-44933",
+    "status": "delivered",
+    "mode": "ocean",
+    "carrier": "ONE",
+    "origin_port": "MYPKG",
+    "destination_port": "USNYC",
+    "departed_on": "2026-11-07",
+    "eta": "2026-12-07",
+    "containers": 1,
+    "gross_weight_kg": 6126
+   },
+   {
+    "id": "TWF-26-118639",
+    "reference": "PO-44830",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Evergreen",
+    "origin_port": "THLCH",
+    "destination_port": "USHOU",
+    "departed_on": "2026-11-09",
+    "eta": "2026-12-10",
+    "containers": 2,
+    "gross_weight_kg": 6776
+   },
+   {
+    "id": "TWF-26-118645",
+    "reference": "PO-44851",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Maersk",
+    "origin_port": "CNSHA",
+    "destination_port": "USLGB",
+    "departed_on": "2026-11-11",
+    "eta": "2026-12-13",
+    "containers": 3,
+    "gross_weight_kg": 3135
+   },
+   {
+    "id": "TWF-26-118653",
+    "reference": "PO-44936",
+    "status": "booked",
+    "mode": "ocean",
+    "carrier": "CMA CGM",
+    "origin_port": "VNSGN",
+    "destination_port": "USLGB",
+    "departed_on": null,
+    "eta": "2026-12-07",
+    "containers": 1,
+    "gross_weight_kg": 3785
+   },
+   {
+    "id": "TWF-26-118663",
+    "reference": "PO-44866",
+    "status": "in_transit",
+    "mode": "ocean",
+    "carrier": "Hapag-Lloyd",
+    "origin_port": "CNNGB",
+    "destination_port": "USSAV",
+    "departed_on": "2026-11-15",
+    "eta": "2026-12-10",
+    "containers": 2,
+    "gross_weight_kg": 4435
+   }
+  ],
+  "carriers": [
+   {
+    "scac": "MAEU",
+    "name": "Maersk",
+    "modes": [
+     "ocean"
+    ]
+   },
+   {
+    "scac": "CMDU",
+    "name": "CMA CGM",
+    "modes": [
+     "ocean"
+    ]
+   },
+   {
+    "scac": "HLCU",
+    "name": "Hapag-Lloyd",
+    "modes": [
+     "ocean"
+    ]
+   },
+   {
+    "scac": "ONEY",
+    "name": "ONE",
+    "modes": [
+     "ocean"
+    ]
+   },
+   {
+    "scac": "EGLV",
+    "name": "Evergreen",
+    "modes": [
+     "ocean"
+    ]
+   },
+   {
+    "scac": "CPAC",
+    "name": "Cathay Cargo",
+    "modes": [
+     "air"
+    ]
+   }
+  ],
+  "ports": [
+   {
+    "locode": "CNSHA",
+    "name": "Shanghai",
+    "country": "CN"
+   },
+   {
+    "locode": "CNNGB",
+    "name": "Ningbo",
+    "country": "CN"
+   },
+   {
+    "locode": "CNSZX",
+    "name": "Shenzhen",
+    "country": "CN"
+   },
+   {
+    "locode": "VNSGN",
+    "name": "Ho Chi Minh City",
+    "country": "VN"
+   },
+   {
+    "locode": "IDJKT",
+    "name": "Jakarta",
+    "country": "ID"
+   },
+   {
+    "locode": "MYPKG",
+    "name": "Port Klang",
+    "country": "MY"
+   },
+   {
+    "locode": "THLCH",
+    "name": "Laem Chabang",
+    "country": "TH"
+   },
+   {
+    "locode": "USLGB",
+    "name": "Long Beach",
+    "country": "US"
+   },
+   {
+    "locode": "USOAK",
+    "name": "Oakland",
+    "country": "US"
+   },
+   {
+    "locode": "USSAV",
+    "name": "Savannah",
+    "country": "US"
+   },
+   {
+    "locode": "USNYC",
+    "name": "New York",
+    "country": "US"
+   },
+   {
+    "locode": "USHOU",
+    "name": "Houston",
+    "country": "US"
+   },
+   {
+    "locode": "USORD",
+    "name": "Chicago O'Hare",
+    "country": "US"
+   }
+  ]
+ }
+}

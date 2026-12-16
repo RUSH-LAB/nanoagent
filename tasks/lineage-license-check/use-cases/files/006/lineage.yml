@@ -1,0 +1,68 @@
+# Data desk lineage register
+# Everything we publish to the newsroom GitHub has an entry. Keep inputs current
+# when a notebook changes. Source ids = ids in the data catalogue sheet.
+datasets:
+  - name: rent_transit_index_2025
+    title: Toronto Rent vs. Transit Access Index
+    owner: data-desk
+    description: >
+      Median asking rent and a transit access score for every census tract in
+      Toronto, with the ratio we ranked neighbourhoods by in the November story.
+    inputs:
+      - dataset: rents_by_tract
+      - dataset: transit_access_by_tract
+      - dataset: tract_frame
+
+  - name: rents_by_tract
+    title: Median asking rent by tract
+    owner: data-desk
+    description: Listings scraped by the tenants' union survey plus our own reader callout, deduplicated and geocoded.
+    inputs:
+      - source: ftu-rent-survey-2023
+      - dataset: reader_rent_callout
+      - dataset: geocoder_lookup
+      - dataset: tract_frame
+
+  - name: reader_rent_callout
+    title: Reader rent callout (cleaned)
+    owner: data-desk
+    description: Rents readers sent us in the spring callout; identifying details stripped.
+    inputs:
+      - source: star-reader-callout-2025
+
+  - name: geocoder_lookup
+    title: Address to point lookup
+    owner: data-desk
+    inputs:
+      - source: toronto-address-points
+      - source: osm-ontario-2025
+
+  - name: transit_access_by_tract
+    title: Transit access score by tract
+    owner: data-desk
+    description: Jobs reachable within 45 min by transit at 8 a.m. on a weekday, from r5py runs.
+    inputs:
+      - dataset: street_network
+      - source: ttc-gtfs-2025-09
+      - source: statcan-census21-pop-jobs
+      - dataset: tract_frame
+
+  - name: street_network
+    title: Walkable street network
+    owner: data-desk
+    inputs:
+      - source: osm-ontario-2025
+
+  - name: tract_frame
+    title: Census tract frame
+    owner: data-desk
+    inputs:
+      - source: statcan-ct-boundaries-2021
+
+  - name: landlord_filings_2025
+    title: Landlord and Tenant Board filings by landlord
+    owner: data-desk
+    description: Not for publication (court records request, see legal).
+    inputs:
+      - source: ltb-filings-foi-2025
+      - source: toronto-address-points

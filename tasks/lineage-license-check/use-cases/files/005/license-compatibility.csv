@@ -1,0 +1,7 @@
+input license,credit required,CC0-1.0,CC-BY-4.0,CC-BY-SA-4.0,ODbL-1.0,CC-BY-NC-4.0,notes
+CC0-1.0,no,yes,yes,yes,yes,yes,
+CC-BY-4.0,yes,no,yes,yes,yes,yes,
+CC-BY-SA-4.0,yes,no,no,yes,no,no,SA terms conflict with ODbL's own share-alike
+ODbL-1.0,yes,no,no,no,yes,no,Derivative databases must be ODbL; produced works need legal review
+CC-BY-NC-4.0,yes,no,no,no,no,yes,
+proprietary,no,no,no,no,no,no,Partner data: never publish
