@@ -46,3 +46,17 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #83 (tonylexfi, am555): am555/fs72: claude-onepass harness, its comparison on all ten tasks, and the team report
+- Merged: no: merging #83 conflicts with the staff drop of catalog-every-source (staff commit c6c2e1943 deleted tasks/catalog-every-source; #83, which carries #97, modifies its verifiers: modify/delete conflicts in verifiers/listing.py, sources.py and verifier_001-005.py). Resolving would mean choosing between the staff drop and the student content, so the merge was aborted. #83 also carries #77 (am555's cases 006-010), the claude-onepass harness, a qwen/qwen3.7-flash entry in benchmark/run.py and benchmark/config.yaml, and reports/am555/ and reports/fs72/; none of it is on the branch
+- What changed: verifiers/catalog.json removed; listing.py and sources.py changed so EXPECTED is computed from each case's own .catalog/session.bin; verifier_001-005.py updated to that; use-cases/006-010.json added with their files/NNN/.catalog/session.bin (the catalog a year later) and verifier_006-010.py. The task folder is deleted on the branch by the staff drop
+- Review points it touches: Decision (Drop: fits one invented catalog and its paging tool; scripting an API): not addressed; the catalog and tool are the same kind. Verifier, Reasonable: the review describes the expected list as filtered from the case's catalog.json; the PR moves that to each case's session.bin
+- Your update:
+
+### PR #97 (Federico-Shih, fs72): fs72: task fixes, two new tasks, and claude-onepass's comparison on them
+- Merged: no: #97 holds the same task commits as #83 (every task file in #97 is identical in #83), so it hits the same modify/delete conflict with the staff drop of catalog-every-source (tasks/catalog-every-source/verifiers/listing.py, sources.py, verifier_001-005.py deleted on the branch by staff commit c6c2e1943, modified by the PR); the merge was aborted. It also adds harnesses/claude-onepass, the qwen/qwen3.7-flash model entry and reports/fs72/
+- What changed: same task changes as PR #83: verifiers/catalog.json removed; listing.py and sources.py changed so EXPECTED is computed from each case's own .catalog/session.bin; verifier_001-005.py updated to that; use-cases/006-010.json added with their files/NNN/.catalog/session.bin (the catalog a year later) and verifier_006-010.py. The task folder is deleted on the branch by the staff drop
+- Review points it touches: Decision (Drop: fits one invented catalog and its paging tool; scripting an API): not addressed; the catalog and tool are the same kind. Verifier, Reasonable: the review describes the expected list as filtered from the case's catalog.json; the PR moves that to each case's session.bin
+- Your update:

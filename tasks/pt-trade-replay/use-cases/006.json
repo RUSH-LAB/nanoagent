@@ -1,0 +1,7 @@
+{
+  "prompt": "I started this practice book with $1,005. Can you reconcile the log at the close with KO at $64 and T at $22? Some orders landed on the same day.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "trades.csv": "use-cases/files/006/trades.csv"
+  }
+}

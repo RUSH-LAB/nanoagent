@@ -1,0 +1,10 @@
+{
+  "prompt": "Thursday night's Boyle Heights session was hybrid, so I have the room recorder transcript, the Zoom for the two who called in, and the Discord. One merged timeline with participant IDs, please.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "Autono Youth Voices - boyle-heights [1240019533174337536].csv": "use-cases/files/006/Autono Youth Voices - boyle-heights [1240019533174337536].csv",
+    "GMT20260612-014018_Recording.transcript.vtt": "use-cases/files/006/GMT20260612-014018_Recording.transcript.vtt",
+    "boyle-heights-youth-0611.txt": "use-cases/files/006/boyle-heights-youth-0611.txt",
+    "speakers.csv": "use-cases/files/006/speakers.csv"
+  }
+}

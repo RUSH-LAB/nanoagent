@@ -1,0 +1,7 @@
+{
+  "prompt": "For the 9 March 2026 open I only care about the last hour of AMD coverage. Snapshot time was 14:00 UTC. Which IDs should be on my screen?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "news_snapshot.csv": "use-cases/files/008/news_snapshot.csv"
+  }
+}

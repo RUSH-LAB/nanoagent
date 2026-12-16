@@ -1,0 +1,7 @@
+{
+  "prompt": "I'd like the dates for a slower backtest on these bars. Use 90 sessions to train, 10 to validate and 21 to test each time, with a 15-session target and a two-session embargo.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "prices.csv": "use-cases/files/009/prices.csv"
+  }
+}

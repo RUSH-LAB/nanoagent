@@ -1,0 +1,12 @@
+{
+  "prompt": "Got three days of the Baltimore stream to prep. Please clean them like the config says, reposts and all, write out the cleaned shards and send me per-shard and total token reduction. I'm pasting the numbers into my methods section so they need to be exact.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "pipeline_config.json": "use-cases/files/008/pipeline_config.json",
+    "protected_terms.txt": "use-cases/files/008/protected_terms.txt",
+    "stopwords.txt": "use-cases/files/008/stopwords.txt",
+    "stream-bmore-2026-12-08.txt": "use-cases/files/008/stream-bmore-2026-12-08.txt",
+    "stream-bmore-2026-12-09.txt": "use-cases/files/008/stream-bmore-2026-12-09.txt",
+    "stream-bmore-2026-12-10.txt": "use-cases/files/008/stream-bmore-2026-12-10.txt"
+  }
+}

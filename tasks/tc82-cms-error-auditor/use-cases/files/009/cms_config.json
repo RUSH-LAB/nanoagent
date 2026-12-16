@@ -1,0 +1,45 @@
+{
+  "sketch": "national-weekly",
+  "built_at": "2026-12-15T22:31:08Z",
+  "epsilon": 0.02,
+  "delta": 0.01,
+  "width": 136,
+  "depth": 5,
+  "hash_seed": 1216,
+  "normalization": {
+    "lowercase": true,
+    "strip_urls": true,
+    "strip_mentions": true,
+    "skip_reposts": true,
+    "min_token_length": 2,
+    "stopwords": [
+      "the",
+      "a",
+      "an",
+      "and",
+      "or",
+      "of",
+      "to",
+      "in",
+      "on",
+      "at",
+      "is",
+      "it",
+      "for",
+      "my",
+      "me",
+      "you",
+      "so",
+      "this",
+      "that",
+      "with",
+      "just"
+    ]
+  },
+  "shards": [
+    "national-2026-12-12.txt",
+    "national-2026-12-13.txt",
+    "national-2026-12-14.txt",
+    "national-2026-12-15.txt"
+  ]
+}

@@ -1,0 +1,5 @@
+ticker,sector,weight
+CAT,Industrials,0.300001
+DE,Industrials,0.249999
+T,Telecom,0.349998
+CASH,Cash,0.10

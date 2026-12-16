@@ -1,0 +1,7 @@
+{
+  "prompt": "Looking at the September 30 2026 snapshot at 20:00 UTC, what would growth recall for AAPL in a bull market with a 120-day TTL? Send the first six hits.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "memories.csv": "use-cases/files/008/memories.csv"
+  }
+}

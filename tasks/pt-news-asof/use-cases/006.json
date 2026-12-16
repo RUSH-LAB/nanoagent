@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm reconstructing the airline desk's 10:00 UTC decision on March 9 2026. Which articles reached us for DAL in the two-hour window?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "news_snapshot.csv": "use-cases/files/006/news_snapshot.csv"
+  }
+}

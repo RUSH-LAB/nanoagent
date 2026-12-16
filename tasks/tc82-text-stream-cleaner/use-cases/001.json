@@ -1,0 +1,12 @@
+{
+  "prompt": "My cleaning script keeps crashing on the Atlanta shards and I don't have time to debug it before the frequency run. The config and both word lists are in the folder with the shards. Can you clean them the way the config says, write them out, and tell me how much each shard shrank and overall?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "pipeline_config.json": "use-cases/files/001/pipeline_config.json",
+    "protected_terms.txt": "use-cases/files/001/protected_terms.txt",
+    "stopwords.txt": "use-cases/files/001/stopwords.txt",
+    "stream-2026-11-02.txt": "use-cases/files/001/stream-2026-11-02.txt",
+    "stream-2026-11-03.txt": "use-cases/files/001/stream-2026-11-03.txt",
+    "stream-2026-11-04.txt": "use-cases/files/001/stream-2026-11-04.txt"
+  }
+}

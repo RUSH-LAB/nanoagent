@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you check our threshold before the November change? Use 2 November 2026 at 15:00 UTC. The live setting was 60 and the desk was choosing among 59, 60, 61 and 62. Return the decision with the cost breakdown and IDs used.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "feedback.csv": "use-cases/files/010/feedback.csv"
+  }
+}

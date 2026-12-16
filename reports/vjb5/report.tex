@@ -1,0 +1,254 @@
+% The final report. From the repo's top:
+%   uv run --with matplotlib reports/vjb5/make_numbers.py    (writes numbers.tex, task0.tex, failures.tex, compare.tex, main_plot.pdf)
+%   cd reports/vjb5 && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+% \n{<harness><model><task><measure>} reads a macro of numbers.tex by its parts.
+\newcommand{\DS}{DeepseekVFourOneFlashOneZeroOneSeven}
+\newcommand{\GO}{GptOssOneTwoZeroB}
+\newcommand{\n}[1]{\csname #1\endcsname}
+
+\title{One program, one call: a \texttt{run\_python} tool for dsh}
+\author{NetIDs: vjb5}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+I ran the five reference harnesses (claude, codex, hermes, pi, dsh) on my five tasks (Section~1), every case once, on two
+models through OpenRouter: \texttt{deepseek/deepseek-v4.1-flash-1017} (Nebius, the benchmark's default) and
+\texttt{openai/gpt-oss-120b}, which I added served by DeepInfra (bf16, 131k context; its entry in
+\texttt{benchmark/config.yaml} gives its limits and prices). I first tried \texttt{qwen/qwen4-35b-a3b}, but pi and dsh
+cannot run it: the model catalog both read (pi-ai) does not describe it, so every one of their runs failed before the
+first call. I dropped it, and its trial runs on debt-payoff-plan with the other harnesses are not in the tables. The
+sweep was
+
+{\small\begin{verbatim}
+./run.sh sweep 'tasks=[college-savings,mortgage-payoff,retirement-planner,
+  debt-payoff-plan,tax-refund-estimate]'
+  'models=[deepseek/deepseek-v4.1-flash-1017,openai/gpt-oss-120b]'
+\end{verbatim}}
+
+Each table below has one row per model and harness: the mean over its runs of cached, input (cached included) and output
+tokens and latency, and the runs right. After the tables, one summary counts the failed runs of each task by kind of
+failure (read from the verifier's reason or the harness's error) and names the harnesses they happened on; the
+appendix lists every failed run with that reason or error.
+The tables also hold the runs of my harness, dsh-pyrun, and the extra repeats of dsh made for the comparison
+(Sections 5--8), which is why those rows count more runs. A run the benchmark stopped before it recorded a result
+or that ended in an error (\n{Hermes\GO Errors} hermes, \n{Dsh\GO Errors} dsh and \n{DshPyrun\GO Errors} dsh-pyrun attempts on gpt-oss-120b, mostly
+``the harness sent a result of tool call \dots, which it never reported'' from the benchmark's proxy) counts as a
+failure with that error, and one stopped before recording adds no tokens to the means; some hermes cases failed the same
+way on every retry, so their rows count every attempt. In all, the \TotalRuns{} runs counted here cost \$\TotalCost{}.
+
+What the tables show. On deepseek every harness gets most cases right; claude is the weakest
+(\n{Claude\DS Right}/\n{Claude\DS Runs}), and most of its failures are formatting: its final answer leaves out the
+dollar sign an amount needs, or garbles the amount (once \texttt{Balance.85} for
+\texttt{\$6,888.85}). On gpt-oss-120b the dominant failure is a reply with no
+\texttt{<answer>} block at all (\n{Claude\GO NoAnswer} of claude's and \n{Hermes\GO NoAnswer} of hermes's runs): the
+model computes the numbers, often correctly, but never opens the skill, so it never learns the required output format.
+Codex and pi lose the fewest runs this way (\n{Codex\GO NoAnswer} and \n{Pi\GO NoAnswer}).
+
+\input{task0.tex}
+
+\section*{1. Task Selection}
+My five tasks are personal-finance calculations that people ask an assistant about in plain words, each with exact
+rules that decide a unique answer. \textbf{college-savings}: the smallest monthly deposit, in whole cents, that pays
+every inflated college bill, checked against a budget (a search over a month-by-month projection).
+\textbf{mortgage-payoff}: payoff months and interest with and without a recurring extra payment, including loans that
+never amortize. \textbf{retirement-planner}: the earliest age the 4\% rule is met, projecting savings, raises and
+inflation year by year. \textbf{debt-payoff-plan} (new): paying several debts from the person's own spreadsheet with one
+monthly amount, avalanche or snowball, reporting when each is paid off. \textbf{tax-refund-estimate} (new): a 2025
+federal refund from wages, investment income, deductions and children, with the 0\%/15\% rates for qualified dividends
+and long-term gains and the refundable part of the child tax credit. The first three are my original submissions, to
+which I added use cases 006--010; the last two replace my two dropped submissions (etf-finder and houston-concerts,
+whose answers change over time). Each task has 10 cases.
+
+They are representative of the problem I study, the cost of the agent loop on computational jobs: in every case the
+right way to work is to write a short program from the skill's rules and run it, so the number of tool calls and the
+context resent with each one are the overhead a harness adds. Their Codex pilot on deepseek (the announcement's
+difficulty measure) averaged \n{Codex\DS CollegeSavingsTools}, \n{Codex\DS MortgagePayoffTools},
+\n{Codex\DS RetirementPlannerTools}, \n{Codex\DS DebtPayoffPlanTools} and \n{Codex\DS TaxRefundEstimateTools} tool
+calls per case, so all are medium or hard and none needed revision. They also vary in how much work precedes the
+computation: reading a spreadsheet with its own headings and a totals row (debt-payoff-plan), a search over a
+simulation (college-savings), or just a formula sequence (tax-refund-estimate).
+
+\section*{2. Task Validation}
+Every verifier is deterministic Python with no model call. Each task has one solver beside its verifiers, written from the
+skill's rules, and each case's verifier calls it on that case's original input and compares the reply's
+\texttt{<answer>} lines with the result exactly, naming the first line that differs. Money is handled in whole cents
+with integer or \texttt{Decimal} arithmetic and the skill's rounding (halves up), so no floating-point error can creep
+in.
+
+\emph{As provided} (college-savings, mortgage-payoff, retirement-planner, cases 001--005): the course staff's verifiers
+call a solver adapted from my original submission (a \texttt{Decimal} replay of each schedule, or a projection plus a
+search for the smallest whole-cent contribution) with the facts the prompt states, in cents and basis points.
+\emph{Written by me with Claude Code}: the verifiers of cases 006--010 of those three tasks call the same provided
+solver with each new prompt's facts; and the two new tasks' solvers and verifiers. debt-payoff-plan's verifier reads the
+case's own spreadsheet (by its column headings, skipping a totals row and zero balances), so editing the file changes
+the answer, then simulates the month loop of the skill. tax-refund-estimate's solver encodes the 2025 brackets,
+standard deductions, 0\% limits and child credit amounts stated in the skill. I checked them three ways: by hand
+against the 2025 tables for several cases; with \texttt{./run.sh check} on cases 001--005 (it accepts only those),
+which requires that each verifier computes its answer quickly, accepts a reply that follows the skill (also with free
+text around it) and rejects the same reply with one value changed, and with a script of mine that runs the same two
+tests on every verifier of cases 006--010; and with the pilot, where every new case was answered right by Codex on deepseek, so none of them
+asks for something the skill does not state. The cases cover the edge cases each skill names (a first bill due now,
+payments below the interest, savings that run out, a capital loss over \$3,000, a tie in APR, two debts paid off in the
+same month). One limit of tax-refund-estimate: its skill leaves out the earned income tax credit without saying so,
+so for the low-income cases with children (002, 003, and possibly 008) the estimate is lower than the refund the person
+would really get; the verifier and the skill agree, so the comparison is unaffected, but the skill should state it.
+
+One weakness remains in a provided case: in college-savings case 003 the skill does not say whether ``Saved at
+enrollment'' includes the extra savings it asks for when no monthly plan is possible, and both dsh and dsh-pyrun read it
+the other way in most repeats. Since tasks are fixed after Step 3, I left it unchanged; it affects both harnesses equally.
+
+The prompt I gave the coding agent (Claude Code) for all of this work was: ``read @announcement/, determine what step we
+are currently on, and continue to make progress to next objective'', after which it followed
+\texttt{announcement/handoff.md} and the \texttt{/write-task} skill, asking me to confirm my task list, budget and
+idea.
+
+\section*{3. Your Idea and Hypothesis}
+In Task 0 a typical run on these tasks looks at the input, writes a script to a file, runs it, reads the result, edits
+the script and runs it again: on deepseek, dsh averaged \n{Dsh\DS Tools} tool calls per run. Each tool call is another
+model call, and each model call resends the whole conversation (system prompt, skill, tool definitions and every
+earlier result), so the input tokens grow with the number of steps, not with the difficulty of the job.
+
+\textbf{Hypothesis:} giving the agent one tool, \texttt{run\_python}, which runs a complete Python program and returns
+its output, plus one instruction to read the inputs, compute and print everything in a single program, cuts the number
+of tool calls and model calls per run, and with them the input tokens and cost, without lowering accuracy, because the
+work of several shell steps (look at the file, write the script, run it) collapses into one call whose result is
+the answer. I test it by comparing dsh with dsh-pyrun on the same model and cases, measuring tool calls, input tokens
+and runs right.
+
+\section*{4. Dataset Design and Variation}
+Fifty cases over five tasks is small, but the effect I measure is per run and large relative to its spread
+(Section~7), and every case runs three times on each harness. The tasks differ in input (numbers in a sentence, a
+spreadsheet with its own column names), in structure (a closed-form sequence for the tax estimate, a simulation, a
+search over a simulation) and in length (from \n{Dsh\DS TaxRefundEstimateTools} tool calls per run for tax-refund-estimate to
+\n{Dsh\DS DebtPayoffPlanTools} for debt-payoff-plan with dsh). Within each task the ten cases differ in substance: typical cases, edge cases and cases that
+turn on an easily overlooked rule. A harness change that only helps one kind of job would show up as an uneven effect
+across tasks, which is why I report every task separately. Nothing in the comparison changes but the harness: the same
+cases, prompts, skills, verifiers, model, provider, reasoning effort and sandbox, and the variant is told nothing about
+the tasks.
+
+\section*{5. Baseline and Fair Comparisons}
+The baseline is the benchmark's reference \textbf{dsh} harness (\texttt{@deepseek-ai/dsh} 0.2.2-rc.1, pinned in
+\texttt{benchmark/harnesses-npm}; \url{https://www.npmjs.com/package/@deepseek-ai/dsh}). My harness \textbf{dsh-pyrun} is
+dsh with the additions of Section~6 and nothing else. Both ran every case three times on deepseek-v4.1-flash-1017, and
+again on gpt-oss-120b, compared within each model:
+
+{\small\begin{verbatim}
+./run.sh sweep 'tasks=[<my five>]' 'harnesses=[dsh,dsh-pyrun]' repeats=3
+./run.sh sweep 'tasks=[<my five>]' 'harnesses=[dsh,dsh-pyrun]'
+  'models=[openai/gpt-oss-120b]' repeats=3
+\end{verbatim}}
+
+On deepseek, dsh got \n{Dsh\DS Right}/\n{Dsh\DS Runs} right with \n{Dsh\DS Tools} tool calls,
+\n{Dsh\DS Calls} model calls and \n{Dsh\DS Input} input tokens per run, at \n{Dsh\DS PerRunCost} thousandths of a dollar
+per run; dsh-pyrun got \n{DshPyrun\DS Right}/\n{DshPyrun\DS Runs} with \n{DshPyrun\DS Tools} tool calls,
+\n{DshPyrun\DS Calls} model calls and \n{DshPyrun\DS Input} input tokens, at \n{DshPyrun\DS PerRunCost}. The full
+comparison by task is below.
+
+{\setlength{\tabcolsep}{3.5pt}\input{compare.tex}}
+
+\section*{6. Harness Modifications}
+dsh-pyrun is a variant (\texttt{harnesses/dsh-pyrun/}), so dsh's code, loop and built-in tools are untouched. Its
+\texttt{harness.yaml} sets \texttt{base: dsh} and adds two things. (1) An MCP server, \texttt{pyrun\_server.py} (standard
+library only), with one tool, \texttt{run\_python(code)}: it runs the program with the task's Python in the working
+folder, inside the run's sandbox like dsh's own shell, and returns its stdout, stderr and exit code (stopping it after
+120 seconds and cutting output at 20,000 characters). dsh offers it as \texttt{mcp\_\_pyrun\_\_run\_python} next to its own
+tools, with no deferred tool search. (2) A system-prompt addition, appended after the benchmark's
+\texttt{You are a helpful assistant.}: write one complete program that reads the files it needs, does the whole
+computation and prints the results, run it with a single \texttt{run\_python} call, and fix and rerun only if it fails.
+I chose dsh rather than codex because codex hides MCP tools behind a tool-search call, which would add a tool call to
+every run, the very cost the idea targets.
+
+\section*{7. Evaluation Metrics}
+Primary metrics: (1) \emph{tool calls per run}, the number of agent steps, which the idea targets directly; (2)
+\emph{input tokens per run} (cached included), the context the loop resends, which drives cost and latency; (3)
+\emph{runs right}, so that efficiency is never bought with wrong answers. I also report model calls, output tokens, cost
+and latency.
+
+Stability: each case ran three times per harness, and I split the runs into the three repeats. On deepseek, dsh's
+accuracy per repeat was \n{Dsh\DS RepeatAccuracy}\% and dsh-pyrun's \n{DshPyrun\DS RepeatAccuracy}\%; mean tool calls
+per repeat were \n{Dsh\DS RepeatTools} against \n{DshPyrun\DS RepeatTools}, and mean input tokens \n{Dsh\DS RepeatInput}
+against \n{DshPyrun\DS RepeatInput}. The ranges do not overlap for tool calls or input tokens, so the efficiency effect
+is larger than the run-to-run variation; the accuracy difference is within a few cases per repeat. Other sources of
+variation are the provider (fixed to one, with no fallback), sampling (covered by the repeats) and the date (no case
+depends on it). To keep the metrics from hiding effects, I report every task separately and count every failure by
+its kind, and I report the second model even though it goes against the idea.
+
+\section*{8. Experimental Results}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{dsh and dsh-pyrun on deepseek-v4.1-flash-1017: runs right, tool calls and input tokens per run, by task
+  (\texttt{make\_numbers.py}).}
+\end{figure}
+
+All figures below are on deepseek-v4.1-flash-1017, three runs per case, unless stated.
+
+\textbf{college-savings.} Tool calls fell from \n{Dsh\DS CollegeSavingsTools} to \n{DshPyrun\DS CollegeSavingsTools}
+per run and input tokens from \n{Dsh\DS CollegeSavingsInput} to \n{DshPyrun\DS CollegeSavingsInput}, the largest
+saving, because dsh often wrote, edited and reran its search script several times. Accuracy was
+\n{Dsh\DS CollegeSavingsRight} against \n{DshPyrun\DS CollegeSavingsRight} of \n{Dsh\DS CollegeSavingsRuns}: both lose
+case 003 to the ambiguity of Section~2, and dsh-pyrun also lost runs of cases 002 and 006 with a wrong monthly contribution and a
+leftover balance off by cents (counted in the failure summary after the Task 0 tables).
+
+\textbf{mortgage-payoff.} \n{Dsh\DS MortgagePayoffTools} against \n{DshPyrun\DS MortgagePayoffTools} tool calls and
+\n{Dsh\DS MortgagePayoffInput} against \n{DshPyrun\DS MortgagePayoffInput} input tokens, with equal accuracy
+(\n{Dsh\DS MortgagePayoffRight} and \n{DshPyrun\DS MortgagePayoffRight} of \n{Dsh\DS MortgagePayoffRuns}). The saving
+supports the hypothesis directly: the job is one schedule simulation, and dsh-pyrun did it in one program.
+
+\textbf{retirement-planner.} \n{Dsh\DS RetirementPlannerTools} against \n{DshPyrun\DS RetirementPlannerTools} tool
+calls and \n{Dsh\DS RetirementPlannerInput} against \n{DshPyrun\DS RetirementPlannerInput} input tokens, but accuracy
+fell from \n{Dsh\DS RetirementPlannerRight} to \n{DshPyrun\DS RetirementPlannerRight} of
+\n{Dsh\DS RetirementPlannerRuns}: it answered a retirement age for a case that never reaches the goal (case 005) and gave
+the wrong investments for case 008. I did not establish why; one possible cause is that fewer steps leave fewer chances
+to notice a mistake.
+
+\textbf{debt-payoff-plan.} The longest task: \n{Dsh\DS DebtPayoffPlanTools} against
+\n{DshPyrun\DS DebtPayoffPlanTools} tool calls and \n{Dsh\DS DebtPayoffPlanInput} against
+\n{DshPyrun\DS DebtPayoffPlanInput} input tokens, with every run right on both
+(\n{Dsh\DS DebtPayoffPlanRight} and \n{DshPyrun\DS DebtPayoffPlanRight}). In the transcripts I read, dsh-pyrun still opened the
+skill and looked at the folder before its program, and sometimes reran it, so the saving is smaller in relative terms
+than on college-savings.
+
+\textbf{tax-refund-estimate.} Already short with dsh (\n{Dsh\DS TaxRefundEstimateTools} tool calls), so the saving is
+small (\n{DshPyrun\DS TaxRefundEstimateTools}; input tokens \n{Dsh\DS TaxRefundEstimateInput} against
+\n{DshPyrun\DS TaxRefundEstimateInput}), with every run right on both. The idea helps in proportion to how many steps
+the baseline takes.
+
+\textbf{On gpt-oss-120b} the idea did not help: dsh got \n{Dsh\GO Right}/\n{Dsh\GO Runs} right and dsh-pyrun
+\n{DshPyrun\GO Right}/\n{DshPyrun\GO Runs}, with nearly the same tool calls (\n{Dsh\GO Tools} against
+\n{DshPyrun\GO Tools}) and input tokens. This model already takes few steps, and its failures are of another kind:
+replies without the \texttt{<answer>} block (\n{Dsh\GO NoAnswer} and \n{DshPyrun\GO NoAnswer}) and wrong values, which
+a faster way to run code does not fix. It called \texttt{run\_python} in \n{DshPyrun\GO CallsRunPython} of its
+\n{DshPyrun\GO Runs} runs; deepseek did in all \n{DshPyrun\DS CallsRunPython}.
+
+\section*{9. Conclusion}
+On deepseek-v4.1-flash-1017, adding one \texttt{run\_python} tool and one instruction to dsh cut tool calls per run from
+\n{Dsh\DS Tools} to \n{DshPyrun\DS Tools}, model calls from \n{Dsh\DS Calls} to \n{DshPyrun\DS Calls} and input tokens
+from \n{Dsh\DS Input} to \n{DshPyrun\DS Input}, on every task and in every repeat, and lowered the cost per run, which
+supports the efficiency half of the hypothesis: on computational jobs much of the agent loop is overhead that one
+program can replace. The other half, no loss of accuracy, is not supported: dsh-pyrun got
+\n{DshPyrun\DS Right}/\n{DshPyrun\DS Runs} right against dsh's \n{Dsh\DS Right}/\n{Dsh\DS Runs}, a small drop seen in every
+repeat whose cause I did not establish, and on gpt-oss-120b, whose failures are format and reasoning
+errors rather than excess steps, the change gave no saving and lower accuracy. The idea is worth it where the model
+is reliable and the baseline takes many steps; a natural next step is to pair it with a check of the final
+\texttt{<answer>} against the skill's output format.
+
+\appendix
+\section*{Appendix: every failed run}
+Every failed run of the Task 0 tables, by task: its model, harness and case, then the verifier's reason or the
+harness's error (cut at 300 characters).
+
+{\footnotesize\input{failures.tex}}
+
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "shards": ["stream-app-2026-12-01.txt", "stream-app-2026-12-02.txt"],
+  "output_dir": "cleaned",
+  "stopwords": "stopwords.txt",
+  "protected_terms": "protected_terms.txt",
+  "drop_reposts": false,
+  "steps": ["strip_urls", "strip_mentions", "normalize_quotes", "expand_contractions", "lowercase", "strip_punctuation", "remove_stopwords"],
+  "contractions": {
+    "don't": "do not",
+    "can't": "can not",
+    "won't": "will not",
+    "it's": "it is",
+    "that's": "that is",
+    "i'm": "i am",
+    "i've": "i have",
+    "we're": "we are",
+    "they're": "they are",
+    "ain't": "is not",
+    "y'all": "you all"
+  }
+}

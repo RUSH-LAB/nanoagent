@@ -1,0 +1,7 @@
+{
+  "prompt": "For this half-year sample, what are my fold dates with 80 sessions of training, 20 for validation and 10 for testing? Labels run ahead 8 sessions and I have no embargo.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "prices.csv": "use-cases/files/006/prices.csv"
+  }
+}

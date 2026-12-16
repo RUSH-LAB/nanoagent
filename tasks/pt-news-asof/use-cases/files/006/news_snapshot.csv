@@ -1,0 +1,6 @@
+article_id,story_id,tickers,published_utc,received_utc,source,headline
+b2,f1,UAL,2026-03-09T08:00:00Z,2026-03-09T08:02:00Z,MarketWire,Airlines add summer routes
+b3,f1,DAL UAL,2026-03-09T08:01:00Z,2026-03-09T08:05:00Z,MarketWire,Airlines add summer routes
+b4,f2,DAL,2026-03-09T07:59:00Z,2026-03-09T08:20:00Z,MarketWire,Delta plans lounge expansion
+b5,f3,DAL,2026-03-09T09:59:00Z,2026-03-09T10:01:00Z,MarketWire,Flight delays ease
+b6,f4,DAL,2026-03-09T08:00:00Z,2026-03-09T10:00:00Z,MarketWire,Delta updates guidance

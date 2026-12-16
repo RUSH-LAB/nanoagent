@@ -1,0 +1,10 @@
+{
+  "prompt": "I recorded three of Bert's audio rooms with his permission, the po'boy one, the second line one and the Saints one. Who used completive done or finna, and how much? Per room and overall please, and flag whoever's at 3 or more.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "markers.csv": "use-cases/files/009/markers.csv",
+    "nola-room-nov01.txt": "use-cases/files/009/nola-room-nov01.txt",
+    "nola-room-oct18.txt": "use-cases/files/009/nola-room-oct18.txt",
+    "nola-room-oct25.txt": "use-cases/files/009/nola-room-oct25.txt"
+  }
+}

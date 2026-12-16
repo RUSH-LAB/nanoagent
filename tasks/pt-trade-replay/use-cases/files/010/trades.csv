@@ -1,0 +1,5 @@
+id,date,ticker,side,qty,price,fee
+BK1,2025-01-08,AAPL,buy,3,238,1
+BK2,2025-01-08,AMD,buy,4,120,1
+BK3,2025-01-10,AMD,sell,4,118,1
+BK4,2025-01-13,MSFT,buy,2,410,1

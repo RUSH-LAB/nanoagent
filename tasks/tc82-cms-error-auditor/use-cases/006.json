@@ -1,0 +1,11 @@
+{
+  "prompt": "Quick sanity check on the Great Lakes sketch please. How far off is it on each of the terms I queried, and does anything break the bounds?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "cms_config.json": "use-cases/files/006/cms_config.json",
+    "estimates.csv": "use-cases/files/006/estimates.csv",
+    "greatlakes-2026-12-01.txt": "use-cases/files/006/greatlakes-2026-12-01.txt",
+    "greatlakes-2026-12-02.txt": "use-cases/files/006/greatlakes-2026-12-02.txt",
+    "greatlakes-2026-12-03.txt": "use-cases/files/006/greatlakes-2026-12-03.txt"
+  }
+}
