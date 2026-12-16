@@ -78,9 +78,9 @@ factcheck & Each claim is held as its meaning (subject, statistic, comparison, n
 schedule & The calendar is parsed, cancelled entries and entries that are not games are left out, each start is converted from UTC to the calendar's time zone, and the counts and runs follow from the dated list. \\
 standings & Records from the games with scores on or before the date, win share as an exact fraction, the percentage rounded half up in decimal arithmetic, then the three-key sort. \\\midrule
 dependency-timeline & A step starts at the latest of time 0, the finishes of the steps it waits for and its not-before time, and finishes at its start plus its length. The total is the latest finish. A plan in exports is read from all the case's files together. \\
-event-session-groups & Each user's events are sorted by full date and time, then by event id, and a new session starts when the gap from the previous event is longer than the timeout. \\
+event-session-groups & Each user's events are sorted by full date and time, then by event id, and a new session starts when the gap from the previous event is longer than the timeout. The answer's sessions may come in any order, and the events inside each session must be in order. \\
 fefo-allocation & The item's lots that expire on or after the ship day are sorted by expiry date, then lot number, and taken in turn until the order is filled. What they cannot cover is the shortage. \\
-free-slot-grid & Every start on the grid is tried: a slot is open when it ends by the close of the window and its half-open interval meets no calendar entry, with the exports' entries clipped to the day asked about. \\
+free-slot-grid & Every start on the grid is tried: a slot is open when it ends by the close of the window and its half-open interval meets no calendar entry, with the exports' entries clipped to the day asked about. Only an entry with a length blocks time: an entry marked free and an entry with no length block nothing. \\
 reference-reconcile & Amounts are summed per reference on each side in exact decimals. Every reference gets both sums (or none, for a side with no row) and their difference, and the gap is the sum of the differences' sizes. \\\bottomrule
 \end{tabular}
 \end{center}
@@ -95,7 +95,13 @@ The verifiers can be trusted within the tasks' scope for three reasons. Every ru
 \item Do the team member's five tasks first: add five cases to each task that was kept, write a new task in place of the one that was dropped, and make sure every case and verifier meets the announcement's requirements.
 \item Then build the harness idea, run the experiments and write the report so that all of it meets the requirements, using the models on the course's API key as needed.
 \end{enumerate}
-The new cases of the five sz tasks and the extensions of the two solvers were written by sz128, who checked them in two ways. The benchmark's check was run over all ten cases of each task, with its list of cases extended in memory and no course code changed: a reply with the expected answer passed, and the same reply with one value changed was rejected. Then, in a temporary copy, the starting files of each new case were edited, and every one of the new verifiers computed a different expected answer, so none of them holds an answer of its own. \textbf{[To add before submission: the prompts sz128 used, or a statement that none were used.]}
+The new cases of the five sz tasks and the extensions of the two solvers were written by sz128, also with an AI coding assistant. The prompts given to it, as sz128 summarized them:
+\begin{enumerate}\itemsep0pt
+\item Keep cases 001 to 005 of the five tasks as they are and add cases 006 to 010 to each, with realistic scenarios that cover different boundaries.
+\item Have each verifier compute the expected answer from the case's own input, and check the judging with a correct reply, a reply with one value changed, and a changed input.
+\item Make dependency-timeline and free-slot-grid need several CSV files read together, update their skills and solvers to match, and check with the default Codex harness that the mean tool calls over each task's ten cases is strictly above 2.
+\end{enumerate}
+These cases were checked in two ways. The benchmark's check was run over all ten cases of each task, with its list of cases extended in memory and no course code changed: a reply with the expected answer passed, and the same reply with one value changed was rejected. Then, in a temporary copy, the starting files of each new case were edited, and every one of the new verifiers computed a different expected answer, so none of them holds an answer of its own.
 
 Each of the \TotalCases{} cases was then run once with the Codex reference harness on \deepseek{}, and \CodexDeepseekRight{} of the \CodexDeepseekRuns{} runs were right (Section 0).
 
