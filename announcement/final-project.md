@@ -45,7 +45,7 @@ Your work goes on branches of your fork, one for each pull request (Step 5), eac
 
 Step 2. Find your task
 
-We have already turned your original submissions in GitHub into tasks, each in `tasks/<name>/`. Each task is a skill, plain-English instructions for the job, and 5 use cases (`001` to `005`) that course staff wrote as illustrations, each with a verifier: code that checks the answer.
+We have already turned your original submissions in GitHub into tasks, each in `tasks/<category>/<name>/`, `<category>` the folder of its review in `feedback/`. Each task is a skill, plain-English instructions for the job, and 5 use cases (`001` to `005`) that course staff wrote as illustrations, each with a verifier: code that checks the answer.
 
 If your submission was kept, it is in `tasks/` under the same name. It may look different from what you sent: a file may have become part of the message, or a case may have been redone so that a common mistake changes its answer. Read the whole task to make sure it still does what you meant. Running `./run.sh review` builds a small website, `outputs/review/index.html`, where you can browse every task's prompts and expected answers, with no model calls.
 

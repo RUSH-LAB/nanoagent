@@ -7,7 +7,8 @@
 - done: [access-control-policy-evaluator](done/access-control-policy-evaluator.md), [alaska-aam60-flight-policy](done/alaska-aam60-flight-policy.md), [archive-manifest-builder](done/archive-manifest-builder.md), [arena-elo-board](done/arena-elo-board.md), [av-coin-change](done/av-coin-change.md), [av-linear-solver](done/av-linear-solver.md), [av-maze-path](done/av-maze-path.md), [av-mystery-cipher](done/av-mystery-cipher.md), [baseball-elimination-proof](done/baseball-elimination-proof.md), [bill-split](done/bill-split.md), [binge-watch-planner](done/binge-watch-planner.md), [cash-flow-bridge-auditor](done/cash-flow-bridge-auditor.md), [chord-chart-transpose](done/chord-chart-transpose.md), [citations-not-on-pubmed](done/citations-not-on-pubmed.md), [college-savings](done/college-savings.md), [course-schedule-builder](done/course-schedule-builder.md), [currency-exchange](done/currency-exchange.md), [degree-audit-checker](done/degree-audit-checker.md), [dinner-plan-verifier](done/dinner-plan-verifier.md), [event-order-planner](done/event-order-planner.md), [expense-settler](done/expense-settler.md), [financial-covenant-screener](done/financial-covenant-screener.md), [financial-filing-fact-retriever](done/financial-filing-fact-retriever.md), [flight-router](done/flight-router.md), [flight-watch-alerts](done/flight-watch-alerts.md), [grade-calculator](done/grade-calculator.md), [grocery-basket-optimizer](done/grocery-basket-optimizer.md), [hidden-unicode-scan](done/hidden-unicode-scan.md), [holiday-deadline](done/holiday-deadline.md), [invoice-reconciliation](done/invoice-reconciliation.md), [meeting-scheduler](done/meeting-scheduler.md), [meeting-slot-finder](done/meeting-slot-finder.md), [mnist-math](done/mnist-math.md), [mortgage-payoff](done/mortgage-payoff.md), [pogo-calculate-verifier](done/pogo-calculate-verifier.md), [pt-edgar-extractor](done/pt-edgar-extractor.md), [pt-portfolio-metrics](done/pt-portfolio-metrics.md), [pt-profile-allocation](done/pt-profile-allocation.md), [quake-finder](done/quake-finder.md), [retirement-planner](done/retirement-planner.md), [secret-santa-matcher](done/secret-santa-matcher.md), [sportsbrief-budget](done/sportsbrief-budget.md), [sz-fefo-allocation](done/sz-fefo-allocation.md), [tonylexfi-budget-portfolio](done/tonylexfi-budget-portfolio.md)
 - duplicates: [cipher-crack](duplicates/cipher-crack.md)
 - mergeable: [blackbaud-flight-policy](mergeable/blackbaud-flight-policy.md), [energy-corporate-flight-booking](mergeable/energy-corporate-flight-booking.md), [financial-ratio-evidence-builder](mergeable/financial-ratio-evidence-builder.md), [gapmap-concept-clusters](mergeable/gapmap-concept-clusters.md), [gapmap-rater-agreement](mergeable/gapmap-rater-agreement.md), [gapmap-venn-regions](mergeable/gapmap-venn-regions.md), [ipa-flight-policy](mergeable/ipa-flight-policy.md), [lsh-ast-shingler](mergeable/lsh-ast-shingler.md), [lsh-band-matcher](mergeable/lsh-band-matcher.md), [lsh-markdown-auditor](mergeable/lsh-markdown-auditor.md), [lsh-minhash-signer](mergeable/lsh-minhash-signer.md), [nebraska-flight-policy](mergeable/nebraska-flight-policy.md), [pubmed-coauthor-paper-count](mergeable/pubmed-coauthor-paper-count.md), [pubmed-full-text-available](mergeable/pubmed-full-text-available.md), [retrieval-metrics-auditor](mergeable/retrieval-metrics-auditor.md), [shipping-company-flight-booking](mergeable/shipping-company-flight-booking.md), [sportsbrief-dedup](mergeable/sportsbrief-dedup.md), [sportsbrief-factcheck](mergeable/sportsbrief-factcheck.md), [sportsbrief-standings](mergeable/sportsbrief-standings.md), [sz-dependency-timeline](mergeable/sz-dependency-timeline.md), [sz-free-slot-grid](mergeable/sz-free-slot-grid.md), [sz-reference-reconcile](mergeable/sz-reference-reconcile.md), [tamucc-flight-policy](mergeable/tamucc-flight-policy.md), [tonylexfi-drift-plan](mergeable/tonylexfi-drift-plan.md), [tonylexfi-evidence-audit](mergeable/tonylexfi-evidence-audit.md), [vc-data-normalizer](mergeable/vc-data-normalizer.md), [vc-graph-builder](mergeable/vc-graph-builder.md), [vc-query-evaluator](mergeable/vc-query-evaluator.md), [vc-yc-extractor](mergeable/vc-yc-extractor.md)
-- new: [allergy-table](new/allergy-table.md), [bed-plan](new/bed-plan.md), [ca-overtime-payroll](new/ca-overtime-payroll.md), [cfg-quiz](new/cfg-quiz.md), [ci-repair](new/ci-repair.md), [cinema-seat-map](new/cinema-seat-map.md), [citation-field-mismatch](new/citation-field-mismatch.md), [concept-trend-shift](new/concept-trend-shift.md), [database-crash-recovery](new/database-crash-recovery.md), [debt-maturity-schedule](new/debt-maturity-schedule.md), [debt-payoff-plan](new/debt-payoff-plan.md), [deposit-check](new/deposit-check.md), [dfa-quiz](new/dfa-quiz.md), [dormant-source-report](new/dormant-source-report.md), [eps-dilution-review](new/eps-dilution-review.md), [exam-digitization](new/exam-digitization.md), [file-permission-check](new/file-permission-check.md), [harness-run-comparison](new/harness-run-comparison.md), [lease-liability-reconciliation](new/lease-liability-reconciliation.md), [library-fines](new/library-fines.md), [library-shelf-reading-audit](new/library-shelf-reading-audit.md), [lineage-license-check](new/lineage-license-check.md), [listening-recap](new/listening-recap.md), [marketing-flight-booking](new/marketing-flight-booking.md), [noisy-mcq-grading](new/noisy-mcq-grading.md), [order-migration](new/order-migration.md), [pharma-distributor-flight-booking-v1](new/pharma-distributor-flight-booking-v1.md), [prompt-book](new/prompt-book.md), [pumping-quiz](new/pumping-quiz.md), [refill-too-soon](new/refill-too-soon.md), [regents-algebra-grading](new/regents-algebra-grading.md), [regents-ela-grading](new/regents-ela-grading.md), [regex-quiz](new/regex-quiz.md), [revenue-consolidation-review](new/revenue-consolidation-review.md), [rsu-next-vest](new/rsu-next-vest.md), [rumor-traceback](new/rumor-traceback.md), [run-splits](new/run-splits.md), [semantic-open-grading](new/semantic-open-grading.md), [shipment-export-audit](new/shipment-export-audit.md), [sportsbrief-schedule](new/sportsbrief-schedule.md), [supplier-invoice-match](new/supplier-invoice-match.md), [tax-bridge-review](new/tax-bridge-review.md), [tax-refund-estimate](new/tax-refund-estimate.md), [tc82-cms-error-auditor](new/tc82-cms-error-auditor.md), [tc82-dialect-corpus-filter](new/tc82-dialect-corpus-filter.md), [tc82-habitual-be-tabulator](new/tc82-habitual-be-tabulator.md), [tc82-text-stream-cleaner](new/tc82-text-stream-cleaner.md), [tc82-transcript-normalizer](new/tc82-transcript-normalizer.md), [telecommunications-flight-booking-v1](new/telecommunications-flight-booking-v1.md), [ticket-recovery](new/ticket-recovery.md), [timeclock-overtime-pay](new/timeclock-overtime-pay.md), [timesheet-invoice](new/timesheet-invoice.md), [tm-quiz](new/tm-quiz.md), [trace-router-packet](new/trace-router-packet.md), [transit-fare-check](new/transit-fare-check.md), [whs-handicap-index](new/whs-handicap-index.md), [yw251-cron-window-audit](new/yw251-cron-window-audit.md), [yw251-rate-limit-replay](new/yw251-rate-limit-replay.md), [yw251-sla-credit-audit](new/yw251-sla-credit-audit.md)
+- new: [ci-repair](new/ci-repair.md), [cinema-seat-map](new/cinema-seat-map.md), [debt-maturity-schedule](new/debt-maturity-schedule.md), [debt-payoff-plan](new/debt-payoff-plan.md), [dormant-source-report](new/dormant-source-report.md), [eps-dilution-review](new/eps-dilution-review.md), [harness-run-comparison](new/harness-run-comparison.md), [lease-liability-reconciliation](new/lease-liability-reconciliation.md), [library-fines](new/library-fines.md), [library-shelf-reading-audit](new/library-shelf-reading-audit.md), [lineage-license-check](new/lineage-license-check.md), [listening-recap](new/listening-recap.md), [marketing-flight-booking](new/marketing-flight-booking.md), [order-migration](new/order-migration.md), [pharma-distributor-flight-booking-v1](new/pharma-distributor-flight-booking-v1.md), [revenue-consolidation-review](new/revenue-consolidation-review.md), [rsu-next-vest](new/rsu-next-vest.md), [run-splits](new/run-splits.md), [shipment-export-audit](new/shipment-export-audit.md), [sportsbrief-schedule](new/sportsbrief-schedule.md), [supplier-invoice-match](new/supplier-invoice-match.md), [tax-bridge-review](new/tax-bridge-review.md), [tax-refund-estimate](new/tax-refund-estimate.md), [tc82-cms-error-auditor](new/tc82-cms-error-auditor.md), [tc82-dialect-corpus-filter](new/tc82-dialect-corpus-filter.md), [tc82-habitual-be-tabulator](new/tc82-habitual-be-tabulator.md), [tc82-text-stream-cleaner](new/tc82-text-stream-cleaner.md), [tc82-transcript-normalizer](new/tc82-transcript-normalizer.md), [telecommunications-flight-booking-v1](new/telecommunications-flight-booking-v1.md), [ticket-recovery](new/ticket-recovery.md), [timeclock-overtime-pay](new/timeclock-overtime-pay.md), [timesheet-invoice](new/timesheet-invoice.md), [transit-fare-check](new/transit-fare-check.md), [yw251-cron-window-audit](new/yw251-cron-window-audit.md), [yw251-rate-limit-replay](new/yw251-rate-limit-replay.md), [yw251-sla-credit-audit](new/yw251-sla-credit-audit.md)
+- not-merged: [allergy-table](not-merged/allergy-table.md), [bed-plan](not-merged/bed-plan.md), [ca-overtime-payroll](not-merged/ca-overtime-payroll.md), [cfg-quiz](not-merged/cfg-quiz.md), [citation-field-mismatch](not-merged/citation-field-mismatch.md), [concept-trend-shift](not-merged/concept-trend-shift.md), [database-crash-recovery](not-merged/database-crash-recovery.md), [deposit-check](not-merged/deposit-check.md), [dfa-quiz](not-merged/dfa-quiz.md), [exam-digitization](not-merged/exam-digitization.md), [file-permission-check](not-merged/file-permission-check.md), [noisy-mcq-grading](not-merged/noisy-mcq-grading.md), [prompt-book](not-merged/prompt-book.md), [pumping-quiz](not-merged/pumping-quiz.md), [refill-too-soon](not-merged/refill-too-soon.md), [regents-algebra-grading](not-merged/regents-algebra-grading.md), [regents-ela-grading](not-merged/regents-ela-grading.md), [regex-quiz](not-merged/regex-quiz.md), [rumor-traceback](not-merged/rumor-traceback.md), [semantic-open-grading](not-merged/semantic-open-grading.md), [tm-quiz](not-merged/tm-quiz.md), [trace-router-packet](not-merged/trace-router-packet.md), [whs-handicap-index](not-merged/whs-handicap-index.md)
 - revise-needed: [complementary-or-contrastive](revise-needed/complementary-or-contrastive.md), [concept-gap-detection](revise-needed/concept-gap-detection.md), [contact-deduplicator](revise-needed/contact-deduplicator.md), [houston-crash-qa](revise-needed/houston-crash-qa.md), [identifier-validator](revise-needed/identifier-validator.md), [mbpp-concept-tagger](revise-needed/mbpp-concept-tagger.md), [meal-plan-grocery](revise-needed/meal-plan-grocery.md), [metro-route-planner](revise-needed/metro-route-planner.md), [oscar-film-finder](revise-needed/oscar-film-finder.md), [parcel-postage](revise-needed/parcel-postage.md), [prereq-semester-planner](revise-needed/prereq-semester-planner.md), [pt-constraint-check](revise-needed/pt-constraint-check.md), [pt-technical-signals](revise-needed/pt-technical-signals.md), [restatement-aware-growth-calculator](revise-needed/restatement-aware-growth-calculator.md), [schedule-change-reconciler](revise-needed/schedule-change-reconciler.md), [thrift-markdown](revise-needed/thrift-markdown.md), [tsp-map](revise-needed/tsp-map.md), [vc-report-generator](revise-needed/vc-report-generator.md)
 - technical: [gapmap-concept-normalize](technical/gapmap-concept-normalize.md), [kv-cache-planner](technical/kv-cache-planner.md), [lsh-ast-canonicalizer](technical/lsh-ast-canonicalizer.md), [schema-mapper](technical/schema-mapper.md)
 - unreasonable: [bloom-memory-auditor](unreasonable/bloom-memory-auditor.md), [bpe-tokenize](unreasonable/bpe-tokenize.md), [browsing-retry-auditor](unreasonable/browsing-retry-auditor.md), [catalog-every-source](unreasonable/catalog-every-source.md), [concept-cooccurrence-query](unreasonable/concept-cooccurrence-query.md), [context-trimmer](unreasonable/context-trimmer.md), [daily-distinct-counter](unreasonable/daily-distinct-counter.md), [dead-end-escape-route](unreasonable/dead-end-escape-route.md), [deadlock-doctor](unreasonable/deadlock-doctor.md), [dependency-order-analyzer](unreasonable/dependency-order-analyzer.md), [dependency-ordering](unreasonable/dependency-ordering.md), [dns-zone-resolution-simulator](unreasonable/dns-zone-resolution-simulator.md), [gap-backtest](unreasonable/gap-backtest.md), [gapmap-benchmark-report](unreasonable/gapmap-benchmark-report.md), [json-schema-migration](unreasonable/json-schema-migration.md), [llm-trace-auditor](unreasonable/llm-trace-auditor.md), [log-failure-detection](unreasonable/log-failure-detection.md), [memory-pressure-planner](unreasonable/memory-pressure-planner.md), [model-swap-audit](unreasonable/model-swap-audit.md), [navigation-trap-mapper](unreasonable/navigation-trap-mapper.md), [netcode-delay-replay](unreasonable/netcode-delay-replay.md), [order-record-repair](unreasonable/order-record-repair.md), [path-probe](unreasonable/path-probe.md), [photo-editor](unreasonable/photo-editor.md), [poisoned-listing](unreasonable/poisoned-listing.md), [prompt-context-packer](unreasonable/prompt-context-packer.md), [pt-feedback-memory](unreasonable/pt-feedback-memory.md), [pt-news-asof](unreasonable/pt-news-asof.md), [pt-policy-revision](unreasonable/pt-policy-revision.md), [pt-purged-walkforward](unreasonable/pt-purged-walkforward.md), [pt-trade-replay](unreasonable/pt-trade-replay.md), [receipt-top-item](unreasonable/receipt-top-item.md), [regex-from-examples](unreasonable/regex-from-examples.md), [rrule-expander](unreasonable/rrule-expander.md), [schema-call-check](unreasonable/schema-call-check.md), [shortest-path-grid](unreasonable/shortest-path-grid.md), [simhash-state-dedup](unreasonable/simhash-state-dedup.md), [spec-from-openapi](unreasonable/spec-from-openapi.md), [sql-query-repair](unreasonable/sql-query-repair.md), [sqlite-query-writer](unreasonable/sqlite-query-writer.md), [svg-chart-qa](unreasonable/svg-chart-qa.md), [sz-event-session-groups](unreasonable/sz-event-session-groups.md), [tfidf-keyword-extract](unreasonable/tfidf-keyword-extract.md), [tonylexfi-facility-link](unreasonable/tonylexfi-facility-link.md), [tonylexfi-vintage-guard](unreasonable/tonylexfi-vintage-guard.md), [tool-index](unreasonable/tool-index.md), [traffic-light-schedule-evaluator](unreasonable/traffic-light-schedule-evaluator.md), [triage-blast-radius](unreasonable/triage-blast-radius.md), [triage-heavy-hitters](unreasonable/triage-heavy-hitters.md), [triage-log-templates](unreasonable/triage-log-templates.md), [triage-root-cause](unreasonable/triage-root-cause.md), [triage-similar-incidents](unreasonable/triage-similar-incidents.md), [web-log-parser](unreasonable/web-log-parser.md)
@@ -19,6 +20,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 - [duplicates](duplicates/README.md): same skill as another task; only the first in alphabetical order is kept, and every author gets credit
 - [mergeable](mergeable/README.md): same job as a kept task with only a different organization's rules or data, to be merged into it later
 - [new](new/): new tasks from student PRs, not reviewed yet
+- [not-merged](not-merged/): tasks from student PRs that were not merged; the task is not in tasks/
 - [revise-needed](revise-needed/): kept, but being revised before release
 - [technical](technical/README.md): real and valuable but too technical for the released set: not dropped and not released
 - [unreasonable](unreasonable/): dropped
@@ -29,7 +31,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [access-control-policy-evaluator](done/access-control-policy-evaluator.md) | done | Wyatt Bellinger (WyattBellinger) | Zeyu, Anshu | [ ] | #100 ✓ |
 | [aiib-delegation-entitlement](done/aiib-delegation-entitlement.md) | done | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [alaska-aam60-flight-policy](done/alaska-aam60-flight-policy.md) | done | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] | #55 ✓ |
-| [allergy-table](new/allergy-table.md) | new |  |  | [ ] | #108 ✗ |
+| [allergy-table](not-merged/allergy-table.md) | not-merged |  |  | [ ] | #108 ✗ |
 | [anixter-flight-policy](mergeable/anixter-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [archive-manifest-builder](done/archive-manifest-builder.md) | done | Raghav Bollam (raghavbollam) | Zeyu, Anshu | [ ] | #98 ✓ |
 | [arena-elo-board](done/arena-elo-board.md) | done | Rixin Liu (RixinLiu) | Zeyu, Anshu | [ ] | #78 ✓ |
@@ -43,7 +45,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [av-sudoku-solver](visual-game/av-sudoku-solver.md) | visual-game | aidenvierra | Zeyu, Anshu | [ ] | #63 ✓ |
 | [avl-tree-operations](unreasonable/avl-tree-operations.md) | unreasonable | JC Cheng (chengostalgic) | Zeyu, Anshu | [ ] |  |
 | [baseball-elimination-proof](done/baseball-elimination-proof.md) | done | Jack Dzialo (jackdzi) | Zeyu, Anshu | [ ] | #99 ✓ |
-| [bed-plan](new/bed-plan.md) | new |  |  | [ ] | #108 ✗ |
+| [bed-plan](not-merged/bed-plan.md) | not-merged |  |  | [ ] | #108 ✗ |
 | [bibtex-hallucination-check](done/bibtex-hallucination-check.md) | done | Zeyu Yang | Zeyu, Anshu | [ ] |  |
 | [bill-split](done/bill-split.md) | done | Sara Wan (23saraw) | Zeyu, Anshu | [ ] | #56 ✓ |
 | [binge-watch-planner](done/binge-watch-planner.md) | done | Chloe (chloep23) | Zeyu, Anshu | [ ] | #58 ✓ |
@@ -51,7 +53,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [bloom-memory-auditor](unreasonable/bloom-memory-auditor.md) | unreasonable | Chia-Chun Chang (cccjoshua) | Zeyu, Anshu | [ ] | #75 ✗, #76 ✗ |
 | [bpe-tokenize](unreasonable/bpe-tokenize.md) | unreasonable | Rixin Liu (RixinLiu) | Zeyu, Anshu | [ ] | #78 ✗ |
 | [browsing-retry-auditor](unreasonable/browsing-retry-auditor.md) | unreasonable | Chia-Chun Chang (cccjoshua) | Zeyu, Anshu | [ ] | #75 ✗, #76 ✗ |
-| [ca-overtime-payroll](new/ca-overtime-payroll.md) | new |  |  | [ ] | #68 ✗, #71 ✗ |
+| [ca-overtime-payroll](not-merged/ca-overtime-payroll.md) | not-merged |  |  | [ ] | #68 ✗, #71 ✗ |
 | [caltrans-flight-policy](mergeable/caltrans-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [caption-writer](visual-game/caption-writer.md) | visual-game | Itamar Bar-Yossef (itamarbaryossef) | Zeyu, Anshu | [ ] | #64 ✗ |
 | [carters-flight-policy](mergeable/carters-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
@@ -65,7 +67,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [ce52-pixel-layer-compositor](unreasonable/ce52-pixel-layer-compositor.md) | unreasonable | Charlie Esparza (ce52-rice) | Zeyu, Anshu | [ ] |  |
 | [ce52-subtitle-gap-planner](duplicates/ce52-subtitle-gap-planner.md) | duplicates | Charlie Esparza (ce52-rice) | Zeyu, Anshu | [ ] |  |
 | [ce52-subtitle-timeline-repairer](done/ce52-subtitle-timeline-repairer.md) | done | Charlie Esparza (ce52-rice) | Zeyu, Anshu | [ ] |  |
-| [cfg-quiz](new/cfg-quiz.md) | new |  |  | [ ] | #82 ✗ |
+| [cfg-quiz](not-merged/cfg-quiz.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [chess-app-move](visual-game/chess-app-move.md) | visual-game | Zeyu Yang | Zeyu, Anshu | [ ] |  |
 | [chess-best-move](duplicates/chess-best-move.md) | duplicates | N/A (andrewhamara) | Zeyu, Anshu | [ ] |  |
 | [chess-forced-mate](visual-game/chess-forced-mate.md) | visual-game | JC Cheng (chengostalgic) | Zeyu, Anshu | [ ] | #71 ✗ |
@@ -73,7 +75,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [ci-repair](new/ci-repair.md) | new |  |  | [ ] | #67 ✓ |
 | [cinema-seat-map](new/cinema-seat-map.md) | new |  |  | [ ] | #64 ✓ |
 | [cipher-crack](duplicates/cipher-crack.md) | duplicates | Yifei Wang (a-little-hoof) | Zeyu, Anshu | [ ] | #78 ✗ |
-| [citation-field-mismatch](new/citation-field-mismatch.md) | new |  |  | [ ] | #111 ✗ |
+| [citation-field-mismatch](not-merged/citation-field-mismatch.md) | not-merged |  |  | [ ] | #111 ✗ |
 | [citations-not-on-pubmed](done/citations-not-on-pubmed.md) | done | Andrew Wen (aw153-rice) | Zeyu, Anshu | [ ] | #111 ✗ |
 | [cite-every-entry](unreasonable/cite-every-entry.md) | unreasonable | Federico Shih (Federico-Shih) | Zeyu, Anshu | [ ] |  |
 | [citibike-nearby](unreasonable/citibike-nearby.md) | unreasonable | N/A (WyattBellinger) | Zeyu, Anshu | [ ] |  |
@@ -84,7 +86,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [complementary-or-contrastive](revise-needed/complementary-or-contrastive.md) | revise-needed | Letian Li (TheMissingPower) | Zeyu, Anshu | [ ] | #68 ✗, #71 ✗ |
 | [concept-cooccurrence-query](unreasonable/concept-cooccurrence-query.md) | unreasonable | Yuri (ishity) | Zeyu, Anshu | [ ] | #70 ✗, #84 ✗ |
 | [concept-gap-detection](revise-needed/concept-gap-detection.md) | revise-needed | Yuri (ishity) | Zeyu, Anshu | [ ] | #70 ✗, #84 ✗ |
-| [concept-trend-shift](new/concept-trend-shift.md) | new |  |  | [ ] | #70 ✗, #84 ✗ |
+| [concept-trend-shift](not-merged/concept-trend-shift.md) | not-merged |  |  | [ ] | #70 ✗, #84 ✗ |
 | [connect-and-report](unreasonable/connect-and-report.md) | unreasonable | Federico Shih (Federico-Shih) | Zeyu, Anshu | [ ] |  |
 | [contact-deduplicator](revise-needed/contact-deduplicator.md) | revise-needed | SAMMYBOOOOM | Zeyu, Anshu | [ ] | #49 ✗, #50 ✗ |
 | [container-stow-planner](unreasonable/container-stow-planner.md) | unreasonable | pattenmlane | Zeyu, Anshu | [ ] |  |
@@ -94,7 +96,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [currency-exchange](done/currency-exchange.md) | done | ZhouxiangFang | Zeyu, Anshu | [ ] | #111 ✗ |
 | [customs-manifest-audit](revise-needed/customs-manifest-audit.md) | revise-needed | pattenmlane | Zeyu, Anshu | [ ] |  |
 | [daily-distinct-counter](unreasonable/daily-distinct-counter.md) | unreasonable |  |  | [ ] | #98 ✓ |
-| [database-crash-recovery](new/database-crash-recovery.md) | new |  |  | [ ] | #71 ✗ |
+| [database-crash-recovery](not-merged/database-crash-recovery.md) | not-merged |  |  | [ ] | #71 ✗ |
 | [dead-end-escape-route](unreasonable/dead-end-escape-route.md) | unreasonable | Chia-Chun Chang (cccjoshua) | Zeyu, Anshu | [ ] | #75 ✗, #76 ✗ |
 | [deadlock-doctor](unreasonable/deadlock-doctor.md) | unreasonable | JC Cheng (chengostalgic) | Zeyu, Anshu | [ ] | #71 ✗ |
 | [debt-maturity-schedule](new/debt-maturity-schedule.md) | new |  |  | [ ] | #87 ✓ |
@@ -104,8 +106,8 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [dep-upgrade](unreasonable/dep-upgrade.md) | unreasonable | N/A (sahiljoshi515) | Zeyu, Anshu | [ ] |  |
 | [dependency-order-analyzer](unreasonable/dependency-order-analyzer.md) | unreasonable | Wyatt Bellinger (WyattBellinger) | Zeyu, Anshu | [ ] | #100 ✗ |
 | [dependency-ordering](unreasonable/dependency-ordering.md) | unreasonable | James Vescovo (JamesVescovo24) | Zeyu, Anshu | [ ] | #85 ✗ |
-| [deposit-check](new/deposit-check.md) | new |  |  | [ ] | #108 ✗ |
-| [dfa-quiz](new/dfa-quiz.md) | new |  |  | [ ] | #82 ✗ |
+| [deposit-check](not-merged/deposit-check.md) | not-merged |  |  | [ ] | #108 ✗ |
+| [dfa-quiz](not-merged/dfa-quiz.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [dinner-plan-verifier](done/dinner-plan-verifier.md) | done | Hosung Kim (hosung-k1m) | Zeyu, Anshu | [ ] | #73 ✓ |
 | [dndi-flight-policy](mergeable/dndi-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [dns-zone-resolution-simulator](unreasonable/dns-zone-resolution-simulator.md) | unreasonable | Raghav Bollam (raghavbollam) | Zeyu, Anshu | [ ] | #98 ✗ |
@@ -119,11 +121,11 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [etf-finder](unreasonable/etf-finder.md) | unreasonable | N/A (vedant-80) | Zeyu, Anshu | [ ] |  |
 | [eu-rail-flight-policy](mergeable/eu-rail-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [event-order-planner](done/event-order-planner.md) | done | ZhouxiangFang | Zeyu, Anshu | [ ] | #111 ✗ |
-| [exam-digitization](new/exam-digitization.md) | new |  |  | [ ] | #82 ✗ |
+| [exam-digitization](not-merged/exam-digitization.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [expense-settler](done/expense-settler.md) | done | Zheshao Sun (Easy-Bob) | Zeyu, Anshu | [ ] | #53 ✓ |
 | [fedex-office-flight-policy](mergeable/fedex-office-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [file-organizer](unreasonable/file-organizer.md) | unreasonable | N/A (sahiljoshi515) | Zeyu, Anshu | [ ] |  |
-| [file-permission-check](new/file-permission-check.md) | new |  |  | [ ] | #71 ✗ |
+| [file-permission-check](not-merged/file-permission-check.md) | not-merged |  |  | [ ] | #71 ✗ |
 | [financial-covenant-screener](done/financial-covenant-screener.md) | done | Thomas Wu (Thomas-Wu-01) | Zeyu, Anshu | [ ] | #87 ✓ |
 | [financial-filing-fact-retriever](done/financial-filing-fact-retriever.md) | done | Thomas Wu (Thomas-Wu-01) | Zeyu, Anshu | [ ] | #87 ✓ |
 | [financial-ratio-evidence-builder](mergeable/financial-ratio-evidence-builder.md) | mergeable | Thomas Wu (Thomas-Wu-01) | Zeyu, Anshu | [ ] | #87 ✓ |
@@ -207,7 +209,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [netcode-delay-replay](unreasonable/netcode-delay-replay.md) | unreasonable | Pahchan Garg (pahchangarg) | Zeyu, Anshu | [ ] | #102 ✓ |
 | [njc-cabin-meal-allowance](mergeable/njc-cabin-meal-allowance.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [njc-v328-flight-policy](mergeable/njc-v328-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
-| [noisy-mcq-grading](new/noisy-mcq-grading.md) | new |  |  | [ ] | #82 ✗ |
+| [noisy-mcq-grading](not-merged/noisy-mcq-grading.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [nutrition-facts-label](done/nutrition-facts-label.md) | done | Fanjiang Ye (Dylan1229) | Zeyu, Anshu | [ ] |  |
 | [oas-flight-policy](mergeable/oas-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [ontario-travel-flight-policy](mergeable/ontario-travel-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
@@ -232,7 +234,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [preference-aware-flight-booking](revise-needed/preference-aware-flight-booking.md) | revise-needed | Swaha Roy (swaharoy) | Zeyu, Anshu | [ ] |  |
 | [prereq-semester-planner](revise-needed/prereq-semester-planner.md) | revise-needed | Pahchan Garg (pahchangarg) | Zeyu, Anshu | [ ] | #102 ✓ |
 | [product-match](unreasonable/product-match.md) | unreasonable | Runhua Liu (XcutingUnicorn235) | Zeyu, Anshu | [ ] |  |
-| [prompt-book](new/prompt-book.md) | new |  |  | [ ] | #108 ✗ |
+| [prompt-book](not-merged/prompt-book.md) | not-merged |  |  | [ ] | #108 ✗ |
 | [prompt-context-packer](unreasonable/prompt-context-packer.md) | unreasonable | Aneesha Nayak (aneesha2500) | Zeyu, Anshu | [ ] | #48 ✓ |
 | [pt-constraint-check](revise-needed/pt-constraint-check.md) | revise-needed | Lijia Huang (lijiahuang1998) | Zeyu, Anshu | [ ] | #89 ✓, #101 ✗ |
 | [pt-edgar-extractor](done/pt-edgar-extractor.md) | done | Lijia Huang (lijiahuang1998) | Zeyu, Anshu | [ ] | #89 ✓, #101 ✗ |
@@ -247,29 +249,29 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [pubmed-coauthor-paper-count](mergeable/pubmed-coauthor-paper-count.md) | mergeable | Andrew Wen (aw153-rice) | Zeyu, Anshu | [ ] | #111 ✗ |
 | [pubmed-full-text-available](mergeable/pubmed-full-text-available.md) | mergeable | Andrew Wen (aw153-rice) | Zeyu, Anshu | [ ] | #111 ✗ |
 | [pubmed-related-paper](unreasonable/pubmed-related-paper.md) | unreasonable | Andrew Wen (aw153-rice) | Zeyu, Anshu | [ ] |  |
-| [pumping-quiz](new/pumping-quiz.md) | new |  |  | [ ] | #82 ✗ |
+| [pumping-quiz](not-merged/pumping-quiz.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [puzzle-solver](visual-game/puzzle-solver.md) | visual-game | Itamar Bar-Yossef (itamarbaryossef) | Zeyu, Anshu | [ ] | #64 ✓ |
 | [quake-finder](done/quake-finder.md) | done | Zheshao Sun (Easy-Bob) | Zeyu, Anshu | [ ] | #53 ✓ |
 | [receipt-top-item](unreasonable/receipt-top-item.md) | unreasonable | Itamar Bar-Yossef (itamarbaryossef) | Zeyu, Anshu | [ ] | #64 ✓ |
-| [refill-too-soon](new/refill-too-soon.md) | new |  |  | [ ] | #111 ✗ |
-| [regents-algebra-grading](new/regents-algebra-grading.md) | new |  |  | [ ] | #82 ✗ |
-| [regents-ela-grading](new/regents-ela-grading.md) | new |  |  | [ ] | #82 ✗ |
+| [refill-too-soon](not-merged/refill-too-soon.md) | not-merged |  |  | [ ] | #111 ✗ |
+| [regents-algebra-grading](not-merged/regents-algebra-grading.md) | not-merged |  |  | [ ] | #82 ✗ |
+| [regents-ela-grading](not-merged/regents-ela-grading.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [regex-from-examples](unreasonable/regex-from-examples.md) | unreasonable | Zheshao Sun (Easy-Bob) | Zeyu, Anshu | [ ] | #53 ✓ |
 | [regex-infer](unreasonable/regex-infer.md) | unreasonable | Yifei Wang (a-little-hoof) | Zeyu, Anshu | [ ] |  |
-| [regex-quiz](new/regex-quiz.md) | new |  |  | [ ] | #82 ✗ |
+| [regex-quiz](not-merged/regex-quiz.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [restatement-aware-growth-calculator](revise-needed/restatement-aware-growth-calculator.md) | revise-needed | Thomas Wu (Thomas-Wu-01) | Zeyu, Anshu | [ ] | #87 ✓ |
 | [retirement-planner](done/retirement-planner.md) | done | vedant-80 | Zeyu, Anshu | [ ] | #92 ✓, #93 ✓ |
 | [retrieval-metrics-auditor](mergeable/retrieval-metrics-auditor.md) | mergeable | Aneesha Nayak (aneesha2500) | Zeyu, Anshu | [ ] | #48 ✓ |
 | [revenue-consolidation-review](new/revenue-consolidation-review.md) | new |  |  | [ ] | #87 ✓ |
 | [rrule-expander](unreasonable/rrule-expander.md) | unreasonable | SAMMYBOOOOM | Zeyu, Anshu | [ ] | #49 ✗, #50 ✗ |
 | [rsu-next-vest](new/rsu-next-vest.md) | new |  |  | [ ] | #73 ✓ |
-| [rumor-traceback](new/rumor-traceback.md) | new |  |  | [ ] | #108 ✗ |
+| [rumor-traceback](not-merged/rumor-traceback.md) | not-merged |  |  | [ ] | #108 ✗ |
 | [run-splits](new/run-splits.md) | new |  |  | [ ] | #60 ✓ |
 | [schedule-change-reconciler](revise-needed/schedule-change-reconciler.md) | revise-needed | Wyatt Bellinger (WyattBellinger) | Zeyu, Anshu | [ ] | #100 ✓ |
 | [schema-call-check](unreasonable/schema-call-check.md) | unreasonable | Sara Wan (23saraw) | Zeyu, Anshu | [ ] | #56 ✓ |
 | [schema-mapper](technical/schema-mapper.md) | technical | Runhua Liu (XcutingUnicorn235) | Zeyu, Anshu | [ ] | #60 ✓ |
 | [secret-santa-matcher](done/secret-santa-matcher.md) | done | Jack Dzialo (jackdzi) | Zeyu, Anshu | [ ] | #99 ✓ |
-| [semantic-open-grading](new/semantic-open-grading.md) | new |  |  | [ ] | #82 ✗ |
+| [semantic-open-grading](not-merged/semantic-open-grading.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [semver-lock-solver](unreasonable/semver-lock-solver.md) | unreasonable | N/A (pattenmlane) | Zeyu, Anshu | [ ] |  |
 | [sfc-travel-preapproval](mergeable/sfc-travel-preapproval.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [shape-scene-qa](visual-game/shape-scene-qa.md) | visual-game | andrewhamara | Zeyu, Anshu | [ ] | #64 ✓ |
@@ -317,7 +319,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [ticket-recovery](new/ticket-recovery.md) | new |  |  | [ ] | #67 ✓ |
 | [timeclock-overtime-pay](new/timeclock-overtime-pay.md) | new |  |  | [ ] | #102 ✓ |
 | [timesheet-invoice](new/timesheet-invoice.md) | new |  |  | [ ] | #60 ✓ |
-| [tm-quiz](new/tm-quiz.md) | new |  |  | [ ] | #82 ✗ |
+| [tm-quiz](not-merged/tm-quiz.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [tonylexfi-budget-portfolio](done/tonylexfi-budget-portfolio.md) | done | tonylexfi | Zeyu, Anshu | [ ] | #83 ✓, #77 ✓ |
 | [tonylexfi-drift-plan](mergeable/tonylexfi-drift-plan.md) | mergeable | tonylexfi | Zeyu, Anshu | [ ] | #83 ✓, #77 ✓ |
 | [tonylexfi-evidence-audit](mergeable/tonylexfi-evidence-audit.md) | mergeable | tonylexfi | Zeyu, Anshu | [ ] | #83 ✓, #77 ✓ |
@@ -326,7 +328,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [tool-index](unreasonable/tool-index.md) | unreasonable | Sara Wan (23saraw) | Zeyu, Anshu | [ ] | #56 ✓ |
 | [tool-index-selector](unreasonable/tool-index-selector.md) | unreasonable | Chloe (chloep23) | Zeyu, Anshu | [ ] |  |
 | [top-ncbi-cite](unreasonable/top-ncbi-cite.md) | unreasonable | Andrew Wen (aw153-rice) | Zeyu, Anshu | [ ] |  |
-| [trace-router-packet](new/trace-router-packet.md) | new |  |  | [ ] | #71 ✗ |
+| [trace-router-packet](not-merged/trace-router-packet.md) | not-merged |  |  | [ ] | #71 ✗ |
 | [traffic-light-schedule-evaluator](unreasonable/traffic-light-schedule-evaluator.md) | unreasonable | Raghav Bollam (raghavbollam) | Zeyu, Anshu | [ ] | #98 ✓ |
 | [transcribe-exams](revise-needed/transcribe-exams.md) | revise-needed | fancasey | Zeyu, Anshu | [ ] |  |
 | [transit-fare-check](new/transit-fare-check.md) | new |  |  | [ ] | #53 ✓ |
@@ -354,7 +356,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [wash-sale-lot-auditor](done/wash-sale-lot-auditor.md) | done | pattenmlane | Zeyu, Anshu | [ ] |  |
 | [weather-alert](done/weather-alert.md) | done | sahiljoshi515 | Zeyu, Anshu | [ ] |  |
 | [web-log-parser](unreasonable/web-log-parser.md) | unreasonable | SAMMYBOOOOM | Zeyu, Anshu | [ ] | #49 ✗, #50 ✗ |
-| [whs-handicap-index](new/whs-handicap-index.md) | new |  |  | [ ] | #68 ✗, #71 ✗ |
+| [whs-handicap-index](not-merged/whs-handicap-index.md) | not-merged |  |  | [ ] | #68 ✗, #71 ✗ |
 | [word-guess](visual-game/word-guess.md) | visual-game | Sara Wan (23saraw) | Zeyu, Anshu | [ ] | #56 ✓ |
 | [word-ladder](visual-game/word-ladder.md) | visual-game | Letian Li (TheMissingPower) | Zeyu, Anshu | [ ] | #68 ✗, #71 ✗ |
 | [word-search-coordinate-solver](visual-game/word-search-coordinate-solver.md) | visual-game | Raghav Bollam (raghavbollam) | Zeyu, Anshu | [ ] | #98 ✓ |

@@ -212,7 +212,7 @@ function Run({id, section, onClose}) {
         </>)}
         {fold('transcript', <Trace entries={d.entries} modelCalls={d.model_calls} types={d.entry_types} />)}
         {fold('result', <>
-          <Pairs items={[['verifier', <code key="v">tasks/{d.run.task}/{d.result.verifier}</code>]]} />
+          <Pairs items={[['verifier', <code key="v">{d.task_folder}/{d.result.verifier}</code>]]} />
           {d.result.error != null && <Block title="error" value={d.result.error} />}
           <Block title="check" value={d.result.check} />
           <Block title="final_message" value={d.result.final_message} />

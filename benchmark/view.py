@@ -6,7 +6,7 @@ The page (viewer/, built with the Astryx design system into viewer/dist/ by inst
 a grid of task / use case × model × harness, and a run's result.json groups (given, result, workspace,
 efficiency) and transcript.json's entries when its cell is clicked, each labelled by its field or entry
 type. Every request reads the folder afresh, so runs a sweep finishes appear as it goes. A run is current when its task_code_hash is the one its
-tasks/<plugin>/ folder has now (plugins.task_code_hash) and its benchmark_version the benchmark's version now
+tasks/<category>/<plugin>/ folder has now (plugins.task_code_hash) and its benchmark_version the benchmark's version now
 (plugins.benchmark_version); only current runs are served, never those of older task code or another benchmark version. The server
 binds to localhost only and serves nothing but the page and the runs under the folder. A result.json without the fields the page shows (one written before
 them) is left out, with one line in the log saying so.
@@ -109,11 +109,11 @@ def runs() -> dict:
 def current(task: str, task_code_hash: str, benchmark_version: str) -> bool:
     """Whether a run is of its task's current code and the benchmark's current version: only those are shown;
     a run of older task code, of another benchmark version, or of a task no longer in tasks/, is not."""
-    return (not TASKS or task in TASKS) and (plugins.TASKS / task / "use-cases").is_dir() and task_code_hash == plugins.task_code_hash(task) and benchmark_version == plugins.benchmark_version()
+    return (not TASKS or task in TASKS) and task in plugins.task_names() and task_code_hash == plugins.task_code_hash(task) and benchmark_version == plugins.benchmark_version()
 
 
 def run_detail(run: str) -> dict:
-    """The run, when current: its folder, result.json's groups as written, transcript.json's entries and model_calls,
+    """The run, when current: its folder, its task's folder in tasks/, result.json's groups as written, transcript.json's entries and model_calls,
     and run.ENTRY_TYPES, every type an entry may have and its group."""
     home = inside(OUTPUTS, run)
     if not (home / "result.json").is_file() or (r := read(home / "result.json")) is None:
@@ -122,7 +122,7 @@ def run_detail(run: str) -> dict:
         raise Refused(HTTPStatus.NOT_FOUND, f"{run} is a run of older task code or another benchmark version than the current")
     transcript = json.loads((home / "transcript.json").read_text(encoding="utf-8"))
     return {
-        "folder": home.name,
+        "folder": home.name, "task_folder": plugins.task_folder(r["run"]["task"]).relative_to(plugins.ROOT).as_posix(),
         **{name: r[name] for name in FIELDS}, "entries": transcript["entries"], "model_calls": transcript["model_calls"],
         "entry_types": ENTRY_TYPES,
     }
@@ -172,7 +172,7 @@ def main(config: ViewConfig) -> int:
     global OUTPUTS, TASKS
     OUTPUTS = plugins.ROOT / config.outputs
     TASKS = set(config.tasks)
-    if missing := sorted(task for task in TASKS if not (plugins.TASKS / task / "use-cases").is_dir()):
+    if missing := sorted(TASKS - set(plugins.task_names())):
         raise SystemExit(f"view: no such task in tasks/: {', '.join(missing)}")
     if not (PAGE / "index.html").is_file():
         raise SystemExit(f"view: no built page at {PAGE}; run bash install.sh")

@@ -12,7 +12,7 @@ Workers branch from `origin/student-benchmark`, symlink the main checkout's
 | Piece | Where | Done when |
 |---|---|---|
 | Benchmark | `benchmark/*.py`, `benchmark/*.yaml`, `benchmark/pi-runner/`, `benchmark/viewer/` | `uv run ruff check .`; `./run.sh check task=<t>` passes on every task; a small sweep of one task writes correct `result.json` files; `pyproject.toml`'s version bumped if a run's result can change |
-| Task | `tasks/<task>/` only, written by the `write-task` skill | `./run.sh check task=<t>`; a pilot `./run.sh sweep 'tasks=[<t>]' max_parallel=4` with every wrong or error run read and each one the agent's own mistake |
+| Task | `tasks/new/<task>/` only, written by the `write-task` skill | `./run.sh check task=<t>`; a pilot `./run.sh sweep 'tasks=[<t>]' max_parallel=4` with every wrong or error run read and each one the agent's own mistake |
 | Setup | `install.sh`, `run.sh`, `pyproject.toml`, `uv.lock` | `rm -rf .venv && bash install.sh` succeeds |
 | Paper | `research/paper/`, only when the user asks for that edit | `latexmk -pdf paper.tex` in `research/paper/` with no errors or undefined references, then `latexmk -c`; `paper.pdf` committed with the change; numbers only from `uv run research/paper/make_tables.py` |
 
@@ -37,7 +37,7 @@ Reject a piece that:
   `/tmp` and no system temp;
 - in a task, holds a typed-in expected answer (verifiers compute `EXPECTED`
   with solver code in `verifiers/`, from the case's original input in
-  `tasks/<task>/use-cases/`, holding only facts the input cannot give);
+  the task's `use-cases/`, holding only facts the input cannot give);
 - in a task, has a degenerate case (a plausible mistake reaches the expected
   answer), makes a case hard by ambiguity, trick wording or format traps, or
   reads the answer from anything but the last `<answer> ... </answer>` block

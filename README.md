@@ -23,7 +23,7 @@ Course staff's next announcement to students is in `announcement/`: `final-proje
 ## A task
 
 ```
-tasks/<task>/
+tasks/<category>/<task>/
   skill/<name>/SKILL.md      how to do the task
   skill/<name>/tools/...     general programs the skill gives the agent, any language (optional)
   env/.python-version, pyproject.toml, uv.lock   the Python environment every run gets, preinstalled
@@ -66,7 +66,7 @@ def check(run):
 
 ## Submitting a task
 
-A student adds `tasks/<task>/` in a pull request. It must pass `./run.sh check task=<task>` (`benchmark/check.py`), which checks what write-task's checklist marks (code): the layout, SKILL.md's frontmatter and its `## Output format`, env/ and its lock, ruff, the prompts, and every verifier, run in the task's env/: it computes EXPECTED in under 30 seconds, says right for a made-up run that gives EXPECTED, literally and with free text around the answer, and says wrong for the same run with one value changed, naming it. Then a pilot runs its cases on every harness: `./run.sh sweep 'tasks=[<task>]'`. A task every harness solves in all 5 cases does not separate harnesses and goes back for revision.
+A task lives in `tasks/<category>/<task>/`, `<category>` the folder of its review `feedback/<category>/<task>.md` (moving a task is one `git mv` in each); everything names it by `<task>` alone. A student adds `tasks/new/<task>/` in a pull request. It must pass `./run.sh check task=<task>` (`benchmark/check.py`), which checks what write-task's checklist marks (code): the layout, SKILL.md's frontmatter and its `## Output format`, env/ and its lock, ruff, the prompts, and every verifier, run in the task's env/: it computes EXPECTED in under 30 seconds, says right for a made-up run that gives EXPECTED, literally and with free text around the answer, and says wrong for the same run with one value changed, naming it. Then a pilot runs its cases on every harness: `./run.sh sweep 'tasks=[<task>]'`. A task every harness solves in all 5 cases does not separate harnesses and goes back for revision.
 
 ## A run
 
@@ -77,7 +77,7 @@ Every harness runs in a sandbox (`harnesses.coding_environment`): on macOS `sand
 Each run has its own folder in `outputs/`, named by its attributes:
 `task-<t>--task-code-hash-<8>--benchmark-version-<v>--case-<NNN>--harness-<h>--harness-version-<v>--model-<m>--started-at-<YYYYMMDDTHHMMSSffffff>`
 
-The task code hash covers `tasks/<t>/`; the benchmark version is `pyproject.toml`'s version; bump it when a change can alter a run's result, which retires the runs of the old version. Only runs of the current task code hash and benchmark version count. A run folder holds:
+The task code hash covers `tasks/<category>/<t>/`, its paths relative to that folder; the benchmark version is `pyproject.toml`'s version; bump it when a change can alter a run's result, which retires the runs of the old version. Only runs of the current task code hash and benchmark version count. A run folder holds:
 
 ```
 result.json       run, given, result, workspace and efficiency (run.Result)

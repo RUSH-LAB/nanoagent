@@ -1,6 +1,6 @@
 ---
 name: write-task
-description: Write one benchmark task in tasks/<task>/ from scratch, its skill and 5 natural use cases with code-computed verifiers. Use when asked to write, create or fix a task.
+description: Write one benchmark task in tasks/new/<task>/ from scratch, its skill and 5 natural use cases with code-computed verifiers. Use when asked to write, create or fix a task.
 ---
 
 # Write a task
@@ -14,7 +14,7 @@ A task is one kind of job a real person needs done. It has one skill, which tell
 **The rule above all others: the skill and every prompt are as natural as possible.** The skill reads like instructions a person writes for a colleague, and each prompt like a message a person really sends, with the files they really have. The one fixed part is the skill's `## Output format` section, which states exactly the form of the result. The person asks for the job, and the agent finds the skill itself.
 
 ```
-tasks/<task>/
+tasks/new/<task>/
   skill/<name>/SKILL.md        the skill
   skill/<name>/tools/...       general programs the skill gives the agent (optional)
   env/.python-version          the exact Python every run gets
@@ -64,7 +64,7 @@ A job that only repeats one already in the benchmark, the same job and decision 
 
 ## 3. The environment
 
-`env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools, the job or the verifiers need, often none. Run `uv lock` in `env/` to write `uv.lock`. A native tool no wheel ships (a chess engine, say) is a uv path package in `env/`, listed in `[tool.uv.sources]` with `path`, that builds it from its source, pinned by its hash, when the packages are fetched, with the host's C++ compiler, and installs it into the environment, failing if the build is not the pinned one: `tasks/chess-forced-mate/env/stockfish/` builds Stockfish 11 this way.
+`env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools, the job or the verifiers need, often none. Run `uv lock` in `env/` to write `uv.lock`. A native tool no wheel ships (a chess engine, say) is a uv path package in `env/`, listed in `[tool.uv.sources]` with `path`, that builds it from its source, pinned by its hash, when the packages are fetched, with the host's C++ compiler, and installs it into the environment, failing if the build is not the pinned one: `tasks/visual-game/chess-forced-mate/env/stockfish/` builds Stockfish 11 this way.
 
 ## 4. The use cases
 
@@ -118,7 +118,7 @@ EXPECTED = scale(render((FILES / "001/lasagna.txt").read_text(encoding="utf-8"),
 
 `verifiers/verifier_NNN.py` defines the case's `EXPECTED` and `def check(run):`, which returns `{"correct": bool, "reason": str}`. `EXPECTED` is the result in the skill's form, so a right run can be built from it alone: the list of lines inside `<answer> ... </answer>` (e.g. `["Serves: 10", "pasta: 1250 g", ...]`), or, when the answer is files the agent leaves, `{workspace path: text}`, or, when it is both, `{"answer": lines, "files": {workspace path: text}}`. EXPECTED is one right result; where the skill allows others (a binary file, say), the verifier checks the properties the skill states and accepts them all. It runs in the task's `env/`, so it imports only the standard library, the modules beside it and the packages `env/` lists: a package it needs goes into `env/pyproject.toml`, never the root one.
 
-`EXPECTED` is never a pasted answer. The verifier computes it with code from the case's original input: its starting files, read from `tasks/<task>/use-cases/` and never from the run's workspace, which the agent may have changed, or the data its prompt tells in words. The solver, written from the skill's rules, sits beside the verifiers in `verifiers/` and is shared by the five cases:
+`EXPECTED` is never a pasted answer. The verifier computes it with code from the case's original input: its starting files, read from the task's own `use-cases/` and never from the run's workspace, which the agent may have changed, or the data its prompt tells in words. The solver, written from the skill's rules, sits beside the verifiers in `verifiers/` and is shared by the five cases:
 
 ```python
 from pathlib import Path
@@ -147,14 +147,14 @@ def answer_lines(run):
     return [line.strip() for line in found[-1].splitlines() if line.strip()] if found else None
 ```
 
-A verifier is deterministic, with no model, network, clock or randomness, and fast: it computes EXPECTED in under 30 seconds. It reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill's `## Output format` states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch. The task's Python, its tools and verifiers, passes ruff with the repository's settings (`uv run ruff check tasks/<task>`).
+A verifier is deterministic, with no model, network, clock or randomness, and fast: it computes EXPECTED in under 30 seconds. It reads nothing outside the run folder and the task's own files. It parses strictly and compares with EXPECTED only what the skill's `## Output format` states: in the reply, exactly the lines inside `<answer> ... </answer>`, ignoring only whitespace and blank lines; in a CSV, the exact header and rows, ignoring only whitespace around cells, a BOM and blank lines, and row order only where the skill leaves it free. Its reason names the first mismatch. The task's Python, its tools and verifiers, passes ruff with the repository's settings (`uv run ruff check tasks/new/<task>`).
 
 ## 6. Checklist before committing
 
 Every box must hold. The ones marked (code) are checked by `./run.sh check task=<task>`, which must pass; check the rest by reading.
 
 Task
-- [ ] (code) Written to `tasks/<task>/` in the layout of section 1.
+- [ ] (code) Written to `tasks/new/<task>/` in the layout of section 1.
 - [ ] (code) `env/` holds `.python-version` (one exact Python), `pyproject.toml` and a current `uv.lock`.
 - [ ] `env/` lists every package the skill's tools, the job or the verifiers need.
 - [ ] The job is none of section 1a's drops or duplicates; a dropped job is recorded in `submissions/invalid.json` instead, a duplicate in `submissions/duplicates.json`.

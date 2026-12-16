@@ -94,7 +94,7 @@ def expected_all(task: str, cases: list[plugins.UseCase], today: date) -> list[t
         results = []
         for case in cases:
             try:
-                results.append((plugins.judge(plugins.TASKS / task / case.verifier, environment, today if case.relative else None)["expected"], None))
+                results.append((plugins.judge(plugins.task_folder(task) / case.verifier, environment, today if case.relative else None)["expected"], None))
             except RuntimeError as error:
                 results.append((None, str(error)))
         return results
@@ -152,7 +152,7 @@ def broken_links(site: Path) -> list[str]:
 def main(config: ReviewConfig) -> int:
     site = plugins.ROOT / config.site
     today = date.today()
-    tasks = sorted(path.name for path in plugins.TASKS.iterdir() if path.is_dir() and any(path.glob("use-cases/*.json")))
+    tasks = plugins.task_names()
     cases = {task: plugins.use_cases(task) for task in tasks}
     if site.exists():
         shutil.rmtree(site)

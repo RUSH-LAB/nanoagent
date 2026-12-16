@@ -1,4 +1,4 @@
-"""Reading a task: tasks/<plugin>/, all a run reads (see :func:`use_cases`), its skill's frontmatter, its
+"""Reading a task: tasks/<category>/<plugin>/, all a run reads (see :func:`use_cases`), its skill's frontmatter, its
 verifiers and its code hash; a case's prepared Python environment; and the HTTPS egress a run may reach.
 
 A verifier is plain code, never a model: Python defining EXPECTED and check(run), importing whatever its task's
@@ -134,7 +134,7 @@ def egress(hosts: Sequence[str]) -> Iterator[int]:
 
 
 # ---------------------------------------------------------------------------------------------------
-# A task: tasks/<plugin>/, self-contained, and all a run reads. skill/<name>/SKILL.md the general how-to; env/ the Python environment every run gets, its .python-version, pyproject.toml and uv.lock;
+# A task: tasks/<category>/<plugin>/ (<category> its review's folder in feedback/; the task is named by <plugin> alone), self-contained, and all a run reads. skill/<name>/SKILL.md the general how-to; env/ the Python environment every run gets, its .python-version, pyproject.toml and uv.lock;
 # use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
 # "verifiers/verifier_NNN.py"}, maybe with "dates": "relative" (rundate.py); and that verifier, Python defining EXPECTED and check(run).
 
@@ -158,24 +158,38 @@ def skill_frontmatter(text: str) -> dict[str, str]:
 
 
 def task_folder(plugin: str) -> Path:
-    """tasks/<plugin>/, which must hold use cases: a clear failure for any other folder."""
-    folder = TASKS / plugin
+    """tasks/<category>/<plugin>/, the one folder of that name holding skill/, which must hold use cases: a clear
+    failure for no such folder, for more than one, or for one with no use-cases/."""
+    matches = sorted(path.parent for path in TASKS.glob(f"*/{plugin}/skill"))
+    if len(matches) != 1:
+        found = ", ".join(str(path.relative_to(ROOT)) for path in matches) or "none"
+        raise FileNotFoundError(f"task {plugin} must be exactly one tasks/<category>/{plugin}/ with skill/, not: {found}")
+    [folder] = matches
     if not (folder / "use-cases").is_dir():
-        raise FileNotFoundError(f"tasks/{plugin}/ has no use-cases/: there is no such task")
+        raise FileNotFoundError(f"{folder.relative_to(ROOT)}/ has no use-cases/: there is no such task")
     return folder
 
 
+def task_names() -> list[str]:
+    """Every task's name, sorted: each tasks/<category>/<plugin>/ with use cases. A name in two categories fails."""
+    names = sorted(folder.name for folder in {path.parent.parent for path in TASKS.glob("*/*/use-cases/*.json")})
+    if repeated := sorted({name for name in names if names.count(name) > 1}):
+        raise ValueError(f"tasks in more than one category of tasks/: {', '.join(repeated)}")
+    return names
+
+
 def task_code_hash(plugin: str) -> str:
-    """Which task a run was made with: the code hash (code_hash) of tasks/<plugin>/."""
+    """Which task a run was made with: the code hash (code_hash) of tasks/<category>/<plugin>/, its paths relative
+    to that folder (so a category move leaves it unchanged)."""
     return code_hash(task_folder(plugin))
 
 
 def task_code_hashes() -> dict[str, str]:
     """Every made task's task_code_hash, from one listing of tasks/ (the dashboard checks every run against them)."""
-    folders: dict[str, list[str]] = {}
+    folders: dict[tuple[str, str], list[str]] = {}
     for name in tracked(TASKS):
-        folders.setdefault(name.split("/")[1], []).append(name)
-    return {plugin: digest(paths, f"tasks/{plugin}/") for plugin, paths in folders.items() if (TASKS / plugin / "use-cases").is_dir()}
+        folders.setdefault(tuple(name.split("/")[1:3]), []).append(name)
+    return {plugin: digest(paths, f"tasks/{category}/{plugin}/") for (category, plugin), paths in folders.items() if (TASKS / category / plugin / "use-cases").is_dir()}
 
 
 def benchmark_version() -> str:
@@ -209,7 +223,7 @@ def digest(paths: list[str], base: str) -> str:
 
 @dataclass(frozen=True)
 class UseCase:
-    """One case of a task: tasks/<plugin>/use-cases/<id>.json."""
+    """One case of a task: tasks/<category>/<plugin>/use-cases/<id>.json."""
 
     plugin: str
     id: str
@@ -218,16 +232,16 @@ class UseCase:
 
     @property
     def skill(self) -> Path:
-        [path] = (TASKS / self.plugin / "skill").glob("*/SKILL.md")
+        [path] = (task_folder(self.plugin) / "skill").glob("*/SKILL.md")
         return path
 
     @property
     def env(self) -> Path:
         """The task's env/, self-contained: .python-version (the exact Python), pyproject.toml and uv.lock
         (the exact packages), the Python environment every run of the task gets, built before the harness starts."""
-        folder = TASKS / self.plugin / "env"
+        folder = task_folder(self.plugin) / "env"
         if missing := [name for name in (".python-version", "pyproject.toml", "uv.lock") if not (folder / name).is_file()]:
-            raise FileNotFoundError(f"tasks/{self.plugin}/env/ has no {' or '.join(missing)}: every task brings its Python environment")
+            raise FileNotFoundError(f"{folder.relative_to(ROOT)}/ has no {' or '.join(missing)}: every task brings its Python environment")
         return folder
     # The files the agent's workspace starts with: each workspace path and its stored file, relative to the task's folder.
     files: tuple[tuple[str, Path], ...] = ()
@@ -240,7 +254,8 @@ class UseCase:
         """What the agent is given on a run on ``today``: the prompt and each workspace file's bytes, a relative
         case's rendered (rundate.render; ``today`` is unused for any other). A relative case's files are text: a
         file that is not UTF-8 fails."""
-        stored = {name: (TASKS / self.plugin / path).read_bytes() for name, path in self.files}
+        folder = task_folder(self.plugin)
+        stored = {name: (folder / path).read_bytes() for name, path in self.files}
         if not self.relative:
             return self.prompt, stored
         rendered = {}

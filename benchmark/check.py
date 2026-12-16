@@ -154,7 +154,7 @@ def canonical(case: plugins.UseCase, today: date, expected) -> str:
     """A relative case's EXPECTED on ``today``, as JSON with each date it holds (written in ISO or a format of the
     case's placeholders that names a month, year or weekday) replaced by its distance from the nearest date a
     placeholder names, so the same answer reads the same on every run date."""
-    texts = [case.prompt, *((plugins.TASKS / case.plugin / stored).read_text(encoding="utf-8") for _, stored in case.files)]
+    texts = [case.prompt, *((plugins.task_folder(case.plugin) / stored).read_text(encoding="utf-8") for _, stored in case.files)]
     found = [placeholder for text in texts for placeholder in rundate.placeholders(text)]
     forms = {form for _, form in found if re.search(r"%(?:[YyBbAa]|-?m)", form)} | {"%Y-%m-%d"}
     names: dict[str, tuple[tuple[int, int], str]] = {}

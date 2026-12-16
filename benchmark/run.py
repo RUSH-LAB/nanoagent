@@ -10,7 +10,7 @@ The harness gets the config's system prompt, the use case's prompt
 verbatim (a relative case's, and its files, rendered for the run's date: rundate.py) and the task's skill folder, installed in the folder of its private home it reads skills from; the
 use case's verifier file, run by the task's Python environment the agent got (plugins.judge), judges what the run left
 (its folder: workspace/, transcript.json and raw/) against its EXPECTED, once transcript.json is written and before
-result.json is. A run reads only tasks/<plugin>/
+result.json is. A run reads only tasks/<category>/<plugin>/
 (plugins.task_folder refuses any other folder), never the student's submission. A run is made only when its case has fewer than `repeats` finished runs of this task code
 and benchmark version (plugins.task_code_hash, plugins.benchmark_version), harness and model, so running again resumes. Every harness reaches OpenRouter
 through proxy.py, which gives every model call its model's provider and output token ceiling and the config's reasoning effort.
@@ -503,7 +503,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
         raise RuntimeError(f"{config.harness} reported version {done['version']}, not {harness_version(base(config.harness))}, the release the run is named for")
     trace = entries(system_prompt(config), prompt, done["timeline"], done["injected"], done["setup"], {call["model_call"]: call["ended_at"] for call in calls})
     write_output(str(home / "transcript.json"), Transcript(trace, calls))
-    judged = plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv, today if case.relative else None, None if done["error"] is not None else home)
+    judged = plugins.judge(plugins.task_folder(case.plugin) / case.verifier, venv, today if case.relative else None, None if done["error"] is not None else home)
     # Tool time: the time any tool was running, from each tool result's start to its end, tools running at once counted once.
     spans = sorted((item["started_at"], item["ended_at"]) for item in trace if item["type"] == "tool_result" and item["started_at"] is not None)
     tools_s, reached = 0.0, float("-inf")
@@ -664,7 +664,7 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
     today = date.today()
     prompt, files = case.inputs(today)
     # The case's inputs: the files its workspace starts with, each with its stored modification time if any.
-    times_file = plugins.TASKS / case.plugin / "use-cases" / "files" / f"{case.id}.mtimes.json"
+    times_file = plugins.task_folder(case.plugin) / "use-cases" / "files" / f"{case.id}.mtimes.json"
     times = json.loads(times_file.read_text(encoding="utf-8")) if times_file.is_file() else {}
     for name, data in files.items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
@@ -683,7 +683,7 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
     try:
         venv = sandbox / "venv"
         plugins.env_sync(case.env, venv, offline=True)
-        plugins.judge(plugins.TASKS / case.plugin / case.verifier, venv, today if case.relative else None)
+        plugins.judge(plugins.task_folder(case.plugin) / case.verifier, venv, today if case.relative else None)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
         done = asyncio.run(work(config, config.harness, config.model.value, folder, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))

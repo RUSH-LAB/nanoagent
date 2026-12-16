@@ -81,7 +81,7 @@ Unit = tuple[str, str, str, str, int]
 
 def units(config: SweepConfig) -> list[Unit]:
     """Every run the sweep makes: each case's runs past those finished (run.finished), up to `repeats`."""
-    tasks = config.tasks or sorted(path.name for path in plugins.TASKS.iterdir() if path.is_dir() and any(path.glob("use-cases/*.json")))
+    tasks = config.tasks or plugins.task_names()
     version = plugins.benchmark_version()
     todo = []
     for task in tasks:

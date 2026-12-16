@@ -238,11 +238,11 @@ benchmark/pi-runner/dist/
 research/paper/paper.bbl
 
 # A task's own files are always tracked, whatever the patterns above (an input log, a skill resource).
-!tasks/*/use-cases/files/**
-!tasks/*/skill/**
+!tasks/*/*/use-cases/files/**
+!tasks/*/*/skill/**
 # ...except the bytecode Python writes when a skill's tool runs.
-tasks/*/skill/**/__pycache__/
+tasks/*/*/skill/**/__pycache__/
 
-# A task's Python environment (tasks/<task>/env/pyproject.toml and uv.lock) is tracked.
-!tasks/*/env/
+# A task's Python environment (tasks/<category>/<task>/env/pyproject.toml and uv.lock) is tracked.
+!tasks/*/*/env/
 

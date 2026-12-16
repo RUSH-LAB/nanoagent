@@ -72,7 +72,7 @@ def number(name: str, value) -> str:
 
 
 def tasks() -> list[str]:
-    return sorted(path.name for path in (ROOT / "tasks").iterdir() if path.is_dir())
+    return plugins.task_names()
 
 
 def counts() -> dict[str, object]:
@@ -99,7 +99,7 @@ def counts() -> dict[str, object]:
         raise ValueError("a task does not have exactly five use cases")
     student = [task for task in made if task in sources]
     work = [case for case in cases if case.relative and ">work" in case.prompt + "".join(
-        (plugins.TASKS / case.plugin / path).read_text(encoding="utf-8") for _, path in case.files)]
+        (plugins.task_folder(case.plugin) / path).read_text(encoding="utf-8") for _, path in case.files)]
     return {
         "NumTasks": len(made),
         "NumCases": thousands(len(cases)),
@@ -119,7 +119,7 @@ def counts() -> dict[str, object]:
         "NumLiveCases": len([case for case in cases if case.hosts]),
         "NumLiveTasks": len({case.plugin for case in cases if case.hosts}),
         "NumLiveHosts": len({host for case in cases for host in case.hosts}),
-        "NumToolTasks": len([task for task in made if any((plugins.TASKS / task / "skill").glob("*/tools/*"))]),
+        "NumToolTasks": len([task for task in made if any((plugins.task_folder(task) / "skill").glob("*/tools/*"))]),
     }
 
 
@@ -227,7 +227,7 @@ def example_rows() -> dict[str, object]:
     with tempfile.TemporaryDirectory() as scratch:
         environment = Path(scratch) / "venv"
         plugins.env_sync(case.env, environment, offline=False)
-        expected = plugins.judge(plugins.TASKS / case.plugin / case.verifier, environment, None)["expected"]
+        expected = plugins.judge(plugins.task_folder(case.plugin) / case.verifier, environment, None)["expected"]
     header, *rows = expected["grades.csv"].splitlines()
     numbers = {"ExampleHeader": f"\\texttt{{{header}}}", "ExampleRows": len(rows)}
     return numbers | {f"ExampleRow{'ABCDEFGH'[i]}": f"\\texttt{{{row}}}" for i, row in enumerate(rows[:EXAMPLE_ROWS])}
