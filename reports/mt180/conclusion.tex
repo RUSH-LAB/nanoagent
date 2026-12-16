@@ -1,0 +1,5 @@
+Removing repeated paragraphs shortened the text the tool returned but did not lower the tokens an agent used: on these tasks it used more than
+the same tool without cleaning. The likely reason is that a few runs went back to the original files, and one extra round of calls costs far
+more than the text saved. What did lower tokens was reading a folder in one call, and that came with more wrong answers on the task that
+needs the most careful reading. On this evidence \texttt{pi-cleaner} is not an improvement over \texttt{pi}: it is cheaper and less accurate.
+The evidence is small: five tasks, one model, one run per case.

@@ -1,0 +1,5 @@
+\paragraph{Where and why runs failed.} \texttt{codex} and \texttt{pi} answered every case correctly, so none of these five tasks
+separates the two reference harnesses tested. All failures came from the two folder-reading variants, mostly on \texttt{prompt-book}:
+the model took the wrong last three words of a cue, the wrong cue speaker, or lost count of speech numbers, and once credited a version of
+a notice to the wrong sender. These are errors in applying the rules, made after the files had been read; no run ended in a harness or
+provider error.

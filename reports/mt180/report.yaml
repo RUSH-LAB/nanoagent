@@ -1,0 +1,5 @@
+_ > make_numbers.ReportConfig:
+
+tasks: [rumor-traceback, prompt-book, allergy-table, deposit-check, bed-plan]
+models: [deepseek/deepseek-v4.1-flash-1017]
+harnesses: [codex, pi, pi-batch, pi-cleaner]
