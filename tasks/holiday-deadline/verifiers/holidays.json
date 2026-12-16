@@ -2711,5 +2711,1972 @@
     "Public"
    ]
   }
+ ],
+ "CA 2025": [
+  {
+   "date": "2025-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-02-17",
+   "name": "Louis Riel Day",
+   "nationwide": false,
+   "regions": [
+    "CA-MB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-02-17",
+   "name": "Islander Day",
+   "nationwide": false,
+   "regions": [
+    "CA-PE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-02-17",
+   "name": "Heritage Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-02-17",
+   "name": "Family Day",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-BC",
+    "CA-NB",
+    "CA-ON",
+    "CA-SK"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-17",
+   "name": "Saint Patrick's Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-21",
+   "name": "Easter Monday",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-PE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-23",
+   "name": "Saint George's Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-19",
+   "name": "National Patriots' Day",
+   "nationwide": false,
+   "regions": [
+    "CA-QC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-19",
+   "name": "Victoria Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-21",
+   "name": "National Aboriginal Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-24",
+   "name": "Discovery Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-24",
+   "name": "National Holiday",
+   "nationwide": false,
+   "regions": [
+    "CA-QC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-07-01",
+   "name": "Canada Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-07-12",
+   "name": "Orangemen's Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-04",
+   "name": "Civic Holiday",
+   "nationwide": false,
+   "regions": [
+    "CA-MB",
+    "CA-NL",
+    "CA-NT",
+    "CA-NU",
+    "CA-ON"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-04",
+   "name": "British Columbia Day",
+   "nationwide": false,
+   "regions": [
+    "CA-BC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-04",
+   "name": "Heritage Day",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-YT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-04",
+   "name": "New Brunswick Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-04",
+   "name": "Natal Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-04",
+   "name": "Saskatchewan Day",
+   "nationwide": false,
+   "regions": [
+    "CA-SK"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-18",
+   "name": "Gold Cup Parade Day",
+   "nationwide": false,
+   "regions": [
+    "CA-PE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-18",
+   "name": "Discovery Day",
+   "nationwide": false,
+   "regions": [
+    "CA-YT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-09-01",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-09-30",
+   "name": "National Day for Truth and Reconciliation",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-10-13",
+   "name": "Thanksgiving",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-11",
+   "name": "Armistice Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-11",
+   "name": "Remembrance Day",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-BC",
+    "CA-NB",
+    "CA-NS",
+    "CA-NT",
+    "CA-NU",
+    "CA-PE",
+    "CA-SK",
+    "CA-YT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-NB",
+    "CA-NS",
+    "CA-ON",
+    "CA-PE"
+   ],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "CA 2026": [
+  {
+   "date": "2026-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-02-16",
+   "name": "Louis Riel Day",
+   "nationwide": false,
+   "regions": [
+    "CA-MB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-02-16",
+   "name": "Islander Day",
+   "nationwide": false,
+   "regions": [
+    "CA-PE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-02-16",
+   "name": "Heritage Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-02-16",
+   "name": "Family Day",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-BC",
+    "CA-NB",
+    "CA-ON",
+    "CA-SK"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-03-17",
+   "name": "Saint Patrick's Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-03",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-06",
+   "name": "Easter Monday",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-PE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-23",
+   "name": "Saint George's Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-18",
+   "name": "National Patriots' Day",
+   "nationwide": false,
+   "regions": [
+    "CA-QC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-18",
+   "name": "Victoria Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-06-21",
+   "name": "National Aboriginal Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-06-24",
+   "name": "Discovery Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-06-24",
+   "name": "National Holiday",
+   "nationwide": false,
+   "regions": [
+    "CA-QC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-07-01",
+   "name": "Canada Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-07-12",
+   "name": "Orangemen's Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "name": "Civic Holiday",
+   "nationwide": false,
+   "regions": [
+    "CA-MB",
+    "CA-NL",
+    "CA-NT",
+    "CA-NU",
+    "CA-ON"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "name": "British Columbia Day",
+   "nationwide": false,
+   "regions": [
+    "CA-BC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "name": "Heritage Day",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-YT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "name": "New Brunswick Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "name": "Natal Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "name": "Saskatchewan Day",
+   "nationwide": false,
+   "regions": [
+    "CA-SK"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-17",
+   "name": "Gold Cup Parade Day",
+   "nationwide": false,
+   "regions": [
+    "CA-PE"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-17",
+   "name": "Discovery Day",
+   "nationwide": false,
+   "regions": [
+    "CA-YT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-09-07",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-09-30",
+   "name": "National Day for Truth and Reconciliation",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-10-12",
+   "name": "Thanksgiving",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "name": "Armistice Day",
+   "nationwide": false,
+   "regions": [
+    "CA-NL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "name": "Remembrance Day",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-BC",
+    "CA-NB",
+    "CA-NS",
+    "CA-NT",
+    "CA-NU",
+    "CA-PE",
+    "CA-SK",
+    "CA-YT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": false,
+   "regions": [
+    "CA-AB",
+    "CA-NB",
+    "CA-NS",
+    "CA-ON",
+    "CA-PE"
+   ],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "AU 2025": [
+  {
+   "date": "2025-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-27",
+   "name": "Australia Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-03",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "AU-WA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-10",
+   "name": "Canberra Day",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-10",
+   "name": "Adelaide Cup Day",
+   "nationwide": false,
+   "regions": [
+    "AU-SA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-10",
+   "name": "Eight Hours Day",
+   "nationwide": false,
+   "regions": [
+    "AU-TAS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-10",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-19",
+   "name": "Holy Saturday",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT",
+    "AU-NSW",
+    "AU-NT",
+    "AU-QLD",
+    "AU-SA",
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-20",
+   "name": "Easter Sunday",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT",
+    "AU-NSW",
+    "AU-NT",
+    "AU-QLD",
+    "AU-SA",
+    "AU-VIC",
+    "AU-WA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-21",
+   "name": "Easter Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-25",
+   "name": "Anzac Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-05",
+   "name": "May Day",
+   "nationwide": false,
+   "regions": [
+    "AU-NT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-05",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "AU-QLD"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-02",
+   "name": "Reconciliation Day",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-02",
+   "name": "Western Australia Day",
+   "nationwide": false,
+   "regions": [
+    "AU-WA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-09",
+   "name": "King's Birthday",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT",
+    "AU-NSW",
+    "AU-NT",
+    "AU-SA",
+    "AU-TAS",
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-04",
+   "name": "Picnic Day",
+   "nationwide": false,
+   "regions": [
+    "AU-NT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-09-26",
+   "name": "Friday before AFL Grand Final",
+   "nationwide": false,
+   "regions": [
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-09-29",
+   "name": "King's Birthday",
+   "nationwide": false,
+   "regions": [
+    "AU-WA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-10-06",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT",
+    "AU-NSW",
+    "AU-SA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-10-06",
+   "name": "King's Birthday",
+   "nationwide": false,
+   "regions": [
+    "AU-QLD"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-04",
+   "name": "Melbourne Cup",
+   "nationwide": false,
+   "regions": [
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-26",
+   "name": "St. Stephen's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "AU 2026": [
+  {
+   "date": "2026-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-01-26",
+   "name": "Australia Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-03-02",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "AU-WA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-03-09",
+   "name": "Canberra Day",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-03-09",
+   "name": "Adelaide Cup Day",
+   "nationwide": false,
+   "regions": [
+    "AU-SA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-03-09",
+   "name": "Eight Hours Day",
+   "nationwide": false,
+   "regions": [
+    "AU-TAS"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-03-09",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-03",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-04",
+   "name": "Holy Saturday",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT",
+    "AU-NSW",
+    "AU-NT",
+    "AU-QLD",
+    "AU-SA",
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-05",
+   "name": "Easter Sunday",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT",
+    "AU-NSW",
+    "AU-NT",
+    "AU-QLD",
+    "AU-SA",
+    "AU-VIC",
+    "AU-WA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-06",
+   "name": "Easter Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-25",
+   "name": "Anzac Day",
+   "nationwide": false,
+   "regions": [
+    "AU-SA",
+    "AU-TAS",
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-27",
+   "name": "Anzac Day",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT",
+    "AU-NSW",
+    "AU-WA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-25",
+   "name": "Anzac Day",
+   "nationwide": false,
+   "regions": [
+    "AU-NT",
+    "AU-QLD"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-04",
+   "name": "May Day",
+   "nationwide": false,
+   "regions": [
+    "AU-NT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-04",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "AU-QLD"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-06-01",
+   "name": "Reconciliation Day",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-06-01",
+   "name": "Western Australia Day",
+   "nationwide": false,
+   "regions": [
+    "AU-WA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-06-08",
+   "name": "King's Birthday",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT",
+    "AU-NSW",
+    "AU-NT",
+    "AU-SA",
+    "AU-TAS",
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "name": "Picnic Day",
+   "nationwide": false,
+   "regions": [
+    "AU-NT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-09-25",
+   "name": "Friday before AFL Grand Final",
+   "nationwide": false,
+   "regions": [
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-09-28",
+   "name": "King's Birthday",
+   "nationwide": false,
+   "regions": [
+    "AU-WA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-10-05",
+   "name": "Labour Day",
+   "nationwide": false,
+   "regions": [
+    "AU-ACT",
+    "AU-NSW",
+    "AU-SA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-10-05",
+   "name": "King's Birthday",
+   "nationwide": false,
+   "regions": [
+    "AU-QLD"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-03",
+   "name": "Melbourne Cup",
+   "nationwide": false,
+   "regions": [
+    "AU-VIC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "name": "St. Stephen's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "NZ 2025": [
+  {
+   "date": "2025-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-02",
+   "name": "Day after New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-20",
+   "name": "Wellington Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-MWT",
+    "NZ-WGN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-01-27",
+   "name": "Auckland Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-AUK",
+    "NZ-BOP",
+    "NZ-GIS",
+    "NZ-NTL",
+    "NZ-WKO"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-02-03",
+   "name": "Nelson Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-NSN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-02-06",
+   "name": "Waitangi Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-10",
+   "name": "Taranaki Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-TKI"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-03-24",
+   "name": "Otago Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-OTA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-18",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-21",
+   "name": "Easter Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-22",
+   "name": "Southland Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-STL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-25",
+   "name": "Anzac Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-02",
+   "name": "King's Birthday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-20",
+   "name": "Matariki",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-09-22",
+   "name": "Canterbury (South) Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-CAN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-10-24",
+   "name": "Hawke's Bay Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-HKB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-10-27",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-03",
+   "name": "Marlborough Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-MBH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-14",
+   "name": "Canterbury Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-CAN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-01",
+   "name": "Chatham Islands Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-CIT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-01",
+   "name": "Westland Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-WTC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-26",
+   "name": "Boxing Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "NZ 2026": [
+  {
+   "date": "2026-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-01-02",
+   "name": "Day after New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-01-19",
+   "name": "Wellington Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-MWT",
+    "NZ-WGN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-01-26",
+   "name": "Auckland Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-AUK",
+    "NZ-BOP",
+    "NZ-GIS",
+    "NZ-NTL",
+    "NZ-WKO"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-02-02",
+   "name": "Nelson Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-NSN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-02-06",
+   "name": "Waitangi Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-03-09",
+   "name": "Taranaki Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-TKI"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-03-23",
+   "name": "Otago Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-OTA"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-03",
+   "name": "Good Friday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-06",
+   "name": "Easter Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-07",
+   "name": "Southland Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-STL"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-27",
+   "name": "Anzac Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-06-01",
+   "name": "King's Birthday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-07-10",
+   "name": "Matariki",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-09-28",
+   "name": "Canterbury (South) Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-CAN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-10-23",
+   "name": "Hawke's Bay Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-HKB"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-10-26",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-02",
+   "name": "Marlborough Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-MBH"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "name": "Canterbury Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-CAN"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "name": "Chatham Islands Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-CIT"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "name": "Westland Anniversary Day",
+   "nationwide": false,
+   "regions": [
+    "NZ-WTC"
+   ],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "name": "Boxing Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "FR 2025": [
+  {
+   "date": "2025-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-04-21",
+   "name": "Easter Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-01",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-08",
+   "name": "Victory in Europe Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-05-29",
+   "name": "Ascension Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-06-09",
+   "name": "Whit Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-07-14",
+   "name": "Bastille Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-08-15",
+   "name": "Assumption Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-01",
+   "name": "All Saints' Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-11-11",
+   "name": "Armistice Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2025-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
+ ],
+ "FR 2026": [
+  {
+   "date": "2026-01-01",
+   "name": "New Year's Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-04-06",
+   "name": "Easter Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-01",
+   "name": "Labour Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-08",
+   "name": "Victory in Europe Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-14",
+   "name": "Ascension Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-05-25",
+   "name": "Whit Monday",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-07-14",
+   "name": "Bastille Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-08-15",
+   "name": "Assumption Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "name": "All Saints' Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "name": "Armistice Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas Day",
+   "nationwide": true,
+   "regions": [],
+   "types": [
+    "Public"
+   ]
+  }
  ]
 }

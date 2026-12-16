@@ -1,0 +1,7 @@
+{
+  "prompt": "I resigned from my job at a company in Lyon on Monday 28 April 2025 and my contract says the notice period is 20 working days. When does it end? May over there is full of days off, so I'm not sure.",
+  "verifier": "verifiers/verifier_009.py",
+  "hosts": [
+    "date.nager.at"
+  ]
+}

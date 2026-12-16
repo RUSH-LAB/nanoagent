@@ -1,0 +1,8 @@
+{
+  "prompt": "I've just moved to Valemont and started using a Metro card. Here's my first week of trips from the app and the Metro's fares page. A coworker said the fares get capped at some point, so what should I actually be paying each day?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "valemont-metro-trip-history.csv": "use-cases/files/004/valemont-metro-trip-history.csv",
+    "valemont-metro-fares.html": "use-cases/files/004/valemont-metro-fares.html"
+  }
+}
