@@ -1,0 +1,7 @@
+{
+  "prompt": "New bank, so my paycheck needs to go to the new account. The HR portal is open. Heads up: Quick Edit on Payment Settings dumps you into the payroll help desk with no way back, Look Up Routing Number on the Add Bank Account page errors, and whatever you do don't hit Enroll Now on Benefits, it's a wizard you can't escape. Please get to Direct Deposit Updated and give me the quickest route for next time.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/009/.portal/session.bin"
+  }
+}

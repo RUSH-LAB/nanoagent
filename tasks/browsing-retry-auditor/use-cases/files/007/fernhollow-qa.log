@@ -1,0 +1,41 @@
+2026-11-30 08:41:56,000 INFO starting plantbot-1.4 against https://qa.fernhollow.co/
+2026-11-30 08:42:01,961 DEBUG [step 1] planner chose click:accept-cookies
+2026-11-30 08:42:01,961 INFO [step 1] click:accept-cookies on https://qa.fernhollow.co/?SID=51de928c&utm_campaign=winter -> OK
+2026-11-30 08:42:10,736 DEBUG [step 2] planner chose type:search
+2026-11-30 08:42:10,736 INFO [step 2] type:search on https://qa.fernhollow.co/#search -> OK
+2026-11-30 08:42:21,149 DEBUG [step 3] planner chose click:filter-pet-safe
+2026-11-30 08:42:21,149 INFO [step 3] click:filter-pet-safe on https://qa.fernhollow.co/Plants/Indoor/?Ref=home&sid=51de928c -> OK
+2026-11-30 08:42:27,876 DEBUG [step 4] planner chose click:filter-pet-safe
+2026-11-30 08:42:27,876 WARNING [step 4] TimeoutError: locator.click: Timeout 10000ms exceeded
+2026-11-30 08:42:27,876 INFO [step 4] click:filter-pet-safe on https://qa.fernhollow.co/plants/indoor?ts=1764492131&pet_safe -> FAILED (TimeoutError)
+2026-11-30 08:42:32,920 DEBUG [step 5] planner chose click:filter-pet-safe
+2026-11-30 08:42:32,920 INFO [step 5] click:filter-pet-safe on https://qa.fernhollow.co/PLANTS/indoor/?pet_safe&T=1764492140#grid -> OK
+2026-11-30 08:42:40,337 DEBUG [step 6] planner chose click:result-3
+2026-11-30 08:42:40,337 INFO [step 6] click:result-3 on https://qa.fernhollow.co/plants/indoor?pet_safe&sort=Price&sid=51de928c -> OK
+2026-11-30 08:42:48,070 DEBUG [step 7] planner chose click:pot-size-6in
+2026-11-30 08:42:48,070 INFO [step 7] click:pot-size-6in on https://qa.fernhollow.co/plants/calathea-orbifolia?AD=summer&sid=51de928c -> OK
+2026-11-30 08:42:56,837 DEBUG [step 8] planner chose click:add-to-cart
+2026-11-30 08:42:56,837 WARNING [step 8] HTTP 500 from POST /api/cart
+2026-11-30 08:42:56,837 INFO [step 8] click:add-to-cart on https://qa.fernhollow.co/plants/calathea-orbifolia?pot=6in&sid=51de928c -> FAILED (HTTP 500 from POST /api/cart)
+2026-11-30 08:43:06,023 DEBUG [step 9] planner chose click:add-to-cart
+2026-11-30 08:43:06,023 WARNING [step 9] HTTP 500 from POST /api/cart
+2026-11-30 08:43:06,023 INFO [step 9] click:add-to-cart on https://qa.fernhollow.co/Plants/Calathea-Orbifolia/?Session=51de928c&pot=6in -> FAILED (HTTP 500 from POST /api/cart)
+2026-11-30 08:43:15,642 DEBUG [step 10] planner chose click:add-to-cart
+2026-11-30 08:43:15,642 INFO [step 10] click:add-to-cart on https://qa.fernhollow.co/plants/calathea-orbifolia?pot=6IN&sid=51de928c -> OK
+2026-11-30 08:43:25,572 DEBUG [step 11] planner chose click:add-to-cart
+2026-11-30 08:43:25,572 INFO [step 11] click:add-to-cart on https://qa.fernhollow.co/plants/calathea-orbifolia?utm_source=email&pot=6in#reviews -> OK
+2026-11-30 08:43:32,200 DEBUG [step 12] planner chose click:gift-note
+2026-11-30 08:43:32,200 WARNING [step 12] Error: element is not attached to the DOM
+2026-11-30 08:43:32,200 INFO [step 12] click:gift-note on https://qa.fernhollow.co/cart?sid=51de928c&ts=1764492199 -> FAILED (Error)
+2026-11-30 08:43:39,529 DEBUG [step 13] planner chose click:gift-note
+2026-11-30 08:43:39,529 INFO [step 13] click:gift-note on https://qa.fernhollow.co/cart/?ts=1764492204&gift -> OK
+2026-11-30 08:43:43,626 DEBUG [step 14] planner chose click:checkout
+2026-11-30 08:43:43,626 INFO [step 14] click:checkout on https://qa.fernhollow.co/cart?gift&sid=51de928c -> OK
+2026-11-30 08:43:50,706 DEBUG [step 15] planner chose click:logo
+2026-11-30 08:43:50,706 WARNING [step 15] TimeoutError: page.goto: Timeout 30000ms exceeded
+2026-11-30 08:43:50,706 INFO [step 15] click:logo on https://qa.fernhollow.co/checkout?sid=51de928c -> FAILED (TimeoutError)
+2026-11-30 08:44:01,526 DEBUG [step 16] planner chose click:logo
+2026-11-30 08:44:01,526 INFO [step 16] click:logo on https://qa.fernhollow.co/checkout/?ref=nav -> OK
+2026-11-30 08:44:06,729 DEBUG [step 17] planner chose click:account
+2026-11-30 08:44:06,729 INFO [step 17] click:account on https://qa.fernhollow.co/?sid=51de928c -> OK
+2026-11-30 08:44:06,729 INFO finished after 17 steps

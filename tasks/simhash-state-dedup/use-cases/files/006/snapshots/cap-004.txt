@@ -1,0 +1,29 @@
+banner
+  link "Northway Air home"
+  navigation "Main"
+    link "Book"
+    link "Manage trips"
+    link "Flight status"
+    link "Help"
+  link "Sign in"
+main
+  heading "Flight NW 418" [level=1]
+  StaticText "Seattle (SEA) to Anchorage (ANC)"
+  StaticText "Tuesday, departing 6:40 PM"
+  StaticText "Status: On time"
+  StaticText "Terminal: Main"
+  StaticText "Gate: N12"
+  StaticText "Aircraft: Boeing 737-900"
+  StaticText "Last updated 4:38 PM"
+  button "Get text alerts"
+  button "Share this flight"
+  link "Get the Northway app"
+  region "Baggage"
+    StaticText "Bag claim: Carousel 4"
+    link "Track a delayed bag"
+  link "Change or cancel" url=/trips?sid=9b3263896c
+contentinfo
+  link "Contact us"
+  link "Accessibility"
+  link "Privacy"
+  StaticText "© Northway Air"

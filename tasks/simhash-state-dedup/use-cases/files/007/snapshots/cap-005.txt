@@ -1,0 +1,22 @@
+banner
+  link "Taskwell"
+  searchbox "Search tasks"
+  button "Notifications" "5 unread"
+  button "Account menu"
+navigation "Project settings"
+  link "General"
+  link "Members"
+  link "Notifications"
+  link "Labels"
+  link "Danger zone"
+main
+  heading "Labels" [level=1]
+  button "New label"
+  row "bug"
+  row "design"
+  button "Save changes"
+  StaticText "Saved 36 min ago"
+contentinfo
+  link "Help"
+  link "Status"
+  StaticText "Taskwell v4.12"

@@ -1,0 +1,7 @@
+{
+  "prompt": "I exported the steps of yesterday's checkout test from the dashboard and sorted it by result so the failures were on top, sorry about that. Which actions did the agent retry after a failure, and how many more attempts did each one get?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "run_1187_steps.csv": "use-cases/files/006/run_1187_steps.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is the plant bot's log from this morning's QA pass on Fern Hollow. Which actions did it retry after something failed, and how many times each? Heads up, our URLs are a mess, the same page turns up with all sorts of junk in the address.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "fernhollow-qa.log": "use-cases/files/007/fernhollow-qa.log"
+  }
+}

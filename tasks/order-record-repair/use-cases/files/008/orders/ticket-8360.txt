@@ -1,0 +1,7 @@
+order_id: ORD-10728
+email: ingrid.berg@bergvev.no
+quantity: 2
+unit_price: $46.00
+country: Norway
+ship_date: 2027-07-01
+express: yes

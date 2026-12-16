@@ -1,0 +1,1 @@
+{"order_id": "ORD-10703", "email": "lucia.paredes@paredes.mx", "quantity": "2", "unit_price": "$1,050", "country": "México", "ship_date": "2/29/2027", "express": "yes"}

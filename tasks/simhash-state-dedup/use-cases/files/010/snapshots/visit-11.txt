@@ -1,0 +1,20 @@
+banner
+  link "Alder County Library"
+  searchbox "Search the catalog"
+  link "My account"
+navigation "Account"
+  link "Loans"
+  link "Holds"
+  link "Fines"
+main
+  heading "Fines" [level=1]
+  StaticText "You owe $0.00"
+  StaticText "No fines on your account"
+  link "Payment history"
+  StaticText "New: borrow museum passes"
+  StaticText "Session expires in 22 minutes"
+  link "Sign out" url=/logout?csrf=b4fb97d435
+contentinfo
+  link "Hours and locations"
+  link "Ask a librarian"
+  StaticText "Alder County Library"

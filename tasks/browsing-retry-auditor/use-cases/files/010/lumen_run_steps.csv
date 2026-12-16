@@ -1,0 +1,18 @@
+Step,Timestamp,Page URL,Action,Result,Duration (ms)
+1,2026-12-04T13:44:05.517Z,https://Www.Lumenpaper.Com/?sid=21e5048c&ts=1796413445&utm_source=google,click:notebooks,Success,2299
+2,2026-12-04T13:44:11.429Z,https://www.lumenpaper.com/notebooks/?ts=1796413451&sid=21e5048c,click:result-1,Success,1400
+3,2026-12-04T13:44:15.467Z,https://www.lumenpaper.com/notebooks/a5-dot-grid?sid=21e5048c&ts=1796413455,click:add-to-cart,Failure,2231
+4,2026-12-04T13:44:20.338Z,https://www.lumenpaper.com/notebooks/a5-dot-grid?ts=1796413460&sid=21e5048c,click:add-to-cart,Success,1307
+5,2026-12-04T13:44:30.265Z,https://www.lumenpaper.com/notebooks?page=1&ts=1796413470&sid=21e5048c,click:result-4,Success,1968
+6,2026-12-04T13:44:38.695Z,https://Www.Lumenpaper.Com/notebooks/b6-ruled?ts=1796413478&sid=21e5048c,click:add-to-cart,Failure,2140
+7,2026-12-04T13:44:49.150Z,https://www.lumenpaper.com/notebooks/b6-ruled?utm_source=meta&sid=21e5048c&ts=1796413489,click:add-to-cart,Failure,1123
+8,2026-12-04T13:44:53.935Z,https://Www.Lumenpaper.Com/notebooks/b6-ruled?sid=21e5048c&ts=1796413493,click:add-to-cart,Success,1646
+9,2026-12-04T13:45:03.478Z,https://www.lumenpaper.com/notebooks/b6-ruled/?ad_id=40075&ts=1796413503&sid=21e5048c,click:add-to-cart,Failure,1598
+10,2026-12-04T13:45:07.735Z,https://www.lumenpaper.com/pens?sid=21e5048c&ad_id=77068&ts=1796413507,click:result-2,Success,1567
+11,2026-12-04T13:45:13.297Z,https://www.lumenpaper.com/pens/fineliner-set/?sid=21e5048c&ad_id=39711&ts=1796413513,click:add-to-cart,Success,877
+12,2026-12-04T13:45:18.910Z,https://Www.Lumenpaper.Com/cart?utm_source=google&ts=1796413518&sid=21e5048c,click:checkout,Failure,837
+13,2026-12-04T13:45:24.820Z,https://help.lumenpaper.com/contact?sid=21e5048c&ts=1796413524,submit:message,Failure,2095
+14,2026-12-04T13:45:28.759Z,https://help.lumenpaper.com/contact?ts=1796413528&sid=21e5048c,submit:message,Success,1255
+15,2026-12-04T13:45:38.582Z,https://Www.Lumenpaper.Com/contact?ts=1796413538&sid=21e5048c,submit:message,Failure,1343
+16,2026-12-04T13:45:41.695Z,https://www.lumenpaper.com/cart?sid=21e5048c&ts=1796413541,click:checkout,Success,2529
+17,2026-12-04T13:45:48.078Z,https://www.lumenpaper.com/checkout?ts=1796413548&sid=21e5048c,submit:card,Success,516

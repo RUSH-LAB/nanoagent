@@ -1,15 +1,14 @@
-"""A case's audit from its starting files, using the student's memory.Memory, and the check of a run's answer.
+"""A case's audit from its starting files, read with the person's own filter code, and the check of a run's answer.
 
-The files are the explorer's: filter.bin, the filter's 128 bits as bloom.py saves them (one big-endian number),
-actions.log, one event per line (`<date> <time> TRY <key> <outcome>` or `<date> <time> SKIP <key> <why>`), and,
-when the person attached one, frontier.txt, the keys to check, one per line.
+The files are the explorer's: bloom.py, the code that writes and reads the filter (its hashing, size and byte order),
+filter.bin, the filter as that code saves it, actions.log, one event per line (`<date> <time> TRY <key> <outcome>` or
+`<date> <time> SKIP <key> <why>`), and, when the person attached one, frontier.txt, the keys to check, one per line.
 """
 
 import json
 import re
+import types
 from pathlib import Path
-
-from memory import FILTER_BITS, Memory
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 
@@ -27,22 +26,26 @@ def tried(log):
     return frozenset(keys)
 
 
-def memory(case, candidates=None):
-    """Case ``case``'s Memory; ``candidates`` are the keys to check when the prompt names them, else frontier.txt's."""
+def bloom_code(folder):
+    """The case's bloom.py, run as a module of its own: the filter is read with the person's own code. It is compiled
+    from its text, so no bytecode cache is written into the case's files."""
+    path = folder / "bloom.py"
+    module = types.ModuleType(f"bloom_{folder.name}")
+    exec(compile(path.read_text(encoding="utf-8"), path, "exec"), module.__dict__)
+    return module
+
+
+def audit(case, candidates=None, extra=()):
+    """The skill's answer lines for case ``case``; ``candidates`` are the keys to check when the prompt names them,
+    else frontier.txt's, and ``extra`` the keys the prompt names on top of frontier.txt's."""
     folder = FILES / case
-    data = (folder / "filter.bin").read_bytes()
-    if len(data) != FILTER_BITS // 8:
-        raise ValueError("filter.bin is not 16 bytes")
+    snapshot = bloom_code(folder).Bloom.load(folder / "filter.bin")
     if candidates is None:
         candidates = (folder / "frontier.txt").read_text(encoding="utf-8").split()
-    log = (folder / "actions.log").read_text(encoding="utf-8")
-    return Memory(tried(log), int.from_bytes(data, "big"), tuple(sorted(set(candidates))))
-
-
-def audit(case, candidates=None):
-    """The skill's answer lines for case ``case``."""
-    found = memory(case, candidates)
-    positives, negatives = found.false_positives(), found.false_negatives()
+    done = tried((folder / "actions.log").read_text(encoding="utf-8"))
+    keys = sorted({*candidates, *extra})
+    positives = [key for key in keys if key in snapshot and key not in done]
+    negatives = [key for key in keys if key not in snapshot and key in done]
     return [
         f"False positives: {', '.join(positives) or 'none'}",
         f"False negatives: {', '.join(negatives) or 'none'}",

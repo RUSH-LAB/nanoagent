@@ -1,0 +1,10 @@
+{
+  "prompt": "Forwarding from Priya:\n\nThe nightly profile run looked odd, so I grabbed the filter snapshot just before midnight along with the log. The frontier list has a few repeats because two workers were writing to it at once.\n\nOur bloom code for that profile is attached too. Could you audit the filter against the log for the frontier and tell us if it's corrupted?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "actions.log": "use-cases/files/010/actions.log",
+    "bloom.py": "use-cases/files/010/bloom.py",
+    "filter.bin": "use-cases/files/010/filter.bin",
+    "frontier.txt": "use-cases/files/010/frontier.txt"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm returning the jacket from order 4471-B and the returns site keeps fighting me. The Continue button on the Return Reason page errored both times, Store Credit on the Refund Method page stuck me on a terms page forever, and Chat With Us on Help opened a chat I couldn't close. Can you get the return through to Return Started and write down the shortest way?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/008/.portal/session.bin"
+  }
+}

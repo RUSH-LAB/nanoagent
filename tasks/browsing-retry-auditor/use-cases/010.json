@@ -1,0 +1,7 @@
+{
+  "prompt": "Our shop agent went through the paper store and the help site in the same run, the step export is attached. What got retried after failing, and how often?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "lumen_run_steps.csv": "use-cases/files/010/lumen_run_steps.csv"
+  }
+}

@@ -1,0 +1,56 @@
+2026-12-03 10:05:12,000 INFO starting opsbot-2.0 against https://app.quillpay.io/
+2026-12-03 10:05:17,979 DEBUG [step 1] planner chose click:invoices
+2026-12-03 10:05:17,979 INFO [step 1] click:invoices on https://app.quillpay.io/dashboard?sid=050af600&ts=1796313917 -> OK
+2026-12-03 10:05:22,909 DEBUG [step 2] planner chose click:new-invoice
+2026-12-03 10:05:22,909 WARNING [step 2] TimeoutError: locator.click: Timeout 10000ms exceeded
+2026-12-03 10:05:22,909 INFO [step 2] click:new-invoice on https://app.quillpay.io/invoices?ts=1796313922&sid=050af600 -> FAILED (TimeoutError)
+2026-12-03 10:05:26,928 DEBUG [step 3] planner chose click:filter-overdue
+2026-12-03 10:05:26,928 INFO [step 3] click:filter-overdue on https://App.Quillpay.Io/invoices/?ts=1796313926&sid=050af600 -> OK
+2026-12-03 10:05:32,375 DEBUG [step 4] planner chose click:new-invoice
+2026-12-03 10:05:32,375 INFO [step 4] click:new-invoice on https://app.quillpay.io/invoices?sid=050af600&ts=1796313932 -> OK
+2026-12-03 10:05:42,762 DEBUG [step 5] planner chose type:client
+2026-12-03 10:05:42,762 INFO [step 5] type:client on https://app.quillpay.io/invoices/new?ts=1796313942&sid=050af600 -> OK
+2026-12-03 10:05:49,791 DEBUG [step 6] planner chose click:add-line
+2026-12-03 10:05:49,791 INFO [step 6] click:add-line on https://app.quillpay.io/invoices/new?utm_source=meta&sid=050af600&ts=1796313949 -> OK
+2026-12-03 10:05:58,727 DEBUG [step 7] planner chose click:add-line
+2026-12-03 10:05:58,727 INFO [step 7] click:add-line on https://App.Quillpay.Io/invoices/new/?ts=1796313958&utm_source=meta&sid=050af600 -> OK
+2026-12-03 10:06:09,138 DEBUG [step 8] planner chose click:save-draft
+2026-12-03 10:06:09,138 WARNING [step 8] HTTP 500 from POST /api/invoices
+2026-12-03 10:06:09,138 INFO [step 8] click:save-draft on https://app.quillpay.io/invoices/new?ts=1796313969&sid=050af600 -> FAILED (HTTP 500 from POST /api/invoices)
+2026-12-03 10:06:19,196 DEBUG [step 9] planner chose click:save-draft
+2026-12-03 10:06:19,196 INFO [step 9] click:save-draft on https://app.quillpay.io/invoices/new?ts=1796313979&sid=050af600 -> OK
+2026-12-03 10:06:23,547 DEBUG [step 10] planner chose click:export-csv
+2026-12-03 10:06:23,547 INFO [step 10] click:export-csv on https://app.quillpay.io/invoices?ts=1796313983&sid=050af600 -> OK
+2026-12-03 10:06:31,989 DEBUG [step 11] planner chose click:export-csv
+2026-12-03 10:06:31,989 INFO [step 11] click:export-csv on https://app.quillpay.io/invoices?ad_id=96107&ts=1796313991&sid=050af600 -> OK
+2026-12-03 10:06:36,633 DEBUG [step 12] planner chose click:export-csv
+2026-12-03 10:06:36,633 WARNING [step 12] HTTP 429 Too Many Requests
+2026-12-03 10:06:36,633 INFO [step 12] click:export-csv on https://app.quillpay.io/invoices?ts=1796313996&sid=050af600 -> FAILED (HTTP 429 Too Many Requests)
+2026-12-03 10:06:40,865 DEBUG [step 13] planner chose click:client-acme
+2026-12-03 10:06:40,865 INFO [step 13] click:client-acme on https://app.quillpay.io/clients?sid=050af600&ts=1796314000&utm_source=meta -> OK
+2026-12-03 10:06:46,445 DEBUG [step 14] planner chose click:edit
+2026-12-03 10:06:46,445 INFO [step 14] click:edit on https://app.quillpay.io/clients/acme?ts=1796314006&sid=050af600 -> OK
+2026-12-03 10:06:52,910 DEBUG [step 15] planner chose submit:client
+2026-12-03 10:06:52,910 INFO [step 15] submit:client on https://app.quillpay.io/clients/acme?ts=1796314012&utm_source=meta&sid=050af600 -> OK
+2026-12-03 10:07:01,168 DEBUG [step 16] planner chose click:new-invoice
+2026-12-03 10:07:01,168 INFO [step 16] click:new-invoice on https://app.quillpay.io/invoices/?sid=050af600&ts=1796314021&utm_source=meta -> OK
+2026-12-03 10:07:05,946 DEBUG [step 17] planner chose type:client
+2026-12-03 10:07:05,946 INFO [step 17] type:client on https://app.quillpay.io/invoices/new?ts=1796314025&sid=050af600 -> OK
+2026-12-03 10:07:11,896 DEBUG [step 18] planner chose click:add-line
+2026-12-03 10:07:11,896 INFO [step 18] click:add-line on https://app.quillpay.io/invoices/new?ts=1796314031&sid=050af600 -> OK
+2026-12-03 10:07:20,768 DEBUG [step 19] planner chose click:save-draft
+2026-12-03 10:07:20,768 INFO [step 19] click:save-draft on https://app.quillpay.io/invoices/new?sid=050af600&ts=1796314040 -> OK
+2026-12-03 10:07:25,504 DEBUG [step 20] planner chose click:send-reminders
+2026-12-03 10:07:25,504 INFO [step 20] click:send-reminders on https://app.quillpay.io/invoices?ts=1796314045&sid=050af600 -> OK
+2026-12-03 10:07:35,435 DEBUG [step 21] planner chose click:new-invoice
+2026-12-03 10:07:35,435 INFO [step 21] click:new-invoice on https://app.quillpay.io/invoices?sid=050af600&ts=1796314055 -> OK
+2026-12-03 10:07:43,444 DEBUG [step 22] planner chose click:cancel
+2026-12-03 10:07:43,444 INFO [step 22] click:cancel on https://app.quillpay.io/invoices/new?ts=1796314063&sid=050af600 -> OK
+2026-12-03 10:07:50,182 DEBUG [step 23] planner chose click:branding
+2026-12-03 10:07:50,182 INFO [step 23] click:branding on https://app.quillpay.io/settings?sid=050af600&ts=1796314070 -> OK
+2026-12-03 10:07:58,465 DEBUG [step 24] planner chose click:upload-logo
+2026-12-03 10:07:58,465 WARNING [step 24] Error: element is not attached to the DOM
+2026-12-03 10:07:58,465 INFO [step 24] click:upload-logo on https://app.quillpay.io/settings/branding?sid=050af600&ts=1796314078 -> FAILED (Error)
+2026-12-03 10:08:05,446 DEBUG [step 25] planner chose click:new-invoice
+2026-12-03 10:08:05,446 INFO [step 25] click:new-invoice on https://app.quillpay.io/invoices?ts=1796314085&sid=050af600 -> OK
+2026-12-03 10:08:05,446 INFO finished after 25 steps

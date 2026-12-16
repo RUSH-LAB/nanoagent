@@ -1,0 +1,10 @@
+{
+  "prompt": "can you audit the explorer's already-tried memory for the next batch? filter, code, log and frontier from saturday's run are attached. also throw in p12:a0 and p22:a1 while you're at it, the bot never went back to either and I want to know if the filter is to blame",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "actions.log": "use-cases/files/007/actions.log",
+    "bloom.py": "use-cases/files/007/bloom.py",
+    "filter.bin": "use-cases/files/007/filter.bin",
+    "frontier.txt": "use-cases/files/007/frontier.txt"
+  }
+}

@@ -1,0 +1,13 @@
+order_id: ORD-10808
+
+email: amir.haddad@cedarhouse.ca
+
+quantity: 2
+
+unit_price: USD 75
+
+country: CA
+
+ship_date: Dec 23, 2027
+
+express: Y

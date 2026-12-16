@@ -1,0 +1,7 @@
+{
+  "prompt": "Grad school applications are due and I need an official transcript sent. The student portal is open. Pay Hold Balance on the Holds page took me into a payment screen I couldn't leave, and Paper Copy on the transcript options page errored. Can you get it to Transcript Requested and tell me the fastest way?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".portal/session.bin": "use-cases/files/007/.portal/session.bin"
+  }
+}
