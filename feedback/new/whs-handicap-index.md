@@ -54,3 +54,9 @@ Feedback from human on verifiers:
 - What changed: new task, per the PR in place of the author's mate-in-n (a duplicate of chess-forced-mate). Skill: a golfer's Handicap Index from their hole-by-hole round log and course ratings by the World Handicap System; env/; 10 cases, each rounds.csv and courses.csv (two years of rounds with only the latest 20 counting and blow-up holes capped, weather-shortened rounds of 13 and 14 holes, tee changes, two exceptional scores whose reductions add up, only three rounds, nine-hole rounds mixed in); solver verifiers/handicap.py. It passes the 10-case check on a trial merge.
 - Review points it touches: every field is empty (new task).
 - Your update:
+
+### PR #71 (chengostalgic, jc270; with TheMissingPower, ll151): Complete ten team tasks with deterministic verifiers and ten cases each
+- Merged: no: merging it into this branch conflicts in content in tasks/complementary-or-contrastive/verifiers/phonology.py, verifier_002.py, verifier_003.py and verifier_005.py, the staff rebuild on real languages (47d2a858e, 7cf3bca14) against the student's revision of the old made-up-language version; resolving would mean choosing between staff and student content, so the merge was aborted. (Its modify/delete conflict on tasks/deadlock-doctor/verifiers/snapshot.py, a task the staff deleted, would have kept the deletion.) The PR also contains #68's commit, whose complementary-or-contrastive cases 006-010 fail on this branch. Checked on the PR branch itself, the 10-case check passes for database-crash-recovery, trace-router-packet and file-permission-check; chess-forced-mate's new cases 006-010, put on this branch next to the staff's Stockfish solver, pass the 10-case check with all ten cases.
+- What changed: the same new task as #68 (the same commit), with no further change in #71.
+- Review points it touches: every field is empty (new task).
+- Your update:
