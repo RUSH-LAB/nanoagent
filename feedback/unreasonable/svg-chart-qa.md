@@ -50,7 +50,7 @@ TBA
 ## Updates from student PRs
 
 ### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
-- Merged: no: the PR is one commit across ten tasks and cannot be merged in part, and most of it does not make sense on this branch. It adds cases to caption-writer, which the staff dropped and deleted from tasks/ after the PR's base (c6c2e1943, listed in submissions/invalid.json), so merging would re-create a partial task folder; it adds cases to six tasks the staff review dropped (photo-editor, receipt-top-item, svg-chart-qa in unreasonable/; puzzle-solver, shape-scene-qa, tic-tac-toe-best-move in visual-game/ with Decision: Drop) without addressing the drop reasons; and the new tsp-map cases keep stops as metres on a grid, which the tsp-map Revise decision rules out. Its checks themselves pass (10-case check on pr-64: cinema-seat-map, mnist-math and tsp-map pass every check on all 10 cases).
+- Merged: yes (caption-writer's files left out; on the merged branch the 10-case check passes for all nine tasks)
 - What changed: cases 006-010 added, each a chart.svg and a verifier: 006 Toronto's value, 007 Celtics minus Lakers titles, 008 how many bars are above 5 (two sit exactly on 5, per the PR), 009 the smallest category, 010 the largest value.
 - Review points it touches: Decision: the drop (well-known public data anyone looks up, measuring bars is a coding exercise, tests chart reading not a skill) is not addressed: 007 is again public data (NBA titles) and the skill is unchanged.
 - Your update:
