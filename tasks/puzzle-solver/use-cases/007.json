@@ -1,0 +1,7 @@
+{
+  "prompt": "My nephew is stuck on level 42 and asked me which piece goes in. I made the level myself, so it's a bit embarrassing that I can't tell at a glance anymore. Here it is, which one is it?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "level_42.txt": "use-cases/files/007/level_42.txt"
+  }
+}

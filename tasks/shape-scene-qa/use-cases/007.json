@@ -1,0 +1,7 @@
+{
+  "prompt": "what colour is the circle closest to the little purple circle in this picture?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "IMG_3107.png": "use-cases/files/007/IMG_3107.png"
+  }
+}

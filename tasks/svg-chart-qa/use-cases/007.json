@@ -1,0 +1,7 @@
+{
+  "prompt": "Putting together a trivia slide on the Celtics and Lakers rivalry and all I've got is this chart, no numbers on it. How many more titles do the Celtics have than the Lakers?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "chart.svg": "use-cases/files/007/chart.svg"
+  }
+}

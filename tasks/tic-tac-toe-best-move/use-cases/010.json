@@ -1,0 +1,4 @@
+{
+  "prompt": "Board game night and we're doing four in a row on a 4 by 4 grid. I'm O and it's my go. Top row: blank, O, blank, X. Second row: three blanks and then an X on the right. Third row: X, O, O, X. Bottom row: two blanks, then X, then O. Where should I go?",
+  "verifier": "verifiers/verifier_010.py"
+}

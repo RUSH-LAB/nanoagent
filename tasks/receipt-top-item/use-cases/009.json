@@ -1,0 +1,7 @@
+{
+  "prompt": "whats the most i paid for any one thing on this receipt",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "receipt.jpg": "use-cases/files/009/receipt.jpg"
+  }
+}

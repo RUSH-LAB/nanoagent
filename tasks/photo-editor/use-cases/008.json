@@ -1,0 +1,8 @@
+{
+  "prompt": "Our artist drew bat_hanging.png for the cave ceiling, but it's the same bat as bat.png, just upside down, so I'd rather make it at load time. Which transform gives me exactly her drawing?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "bat.png": "use-cases/files/008/bat.png",
+    "bat_hanging.png": "use-cases/files/008/bat_hanging.png"
+  }
+}

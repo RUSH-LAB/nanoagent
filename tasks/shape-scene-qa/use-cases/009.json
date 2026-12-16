@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick check on this sheet: is there anything blue below the yellow triangle?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "sheet.png": "use-cases/files/009/sheet.png"
+  }
+}

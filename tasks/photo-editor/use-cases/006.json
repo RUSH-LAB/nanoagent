@@ -1,0 +1,8 @@
+{
+  "prompt": "Is the ice slime just a palette swap of the green one? If it is, tell me which colors to swap so I can drop slime_ice.png and build it from slime.png in the engine.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "slime.png": "use-cases/files/006/slime.png",
+    "slime_ice.png": "use-cases/files/006/slime_ice.png"
+  }
+}

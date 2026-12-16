@@ -1,0 +1,8 @@
+{
+  "prompt": "what ops turn fish.png into goldfish_jump.png? want to generate the leaping goldfish instead of shipping it",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "fish.png": "use-cases/files/010/fish.png",
+    "goldfish_jump.png": "use-cases/files/010/goldfish_jump.png"
+  }
+}
