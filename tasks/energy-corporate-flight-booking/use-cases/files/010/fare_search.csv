@@ -1,0 +1,9 @@
+Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
+{{+17d|%Y%m%d}}-{{+20d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,247.36,Outbound,WN 1065,MSY,{{+17d}} 17:15,MCI,{{+17d}} 19:20,2h 05m
+{{+17d|%Y%m%d}}-{{+20d|%Y%m%d}}-01,Southwest Airlines,Round trip,Economy,No,247.36,Return,WN 2280,MCI,{{+20d}} 13:40,MSY,{{+20d}} 15:45,2h 05m
+{{+17d|%Y%m%d}}-{{+20d|%Y%m%d}}-02,Southwest Airlines,Round trip,Economy,Yes,391.36,Outbound,WN 1065,MSY,{{+17d}} 17:15,MCI,{{+17d}} 19:20,2h 05m
+{{+17d|%Y%m%d}}-{{+20d|%Y%m%d}}-02,Southwest Airlines,Round trip,Economy,Yes,391.36,Return,WN 2280,MCI,{{+20d}} 13:40,MSY,{{+20d}} 15:45,2h 05m
+{{+17d|%Y%m%d}}-{{+20d|%Y%m%d}}-03,Delta Air Lines,Round trip,Economy,No,318.90,Outbound,DL 1823,MSY,{{+17d}} 10:05,ATL,{{+17d}} 12:40,1h 35m
+{{+17d|%Y%m%d}}-{{+20d|%Y%m%d}}-03,Delta Air Lines,Round trip,Economy,No,318.90,Outbound,DL 1290,ATL,{{+17d}} 14:10,MCI,{{+17d}} 15:30,2h 20m
+{{+17d|%Y%m%d}}-{{+20d|%Y%m%d}}-03,Delta Air Lines,Round trip,Economy,No,318.90,Return,DL 1307,MCI,{{+20d}} 16:00,ATL,{{+20d}} 19:05,2h 05m
+{{+17d|%Y%m%d}}-{{+20d|%Y%m%d}}-03,Delta Air Lines,Round trip,Economy,No,318.90,Return,DL 2118,ATL,{{+20d}} 20:30,MSY,{{+20d}} 21:15,1h 45m

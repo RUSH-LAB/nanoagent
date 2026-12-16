@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you book Tomás Rivera from fleet engineering to Lima for the vessel survey? He leaves Miami on {{+15d>work|%A, %B %-d}} and asked for business since it's a long flight. Search results attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/006/search_results.csv"
+  }
+}

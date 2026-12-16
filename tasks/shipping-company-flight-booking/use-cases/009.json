@@ -1,0 +1,8 @@
+{
+  "prompt": "Need to get Colleen Murphy from Hartford to Savannah on {{+11d>work|%B %-d}} for the port authority meeting. This is everything the tool showed for that day, attached. Can we book something?",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/009/search_results.csv"
+  }
+}

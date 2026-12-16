@@ -1,0 +1,8 @@
+{
+  "prompt": "Greg Alvarez is flying San Francisco to Las Vegas on {{+16d>work|%B %-d}} after work and wants to land around 11 at night for the trade show the next morning. Fares attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/010/fare_search.csv"
+  }
+}

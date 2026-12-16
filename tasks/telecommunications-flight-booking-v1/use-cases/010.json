@@ -1,0 +1,8 @@
+{
+  "prompt": "Booking Priya Nair, Atlanta to San Diego on {{+14d>work|%A, %B %-d}}, for the AT&T wireless lab tests. The sponsor at AT&T approved the trip. She found Delta 1105 at 8:00, connecting in Salt Lake and landing 12:15. Here's the fare search.",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/010/fare_search.csv"
+  }
+}

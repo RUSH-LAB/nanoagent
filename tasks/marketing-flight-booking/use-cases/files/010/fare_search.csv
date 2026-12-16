@@ -1,0 +1,4 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+28d>work|%Y%m%d}}-01,United Airlines,Scheduled,Economy,3,Corporate,189.00,UA 1144,ORD,{{+28d>work}} 08:05,MCO,{{+28d>work}} 11:55,2h 50m
+{{+28d>work|%Y%m%d}}-02,Southwest Airlines,Scheduled,Economy,1,Published,164.00,WN 3301,ORD,{{+28d>work}} 07:40,MCO,{{+28d>work}} 11:35,2h 55m
+{{+28d>work|%Y%m%d}}-03,Sun Country Airlines,Charter,Economy,1,Published,139.00,SY 8810,ORD,{{+28d>work}} 08:30,MCO,{{+28d>work}} 12:20,2h 50m

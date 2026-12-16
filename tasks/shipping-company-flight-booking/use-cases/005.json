@@ -1,5 +1,5 @@
 {
-  "prompt": "We're flying in Hiroshi Tanabe for the dry-dock inspection in Japan. He's an independent marine surveyor, not on our staff. He'd go Seattle to Tokyo Narita any day between {{+4d|%B %-d}} and {{+10d|%B %-d}}, and he'd like business. Carry-on only. I've attached what the search found. What do we book?",
+  "prompt": "We're flying Hiroshi Tanabe out for the dry-dock inspection in Japan. He's an independent marine surveyor, not on our staff, but his contractor agreement with us puts his travel under our policy. He'd go Seattle to Tokyo Narita on {{+12d>work|%B %-d}}, and he'd like business. Carry-on only. I've attached what the search found. What do we book?",
   "verifier": "verifiers/verifier_005.py",
   "dates": "relative",
   "files": {

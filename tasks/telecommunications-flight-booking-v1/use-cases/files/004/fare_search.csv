@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+17d>work|%Y%m%d}}-01,United Airlines,Economy,"Non-refundable, changes for a fee",301.00,UA 1120,PHX,{{+17d>work}} 08:00,SFO,{{+17d>work}} 09:45,1h 45m
+{{+17d>work|%Y%m%d}}-01,United Airlines,Economy,"Non-refundable, changes for a fee",301.00,UA 1488,SFO,{{+17d>work}} 10:40,SEA,{{+17d>work}} 12:50,2h 10m
+{{+17d>work|%Y%m%d}}-02,Southwest Airlines,Economy,"Non-refundable, changes for a fee",168.00,WN 210,PHX,{{+17d>work}} 08:30,OAK,{{+17d>work}} 10:15,1h 45m
+{{+17d>work|%Y%m%d}}-02,Southwest Airlines,Economy,"Non-refundable, changes for a fee",168.00,WN 1877,OAK,{{+17d>work}} 13:20,SEA,{{+17d>work}} 15:30,2h 10m
+{{+17d>work|%Y%m%d}}-03,Alaska Airlines,Economy,"Non-refundable, changes for a fee",289.00,AS 615,PHX,{{+17d>work}} 09:40,SEA,{{+17d>work}} 12:35,2h 55m
+{{+17d>work|%Y%m%d}}-04,Frontier Airlines,Economy,"Non-refundable, no changes",129.00,F9 2214,PHX,{{+17d>work}} 15:00,SEA,{{+17d>work}} 17:55,2h 55m

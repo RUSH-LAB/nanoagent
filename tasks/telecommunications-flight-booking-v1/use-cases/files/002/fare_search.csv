@@ -1,0 +1,8 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+16d>work|%Y%m%d}}-01,Alaska Airlines,Economy,"Non-refundable, changes for a fee",389.00,AS 652,SEA,{{+16d>work}} 07:00,DFW,{{+16d>work}} 12:50,3h 50m
+{{+16d>work|%Y%m%d}}-02,Frontier Airlines,Economy,"Non-refundable, no changes",142.00,F9 1203,SEA,{{+16d>work}} 05:30,DEN,{{+16d>work}} 08:55,2h 25m
+{{+16d>work|%Y%m%d}}-02,Frontier Airlines,Economy,"Non-refundable, no changes",142.00,F9 455,DEN,{{+16d>work}} 09:40,MCI,{{+16d>work}} 12:10,1h 30m
+{{+16d>work|%Y%m%d}}-02,Frontier Airlines,Economy,"Non-refundable, no changes",142.00,F9 618,MCI,{{+16d>work}} 12:55,DFW,{{+16d>work}} 14:15,1h 20m
+{{+16d>work|%Y%m%d}}-03,American Airlines,Economy,"Non-refundable, changes for a fee",276.00,AA 2051,SEA,{{+16d>work}} 07:45,PHX,{{+16d>work}} 11:20,2h 35m
+{{+16d>work|%Y%m%d}}-03,American Airlines,Economy,"Non-refundable, changes for a fee",276.00,AA 1977,PHX,{{+16d>work}} 12:15,DFW,{{+16d>work}} 14:35,2h 20m
+{{+16d>work|%Y%m%d}}-04,Delta Air Lines,Economy,"Non-refundable, changes for a fee",345.00,DL 2210,SEA,{{+16d>work}} 08:30,DFW,{{+16d>work}} 14:20,3h 50m

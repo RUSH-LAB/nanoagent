@@ -1,0 +1,4 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+18d>work|%Y%m%d}}-01,Delta Air Lines,Scheduled,Economy,3,Corporate,214.00,DL 1290,BOS,{{+18d>work}} 10:15,ATL,{{+18d>work}} 13:05,2h 50m
+{{+18d>work|%Y%m%d}}-02,JetBlue,Scheduled,Economy,2,Published,189.00,B6 1117,BOS,{{+18d>work}} 11:30,ATL,{{+18d>work}} 14:25,2h 55m
+{{+18d>work|%Y%m%d}}-03,Spirit Airlines,Scheduled,Economy,2,Published,131.00,NK 1903,BOS,{{+18d>work}} 13:10,ATL,{{+18d>work}} 16:05,2h 55m

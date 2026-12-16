@@ -1,0 +1,8 @@
+{
+  "prompt": "kenji watanabe (pittsburgh assignment, {{-70d|%b %-d}} to {{+110d|%b %-d}}) wants to go home to san diego, out {{+9d|%a %b %-d}} and back {{+12d|%a %b %-d}}. his wife is at their house there, about 2,400 miles. last trip home left {{-25d|%b %-d}}. i emailed his manager about it yesterday but haven't heard back yet. fares attached, what can we do?",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/009/fare_search.csv"
+  }
+}

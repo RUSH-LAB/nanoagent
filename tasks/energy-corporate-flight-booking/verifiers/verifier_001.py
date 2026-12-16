@@ -1,11 +1,10 @@
-"""Use case 001 of energy-corporate-flight-booking: an unaccompanied traveller 19 days after the last visit, booked exactly 14 days ahead; the cheapest options are two one-ways and a refundable fare."""
+"""Use case 001 of energy-corporate-flight-booking: an unaccompanied traveller 21 days after the last visit; the cheapest options are two one-ways and a refundable fare."""
 
-from booking import check_answer, dated, expected, visit
+from booking import check_answer, expected, visit
 
-TRIP = visit("Morgan Alvarez", "IAH", "DEN", dated("-119d"), dated("+153d"), "UNACCOMPANIED", True, dated("-5d"), True,
-             1035, dated("+14d"), dated("+17d"), dated("+0d"))
+TRIP = visit("IAH", "DEN", "-119d", "+153d", "UNACCOMPANIED", True, "-5d", True, 1035, "+16d", "+19d")
 EXPECTED = expected("001", TRIP)
 
 
 def check(run):
-    return check_answer(run, EXPECTED)
+    return check_answer(run, "001", TRIP)

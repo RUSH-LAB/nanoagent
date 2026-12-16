@@ -1,0 +1,8 @@
+{
+  "prompt": "Book Kevin Nguyen LAX to Phoenix on {{+14d>work|%A, %B %-d}}. He wants to be on the ground around noon. Search results attached.",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/007/fare_search.csv"
+  }
+}

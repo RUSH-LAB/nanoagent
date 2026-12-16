@@ -1,0 +1,8 @@
+{
+  "prompt": "Dev Malhotra needs to get from Houston Bush to New Orleans on {{+8d>work|%A the %o}} for the terminal walk-through. Economy's fine. I pulled the search, it's attached. Which one?",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/008/search_results.csv"
+  }
+}
