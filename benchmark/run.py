@@ -162,6 +162,8 @@ class Model(Enum):
     GEMINI_3_5_FLASH_LITE = "google/gemini-3.5-flash-lite"
     QWEN3_CODER_NEXT = "qwen/qwen3-coder-next"
     QWEN3_7_FLASH = "qwen/qwen3.7-flash"
+    GPT_OSS_120B = "openai/gpt-oss-120b"
+    GPT_5_NANO = "openai/gpt-5-nano"
 
 
 @dataclass
