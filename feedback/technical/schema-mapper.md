@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #60 (XcutingUnicorn235, rl218): rl218 tasks: fix schema-mapper and meeting-scheduler, add listening-recap, timesheet-invoice, run-splits
+- Merged: yes
+- What changed: verifiers/generator.py removed; the verifiers no longer recompute EXPECTED from the seeded generator but read the case's own CSV in use-cases/files/<case>/ and decide each column with a new solver, verifiers/columns.py (header first: a clear header names the field or a non-field; a vague or opaque header leaves a group of fields and the values decide; a column the reading leaves undecided, or two columns on one field, makes expected() refuse the case). verifiers/vocab.py rewritten as the header vocabulary columns.py reads; mapping.py and verifier_001-005 rewritten to call it. Cases 006-010 added: 006 a German shop export (semicolon CSV, kunden_export.csv), 007 a Salesforce contacts report, 008 an order system with only numbered fld_xx headers, 009 a Spanish gym member list, 010 a French partner export. SKILL.md, env/ and cases 001-005's prompts and files unchanged; EXPECTED of 001-005 is the same as before the PR.
+- Review points it touches: Verifier, Reasonable: the review's reason says the expected lines come from the seeded generator in verifiers/generator.py; that file is gone and EXPECTED is now computed from each case's CSV by columns.py. Verifier, Corner cases: the new solver refuses a case it cannot decide or one with two columns on one field. Task prompt: five more prompts (006-010), from a German shop owner, a marketing team, an old order system, a Spanish gym manager and a forwarded French partner note.
+- Your update:
