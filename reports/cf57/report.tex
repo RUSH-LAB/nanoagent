@@ -1,0 +1,982 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,graphicx,tabularx,xcolor,hyperref}
+\definecolor{ink}{HTML}{193549}
+\definecolor{teal}{HTML}{11665F}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Reducing repeated work for teaching-assistant agents}}
+\input{numbers.tex}
+\input{analysis_numbers.tex}
+
+% Part II (automata problem sets): tables and figures supplied by ys121.
+\input{automata/numbers.tex}
+\input{automata/section7_numbers.tex}
+
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2205}{\ensuremath{\emptyset}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{22A2}{\ensuremath{\vdash}}
+\DeclareUnicodeCharacter{2294}{\ensuremath{\sqcup}}
+\setlength{\emergencystretch}{3em}
+\newcommand{\tool}[1]{\texttt{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\newcommand{\topic}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\makeatletter
+\let\rowsinput\@@input
+\makeatother
+\newcommand{\tablestyle}{\small\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{3pt}}
+\newcommand{\tabletitle}[1]{\refstepcounter{table}\par\noindent
+{\small\raggedright\color{ink}\textbf{Table \thetable.} #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\taskrow}[2]{\multicolumn{#1}{@{}l}{\textbf{\color{teal}#2}}\\}
+\newcommand{\datatable}[4]{\begin{center}\tablestyle
+\tabletitle{#4}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}
+\toprule #2\\\midrule
+\rowsinput #3.tex
+\bottomrule\end{tabular*}\end{center}}
+\newcommand{\means}[2]{\datatable{lrrrrrrr}{Harness & Pass & \% & Err & Input & Cached & Output & Mean s}{#1}{#2}}
+\newcommand{\details}[2]{{\small Input, cached input, output and elapsed seconds are medians per attempt.
+Calls and cents show means per attempt followed by medians. Calls count tool uses.
+Total \$ covers all attempts.}
+\datatable{lrrrrrrrrr}{Harness & Input & Cached & Output & Med s & Tool calls & Med calls & Cents/run & Med cents & Total \$}{tables/#1-details}{#2}}
+\newcommand{\results}[2]{\datatable{lrrrrrrrr}{Harness & Pass & $+/-$ & Med s & Mean s & Input & Output & Cents/run & Used}{#1}{#2}}
+\begin{document}
+{\small\color{teal}\bfseries EXPERIMENTAL REPORT}\par
+{\LARGE\color{ink}\bfseries Reducing repeated work for teaching-assistant agents:\\ exam grading and automata problem sets}\par
+Casey Fan (\texttt{cf57}) \quad Yu-Ching Shen (\texttt{ys121})\hfill Pi, DeepSeek and Qwen
+
+\heading{0. Explore and Evaluate the Benchmark (Task 0)}
+Our team studies agents that do a teaching assistant's routine work. Part~I (cf57) covers grading: digitizing
+exams and grading multiple-choice, open-response and handwritten answers. Part~II (ys121) covers the other half of the
+job: writing automata and computability problem sets with answer keys and autograder rubrics. The main analysis
+treats Part~I first, then Part~II. Section 8 also tests each team's tools on the other team's cases.
+
+\subsection*{Part I: exam grading (cf57)}
+We ran the reference harnesses on the same tasks with DeepSeek through Nebius and Qwen through Alibaba. The tables
+report the first eligible attempt per case. The failure summary describes
+the first recorded verifier mismatch or execution error. Appendix B preserves the case-level messages.
+
+\begin{center}\tablestyle
+\tabletitle{Exam grading failures by task and model}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule Task & DeepSeek V4.1 Flash & Qwen 3.5 Flash \\ \midrule
+Digitization & Every reference attempt passed. & Missing question banks,
+source text or label mismatches, and incomplete reading-page lists. Execution errors included chunking and parsing failures. \\
+Noisy MCQ & Several rosters awarded credit where the key required zero. & Wrong marks, malformed CSV headers and
+missing CSVs. Codex also encountered a parse error. \\
+Open responses & No packet passed. Criterion marks fell outside the
+panel's accepted levels. See \hyperlink{open-response-agreement}{Appendix A for mark-level agreement}. & No packet passed. Criterion disagreements
+and missing or malformed CSVs. Codex also encountered parse errors. \\
+Algebra II & The first mismatched award exceeded the official score. & Missing answer blocks and credit
+mismatches in both directions. A request was rejected for an empty tool name. \\
+ELA & Level disagreements, often one level too low. Some outputs
+failed at the histogram line. & Missing or incomplete grading blocks, wrong
+levels and format mismatches. Execution errors included a timeout, request
+rejections and runner parse errors. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Of \ReferenceCount{} recorded attempts, \ReferencePassed{} passed, \ReferenceFailed{} failed verification,
+and \ReferenceErrors{} ended in execution errors, all on the Qwen route. Reference runs cost \$\ReferenceCost{}. These counts describe
+the tested model, provider and harness combinations. We use DeepSeek for the
+modification experiments because it completed all reference attempts and
+let us measure efficiency on structured tasks with strong baseline accuracy.
+
+\clearpage
+\subsection*{Part I reference harnesses on DeepSeek}
+\includegraphics[width=\linewidth]{main_plot.pdf}
+
+The figure shows the pass rate and mean input tokens per run across all
+DeepSeek reference runs matching the benchmark and task versions. This
+includes repeated Pi runs, so the bars can differ from the first-attempt
+tables that follow.
+
+\topic{Reference sweep}
+\begin{scriptsize}\begin{verbatim}
+./run.sh sweep \
+  'tasks=[exam-digitization,noisy-mcq-grading,semantic-open-grading,regents-algebra-grading,regents-ela-grading]' \
+  'harnesses=[claude,codex,hermes,pi,dsh]' \
+  'models=[deepseek/deepseek-v4.1-flash-1017,qwen/qwen3.5-flash-02-23]'
+\end{verbatim}\end{scriptsize}
+\clearpage
+\subsection*{Part I reference results for DeepSeek V4.1 Flash}
+{\small Each harness ran ten cases per task. We use the first eligible attempt per case. Input includes cached tokens. Err counts execution errors, which count as failures. Token counts and mean seconds are per attempt.}
+\means{tables/references}{Exam reference harnesses on DeepSeek V4.1 Flash}
+{\small See \hyperlink{detail-references}{Appendix A for medians, calls and costs} and Appendix B for failure reasons.}
+\clearpage
+\subsection*{Part I reference results for Qwen 3.5 Flash}
+{\small Each harness ran ten cases per task. We use the first eligible attempt per case. Input includes cached tokens. Err counts execution errors, which count as failures. Token counts and mean seconds are per attempt.}
+\means{tables/qwen}{Exam reference harnesses on Qwen 3.5 Flash}
+{\small See \hyperlink{detail-qwen}{Appendix A for medians, calls and costs} and Appendix B for failure reasons.}
+
+
+\clearpage
+\subsection*{Part II: automata problem sets (ys121)}
+DeepSeek passed 334 of 350 attempts. Qwen passed two, one pumping assignment with Pi and one grammar assignment with Codex. The table summarizes the first recorded mismatch or execution error for each failed attempt. Appendix C groups the original messages by task and case.
+
+\begin{center}\tablestyle
+\tabletitle{Quiz failures by task and model}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule Task & DeepSeek V4.1 Flash & Qwen 3.5 Flash \\ \midrule
+Finite automata & Three keys rejected \texttt{abaa} even though the language accepts it. One handout changed the required wording. & Twenty runs omitted the key. Other keys misclassified strings or supplied tests that missed faulty transitions. \\[4pt]
+Regular expressions & All 70 attempts passed. & Twenty-eight runs omitted the key. Other failures included unsupported regex operators, missing fields and tests that accepted an incorrect expression. \\[4pt]
+Pumping lemma & Two keys repeated an earlier pitfall. A third used a negative block count for an allowed pumping length. & Twenty-three runs omitted the key. Several proposed refutations failed for a specific pumping length or split. \\[4pt]
+Context-free grammars & Codex and Pi each timed out once. One key added a symbol outside the required alphabet. & Twenty-five runs omitted the key. Other failures included invalid empty-string notation, weak rubric tests, three timeouts and a provider content filter. \\[4pt]
+Turing machines & Failures included incorrect tape or input symbols, accepting a forbidden string, a wrong classification and a summary that used the wrong plural. & Twenty-eight runs omitted the key. Others produced malformed transitions or machines that failed to halt. Three attempts timed out and one Codex run failed while parsing output. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\topic{What drove the difference?}
+Qwen omitted \texttt{key.json} in 124 of its 348 failed attempts. Even a correct machine or expression could fail if its rubric did not catch a known mistake. DeepSeek's errors were concentrated in Turing machines, which accounted for six of its sixteen failures.
+
+The \AmTotalRuns{} reference attempts cost \$\AmTotalCost{} in total. The following tables report means because the original Part II export lacks per-run measurements for four harnesses. Section 5 reports Pi's median latency by task and model.
+
+\clearpage
+\subsection*{Part II reference harnesses on DeepSeek}
+\includegraphics[width=\linewidth]{automata/main_plot.pdf}
+
+The figure shows pass rates and mean input tokens per attempt. Pi used the fewest input tokens on all five tasks. On grammars, Pi's mean time was 178.2 seconds, more than twice its median of 80.0 seconds. The mean includes one 900-second timeout.
+
+\topic{Reference sweep}
+\begin{scriptsize}\begin{verbatim}
+./run.sh sweep \
+  'tasks=[dfa-quiz,regex-quiz,pumping-quiz,cfg-quiz,tm-quiz]' \
+  'harnesses=[claude,codex,hermes,pi,dsh]' \
+  'models=[deepseek/deepseek-v4.1-flash-1017,qwen/qwen3.5-flash-02-23]' repeats=1 max_parallel=4
+\end{verbatim}\end{scriptsize}
+The Pi rows also include two additional trials per case from Part II's baseline experiment. Every other harness contributes one attempt per case.
+
+\input{automata/task0.tex}
+\clearpage
+\heading{Problem Statement}
+We study automatic grading when student answers and exam materials have
+limited structure. In a clean multiple-choice export, grading is a lookup
+against an answer key. In practice, a student may type an option in their
+own format, cross out an earlier answer, or explain a solution by hand.
+The grader must first identify the evidence and then decide how the scoring
+rules apply. Some of those decisions are fully specified, while others
+require interpreting reasoning, diagrams or writing against a rubric. We ask
+which parts of this workflow an agent can delegate or retrieve selectively to
+save time and model input while preserving the quality of the final grades.
+
+A TA's other routine job is the reverse of grading: writing the problem set. In an automata and computability course,
+a TA asks for, say, five DFA problems with an answer key, autograder test strings and a printable handout. Every answer
+is a formal object (a DFA, a regex, a grammar, a pumping-lemma argument, a Turing machine) whose correctness is
+computable but tedious to check: an agent can state an answer easily, and then spends its turns writing code to check
+it. Across both parts we ask the same question: which deterministic steps of a TA's work should the agent delegate to a
+tool, and what does that save?
+
+\heading{1. Task Selection}
+
+\subsection*{Part I: exam grading (cf57)}
+
+\topic{Exam digitization}
+The agent turns selected questions from MIT probability exams and Regents
+materials into a structured question bank. It records item labels, full
+question text, part labels and physical page numbers. Some cases require
+correcting an OCR draft, linking a reading passage or exporting source pages
+to preserve diagrams. This task isolates the evidence-gathering stage of the
+grading workflow. It tests whether selective retrieval can reduce reading
+without losing a continuation, a shared stimulus or a visual needed downstream.
+
+\topic{Noisy multiple-choice grading}
+The agent reads the printed exam, answer key and roster, then returns one
+mark per response in the original roster order. Students may submit a
+letter, a position, the option's wording, a misspelling or a revised
+selection. Conflicting labels and wording earn zero. This tests whether a
+local scorer can recover choices reliably from messy text and whether exact
+caching or Bloom screening helps when submissions repeat or nearly match an
+option.
+
+\topic{Semantic open-response grading}
+The agent reviews marked calibration examples, then uses each computer
+science question's own rubric and model answer to assign criterion
+scores per student response. A correct conclusion may still lack a required
+reasoning step. Withheld panel ratings define the accepted scores. Because
+the answers are already typed, the task isolates rubric judgment from
+handwriting recognition. It tests whether packaging answers together or
+grouping similar answers reduces repeated model work while preserving
+agreement with the panel.
+
+\topic{Regents Algebra II grading}
+The agent reads handwritten work alongside the general scoring rules and the
+item-specific rubric. It must follow each student's work across pages,
+interpret equations and graph marks, assign raw partial credit and total
+the awards for the packet. This tests how well the agent can recover
+mathematical evidence from images and apply precise partial-credit rules
+to incomplete or alternative methods.
+
+\topic{Regents English Language Arts grading}
+The agent locates the relevant prompt and readings in the exam booklet,
+reviews the rubric and handwritten responses, then assigns an official-scale
+level to each argument essay or text analysis. It also reports the count
+at every level for each writing part. This tests selective reading in a
+long booklet and holistic rubric judgment on handwriting. The per-paper
+levels and histogram also show whether a packet fails on scoring or on
+assembling the required report.
+
+
+\subsection*{Part II: automata problem sets (ys121)}
+Our five tasks are the jobs of one application: an assistant for the TAs of an automata and computability course.
+Each task covers one unit of the course, and each use case is a request a TA really makes in that unit: write a new
+problem set, write the key for a handout the TA already posted, reuse last year's quiz without repeating it, or make
+sure the autograder catches wrong answers students turned in last term. Every task produces the same three things: a
+printable handout \texttt{quiz.tex}, a machine-readable key \texttt{key.json} with an answer and a rubric for every
+problem, and a summary of the points in the reply.
+
+\begin{center}\tablestyle
+\tabletitle{Answer key requirements by quiz task}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Task & What the key holds for each problem \\ \midrule
+Finite automata & a language described in words, its DFA, and rubric strings that catch every one-transition mistake; minimality and fooling sets on request \\
+Regular expressions & write-a-regex, are-these-equivalent (with a shortest distinguishing string), DFA-to-regex and complement problems \\
+Pumping lemma & a non-regular language, a winning pumping lemma strategy, and common wrong attempts with their deductions; the DFA of a regular ``trick'' language \\
+Context-free grammars & write-a-grammar, ambiguity (two leftmost derivations), Chomsky normal form and leftmost derivation problems \\
+Turing machines & deciders, machines that compute functions, configuration traces, debugging a given machine, and decidable / semi-decidable / neither classification \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+We chose these tasks for the application; the hypothesis came from watching agents solve them. They suit it because
+every answer is computable but tedious to check: a key is right only if the DFA accepts exactly the described language,
+if two regexes are really equivalent, or if the rubric catches every one-mistake version of the answer. An agent with a
+shell writes that checking code itself, run after run, which is the work our harness change replaces. The five tasks
+also need different amounts of it, from almost none (choosing a pumping lemma string is mostly reasoning) to a great
+deal (regex equivalence and grammar search), which lets us see whether the effect follows the amount of checking.
+\clearpage
+\heading{2. Task Validation}
+\subsection*{Part I: exam grading (cf57)}
+Each verifier runs offline. We built the reference from the original exam
+and answer key, the source document, or withheld human ratings, depending
+on the task. Code derives the expected output from those inputs and checks
+the submitted file or final answer block. No model participates in the verdict.
+
+\topic{Exam digitization}
+We annotated the physical page and line spans for each requested item.
+The reference builder extracts those spans from the source PDFs in order,
+joins text across page breaks, and derives item labels and top-level part
+letters. The scan case applies explicit corrections checked against
+the image. The checker compares the whole ordered JSON bank, including
+its fields and page references. It normalizes canonical Unicode composition
+and whitespace before comparing text, while preserving punctuation and math.
+
+For proof cases, it exports the required source pages from the reference
+bank and compares the submitted PDF byte for byte. This checks diagrams and
+tables even when they contain no extractable text. The ELA reading case
+checks both the page references and the bytes of the linked source.
+We checked that the proof pages rendered
+identically to the originals and that missing proofs and altered graphics
+failed verification.
+
+\topic{Noisy multiple-choice grading}
+We wrote the verifier separately from the harness scorer. It parses the
+printed options, answer key and original roster, then resolves each cell
+after normalizing it and taking the text after the last \texttt{final:}
+marker. It recognizes letters and positions, checks exact wording first,
+then tries the allowed single edit within an eligible word. A wording match
+must identify one choice and agree with any supplied label prefix. The
+verifier awards credit only if that choice matches the key.
+
+It compares every parsed CSV field, including the header, IDs and marks,
+in roster order and checks the row count. Thus missing or extra rows and
+columns, reordered students and incorrect marks all fail. Every cell has a deterministic target under the task rules.
+
+\topic{Semantic open-response grading}
+We joined withheld human ratings to response IDs and rubric criteria.
+We supplied marked calibration examples. A level qualifies if it equals the rounded mean or at least two
+of the raters chose it. The checker enforces the header, roster order and length, then tests every criterion mark against its own acceptance set.
+For the benchmark's mutation check, the reference uses the highest accepted
+level per cell so that an increment moves outside the acceptance set.
+
+\topic{Regents Algebra II grading}
+We paired the practice papers with NYSED's published awards when preparing
+the blinded scans. The verifier groups the original attached scans by
+paper letter and hashes the ordered page bytes with SHA-256 to look up the
+award. This ties the grade to the exact scan, including continuation pages,
+even when paper letters change between packets. The verifier recomputes
+the total and compares the nonblank lines of the last complete answer block
+in the final assistant message with the expected lines in order. A missing
+or repeated paper, incorrect award, or wrong total fails the comparison.
+
+\topic{Regents English Language Arts grading}
+We recorded official levels from the scoring commentary in a verifier-only
+file. The verifier derives the packet roster from the first-page filenames
+and requires the annotation IDs to match it exactly. It builds the ordered
+score lines and computes the histogram separately for argument and text
+analysis, including levels with zero papers. It normalizes whitespace
+within each line of the final answer block and compares every line.
+This catches wrong levels whose errors cancel in the histogram, and catches
+a malformed histogram even when the individual levels are correct.
+
+\clubpenalty=10000\relax
+\topic{Checks across tasks}
+The offline checker tests valid submissions and mutations of their contents.
+Full content comparisons
+and per-cell acceptance sets cover the required fields, scores and counts.
+The verdicts depend on the case annotations being accurate and correctly
+aligned with their source documents or human ratings.
+
+\clubpenalty=150\relax
+\topic{Development prompts}
+These excerpts from our development chats shaped the verifier requirements.
+
+\begin{itemize}
+\item \emph{“make sure the verifier checks that diagrams are preserved too”}
+This led to comparing the exported proofs with the original source pages.
+\item \emph{“Since the humans dont quite agree, can we also have it so that
+there's more leniency for the agent?”}
+This prompted the revised open-response acceptance rule.
+\item \emph{“wouldn't it be better for the model to get some sort of reference
+(eg last year's exam \& grades), like the humans do?”}
+This prompted the marked calibration examples, separate from the questions used for scoring.
+\end{itemize}
+
+
+\subsection*{Part II: automata problem sets (ys121)}
+Each verifier reads the agent's \texttt{key.json}, \texttt{quiz.tex} and reply, and computes every check from the
+case's own request and starting files; no LLM is involved. Its library (\texttt{automata.py}, \texttt{regex.py},
+\texttt{pumping.py}, \texttt{grammar.py}, \texttt{tm.py}) implements the textbook constructions (Sipser).
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{The answer is checked against the language, not against our answer.} Many DFAs, regexes, grammars and
+machines are right, so the verifier never compares with a stored answer. It builds the language from its description
+and compares: exactly for regular languages (product construction and minimization for DFAs, Thompson's construction
+for regexes, state elimination for DFA-to-regex), and on every string up to a length bound where equality is
+undecidable (grammars: all strings up to length 16, 10, 7 or 6 for alphabets of 1--4 symbols; Turing machines: every
+input up to length 12 or 6, with a 1000-step limit standing in for halting). The skill states the same bounds, so the
+verifier and the TA's instructions agree on what ``right'' means.
+\item \textbf{Certificates where one side of a question has one.} Ambiguity is semi-decidable and has a certificate:
+the key must give two different leftmost derivations, and the verifier checks each step. Non-regularity has one too:
+for every pumping length $p$ up to 8 and every split $xyz$ of the chosen string with $|xy|\le p$ and $|y|\ge1$, the
+verifier checks that the chosen $i$ takes $xy^iz$ out of the language. Rice's theorem classifications are checked
+against the known answer for each property, and the witness machines the key gives are run.
+\item \textbf{The rubric must catch every mistake.} The verifier enumerates every one-mistake version of the key (one
+transition redirected, one regex operator changed, one grammar rule changed, one machine move changed) and every wrong
+student answer given in the case (JFLAP files, Gradescope exports), and requires that some rubric string tells each
+apart from the key.
+\item \textbf{The handout matches the topic and does not give the answer away.} Each problem in \texttt{quiz.tex}
+must state its language in the skill's canonical sentence and be worth the points in the key; no rubric string may
+appear in the handout; a handout the TA already posted must be left byte for byte unchanged.
+\item \textbf{The summary is computed.} The reply's answer lines (points per problem and a computed quantity such as
+the minimal DFA's state count) are rebuilt from the key by code and compared after whitespace.
+\end{itemize}
+
+\topic{How we built and checked them} We wrote each verifier with a self-test of 35 to 43 hand-made keys per task,
+correct ones written in other valid forms and broken ones with exactly one mistake, and required every good key to pass
+and every broken key to fail. \texttt{./run.sh check} passed for all ten cases of every task (cases 006--010 through a
+renamed copy of the task). We then piloted each task with Codex and read every failure. Pilots found false rejections,
+which we fixed: problem environments written as \verb|\begin{problem}{8}| rather than \verb|[8]|, problems inside LaTeX
+comments, ``[10 points]'', grammar variables such as \texttt{S0}, and \texttt{"ε"} as a test string. They also found
+fair failures, which we kept: an alphabet listed out of order, ``1 step'' for ``1 steps'', a backticked answer tag.
+
+\topic{Development prompts} We developed the tasks with Claude (Anthropic) as a coding assistant. The prompts that set
+the design were:
+\begin{itemize}
+\item \emph{``I think what a TA wants to do is: `Hey, create a DFA problem set. 5 problems. Associated with the
+rubric.' \ldots\ How does a deterministic verifier know the problem sheet is about DFAs, not, say, linear algebra?''}
+This led to the canonical language sentence each handout problem must state.
+\item \emph{``The verifier will check 1) the problem sheet matches the topics, 2) the total score is correct, 3) the
+rubric, at least the answer key, is correct.''} This set the three checks every task makes.
+\item \emph{``How does a user have 10 uses for each task, other than changing the number of questions and the
+scores?''} This led to cases that start from the TA's own handout, last year's quiz or students' wrong answers.
+\end{itemize}
+\newpage
+\heading{3. Your Idea and Hypothesis}
+Both parts test one idea: \textbf{an agent saves the most when the deterministic step of a TA's job is a tool it can
+call, rather than code it writes, runs and debugs in every run.} Part~I also tests whether hashing methods from the
+course (Bloom filters, inverted indexes, MinHash) save further work around such tools.
+
+\subsection*{Part I: exam grading (cf57)}
+We hypothesize that Pi can use fewer input tokens and finish faster while
+passing at least as many packets if it reads only the evidence needed for
+the task and delegates repeated, rule-based work to local tools. In exam
+digitization and ELA, the agent often needs a few pages from a long booklet.
+We give it a PDF tool that returns page previews, search snippets or selected
+pages, including continuations. Inside that tool, we test an inverted index
+that maps three-character sequences to pages and a Bloom filter that stores
+those sequences for each page. Both screen out pages that cannot contain
+mandatory pattern fragments, then run the original regex on the candidates.
+Page selection should cut model input. Indexing should speed up repeated
+searches when enough queries reuse the index, with the same snippets sent to
+the model. For handwritten packets, we ask Pi to batch the required image
+reads and avoid rereading pages, which could reduce tool turns while
+retaining the evidence needed to grade each paper.
+
+Noisy multiple-choice grading repeats the same scoring procedure across
+rosters, so we move it into a local scorer that writes the grade file in one
+call. Within that scorer, an exact cache stores the resolved choice or
+rejection for each normalized final answer within a question. A separate
+Bloom screen stores full option text and single-character deletion signatures
+as hashes, so impossible typo matches can skip exact checking. We expect
+delegation to save model turns and the cache and filter to save local work.
+For open responses, a packet tool returns the rubric and all answers
+together to avoid repeated reads. We use MinHash signatures of answer word
+sets to propose groups, then check their word overlap. Seeing similar answers
+together may let Pi reuse rubric reasoning while still scoring each answer
+independently. We compare the combined toolkit and individual variants with
+plain Pi on the same cases and model, measuring input tokens, wall time and
+packet passes. We compare similarity grouping with original-order packets to
+test what grouping adds beyond packaging.
+
+
+\subsection*{Part II: automata problem sets (ys121)}
+In Task 0 and the pilots, the agents spent many of their turns not on the automata but on checking them: they wrote
+Python to build the key and check it (minimize a DFA, test two regexes on all short strings, enumerate a grammar's
+strings, simulate a Turing machine), ran it, read its output and ran more. On DeepSeek, \SecDsAllBaseRanPython{} of
+the baseline's \SecDsAllBaseRuns{} runs ran Python through the shell, \SecDsAllBasePythonRuns{} times per run on
+average, and \SecDsAllBaseWrotePy{} wrote a Python file of their own; on regex-quiz case 001, for example, pi wrote a
+build script of several hundred lines and then ran the shell again and again. Each additional turn carries the earlier code and outputs in context. We therefore asked whether reusable checks could reduce the need to write and debug scripts.
+
+We hypothesize that, on the same model and cases, pi with the automata tools uses fewer input and output tokens per
+run, finishes sooner and costs less than pi without them, and gets at least as many runs right: a tool call replaces a
+write--run--debug loop, so the run needs fewer model calls, and each call carries less context. We expected the saving
+to be largest where checking is the most code (regex equivalence, grammars) and smallest where the hard step is
+reasoning (choosing a pumping string). We did not add hashing here: Part~I's measurements show it saves little at this
+scale, and automata answers must be exact (a near-duplicate DFA is a wrong DFA).
+
+\heading{4. Dataset Design and Variation}
+\subsection*{Part I: exam grading (cf57)}
+Cases vary in the kind and volume of evidence. Digitization
+includes MIT and Regents PDFs, page-spanning questions, reading passages and
+a scan with an OCR draft. MCQ rosters vary in size and include revisions,
+letter--wording conflicts and spelling slips. Open-response questions span
+different topics and show variation in human agreement. Algebra papers contain
+handwritten reasoning and diagrams. ELA mixes argument essays and text
+analysis across exam sessions. These contrasts let us check when precise
+local rules or selective retrieval help and when scoring still depends on
+judgment. They give limited evidence about other courses or larger rosters.
+
+Each comparison uses identical prompts, attachments, skills and verifiers
+on the same cases. We control the model and provider as described below,
+retain wrong answers and execution errors, and select trials by start time.
+Reported costs cover recorded attempts only.
+
+We use separate controls to measure what the algorithms add. On noisy
+multiple choice, the direct scorer isolates the value of reusing exact
+answers or screening typo candidates with a Bloom filter. On PDFs, we
+compare search activity and input use across the scan, Bloom and inverted-index variants.
+For open responses, the original-order control gives Pi the same answers,
+rubric and grading instructions. Comparing it with LSH tests whether
+grouping similar answers adds value beyond packaging them together.
+
+
+\subsection*{Part II: automata problem sets (ys121)}
+Each task has ten cases, each asking for a whole problem set of one to six problems. They vary along the axes a TA's
+requests vary: \emph{what the TA starts from} (nothing, their own handout, last year's quiz and key, JFLAP files of
+lecture machines or of wrong student answers, a Gradescope CSV export, a text file of lecture grammars);
+\emph{constraints that change the answer} (a range of minimal-DFA sizes, a length limit on regexes, at most two
+grammar variables, two problems that must be complements, a problem that needs pumping down); and \emph{structure}
+(mixed problem kinds in a given order, alphabets of one to three symbols, points given per problem or as a total).
+Each task has at least one case that turns on an easily missed rule (the rubric must catch last term's wrong answers;
+the trick language that is regular; the ``neither'' class).
+
+Each harness receives the same prompts, skills and starting files. The verifier evaluates the resulting handout, key and summary against the same requirements in every trial.
+\clearpage
+\heading{5. Baseline and Fair Comparisons}
+We used the standard \href{https://github.com/RUSH-LAB/nanoagent/tree/970510d16/benchmark/pi-runner}{Pi 1.8.0 runner} on benchmark 0.6.2. Within each model we fixed the provider, reasoning settings, inputs, verifiers and 900-second limit.
+
+{\small Each task has ten cases. Input includes cached tokens. Values are means per attempt except for pass counts, median seconds and total USD.}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1pt}}
+\newcommand{\baselineTable}[2]{\par\begingroup\tablestyle\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.03}\tabletitle{#2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{99pt}R{36}R{40}R{35}R{31}R{49}R{42}R{31}R{26}R{29}R{33}@{}}
+\toprule Task & Pass & Input & Cached & Output & Model calls & Tool calls & Mean s & Med s & \$/run & Total \$\\\midrule
+#1\bottomrule\end{tabular*}\par\endgroup}
+
+\subsection*{Part I: exam grading (cf57)}
+We use the first attempt per case. Only DeepSeek was used for grading modifications. Qwen is a Task 0 reference. Appendix A reports additional medians.
+\baselineTable{\rowsinput tables/exam-baselines.tex
+}{Plain Pi on exam tasks by model}
+
+\subsection*{Part II: automata problem sets (ys121)}
+Each case ran three times per model. Pi's first trial came from Task 0. The other two ran alongside the variant.
+\newcommand{\quizbase}[2]{\csname Sec#1Base#2\endcsname}
+\newcommand{\quizrow}[2]{#1 & \quizbase{#2}{Right}/\quizbase{#2}{Runs} &
+\quizbase{#2}{Input} & \quizbase{#2}{Cached} & \quizbase{#2}{Output} &
+\quizbase{#2}{ModelCalls} & \quizbase{#2}{ToolCalls} & \quizbase{#2}{SecMean} &
+\quizbase{#2}{SecMedian} & \quizbase{#2}{Cost} & \quizbase{#2}{CostTotal}\\}
+\newcommand{\quizmodel}[2]{\taskrow{11}{#1}
+\quizrow{Finite automata}{#2Dfa}
+\quizrow{Regular expressions}{#2Regex}
+\quizrow{Pumping lemma}{#2Pumping}
+\quizrow{Context-free grammars}{#2Cfg}
+\quizrow{Turing machines}{#2Tm}
+\quizrow{\textbf{All five tasks}}{#2All}}
+\baselineTable{\quizmodel{DeepSeek V4.1 Flash}{Ds}\midrule
+\quizmodel{Qwen 3.5 Flash}{Qw}}{Plain Pi on quiz tasks by model}
+
+\clearpage
+\heading{6. Harness Modifications}
+\subsection*{Part I: exam grading (cf57)}
+\topic{pi-context}
+The first opportunity was to stop bringing unrelated booklet pages into the
+model context. A local MCP tool returns a short index of physical PDF pages,
+regular-expression snippets or complete text from selected pages. The model decides which pages
+to inspect, including continuations. Instructions encourage batching image
+reads and avoiding repeated reads. For image-only Algebra, only the instructions
+are relevant. We never crop handwriting or discard evidence from the original.
+
+\topic{pi-direct and pi-cache}
+The choice rules are deterministic, so each roster gives Pi essentially the
+same parsing and matching problem. We packaged that procedure once so Pi
+can call it without writing and debugging a new scorer. The direct tool reads
+a single-choice exam, key and roster and writes the required CSV. It resolves final selections, validates letters against wording
+and compares whole options before testing one spelling slip. Students often
+submit the same final text. Within each tool invocation, the cache maps a
+normalized final response to a resolved option or rejection for that question.
+This cache is separate from provider-side input caching.
+
+\topic{pi-bloom}
+We tested whether a cheap membership check could rule out impossible typo
+matches before performing the exact checks. This matters most for inputs
+that reach spelling resolution, including cache misses when caching is
+enabled. The standalone Bloom variant isolates screening. The combined
+scorer uses both. For each choice the tool indexes the complete wording and every
+single-character deletion. Three digest slices address separate bit ranges.
+Two strings one insertion, deletion, substitution or adjacent swap apart
+share at least one such signature. If none of the answer signatures could
+be present we skip that choice's spelling check. A positive still needs exact
+validation and uniqueness. This guards against false-positive awards.
+
+\topic{pi-context-index and pi-context-bloom}
+The page selector already limits text sent to Pi. We added two search
+implementations to test whether it could also avoid running a regex over
+irrelevant pages, especially on repeated searches. Both reuse normalized
+PDF text while the document bytes stay unchanged. The inverted index maps
+overlapping character trigrams to sets of pages. The Bloom variant stores
+trigram membership in a compact bit array per page. Both screen on mandatory
+pattern fragments where possible and verify candidates with the original
+regex. Identical queries should return identical snippets, so the expected
+difference is in search time and index memory.
+
+\topic{pi-lsh and pi-order}
+We tried presenting similar answers together so Pi could reuse a line of
+rubric reasoning across adjacent responses. A compact original-order packet
+gives Pi the same information in a single tool result and tests how much of
+the benefit comes from packaging alone. Similar wording can conceal a missing
+step or a negation, so the tool supplies the original answers for independent
+grading. For each question, the model sees the full rubric, all answers and
+the original output order. We compute MinHash signatures from case-folded word sets. Shared bands propose representatives. The tool chooses the closest candidate that clears its Jaccard similarity threshold. Empty responses
+stay separate. The original-order control returns a single batch per question.
+Grouping never assigns marks. Both tools ask for independent judgments.
+
+\topic{pi-combined}
+We combined the tools to see how a single general-purpose configuration
+would perform across varied inputs when Pi chose the tool. Pi receives the
+page selector, the cached scorer with a Bloom screen and the similarity
+packet tool. Each task can exercise different components.
+We count a tool call when its name appears in the transcript and retain runs
+where Pi never called it.
+
+
+\subsection*{Part II: automata problem sets (ys121)}
+\topic{pi-automata} We added eight automata operations to Pi without changing its agent loop. The configuration in \texttt{harnesses/pi-automata/harness.yaml} adds a paragraph of instructions and starts the Python MCP server \texttt{automata\_server.py} inside the sandbox. Pi exposes these tools directly to the model.
+
+The server checks only the objects passed to it. It has no access to the verifier or expected answer. The tools and verifiers share an automata library, so a bug could affect both. Section 2 describes the independent test cases used to check that library.
+\begin{center}\tablestyle
+\tabletitle{Tools available to pi-automata}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
+Tool & What it returns \\\midrule
+\tool{compare\_languages} & whether two languages are equal (exact for regular ones, else up to a length), else the shortest string in exactly one \\
+\tool{minimal\_dfa} & the minimal DFA of a regular language, its size, and an access string per state (a fooling set) \\
+\tool{list\_strings} & the strings of a language up to a length \\
+\tool{rubric\_tests} & test strings that catch every one-mistake version of a key (DFA, regex, grammar or machine) and given wrong answers \\
+\tool{pumping\_game} & whether a pumping strategy wins for every $p\le 8$ and split, else how it loses \\
+\tool{derivations} & different leftmost derivations of a string (two show ambiguity) \\
+\tool{run\_tm} & a Turing machine's result, steps, tape and configurations on inputs \\
+\tool{judge\_tm} & whether a machine decides a language or computes a function on every judged input, else the first input it gets wrong \\
+\bottomrule\end{tabularx}
+\end{center}
+
+\heading{7. Evaluation Metrics}
+\subsection*{Part I: exam grading (cf57)}
+We look for savings while maintaining grading accuracy. Our three primary
+metrics are complete packets passed, mean input tokens and mean wall time
+per attempt. A packet pass shows that the agent delivered every required
+grade or item correctly and in the required format. Input tokens measure
+how much material the model processes, where selective reading and compact
+tool results should help. Wall time measures how long a user waits and
+includes the cost of running the tools. Together, the two efficiency
+metrics show whether a smaller context translates into a faster result.
+
+We keep incorrect outputs and execution errors in the comparisons because a
+quick failure can make a variant look efficient. We report which cases
+changed from pass to fail or vice versa, since an unchanged pass count can
+hide those changes. Criterion-level agreement and individual paper scores
+show changes in accuracy when whole-packet results are tied. We also report
+medians, uncached input, output tokens, tool calls and cost. These show
+whether the averages reflect typical cases and whether lower input use
+translates into lower spend.
+
+We ran \TrialCount{} trials per case for the repeated digitization, noisy MCQ and
+open-response comparisons. Appendix A reports pass counts by trial and the
+range of trial means for input and time. For repeated comparisons, we
+average within each case and then compare the same cases across harnesses.
+We hold the model, provider and task inputs fixed. Model sampling, prefix
+caching, concurrency and provider load can still vary. The MCQ scorer
+reduced mean input and latency in every trial, while the combined variant's
+first-trial digitization speedup reversed in both repeats. We report the
+single-trial comparisons as observations on those runs.
+
+
+\subsection*{Part II: automata problem sets (ys121)}
+Our primary metrics are \textbf{latency} (median and mean seconds per run), \textbf{cost} (US dollars per run, at the
+provider's prices for cached, uncached and output tokens) and \textbf{pass rate}, which guards against a harness that
+is cheaper because it gives up. Tokens and model and tool calls explain the mechanism. We report the median beside the
+mean because run times have a long tail: on DeepSeek the slowest baseline run took \SecDsAllBaseSecMax\,s, the slowest
+variant run \SecDsAllToolsSecMax\,s.
+
+\topic{Stability} Every case ran three times on each harness. Taken one repeat at a time, the variant's median
+latency on DeepSeek stays within \SecDsAllToolsRepSecMin--\SecDsAllToolsRepSecMax\,s and the baseline's within
+\SecDsAllBaseRepSecMin--\SecDsAllBaseRepSecMax\,s, so the gap holds in every repeat; cost per run stays within
+\$\SecDsAllToolsRepCostMin--\SecDsAllToolsRepCostMax{} against \$\SecDsAllBaseRepCostMin--\SecDsAllBaseRepCostMax.
+Paired by case (mean of its three runs), the variant is faster in \SecDsAllFasterCases{} of \SecDsAllCases{} cases and
+cheaper in \SecDsAllCheaperCases. A difference of a few runs in pass rate is within the variation between repeats (the
+variant's right runs per repeat range from \SecDsAllToolsRepRightMin{} to \SecDsAllToolsRepRightMax{} of
+\SecDsAllToolsRepRuns), so we do not claim a pass-rate gain. \SecDsAllBaseCachedShare\% of the baseline's input tokens
+were cached on DeepSeek; Qwen's provider cached none, which changes what an extra call costs.
+\clearpage
+\heading{8. Experimental Results}
+\subsection*{Part I: exam grading (cf57)}
+Across the same cases, Pi passed \PiPass{} and the combined variant passed
+\CombinedPass{}. The variant gained \Gained{} cases and lost \Lost{}.
+It used \InputReduction\% fewer input tokens, took \TimeReduction\% less time
+and cost \CostReduction\% less on the first matched trial.
+
+Median paired savings were \InputPaired\% of input, \TimePaired\% of elapsed time
+and \CostPaired\% of cost relative to Pi.
+
+\datatable{lrrrrrrrrrr}{Harness & Pass & \% & Err & Input & Cached & Output & Tool calls & Time (s) & Cents/run & Total \$}{tables/overview}{Exam grading with pi and pi-combined on DeepSeek V4.1 Flash}
+{\footnotesize Each harness shows means followed by medians per attempt. Input includes cached tokens. Calls count tool uses. Cents are per attempt and Total \$ is the cost of all attempts.}
+
+\includegraphics[width=\linewidth]{comparison.pdf}
+
+{\small\textbf{Combined divided by Pi.} Each bar compares the same task and cases.
+The dashed line marks equal use. Smaller values mean less resource use.
+A quick incorrect answer also uses fewer resources, so the pass counts matter.}
+
+The comparison adds \ExtraCount{} runs costing \$\ExtraCost{}, including
+controls and repeats. The per-task table compares each variant with Pi on the same DeepSeek
+model and cases. Appendix A provides the repeated trials and paired comparisons.
+
+\newpage
+\subsection*{Matched first-trial results}
+{\small First DeepSeek trial per case. Input includes cached tokens. Err counts execution errors.
+See \hyperlink{detail-results}{Appendix A for medians, calls and costs} and
+\hyperlink{open-response-agreement}{mark-level agreement}.}
+\means{tables/results}{First-trial exam results on DeepSeek V4.1 Flash}
+\clearpage
+We ran \TrialCount{} trials per case for selected comparisons in digitization, noisy
+multiple choice and open-response grading. Appendix A's
+\hyperlink{repeated-trials}{Repeated trials} section reports the pooled
+results and how pass counts, input tokens and elapsed time varied across trials.
+
+\subsection*{Digitization}
+Every Pi variant passed every digitization case, leaving room to improve
+efficiency. Context-only reduced median paired input but increased median paired wall time. Combined looked faster in the first trial and
+was slower in both repeats. Selecting pages can reduce model input, but the
+agent still needs to reconstruct exact text and export proofs. Comparing
+runs that choose different pages and make different tool calls gives limited
+evidence about how much time the selector itself saves.
+
+Live agents rarely repeated a search. Index construction therefore had little opportunity to pay off.
+
+\subsection*{Noisy multiple choice}
+Every scorer variant passed every packet across \TrialCount{} trials, whereas Pi
+passed every packet only on its first trial. The direct scorer reduced median paired input by \DirectInput\% and elapsed time by \DirectTime\%. The reference runs show
+why deterministic scoring mattered. Different harnesses repeatedly awarded
+credit on responses that required zero. Moving the decision rules into a
+single tool addressed that failure mode and reduced the need to spend model
+turns writing or repairing a scorer.
+
+Adding a cache or Bloom filter changed the work inside the tool while leaving its response unchanged. The run timings alone cannot isolate these local costs.
+
+\subsection*{Open responses}
+Neither packet tool produced a fully correct packet. Appendix A's
+\hyperlink{open-response-agreement}{Agreement on open responses} reports
+criterion-level accuracy. Both tools reduced median paired input and time relative to Pi. Compared with original order, grouping saved a little input but used more output and took longer. Its first-trial advantage in accepted
+marks disappeared on both repeats.
+
+The original-order control makes a plausible explanation visible. Packaging
+already eliminates repeated reads, and both tools still send the entire rubric
+and every answer. Similar wording offers no reliable shortcut for deciding
+which rubric criteria an answer satisfies. The grouping used only word
+overlap, which can miss paraphrases and group answers with materially
+different reasoning. That could limit reuse of reasoning, though the measurements
+cannot isolate this effect from changes in presentation or sampling.
+
+\subsection*{Algebra II}
+Pi and combined passed the same number of packets, with different successes. Combined was faster on average but matched fewer official awards. The task gives Pi handwritten images, so the PDF selector
+and choice scorer cannot do the substantive work. Image-read instructions
+could reduce tool overhead, but there is only one trial per case and the
+comparison does not isolate those instructions. Task 0 repeatedly showed
+over-credit relative to official scoring. We suspect the main accuracy problem
+is deciding which written steps earn partial credit. These tools leave that
+judgment with the model, and the experiment does not distinguish rubric
+interpretation from errors reading the handwriting.
+
+\subsection*{ELA}
+Combined reduced mean input and wall time. The packet pass count held steady, but fewer individual levels matched the official ratings. Selecting from the
+exam booklet can remove unrelated passages. It still leaves the model to read
+the handwritten response, apply a holistic rubric and produce the required
+histogram. Task 0 showed both level disagreements and formatting errors.
+In the combined comparison, one histogram had the correct values but lacked
+the required word \emph{counts}. The packet score captures both kinds of error.
+
+The indexed variants matched more levels than Pi. Attribution is difficult because live searches were infrequent and the indexed variants ran
+in a later provider session. The largest inverted-index input run used
+\LargestInput{} tokens without issuing a search. That points to variation
+in the model's reading and tool choices as a more plausible explanation for
+large run-level changes than lookup speed.
+
+\subsection*{Agreement on handwritten papers}
+\datatable{lrrrr}{Harness & Matching grades & Model s & Tool s & Overhead s}{tables/papers}{Agreement with official grades and time per packet}
+We count one matching grade when the paper ID occurs once with its official score
+in the final answer block, normalizing whitespace. A missing grade counts as a
+miss. This diagnostic ignores order, totals and histograms. The official verifier
+still requires all of them. Times show mean / median per packet.
+
+
+\clearpage
+\subsection*{Part II: automata problem sets (ys121)}
+
+\begin{center}\includegraphics[width=\linewidth]{automata/section7_plot.pdf}\end{center}
+{\small Median seconds and mean cost per run, pi against pi-automata, by task and model.}
+
+\topic{Reading the comparisons} Tables~\ref{tab:sec7-ds-fail} and~\ref{tab:sec7-qw-fail} compare failure counts for Pi and pi-automata on each model. Tables~\ref{tab:sec7-ds} and~\ref{tab:sec7-qw} show changes in pass rate in percentage points and relative changes in the other metrics. The failure tables group each unsuccessful attempt by its first recorded error. A negative change means fewer failures of that kind.
+
+\topic{Overall, on DeepSeek V4.1 Flash} With the tools, the median run fell from \SecDsAllBaseSecMedian\,s to
+\SecDsAllToolsSecMedian\,s (\SecDsAllChangeSecMedian\%), the mean from \SecDsAllBaseSecMean\,s to
+\SecDsAllToolsSecMean\,s (\SecDsAllChangeSecMean\%), the cost per run from \$\SecDsAllBaseCost{} to
+\$\SecDsAllToolsCost{} (\SecDsAllChangeCost\%), and input tokens by \SecDsAllAbsInput\%, while
+\SecDsAllToolsRight/\SecDsAllToolsRuns{} runs were right against \SecDsAllBaseRight/\SecDsAllBaseRuns. The variant made
+\SecDsAllAbsModelCalls\% fewer model calls but \SecDsAllAbsToolCalls\% more tool calls (\SecDsAllToolsAutomata{} of
+them to the automata tools): it issues several short checks per turn where the baseline writes, runs and fixes a script
+over several turns.
+
+On DeepSeek, shell invocations of Python fell from \SecDsAllBasePythonRuns{} to \SecDsAllToolsPythonRuns{} per attempt. Table~\ref{tab:sec7-ds-fail} shows that wrong answers fell from \SecDsFailBaseWrong{} to \SecDsFailToolsWrong{} on DeepSeek. The remaining failures involved the rubric, a false claim or output formatting.
+
+\topic{dfa-quiz} Median \SecDsDfaBaseSecMedian\,s $\to$ \SecDsDfaToolsSecMedian\,s (\SecDsDfaChangeSecMedian\%), cost
+\SecDsDfaChangeCost\%, input tokens \SecDsDfaChangeInput\%; right \SecDsDfaBaseRight{} $\to$ \SecDsDfaToolsRight{} of
+\SecDsDfaToolsRuns; faster in \SecDsDfaFasterCases{} of \SecDsDfaCases{} cases. \tool{minimal\_dfa} and
+\tool{rubric\_tests} replace the scripts the baseline writes to minimize and compare DFAs and to find strings that tell
+mutants apart.
+
+\topic{regex-quiz} The largest saving: median \SecDsRegexBaseSecMedian\,s $\to$ \SecDsRegexToolsSecMedian\,s
+(\SecDsRegexChangeSecMedian\%), cost \SecDsRegexChangeCost\%, input tokens \SecDsRegexChangeInput\%, with
+\SecDsRegexBaseRight{} and \SecDsRegexToolsRight{} right. Regex equivalence needs a parser, a construction to automata
+and a product search; the baseline writes them, the variant calls \tool{compare\_languages}.
+
+\topic{pumping-quiz} The smallest change: median \SecDsPumpingBaseSecMedian\,s $\to$ \SecDsPumpingToolsSecMedian\,s
+(\SecDsPumpingChangeSecMedian\%), cost \SecDsPumpingChangeCost\%. The hard step is choosing a string and an argument,
+which is reasoning; checking a strategy for small $p$ takes the baseline a few lines of code, so the tool has little to
+replace.
+
+\topic{cfg-quiz} The mean fell much more than the median: \SecDsCfgBaseSecMean\,s $\to$ \SecDsCfgToolsSecMean\,s
+(\SecDsCfgChangeSecMean\%) against \SecDsCfgBaseSecMedian\,s $\to$ \SecDsCfgToolsSecMedian\,s
+(\SecDsCfgChangeSecMedian\%), and the standard deviation from \SecDsCfgBaseSecSd\,s to \SecDsCfgToolsSecSd\,s. The tools
+cut the tail: the baseline's own grammar searches sometimes ran for minutes, and \SecDsCfgBaseTimeouts{} baseline run
+hit the 900\,s limit. Cost fell \SecDsCfgAbsCost\%.
+
+\topic{tm-quiz} Median \SecDsTmBaseSecMedian\,s $\to$ \SecDsTmToolsSecMedian\,s (\SecDsTmChangeSecMedian\%), but cost
+changed only \SecDsTmChangeCost\%: long skills and machines dominate the tokens on both harnesses. Right
+\SecDsTmBaseRight{} $\to$ \SecDsTmToolsRight{} of \SecDsTmToolsRuns; the baseline's failures include a wrong alphabet,
+wrong input symbols and a wrong classification, the kinds of error \tool{judge\_tm} reports, while the variant's one
+failure is ``1 step'' for ``1 steps'' in the summary, which no tool checks.
+
+\topic{Qwen 3.5 Flash} The tools help a weak model only a little: \SecQwAllBaseRight/\SecQwAllBaseRuns{} runs right
+without them and \SecQwAllToolsRight/\SecQwAllToolsRuns{} with them, most of the gain on pumping-quiz
+(\SecQwPumpingBaseRight{} $\to$ \SecQwPumpingToolsRight{} of \SecQwPumpingToolsRuns), where DeepSeek gained least:
+DeepSeek finds a winning strategy by reasoning; Qwen often does not, but \tool{pumping\_game} tells it when a strategy
+loses or a wrong attempt's refutation does not hold. In \SecQwPumpingToolsPumpingLost{} of the
+\SecQwPumpingToolsRuns{} Qwen runs with the tools, the tool reported such a loss at least once, and
+\SecQwPumpingToolsRightAfterLoss{} of the \SecQwPumpingToolsRight{} right runs are among them: Qwen revised the
+strategy until the tool reported a win. In one case-001 run, for example, it tried three strings for the palindrome
+language that the tool rejected before a fourth won. The tools also change which mistakes Qwen makes
+(Table~\ref{tab:sec7-qw-fail}): answers that were themselves wrong fell from \SecQwFailBaseWrong{} to
+\SecQwFailToolsWrong{} and runs with no key from \SecQwFailBaseNoKey{} to \SecQwFailToolsNoKey, while rubric gaps rose
+from \SecQwFailBaseRubric{} to \SecQwFailToolsRubric{} and format errors stayed about the same
+(\SecQwFailBaseFormat{} and \SecQwFailToolsFormat). It also does not converge: \SecQwAllAbsModelCalls\% more model
+calls, each paid in full without caching, so cost per run rose \SecQwAllAbsCost\% and the median time
+\SecQwAllAbsSecMedian\%.
+
+\clearpage
+\input{automata/section7.tex}
+\clearpage
+\subsection*{Joint experiment (cf57 and ys121)}
+\topic{Can tools save work outside their original domain?}
+We held DeepSeek settings, tasks and verifiers fixed and paired one attempt per case with plain Pi. We counted execution errors as failures. None of the 150 cross-domain attempts invoked an added tool.
+
+\topic{ys121's pi-automata on cf57's exam tasks}
+We used cf57's first eligible pi and pi-combined attempts and ran pi-automata with its original instructions.
+\results{exams}{Exam crossover results on DeepSeek V4.1 Flash}
+\small $+/-$ counts cases gained/lost against Pi. Times are median and mean seconds. Token counts are means per attempt. Input includes cached tokens. Used counts attempts with an added tool call, including failed calls. Both crossover tables use these definitions.\par\normalsize
+Pi-automata gained one ELA case and lost two multiple-choice cases and one algebra case. It never called an automata tool. Median time rose from 35.2 to 54.7 seconds. Because the baseline came from an earlier session, we cannot attribute this difference to the tool descriptions alone.
+
+Pi-combined invoked a grading or retrieval tool on 37 cases. It matched Pi's total while exchanging two wins and two losses in algebra, where neither harness used added tools. Equal totals can conceal different outcomes on individual assignments.
+
+\clearpage
+\subsection*{Joint experiment --- cf57's grading variants on ys121's quizzes}
+We tested both grading variants on all quizzes. The quiz files lack the input bundles required by the standalone grading and PDF tools.
+\newcommand{\quiztools}[2]{\csname SecDs#1Tools#2\endcsname}
+\newcommand{\automataTrial}[1]{pi-automata (3 trials) &
+\quiztools{#1}{Right}/\quiztools{#1}{Runs} & -- &
+\quiztools{#1}{SecMedian} & \quiztools{#1}{SecMean} &
+\quiztools{#1}{Input} & \quiztools{#1}{Output} &
+\fpeval{100 * \quiztools{#1}{Cost}} & --\\}
+\results{quizzes}{Quiz results on DeepSeek V4.1 Flash}
+{\small The pi-automata rows pool three trials per case from Table~\ref{tab:sec7-ds}. Other rows use one trial per case. Only single-trial rows report paired gains and losses or counts of attempts using added tools.}
+
+\topic{Network retries} The table counts pumping 008 (HTTP 520) and machine 005 (connection reset) as pi-context failures, and DFA 007 (timeout) as a Pi failure. Both pi-context retries passed, which would raise its score from 47/50 to 49/50.
+
+\clearpage
+\topic{Matched cases} Excluding those three cases, pi, pi-combined and pi-context each passed 46/47. Their median times were 152.4, 83.3 and 108.6 seconds. They missed machine 004, machine 010 and DFA 002 respectively.
+
+\topic{Limits} Separate sweeps, caching and provider load can affect timing and cost even when no added tools are called.
+
+\subsection*{Sources and reproducibility}
+Benchmark 0.6.2, Pi 1.8.0, DeepSeek V4.1 Flash 1017 via Nebius, medium reasoning. The original Qwen comparisons used Qwen 3.5 Flash 02-23 via Alibaba. The crossover uses the repository's default timeout and unchanged verifiers.
+
+\textbf{cf57.} \href{https://github.com/fancasey/nanoagent/tree/b405a2465f19b569712064074f5cd3fdce4145c5}{Exam digitization and grading tasks}. Original results from the cf57 report's attempt ledger, reference totals, controls and agreement tables.
+
+\textbf{ys121.} \href{https://github.com/ys121-ru/nanoagent/tree/adb27f68931e122379f67e8e10ff22e8adc616f8}{Automata and computability quiz tasks} and \href{https://github.com/ys121-ru/nanoagent/tree/ae697d65fd8bfcf70111321c226a253abbbd59a3}{pi-automata harness and tools}. Original reference totals and repeated comparisons come from ys121's supplied numbers and Section 7 tables. Those aggregates lack individual transcripts, so they do not enter paired crossover calculations.
+
+\subsection*{Across both parts}
+The same pattern appears in both parts. Moving a deterministic procedure into a tool gave the largest and most
+repeatable gains: cf57's MCQ scorer and ys121's automata tools both cut input and time on DeepSeek without lowering
+pass rates, and the MCQ scorer also removed the scoring mistakes the reference harnesses made. For ys121's tasks the
+saving follows how much checking code the agent would otherwise write: large for regex equivalence and grammar search,
+small for pumping-lemma strategies, where the hard step is reasoning. Where the hard step is judgment, as in grading
+open or handwritten answers, tools that package or select the material (cf57's original-order packets and page
+selector) still cut input and time, but they do not make the grades more accurate. The hashing methods (Bloom filters, inverted indexes,
+caches, MinHash grouping) changed work inside tools that were already cheap, and saved little measurable time.
+
+\heading{9. Conclusion}
+The crossover gives us a practical reason to keep the toolkits separate. The automata tools went unused on all 50 exams, and neither grading variant called its tools on any quiz. Pi-combined finished quizzes faster in this sweep. The difference persisted after removing execution errors, but we cannot credit the grading algorithms for it. Across ten TA tasks, the clearest gains came from delegating the deterministic step to a tool. On DeepSeek, cf57's
+direct MCQ scorer gave repeatable savings in input and time with every packet correct, and ys121's eight automata tools
+cut pi's median run time by \SecDsAllAbsSecMedian\% and its cost by \SecDsAllAbsCost\% without fewer runs right. The
+saving tracked the amount of checking work replaced: largest for regex equivalence and grammar search, smallest for
+pumping-lemma strategies, which are reasoning. Where the hard step is rubric judgment, packaging the material saved
+input and time but did not raise accuracy. Selective retrieval reduced input on digitization but its latency advantage
+did not persist, original-order packets captured most of the open-response savings, and hashing and caching inside
+tools saved little. With a weaker model (Qwen 3.5 Flash) the tools fixed most wrong automata but not the task: the
+model then failed at rubrics and formats, and its extra uncached turns raised the cost.
+
+\clearpage
+\heading{Appendix A. Detailed Measurements}
+\hypertarget{detail-references}{}
+\subsection*{Part I reference details for DeepSeek V4.1 Flash}
+\details{references}{Exam reference harnesses on DeepSeek V4.1 Flash (medians, calls and costs)}
+\clearpage
+\hypertarget{detail-qwen}{}
+\subsection*{Part I reference details for Qwen 3.5 Flash}
+\details{qwen}{Exam reference harnesses on Qwen 3.5 Flash (medians, calls and costs)}
+\clearpage
+\hypertarget{detail-results}{}
+\subsection*{Part I matched first-trial details}
+\details{results}{First-trial exam results on DeepSeek V4.1 Flash (medians, calls and costs)}
+\clearpage
+\hypertarget{detail-pooled}{}
+\subsection*{Part I pooled trial details}
+\details{pooled}{Repeated exam trials on DeepSeek V4.1 Flash (medians, calls and costs)}
+\clearpage
+\heading{Paired percentage reductions relative to Pi}
+For each case, we express the difference between Pi and the variant as a percentage of Pi usage, then take the median across matched cases. A positive value means a saving.
+A negative value means higher use. We retain outliers and failed attempts.
+The first row pools pi-combined cases with equal weight. Other rows use only that task.
+This measure differs from comparing group means or dividing two medians.
+
+\datatable{lrrrrrr}{Harness & Input & Cached & Output & Tool calls & Time & Cost}{tables/changes}{Median percentage reductions relative to pi}
+
+\clearpage
+\subsection*{How often did the variant use fewer resources?}
+{\small\datatable{lrrrrr}{Harness & Used & Uncached & Input wins & Time wins & Cost wins}{tables/paired}{Tool use, uncached input and cases with resource savings relative to pi}
+Used counts cases with at least one added tool call. Uncached shows mean / median uncached input. Wins count cases with lower usage than Pi.
+A resource win may coincide with a grading error.}
+
+\clearpage
+\heading{Did the live agent use search?}
+\datatable{lrrrrr}{Harness & Cases & Searches & Repeat & Med input & Tool s}{tables/retrieval}{PDF search activity and tool time}
+Cases gives the number of runs with a search. Repeat counts searches beyond the first
+within each run. Tool seconds show mean / median across all cases.
+The indexed runs used a later provider session than the original Pi trials.
+In ELA case \LargestCase{}, the inverted variant used \LargestInput{} input
+tokens with \LargestSearches{} searches. That outlier drove up the mean
+without exercising the index.
+
+\hypertarget{repeated-trials}{}
+\heading{Repeated trials}
+{\small Pooled measurements include the first trial and both repeats.
+Each row includes the same number of attempts on every case. See
+\hyperlink{open-response-agreement}{Agreement on open responses} for criterion-level accuracy.}
+\means{tables/pooled}{Repeated exam trials on DeepSeek V4.1 Flash}
+{\small See \hyperlink{detail-pooled}{pooled medians, calls and costs}.}
+\clearpage
+\subsection*{Variation across trials}
+\datatable{lrrrr}{Harness & Passes & Mean input & Mean s & Med s}{tables/stability}{Pass counts and resource use across three trials}
+Passes are listed in trial order. Ranges span the smallest and largest trial
+means. Median time pools all attempts for that row. We repeated the structured
+tasks because they allow clean checks for lost text or altered marks. We added
+repeats for the two open-response controls after seeing a small first-trial
+difference, then completed the matching Pi repeats. Other configurations
+have one attempt per case. Concurrency, prefix caching,
+model sampling and provider load vary over time. A few seconds of difference
+on an individual case need not persist. In particular, the combined version
+was faster on digitization in its first trial and slower in both repeats.
+The MCQ scorer reduced mean input and latency in every trial.
+
+\clearpage
+\heading{Paired reductions against controls}
+Rows with an indexed context variant compare first attempts. Other rows
+compare \TrialCount{} trials per case. We first average the trials within each
+case for each harness, then compute the percentage saved relative to the
+listed baseline and take the median over cases. Positive values mean less
+use. We compare open-response grouping with both Pi and the original-order
+tool. The latter holds packet formatting and grading instructions fixed.
+\datatable{llrrrrrr}{Baseline & Variant & Input & Cached & Output & Tool calls & Time & Cost}{tables/controls}{Median percentage reductions relative to each control}
+
+\clearpage
+\hypertarget{open-response-agreement}{}
+\heading{Agreement on open responses}
+
+\subsection*{Agreement with human raters}
+\datatable{lrrrrr}{Harness & Marks & Exact & Accepted & MAE & Bias}{tables/agreement}{Open-response agreement with human raters}
+Parentheses identify trials. The pooled rows count repeated judgments of the
+same answers. The Marks column counts criteria from valid CSVs only.
+Exact compares with the rounded
+panel mean. Accepted also includes levels backed by two or more voters.
+MAE is absolute error averaged in grade points and bias is the signed mean
+prediction minus the rounded mean. Comparisons with incomplete coverage can
+favor harnesses that return fewer valid papers. The packet table retains
+all missing or invalid deliveries as failures.
+
+\clearpage
+\heading{Appendix B. Failure Ledger}
+The number before the slash is the case ID and the number after it is the trial.
+Incorrect indicates the verifier's first mismatch. Error indicates an execution
+failure. The companion file \texttt{attempts.csv} reports successful cases too.
+\begingroup\footnotesize\raggedright\setlength{\parskip}{2pt}
+\input{failures}
+\endgroup
+
+\clearpage
+\heading{Appendix C. Every failed run of Part II's Task 0}
+For each task, every reason a run failed, from the verifier or the harness, with the model, harness and cases of the
+runs that failed for it (a case appears once per failed run, so pi's cases can appear up to three times).
+\begingroup\footnotesize\raggedright
+\input{automata/task0_failures.tex}
+\endgroup
+\end{document}
