@@ -1,0 +1,300 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Windward Athletics//Schedule Export//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Windward Islanders Men's Volleyball 2027
+X-WR-TIMEZONE:Pacific/Honolulu
+BEGIN:VEVENT
+UID:islanders-event-01@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270103T020000Z
+DTEND:20270103T040000Z
+SUMMARY:Green and White intrasquad scrimmage
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-001@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270109T050000Z
+DTEND:20270109T071500Z
+SUMMARY:Marina Vista Mariners at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-002@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270110T050000Z
+DTEND:20270110T071500Z
+SUMMARY:Marina Vista Mariners at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-003@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270116T030000Z
+DTEND:20270116T051500Z
+SUMMARY:Windward Islanders at Canyon State Coyotes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-004@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270117T030000Z
+DTEND:20270117T051500Z
+SUMMARY:Windward Islanders at Canyon State Coyotes
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-005@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270123T030000Z
+DTEND:20270123T051500Z
+SUMMARY:Windward Islanders at Redwood Coast Runners
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-006@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270124T010000Z
+DTEND:20270124T031500Z
+SUMMARY:Windward Islanders at Redwood Coast Runners
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-007@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270130T050000Z
+DTEND:20270130T071500Z
+SUMMARY:Sierra Vista Sabers at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-008@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270201T030000Z
+DTEND:20270201T051500Z
+SUMMARY:Sierra Vista Sabers at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-009@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270205T050000Z
+DTEND:20270205T071500Z
+SUMMARY:Mesa Coast Tritons at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-010@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270206T050000Z
+DTEND:20270206T071500Z
+SUMMARY:Mesa Coast Tritons at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-011@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270213T050000Z
+DTEND:20270213T071500Z
+SUMMARY:Golden Bay Gators at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-012@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270214T050000Z
+DTEND:20270214T071500Z
+SUMMARY:Golden Bay Gators at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-013@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270225T050000Z
+DTEND:20270225T071500Z
+SUMMARY:Pacific Crest Pumas at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-014@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270227T050000Z
+DTEND:20270227T071500Z
+SUMMARY:Pacific Crest Pumas at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-015@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270306T020000Z
+DTEND:20270306T041500Z
+SUMMARY:Windward Islanders at Golden Bay Gators
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-016@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270307T020000Z
+DTEND:20270307T041500Z
+SUMMARY:Windward Islanders at Golden Bay Gators
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-017@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270313T050000Z
+DTEND:20270313T071500Z
+SUMMARY:Canyon State Coyotes at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-018@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270314T050000Z
+DTEND:20270314T071500Z
+SUMMARY:Canyon State Coyotes at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-019@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270320T030000Z
+DTEND:20270320T051500Z
+SUMMARY:Windward Islanders at Mesa Coast Tritons
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-020@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270321T030000Z
+DTEND:20270321T051500Z
+SUMMARY:Windward Islanders at Mesa Coast Tritons
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-021@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270327T050000Z
+DTEND:20270327T071500Z
+SUMMARY:Redwood Coast Runners at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-022@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270328T050000Z
+DTEND:20270328T071500Z
+SUMMARY:Redwood Coast Runners at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-023@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270403T020000Z
+DTEND:20270403T041500Z
+SUMMARY:Windward Islanders at Pacific Crest Pumas
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-024@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270404T020000Z
+DTEND:20270404T041500Z
+SUMMARY:Windward Islanders at Pacific Crest Pumas
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-025@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270410T050000Z
+DTEND:20270410T071500Z
+SUMMARY:Marina Vista Mariners at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-game-026@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270411T050000Z
+DTEND:20270411T071500Z
+SUMMARY:Marina Vista Mariners at Windward Islanders
+LOCATION:Kaimana Center\, Honolulu
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:islanders-event-02@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270417T040000Z
+DTEND:20270417T060000Z
+SUMMARY:Senior Night banquet
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,7 @@
+{
+  "prompt": "Can we fill the March 2, 2027 order for 22 cases of the unsweetened oat drink in one litre cartons? Here's the inventory export. I need to know which lots are usable and what we are short.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "lot_inventory.csv": "use-cases/files/007/lot_inventory.csv"
+  }
+}

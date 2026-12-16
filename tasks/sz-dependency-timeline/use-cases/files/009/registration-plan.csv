@@ -1,0 +1,9 @@
+Task,Duration,Predecessors,Not Before
+Registration Ready,0,Badge Pickup;Desk Briefing,
+Desk Briefing,1,Badge Pickup;Volunteer List,
+Badge List,1,Close Registration,
+Close Registration,0,Ticket Sales,8
+Ticket Sales,4,Venue Contract,
+Volunteer List,2,Venue Contract,
+Session Order,1,Speaker List,
+Speaker List,2,,

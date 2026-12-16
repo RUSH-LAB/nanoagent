@@ -1,0 +1,10 @@
+Task,Duration,Predecessors,Not Before
+Path Open,0,Signage Refit;Path Cure,
+Path Cure,4,Resurface Path,
+Resurface Path,2,Ground Survey,8
+Signage Refit,1,Resurface Path;Print Signs,
+Print Signs,3,Habitat Inventory,
+Mesh Fit,4,Net Delivery;Frame Repair,
+Frame Repair,3,Ground Survey,
+Net Delivery,6,,
+Ground Survey,1,,

@@ -1,0 +1,13 @@
+Task,Duration,Predecessors,Not Before
+Public Opening,0,Collection Signoff;Publicity Release;Front Desk Briefing,20
+Visitor Route Test,1,Barrier Placement;Lighting Focus,
+Lighting Focus,2,Lighting Track;Mount Objects,
+Barrier Placement,1,Gallery Paint,
+Lighting Track,3,Ceiling Access,
+Gallery Paint,4,Wall Repair,
+Wall Repair,2,Remove Old Displays,
+Ceiling Access,1,Remove Old Displays,
+Remove Old Displays,2,,
+Front Desk Briefing,1,Visitor Route Test,
+Refresh Wayfinding,1,Visitor Route Test,
+Publicity Release,0,Refresh Wayfinding;Proof Guide,18

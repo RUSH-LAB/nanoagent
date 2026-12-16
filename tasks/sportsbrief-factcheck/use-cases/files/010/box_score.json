@@ -1,0 +1,152 @@
+{
+  "home_team": "Prairie Bison",
+  "away_team": "Bayou Herons",
+  "home_score": 88,
+  "away_score": 79,
+  "players": [
+    {
+      "player": "Jalen Petrov",
+      "team": "Prairie Bison",
+      "minutes": 37,
+      "points": 20,
+      "rebounds": 6,
+      "assists": 4
+    },
+    {
+      "player": "Luca Marsh",
+      "team": "Prairie Bison",
+      "minutes": 35,
+      "points": 23,
+      "rebounds": 4,
+      "assists": 7
+    },
+    {
+      "player": "Greta Olin",
+      "team": "Prairie Bison",
+      "minutes": 33,
+      "points": 15,
+      "rebounds": 11,
+      "assists": 2
+    },
+    {
+      "player": "Tobias Rank",
+      "team": "Prairie Bison",
+      "minutes": 31,
+      "points": 12,
+      "rebounds": 8,
+      "assists": 1
+    },
+    {
+      "player": "Mina Kessler",
+      "team": "Prairie Bison",
+      "minutes": 29,
+      "points": 8,
+      "rebounds": 3,
+      "assists": 6
+    },
+    {
+      "player": "Arlo Vance",
+      "team": "Prairie Bison",
+      "minutes": 26,
+      "points": 6,
+      "rebounds": 5,
+      "assists": 2
+    },
+    {
+      "player": "Suki Imada",
+      "team": "Prairie Bison",
+      "minutes": 22,
+      "points": 4,
+      "rebounds": 2,
+      "assists": 3
+    },
+    {
+      "player": "Bram Colley",
+      "team": "Prairie Bison",
+      "minutes": 15,
+      "points": 0,
+      "rebounds": 3,
+      "assists": 0
+    },
+    {
+      "player": "Fen Adeyemi",
+      "team": "Prairie Bison",
+      "minutes": 12,
+      "points": 0,
+      "rebounds": 1,
+      "assists": 1
+    },
+    {
+      "player": "Cass Delacroix",
+      "team": "Bayou Herons",
+      "minutes": 38,
+      "points": 26,
+      "rebounds": 5,
+      "assists": 5
+    },
+    {
+      "player": "Remy Thibault",
+      "team": "Bayou Herons",
+      "minutes": 36,
+      "points": 17,
+      "rebounds": 7,
+      "assists": 3
+    },
+    {
+      "player": "Odette Laine",
+      "team": "Bayou Herons",
+      "minutes": 34,
+      "points": 13,
+      "rebounds": 9,
+      "assists": 2
+    },
+    {
+      "player": "Jax Fontenot",
+      "team": "Bayou Herons",
+      "minutes": 30,
+      "points": 9,
+      "rebounds": 4,
+      "assists": 6
+    },
+    {
+      "player": "Bea Arceneaux",
+      "team": "Bayou Herons",
+      "minutes": 28,
+      "points": 8,
+      "rebounds": 6,
+      "assists": 1
+    },
+    {
+      "player": "Lou Hebert",
+      "team": "Bayou Herons",
+      "minutes": 25,
+      "points": 4,
+      "rebounds": 3,
+      "assists": 2
+    },
+    {
+      "player": "Nico Landry",
+      "team": "Bayou Herons",
+      "minutes": 21,
+      "points": 2,
+      "rebounds": 2,
+      "assists": 1
+    },
+    {
+      "player": "Tess Guidry",
+      "team": "Bayou Herons",
+      "minutes": 16,
+      "points": 0,
+      "rebounds": 1,
+      "assists": 0
+    },
+    {
+      "player": "Vee Marchand",
+      "team": "Bayou Herons",
+      "minutes": 12,
+      "points": 0,
+      "rebounds": 2,
+      "assists": 1
+    }
+  ]
+}

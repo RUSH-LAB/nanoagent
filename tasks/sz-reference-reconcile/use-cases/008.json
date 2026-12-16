@@ -1,0 +1,9 @@
+{
+  "prompt": "I think two venue deposit references were mixed up in {{-1m|%B}}. The closing balance difference looks small, so I'd like a reconciliation by reference and the total gap. Both exports are attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "bank_statement.csv": "use-cases/files/008/bank_statement.csv",
+    "ledger.csv": "use-cases/files/008/ledger.csv"
+  }
+}

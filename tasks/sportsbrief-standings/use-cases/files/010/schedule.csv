@@ -1,0 +1,15 @@
+Date,Home,Away,Home score,Away score
+{{-8d>sat}},Portside,Millrace,71,64
+{{-8d>sat}},Old Quarry,Tanglewood,80,49
+{{-8d>sat}},Stonebridge,Larkspur,66,60
+{{-8d>sat+1d}},Tanglewood,Portside,58,63
+{{-8d>sat+1d}},Millrace,Copper Hill,52,85
+{{-8d>sat+1d}},Stonebridge,Old Quarry,74,71
+{{-8d>sat+10d}},Juniper Flats,Larkspur,,
+{{-8d>sat+10d}},Copper Hill,Stonebridge,,
+{{-8d>sat+14d}},Portside,Juniper Flats,,
+{{-8d>sat+14d}},Millrace,Old Quarry,,
+{{-8d>sat+14d}},Larkspur,Tanglewood,,
+{{-8d>sat+15d}},Copper Hill,Portside,,
+{{-8d>sat+15d}},Juniper Flats,Stonebridge,,
+{{-8d>sat+15d}},Old Quarry,Larkspur,,

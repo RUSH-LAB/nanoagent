@@ -1,0 +1,7 @@
+{
+  "prompt": "The gallery app team wants to replay the audio guide sessions from launch morning. I've attached the analytics export. Can you group the events by visitor using a 12 minute inactivity timeout?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "events.csv": "use-cases/files/006/events.csv"
+  }
+}

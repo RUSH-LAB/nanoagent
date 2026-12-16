@@ -1,0 +1,7 @@
+{
+  "prompt": "I pulled a slice of the livestream player export around midnight on New Year's Eve. Our replay dashboard uses a 25 minute inactivity timeout. Which events belong to each viewer session?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "events.csv": "use-cases/files/007/events.csv"
+  }
+}

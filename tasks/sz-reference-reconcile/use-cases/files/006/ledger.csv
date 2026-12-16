@@ -1,0 +1,10 @@
+Date,Entry No,Account,Reference,Memo,Amount
+{{-1m+1d}},JE-27141,Accounts receivable,INV-7312,Meridian annual print run,1200.00
+{{-1m+2d}},JE-27142,Accounts receivable,INV-7328,Tansy Bakery payment,120.00
+{{-1m+3d}},JE-27143,Merchant clearing,SET-8441,First batch recognized,398.31
+{{-1m+3d}},JE-27144,Merchant clearing,SET-8441,Second batch recognized,183.82
+{{-1m+5d}},JE-27145,Accounts payable,CHQ-783,Portable speaker repair,-88.00
+{{-1m+8d}},JE-27146,Shipping,DD-6345,Southbank courier,-37.52
+{{-1m+15d}},JE-27147,Accounts payable,PAY-6578,Brightside supplies,-92.19
+{{-1m+25d}},JE-27148,Cash receipts,DEP-9201,Night safe deposit,198.67
+{{-1m+26d}},JE-27149,Accounts receivable,INV-7337,Briar and Moss,73.42

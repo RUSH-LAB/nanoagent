@@ -1,0 +1,9 @@
+{
+  "prompt": "Can we squeeze a 20 minute authentication demo into the partner visit on June 16, 2027? I need the conference room and both leads at once, with all three calendars attached. Our visitor is here from 8:35am to 1:05pm and the badge desk only admits groups every 10 minutes from 8:35.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "conference-room.csv": "use-cases/files/010/conference-room.csv",
+    "delivery-lead.csv": "use-cases/files/010/delivery-lead.csv",
+    "partner-lead.csv": "use-cases/files/010/partner-lead.csv"
+  }
+}

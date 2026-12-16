@@ -1,0 +1,11 @@
+Task,Duration,Predecessors,Not Before
+Safe Release,0,Enclosure Check;Vet Clearance;Transfer Crates,
+Enclosure Check,1,Mesh Fit;Perch Setup,
+Perch Setup,2,Mesh Fit,
+Transfer Crates,1,Habitat Inventory,
+Habitat Inventory,2,,
+Settling Period,3,Safe Release,
+Keeper Walkthrough,1,Settling Period;Path Open,
+Visitor Reopening,0,Keeper Walkthrough;Front Gate Briefing,
+Front Gate Briefing,1,Path Open,
+Post-opening Weigh-in,1,Visitor Reopening,24

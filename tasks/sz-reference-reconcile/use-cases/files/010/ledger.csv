@@ -1,0 +1,7 @@
+Date,Entry No,Account,Reference,Memo,Amount
+{{-1m+1d}},JE-63801,Opening floats,MOVE-7381,Opening float booked into this account,420.00
+{{-1m+6d}},JE-63802,Accounts receivable,INV-9206,Recorded card settlement,245.47
+{{-1m+7d}},JE-63803,Accounts receivable,INV-9206,Settlement posted to wrong shop,-245.47
+{{-1m+12d}},JE-63804,Repairs,PAY-1247,Locksmith check,-118.00
+{{-1m+16d}},JE-63805,Opening floats,MOVE-7381,Float reduction before reopening,-150.00
+{{-1m+22d}},JE-63806,Cash receipts,DEP-8372,Cash removed from safe for deposit,62.38

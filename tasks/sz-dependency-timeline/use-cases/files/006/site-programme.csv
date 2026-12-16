@@ -1,0 +1,15 @@
+Task,Duration,Predecessors,Not Before
+Clinic Handover,0,Fire Signoff;Staff Orientation;Utilities Signoff,
+Fire Signoff,1,Integrated Test;Fire Doors,
+Wall Close,4,Above Ceiling Inspection,
+Fire Doors,2,Wall Close,16
+Floor Finish,3,Wall Close,
+Above Ceiling Inspection,1,Electrical Rough-in;Mechanical Rough-in,
+Electrical Rough-in,5,Strip-out,
+Mechanical Rough-in,6,Strip-out,
+Strip-out,3,Site Possession,
+Site Possession,0,,
+Staff Orientation,2,Deep Clean;Operator Briefing,
+Deep Clean,2,Floor Finish;Fire Doors,
+Utilities Signoff,1,Load Test,
+Access Records,3,Clinic Handover,

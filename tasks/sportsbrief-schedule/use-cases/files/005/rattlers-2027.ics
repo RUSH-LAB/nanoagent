@@ -1,0 +1,377 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Red Rock Rattlers//Tickets and Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Red Rock Rattlers 2027 Season
+X-WR-TIMEZONE:America/Denver
+BEGIN:VEVENT
+UID:rattlers-event-01@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270413T000000Z
+DTEND:20270413T030000Z
+SUMMARY:Rattlers Draft Night Watch Party
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-001@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270515T010000Z
+DTEND:20270515T031500Z
+SUMMARY:Salt Flats Stingers at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-002@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270516T220000Z
+DTEND:20270517T001500Z
+SUMMARY:High Desert Heat at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-003@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270521T010000Z
+DTEND:20270521T031500Z
+SUMMARY:Red Rock Rattlers at Front Range Flyers
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-004@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270523T010000Z
+DTEND:20270523T031500Z
+SUMMARY:Red Rock Rattlers at Sandia Suns
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-005@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270523T220000Z
+DTEND:20270524T001500Z
+SUMMARY:Red Rock Rattlers at Great Basin Bighorns
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-006@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270528T010000Z
+DTEND:20270528T031500Z
+SUMMARY:Wasatch Wind at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-007@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270530T010000Z
+DTEND:20270530T031500Z
+SUMMARY:Painted Desert Pioneers at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-008@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270603T010000Z
+DTEND:20270603T031500Z
+SUMMARY:Red Rock Rattlers at Salt Flats Stingers
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-009@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270605T010000Z
+DTEND:20270605T031500Z
+SUMMARY:Front Range Flyers at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-010@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270606T010000Z
+DTEND:20270606T031500Z
+SUMMARY:Sandia Suns at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-011@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270610T010000Z
+DTEND:20270610T031500Z
+SUMMARY:Great Basin Bighorns at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-012@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270613T010000Z
+DTEND:20270613T031500Z
+SUMMARY:High Desert Heat at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-013@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270616T010000Z
+DTEND:20270616T031500Z
+SUMMARY:Red Rock Rattlers at Wasatch Wind
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-014@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270618T010000Z
+DTEND:20270618T031500Z
+SUMMARY:Red Rock Rattlers at Painted Desert Pioneers
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-015@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270620T010000Z
+DTEND:20270620T031500Z
+SUMMARY:Red Rock Rattlers at High Desert Heat
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-016@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270620T220000Z
+DTEND:20270621T001500Z
+SUMMARY:Red Rock Rattlers at Sandia Suns
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-017@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270625T010000Z
+DTEND:20270625T031500Z
+SUMMARY:Red Rock Rattlers at Front Range Flyers
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-018@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270627T010000Z
+DTEND:20270627T031500Z
+SUMMARY:Salt Flats Stingers at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-019@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270701T010000Z
+DTEND:20270701T031500Z
+SUMMARY:Wasatch Wind at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-020@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270703T010000Z
+DTEND:20270703T031500Z
+SUMMARY:Red Rock Rattlers at Great Basin Bighorns
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-021@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270704T010000Z
+DTEND:20270704T031500Z
+SUMMARY:Painted Desert Pioneers at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-022@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270709T010000Z
+DTEND:20270709T031500Z
+SUMMARY:Front Range Flyers at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-023@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270711T010000Z
+DTEND:20270711T031500Z
+SUMMARY:Red Rock Rattlers at Salt Flats Stingers
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-024@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270723T010000Z
+DTEND:20270723T031500Z
+SUMMARY:Sandia Suns at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-025@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270725T010000Z
+DTEND:20270725T031500Z
+SUMMARY:Great Basin Bighorns at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-026@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270725T220000Z
+DTEND:20270726T001500Z
+SUMMARY:High Desert Heat at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-027@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270730T010000Z
+DTEND:20270730T031500Z
+SUMMARY:Red Rock Rattlers at Painted Desert Pioneers
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-028@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270801T010000Z
+DTEND:20270801T031500Z
+SUMMARY:Red Rock Rattlers at Wasatch Wind
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-029@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270806T010000Z
+DTEND:20270806T031500Z
+SUMMARY:Salt Flats Stingers at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-030@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270808T010000Z
+DTEND:20270808T031500Z
+SUMMARY:Red Rock Rattlers at High Desert Heat
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-031@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270812T010000Z
+DTEND:20270812T031500Z
+SUMMARY:Wasatch Wind at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-game-032@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270815T010000Z
+DTEND:20270815T031500Z
+SUMMARY:Front Range Flyers at Red Rock Rattlers
+LOCATION:Mesa Pavilion\, Red Rock
+DESCRIPTION:Start times are subject to change\, so check the team site on g
+ ame day for the broadcast and gate times.
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-event-02@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART:20270419T160000Z
+DTEND:20270419T170000Z
+SUMMARY:Single-game tickets on sale
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-event-03@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART;VALUE=DATE:20270508
+SUMMARY:Rattlers Fan Fest
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rattlers-event-04@schedule.example
+DTSTAMP:20261201T170000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270719
+SUMMARY:League All-Star Weekend
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

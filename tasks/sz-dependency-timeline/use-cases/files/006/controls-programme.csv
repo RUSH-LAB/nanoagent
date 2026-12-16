@@ -1,0 +1,9 @@
+Task,Duration,Predecessors,Not Before
+Operator Briefing,1,Controls Checkout,
+Integrated Test,2,Controls Checkout;Load Test,
+Controls Checkout,4,Panel Setup;Device Termination,
+Panel Setup,2,Panel Delivery;Electrical Rough-in,
+Panel Delivery,10,,
+Device Termination,2,Mechanical Rough-in;Device Delivery,
+Device Delivery,4,,
+Load Test,2,Panel Setup;Wall Close,
