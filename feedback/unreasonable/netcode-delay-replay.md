@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #102 (pahchangarg, pp63): Pahchan Garg (pp63) - task submissions
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/ (shots.csv, target_history.csv) and verifiers/verifier_006-010.py added, each using the task's shared solver; skill, solver and cases 001-005 unchanged. Each prompt gives the server's interpolation delay, rewind cap and hit radius: 006 an anti-cheat flag, 007 a LAN server, 008 a streamer whose shots did not register (does any land), 009 a regression test with positions in centimetres, 010 a ranked replay
+- Review points it touches: Decision: the task stays dropped (unreasonable/); the PR adds cases and does not change the job, so the drop reason (the server already decides hits; a debugging job any model codes) is not addressed. Task prompt: five more prompts, in the same shape as 001-005 (settings, then which shots hit and which first); 007 and 009 name shots.csv and target_history.csv
+- Your update:

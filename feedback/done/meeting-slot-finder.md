@@ -48,3 +48,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #102 (pahchangarg, pp63): Pahchan Garg (pp63) - task submissions
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json (relative dates) with files/006-010/ (one .ics per person) and verifiers/verifier_006-010.py added, each calling the shared calendars.earliest; skill, solver and cases 001-005 unchanged. 006 Dana and Priya, one hour; 007 four people, two hours; 008 a three-hour workshop for three; 009 two and a half hours on either of two days, no slot; 010 three people on late shifts (noon to 8pm), three hours. The calendars hold weekly repeats, cancelled events and events shown as free
+- Review points it touches: Verifier, Corner cases: adds a second 'No slot' case (009, after 005) and working hours that differ from the usual day (010). Task prompt: five more prompts
+- Your update:

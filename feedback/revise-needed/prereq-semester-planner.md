@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #102 (pahchangarg, pp63): Pahchan Garg (pp63) - task submissions
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/remaining_courses.csv and verifiers/verifier_006-010.py added, each calling the shared planner's expected(case, cap) with the credit cap the prompt states; skill, solver and cases 001-005 unchanged. 006 pre-med at 12 credits; 007 a double major at 9; 008 architecture at 15, with an unknown prerequisite (PHYS 150) and a loop (ARCH 410/412); 009 ECE at 14, a second loop case after 003; 010 a night student at 7
+- Review points it touches: Decision (Revise: aim for the fewest semesters, accept any valid plan, take courses from a real catalog): the new cases keep the old checker, which accepts only the one plan the skill's fill rule gives, and the courses come from the planner exports made for the cases, so the revision asked for is not made. Task prompt: five more prompts
+- Your update:
