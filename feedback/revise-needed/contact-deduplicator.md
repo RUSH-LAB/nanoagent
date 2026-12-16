@@ -59,3 +59,9 @@ TBA
   - Decision (revise: compare phones with libphonenumber in E.164, read in the person's country): already done by staff on the branch; the PR's cases predate it and its case 009 is described as phones with and without +1 not matching, the rule the staff fix replaced.
   - Verifier: the new verifiers do not load against the rebuilt contacts.py (no region argument).
 - Your update:
+
+### PR #50 (as620-rgb, as620 and yh207): pi-sketch and pi-sketch-v2: pi with a streaming file profile (reservoir sampling, KMV, Count-Min), and our report
+- Merged: no: the PR is stacked on #49 and carries its commit f792c8cce (the same cases 006-010), so merging it brings in #49's contact-deduplicator cases, which fail against the staff-rebuilt solver (widened `./run.sh check task=contact-deduplicator` on the merged branch: cases 006-010 fail to load). Its own commits add harnesses/pi-sketch, harnesses/pi-sketch-v2 and reports/as620/ and change no task.
+- What changed: for this task, the same use cases 006-010 as PR #49 (no other change).
+- Review points it touches: as for PR #49 above.
+- Your update:

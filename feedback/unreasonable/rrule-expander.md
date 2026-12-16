@@ -56,3 +56,9 @@ TBA
   - Decision (drop for now: calendar apps already show the dates, only simple every-N-days rules): not addressed.
   - Verifier: new cases include an RRULE folded across lines (006) and an UNTIL earlier in the day than the occurrence (008).
 - Your update:
+
+### PR #50 (as620-rgb, as620 and yh207): pi-sketch and pi-sketch-v2: pi with a streaming file profile (reservoir sampling, KMV, Count-Min), and our report
+- Merged: no: the PR is stacked on #49 and carries its commit f792c8cce (the same cases 006-010), so merging it brings in #49's contact-deduplicator cases, which fail against the staff-rebuilt solver (widened `./run.sh check task=contact-deduplicator` on the merged branch: cases 006-010 fail to load). Its own commits add harnesses/pi-sketch, harnesses/pi-sketch-v2 and reports/as620/ and change no task.
+- What changed: for this task, the same use cases 006-010 as PR #49 (no other change).
+- Review points it touches: as for PR #49 above.
+- Your update:
