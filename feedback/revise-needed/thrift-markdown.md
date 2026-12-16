@@ -59,3 +59,20 @@ TBA
   - Decision (revise: every prompt attaches a till export that would already know the price; the items should be typed or photographed, or the shop's donation sheet attached): not addressed; the new cases also attach tagged_items.csv.
   - Difficulty: PR's Codex pilot 4.0 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Revise: every prompt attaches the till's tagged-items export, and a till that knows each tag date would already ring up the price | Still holds: PR #58 adds cases 006-010 only, and each attaches the same kind of tagged_items.csv; skill, solver and 001-005 unchanged (`git diff 5e473e8e4 HEAD` touches only the new files) |
+| Task prompt | Too structured: "...The tagged items export from the till is attached." | Same problem: 009 "furniture corner needs repricing before we open. red tags are half price this week. attached is the export, prices for today and anything to pull please". The wording is casual, but every new prompt still hands over a till export (006 "the attached export", 007 "The full export from the till", 010 "The seasonal rail's export") |
+| Skills | price-the-floor: age bands, colour of the week, larger discount only, half-up rounding, 0.50 minimum, answer block format | Unchanged (no diff in skill/ since 5e473e8e4); it still opens with "gives you ... the till's tagged-items export" (SKILL.md:8) |
+| Verifier | Expected lines from shop.price_lines on the case's CSV with the run's date, whole-cent arithmetic; exact line-by-line compare | Same: verifier_006-010.py call `price_lines("<case>", today, "<colour>")` with the colour each prompt names (purple, green, yellow, red, white); RULES in shop.py:18-19 matches SKILL.md. Every rule the new cases depend on is stated in the skill |
+| Use cases | 001-005 | 001-010. Expected answers recomputed with the solver: 008 is the strongest (small prices: 0.45 yellow keeps 0.45, 0.80 yellow → 0.50 minimum, 0.60 at 25% → 0.50); 009 has half-up rounding (39.95/2 → 19.98, 13.33/2 → 6.67); 010 has white items pulled at 42 and 46 days despite the colour, and a 0.45 item pulled at 50 days; 007 runs every band edge (13, 14, 27, 28, 41, 42), which 001 already covers. Weak: 006 has no purple item at all, so the colour of the week changes no answer and it is only age markdowns plus rounding. Data is invented but plausible; the five follow one template (one CSV, one colour, same columns) |
+| Difficulty | Easy | Easy: one script prices every case; the new cases add no new kind of work |
+
+- Open points from the staff review: The till export that would already know the price (Decision, Task prompt): still open, the new cases repeat it (use-cases/006-010.json each list `tagged_items.csv`). Skill "Unique and specific: No": unchanged, the skill is unchanged. Verifier corner cases: none found then, none now.
+- New problems: 006 is degenerate for the colour rule: no item is purple (use-cases/files/006/tagged_items.csv), so getting "never both" or the colour wrong cannot change its answer. `./run.sh check task=thrift-markdown` fails only on "use-cases/ must hold exactly 001.json ... 005.json", as expected for a 10-case task.
+- **Suggested decision: revise-needed** — The PR adds cases but does not touch the reason for revision: every prompt still attaches a till export with each tag date; the items should be typed or photographed from the rail, or the shop's own donation sheet attached. Case 006 should also get at least one purple item.

@@ -63,3 +63,23 @@ TBA
 - What changed: no task change beyond PR #89: it carries #89's cases 006-010 for this task, identical to what #89 merged
 - Review points it touches: none beyond PR #89's; its report notes every harness fails pt-constraint-check case 002, whose verifier uses different tickers from its prompt
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Revise: switch to Wilder's RSI and the plain Close that charts show | Still holds: skill, logic.py and signals.py unchanged; PR #89 only added cases 006-010 under the old conventions |
+| Task prompt | Natural (case 001: looking back at a trade not taken) | Mostly natural but terser and list-like: 006 "Pull the KO readings for the weekend of March 15, 2025 from this export. I need the 12 and 60 session averages, RSI over 9 and the signal for my notes."; 007 reads as a spec ("SMA 5, SMA 20 and RSI 21") |
+| Skills | Adj Close for Yahoo, Close/Last for nasdaq, simple RSI, crossover rule | Same text; unchanged by the PRs |
+| Verifier | logic.py run on the case's file, 4 lines compared at 2 decimals | Same: each verifier_006-010.py calls `answer(bars(case, file), date, short, long, period)` on its own file; no rule beyond the skill |
+| Use cases | 001-005 | 001-010: the new five reuse the same four tickers and sources (KO, INTC nasdaq, FAST, CZBC). New in substance: 006 as-of date on a Saturday, 007 as-of on Presidents Day (closed), 010 the first `sell` signal. 008 repeats 004 (the FAST split, already adjusted by Yahoo); 009 repeats 005 (the flat CZBC, RSI 50.00) |
+| Difficulty | TBA | Unchanged: the same computation each time; the traps are still Adj Close vs Close and simple vs Wilder's RSI |
+
+- Open points from the staff review: simple RSI instead of Wilder's: still open (`tasks/pt-technical-signals/skill/derive-signals/SKILL.md:21`, `verifiers/logic.py:4-8` sums the last p changes without smoothing). Adj Close instead of Close: still open (`SKILL.md:12`, `verifiers/signals.py:25` reads `Adj Close`). Difficulty: still TBA.
+- New problems:
+  - 010's KO.csv is exactly the first 103 data rows of 001's KO.csv (same rows, cut at 2025-02-28), and 006's KO.csv is another window of the same KO series; the cases differ only by date and windows.
+  - 009 (CZBC as of 2025-04-30, RSI 2, SMA 3): the last four rows (`files/009/CZBC.csv`, 2025-04-24 to 2025-04-30) are all 10.15 with volume 0, so RSI is 50.00 by the no-move rule and SMA 3 equals the last close, the same flat-stock corner as 005.
+  - 007 has exactly 22 sessions up to Feb 14, the minimum for RSI 21; `logic.py` does not check that enough rows exist (a short file would wrap a negative index silently), though no current case hits it.
+- **Suggested decision: revise-needed** — the staff review's two conventions (simple RSI, Adj Close) are untouched, and every new case's expected answer is computed with them, so 006-010 must be recomputed with that revision; when revising, replace 009 (a repeat of 005) and 008 (a repeat of 004) with cases that test something new.

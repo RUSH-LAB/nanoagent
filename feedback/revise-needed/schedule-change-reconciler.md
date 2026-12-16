@@ -57,3 +57,20 @@ TBA
 - What changed: use-cases/006-010.json with files/006-010/ (schedule.csv, changes.csv) and verifiers/verifier_006-010.py added, each using the task's shared solver; skill, solver and cases 001-005 unchanged. 006 a Seattle meetup with venue and program changes in one log; 007 a conference's room sheets with a Slack change log; 008 three tracks entered from New York, Berlin and Singapore; 009 an Adelaide day with room shuffles; 010 a fintech day whose change log holds corrections
 - Review points it touches: Decision (Revise: give the program as published and the organizers' changes written naturally, not a CSV export and a command list): the new cases keep the old form; their changes.csv is a Message,Change list of commands such as 'Cancel S03.', 'Move S04 to room Rainier.', 'Reschedule S07 to 2027-10-08T00:30:00Z through 2027-10-08T01:15:00Z.', so the revision asked for is not made. Task prompt: five more prompts
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Revise: give the program as published and the organizers' changes written naturally, not a CSV export and a command list | Still holds: PR #100 adds cases 006-010 only, in the same CSV export + command-list form; skill and oracle unchanged |
+| Task prompt | Too structured: no one exports a CSV and writes changes as commands | Still too structured: the prompts read naturally (007 "hi! quick one before I send the room sheets to the AV crew...") but every one attaches "the export from our conference tool" and a change log that is a list of commands (`Swap rooms of S03 and S04.`, `Reschedule S07 to 2027-03-17T23:30:00Z through ...`) |
+| Skills | reconcile-schedule: fixed change wording, cancel keeps details, corrections in place, UTC, clash definition | Unchanged (no diff in skill/ since 5e473e8e4) |
+| Verifier | Exact line match against oracle.py's replay of the case's schedule.csv and changes.csv | Same: verifier_006-010.py call `check_schedule(run, "<case>")` on the case's own files; no rule outside the skill |
+| Use cases | 001-005 | 001-010: the new cases vary in substance (006 no clash left; 007 cancel/reinstate/cancel and moves of a cancelled session; 008 three offsets -04:00/+02:00/+08:00, three clashes incl. room+speakers; 009 chained swaps, clashes crossing midnight UTC; 010 `Correction:` lines, later overridden). Data invented but plausible. Weak: 006 ends with no conflict at all, and 010's "corrections" are just ordinary commands with a prefix |
+| Difficulty | TBA | Easy to medium: one replay script solves every case; the traps are offsets, cancelled-session moves and back-to-back non-overlap, all stated in the skill |
+
+- Open points from the staff review: Inputs as a conference-tool CSV and a command list instead of the published program and natural messages: still open, 006-010 repeat it (use-cases/files/006-010/changes.csv). Corner case, oracle crashes on cancelling a cancelled session or reinstating an active one: still open (verifiers/oracle.py:174, :178 raise ValueError); no case triggers it. Difficulty TBA: still unfilled.
+- New problems: none beyond the above. `./run.sh check task=schedule-change-reconciler` fails only on the 001-005 case count; oracle replays all 10 cases without error.
+- **Suggested decision: revise-needed** — The PR adds five varied cases but keeps the CSV export and command-list change log the staff review asked to replace with the published program and naturally written messages.

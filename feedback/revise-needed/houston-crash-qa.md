@@ -65,3 +65,27 @@ TBA
 - What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) with larger synthetic exports (1,700–3,000 crashes); the solver (verifiers/crashes.py, contract.py) gains three questions for 006–008 (freeway with the highest injury share among weekend night crashes, people hurt in a filtered set, a median)
 - Review points it touches: Decision (revise: rebuild on real public crash records such as TxDOT CRIS): not addressed; the new exports are synthetic as well. Verifier: three new question kinds in the solver; the 10-case check passes on the merged branch
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Revise: rebuild on real public crash records (e.g. TxDOT CRIS) | Still holds: all ten exports are still generated in the same 10-column format, none taken from a real crash extract |
+| Task prompt | Natural ("Which road had the most serious crashes?") | Still natural: "We're putting together the case for more weekend night patrols. Using the attached export for all of 2025, on which freeway is a weekend crash at night most likely to injure someone?" (006) reads like a real request |
+| Skills | Column list, word meanings (serious, injury crash, weekend, rates as shares, median), rounding and tie format | Unchanged since 5e473e8e4; the new cases use only meanings it already states (night is `lighting`, shares not counts, even-count median) |
+| Verifier | Answer computed by `crashes._answer` from the case's CSV, compared by ask.py | Same, still from each case's own CSV; three new solver branches (crashes.py:99-115) implement only rules the skill states |
+| Use cases | 001-005 | 001-010. 006-010 are larger (1,700-3,000 rows) but reuse the same question kinds as 001-005: 006 is 002's share question narrowed to weekend nights, 007 is 005's injury sum narrowed to BW-8 fog, 008 is 004's median on another column, 009 is the solver's existing I10_INJURY_WEEKDAY. All ten share one generator: same columns, roads, three weathers, sequential crash IDs |
+| Difficulty | TBA | Mostly filter-and-count; harder parts are the share in 006 (BW-8 18/33 vs I-610 and US-59 at 1/2), the serious-includes-fatal median in 008 (2.5 vs 3 for serious only) and ties in 003 and 009 |
+
+- Open points from the staff review:
+  - Generated data, not real records: still open; 006-010 are generated as well (files/006-010/*.csv, same header and value sets as 001-005).
+  - A percent sign fails a number: still open, by design (ask.py:37-38; the skill forbids the sign).
+  - Category answers compared case-insensitively although the skill asks for the export's spelling: still open (ask.py:40-41).
+  - Python's round is bankers' style at exact halves: still open (ask.py:21); no current answer falls on a half at the third decimal (004 is 12.5, 008 is 2.5).
+- New problems:
+  - 010's answer is 0 (crashes.py:81-84). BW-8 has no fatal fog crash day or night, so dropping the night filter still gives 0; only dropping the road filter (3) or counting serious as fatal (1) changes it. A weak case.
+  - Near duplicates: 007 repeats 005's question (injuries summed over crashes with 3+ vehicles) with two added filters, and 008 repeats 004's median; they test the same rules again.
+  - `./run.sh check task=houston-crash-qa` fails only on the expected "exactly 001.json ... 005.json" line.
+- **Suggested decision: revise-needed** — the staff review's main point (rebuild on real crash records such as TxDOT CRIS) is not addressed by the PRs; the new cases also add a zero-answer case (010) and two repeats of existing question kinds (007, 008).

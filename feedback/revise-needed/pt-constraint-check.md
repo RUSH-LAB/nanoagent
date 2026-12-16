@@ -63,3 +63,23 @@ TBA
 - What changed: no task change beyond PR #89: it carries #89's cases 006-010 for this task, identical to what #89 merged
 - Review points it touches: none beyond PR #89's; its report notes every harness fails pt-constraint-check case 002, whose verifier uses different tickers from its prompt
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Revise: case 002's prompt tickers (NVTX, ORBL, QNTM, HLXA, PWRG) differ from its verifier's (NVDA, AAPL, MSFT, UNH, XOM) | Still holds: case 002 and verifier_002.py are unchanged by the PRs |
+| Task prompt | Natural; limits and allowed list in the prompt, allocation attached or typed | 006-010 attach proposal.csv and state limits in one or two sentences, e.g. 006: "Our custodian rounds the cash balance. Will this pass a 20% name limit, 40% sector ceiling and 20% cash minimum?" Natural in tone, but 006's cash hint is a red herring (cash is exactly 0.20; the odd weight is JNJ 0.1999995) |
+| Skills | Six rules (max-position, max-sector, min-cash, disallowed-ticker, negative-weight, weights-sum), at-limit tolerance, Output format | Unchanged (`git diff 5e473e8e4 HEAD` touches no skill file) |
+| Verifier | Solver in verifiers/rules.py computes expected lines; exact verdict and violation set | Unchanged solver; verifier_006-010.py call `answer(...)` on `proposal("00N")`, the case's own CSV, with limits typed from the prompt (checked: they match each prompt). No rule beyond the skill |
+| Use cases | 001-005 | 001-010. Expected: 006 yes; 007 disallowed+max-position JPM, max-sector Financials, min-cash; 008 disallowed+negative OXY (Energy at limit 0.50); 009 weights-sum only (sum 0.999998); 010 max-sector Tech and Health (NVDA 0.2000000005 at limit). 007 repeats 001's pattern (one off-list name over the cap, its sector over, cash short); 008 repeats 003's negative-weight case; 006 (0.1999995) and 010 (0.2000000005, 0.1799999995) use weights no real proposal carries, written only to probe the tolerances |
+| Difficulty | Easy | Still Easy: same comparisons; the new cases add only more at-limit and tolerance probes |
+
+- Open points from the staff review:
+  - Case 002 prompt/verifier ticker mismatch: still open. use-cases/002.json lists NVTX, ORBL, QNTM, HLXA, PWRG; verifiers/verifier_002.py:6 still uses NVDA, AAPL, MSFT, UNH, XOM and expects `Compliant: yes`, where the prompt's holdings are all off the allowed list. PR #101's report notes every harness fails case 002.
+- New problems:
+  - Weak cases: 006 and 010 rely on 7- and 10-decimal weights (files/006/proposal.csv:5, files/010/proposal.csv:2,6) that only test the 1e-6 / 1e-9 tolerances; 007 and 008 are near-repeats of 001 and 003.
+  - `./run.sh check task=pt-constraint-check` fails only on the expected 001-005 file-count line.
+- **Suggested decision: revise-needed** — the review's blocking issue (case 002's prompt and verifier disagree) is unchanged; fix 002 with real tickers in both, and consider replacing 006/010's artificial decimals with realistic weights.

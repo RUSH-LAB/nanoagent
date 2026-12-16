@@ -58,3 +58,24 @@ TBA
 - Review points it touches:
   - Decision (technical, merge later; base of the lsh group): unchanged; five more cases.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Technical, merge later; base the other lsh tasks merge into | Still holds: PR #52 only added cases 006-010; skill, 001-005 and verifier code are unchanged |
+| Task prompt | Natural: "Could you normalize the variable and function names in word_count.py?..." | Still natural, varied senders: 009 "I just did a big rename pass on our chat bot's handlers.py and kept the old one as handlers_backup.py. I only meant to change names..." 007 ("same as we do for the other ops scripts") is terse but plausible |
+| Skills | canonicalize-snippet: func_N/var_N by first appearance, Python scoping, keep classes, imports, dunders | Unchanged (`git diff 5e473e8e4 HEAD` touches no skill file) |
+| Verifier | Code-computed from the case's files by canonical.py; ignores blank lines and trailing spaces; case 002's reply unchecked | Same: verifier_006-010 call `expected(case)` on the case's own files via `renamed.check_renamed`. Case 009 also asks a question (did anything besides names change?) whose reply is not checked |
+| Use cases | 001-005 | 001-010: new files are distinct, realistic code (gradebook, nginx log summary, API throttle/retry decorators, async chat-bot `match` handlers, library loans with classes) and exercise different rules: lambdas/comprehensions (006), `global` + `:=` in comprehensions (007), `nonlocal`/`global` ordering in nested decorators (008), `match` captures and `async` (009), classes and `:=` (010). No template reuse; none tests the stop-and-say-so rule |
+| Difficulty | TBA | Still not stated; 008 (global/nonlocal A-Z ordering across nested closures) and 009 (match patterns, `**rest` captures) are the hardest |
+
+- Open points from the staff review:
+  - Blank lines, trailing spaces, line endings and BOM ignored though the skill says keep them exactly: still open, `tasks/lsh-ast-canonicalizer/verifiers/renamed.py:17-18` (`lines()` drops blank lines and rstrips).
+  - Case 002's "which come out the same" reply unchecked: still open, `verifiers/verifier_002.py` only calls `check_renamed`.
+  - No case tests the stop-and-say-so rule: still open; 006-010 are all valid Python without `var_N`/`func_N` names.
+- New problems:
+  - Case 009's reply is unchecked: the two canonical files differ in exactly one line (`handlers.py` returns `f"skipped {var_23} from {var_23}"` where the backup has `{var_22}`, i.e. the skip message now uses the track for both), which is the answer the user asks for, but `verifiers/verifier_009.py` checks only the saved files.
+- **Suggested decision: technical** — PR #52 adds five good, distinct cases but changes nothing the technical decision rests on; the verifier gaps above (ignored blank lines, unchecked replies in 002 and 009) should be fixed before it merges with the other lsh tasks.

@@ -60,3 +60,23 @@ TBA
   - Verifier, Corner cases: unchanged; the new cases add look-alikes (self.items.pop() in a method, if inside a comprehension, set(...), a non-.py file in the folder), a 10-file batch and an all-none batch.
   - Difficulty: PR's Codex pilot 10/10 right, 4.9 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Revise (small fix): the key's file order depends on the computer's sort (case 004's Node.py) | Still holds, and now also hits case 007 (Sort.py); nothing else blocks |
+| Task prompt | Natural ("I'm putting together a Python practice set from MBPP…") | Natural, and more varied: 009 "Forwarding this from my co-instructor: \"I'm building the recursion unit…\"", 008 just "What concepts do these four use?" |
+| Skills | Custom ten-concept rubric with fixed tag order; "sorted by file name" | Unchanged (SKILL.md:34 still says only "sorted by file name") |
+| Verifier | Computed by tagger.py concepts() (ast walk) from each case's .py files; order is platform-dependent | Same tagger.py; verifier_006-010 call answer()/check_answer() on the case's own files. No rule beyond the skill, except the unresolved sort order |
+| Use cases | 001-005 | 001-010. 006 (homework with a README.txt beside it, recursion question, Stack with self.items.pop()), 007 (10 files, Counter/defaultdict/regex), 009 (recursion unit; merge.py's recursion is in merge_sort) are different in substance. Weak: 008 (three of four files are "none", one lambda) and 010 (8 of 9 files are exactly "comprehension", and the prompt names the one rule it tests) |
+| Difficulty | Medium | Medium; the PR's Codex pilot got 10/10 right with 4.9 mean tool calls, so the new cases may be easy |
+
+- Open points from the staff review:
+  - Answer order depends on the computer's file-name sort: still open. tagger.py:64 still uses `sorted(...glob("*.py"))` (case-sensitive on Linux/macOS, Sort.py and Node.py first) and SKILL.md:34 still says only "sorted by file name"; new case 007 adds Sort.py, so 004 and 007 can now fail on order alone. Fix: match lines by file name, or state plain character order in the skill.
+  - A file the verifier's Python cannot parse would crash it: still open, but no case has one (all 10 keys compute).
+- New problems:
+  - Case 006's files are written by the student, not taken from MBPP (verifier_006.py:1 "six hand-written intro-course homework solutions"); acceptable for a homework scenario, but they are not real data like the rest.
+- **Suggested decision: revise-needed** — The only blocker from the staff review (platform-dependent answer order) is unfixed and now affects two cases (004, 007); once lines are matched by file name, the task can move to done.

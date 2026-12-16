@@ -59,3 +59,24 @@ TBA
   - Decision (revise: no conversion between volume, weight and counts, so answers like flour in millilitres): not addressed; the skill and unit rules are unchanged.
   - Difficulty: PR's Codex pilot 10/10 right, 4.5 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Revise: no conversion between volume, weight and counts, so answers like flour to buy in ml and a full bag of flour flagged | Still holds: the skill and units.csv are unchanged, and the new cases repeat the problem (006 flags flour for a 5 lb bag against recipes in cups; 008 buys "butter 180 ml") |
+| Task prompt | Natural | Still natural: "Planning next week's food. Monday is turkey chili for the six of us with cornbread for 8 so there's leftovers..." (006) reads like a real message, with pantry items in the shopper's own units (a 5 lb bag, a stick of butter, two 28 oz cans) |
+| Skills | plan-groceries with units.csv; amounts never convert between families; flag an ingredient needed or held in two families | Unchanged (no diff under skill/) |
+| Verifier | Computed by rules.shopping from the case's recipes, pantry and units.csv; exact line match; pantry typed by hand per verifier | Same; groceries.py now reads several books (`recipes(case, books)`, groceries.py:34) so 007 can use two. Still computed by code from the case's files; no rule beyond the skill. Pantry still typed by hand (e.g. 008's "two 28 oz cans" as 56 oz, verifier_008.py:10) |
+| Use cases | 001-005 | 001-010. New ones differ in plan and pantry (party scaling 008, two books 007, repeated meal 009, near-empty pantry 010), but the data is reused: 006, 008 and 007's "Hart family recipes.txt" are the same file, and 009 and 010 are the same notebook. 006, 007 and 009 each hinge on a flag caused by the no-conversion rule (butter, flour, basmati), so they test the questionable rule again rather than something new |
+| Difficulty | TBA | Easy: the PR's Codex pilot got 10/10 with 4.5 tool calls on average; the expected lists are 13-21 lines, so most of the work is careful arithmetic |
+
+- Open points from the staff review:
+  - No conversion between volume, weight and counts (flour in ml, a bag of flour flagged, eggs flagged): still open; skill/plan-groceries/SKILL.md "## Units" still says "Amounts never convert between families", and the new cases add more of it: 006 expects `Flag: flour` for "a 5 lb bag of flour" (recipe flour in cups) and `Flag: butter` for "one stick of butter"; 007 `Flag: butter` for "a pound of butter"; 009 `Flag: basmati rice` for "about 3 cups of basmati" (book weighs it, 009/recipes.txt:16); 008 `Buy: butter 180 ml`. A shopper would not accept these as a shopping list.
+  - Names lower-cased vs "as the recipe book writes it": still only safe because every ingredient line in every book is lower case (headings are title case but are recipe names, not ingredients).
+  - Exact text match ("Buy: egg  2 count" fails): unchanged (groceries.py:64-74).
+  - Pantry typed by hand into each verifier: unchanged; 006-010 do the same.
+- New problems: the five new cases use only two recipe books between them (006 = 008 = 007's Hart book; 009 = 010), so the data is less varied than the case count suggests. The only `./run.sh check task=meal-plan-grocery` failure is the expected "exactly 001.json ... 005.json" line.
+- **Suggested decision: revise-needed** — the PR added cases but did not touch the skill's no-conversion rule, which the staff review asked to fix, and three of the five new cases' answers depend on flags a shopper would call wrong.

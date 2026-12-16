@@ -54,3 +54,20 @@ TBA
 - What changed: cases 006-010 added, each a level file (level_36, 42, 09, 47, 53 .txt) and a verifier. Skill and solver unchanged.
 - Review points it touches: Decision: the drop (a made-up block-puzzle game, a few lines of code the skill spells out, game-developer work) is not addressed: the new cases are more levels of the same game.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Drop: a made-up block-puzzle game, a few lines of code the skill spells out, game-developer work | Still holds: the PR only adds five more levels of the same made-up game; skill and solver are unchanged |
+| Task prompt | Natural ("Which of the pieces offered in level 7 fills the gap…") | Natural: 006 "Hey, quick sanity check before tonight's build goes out. Level 36 has that crooked little gap…"; 007 (nephew stuck), 009 (forwarded QA note) read like real messages |
+| Skills | Custom: the level file format and the slide-only (no turn, no mirror) rule; not reasonable | Unchanged (`skill/check-level-pieces/SKILL.md`); it still states the whole method (normalize both cell sets, compare), so the "skill" is the solution |
+| Verifier | Computed by `shapes.py` with `checks.fits` from the level file; exact set of names, case-insensitive | Same code; each new verifier calls `solve(case, file)` on its own level file. Expected: 006 E, 007 none, 008 A C F, 009 none, 010 B. No rule beyond the skill |
+| Use cases | 001-005 | 001-010: 006-010 are bigger trays (5-8 pieces) with more turned/mirrored and same-count decoys (007's A and C are a mirror and a half turn of the gap; 009 says the counts match, answer none; 010 a 7-cell C-shape with a mirrored E and padded B). Different levels, but the same template and the same one-line check |
+| Difficulty | Easy for a model with code | Slightly harder (more decoys, larger trays), still a set comparison any agent can script |
+
+- Open points from the staff review: the drop reason (made-up game, trivial check, no everyday need) is still open: no change to the skill, the game or the kind of question; 006-010 are more levels of it (`git diff 5e473e8e4 HEAD -- tasks/puzzle-solver` adds only cases, level files and verifiers).
+- New problems: three of ten cases now answer `none` (004, 007, 009), and 007 ("which one is it?") and 009 ("I think she just missed one") presuppose a fitting piece, so the answer pattern leans on "none". Minor: `checks.py` keeps an unused validator (`puzzle_problem`, `tasks/puzzle-solver/verifiers/checks.py:7-8`, 2-4 pieces named A-D, hole 3-6 cells) that every new level violates, and its docstring (line 2) cites `src/plugin/puzzle.py`, which is not in the repo; leftover code, it does not affect scoring.
+- **Suggested decision: visual-game** — the PR adds cases but leaves the reason for dropping untouched: a made-up game whose check is a few lines the skill already spells out.

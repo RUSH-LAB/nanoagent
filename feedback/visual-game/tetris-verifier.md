@@ -54,3 +54,20 @@ TBA
 - What changed: cases 006-010 added, each a screenshot.png of a board with the current piece and the pieces to come (006 a J with I, O, S to come; 007 a T with Z; 008 an L with I; 009 a J with O; 010 an O with I and T, where the best play clears the board). Skill, env, solver and cases 001-005 unchanged. Case 010's BOARD in its verifier was compared with its screenshot and matches; 006-009 were not compared.
 - Review points it touches: Decision (Drop: no player asks an AI where to drop a piece in a game played for fun, a visual reasoning test, the author's own puzzle scoring): not addressed; the new cases are more screenshots of the same kind.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Drop: no player asks an AI where to drop a piece in a game played for fun; a visual reasoning test with the author's own scoring | Still holds: PR #73 only added cases 006-010; skill, solver and verifier code are unchanged (`git diff 5e473e8e4 HEAD` touches only use-cases/ and verifier_006-010.py) |
+| Task prompt | Natural ("Stuck on today's puzzle in my block game...") | Still natural, e.g. 007: "Screenshot attached. T in hand, and the only piece left after it is a Z. Where do I put the T?" The need itself is still the problem, not the wording |
+| Skills | 10x8 board, clockwise rotations, columns from 1, score = cells left under the worst order of hidden pieces | Unchanged (skill/best-drop/SKILL.md identical to the reviewed version) |
+| Verifier | Exact worst-case search (search.grade) accepts any optimal drop; board typed by hand into each verifier_00N.py | Same code; 006-010 add only BOARD/PIECE/HIDDEN. I compared BOARD in verifier_006-009.py with each screenshot cell by cell: all match (010 was checked in the PR section) |
+| Use cases | 001-005 | 001-010. Each new case has its own board and piece set; optimal drops out of all legal ones: 006 1/34, 007 3/34, 008 1/34, 009 1/34, 010 4/36, with 2-4 distinct worst-case scores, so a wrong drop fails. 007, 008 and 009 have one hidden piece, so the skill's worst-order rule does not apply there (like 003); 008 is an easy board (a 4-deep well in column 10 for the coming I) |
+| Difficulty | Hard visual reading plus full look-ahead search | Same kind; 006 (three hidden pieces, one optimal drop) is the hardest new case, 008 the easiest |
+
+- Open points from the staff review: not a real user need, a visual reasoning test (Decision): still open, the new cases are more screenshots of the same kind (use-cases/006.json-010.json). Board typed by hand, a misread screenshot would go unnoticed (Verifier/Reasonable): still how it works (verifiers/verifier_006.py:6), but all ten boards now match their screenshots by inspection.
+- New problems: none. `./run.sh check task=tetris-verifier` fails only on the expected 001-005 count line.
+- **Suggested decision: visual-game** — the new cases are correct and distinct, but nothing changed the reason this task was set aside: it tests reading a game screenshot and searching drops, not a skill a real user would ask for.

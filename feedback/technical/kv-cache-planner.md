@@ -58,3 +58,24 @@ TBA
 - What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py); skill and solver unchanged
 - Review points it touches: Decision (technical, kept outside the release): unchanged by this PR. Verifier: the 10-case check passes on the merged branch
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Technical: a real need, but sizing a model's GPU memory is a job for AI engineers, kept outside the release | Still holds: PR #78 added only cases 006-010; the audience and the job are unchanged |
+| Task prompt | Natural (001: "I'm serving the model whose config is attached on one 80 GiB H100…") | 007 is natural ("Trying to squeeze the attached model onto a 24 GiB card…"); 008 and 010 read like a spec ("compute the exact parameter count, byte figures, and batch capacity"), and 006/010 hint the trap ("this multi-head model", "our multi-query attention checkpoint") |
+| Skills | Bundle; fixes the Llama-style parameter count, KV size and units | Unchanged (`skill/plan-kv-cache/SKILL.md` not in the PR diff) |
+| Verifier | Six labelled lines compared exactly; values computed by plan.py from config.json and the prompt's GPU, reserve, context, KV dtype | Same: verifier_006-010 call `lines()` with arguments that match each prompt (checked); the skill states every rule plan.py uses |
+| Use cases | 001-005 | 001-010; 006 (MHA by default, head_dim, bias, fp8), 007 (weights fit, one 64k sequence does not: max batch 0), 009 (float32 KV) add new paths; 008 and 010 are weak (below). Configs 006, 007, 009, 010 are not published models (e.g. 007 is a 40-layer Llama, 009 a 2560-wide Qwen2) |
+| Difficulty | Medium | Medium; unchanged |
+
+- Open points from the staff review: the staff review raised no verifier issue; the only point, too technical for the release, is still open and is by design (Decision above).
+- New problems:
+  - 008 repeats 003: `use-cases/files/008/config.json` is the same Llama 70B as 003 (diff only adds keys at their defaults), same answer shape (negative usable bytes, max batch 0; parameters 70553706496 in both).
+  - 010's bfloat16 KV dtype has no effect: the weights are float16, also 2 bytes (`use-cases/files/010/config.json`), so taking the weights' dtype by mistake still passes; 008's bfloat16 equals its own torch_dtype too.
+  - 006 is labelled `Gemma2ForCausalLM` (`use-cases/files/006/config.json:3`) but is not a real Gemma 2 config (no num_key_value_heads, attention_bias true, vocab 128000), and the skill's Llama formula does not count Gemma 2's extra norms, so the expected count is not the real model's.
+  - The verifiers' docstrings name the trap each case tests (e.g. `verifiers/verifier_010.py:1` "MQA (kv_heads=1), omitted optional booleans"); not seen by the agent, harmless.
+- **Suggested decision: technical** — The new cases are verified correctly and the task is unchanged, so the decision stays technical. If it is ever released, replace 008 and 010, and 006 with a real config.

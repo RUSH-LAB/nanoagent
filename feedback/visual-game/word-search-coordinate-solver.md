@@ -54,3 +54,20 @@ TBA
 - What changed: use-cases/006-010.json with files/006-010/ (a puzzle .txt each) and verifiers/verifier_006-010.py added, each using the task's shared solver; skill, solver and cases 001-005 unchanged. 006 DRUM found in three places, one answer per word; 007 a word whose first letters appear but not the whole word; 008 words from another puzzle's list (missing words); 009 words that read as other words backwards, two on the same squares (the start end matters); 010 one-letter element symbols in the bank
 - Review points it touches: Decision: the task stays in visual-game/ as dropped; the PR adds cases and does not change the job, so the drop reason (generators print the key; a textbook grid search) is not addressed. Task prompt: five more prompts; 010's 'The one-letter symbols in the bank are intentional' exists to steer past the edge case
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Drop: generators print the key; a textbook 8-direction grid search | Still holds: the PR adds cases only; the job, skill and solver are unchanged |
+| Task prompt | Natural (001: "I made this word search for my second graders...") | 006-009 natural (006: "I'm leaving this instrument puzzle for the substitute who has my band class on Friday..."); 010's "The one-letter symbols in the bank are intentional" is there to steer past the edge case |
+| Skills | 1-based cells, map directions, a scan-order rule for repeated spots, fixed `<answer>` lines | Unchanged (`skill/word-search-key/SKILL.md` not in the diff) |
+| Verifier | Code: rules.py solves the attached puzzle with the skill's order; lenient on line order | Unchanged; verifier_006-010 call the same `wordsearch.solve` on each case's own .txt, so answers are computed, not typed |
+| Use cases | 001-005: missing word, repeats, palindromes, garden, 15x15 states | 001-010; 006-009 repeat earlier situations: 006 (DRUM in three places) = 002, 009 (words reversed on the same squares) = 003, 007 and 008 (missing words) = 001/004; 010 (one-letter symbols) is the only new rule. 008 is weak: every answer is "not found" and the prompt says the list was pasted onto the wrong puzzle |
+| Difficulty | Easy | Easy; 010 adds a corner (a one-letter word gets direction N by the order rule) that the skill covers only implicitly |
+
+- Open points from the staff review: drop reason (generators print the key; a textbook grid search) still open, nothing in the PR addresses it; format leniency (line order not checked, `verifiers/wordsearch.py:12` regex accepts "1 2 3 4 E") still open.
+- New problems: 008's answer is all six lines "not found" (solver output), a degenerate case whose prompt already gives the answer; 010's bank of capitalized element symbols (HE, CL, ZN) is a contrived puzzle, and the expected "O: row 2 col 2 to row 2 col 2, N" relies on applying the direction order to a one-letter word, which the skill does not state directly.
+- **Suggested decision: visual-game** — the new cases mostly repeat the old ones and the task is still a textbook grid search whose key generators already print; keep it dropped.

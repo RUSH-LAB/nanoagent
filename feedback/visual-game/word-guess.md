@@ -56,3 +56,20 @@ TBA
   - Decision (drop: refereeing a Wordle-style game is developer testing and a game): not addressed; the new cases recast it as support and QA work on logs.
   - Difficulty: PR's Codex pilot 7/10 right, 5.5 mean tool calls (005, 008, 009 wrong: attempts miscounted).
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Drop: refereeing a Wordle-style game is developer testing of a game played for fun; the game itself marks the tiles. | Still holds: the new cases reframe it as support and QA ("what should the game have shown"), but the work is the same game referee the app's own code does. |
+| Task prompt | Natural; 001 states the hidden word and guesses inline ("I'm writing tests for the word game I'm building..."). | Natural: 006 opens "A player swears the app scored their game wrong on November 2nd. I pulled the analytics events from their session..."; the guesses and answer now come from attached logs, not the prompt. |
+| Skills | score-game: six scored attempts, invalid guesses cost nothing, later guesses unplayed, two-pass HIT/NEAR/MISS. | Unchanged (PR #56 touched no skill file). |
+| Verifier | Code (rules.py, apart from the student's code) from the prompt's guesses and words.txt; every line exact. | Same check_game/rules.py; 006-010 read answer and guesses from the case's own files (events log, ticket regex, bug-report JSON, replay regex, CSV filtered by player and puzzle, sorted by time). No rule beyond the skill: trailing space and accents in 008 are invalid by "exactly five ASCII letters". |
+| Use cases | 001-005 | 001-010. 006-010 differ from 001-005 in where the game comes from (event log with noise events, support ticket, French-keyboard bug report, debug replay, multi-player export with a `jun_park` decoy); the rules exercised are the ones 001-005 already cover (case, invalid, unplayed, repeated letters, six attempts), plus 007's answer missing from the word list. Same words.txt in all ten (identical md5). No weak case. |
+| Difficulty | Not stated. | PR's Codex pilot 7/10 right (005, 008, 009 wrong: attempts miscounted). |
+
+- Open points from the staff review: the Drop decision (developer testing, a game, the game itself does it): still open; the new prompts ask what the game "should have shown" (tasks/word-guess/use-cases/007.json:2, 009.json:2), which is the game's own job.
+- New problems: rules.py still describes itself against the student's code and README ("written again apart from src/plugin/rules.py", "under the README's rules", tasks/word-guess/verifiers/rules.py:1,41), files not in this task; a comment only, the check is unaffected.
+- **Suggested decision: visual-game** — the PR adds realistic log-based cases but does not change what the task is, a referee for a word game; keep it in visual-game (drop).

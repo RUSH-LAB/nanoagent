@@ -57,3 +57,22 @@ TBA
 - What changed: verifiers/generator.py removed; the verifiers no longer recompute EXPECTED from the seeded generator but read the case's own CSV in use-cases/files/<case>/ and decide each column with a new solver, verifiers/columns.py (header first: a clear header names the field or a non-field; a vague or opaque header leaves a group of fields and the values decide; a column the reading leaves undecided, or two columns on one field, makes expected() refuse the case). verifiers/vocab.py rewritten as the header vocabulary columns.py reads; mapping.py and verifier_001-005 rewritten to call it. Cases 006-010 added: 006 a German shop export (semicolon CSV, kunden_export.csv), 007 a Salesforce contacts report, 008 an order system with only numbered fld_xx headers, 009 a Spanish gym member list, 010 a French partner export. SKILL.md, env/ and cases 001-005's prompts and files unchanged; EXPECTED of 001-005 is the same as before the PR.
 - Review points it touches: Verifier, Reasonable: the review's reason says the expected lines come from the seeded generator in verifiers/generator.py; that file is gone and EXPECTED is now computed from each case's CSV by columns.py. Verifier, Corner cases: the new solver refuses a case it cannot decide or one with two columns on one field. Task prompt: five more prompts (006-010), from a German shop owner, a marketing team, an old order system, a Spanish gym manager and a forwarded French partner note.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Technical: a data team's import step, not an everyday need | Still holds; the PR added cases and a new solver but did not change what the task is |
+| Task prompt | Natural ("We're importing a French partner's customer list into our CRM…") | Natural and more varied: 006 "Hallo! I run a small online shop in Freiburg … Excel saved it", 008 "Our old order system only exports numbered columns, no real names" |
+| Skills | 14 fields, read header and values together, non-field headers unmapped, `<answer>` lines | Unchanged (SKILL.md not touched by the PR) |
+| Verifier | Expected lines from the seeded generator (verifiers/generator.py) | Computed by columns.py `mapping()` from each case's own CSV (header vocab in vocab.py, then values); it refuses a column it cannot decide or two columns on one field (columns.py:241, :245). All 10 keys compute; 001-005 keys are unchanged. Header judgments in vocab.py the skill only implies through its general rule: DNI and Cuota mensual are non-fields (vocab.py:344-345), Provincia is `state` (vocab.py:198) |
+| Use cases | 001-005 | 001-010. 006 (German semicolon CSV, `Name` holding surnames → last_name, Bonuspunkte unmapped), 007 (Salesforce report: Salutation, Lead Source, Last Activity unmapped), 009 (Spanish gym: DNI and monthly fee unmapped, Total pagado is lifetime_value), 010 (French: Dernière connexion, Société, Points fidélité unmapped, CA total) differ in substance from 001-005 and each other, with realistic headers. Weak: 008 (see below) |
+| Difficulty | Medium | Medium; 006/007/010 have mostly clear headers in a known vendor or language layout, so they are likely easier than 001-005 |
+
+- Open points from the staff review: none raised (Corner cases "None found"); the review's Verifier reason naming verifiers/generator.py is out of date, as the PR section says.
+- New problems:
+  - Case 008's `fld_06` (dates 2012-2020, opaque header, from an "old order system") is keyed `signup_date`, but such a column could as well be a last-order date, which the skill says is not imported; with no header the values cannot tell the two apart. The solver forces the choice by dropping `unmapped` for opaque headers (columns.py:171 allows both, columns.py:222 removes `unmapped`). Fix: make the dates fit only a signup (e.g. a header that hints it, or another column that rules out the alternative), or drop the column.
+  - The new cases' values are still generated, not real: 006's PLZ and city do not match (79951 and 79615 "Freiburg", 8461 "Graz"); harmless to the answer, since postal_code and city are decided by header.
+- **Suggested decision: technical** — The task still fits technical; the verifier is now computed from each case's own file and the new cases add real variety. Case 008's ambiguous date column should be fixed before a sweep.

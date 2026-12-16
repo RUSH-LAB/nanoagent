@@ -65,3 +65,24 @@ TBA
 - What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) on the same BART GTFS feed as 001–005, each attaching google_transit.zip (closures a bus bridge gets round in 007 and 010, none in 009); skill and solver unchanged
 - Review points it touches: Decision (revise: the rider should ask only the question and the agent download BART's timetable): not addressed; the new prompts still attach the GTFS zip ("The GTFS zip from BART's site is attached"). Verifier: the 10-case check passes on the merged branch
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Revise: the rider should only ask the question and the agent should fetch BART's timetable from bart.gov | Still holds: all ten prompts still attach the GTFS zip |
+| Task prompt | Too structured (001: "I grabbed BART's GTFS file from their developer page") | Still too structured. New case 006: "I just started a job near Pleasant Hill BART and for now I'm staying with my cousin near Berryessa. … I downloaded BART's GTFS feed and attached it." The questions are natural, but every one of 006-010 ends with the rider attaching the feed |
+| Skills | Bundle that reads GTFS (platforms under stations, bus bridges, usual ride minutes), routes around closures | Unchanged (`git diff 5e473e8e4 HEAD` shows no change under skill/) |
+| Verifier | Code builds the network from the case's google_transit.zip (trips.py, routes.py) and accepts any route as fast as the best | Unchanged; verifier_006-010 call the same `expected`/`check_route` with the start, goal and closures. Every rule it checks is in SKILL.md. `./run.sh check task=metro-route-planner` fails only on the expected 5-case count |
+| Use cases | 001-005: no route (001), platform names (002), Glen Park bus bridge (003), whole system (004), bus bridge loses to trains (005) | 001-010, same feed (files 006-010 are byte-identical to 001's). 007 is new in substance (Fremont closed, only the Union City-Warm Springs bus bridge gets round it). The rest repeat older shapes: 006 and 008 are plain no-closure rides like 002/004/005; 009 is a second "no route" like 001; 010 uses the same 24th Street-Daly City bus bridge as 003 |
+| Difficulty | Medium | Medium; no harder cases added |
+
+- Open points from the staff review:
+  - Prompts attach BART's developer GTFS file: still open, e.g. use-cases/007.json:2 "The GTFS zip from BART's site is attached", use-cases/009.json:2 "Feed attached."
+  - Seconds dropped when computing minutes (trips.py:19-21), not stated in the skill: no effect on answers, since every arrival and departure time in the feed ends in `:00`.
+  - Closed start or goal station not handled: still no case has one (006-010 closures are all intermediate stations).
+  - Trains running through a station closed for police activity (001): unchanged; the skill's rule decides it.
+- New problems: 006-010 add little coverage: 4 of 5 repeat a scenario 001-005 already test (006/008 no closures, 009 no route, 010 the 003 bus bridge).
+- **Suggested decision: revise-needed** — The staff's revision (the rider only asks, the agent downloads BART's timetable) is not done in any case, and most new cases repeat old scenarios.

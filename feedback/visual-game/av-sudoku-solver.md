@@ -55,3 +55,20 @@ TBA
 - What changed: cases 006-010 added, each a screenshot.png and a verifier holding the givens read from it as facts and solving with the shared solver (grid.py): 006 the player's entries in blue, one wrong; 007 givens with no solution though no row, column or box repeats (checked: the givens in verifier_007.py match the screenshot); 008 an expert puzzle with the player's pencil notes in many cells; 009 a nearly finished puzzle, most cells the player's; 010 a dark mode screenshot, givens in white and entries in teal. SKILL.md, env/, cases 001-005 and the solver unchanged.
 - Review points it touches: Task prompt: five more prompts. Difficulty: the review's reason (keep only the printed givens, ignore the player's entries and notes; some puzzles have no solution) is now exercised by entries (006, 009), notes (008), dark mode (010) and an unsolvable puzzle (007). Decision: the task stays in visual-game/; the PR does not bear on that decision.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | visual-game (box not ticked) | Still holds: PR #63 only added cases 006-010. SKILL.md, sudoku.py, grid.py and 001-005 are unchanged, and the task is still about reading a sudoku from a screenshot. |
+| Task prompt | Natural ("I've been staring at this one for ages and I'm stuck. Can you finish it for me?") | Still natural: "The app keeps telling me I've made a mistake somewhere but it won't say where, and I've used all my hints for today..." (006). None of the prompts says how to read the grid. |
+| Skills | solve-sudoku: givens are the plain-colour digits; skip entries and notes; "No solution" when none; nine-row answer block | Unchanged. |
+| Verifier | Backtracking solver computes the answer from givens typed by hand from each screenshot; exact match of all nine rows or "No solution" | Unchanged and still computed by code (grid.py:13-16). I checked the typed GIVENS of 006-010 against their screenshots and they all match. Each case has exactly one solution, except 005 and 007, which have none (I counted with a separate solver). It checks no rule the skill doesn't state. |
+| Use cases | 001-005 | 001-010, each a different grid. In 006 the player's wrong entry is r9c9 = 3 (should be 2), so counting entries as givens gives "No solution". 007 has no solution although nothing repeats. 008 has pencil notes in most cells (24 givens). 009 is almost finished, with 9 cells empty. 010 is in dark mode. Weak: in 009 and 010 every player entry is correct, so solving with the entries counted as givens gives the same grid. Neither case tests the "leave entries out" rule; they only test reading the screenshot. |
+| Difficulty | Medium | Medium. Only 006 (a wrong entry) and 008 (notes) are harder to read. 009 is easier, because its answer is mostly already on screen. |
+
+- Open points from the staff review: the givens are typed by hand and no code checks them against the image. This is still how it works, but the 006-010 givens match their screenshots. "No solution" must still match exactly (grid.py:32-34), which is the form the skill's Output format gives.
+- New problems: 009 and 010 don't test the entries-vs-givens rule (see Use cases). grid.py:28 says "gen.py counts them", but there is no gen.py in verifiers/. The claim itself is true: each case has one solution or none. `./run.sh check task=av-sudoku-solver` gives only the expected error that 006-010 are present.
+- **Suggested decision: visual-game** — the new cases are real screenshots, their givens are typed correctly, and the answers are computed by code, so nothing changes the reason the task is in visual-game. If staff want more coverage, 009 or 010 could include a wrong player entry, as 006 does.
