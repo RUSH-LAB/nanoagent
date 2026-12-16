@@ -49,3 +49,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #49 (as620-rgb, as620 and yh207): Add use cases 006-010 to the ten tasks of as620 and yh207
+- Merged: no: the PR's contact-deduplicator cases 006-010 were written against the student's solver from before the staff rebuild (commits 020d2087e, f5389ceca: phone numbers compared with libphonenumber in E.164, read in the person's country). Their verifiers call contacts.expected(case, file[, columns]) without a region, and the PR states its case 009 expects phones with and without +1 not to match, the rule the staff fix replaced. On the merged branch `./run.sh check` with cases widened to 001-010 fails on contact-deduplicator 006-010 (verifier_010.py: AttributeError: 'tuple' object has no attribute 'upper' in phonenumbers.parse; 006-009 fail to load). The PR is merged whole or not at all. The other nine tasks' cases pass the stock check (only the expected 001-005 line) and the widened check.
+- What changed: added use cases 006-010 (same-location and same-industry questions on the YC export: Lucira Health's location, Checkr's batchmates tagged Industrials, Algolia, Coinbase, Benchling; 006 answers Total: 0 since Emeryville is not San Francisco; verifier_006.py-010.py). Skill, cases 001-005 and the shared solver unchanged.
+- Review points it touches:
+  - Decision (mergeable into vc-report-generator): not addressed; the task stays separate.
+- Your update:
