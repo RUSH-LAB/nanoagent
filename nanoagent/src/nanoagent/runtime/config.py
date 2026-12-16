@@ -242,6 +242,11 @@ class AgentConfig(Config):
     # NDJSON event stream: one line per streamed fragment / step / tool call / run end, for a UI
     # or a log tailer to consume live (see :mod:`nanoagent.execution.events`). null = don't write one.
     events: str | None = MISSING
+    # How many of the latest reasoning traces each model request replays as `reasoning_content`
+    # (see nanoagent.core.messages.keep_recent_reasoning). DeepSeek and Qwen bill every replayed
+    # trace as input on every later request; 1 keeps only the trace behind the newest tool call.
+    # null = replay all, as before.
+    reasoning_history: int | None = None
 
     def __post_init__(self) -> None:
         # max_steps caps the rollout loop's turns; a non-positive value makes the loop

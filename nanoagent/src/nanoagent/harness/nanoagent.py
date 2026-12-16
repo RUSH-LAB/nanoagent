@@ -28,6 +28,7 @@ class NanoAgentConfig(Config):
     skills: str | None = MISSING
     context_files: list[str] = MISSING
     events: str | None = MISSING
+    reasoning_history: int | None = None
 
     def runtime(self, *, system_prompt: str) -> AgentConfig:
         return AgentConfig(
@@ -40,6 +41,7 @@ class NanoAgentConfig(Config):
             skills=self.skills,
             context_files=self.context_files,
             events=self.events,
+            reasoning_history=self.reasoning_history,
         )
 
 
