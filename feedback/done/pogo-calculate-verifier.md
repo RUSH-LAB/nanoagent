@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #73 (hosung-k1m, hk63): hk63 - add rsu-next-vest and cases 006-010 for dinner-plan-verifier, minesweeper-verifier, pogo-calculate-verifier, tetris-verifier
+- Merged: yes (on the merged branch the 10-case check passes for all ten cases)
+- What changed: cases 006-010 added (prompt-only): 006 a weather-boosted Mewtwo raid catch; 007 a Gible hatched from an egg received at trainer level 41 (now 42); 008 a wild Raichu, not the Alolan form, with a zero-star appraisal; 009 a wild Larvitar at trainer level 44, no weather boost; 010 a Dragonite from field research claimed to be a hundo (no spread fits: none). Skill, env and cases 001-005 unchanged.
+- Review points it touches: Task prompt: five more prompts. Difficulty: the new cases turn on encounter rules (weather-boosted raid level, egg level from when the egg was received, Alolan versus normal form, an appraisal, a research catch whose claimed IVs are impossible).
+- Your update:
