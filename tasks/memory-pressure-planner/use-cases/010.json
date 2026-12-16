@@ -1,0 +1,8 @@
+{
+  "prompt": "Game jam rig, 32 GB, and I want it at 24000 MB used or less before I start the playtest build. Windows is eating 6000 MB. Unity is what I'm working in, and Photoshop has unsaved sprite edits. Task Manager's list is in task_manager.csv and the reload times are in reopen_times.txt. Cheapest thing to close?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "task_manager.csv": "use-cases/files/010/task_manager.csv",
+    "reopen_times.txt": "use-cases/files/010/reopen_times.txt"
+  }
+}

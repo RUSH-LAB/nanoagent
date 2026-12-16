@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you do kitchen payroll from the attached time clock export? It's the full two week period. I need each person's regular hours, overtime hours and gross, and flag any shift that's missing a clock out so I can chase it down.",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "kitchen_timeclock.csv": "use-cases/files/010/kitchen_timeclock.csv"
+  }
+}

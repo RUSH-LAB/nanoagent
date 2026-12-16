@@ -1,0 +1,9 @@
+Course,Title,Credits,Prerequisites
+LING 200,Introduction to Linguistics,3,
+CS 125,Introduction to Computer Science,4,
+LING 301,Phonology,3,LING 200
+LING 310,Syntax,3,LING 200
+CS 225,Data Structures,4,CS 125
+LING 406,Computational Linguistics,3,LING 310; CS 225
+STAT 200,Statistical Analysis,3,
+LING 490,Senior Thesis,2,LING 406; LING 301; STAT 200

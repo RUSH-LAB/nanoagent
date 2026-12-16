@@ -1,0 +1,6 @@
+Thunderbird: 7 s
+GIMP: 11 s
+LibreOffice Calc: 9 s
+VLC: 2 s
+Firefox: 14 s
+Signal: 3 s

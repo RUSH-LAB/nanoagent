@@ -1,0 +1,7 @@
+Chrome: 10 s
+OBS: 9 s
+Rider: 30 s
+Spotify: 5 s
+Blender: 28 s
+Unity: 60 s
+Discord: 7 s

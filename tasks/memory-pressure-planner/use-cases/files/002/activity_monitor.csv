@@ -1,0 +1,20 @@
+Process,App,Memory (MB)
+Xcode,Xcode,2080
+Simulator,Simulator,1650
+Safari,Safari,730
+Figma,Figma,700
+Preview,Preview,700
+SourceKitService,Xcode,670
+Slack,Slack,510
+launchd_sim,Simulator,490
+XCBBuildService,Xcode,350
+Figma Helper (Renderer),Figma,320
+Spotify,Spotify,270
+SpringBoard,Simulator,260
+Safari Web Content,Safari,240
+Spotify Helper (Renderer),Spotify,230
+Slack Helper (Renderer),Slack,200
+Slack Helper (GPU),Slack,190
+Safari Web Content,Safari,170
+Safari Networking,Safari,160
+Figma Helper (GPU),Figma,80

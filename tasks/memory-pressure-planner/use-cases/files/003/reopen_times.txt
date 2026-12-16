@@ -1,0 +1,4 @@
+Calendar: 2 s
+Firefox: 7 s
+Terminal: 1 s
+Zoom: 10 s

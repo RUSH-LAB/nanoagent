@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm on the pre-med track and my adviser said to cap it at 12 credits a semester so I can keep working at the lab. Attached is what the degree planner says I still need. Can you plan it out semester by semester?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "remaining_courses.csv": "use-cases/files/006/remaining_courses.csv"
+  }
+}

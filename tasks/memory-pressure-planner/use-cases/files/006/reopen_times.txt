@@ -1,0 +1,6 @@
+Simulator: 18 s
+Docker: 25 s
+Xcode: 40 s
+Spotify: 4 s
+Safari: 7 s
+Slack: 6 s

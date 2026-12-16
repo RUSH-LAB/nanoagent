@@ -1,0 +1,74 @@
+BEGIN:VCALENDAR
+PRODID:-//Microsoft Corporation//Outlook 16.0 MIMEDIR//EN
+VERSION:2.0
+METHOD:PUBLISH
+X-WR-CALNAME:Lena
+BEGIN:VTIMEZONE
+TZID:Pacific Standard Time
+BEGIN:STANDARD
+DTSTART:16011104T020000
+RRULE:FREQ=YEARLY;BYDAY=1SU;BYMONTH=11
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:16010311T020000
+RRULE:FREQ=YEARLY;BYDAY=2SU;BYMONTH=3
+TZOFFSETFROM:-0800
+TZOFFSETTO:-0700
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T090000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%Y%m%d}}T170000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E0080000007433C0501250A9F66BA3257EF4
+STATUS:CANCELLED
+SUMMARY:Leadership offsite (Sausalito)
+LOCATION:Cavallo Point
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%Y%m%d}}T090000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%Y%m%d}}T120000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E00800000011F3FE86E19C3B19B141CCD337
+STATUS:CONFIRMED
+SUMMARY:Interviews
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%Y%m%d}}T130000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+3d|%Y%m%d}}T140000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E008000000F30F8A131EC5905801241EA0CC
+STATUS:CONFIRMED
+SUMMARY:Exec staff
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+BEGIN:VEVENT
+CLASS:PUBLIC
+CREATED:{{-9d|%Y%m%d}}T171204Z
+DTSTART;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+4d|%Y%m%d}}T100000
+DTEND;TZID=Pacific Standard Time:{{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+4d|%Y%m%d}}T110000
+DTSTAMP:{{-1d|%Y%m%d}}T140533Z
+UID:040000008200E00074C5B7101A82E00800000099E85E3852AB5CAE9C05F61D2D
+STATUS:CONFIRMED
+SUMMARY:Board prep
+TRANSP:OPAQUE
+X-MICROSOFT-CDO-BUSYSTATUS:BUSY
+X-MICROSOFT-CDO-IMPORTANCE:1
+END:VEVENT
+END:VCALENDAR

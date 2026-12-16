@@ -1,0 +1,10 @@
+{
+  "prompt": "Mei, Sven and Odalys work late shifts, noon until 8pm. I need to get the three of them in a room for 3 hours on {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon|%A %o}}, {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+1d|%A %o}} or {{+7d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon>work>mon+1d>work-1d>mon+2d>work-2d>mon+3d>work-3d>mon+4d>work-4d>mon+2d|%A %o %B}}. Their calendar exports are in the folder. What's the earliest 3 hour window they're all free?",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "Mei.ics": "use-cases/files/010/Mei.ics",
+    "Odalys.ics": "use-cases/files/010/Odalys.ics",
+    "Sven.ics": "use-cases/files/010/Sven.ics"
+  }
+}
