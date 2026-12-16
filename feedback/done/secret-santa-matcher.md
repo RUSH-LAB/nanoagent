@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #99 (jackdzi, jd125): add cases 006-010 for baseball-elimination-proof, chord-chart-transpose, crossword-grid-numbering, degree-audit-checker, secret-santa-matcher
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json and verifiers/verifier_006-010.py added (no files, as in 001-005: each verifier lists the group and the ruled-out pairs from its prompt and solves with the shared santa.py); skill, solver and cases 001-005 unchanged. 006 six friends in one loop, last year's draw rules out only the same giver to the same person (read both ways, no draw exists); 007 a six-person family where two people can each receive only from the same giver: Impossible; 008 ten people over two households with couples, four of last year's draws and a request; 009 an office swap where mutual pairs are allowed; 010 a book club loop with a member who dropped out still in last year's draws
+- Review points it touches: Verifier, Corner cases: adds a second Impossible case (007, after 001-005's) with a different cause, a mutual pair allowed outside a loop (009) and a departed member in last year's draws (010). Task prompt: five more prompts
+- Your update:

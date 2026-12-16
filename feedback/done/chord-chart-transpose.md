@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #99 (jackdzi, jd125): add cases 006-010 for baseball-elimination-proof, chord-chart-transpose, crossword-grid-numbering, degree-audit-checker, secret-santa-matcher
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/ (a chart .txt each) and verifiers/verifier_006-010.py added, each calling the shared transpose_chart on the case's chart and target key; skill, solver and cases 001-005 unchanged. 006 G to Gb: letters stay, accidentals move, Bbb becomes A; 007 Gb to F#: same pitch, every note respelled (Db/F to C#/E#, C## to D); 008 Am to Fm over a chromatic bass: slash basses move, a parenthesised suffix is copied; 009 Ab to E: section labels 'A' and 'B' are not chords; 010 Eb to F for a B flat trumpet: passing diminished chords keep their letter (Edim7 to F#dim7)
+- Review points it touches: Verifier, Corner cases: adds double flats and double sharps (006, 007), enharmonic respelling at the same pitch (007), parenthesised suffixes (008) and section labels that look like chords (009). Task prompt: five more prompts
+- Your update:
