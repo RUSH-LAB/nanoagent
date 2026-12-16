@@ -1,0 +1,54 @@
+\paragraph{rumor-traceback.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 27,750 & 33,616 & 5,131 & 10/10 & 11.7 \\
+deepseek-v4.1-flash-1017 & pi & 8,653 & 14,110 & 3,070 & 10/10 & 8.1 \\
+deepseek-v4.1-flash-1017 & pi-batch & 1,382 & 6,257 & 2,155 & 10/10 & 6.0 \\
+deepseek-v4.1-flash-1017 & pi-cleaner & 166 & 5,136 & 2,333 & 9/10 & 6.6 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi-cleaner, case 003: version 2: name should be 'Divya', got 'Sanjay'.
+
+\paragraph{prompt-book.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 111,962 & 126,430 & 17,577 & 10/10 & 31.5 \\
+deepseek-v4.1-flash-1017 & pi & 42,406 & 53,509 & 11,006 & 10/10 & 23.5 \\
+deepseek-v4.1-flash-1017 & pi-batch & 2,765 & 11,354 & 7,566 & 6/10 & 15.8 \\
+deepseek-v4.1-flash-1017 & pi-cleaner & 19,430 & 28,071 & 9,454 & 7/10 & 18.2 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi-batch, case 001: speech 2.13: cue words should be 'very determined cat.', got 'a determined cat'; deepseek-v4.1-flash-1017, pi-batch, case 003: speech 1.12: cue speaker should be 'SOL', got 'PRIYA'; deepseek-v4.1-flash-1017, pi-batch, case 005: speech 2.11: cue words should be "tower. There's fog.", got "There's fog"; deepseek-v4.1-flash-1017, pi-batch, case 010: speech 2.8: number should be '2.8', got '2.5a'; deepseek-v4.1-flash-1017, pi-cleaner, case 001: speech 1.11: cue words should be 'me that fetches?', got 'that fetches'; deepseek-v4.1-flash-1017, pi-cleaner, case 005: speech 2.21: number should be '2.21', got '2.19'; deepseek-v4.1-flash-1017, pi-cleaner, case 009: speech 2.35: cue words should be 'No.', got 'Perhaps'.
+
+\paragraph{allergy-table.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 65,318 & 75,331 & 16,618 & 10/10 & 34.1 \\
+deepseek-v4.1-flash-1017 & pi & 26,458 & 36,742 & 10,674 & 10/10 & 31.9 \\
+deepseek-v4.1-flash-1017 & pi-batch & 2,368 & 11,134 & 9,308 & 10/10 & 22.3 \\
+deepseek-v4.1-flash-1017 & pi-cleaner & 6,566 & 15,169 & 9,329 & 10/10 & 21.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{deposit-check.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 16,333 & 20,209 & 3,350 & 10/10 & 9.0 \\
+deepseek-v4.1-flash-1017 & pi & 4,339 & 9,201 & 2,078 & 10/10 & 6.2 \\
+deepseek-v4.1-flash-1017 & pi-batch & 704 & 4,744 & 1,488 & 10/10 & 4.6 \\
+deepseek-v4.1-flash-1017 & pi-cleaner & 819 & 4,986 & 1,685 & 10/10 & 4.9 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{bed-plan.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & codex & 21,094 & 25,463 & 4,516 & 10/10 & 10.2 \\
+deepseek-v4.1-flash-1017 & pi & 3,917 & 9,914 & 2,486 & 10/10 & 6.9 \\
+deepseek-v4.1-flash-1017 & pi-batch & 2,125 & 6,871 & 2,611 & 10/10 & 6.5 \\
+deepseek-v4.1-flash-1017 & pi-cleaner & 1,280 & 5,975 & 2,282 & 10/10 & 6.1 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.

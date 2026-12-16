@@ -1,0 +1,23 @@
+Over all 50 cases, \texttt{pi-cleaner} used \CleanerVsBatch\% \emph{more} input tokens per run than the uncleaned control
+\texttt{pi-batch}, with the same number of runs right. The hypothesis is not supported. Both variants used far fewer tokens than plain
+\texttt{pi} (the control \BatchBelowPi\% fewer), so that saving comes from reading everything at once, not from cleaning, and it was paid
+for in accuracy. Task by task (input tokens per run, control then cleaner):
+
+\paragraph{rumor-traceback} (\RumorBatchInput{} and \RumorCleanerInput). Chats repeat no whole paragraphs, so cleaning shortened nothing
+(\RumorShorter\%). The difference is run-to-run variation, as is the cleaner's one wrong answer.
+
+\paragraph{prompt-book} (\PromptBatchInput{} and \PromptCleanerInput). The files were \PromptShorter\% shorter after cleaning, yet the run
+average was much higher: \PromptCleanerExtraRuns{} cleaner runs, against \PromptBatchExtraRuns{} control run, went back to the files with more
+tool calls, and every later call resends everything. In the \PromptQuiet{} cases where neither variant did that, the cleaner used fewer
+tokens (\PromptCleanerQuietInput{} against \PromptBatchQuietInput). Both variants lost accuracy against plain \texttt{pi}.
+
+\paragraph{allergy-table} (\AllergyBatchInput{} and \AllergyCleanerInput). Files were \AllergyShorter\% shorter. The same pattern holds:
+\AllergyCleanerExtraRuns{} cleaner runs made extra calls against \AllergyBatchExtraRuns{} for the control; in the \AllergyQuiet{} cases
+without them the cleaner used \AllergyCleanerQuietInput{} tokens against \AllergyBatchQuietInput. Every run was right.
+
+\paragraph{deposit-check} (\DepositBatchInput{} and \DepositCleanerInput) and \textbf{bed-plan} (\BedBatchInput{} and \BedCleanerInput).
+Files are short with little repetition (\DepositShorter\% and \BedShorter\% shorter), and the two variants are close. Every run was right.
+
+\paragraph{A caution about the split above.} Choosing the cases without extra calls was done after seeing the results, on few cases, with one
+run each. It suggests why the idea failed; it does not show that the idea works. A next experiment would repeat each case several times and
+test whether the labels themselves make the model re-read, for example by inlining labelled paragraphs at their first use.

@@ -1,0 +1,5 @@
+# pi with one more tool: read_folder, every file at once, cleaned (repeated paragraphs written once).
+base: pi
+system_prompt: Start by calling the read_folder tool once on your working folder; it gives you every file at once. Do not reopen files it has already shown.
+mcp_servers:
+  folder: {command: python3, args: [./server.py, clean]}
