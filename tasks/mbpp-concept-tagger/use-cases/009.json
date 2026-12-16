@@ -1,0 +1,14 @@
+{
+  "prompt": "Forwarding this from my co-instructor: \"I'm building the recursion unit and pulled these candidates from MBPP. Before I put them in the slides, can someone confirm which of them really are recursive and what else each one uses?\" Could you tag them all for her?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "eulerian_num.py": "use-cases/files/009/eulerian_num.py",
+    "longest_common_subsequence.py": "use-cases/files/009/longest_common_subsequence.py",
+    "merge.py": "use-cases/files/009/merge.py",
+    "multiply_int.py": "use-cases/files/009/multiply_int.py",
+    "permute_string.py": "use-cases/files/009/permute_string.py",
+    "power.py": "use-cases/files/009/power.py",
+    "smallest_num.py": "use-cases/files/009/smallest_num.py",
+    "sum_series.py": "use-cases/files/009/sum_series.py"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, I'm covering the tutoring queue today. Next up is q06 from an intermediate student who wrote a binary search. My notes say their prompt budget is 384 tokens total and only examples with similarity 0.2 or higher should go in. I've attached what the retriever gave back. Could you write the prompt into the prompts folder and tell me what you included and how long it came out?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "retrieved.json": "use-cases/files/009/retrieved.json"
+  }
+}

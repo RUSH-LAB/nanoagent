@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you summarize this packer export (trial 2), but measure everything against the stop variant instead of base? I'm curious how far the others are from it.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "runs.json": "use-cases/files/009/runs.json"
+  }
+}

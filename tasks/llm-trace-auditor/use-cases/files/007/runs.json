@@ -1,0 +1,93 @@
+[
+  {
+    "id": "run-01",
+    "parent_id": "run-03",
+    "name": "search_similar_examples",
+    "run_type": "tool",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-23T16:05:50.515Z",
+    "end_time": "2026-11-23T16:05:50.525Z"
+  },
+  {
+    "id": "run-02",
+    "parent_id": "run-03",
+    "name": "StrOutputParser",
+    "run_type": "parser",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-23T16:05:54.642Z",
+    "end_time": "2026-11-23T16:05:54.643Z"
+  },
+  {
+    "id": "run-03",
+    "parent_id": null,
+    "name": "CodeExplainerAgent[tool]",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-23T16:05:47.902Z",
+    "end_time": "2026-11-23T16:05:54.643Z"
+  },
+  {
+    "id": "run-04",
+    "parent_id": "run-03",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "success",
+    "error": "",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 1024,
+    "completion_tokens": 397,
+    "start_time": "2026-11-23T16:05:50.527Z",
+    "end_time": "2026-11-23T16:05:54.641Z"
+  },
+  {
+    "id": "run-05",
+    "parent_id": "run-01",
+    "name": "lsh_retrieve",
+    "run_type": "retriever",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-23T16:05:50.516Z",
+    "end_time": "2026-11-23T16:05:50.521Z"
+  },
+  {
+    "id": "run-06",
+    "parent_id": "run-03",
+    "name": "ChatHuggingFace",
+    "run_type": "llm",
+    "status": "success",
+    "error": "",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "prompt_tokens": 883,
+    "completion_tokens": 273,
+    "start_time": "2026-11-23T16:05:47.904Z",
+    "end_time": "2026-11-23T16:05:50.514Z"
+  },
+  {
+    "id": "run-07",
+    "parent_id": "run-01",
+    "name": "format_examples",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-11-23T16:05:50.522Z",
+    "end_time": "2026-11-23T16:05:50.524Z"
+  }
+]

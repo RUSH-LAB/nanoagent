@@ -1,0 +1,7 @@
+{
+  "prompt": "This is from the A/B harness that runs the same snippet through two explainer variants side by side. I need the audit for the comparison doc. Both branches use Qwen/Qwen2.5-Coder-1.5B-Instruct, billed at $0.50 per 1M prompt tokens and $1.50 per 1M completion tokens.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "runs.json": "use-cases/files/008/runs.json"
+  }
+}

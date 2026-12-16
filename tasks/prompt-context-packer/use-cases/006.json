@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you build the beginner prompt for q02? Retriever output attached. Whole prompt has to stay at or under 335 tokens and we skip anything below 0.15 similarity. Save it in the prompts folder like usual and let me know which examples you used.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "retrieved.json": "use-cases/files/006/retrieved.json"
+  }
+}

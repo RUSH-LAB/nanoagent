@@ -1,0 +1,9 @@
+{
+  "prompt": "retrieval auditor benchmark, 3 trials attached. baseline is the base variant. per-harness numbers please",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "trial1/runs.json": "use-cases/files/005/trial1/runs.json",
+    "trial2/runs.json": "use-cases/files/005/trial2/runs.json",
+    "trial3/runs.json": "use-cases/files/005/trial3/runs.json"
+  }
+}

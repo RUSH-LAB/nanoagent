@@ -1,0 +1,8 @@
+{
+  "prompt": "My advisor asked how RUSH's reference harness compares with our three variants on the concept tagger. I only have trial 2 of each handy (attached). Use our base variant as the baseline this time.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "ours/runs.json": "use-cases/files/008/ours/runs.json",
+    "reference/runs.json": "use-cases/files/008/reference/runs.json"
+  }
+}

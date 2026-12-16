@@ -1,0 +1,54 @@
+[
+  {
+    "id": "run-01",
+    "parent_id": "run-03",
+    "name": "semantic_cache_lookup",
+    "run_type": "retriever",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-12-01T08:12:55.613Z",
+    "end_time": "2026-12-01T08:12:55.651Z"
+  },
+  {
+    "id": "run-02",
+    "parent_id": "run-03",
+    "name": "lsh_retrieve",
+    "run_type": "retriever",
+    "status": "error",
+    "error": "ConnectionError: LSH index server refused the connection",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-12-01T08:12:55.614Z",
+    "end_time": "2026-12-01T08:12:55.654Z"
+  },
+  {
+    "id": "run-03",
+    "parent_id": null,
+    "name": "CodeExplainerAgent",
+    "run_type": "chain",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-12-01T08:12:55.610Z",
+    "end_time": "2026-12-01T08:12:55.657Z"
+  },
+  {
+    "id": "run-04",
+    "parent_id": "run-03",
+    "name": "StrOutputParser",
+    "run_type": "parser",
+    "status": "success",
+    "error": "",
+    "model": "",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "start_time": "2026-12-01T08:12:55.652Z",
+    "end_time": "2026-12-01T08:12:55.656Z"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "prompt": "q09 is an advanced student, and the model we use for them has plenty of room, so you can use up to 907 tokens for the whole prompt. Only examples at 0.19 similarity or higher though. Attached is the retriever output. Pack in what makes sense and save it with the other prompts.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "retrieved.json": "use-cases/files/010/retrieved.json"
+  }
+}
