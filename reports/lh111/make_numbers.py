@@ -246,7 +246,7 @@ def figure(config: ReportConfig, grouped) -> None:
     """Two panels on the first model, by task, a bar per harness: the mean tool calls and the mean input tokens per run
     (runs right are in compare.tex and task0.tex). Both axes start at zero."""
     model = config.models[0]
-    harnesses = [h for h, m in pairs(config, grouped) if m == model]
+    harnesses = [h for h, m in pairs(config, grouped) if m == model and (not config.compare or h in config.compare)]
     plt.rcParams.update({"font.size": 8, "axes.edgecolor": MUTED, "axes.labelcolor": TEXT,
                          "xtick.color": MUTED, "ytick.color": MUTED})
     fig, panels = plt.subplots(2, 1, figsize=(7, 4.8), sharex=True)
