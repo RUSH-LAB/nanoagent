@@ -1,0 +1,6 @@
+aggregate annual maturities of long term debt obligations (based on final maturity dates) including trust preferred securities are as follows:
+entity,2025,2026,2027,2028,2029,thereafter,total
+citigroup_inc.,"$10,563","$28,503","$13,228","$19,917","$5,563","$86,250","$164,024"
+bank,"9,999","10,723","5,318","2,576","3,391","3,463","35,470"
+broker-dealer,"21,313","11,643","11,777","6,763","8,868","27,442","87,806"
+total,"$41,875","$50,869","$30,323","$29,256","$17,822","$117,155","$287,300"

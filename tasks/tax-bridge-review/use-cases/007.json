@@ -1,0 +1,7 @@
+{
+  "prompt": "If the share compensation adjustment had stayed at its 2022 level, what would the 2024 effective rate have been? Give percent.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "meta-filing.csv": "use-cases/files/007/meta-filing.csv"
+  }
+}

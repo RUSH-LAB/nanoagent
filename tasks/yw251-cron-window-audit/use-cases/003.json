@@ -1,0 +1,8 @@
+{
+  "prompt": "One of our legacy billing jobs specifies both a day-of-month and a day-of-week in its cron schedule, and someone is worried it might hit our June maintenance windows. Please audit the attached jobs and blackouts from midnight UTC on June 1, 2026 to midnight UTC on June 20, 2026.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "jobs.json": "use-cases/files/003/jobs.json",
+    "blackouts.csv": "use-cases/files/003/blackouts.csv"
+  }
+}

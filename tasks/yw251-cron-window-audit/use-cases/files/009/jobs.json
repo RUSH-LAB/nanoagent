@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "job_id": "midnight-job",
+      "schedule": "0 0 * * *",
+      "duration_minutes": 30,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "late-spiller",
+      "schedule": "50 23 * * *",
+      "duration_minutes": 25,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "late-safe",
+      "schedule": "50 23 * * *",
+      "duration_minutes": 10,
+      "enabled": true,
+      "allow_in_blackout": false
+    }
+  ]
+}

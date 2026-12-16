@@ -1,0 +1,7 @@
+{
+  "prompt": "How much of the 2022 to 2024 increase in Google advertising came from YouTube ads? Express its contribution as a percentage of the increase.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "alphabet-filing.csv": "use-cases/files/010/alphabet-filing.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Reconcile 2024 revenue to sales and services. How much of the consolidated total came from leasing?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "tesla-filing.csv": "use-cases/files/003/tesla-filing.csv"
+  }
+}

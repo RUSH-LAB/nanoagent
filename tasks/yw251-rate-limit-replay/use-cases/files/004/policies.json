@@ -1,0 +1,22 @@
+{
+  "default_tier": "tight",
+  "exempt_routes": [
+    "/healthz"
+  ],
+  "route_costs": {
+    "/v1/heavy": 3
+  },
+  "tiers": {
+    "tight": {
+      "capacity": 3,
+      "refill_per_sec": "3"
+    },
+    "decimal": {
+      "capacity": 1,
+      "refill_per_sec": "0.3"
+    }
+  },
+  "client_tiers": {
+    "dec-client": "decimal"
+  }
+}

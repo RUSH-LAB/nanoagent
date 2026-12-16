@@ -47,3 +47,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #85 (JamesVescovo24, jv88): jv88: extend and validate five tasks with cases 006–010
+
+- Merged: yes (the merge keeps staff's removal of dependency-ordering)
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) with overlapping payment exports, payment references and a file of corrections; SKILL.md gains rules 7–9 (references, corrections, other invoices), widens rule 2 to deposits and signed credit transfers and adds that several payment files may come; the solver verifiers/ledger.py implements them
+- Review points it touches: Skills: three new rules and a wider refund rule. Verifier: solver changed for them; the 10-case check passes on the merged branch. Difficulty (Easy): PR reports Codex 10/10 right, 4.30 mean tool calls
+- Your update:

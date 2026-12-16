@@ -1,0 +1,7 @@
+{
+  "prompt": "For a numerical precision debug run, we kept both the weights and the KV cache in the config's native precision (no quantization). Given the attached config on a 48 GiB GPU with 2048 MiB reserved and a 12288-token context, what are the exact sizes and how many concurrent sequences fit?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "config.json": "use-cases/files/009/config.json"
+  }
+}

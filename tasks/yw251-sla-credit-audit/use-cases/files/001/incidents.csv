@@ -1,0 +1,4 @@
+incident_id,service,start_utc,end_utc,cause,planned_maintenance
+inc-101,api-gateway,2026-04-04T10:00:00Z,2026-04-04T10:35:00Z,router_fault,false
+inc-102,auth-service,2026-04-11T02:00:00Z,2026-04-11T03:00:00Z,db_upgrade,true
+inc-103,object-store,2026-04-18T15:10:00Z,2026-04-18T15:20:00Z,disk_failure,false

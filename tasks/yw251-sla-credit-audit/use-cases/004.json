@@ -1,0 +1,8 @@
+{
+  "prompt": "Going back to reconcile our February 2024 vendor statement during a contract renewal audit. Could you check the attached incident export and contract JSON for February 2024 and compute the exact SLA credits?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "contracts.json": "use-cases/files/004/contracts.json",
+    "incidents.csv": "use-cases/files/004/incidents.csv"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Our flood-mapping service keeps a separate log for each machine. We discovered this morning that worker-b’s clock was running 11 minutes too fast during the night. Can you review the logs and tell me the final status of these jobs: fetch-radar-scenes\n\nalign-scenes\n\nmosaic-tiles\n\ndetect-flood-edges\n\npublish-map-layers\n\nmail-field-teams",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "scheduler.log": "use-cases/files/008/scheduler.log",
+    "worker-a.log": "use-cases/files/008/worker-a.log",
+    "worker-b.log": "use-cases/files/008/worker-b.log",
+    "worker-c.log": "use-cases/files/008/worker-c.log"
+  }
+}

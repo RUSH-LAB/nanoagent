@@ -1,0 +1,42 @@
+Date,Invoice,Customer,Method,Amount
+2025-10-17,VH-1184,Claire Whitcombe,Deposit,2500.00
+2026-01-16,VH-1184,Claire Whitcombe,Deposit,2500.00
+2026-01-30,VH-1193,Lincoln High School,Deposit,1600.00
+2026-02-06,VH-1201,Maribel Santos,Deposit,1095.00
+2026-02-20,VH-1190,Helen Ostrowski,Deposit,500.00
+2026-03-06,VH-1187,Cardinal Robotics,Deposit,800.00
+2026-03-13,VH-1195,Anita Banerjee,Deposit,1000.00
+2026-03-27,VH-1219,Dominic Farrell,Deposit,1300.00
+2026-04-03,VH-1198,Fairview Rotary Club,Deposit,450.00
+2026-04-10,VH-1206,Helen Ostrowski,Deposit,400.00
+2026-04-17,VH-1214,Anita Banerjee,Deposit,3000.00
+2026-05-01,VH-1209,Tri-County Realtors,Deposit,700.00
+2026-05-04,VH-1184,Claire Whitcombe,Check,4850.00
+2026-05-14,VH-1187,Cardinal Robotics,ACH,2475.00
+2026-05-15,VH-1226,Soledad Vance,Deposit,975.00
+2026-05-18,VH-1190,Helen Ostrowski,Card,1890.00
+2026-05-20,VH-1195,Anita Banerjee,Credit transfer,-1000.00
+2026-05-20,VH-1214,Anita Banerjee,Credit transfer,1000.00
+2026-05-21,VH-1193,Lincoln High School,Check,4000.00
+2026-05-29,VH-1219,Dominic Farrell,Deposit,1300.00
+2026-06-03,VH-1190,Helen Ostrowski,Credit transfer,-250.00
+2026-06-03,VH-1206,Helen Ostrowski,Credit transfer,250.00
+2026-06-05,VH-1198,Fairview Rotary Club,Check,1550.00
+2026-06-09,VH-1201,Maribel Santos,Card,1500.00
+2026-06-12,VH-1198,Fairview Rotary Club,Refund,-175.00
+2026-06-12,VH-1223,Northgate Little League,Deposit,425.00
+2026-06-19,VH-1206,Helen Ostrowski,Card,1310.00
+2026-06-23,VH-1201,Maribel Santos,Card,1500.00
+2026-06-26,VH-1209,Tri-County Realtors,ACH,2550.00
+2026-07-10,VH-1231,Marcus Oyelaran,Deposit,600.00
+2026-07-15,VH-1214,Anita Banerjee,Wire,5000.00
+2026-07-31,VH-1219,Dominic Farrell,Card,2915.00
+2026-08-06,VH-1219,Dominic Farrell,Refund,-300.00
+2026-08-14,VH-1223,Northgate Little League,Check,1265.00
+2026-08-20,VH-1223,Northgate Little League,Refund,-200.00
+2026-08-21,VH-1235,Tri-County Realtors,Deposit,775.00
+2026-08-25,VH-1238,Cardinal Robotics,Deposit,1030.00
+2026-08-28,VH-1226,Soledad Vance,ACH,2000.00
+2026-09-10,VH-1209,Tri-County Realtors,Credit transfer,-350.00
+2026-09-10,VH-1235,Tri-County Realtors,Credit transfer,350.00
+2026-09-18,VH-1231,Marcus Oyelaran,Card,1665.50

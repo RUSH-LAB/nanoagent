@@ -1,0 +1,33 @@
+{
+  "default_tier": "free",
+  "exempt_routes": [
+    "/healthz",
+    "/metrics",
+    "/status"
+  ],
+  "route_costs": {
+    "/v1/search": 2,
+    "/v1/export": 5,
+    "/v1/embed": 3,
+    "/v1/batch": 6
+  },
+  "tiers": {
+    "free": {
+      "capacity": 5,
+      "refill_per_sec": "1.25"
+    },
+    "pro": {
+      "capacity": 10,
+      "refill_per_sec": "2.5"
+    },
+    "enterprise": {
+      "capacity": 18,
+      "refill_per_sec": "4"
+    }
+  },
+  "client_tiers": {
+    "acme": "pro",
+    "globex": "enterprise",
+    "initech": "pro"
+  }
+}

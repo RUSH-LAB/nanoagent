@@ -1,0 +1,24 @@
+{
+  "prompt": "OK, last big push before we switch the old shop off. Support has been saving orders as text files for years, whatever the customer or the old system gave them, and the whole backlog is in the orders folder now. Can you turn every one of them into lines for the new import? If a field can't be fixed, leave it blank, our team will go back to the customer for it.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "orders/ticket-6102.txt": "use-cases/files/006/orders/ticket-6102.txt",
+    "orders/ticket-6107.txt": "use-cases/files/006/orders/ticket-6107.txt",
+    "orders/ticket-6113.txt": "use-cases/files/006/orders/ticket-6113.txt",
+    "orders/ticket-6118.txt": "use-cases/files/006/orders/ticket-6118.txt",
+    "orders/ticket-6122.txt": "use-cases/files/006/orders/ticket-6122.txt",
+    "orders/ticket-6129.txt": "use-cases/files/006/orders/ticket-6129.txt",
+    "orders/ticket-6131.txt": "use-cases/files/006/orders/ticket-6131.txt",
+    "orders/ticket-6136.txt": "use-cases/files/006/orders/ticket-6136.txt",
+    "orders/ticket-6140.txt": "use-cases/files/006/orders/ticket-6140.txt",
+    "orders/ticket-6144.txt": "use-cases/files/006/orders/ticket-6144.txt",
+    "orders/ticket-6151.txt": "use-cases/files/006/orders/ticket-6151.txt",
+    "orders/ticket-6157.txt": "use-cases/files/006/orders/ticket-6157.txt",
+    "orders/ticket-6160.txt": "use-cases/files/006/orders/ticket-6160.txt",
+    "orders/ticket-6164.txt": "use-cases/files/006/orders/ticket-6164.txt",
+    "orders/ticket-6168.txt": "use-cases/files/006/orders/ticket-6168.txt",
+    "orders/ticket-6173.txt": "use-cases/files/006/orders/ticket-6173.txt",
+    "orders/ticket-6177.txt": "use-cases/files/006/orders/ticket-6177.txt",
+    "orders/ticket-6182.txt": "use-cases/files/006/orders/ticket-6182.txt"
+  }
+}

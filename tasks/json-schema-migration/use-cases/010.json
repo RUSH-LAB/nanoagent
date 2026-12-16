@@ -1,0 +1,7 @@
+{
+  "prompt": "Our workspace program exports participants grouped under employers. We need an individual user record for every participant before exporting the data into a new system. Convert the attached export into users_v2.json.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "workspace_export.json": "use-cases/files/010/workspace_export.json"
+  }
+}

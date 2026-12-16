@@ -1,0 +1,20 @@
+{
+  "prompt": "The old helpdesk plugin saved orders in some weird code-looking format and a few of them came out mangled. They're all in the orders folder. Could you put them into the new import format for me? Blank whatever can't be repaired.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "orders/ticket-7203.txt": "use-cases/files/007/orders/ticket-7203.txt",
+    "orders/ticket-7208.txt": "use-cases/files/007/orders/ticket-7208.txt",
+    "orders/ticket-7214.txt": "use-cases/files/007/orders/ticket-7214.txt",
+    "orders/ticket-7219.txt": "use-cases/files/007/orders/ticket-7219.txt",
+    "orders/ticket-7225.txt": "use-cases/files/007/orders/ticket-7225.txt",
+    "orders/ticket-7231.txt": "use-cases/files/007/orders/ticket-7231.txt",
+    "orders/ticket-7236.txt": "use-cases/files/007/orders/ticket-7236.txt",
+    "orders/ticket-7240.txt": "use-cases/files/007/orders/ticket-7240.txt",
+    "orders/ticket-7246.txt": "use-cases/files/007/orders/ticket-7246.txt",
+    "orders/ticket-7251.txt": "use-cases/files/007/orders/ticket-7251.txt",
+    "orders/ticket-7257.txt": "use-cases/files/007/orders/ticket-7257.txt",
+    "orders/ticket-7262.txt": "use-cases/files/007/orders/ticket-7262.txt",
+    "orders/ticket-7268.txt": "use-cases/files/007/orders/ticket-7268.txt",
+    "orders/ticket-7273.txt": "use-cases/files/007/orders/ticket-7273.txt"
+  }
+}

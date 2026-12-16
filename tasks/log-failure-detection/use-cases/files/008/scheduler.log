@@ -1,0 +1,17 @@
+2026-02-10T22:00:00Z scheduler: night run started, 7 jobs, 3 workers
+2026-02-10T22:00:00Z seq=1 job=fetch-radar-scenes QUEUED
+2026-02-10T22:32:00Z seq=2 job=align-scenes QUEUED
+2026-02-10T22:40:00Z seq=3 job=thumbnail-archive QUEUED
+2026-02-10T23:02:21Z scheduler: align-scenes failed on worker-b, next try in 60 s
+2026-02-10T23:03:20Z seq=4 job=align-scenes QUEUED
+2026-02-10T23:14:30Z seq=5 job=detect-flood-edges QUEUED
+2026-02-10T23:20:11Z scheduler: detect-flood-edges failed on worker-a, next try in 60 s
+2026-02-10T23:21:10Z seq=6 job=detect-flood-edges QUEUED
+2026-02-10T23:40:00Z seq=7 job=mosaic-tiles QUEUED
+2026-02-10T23:40:01Z scheduler: mosaic-tiles waiting for worker-b, it needs its GPU
+2026-02-10T23:52:31Z scheduler: mosaic-tiles failed on worker-b, next try in 60 s
+2026-02-10T23:53:30Z seq=8 job=mosaic-tiles QUEUED
+2026-02-10T23:53:31Z scheduler: mosaic-tiles waiting, /scratch on worker-b is full
+2026-02-11T00:11:30Z seq=9 job=publish-map-layers QUEUED
+2026-02-11T00:30:01Z scheduler: publish-map-layers failed on worker-c, next try in 60 s
+2026-02-11T00:31:00Z seq=10 job=publish-map-layers QUEUED

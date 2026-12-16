@@ -49,3 +49,19 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #70 (rachelyin17, yi10): gapmap tasks: cases 006–010 (Yin Min Thant, yt52; team with Yuri Ishitoya)
+
+- Merged: no: its cases 006–010 of concept-gap-detection call that task's solver as it was before the staff rebuild on OpenAlex data, so on a trial merge they fail (`TypeError: 'PosixPath' object is not iterable` in verifiers/gaps.py), and fixing them would mean changing the student's cases or the staff's rebuild. (It also adds cases to concept-cooccurrence-query, gap-backtest and gapmap-benchmark-report, which staff removed as drops.)
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py), each with a concepts.jsonl from GapMap's tagger; the skill and solver are not changed
+- Review points it touches: Decision (revise: rebuild on real data such as OpenAlex): staff has since rebuilt the task on OpenAlex keywords and WordLlama embeddings (d62b4a9e6, 82ffe3d11); the PR's cases use the tagger data the review rejected and the solver's old signature, so verifier_006–010 fail on the branch (`TypeError: 'PosixPath' object is not iterable` in verifiers/gaps.py). Verifier: the new verifiers cannot compute EXPECTED with the rebuilt solver
+- Your update:
+
+### PR #84 (ishity, yi10): GapMap (yt52, yi10): claude-lsh, MinHash LSH skill retrieval for Claude Code, with ablation claude-format
+
+- Merged: no: its task changes are exactly those of #70 (same failures as #70). Its own part is two Claude Code variants (harnesses/claude-lsh, whose find_skill tool falls back to comparing every skill when no LSH bucket matches, and harnesses/claude-format), the model openai/gpt-oss-120b on provider crusoe in benchmark/run.py and config.yaml, and reports/yi10, reports/yt52
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py), each with a concepts.jsonl from GapMap's tagger; the skill and solver are not changed
+- Review points it touches: Decision (revise: rebuild on real data such as OpenAlex): staff has since rebuilt the task on OpenAlex keywords and WordLlama embeddings (d62b4a9e6, 82ffe3d11); the PR's cases use the tagger data the review rejected and the solver's old signature, so verifier_006–010 fail on the branch (`TypeError: 'PosixPath' object is not iterable` in verifiers/gaps.py). Verifier: the new verifiers cannot compute EXPECTED with the rebuilt solver
+- Your update:

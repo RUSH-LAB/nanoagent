@@ -1,0 +1,7 @@
+{
+  "prompt": "On our food bank's export script, I accidentally converted some US postal codes into numbers without their leading zeros. Can you migrate the user records into users_v2.json while correcting this issue?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "food_bank_users.json": "use-cases/files/009/food_bank_users.json"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Two gateway workers flushed their logs out of order, and three requests from the same client landed on the exact same millisecond. Please replay the attached requests against policies.json in proper sorted order and save decisions.csv.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "policies.json": "use-cases/files/002/policies.json",
+    "requests.jsonl": "use-cases/files/002/requests.jsonl"
+  }
+}

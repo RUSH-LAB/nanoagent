@@ -46,3 +46,19 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #75 (howardlinn, cc365): Tasks (cc365, cl330): fixes and use cases 006–010 for our ten tasks
+
+- Merged: yes (the merge keeps staff's removal of bloom-memory-auditor, browsing-retry-auditor and dead-end-escape-route)
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) (Traditional Chinese snapshots indented with tabs, chains of near-duplicates); SKILL.md now says "A to Z" means plain character order, comparing ids as text
+- Review points it touches: Decision (drop: the skill spells out the whole SimHash recipe, made-up snapshots): not addressed. Skills: the sort-order sentence. Verifier: the 10-case check passes on the merged branch
+- Your update:
+
+### PR #76 (howardlinn, cc365): Harness pi-already-tried, gpt-oss-120b model, and report (cc365, cl330)
+
+- Merged: yes: its task changes are those of #75; its own part is the pi variant harnesses/pi-already-tried and reports/cc365; benchmark/config.yaml and run.py keep the openai/gpt-oss-120b entry already on the branch
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) (Traditional Chinese snapshots indented with tabs, chains of near-duplicates); SKILL.md now says "A to Z" means plain character order, comparing ids as text
+- Review points it touches: Decision (drop: the skill spells out the whole SimHash recipe, made-up snapshots): not addressed. Skills: the sort-order sentence. Verifier: the 10-case check passes on the merged branch
+- Your update:

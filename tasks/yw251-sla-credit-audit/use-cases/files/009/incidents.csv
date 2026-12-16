@@ -1,0 +1,9 @@
+incident_id,service,start_utc,end_utc,cause,planned_maintenance
+inc-905,user-db,2026-08-19T14:00:00Z,2026-08-19T18:30:00Z,power_failure,false
+inc-902,ml-inference,2026-08-05T11:20:00Z,2026-08-05T11:45:00Z,gpu_driver,false
+inc-904,user-db,2026-08-19T10:00:00Z,2026-08-19T14:00:00Z,power_failure,false
+inc-901,ml-inference,2026-08-05T11:00:00Z,2026-08-05T11:20:00Z,gpu_driver,false
+inc-906,cache-cluster,2026-08-21T03:00:00Z,2026-08-21T03:18:00Z,redis_restart,false
+inc-903,analytics-dw,2026-08-11T07:00:00Z,2026-08-11T07:55:00Z,storage_fail,false
+inc-907,analytics-dw,2026-08-11T07:30:00Z,2026-08-11T08:05:00Z,storage_fail,false
+inc-908,ml-inference,2026-08-29T20:00:00Z,2026-08-29T21:00:00Z,oom_payload,false

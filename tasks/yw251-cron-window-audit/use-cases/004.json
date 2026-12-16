@@ -1,0 +1,8 @@
+{
+  "prompt": "Over the July 4th weekend (midnight UTC on July 4, 2026 to midnight UTC on July 7, 2026), we have Sunday maintenance scheduled and some cron entries write Sunday as 7 while others use 0 plus stepped minute ranges. Can you audit the attached schedule and blackout files?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "jobs.json": "use-cases/files/004/jobs.json",
+    "blackouts.csv": "use-cases/files/004/blackouts.csv"
+  }
+}

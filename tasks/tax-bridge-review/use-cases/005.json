@@ -1,0 +1,7 @@
+{
+  "prompt": "How much did 2024 US incentives and the currency-translation tax law change reduce tax in the dollar column? Give the combined benefit as positive.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "caterpillar-filing.csv": "use-cases/files/005/caterpillar-filing.csv"
+  }
+}

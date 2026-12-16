@@ -1,0 +1,8 @@
+{
+  "prompt": "Our sports team exported its registration records before we could update the member information. I’ve attached the original export and a separate file containing the needed edits. Can you apply these changes in an updated users_v2.json file?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "registrations.csv": "use-cases/files/008/registrations.csv",
+    "edits.jsonl": "use-cases/files/008/edits.jsonl"
+  }
+}

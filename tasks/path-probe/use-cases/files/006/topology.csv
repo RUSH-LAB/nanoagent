@@ -1,0 +1,16 @@
+Side A,Interface A,Side B,Interface B,OSPF cost
+campus-gw,Gi0/0/0,agg-north,Gi0/0/0,15
+campus-gw,Gi0/0/1,agg-south,Gi0/0/0,25
+campus-gw,Gi0/0/2,backup-rtr,Gi0/0/0,110
+agg-north,Gi0/0/1,core-a,Gi0/0/0,20
+agg-north,Gi0/0/2,ring-1,Gi0/0/0,15
+agg-south,Gi0/0/1,ring-1,Gi0/0/1,10
+agg-south,Gi0/0/2,ring-2,Gi0/0/0,20
+ring-1,Gi0/0/2,ring-2,Gi0/0/1,10
+ring-2,Gi0/0/2,ring-3,Gi0/0/0,15
+ring-3,Gi0/0/1,core-b,Gi0/0/0,15
+core-a,Gi0/0/1,core-b,Gi0/0/1,30
+core-a,Gi0/0/2,cloud-gw,Gi0/0/0,25
+core-b,Gi0/0/2,cloud-gw,Gi0/0/1,20
+backup-rtr,Gi0/0/1,cloud-gw,Gi0/0/2,40
+ring-2,Gi0/0/3,core-a,Gi0/0/3,120

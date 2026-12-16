@@ -1,0 +1,7 @@
+order_id: ORD-10821
+email: zoe.carter@cartercloth.com
+quantity:
+unit_price: $28.00
+country: US
+ship_date: 2028-01-05
+express:

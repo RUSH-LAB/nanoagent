@@ -1,0 +1,7 @@
+{
+  "prompt": "How much did the absolute affiliate-fee elimination increase in 2024 from 2023?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "disney-filing.csv": "use-cases/files/007/disney-filing.csv"
+  }
+}

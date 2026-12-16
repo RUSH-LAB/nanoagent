@@ -1,0 +1,7 @@
+{
+  "prompt": "One of our junior admins assumed branch-west sends traffic straight over its direct link to metro-hub, but our graphs show traffic crossing the north fiber ring instead. Can you check the attached topology and tell me the best OSPF path from branch-west to metro-hub and its total cost?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "topology.csv": "use-cases/files/007/topology.csv"
+  }
+}

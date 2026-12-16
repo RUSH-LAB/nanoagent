@@ -1,0 +1,12 @@
+battle_id,timestamp,model_a,model_b,winner,voter
+c601,2025-04-02 14:20:00,deepseek-r1-distill,qwen2.5-coder-32b,model_a,v104
+c602,2025-04-02 14:15:00,codestral-2501,deepseek-r1-distill,model_b,v108
+c603,2025-04-02 14:35:00,qwen2.5-coder-32b,codestral-2501,model_a,v201
+c604,2025-04-02 14:10:00,llama-3.3-70b,deepseek-r1-distill,model_a,v104
+c601,2025-04-02 14:05:00,deepseek-r1-distill,qwen2.5-coder-32b,,v104
+c605,2025-04-02 14:25:00,ghost-preview-01,ghost-preview-01,model_a,v302
+c606,2025-04-02 14:40:00,codestral-2501,llama-3.3-70b,tie,v209
+c607,2025-04-02 14:45:00,qwen2.5-coder-32b,llama-3.3-70b,model_b,v112
+c608,2025-04-02 14:50:00,deepseek-r1-distill,codestral-2501,tie (bothbad),v315
+c609,2025-04-02 14:30:00,ghost-preview-01,codestral-2501,timeout,v302
+c610,2025-04-02 14:55:00,llama-3.3-70b,qwen2.5-coder-32b,model_a,v201

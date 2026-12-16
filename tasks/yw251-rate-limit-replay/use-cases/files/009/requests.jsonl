@@ -1,0 +1,9 @@
+{"req_id": "ok01", "ts_ms": 1775000000000, "client_id": "acme", "route": "/v1/search", "method": "POST"}
+{"req_id": "ok02", "ts_ms": 1775000000400, "client_id": "acme", "route": "/v1/embed", "method": "POST"}
+{"req_id": "ok03", "ts_ms": 1775000000800, "client_id": "acme", "route": "/v1/export", "method": "POST"}
+{"req_id": "ok04", "ts_ms": 1775000001200, "client_id": "globex", "route": "/v1/export", "method": "POST"}
+{"req_id": "ok05", "ts_ms": 1775000001500, "client_id": "globex", "route": "/healthz", "method": "GET"}
+{"req_id": "ok06", "ts_ms": 1775000001600, "client_id": "acme", "route": "/v1/items", "method": "GET"}
+{"req_id": "ok03", "ts_ms": 1775000001700, "client_id": "acme", "route": "/v1/export", "method": "POST"}
+{"req_id": "ok07", "ts_ms": 1775000002500, "client_id": "acme", "route": "/v1/search", "method": "POST"}
+{"req_id": "ok08", "ts_ms": 1775000003000, "client_id": "globex", "route": "/v1/export", "method": "OPTIONS"}

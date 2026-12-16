@@ -1,0 +1,7 @@
+{
+  "prompt": "In 2023 what was the signed difference between actual provision and computed expected federal tax in the table\u2019s dollar units?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "apple-filing.csv": "use-cases/files/008/apple-filing.csv"
+  }
+}

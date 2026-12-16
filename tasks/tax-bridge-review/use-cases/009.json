@@ -1,0 +1,7 @@
+{
+  "prompt": "Across fiscal 2022 to 2024, what was the signed change in the intangible property transfer adjustment, in basis points?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "microsoft-filing.csv": "use-cases/files/009/microsoft-filing.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "What are total payments on both types of leases for 2026 and 2027 combined?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "apple-filing.csv": "use-cases/files/010/apple-filing.csv"
+  }
+}

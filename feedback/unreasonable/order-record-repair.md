@@ -46,3 +46,19 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #75 (howardlinn, cl330): Tasks (cc365, cl330): fixes and use cases 006–010 for our ten tasks
+
+- Merged: yes (the merge keeps staff's removal of bloom-memory-auditor, browsing-retry-auditor and dead-end-escape-route)
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) with 13–18 order files each (mixed shapes, single-quoted dumps, international prices and dates, name–value text from emails, an API export with numbers, booleans and nulls); skill and solver unchanged
+- Review points it touches: Decision (drop: the repair rules are the made-up shop's own choices; a parse-and-reformat exercise): not addressed; the rules are unchanged. Verifier: the 10-case check passes on the merged branch
+- Your update:
+
+### PR #76 (howardlinn, cl330): Harness pi-already-tried, gpt-oss-120b model, and report (cc365, cl330)
+
+- Merged: yes: its task changes are those of #75; its own part is the pi variant harnesses/pi-already-tried and reports/cc365; benchmark/config.yaml and run.py keep the openai/gpt-oss-120b entry already on the branch
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) with 13–18 order files each (mixed shapes, single-quoted dumps, international prices and dates, name–value text from emails, an API export with numbers, booleans and nulls); skill and solver unchanged
+- Review points it touches: Decision (drop: the repair rules are the made-up shop's own choices; a parse-and-reformat exercise): not addressed; the rules are unchanged. Verifier: the 10-case check passes on the merged branch
+- Your update:

@@ -1,0 +1,10 @@
+the following table disaggregates our revenue by major source (in millions):
+revenue_category,2024,2023,2022
+automotive_sales,"$72,480","$78,509","$67,210"
+automotive_regulatory_credits,"$2,763","$1,790","$1,776"
+energy_generation_and_storage_sales,"$9,564","$5,515","$3,376"
+services_and_other,"$10,534","$8,319","$6,091"
+total_revenues_from_sales_and_services,"$95,341","$94,133","$78,453"
+automotive_leasing,"$1,827","$2,120","$2,476"
+energy_generation_and_storage_leasing,$522,$520,$533
+total_revenues,"$97,690","$96,773","$81,462"

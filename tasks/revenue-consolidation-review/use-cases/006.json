@@ -1,0 +1,7 @@
+{
+  "prompt": "What share of the 2024 consolidated top line came from physical and online stores together? Give a percentage.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "amazon-filing.csv": "use-cases/files/006/amazon-filing.csv"
+  }
+}

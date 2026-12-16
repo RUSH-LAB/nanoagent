@@ -1,0 +1,7 @@
+{
+  "prompt": "We are draining spine-1 by taking down the link between leaf-a and spine-1 during tonight's change window. Once that link is out, what path and total OSPF metric will traffic from leaf-a to wan-exit use according to the attached topology?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "topology.csv": "use-cases/files/008/topology.csv"
+  }
+}

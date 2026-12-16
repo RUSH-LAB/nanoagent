@@ -1,0 +1,7 @@
+{
+  "prompt": "Compare the first scheduled operating cash payment with the current operating liability. How much larger is the cash payment?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "meta-filing.csv": "use-cases/files/005/meta-filing.csv"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "How many cents per share separate the reported basic and diluted figures in fiscal 2024?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "microsoft-filing.csv": "use-cases/files/005/microsoft-filing.csv"
+  }
+}

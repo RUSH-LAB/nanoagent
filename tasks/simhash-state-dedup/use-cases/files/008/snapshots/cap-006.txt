@@ -1,0 +1,69 @@
+banner
+  link "Pinecrest Books"
+  searchbox "Search books" value="travel novels"
+  link "Basket"
+main
+  heading "Results for travel novels" [level=1]
+  StaticText "Showing 10 of 214 results"
+  combobox "Sort by" value="Relevance"
+  list "Results"
+    listitem
+      StaticText "Sponsored"
+      link "Night Train to Porto"
+      button "Add to basket"
+    listitem
+      link "The Salt Road"
+      StaticText "Ines Marlow"
+      StaticText "$16.99"
+      button "Add to basket"
+    listitem
+      link "Small Hours"
+      StaticText "Teo Barrett"
+      StaticText "$14.50"
+      button "Add to basket"
+    listitem
+      link "A Field Guide to Moss"
+      StaticText "R. Okafor"
+      StaticText "$22.00"
+      button "Add to basket"
+    listitem
+      link "North of Nowhere"
+      StaticText "Lena Hart"
+      StaticText "$12.99"
+      button "Add to basket"
+    listitem
+      link "The Clockmaker's Map"
+      StaticText "Sam Iwata"
+      StaticText "$18.25"
+      button "Add to basket"
+    listitem
+      link "Rivers in Winter"
+      StaticText "Ada Quill"
+      StaticText "$15.00"
+      button "Add to basket"
+    listitem
+      link "Paper Lanterns"
+      StaticText "Mei Lin Sato"
+      StaticText "$13.75"
+      button "Add to basket"
+    listitem
+      link "The Long Table"
+      StaticText "Omar Vance"
+      StaticText "$19.99"
+      button "Add to basket"
+    listitem
+      link "Kites Over Lisbon"
+      StaticText "Paula Reis"
+      StaticText "$17.40"
+      button "Add to basket"
+    listitem
+      link "Glass Harbor"
+      StaticText "June Okoro"
+      StaticText "$16.20"
+      button "Add to basket"
+  button "Show more results"
+  link "Recently viewed" url=/recent?sid=6f8d589c6c
+contentinfo
+  link "Store locator"
+  link "Gift cards"
+  StaticText "© Pinecrest Books"

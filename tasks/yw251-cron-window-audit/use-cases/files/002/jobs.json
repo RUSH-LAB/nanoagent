@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "job_id": "exact-before",
+      "schedule": "30 1 * * 2",
+      "duration_minutes": 30,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "spill-into",
+      "schedule": "45 1 * * 2",
+      "duration_minutes": 30,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "exact-after",
+      "schedule": "0 4 * * 2",
+      "duration_minutes": 20,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "late-tail",
+      "schedule": "50 3 * * 2",
+      "duration_minutes": 25,
+      "enabled": true,
+      "allow_in_blackout": false
+    }
+  ]
+}

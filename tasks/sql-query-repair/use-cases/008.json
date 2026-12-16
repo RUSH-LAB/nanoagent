@@ -1,0 +1,8 @@
+{
+  "prompt": "Our food delivery service has been calculating delivery fees incorrectly. Can you repair the attached query using the delivery records in the SQLite database? We charge 299 cents for deliveries taking 15 minutes or less, 499 cents for deliveries taking more than 15 minutes but no more than 30 minutes, and 699 cents for deliveries taking longer than 30 minutes. Measure the exact elapsed time from pickup to delivery without rounding partial minutes. Include only completed deliveries with both timestamps recorded. The report should return one row per delivery with the columns delivery_id and delivery_fee_cents.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "deliveries.db": "use-cases/files/008/deliveries.db",
+    "delivery_fees.sql": "use-cases/files/008/delivery_fees.sql"
+  }
+}

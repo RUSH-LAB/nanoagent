@@ -1,0 +1,7 @@
+{
+  "prompt": "A reviewer added even the excluded antidilutive options to the 2024 FedEx share count. What inflated denominator in millions would that give, including the eligible share awards? Use the displayed counts.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "fedex-filing.csv": "use-cases/files/004/fedex-filing.csv"
+  }
+}

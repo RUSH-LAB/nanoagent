@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "job_id": "nightly-backup",
+      "schedule": "0 2 * * *",
+      "duration_minutes": 45,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "weekly-compact",
+      "schedule": "30 3 * * 5",
+      "duration_minutes": 60,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "hourly-health",
+      "schedule": "0 */6 * * *",
+      "duration_minutes": 10,
+      "enabled": true,
+      "allow_in_blackout": false
+    }
+  ]
+}

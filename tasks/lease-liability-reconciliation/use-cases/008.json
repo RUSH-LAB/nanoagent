@@ -1,0 +1,7 @@
+{
+  "prompt": "What percentage of the recognized finance lease obligation is classified noncurrent?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "meta-filing.csv": "use-cases/files/008/meta-filing.csv"
+  }
+}

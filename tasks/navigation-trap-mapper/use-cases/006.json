@@ -1,0 +1,7 @@
+{
+  "prompt": "Before we announce the new webhook settings I want to be sure nobody gets stranded on the way there. Attached is the crawler's link export of the Driftly console. Which pages you can reach from the console home have no path to the Webhooks settings page?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/006/all_outlinks.csv"
+  }
+}

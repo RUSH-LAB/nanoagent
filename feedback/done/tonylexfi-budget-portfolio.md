@@ -55,3 +55,10 @@ TBA
 - What changed: use-cases/006-010.json added (006, 007 and 009 attach a vendor CSV; 008 and 010 give the vendors in the prompt), verifiers/verifier_006-010.py added, each computing EXPECTED with the existing vendors.answer from the CSV or the vendors typed from the prompt (budget, limit and needs typed by hand). Expected answers: 006 none (Cost 0, Score 0), 007 three vendors, 008 one vendor (MarineGrid), 009 four vendors ($40,000), 010 three vendors. Skill, rules.py and vendors.py unchanged
 - Review points it touches: Verifier, Corner cases: the review notes the none answer is never tested; case 006's expected answer is none. The sort by code point and the Cost line accepting $ and commas are unchanged. Task prompt: five more prompts, two with the vendors in the text and three with an attached tracker export
 - Your update:
+
+### PR #77 (tonylexfi, am555): tonylexfi tasks: use cases 006–010 for five tasks (am555)
+
+- Merged: yes
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py): no set within a two-vendor limit, a blank legal approval, a score tie broken by cost, one vendor beating every combination, a set spending exactly the budget, an alphabetical tie won by the longer set; skill and solver unchanged
+- Review points it touches: Task prompt: five more examples (flu-season dashboard, CMO attribution model, vessel data told in words, energy desk export, a lowercase retail note). Verifier: the new verifiers use the existing rules.py/vendors.py; the official `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem, and the same check with CASES widened to 001–010 in memory passes all 10 cases. Corner cases: the review noted the none answer is never tested; the PR says 006 has no set within a two-vendor limit. Difficulty (Medium): PR reports Codex 10/10 right, 4.0 mean tool calls
+- Your update:

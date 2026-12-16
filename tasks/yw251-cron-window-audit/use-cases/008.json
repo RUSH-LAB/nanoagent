@@ -1,0 +1,8 @@
+{
+  "prompt": "We are replaying a historical leap-day maintenance incident from midnight UTC on February 28, 2024 to midnight UTC on March 2, 2024. One job runs only on February 29 and another runs on the 31st of every month. Can you evaluate the attached schedule and blackout CSV?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "jobs.json": "use-cases/files/008/jobs.json",
+    "blackouts.csv": "use-cases/files/008/blackouts.csv"
+  }
+}

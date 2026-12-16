@@ -46,3 +46,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #85 (JamesVescovo24, jv88): jv88: extend and validate five tasks with cases 006–010
+
+- Merged: yes (the merge keeps staff's removal of dependency-ordering)
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) (two record versions in one file, accounts with profiles and addresses in three files, a file of later edits, members nested under employers); SKILL.md describes these exports; the converter verifiers/migrate.py handles them
+- Review points it touches: Decision (drop: a general field-by-field conversion into an invented v2 format): not addressed; the target format is still the student's own. Verifier: the 10-case check passes on the merged branch
+- Your update:

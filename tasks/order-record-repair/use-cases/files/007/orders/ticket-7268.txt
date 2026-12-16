@@ -1,0 +1,1 @@
+{'order_id': 'ORD-10632', 'email': 'jo.kim@seoulstitch.com', 'quantity': '3', 'unit_price': '27.00', 'country': 'Canada', 'ship_date': '06/11/2027', 'express': 'no'

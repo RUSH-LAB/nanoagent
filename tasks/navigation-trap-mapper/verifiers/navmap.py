@@ -14,7 +14,7 @@ FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
 
 
 def solve(case, start, target):
-    """The pages reachable from ``start`` that cannot reach ``target``, as the export's URLs, sorted."""
+    """The pages reachable from ``start`` that cannot reach ``target``, as the export's URLs, sorted, or ``["none"]``."""
     links = {}
     with open(FILES / case / "all_outlinks.csv", encoding="utf-8-sig", newline="") as file:
         for row in csv.DictReader(file):
@@ -24,7 +24,7 @@ def solve(case, start, target):
                 links[row["Source"]].append(row["Destination"])
     graph = SimpleNamespace(start_page_id=start, target_page_id=target,
                             pages=[SimpleNamespace(page_id=page, links=found) for page, found in links.items()])
-    return sorted(traps(graph))
+    return sorted(traps(graph)) or ["none"]
 
 
 def answer_lines(run):
@@ -40,6 +40,8 @@ def check(run, expected):
         return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
     if lines == ["none"]:
         lines = []
+    if expected == ["none"]:
+        expected = []
     if sorted(lines) != sorted(expected) or len(set(lines)) != len(lines):
         missing = sorted(set(expected) - set(lines))
         extra = sorted(set(lines) - set(expected))

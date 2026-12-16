@@ -54,3 +54,10 @@ TBA
 - What changed: use-cases/006-010.json added, each with a release_log.csv, verifiers/verifier_006-010.py added, each with the cutoff typed as a UTC timestamp and the series list, EXPECTED from vintage.answer on the case's log. 006 is Bank of England / UK series at noon London time (Aug 1 2024), 007 work stoppages and job openings, 008 expects none, 009 payrolls and average hourly earnings at 8:30 New York on Mar 8 2024, 010 payrolls at 12:30 UTC Nov 1 2024. Skill and vintage.py unchanged
 - Review points it touches: Decision (Drop: niche backtesting, ALFRED does it, a basic filter): not addressed; the cases are of the same kind. Verifier, Corner cases: the review notes the none answer is not tested; case 008 expects none. The string comparison of timestamps is unchanged
 - Your update:
+
+### PR #77 (tonylexfi, am555): tonylexfi tasks: use cases 006–010 for five tasks (am555)
+
+- Merged: yes
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py): London summer time, New York daylight and standard time, a release stamped exactly at the cutoff, zero readings, release ids compared as text, nothing current, a later release with a lower revision; each verifier types its cutoff in UTC; skill and solver unchanged
+- Review points it touches: Decision (drop: niche backtesting work, a basic filter of the attached release log): not addressed; the new prompts still attach release_log.csv. Verifier: the official `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem, and the same check with CASES widened to 001–010 in memory passes all 10 cases
+- Your update:

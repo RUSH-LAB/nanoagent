@@ -1,0 +1,8 @@
+{
+  "prompt": "Our log collector re-emitted several request ids after a Kafka rebalance, including duplicates of an earlier rejected request and a health check. Replay the attached files cleanly and output decisions.csv.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "policies.json": "use-cases/files/003/policies.json",
+    "requests.jsonl": "use-cases/files/003/requests.jsonl"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "How many percentage points below the federal statutory rate was the 2024 effective rate? Give the positive gap.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "meta-filing.csv": "use-cases/files/001/meta-filing.csv"
+  }
+}

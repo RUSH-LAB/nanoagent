@@ -1,0 +1,7 @@
+{
+  "prompt": "What percentage increase over basic weighted shares did dilutive RSUs cause in 2023?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "gs-filing.csv": "use-cases/files/006/gs-filing.csv"
+  }
+}

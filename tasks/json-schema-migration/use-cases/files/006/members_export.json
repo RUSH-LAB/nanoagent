@@ -1,0 +1,232 @@
+[
+  {
+    "version": 1,
+    "id": 2087,
+    "full_name": "Marisol  Quintana",
+    "email": "Marisol.Quintana@example.com ",
+    "active": "yes",
+    "zip": "98225",
+    "country": "us"
+  },
+  {
+    "version": 2,
+    "id": 1764,
+    "first_name": "Derek",
+    "last_name": "Haugen",
+    "active": "true",
+    "contact": {
+      "email": "derek.haugen@example.net",
+      "zip": "98229",
+      "country": "US"
+    },
+    "full_name": "Derek Haugen",
+    "email": "dhaugen@example.com",
+    "zip": "98225",
+    "country": "US"
+  },
+  {
+    "version": 1,
+    "id": 2113,
+    "full_name": " Owen Fitzgerald",
+    "email": "owen.fitz@example.org",
+    "active": "no",
+    "zip": "98226-4410",
+    "country": "US"
+  },
+  {
+    "version": 2,
+    "id": 2390,
+    "first_name": "Annika",
+    "last_name": "Lindqvist ",
+    "active": "TRUE",
+    "contact": {
+      "email": " Annika.L@example.com",
+      "zip": "V3B 0G6",
+      "country": "ca"
+    }
+  },
+  {
+    "version": 2,
+    "id": 1902,
+    "first_name": "Priscilla",
+    "last_name": "Tan-Moreau",
+    "active": "true",
+    "contact": {
+      "email": "priscilla.moreau@example.com",
+      "zip": "98247",
+      "country": "us"
+    },
+    "full_name": "Priscilla Tan",
+    "email": "ptan@example.com"
+  },
+  {
+    "version": 1,
+    "id": 2051,
+    "full_name": "Jun  Hasegawa",
+    "email": "JUN.HASEGAWA@example.com",
+    "active": "y",
+    "zip": "98225",
+    "country": ""
+  },
+  {
+    "version": 2,
+    "id": 2402,
+    "first_name": "Tobias",
+    "last_name": "Nkemelu",
+    "active": " false ",
+    "contact": {
+      "email": "tobias.nkemelu@example.net",
+      "zip": "98264",
+      "country": "US"
+    }
+  },
+  {
+    "version": 1,
+    "id": 1988,
+    "full_name": "Chantal Desrosiers\t",
+    "email": "chantal.d@example.org",
+    "active": "1",
+    "zip": "V2S 7T9",
+    "country": " ca "
+  },
+  {
+    "version": 2,
+    "id": 1655,
+    "first_name": "Graham",
+    "last_name": "Whitlock",
+    "active": "no",
+    "contact": {
+      "email": "graham.whitlock@example.net",
+      "zip": "V6K 1P4",
+      "country": "CA"
+    },
+    "full_name": "Graham  Whitlock",
+    "email": "graham.whitlock@example.net",
+    "zip": "98225",
+    "country": "US"
+  },
+  {
+    "version": 2,
+    "id": 2418,
+    "first_name": "María José",
+    "last_name": "Ibarra  Luna",
+    "active": "yes",
+    "contact": {
+      "email": "mj.ibarra@example.com",
+      "zip": "98230",
+      "country": ""
+    }
+  },
+  {
+    "version": 1,
+    "id": 2140,
+    "full_name": "Kofi Adomako",
+    "email": "kofi.adomako@example.com",
+    "active": "active",
+    "zip": "98248",
+    "country": "US"
+  },
+  {
+    "version": 2,
+    "id": 1820,
+    "first_name": "Renata",
+    "last_name": "Kowalski",
+    "active": "true",
+    "contact": {
+      "email": "renata.k@example.org",
+      "zip": "",
+      "country": "us"
+    },
+    "full_name": "Renata Kowalski",
+    "email": "renata.k@example.org",
+    "zip": "98233",
+    "country": "US"
+  },
+  {
+    "version": 1,
+    "id": 2009,
+    "full_name": "Siobhán O'Dwyer",
+    "email": " siobhan.odwyer@example.com",
+    "active": "Yes",
+    "zip": "98225",
+    "country": "us"
+  },
+  {
+    "version": 2,
+    "id": 2431,
+    "first_name": "Wei",
+    "last_name": "Zhang",
+    "active": "1",
+    "contact": {
+      "email": "Wei.Zhang@example.com",
+      "zip": "V6Y 0B8",
+      "country": "CA"
+    }
+  },
+  {
+    "version": 2,
+    "id": 1733,
+    "first_name": "Suharti",
+    "last_name": "",
+    "active": "true",
+    "contact": {
+      "email": "suharti@example.net",
+      "zip": "98226",
+      "country": "US"
+    },
+    "full_name": "Suharti Suharti"
+  },
+  {
+    "version": 1,
+    "id": 2166,
+    "full_name": "Leif  Aronsen",
+    "email": "leif.aronsen@example.net",
+    "active": "false",
+    "zip": "98221",
+    "country": "US"
+  },
+  {
+    "version": 2,
+    "id": 1871,
+    "first_name": "Dominic",
+    "last_name": "Abara",
+    "active": "No",
+    "contact": {
+      "email": "dominic.abara@example.com",
+      "zip": "98225",
+      "country": "  "
+    },
+    "zip": "V5K 0A1",
+    "country": "CA"
+  },
+  {
+    "version": 1,
+    "id": 2172,
+    "full_name": "Hannah Brightwater",
+    "email": "Hannah.Brightwater@example.org",
+    "active": " TRUE ",
+    "zip": "98257",
+    "country": "us "
+  },
+  {
+    "version": 2,
+    "id": 2440,
+    "first_name": "Elliot",
+    "last_name": "van der Meer",
+    "active": "true",
+    "contact": {
+      "email": "elliot.vdm@example.com",
+      "zip": "98274-1122",
+      "country": "US"
+    }
+  },
+  {
+    "version": 1,
+    "id": 2035,
+    "full_name": "Nadia Petrova-Hill",
+    "email": "nadia.ph@example.com",
+    "active": "0",
+    "zip": "V4X 2M1",
+    "country": "CA"
+  }
+]

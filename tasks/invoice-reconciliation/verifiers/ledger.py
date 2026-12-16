@@ -1,15 +1,24 @@
 """What every invoice-reconciliation verifier checks: the final reply's last <answer> block holds one
 "<invoice> <balance>" line per invoice of invoices.csv, in its order, as SKILL.md states. The balances are the
-student's arithmetic (submissions/invoice-reconciliation/verifier/rules.py), run on the case's two exports."""
+student's arithmetic (submissions/invoice-reconciliation/verifier/rules.py), run on the case's invoices and on the
+payments that count (received)."""
 
 import csv
 import json
 import re
-from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
 
 FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
+
+# The payment exports of the cases that have others than payments.csv, and the file that corrects one.
+EXPORTS = {
+    "007": ["payments_q1_2026.csv", "payments_q2_2026.csv"],
+    "008": ["payments_jul15_to_sep15.csv", "payments_sep01_to_oct31.csv"],
+    "009": ["payments_original.csv"],
+}
+CORRECTIONS = {"009": "payments_corrections.csv"}
 
 
 def arithmetic(invoices, payments):
@@ -28,7 +37,11 @@ def arithmetic(invoices, payments):
 
 
 def cents(text):
-    return int(Decimal(text) * 100)
+    """The amount, in dollars, as whole cents; a fraction of a cent is an error, never rounded or cut off."""
+    value = Fraction(text) * 100
+    if value.denominator != 1:
+        raise ValueError(f"{text!r} is not a whole number of cents")
+    return int(value)
 
 
 def read(case, name):
@@ -36,12 +49,35 @@ def read(case, name):
         return list(csv.DictReader(handle))
 
 
+def by_reference(rows):
+    """Each reference's payment, however many times its row comes; two different rows under one reference are an error."""
+    payments = {}
+    for row in rows:
+        if payments.setdefault(row["Reference"], row) != row:
+            raise ValueError(f"payment {row['Reference']!r} has two different rows")
+    return payments
+
+
+def received(case):
+    """The case's payment rows that count: every row of its exports, or, when they have references, each reference's
+    payment once, as its correction gives it if there is one."""
+    rows = [row for name in EXPORTS.get(case, ["payments.csv"]) for row in read(case, name)]
+    if not any("Reference" in row for row in rows):
+        return rows
+    payments = by_reference(rows)
+    corrections = by_reference(read(case, CORRECTIONS[case])) if case in CORRECTIONS else {}
+    if unknown := corrections.keys() - payments.keys():
+        raise ValueError(f"case {case}: corrections of payments that are in no export: {sorted(unknown)}")
+    return list((payments | corrections).values())
+
+
 def answer(case):
     """EXPECTED: one "<invoice> <balance in dollars and cents>" line per invoice, in invoices.csv's order."""
     invoices = [SimpleNamespace(invoice_id=row["Invoice"], charge_cents=cents(row["Amount"]))
                 for row in read(case, "invoices.csv")]
+    listed = {invoice.invoice_id for invoice in invoices}
     payments = [SimpleNamespace(invoice_id=row["Invoice"], amount_cents=cents(row["Amount"]))
-                for row in read(case, "payments.csv")]
+                for row in received(case) if row["Invoice"] in listed]
     totals = arithmetic(invoices, payments)
     if totals is None:
         raise ValueError(f"case {case}: the student's arithmetic refuses its data")

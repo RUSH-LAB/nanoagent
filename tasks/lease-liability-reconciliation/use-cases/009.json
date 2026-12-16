@@ -1,0 +1,7 @@
+{
+  "prompt": "Compare the 2025 operating payment in the December 2024 schedule with the estimate for the same year one filing earlier. Give the signed revision.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "gs-filing.csv": "use-cases/files/009/gs-filing.csv"
+  }
+}

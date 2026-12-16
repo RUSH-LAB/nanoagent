@@ -1,0 +1,7 @@
+order_id: ORD-10801
+email: lena.vogt@vogt-keramik.de
+quantity: 2
+unit_price: $36.00
+country: DE
+ship_date: 2027-12-20
+express: yes

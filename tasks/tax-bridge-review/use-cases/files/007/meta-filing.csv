@@ -1,0 +1,10 @@
+a reconciliation of the u.s. federal statutory income tax rates to our effective tax rate is as follows (in percentages)
+tax_item,2024,2023,2022
+u.s._federal_statutory_income_tax_rate,21.0%,21.0%,21.0%
+"state_income_taxes,_net_of_federal_benefit",0.7,1.1,1.0
+share-based_compensation,(3.7),(0.6),2.6
+research_and_development_tax_credits,(2.9),(1.5),(2.4)
+foreign-derived_intangible_income_deduction,(4.9),(4.3),(7.0)
+effect_of_non-u.s._operations,0.2,0.9,3.0
+other,1.4,1.0,1.3
+effective_tax_rate,11.8%,17.6%,19.5%
