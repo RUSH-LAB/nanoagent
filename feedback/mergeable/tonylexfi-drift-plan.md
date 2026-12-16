@@ -1,6 +1,6 @@
 # [ ] tonylexfi-drift-plan
 
-**Decision: Mergeable into schema-mapper, which is kept in technical.md. Same job (fitting an incoming data file into an existing table): schema-mapper matches the columns, this one plans what to do when they have changed (keep, add, widen the type or hold back), with BigQuery schemas; developer-only data-pipeline work. The author gets credit**
+**Decision: Mergeable into schema-mapper, which is kept in [technical/schema-mapper.md](../technical/schema-mapper.md). Same job (fitting an incoming data file into an existing table): schema-mapper matches the columns, this one plans what to do when they have changed (keep, add, widen the type or hold back), with BigQuery schemas; developer-only data-pipeline work. The author gets credit**
 
 Author: tonylexfi
 Reviewer 1: Zeyu

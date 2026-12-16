@@ -1,6 +1,6 @@
 # [ ] gapmap-concept-clusters
 
-**Decision: Mergeable into gapmap-concept-normalize, which is kept as the base of the merge (in technical.md: valuable but too technical for the release). Another step of the same job, a literature review (evidence gap map), by the same author: grouping the review's topics by similarity score, linking chains of similar pairs; all the GapMap steps can be merged later into one literature-review helper skill. The author gets credit**
+**Decision: Mergeable into gapmap-concept-normalize, which is kept as the base of the merge (in [technical/gapmap-concept-normalize.md](../technical/gapmap-concept-normalize.md): valuable but too technical for the release). Another step of the same job, a literature review (evidence gap map), by the same author: grouping the review's topics by similarity score, linking chains of similar pairs; all the GapMap steps can be merged later into one literature-review helper skill. The author gets credit**
 
 Author: Yin Min Thant (rachelyin17)
 Reviewer 1: Zeyu

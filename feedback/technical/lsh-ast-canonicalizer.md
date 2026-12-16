@@ -1,6 +1,6 @@
 # [ ] lsh-ast-canonicalizer
 
-**Decision: Technical, merge later. Valuable but too technical for the released set: one step of a copied-code checker (renaming a Python file's variables and functions to plain numbered names so copies with different names look the same). The five lsh tasks by this author together make one copied-code checker, such as "here are 30 student submissions, which pairs look copied?": name-neutral code, structure profiles, fingerprints, matching fingerprints, plus checking a document's code examples. It is the base the other lsh tasks in mergeable.md merge into. The author gets credit**
+**Decision: Technical, merge later. Valuable but too technical for the released set: one step of a copied-code checker (renaming a Python file's variables and functions to plain numbered names so copies with different names look the same). The five lsh tasks by this author together make one copied-code checker, such as "here are 30 student submissions, which pairs look copied?": name-neutral code, structure profiles, fingerprints, matching fingerprints, plus checking a document's code examples. It is the base the other lsh tasks in [mergeable/](../mergeable/) merge into. The author gets credit**
 
 Author: Omar Dajani (omar-dajani)
 Reviewer 1: Zeyu

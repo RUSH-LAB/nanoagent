@@ -1,6 +1,6 @@
 # [ ] gapmap-concept-normalize
 
-**Decision: Technical, merge later. Valuable, but too technical for the released set and not an everyday task (one step of building an evidence gap map for a literature review), but the GapMap steps together are a valuable literature-review helper: clean the topics, group close topics, sort papers into a three-circle Venn diagram to find gaps, and check the raters agree. It is the base the other GapMap tasks in mergeable.md merge into**
+**Decision: Technical, merge later. Valuable, but too technical for the released set and not an everyday task (one step of building an evidence gap map for a literature review), but the GapMap steps together are a valuable literature-review helper: clean the topics, group close topics, sort papers into a three-circle Venn diagram to find gaps, and check the raters agree. It is the base the other GapMap tasks in [mergeable/](../mergeable/) merge into**
 
 Author: Yin Min Thant (rachelyin17)
 Reviewer 1: Zeyu

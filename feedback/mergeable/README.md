@@ -1,10 +1,10 @@
 # Mergeable
 
-Tasks that do the same job as a kept task, with only a different organization's rules or data. Only one task of each group is kept for now; the others are listed here so they can be merged into it later (for example as one task with several policies). Every author gets credit. The groups below say which tasks merge into which kept task, split by where that task is: released (done.md), too technical to release (technical.md) or being revised (revise-needed.md); each task's own section follows, by name.
+Tasks that do the same job as a kept task, with only a different organization's rules or data. Only one task of each group is kept for now; the others are listed here so they can be merged into it later (for example as one task with several policies). Every author gets credit. The groups below say which tasks merge into which kept task, split by where that task is: released ([done/](../done/)), too technical to release ([technical/](../technical/)) or being revised ([revise-needed/](../revise-needed/)); each task has its own file in this folder.
 
 ## Groups
 
-### Into kept tasks (done.md): released, merged later
+### Into kept tasks ([done/](../done/)): released, merged later
 
 #### Merge into alaska-aam60-flight-policy, 44 tasks
 
@@ -85,7 +85,7 @@ Tasks that do the same job as a kept task, with only a different organization's 
 - sportsbrief-dedup, by Haotian Xia (haotianxia)
 - sportsbrief-factcheck, by Haotian Xia (haotianxia)
 
-### Into technical tasks (technical.md): valuable but too technical, not released
+### Into technical tasks ([technical/](../technical/)): valuable but too technical, not released
 
 #### Merge into gapmap-concept-normalize, 3 tasks
 
@@ -109,7 +109,7 @@ Tasks that do the same job as a kept task, with only a different organization's 
 
 - tonylexfi-drift-plan, by tonylexfi
 
-### Into tasks being revised (revise-needed.md)
+### Into tasks being revised ([revise-needed/](../revise-needed/))
 
 #### Merge into pc-claim-allocation, 1 task
 

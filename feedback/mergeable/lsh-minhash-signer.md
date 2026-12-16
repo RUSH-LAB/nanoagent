@@ -1,6 +1,6 @@
 # [ ] lsh-minhash-signer
 
-**Decision: Mergeable into lsh-ast-canonicalizer, which is kept as the base of the merge (in technical.md: valuable but too technical for the release). Another step of the same copied-code checker, by the same author: computing a document's short fingerprint (MinHash) with the team's hashing steps; the five lsh tasks can be merged later into one copied-code checker. The author gets credit**
+**Decision: Mergeable into lsh-ast-canonicalizer, which is kept as the base of the merge (in [technical/lsh-ast-canonicalizer.md](../technical/lsh-ast-canonicalizer.md): valuable but too technical for the release). Another step of the same copied-code checker, by the same author: computing a document's short fingerprint (MinHash) with the team's hashing steps; the five lsh tasks can be merged later into one copied-code checker. The author gets credit**
 
 Author: Omar Dajani (omar-dajani)
 Reviewer 1: Zeyu

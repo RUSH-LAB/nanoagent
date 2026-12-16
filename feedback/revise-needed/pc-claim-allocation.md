@@ -1,6 +1,6 @@
 # [ ] pc-claim-allocation
 
-**Decision: Revise. The situation is real, but splitting one claim is basic insurance arithmetic any model knows, and the allowed amounts come from the insurer's Explanation of Benefits, which already lists what the patient owes. Make it the patient's real question, whether the hospital's bill matches what they owe, across several claims in a year with the plan's yearly out-of-pocket maximum, instead of the insurer's per-claim cap, which health plans rarely have. pc-coverage-timeline (which terms applied on the date of loss) merges into it as the first step, see mergeable.md**
+**Decision: Revise. The situation is real, but splitting one claim is basic insurance arithmetic any model knows, and the allowed amounts come from the insurer's Explanation of Benefits, which already lists what the patient owes. Make it the patient's real question, whether the hospital's bill matches what they owe, across several claims in a year with the plan's yearly out-of-pocket maximum, instead of the insurer's per-claim cap, which health plans rarely have. pc-coverage-timeline (which terms applied on the date of loss) merges into it as the first step, see [mergeable/pc-coverage-timeline.md](../mergeable/pc-coverage-timeline.md)**
 
 Author: Zihe Liu (ZiheLiu0424)
 Reviewer 1: Zeyu
