@@ -1,0 +1,7 @@
+{
+  "prompt": "Found this old postcard in a box of my nan's stuff, it's from her brother in the 1950s by the look of the stamp. The writing on the back is all scrambled but it seems deliberate. I've typed it out word for word, can you work out what it says?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "postcard.txt": "use-cases/files/006/postcard.txt"
+  }
+}

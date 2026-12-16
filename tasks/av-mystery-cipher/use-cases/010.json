@@ -1,0 +1,7 @@
+{
+  "prompt": "My grandmother kept this letter from her sister in a locked drawer. It's typed but completely scrambled, I think they used some kind of letter swap code between them as girls. I've copied it into a text file. Could you decode it for me?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "letter.txt": "use-cases/files/010/letter.txt"
+  }
+}

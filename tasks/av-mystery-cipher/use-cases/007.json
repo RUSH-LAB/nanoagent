@@ -1,0 +1,4 @@
+{
+  "prompt": "We're designing an escape room and our tester solved this clue card way too fast, so we want to check it actually says what we think it does before we print the final version. Our designer who encoded it has left and didn't write down the key. Here it is:\n\nKvns dfqs, rilnkv. Hyg jodewecaifq tft ahv usu nvcbeco kz tyh mvcy tyh cieoaig kru wlrqhvf, dhzfv pqb wzoz wkud tdfmgk asrjv voe thzccy dfrf. Ywyrp, bcl jhvv wse opnlwsj nlfk.\n\nWhat does it decode to, and what cipher is it?",
+  "verifier": "verifiers/verifier_007.py"
+}

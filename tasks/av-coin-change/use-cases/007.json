@@ -1,0 +1,4 @@
+{
+  "prompt": "Party bag question! My daughter's having 23 kids at her party and the shop sells the pre-filled bags in packs of 6, 10 and 15. I want exactly one bag per kid, no extras, because leftover bags always end in a fight over who gets them. What's the fewest packs I can buy?",
+  "verifier": "verifiers/verifier_007.py"
+}
