@@ -1,0 +1,5 @@
+article_id,story_id,tickers,published_utc,received_utc,source,headline
+d1,z1,F,2026-03-09T13:59:00Z,2026-03-09T14:01:00Z,MarketWire,Ford adds shifts
+d2,z2,GM,2026-03-09T14:01:00Z,2026-03-09T14:03:00Z,MarketWire,Truck demand holds
+d3,z2,F GM,2026-03-09T19:50:00Z,2026-03-09T20:01:00Z,MarketWire,Truck demand holds
+d4,z3,F,2026-03-09T20:00:00Z,2026-03-09T20:02:00Z,MarketWire,Ford names supplier

@@ -1,0 +1,7 @@
+{
+  "prompt": "I trimmed the INTC position after buying in three batches. Please replay the attached trades from a $4,000 opening balance. Mark INTC at $23.60 and F at $11.15.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "trades.csv": "use-cases/files/007/trades.csv"
+  }
+}

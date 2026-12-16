@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you close out the paper account from this order history? Started with $3,000. The only closing marks I have are AAPL $210 and MSFT $415.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "trades.csv": "use-cases/files/010/trades.csv"
+  }
+}

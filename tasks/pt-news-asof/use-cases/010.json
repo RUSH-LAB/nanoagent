@@ -1,0 +1,7 @@
+{
+  "prompt": "Did the March 9 2026 evening run pick anything up for F? It looked back six hours from 20:00 UTC. Can you give me the feed IDs?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "news_snapshot.csv": "use-cases/files/010/news_snapshot.csv"
+  }
+}

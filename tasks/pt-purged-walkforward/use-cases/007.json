@@ -1,0 +1,7 @@
+{
+  "prompt": "Can we fit a full walk-forward split into the attached history? I budgeted 60 days to fit, 15 to validate and 10 to test. With a five-session label and three more days of embargo, what ranges do I get?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "daily_bars.csv": "use-cases/files/007/daily_bars.csv"
+  }
+}
