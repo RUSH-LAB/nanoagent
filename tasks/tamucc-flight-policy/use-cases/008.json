@@ -1,0 +1,8 @@
+{
+  "prompt": "Hello, this is Owen Castellano in Coastal Engineering. I need to fly from Corpus Christi to Washington on {{+24d>work-1d|%A, %B %o}}, because the next morning I meet the NOAA program officers about the coastal resilience funding program we are applying to. The trip goes on my department's state account and my travel request is approved in Concur. I had read that D.C. trips on state money involve the President's office, so last week I emailed the Office of State-Federal Relations and the President's office the dates, the purpose of the trip and my name as the contact. Nobody has written back to approve anything, though. Do I need to wait for an okay from the President before you book, or can you go ahead? Economy is fine. The fares are attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/008/search_results.csv"
+  }
+}

@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+BW3N-P9C5,United Airlines,Economy,228.00,Available,No,Outbound,UA 1622,OMA,{{+26d>work-1d}} 07:30,ORD,{{+26d>work-1d}} 09:00,1h 30m
+BW3N-P9C5,United Airlines,Economy,228.00,Available,No,Outbound,UA 2184,ORD,{{+26d>work-1d}} 10:15,ATL,{{+26d>work-1d}} 13:20,2h 05m
+HBYG-KLVS,Delta Air Lines,Economy,239.00,Sold out,No,Outbound,DL 1438,OMA,{{+26d>work-1d}} 06:00,ATL,{{+26d>work-1d}} 09:22,2h 22m
+H7Z4-F4ZT,American Airlines,Economy,212.00,Available,No,Outbound,AA 2441,OMA,{{+26d>work-1d}} 06:10,DFW,{{+26d>work-1d}} 08:05,1h 55m
+H7Z4-F4ZT,American Airlines,Economy,212.00,Available,No,Outbound,AA 1960,DFW,{{+26d>work-1d}} 09:20,ATL,{{+26d>work-1d}} 12:25,2h 05m
+T4M6-U9FW,Delta Air Lines,Economy,278.00,Available,No,Outbound,DL 2290,OMA,{{+26d>work-1d}} 10:15,ATL,{{+26d>work-1d}} 13:38,2h 23m
+DH5H-8UCZ,Delta Air Lines,First,612.00,Available,Yes,Outbound,DL 2290,OMA,{{+26d>work-1d}} 10:15,ATL,{{+26d>work-1d}} 13:38,2h 23m
+HVN2-FJQW,Delta Air Lines,Economy,251.00,Available,No,Outbound,DL 2716,OMA,{{+26d>work-1d}} 08:45,MSP,{{+26d>work-1d}} 10:10,1h 25m
+HVN2-FJQW,Delta Air Lines,Economy,251.00,Available,No,Outbound,DL 1104,MSP,{{+26d>work-1d}} 11:15,ATL,{{+26d>work-1d}} 14:50,2h 35m
+J4QN-VVAW,Delta Air Lines,Economy,301.00,Available,No,Outbound,DL 1872,OMA,{{+26d>work-1d}} 17:40,ATL,{{+26d>work-1d}} 21:03,2h 23m

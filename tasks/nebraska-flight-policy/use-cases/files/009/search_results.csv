@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+5MZK-WWWB,United Airlines,Economy,372.00,Available,No,Outbound,UA 1680,OMA,{{+45d>work}} 06:45,EWR,{{+45d>work}} 10:35,2h 50m
+5MZK-WWWB,United Airlines,Economy,372.00,Available,No,Outbound,UA 1594,EWR,{{+45d>work}} 12:00,SJU,{{+45d>work}} 16:55,3h 55m
+A8XN-YTYD,Southwest Airlines,Economy,341.00,Sold out,Yes,Outbound,WN 2213,OMA,{{+45d>work}} 06:05,MCO,{{+45d>work}} 09:55,2h 50m
+A8XN-YTYD,Southwest Airlines,Economy,341.00,Sold out,Yes,Outbound,WN 1490,MCO,{{+45d>work}} 11:20,SJU,{{+45d>work}} 14:50,2h 30m
+X9HY-LYPP,Delta Air Lines,Economy,356.00,Available,No,Outbound,DL 1947,OMA,{{+45d>work}} 07:10,ATL,{{+45d>work}} 10:30,2h 20m
+X9HY-LYPP,Delta Air Lines,Economy,356.00,Available,No,Outbound,DL 1873,ATL,{{+45d>work}} 12:05,SJU,{{+45d>work}} 16:20,3h 15m
+X7H8-ZRTG,Delta Air Lines,First,840.00,Available,Yes,Outbound,DL 1947,OMA,{{+45d>work}} 07:10,ATL,{{+45d>work}} 10:30,2h 20m
+X7H8-ZRTG,Delta Air Lines,First,840.00,Available,Yes,Outbound,DL 1873,ATL,{{+45d>work}} 12:05,SJU,{{+45d>work}} 16:20,3h 15m
+BPB4-WEJR,American Airlines,Economy,389.00,Available,No,Outbound,AA 2177,OMA,{{+45d>work}} 07:40,CLT,{{+45d>work}} 11:05,2h 25m
+BPB4-WEJR,American Airlines,Economy,389.00,Available,No,Outbound,AA 1435,CLT,{{+45d>work}} 12:30,SJU,{{+45d>work}} 16:50,3h 20m

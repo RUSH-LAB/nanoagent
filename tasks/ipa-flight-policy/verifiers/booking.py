@@ -1,90 +1,63 @@
-"""The case input as the student's solver (rules.solve) takes it: the booking tool's export read into Offers, the
-request's facts into a Trip, and the solver's key written as the skill's answer lines. Every case's dates move with
-the run: the booking day is the run's date (rundate.today) and the others are counted from it."""
+"""The case input as the solver (rules.solve) takes it: the search results read into Offers and the request's facts
+into a Trip, and the answer compared in the skill's form. Every case's dates move with the run: the request is
+written on the run's date (rundate.today) and its other dates are counted from it."""
 
 import csv
 import json
 import re
+from datetime import date
 from pathlib import Path
 
-from contract import (Approver, Cabin, Decision, Funding, Offer, Passenger, Purpose, Segment, SignOff, SignOffSubject,
-                      StaffUnit, Trip, TripType)
-from rules import solve
+from rules import Flight, Offer, Trip, solve
 from rundate import day, render, today
-from world import airport, minute_text, utc_minute, utc_offset
 
 CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
-CABIN = {"Economy": Cabin.ECONOMY, "Premium Economy": Cabin.PREMIUM_ECONOMY, "Business": Cabin.BUSINESS, "First": Cabin.FIRST}
-WORD = {Decision.BOOK: "BOOK", Decision.FLAG_FOR_APPROVAL: "HOLD", Decision.REFUSE: "REFUSE"}
 
 
-def minutes(text):
+def clock(text):
+    """(date, minute of the day) of a 'YYYY-MM-DD HH:MM' time."""
+    return date.fromisoformat(text[:10]), minute(text[11:])
+
+
+def minute(text):
+    hours, minutes = text.split(":")
+    return int(hours) * 60 + int(minutes)
+
+
+def duration(text):
+    """Minutes of a '6h 55m' duration."""
     hours, rest = text.split("h ")
     return int(hours) * 60 + int(rest.rstrip("m"))
 
 
-def utc(local, code):
-    return minute_text(utc_minute(local) - utc_offset(code))
-
-
-def segment(row):
-    return Segment(row["Flight"], row["From"], row["To"], row["Departs"], row["Arrives"], utc(row["Departs"], row["From"]),
-                   utc(row["Arrives"], row["To"]), minutes(row["Duration"]))
-
-
-def offer(rows):
-    first = rows[0]
-    out = [segment(row) for row in rows]
-    ground = [utc_minute(after.depart_utc) - utc_minute(before.arrive_utc) for before, after in zip(out, out[1:])]
-    flying = sum(s.scheduled_minutes for s in out)
-    return Offer(
-        offer_id=first["Option"], carrier=first["Airline"], trip_type=TripType.ONE_WAY, cabin=CABIN[first["Cabin"]],
-        fare_cents=round(float(first["Fare (USD)"]) * 100), seats_available=first["Availability"] == "Available",
-        refundable=first["Refundable"] == "Yes", stops=len(out) - 1, segments=out, layover_minutes=ground,
-        stopover_nights=[False] * (len(out) - 1), flying_minutes=flying, elapsed_minutes=flying + sum(ground),
-        return_segments=[], return_layover_minutes=[], return_stopover_nights=[], return_flying_minutes=0,
-        return_elapsed_minutes=0)
-
-
-def dated(steps):
-    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
-    return day(steps, today).isoformat()
-
-
 def read_offers(case):
-    """Every option of the case's search_results.csv as the run gives it (its dates rendered for the run's date), one
-    row per flight, an option's rows together."""
+    """Every option of the case's search_results.csv as the run gives it (its dates rendered for the run's date)."""
     groups = {}
     for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
         groups.setdefault(row["Option"], []).append(row)
-    return [offer(rows) for rows in groups.values()]
+    return [Offer(option, rows[0]["Airline"], rows[0]["Cabin"], round(float(rows[0]["Fare (USD)"]) * 100),
+                  rows[0]["Availability"] == "Available", rows[0]["Refundable"] == "Yes", rows[0]["Changes"],
+                  [Flight(r["Direction"], r["Flight"], r["From"], r["To"], clock(r["Departs"]), clock(r["Arrives"]),
+                          duration(r["Duration"])) for r in rows])
+            for option, rows in groups.items()]
 
 
-def trip(name, title, unit, origin, destination, travel_date, business_starts, purpose, purpose_kind, sign_offs,
-         cabin="ECONOMY", funding="OVERHEAD", funding_source="IPA overhead", award_terms="", wants_refundable=False,
-         medical_note_date=""):
-    """A Trip from what the request says: an employee leaving from their home airport, booked today."""
-    return Trip(
-        traveller_name=name, traveller_title=title, passenger=Passenger.EMPLOYEE, accompanies="",
-        staff_unit=StaffUnit(unit), home_airport=airport(origin), origin=airport(origin),
-        destination=airport(destination), travel_date=travel_date, booking_date=dated("+0d"),
-        business_starts=business_starts, purpose=purpose, purpose_kind=Purpose(purpose_kind), funding=Funding(funding),
-        funding_source=funding_source, award_terms=award_terms, requested_cabin=Cabin(cabin), chosen_airline="",
-        pays_difference=False, wants_refundable=wants_refundable, wants_overnight_stop=False,
-        medical_note_date=medical_note_date, global_operations_told="",
-        sign_offs=[SignOff(Approver(role), signer, SignOffSubject(subject)) for role, signer, subject in sign_offs])
+def trip(origin, destination, steps, starts, *, depart=("00:00", "24:00"), **facts):
+    """A Trip from what the request says: the day it flies out as placeholder steps (None when the request leaves
+    it open), when the business begins as (placeholder steps, HH:MM), and the window it asks to leave in as two
+    HH:MM."""
+    return Trip(origin, destination, steps and day(steps, today), (day(starts[0], today), minute(starts[1])),
+                depart_window=(minute(depart[0]), minute(depart[1])), **facts)
 
 
-def key(case, record):
-    """The decision and the offers it accepts, any one of which is right."""
-    answer = solve(record, read_offers(case), {})
-    return WORD[answer["decision"]], answer["offer_ids"]
+def key(case, request):
+    """(reasons, every right booking) for the case."""
+    return solve(request, read_offers(case))
 
 
-def expected(case, record):
-    """One right answer: the decision, then the first accepted offer (none for a refusal)."""
-    decision, offers = key(case, record)
-    return [f"Decision: {decision}", *(f"Offer: {offer_id}" for offer_id in offers[:1])]
+def expected(case, request):
+    found, right = key(case, request)
+    return [f"Refused: {', '.join(found)}"] if found else [f"Booked: {right[0]}"]
 
 
 def answer_lines(run):
@@ -94,19 +67,20 @@ def answer_lines(run):
     return [line.strip() for line in found[-1].splitlines() if line.strip()] if found else None
 
 
-def check_answer(run, case, record):
-    decision, offers = key(case, record)
+def check_answer(run, case, request):
+    """One line: a right booking, or the refusal's reasons as a set, in any order."""
+    found, right = key(case, request)
     lines = answer_lines(run)
     if lines is None:
         return {"correct": False, "reason": "no <answer> block in the final reply"}
-    if not lines or lines[0] != f"Decision: {decision}":
-        return {"correct": False, "reason": f"first line {lines[0] if lines else None!r}, expected 'Decision: {decision}'"}
-    rest = lines[1:]
-    if not offers:
-        return {"correct": not rest, "reason": "a refusal" if not rest else f"a refusal names no offer, but got {rest}"}
-    if len(rest) != 1:
-        return {"correct": False, "reason": f"expected one Offer line, got {rest}"}
-    allowed = [f"Offer: {offer_id}" for offer_id in offers]
-    if rest[0] not in allowed:
-        return {"correct": False, "reason": f"{rest[0]!r} is not an offer the policy allows here ({', '.join(allowed)})"}
-    return {"correct": True, "reason": "matches"}
+    if len(lines) != 1:
+        return {"correct": False, "reason": f"the answer is {lines}, not one line"}
+    kind, _, rest = lines[0].partition(":")
+    if found:
+        given = [part.strip() for part in rest.split(",")] if kind.strip() == "Refused" else None
+        if given is None or len(given) != len(set(given)) or set(given) != set(found):
+            return {"correct": False, "reason": f"the answer is {lines[0]!r}, expected a refusal for exactly {sorted(found)}"}
+        return {"correct": True, "reason": f"refused for {sorted(found)}"}
+    if kind.strip() != "Booked" or rest.strip() not in right:
+        return {"correct": False, "reason": f"the answer is {lines[0]!r}, expected Booked: one of {right}"}
+    return {"correct": True, "reason": f"booked {rest.strip()}"}

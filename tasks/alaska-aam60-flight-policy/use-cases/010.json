@@ -1,0 +1,8 @@
+{
+  "prompt": "One of our attorneys here at the Department of Law in Fairbanks needs a flight, and this is the note he sent me:\n\n\"Hi Renee, please get me a flight from Fairbanks to Juneau on {{+27d>tue>work|%A %B %-d}}. The House Judiciary hearing on the bill is at 1:30 that afternoon. This trip is on the travel plan the commissioner approved for the fiscal year, so there's no separate approval request for it. Also, Karen decided the ticket has to be refundable, since the committee moves hearings around all the time. Thanks, Daniel\"\n\nKaren Wolfe is his section chief. I've attached the flights from the booking tool. Which one should I get him?",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/010/search_results.csv"
+  }
+}

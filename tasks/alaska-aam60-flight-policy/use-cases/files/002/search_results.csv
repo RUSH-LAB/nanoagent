@@ -1,5 +1,5 @@
 Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
 WAUS-4R4C,Alaska Airlines,Economy,229.00,Available,No,Outbound,AS 98,ANC,{{+21d>thu>work-1d}} 17:30,SEA,{{+21d>thu>work-1d}} 21:45,3h 15m
 F284-6WQ8,Alaska Airlines,Economy,345.00,Available,No,Outbound,AS 72,ANC,{{+21d>thu>work}} 06:15,SEA,{{+21d>thu>work}} 10:30,3h 15m
-QH3B-A5C8,Alaska Airlines,Economy,312.00,Available,No,Outbound,AS 106,ANC,{{+21d>thu>work}} 07:00,SEA,{{+21d>thu>work}} 11:15,3h 15m
+QH3B-A5C8,Alaska Airlines,Economy,312.00,Available,No,Outbound,AS 106,ANC,{{+21d>thu>work}} 07:30,SEA,{{+21d>thu>work}} 11:45,3h 15m
 SQ5D-S6Z9,Delta Air Lines,Economy,246.00,Available,No,Outbound,DL 2911,ANC,{{+21d>thu>work}} 09:30,SEA,{{+21d>thu>work}} 13:45,3h 15m

@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, I need my flight home from Seattle booked. I'm finishing up the field audit down there, and the close-out meeting with the company's controller is {{+24d>tue>work|%A %B %-d}}. It runs until 2 p.m. The trip already has its approvals from the agency, the deputy commissioner and the Governor's Office.\n\nHere's my ask. After a full day of walking them through our findings I'd really rather not race to the airport and get into Anchorage late. Alaska has a 7 a.m. flight the next morning, {{+24d>tue>work+1d|%A}}, for $149, which is cheaper than anything that evening, and I'd just stay at an airport hotel. Could you put me on that one? I've attached the search results for both days. If it really has to be the same evening, so be it, just tell me which flight.\n\nThanks,\nMarcus Ahgeak\nTax Division, Department of Revenue",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/006/search_results.csv"
+  }
+}

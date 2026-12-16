@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Fare type,Availability,Contract,Flight,From,Departs,To,Arrives,Duration
+W3JB-6ZLC,United Airlines,Economy,296.00,Non-refundable,Available,,UA 5402,ELP,{{+19d>work}} 06:10,IAH,{{+19d>work}} 09:15,2h 05m
+W3JB-6ZLC,United Airlines,Economy,296.00,Non-refundable,Available,,UA 1871,IAH,{{+19d>work}} 10:15,AUS,{{+19d>work}} 11:05,0h 50m
+7KQD-H2WM,American Airlines,Economy,248.00,Non-refundable,Available,STMP contract,AA 2214,ELP,{{+19d>work}} 06:00,DFW,{{+19d>work}} 08:50,1h 50m
+7KQD-H2WM,American Airlines,Economy,248.00,Non-refundable,Available,STMP contract,AA 2930,DFW,{{+19d>work}} 10:00,AUS,{{+19d>work}} 10:55,0h 55m
+N5MU-K7XS,Southwest Airlines,Economy,119.00,Non-refundable,Available,,WN 3307,ELP,{{+19d>work}} 13:40,AUS,{{+19d>work}} 16:05,1h 25m
+PX4N-9TRE,Southwest Airlines,Economy,139.00,Non-refundable,Available,,WN 1622,ELP,{{+19d>work}} 07:15,AUS,{{+19d>work}} 09:40,1h 25m
+H8VY-2QFA,American Airlines,Business,612.00,Non-refundable,Available,STMP contract,AA 2214,ELP,{{+19d>work}} 06:00,DFW,{{+19d>work}} 08:50,1h 50m
+H8VY-2QFA,American Airlines,Business,612.00,Non-refundable,Available,STMP contract,AA 2930,DFW,{{+19d>work}} 10:00,AUS,{{+19d>work}} 10:55,0h 55m

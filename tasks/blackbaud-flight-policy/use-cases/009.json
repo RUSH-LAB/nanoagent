@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm arranging travel for Raymond Kowalski, one of our senior account executives here in Cambridge. He flies Boston to San Francisco on {{+22d>work|%A %B %-d}} for a customer summit.\n\nRaymond is about five weeks out from spinal surgery, and his surgeon wants him able to lie flat on a flight that long, so he requested a medical exception for a business class seat. The Travel Desk approved it, and so did his VP, Denise Archer. Both approvals are in Concur.\n\nThe search results are attached. Which flight should I book for him?",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/009/search_results.csv"
+  }
+}

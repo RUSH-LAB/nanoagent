@@ -1,95 +1,79 @@
-"""What every verifier of blackbaud-flight-policy shares: a case's search_results.csv (the booking tool's export) read
-into the student's Offers, the traveller and trip as the coordinator's message gives them (the verifier's RECORD) into
-the student's Trip, decided by the student's rules.solve, and the check of the final reply's answer. Every case's dates
-move with the run: the booking day is the run's date (rundate.today) and the others are counted from it."""
+"""The case input as the solver (rules.solve) takes it: the search results read into Offers and the request's facts
+into a Trip, and the answer compared in the skill's form. Every case's dates move with the run: the request is
+written on the run's date (rundate.today) and its other dates are counted from it."""
 
 import csv
 import json
 import re
+from datetime import date
 from pathlib import Path
 
-from contract import Cabin, FareRule, Offer, Segment, Trip, TripType
+from rules import Flight, Offer, Trip, solve
 from rundate import day, render, today
-from rules import solve
-from scenarios import build
-from world import minute_text, utc_minute, utc_offset
 
-FILES = Path(__file__).resolve().parent.parent / "use-cases" / "files"
-CABIN = {"Economy": Cabin.ECONOMY, "Economy (upgradeable)": Cabin.ECONOMY, "Premium Economy": Cabin.PREMIUM_ECONOMY,
-         "Business": Cabin.BUSINESS, "First": Cabin.FIRST}
+CASES = Path(__file__).resolve().parent.parent / "use-cases/files"
 
 
-def minutes(text):
-    hours, rest = text.split("h ")
-    return int(hours) * 60 + int(rest.rstrip("m"))
+def clock(text):
+    """(date, minute of the day) of a 'YYYY-MM-DD HH:MM' time."""
+    hours, minutes = text[11:].split(":")
+    return date.fromisoformat(text[:10]), int(hours) * 60 + int(minutes)
 
 
-def utc(local, code):
-    return minute_text(utc_minute(local) - utc_offset(code))
+def duration(text):
+    """Minutes of an 'Hh MMm' duration."""
+    hours, minutes = text.split("h ")
+    return int(hours) * 60 + int(minutes.rstrip("m"))
 
 
-def segment(row):
-    return Segment(row["Flight"], row["From"], row["To"], row["Departs"], row["Arrives"], utc(row["Departs"], row["From"]),
-                   utc(row["Arrives"], row["To"]), minutes(row["Duration"]))
-
-
-def offer(rows):
-    first = rows[0]
-    out = [segment(row) for row in rows]
-    ground = [utc_minute(after.depart_utc) - utc_minute(before.arrive_utc) for before, after in zip(out, out[1:])]
-    flying = sum(s.scheduled_minutes for s in out)
-    return Offer(
-        offer_id=first["Option"], carrier=first["Airline"], trip_type=TripType.ONE_WAY, cabin=CABIN[first["Cabin"]],
-        fare_cents=round(float(first["Fare (USD)"]) * 100), seats_available=first["Availability"] == "Available",
-        refundable=first["Refundable"] == "Yes", stops=len(out) - 1, segments=out, layover_minutes=ground,
-        stopover_nights=[False] * (len(out) - 1), flying_minutes=flying, elapsed_minutes=flying + sum(ground),
-        return_segments=[], return_layover_minutes=[], return_stopover_nights=[], return_flying_minutes=0,
-        return_elapsed_minutes=0)
-
-
-def dated(steps):
-    """The YYYY-MM-DD date a placeholder's ``steps`` name on this run (``+0d``: the booking day, today)."""
-    return day(steps, today).isoformat()
-
-
-def load(case, record):
-    """The case's Trip and offers: every option of search_results.csv as the run gives it (its dates rendered for the
-    run's date), one row per flight, an option's rows together
-    (an upgradeable economy fare, whose Cabin reads "Economy (upgradeable)", goes into the Trip's upgradeable_fares as
-    the student's record keeps it); record is what the message says."""
+def read_offers(case):
+    """Every option of the case's search_results.csv as the run gives it (its dates rendered for the run's date)."""
     groups = {}
-    for row in csv.DictReader(render((FILES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
+    for row in csv.DictReader(render((CASES / case / "search_results.csv").read_text(encoding="utf-8"), today).splitlines()):
         groups.setdefault(row["Option"], []).append(row)
-    offers = [offer(rows) for rows in groups.values()]
-    upgradeable = [FareRule(flight_number=rows[0]["Flight"], fare_cents=round(float(rows[0]["Fare (USD)"]) * 100))
-                   for rows in groups.values() if rows[0]["Cabin"] == "Economy (upgradeable)"]
-    return build(Trip, {**record, "upgradeable_fares": upgradeable}, "trip"), offers
+    return [Offer(option, rows[0]["Airline"], rows[0]["Cabin"], round(float(rows[0]["Fare (USD)"]) * 100),
+                  rows[0]["Availability"] == "Available", rows[0]["Refundable"] == "Yes",
+                  [Flight(r["Flight"], r["From"], r["To"], clock(r["Departs"]), clock(r["Arrives"]), duration(r["Duration"]))
+                   for r in rows])
+            for option, rows in groups.items()]
 
 
-def decide(case, record):
-    """(EXPECTED, every offer id the rules accept): EXPECTED is the answer's lines with the first accepted offer."""
-    trip, offers = load(case, record)
-    key = solve(trip, offers, {})
-    accepted = key["offer_ids"]
-    return [f"Decision: {key['decision'].value}", *[f"Offer: {offer}" for offer in accepted[:1]]], accepted
+def trip(origin, destination, steps, **facts):
+    """A Trip from what the request says: the day it flies as placeholder steps."""
+    return Trip(origin, destination, day(steps, today), today, **facts)
+
+
+def key(case, request):
+    """(reasons, every right booking) for the case."""
+    return solve(request, read_offers(case))
+
+
+def expected(case, request):
+    found, right = key(case, request)
+    return [f"Refused: {', '.join(found)}"] if found else [f"Booked: {right[0]}"]
 
 
 def answer_lines(run):
-    """The nonblank lines, stripped, of the last <answer> ... </answer> block of the final reply; None if there is none."""
     entries = json.loads((Path(run) / "transcript.json").read_text(encoding="utf-8"))["entries"]
     replies = [entry["content"] for entry in entries if entry["type"] == "assistant_message"]
-    blocks = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
-    return [line.strip() for line in blocks[-1].splitlines() if line.strip()] if blocks else None
+    found = re.findall(r"<answer>(.*?)</answer>", replies[-1], re.S) if replies else []
+    return [line.strip() for line in found[-1].splitlines() if line.strip()] if found else None
 
 
-def check_decision(run, expected, accepted):
-    """The answer must be EXPECTED's decision line and, unless refused, "Offer: <one of the accepted offers>"."""
+def check_answer(run, case, request):
+    """One line: a right booking, or the refusal's reasons as a set, in any order."""
+    found, right = key(case, request)
     lines = answer_lines(run)
     if lines is None:
-        return {"correct": False, "reason": "the final reply has no <answer> ... </answer> block"}
-    if lines[:1] != expected[:1]:
-        return {"correct": False, "reason": f"the answer starts {lines[:1]}, not {expected[:1]}"}
-    if lines[1:] not in ([[f"Offer: {offer}"] for offer in accepted] or [[]]):
-        more = " or another of the cheapest" if len(accepted) > 1 else ""
-        return {"correct": False, "reason": f"the answer's offer lines are {lines[1:]}, not {expected[1:]}{more}"}
-    return {"correct": True, "reason": f"the answer is {lines}"}
+        return {"correct": False, "reason": "no <answer> block in the final reply"}
+    if len(lines) != 1:
+        return {"correct": False, "reason": f"the answer is {lines}, not one line"}
+    kind, _, rest = lines[0].partition(":")
+    if found:
+        given = [part.strip() for part in rest.split(",")] if kind.strip() == "Refused" else None
+        if given is None or len(given) != len(set(given)) or set(given) != set(found):
+            return {"correct": False, "reason": f"the answer is {lines[0]!r}, expected a refusal for exactly {sorted(found)}"}
+        return {"correct": True, "reason": f"refused for {sorted(found)}"}
+    if kind.strip() != "Booked" or rest.strip() not in right:
+        return {"correct": False, "reason": f"the answer is {lines[0]!r}, expected Booked: one of {right}"}
+    return {"correct": True, "reason": f"booked {rest.strip()}"}

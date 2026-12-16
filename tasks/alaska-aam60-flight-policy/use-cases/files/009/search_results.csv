@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+KXJE-9YDX,Alaska Airlines,Economy,198.00,Available,No,Outbound,AS 67,ANC,{{+18d>thu>work}} 14:35,JNU,{{+18d>thu>work}} 16:15,1h 40m
+Y7EF-LU8R,Alaska Airlines,Economy,254.00,Sold out,No,Outbound,AS 61,ANC,{{+18d>thu>work}} 07:05,JNU,{{+18d>thu>work}} 08:45,1h 40m
+9PEY-F2HK,Alaska Airlines,Economy,289.00,Available,No,Outbound,AS 65,ANC,{{+18d>thu>work}} 09:20,JNU,{{+18d>thu>work}} 11:00,1h 40m
+4KDC-Q9U9,Delta Air Lines,Economy,231.00,Available,No,Outbound,DL 2207,ANC,{{+18d>thu>work}} 08:10,SEA,{{+18d>thu>work}} 12:40,3h 30m
+4KDC-Q9U9,Delta Air Lines,Economy,231.00,Available,No,Outbound,DL 2384,SEA,{{+18d>thu>work}} 14:00,JNU,{{+18d>thu>work}} 15:25,2h 25m
+D6FQ-F8SQ,Alaska Airlines,First,512.00,Available,No,Outbound,AS 65,ANC,{{+18d>thu>work}} 09:20,JNU,{{+18d>thu>work}} 11:00,1h 40m

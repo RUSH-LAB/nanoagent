@@ -1,5 +1,5 @@
 {
-  "prompt": "Faith from our Kenya office needs to fly Nairobi to Johannesburg on {{+37d>work-1d|%-d %B}} for the partner workshop that starts the next morning at 9. Samuel (her supervisor) signed her travel request yesterday. The Country Director is travelling and hasn't looked at it yet. Search results attached, what should I do?",
+  "prompt": "Faith from our Kenya office needs to fly Nairobi to Mombasa on {{+37d>work-1d|%-d %B}} for the partner workshop that starts the next morning at 9. Rose, our Country Director, signed off on it, but Samuel, her assignment supervisor, is on leave until next week and hasn't seen her travel request. She says the fares will only go up. Search results attached, what should I do?",
   "verifier": "verifiers/verifier_001.py",
   "dates": "relative",
   "files": {
