@@ -1,0 +1,23 @@
+From: Kestrel Wholesale <orders@kestrel.example>
+To: kitchen@copper.example
+Date: 28 November 2026
+Subject: Recipe change: lager
+
+Hello chef,
+
+Do return the blue trays when you can.
+
+Product: Kestrel lager
+Contains: gluten
+May contain: eggs
+Applies to deliveries from 30 November 2026.
+
+Kind regards,
+Kestrel Wholesale
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Thanks for the order.

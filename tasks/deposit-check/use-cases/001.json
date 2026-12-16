@@ -1,0 +1,13 @@
+{
+  "prompt": "My landlord wants to keep a chunk of our deposit and half of it looks made up to me. Can you go through each thing and tell me what they can actually take and what we should get back? All the paperwork is in here.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/001/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/001/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/001/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/001/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/001/Email 02.txt",
+    "emails/Email 03.txt": "use-cases/files/001/Email 03.txt",
+    "Scheme guidance.txt": "use-cases/files/001/Scheme guidance.txt"
+  }
+}

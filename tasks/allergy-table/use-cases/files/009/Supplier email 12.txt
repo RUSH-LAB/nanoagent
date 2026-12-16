@@ -1,0 +1,21 @@
+From: Fenn Produce <orders@fenn.example>
+To: kitchen@copper.example
+Date: 15 November 2026
+Subject: Trays and crates
+
+Hello chef,
+
+We are short of blue trays, please leave empties by the door.
+
+Kind regards,
+Fenn Produce
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Fenn beetroot
+> Contains: none
+> Product: Fenn cider vinegar
+> Contains: sulphites

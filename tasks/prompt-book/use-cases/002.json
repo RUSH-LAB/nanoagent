@@ -1,0 +1,31 @@
+{
+  "prompt": "hey, i missed two weeks of rehearsal with glandular fever. i'm Owen. reports are all in the folder with the old script, what do i actually say now and what's my cue for each one?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "reports/Rehearsal report 01.txt": "use-cases/files/002/Rehearsal report 01.txt",
+    "reports/Rehearsal report 02.txt": "use-cases/files/002/Rehearsal report 02.txt",
+    "reports/Rehearsal report 03.txt": "use-cases/files/002/Rehearsal report 03.txt",
+    "reports/Rehearsal report 04.txt": "use-cases/files/002/Rehearsal report 04.txt",
+    "reports/Rehearsal report 05.txt": "use-cases/files/002/Rehearsal report 05.txt",
+    "reports/Rehearsal report 06.txt": "use-cases/files/002/Rehearsal report 06.txt",
+    "reports/Rehearsal report 07.txt": "use-cases/files/002/Rehearsal report 07.txt",
+    "reports/Rehearsal report 08.txt": "use-cases/files/002/Rehearsal report 08.txt",
+    "reports/Rehearsal report 09.txt": "use-cases/files/002/Rehearsal report 09.txt",
+    "reports/Rehearsal report 10.txt": "use-cases/files/002/Rehearsal report 10.txt",
+    "reports/Rehearsal report 11.txt": "use-cases/files/002/Rehearsal report 11.txt",
+    "reports/Rehearsal report 12.txt": "use-cases/files/002/Rehearsal report 12.txt",
+    "reports/Rehearsal report 13.txt": "use-cases/files/002/Rehearsal report 13.txt",
+    "reports/Rehearsal report 14.txt": "use-cases/files/002/Rehearsal report 14.txt",
+    "reports/Rehearsal report 15.txt": "use-cases/files/002/Rehearsal report 15.txt",
+    "reports/Rehearsal report 16.txt": "use-cases/files/002/Rehearsal report 16.txt",
+    "reports/Rehearsal report 17.txt": "use-cases/files/002/Rehearsal report 17.txt",
+    "reports/Rehearsal report 18.txt": "use-cases/files/002/Rehearsal report 18.txt",
+    "reports/Rehearsal report 19.txt": "use-cases/files/002/Rehearsal report 19.txt",
+    "reports/Rehearsal report 20.txt": "use-cases/files/002/Rehearsal report 20.txt",
+    "reports/Rehearsal report 21.txt": "use-cases/files/002/Rehearsal report 21.txt",
+    "reports/Rehearsal report 22.txt": "use-cases/files/002/Rehearsal report 22.txt",
+    "reports/Rehearsal report 23.txt": "use-cases/files/002/Rehearsal report 23.txt",
+    "reports/Rehearsal report 24.txt": "use-cases/files/002/Rehearsal report 24.txt",
+    "script.txt": "use-cases/files/002/script.txt"
+  }
+}

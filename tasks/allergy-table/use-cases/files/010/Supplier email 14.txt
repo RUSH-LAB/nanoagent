@@ -1,0 +1,23 @@
+From: Marsh Fish Co <orders@marsh.example>
+To: kitchen@salt.example
+Date: 29 November 2026
+Subject: Recipe change: mussels
+
+Hello chef,
+
+We'll send the new season list next week.
+
+Product: Marsh mussels
+Contains: molluscs
+May contain: none
+Applies to deliveries from 1 December 2026.
+
+Kind regards,
+Marsh Fish Co
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Thanks for the order.

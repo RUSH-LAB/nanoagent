@@ -1,0 +1,27 @@
+{
+  "prompt": "we've got a mustard allergy coming in tonight and last time we got it wrong and they were ill. please check every single thing on the menu properly, the folder has what you need",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "delivery notes/Delivery note 01.txt": "use-cases/files/004/Delivery note 01.txt",
+    "delivery notes/Delivery note 02.txt": "use-cases/files/004/Delivery note 02.txt",
+    "delivery notes/Delivery note 03.txt": "use-cases/files/004/Delivery note 03.txt",
+    "delivery notes/Delivery note 04.txt": "use-cases/files/004/Delivery note 04.txt",
+    "Menu.txt": "use-cases/files/004/Menu.txt",
+    "Opening log.csv": "use-cases/files/004/Opening log.csv",
+    "Recipe book.txt": "use-cases/files/004/Recipe book.txt",
+    "Recipe changes.txt": "use-cases/files/004/Recipe changes.txt",
+    "supplier emails/Supplier email 01.txt": "use-cases/files/004/Supplier email 01.txt",
+    "supplier emails/Supplier email 02.txt": "use-cases/files/004/Supplier email 02.txt",
+    "supplier emails/Supplier email 03.txt": "use-cases/files/004/Supplier email 03.txt",
+    "supplier emails/Supplier email 04.txt": "use-cases/files/004/Supplier email 04.txt",
+    "supplier emails/Supplier email 05.txt": "use-cases/files/004/Supplier email 05.txt",
+    "supplier emails/Supplier email 06.txt": "use-cases/files/004/Supplier email 06.txt",
+    "supplier emails/Supplier email 07.txt": "use-cases/files/004/Supplier email 07.txt",
+    "supplier emails/Supplier email 08.txt": "use-cases/files/004/Supplier email 08.txt",
+    "supplier emails/Supplier email 09.txt": "use-cases/files/004/Supplier email 09.txt",
+    "supplier emails/Supplier email 10.txt": "use-cases/files/004/Supplier email 10.txt",
+    "supplier emails/Supplier email 11.txt": "use-cases/files/004/Supplier email 11.txt",
+    "supplier emails/Supplier email 12.txt": "use-cases/files/004/Supplier email 12.txt",
+    "supplier emails/Supplier email 13.txt": "use-cases/files/004/Supplier email 13.txt"
+  }
+}

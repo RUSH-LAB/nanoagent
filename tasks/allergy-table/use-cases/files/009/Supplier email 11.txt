@@ -1,0 +1,19 @@
+From: Birch and Sons <orders@birch.example>
+To: kitchen@copper.example
+Date: 7 November 2026
+Subject: Holiday hours
+
+Hello chef,
+
+We are closed on the public holiday, please order a day early.
+
+Kind regards,
+Birch and Sons
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Birch flatbread
+> Contains: gluten

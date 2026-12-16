@@ -1,0 +1,4 @@
+Changes since the book was printed
+
+12 November 2026. Rice coating: add sourdough.
+26 November 2026. Rice coating: leave out sourdough.

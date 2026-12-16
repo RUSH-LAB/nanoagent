@@ -1,0 +1,14 @@
+{
+  "prompt": "Dad's allotment is mine to look after now. He swore by rotating things. Which beds can take cabbages and which can take courgettes? His diaries go back years.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "diary/Garden diary 2019.txt": "use-cases/files/003/Garden diary 2019.txt",
+    "diary/Garden diary 2020.txt": "use-cases/files/003/Garden diary 2020.txt",
+    "diary/Garden diary 2021.txt": "use-cases/files/003/Garden diary 2021.txt",
+    "diary/Garden diary 2023.txt": "use-cases/files/003/Garden diary 2023.txt",
+    "diary/Garden diary 2024.txt": "use-cases/files/003/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/003/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/003/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/003/Seed list.txt"
+  }
+}

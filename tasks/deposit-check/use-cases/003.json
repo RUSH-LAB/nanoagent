@@ -1,0 +1,13 @@
+{
+  "prompt": "We were at Orchard Way for two and a half years and now there's a list of charges. I'm sure the agent said yes to some of this at the time. Could you check everything properly and give me the figure we should be getting back?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/003/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/003/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/003/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/003/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/003/Email 02.txt",
+    "emails/Email 03.txt": "use-cases/files/003/Email 03.txt",
+    "Scheme guidance.txt": "use-cases/files/003/Scheme guidance.txt"
+  }
+}

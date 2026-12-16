@@ -1,0 +1,9 @@
+{
+  "prompt": "One of my members swears the timing message was changed and he turned up at a locked door. I run the gym, I sent one message. Did anyone actually change it? Chats attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "chats/WhatsApp Chat with Iron Den Members.txt": "use-cases/files/008/WhatsApp Chat with Iron Den Members.txt",
+    "chats/WhatsApp Chat with Morning Batch.txt": "use-cases/files/008/WhatsApp Chat with Morning Batch.txt",
+    "chats/WhatsApp Chat with Iron Den Offers.txt": "use-cases/files/008/WhatsApp Chat with Iron Den Offers.txt"
+  }
+}

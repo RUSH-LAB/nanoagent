@@ -1,0 +1,21 @@
+From: Kestrel Wholesale <orders@kestrel.example>
+To: kitchen@salt.example
+Date: 16 November 2026
+Subject: Trays and crates
+
+Hello chef,
+
+We are short of blue trays, please leave empties by the door.
+
+Kind regards,
+Kestrel Wholesale
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Kestrel rapeseed oil
+> Contains: none
+> Product: Kestrel white miso
+> Contains: soya

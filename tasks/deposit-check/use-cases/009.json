@@ -1,0 +1,13 @@
+{
+  "prompt": "Could you help me work out a fair counter offer for Vicarage Lane? Go item by item, and end with what they should actually be returning to us.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/009/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/009/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/009/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/009/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/009/Email 02.txt",
+    "emails/Email 03.txt": "use-cases/files/009/Email 03.txt",
+    "Scheme guidance.txt": "use-cases/files/009/Scheme guidance.txt"
+  }
+}

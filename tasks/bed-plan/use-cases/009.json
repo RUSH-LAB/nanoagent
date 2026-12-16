@@ -1,0 +1,11 @@
+{
+  "prompt": "Seed order goes in tonight. Before I buy seed potatoes, beetroot and garlic, can you check there are actually beds for them?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "diary/Garden diary 2023.txt": "use-cases/files/009/Garden diary 2023.txt",
+    "diary/Garden diary 2024.txt": "use-cases/files/009/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/009/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/009/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/009/Seed list.txt"
+  }
+}

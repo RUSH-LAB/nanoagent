@@ -1,0 +1,13 @@
+{
+  "prompt": "Priti from the agency has sent the end of tenancy charges for Poplar Close. Please check them against what's in the folder, including anything we were told we could do, and tell me the refund I should push for.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/007/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/007/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/007/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/007/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/007/Email 02.txt",
+    "emails/Email 03.txt": "use-cases/files/007/Email 03.txt",
+    "Scheme guidance.txt": "use-cases/files/007/Scheme guidance.txt"
+  }
+}

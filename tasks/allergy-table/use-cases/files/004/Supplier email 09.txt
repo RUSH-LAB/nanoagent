@@ -1,0 +1,21 @@
+From: Birch and Sons <orders@birch.example>
+To: kitchen@salt.example
+Date: 25 October 2026
+Subject: Invoice query
+
+Hello chef,
+
+The last invoice shows one crate more than we picked, a corrected copy will follow.
+
+Kind regards,
+Birch and Sons
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Birch sourdough
+> Contains: gluten
+> Product: Birch white miso
+> Contains: soya, gluten

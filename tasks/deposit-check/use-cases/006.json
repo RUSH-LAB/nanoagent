@@ -1,0 +1,13 @@
+{
+  "prompt": "I've had the deductions through for Heron House. Some of it is our fault, I'll admit the sofa, but I want to know the right numbers for each.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/006/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/006/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/006/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/006/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/006/Email 02.txt",
+    "emails/Email 03.txt": "use-cases/files/006/Email 03.txt",
+    "Scheme guidance.txt": "use-cases/files/006/Scheme guidance.txt"
+  }
+}

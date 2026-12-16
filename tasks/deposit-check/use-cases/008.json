@@ -1,0 +1,13 @@
+{
+  "prompt": "is any of this legit?? we left that place spotless and they still want money",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/008/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/008/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/008/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/008/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/008/Email 02.txt",
+    "emails/Email 03.txt": "use-cases/files/008/Email 03.txt",
+    "Scheme guidance.txt": "use-cases/files/008/Scheme guidance.txt"
+  }
+}

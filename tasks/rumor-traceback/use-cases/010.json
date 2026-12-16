@@ -1,0 +1,10 @@
+{
+  "prompt": "My grandmother lives on Cross 5 and refuses to believe the gas warning because she has seen it with three different street numbers. Please find the first one and everything that was changed afterwards, with who sent it, so I can show her.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "chats/WhatsApp Chat with Station Road Traders.txt": "use-cases/files/010/WhatsApp Chat with Station Road Traders.txt",
+    "chats/WhatsApp Chat with Cross 5 Families.txt": "use-cases/files/010/WhatsApp Chat with Cross 5 Families.txt",
+    "chats/WhatsApp Chat with Cross 7 Youth.txt": "use-cases/files/010/WhatsApp Chat with Cross 7 Youth.txt",
+    "chats/WhatsApp Chat with Ward Volunteers.txt": "use-cases/files/010/WhatsApp Chat with Ward Volunteers.txt"
+  }
+}

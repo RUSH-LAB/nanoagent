@@ -1,0 +1,21 @@
+From: Kestrel Wholesale <orders@kestrel.example>
+To: kitchen@copper.example
+Date: 20 October 2026
+Subject: Delivery times
+
+Hello chef,
+
+From next week we expect to arrive between 7 and 9 in the morning.
+
+Kind regards,
+Kestrel Wholesale
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Kestrel rapeseed oil
+> Contains: none
+> Product: Kestrel pumpkin seed blend
+> Contains: none

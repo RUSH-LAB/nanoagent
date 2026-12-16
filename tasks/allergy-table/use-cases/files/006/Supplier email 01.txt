@@ -1,0 +1,55 @@
+From: Birch and Sons <orders@birch.example>
+To: kitchen@salt.example
+Date: 2 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Do return the blue trays when you can.
+
+Product: Birch sourdough
+Contains: gluten
+May contain: sesame
+Applies to deliveries from 1 September 2026.
+
+Product: Birch white miso
+Contains: soya, gluten
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Birch fried shallots
+Contains: none
+May contain: peanuts
+Applies to deliveries from 1 September 2026.
+
+Product: Birch bouquet paste
+Contains: celery
+May contain: mustard
+Applies to deliveries from 1 September 2026.
+
+Product: Birch chilli crisp
+Contains: sesame
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Birch seed butter
+Contains: none
+May contain: sesame
+Applies to deliveries from 1 September 2026.
+
+Product: Birch ginger biscuits
+Contains: gluten, soya
+May contain: milk
+Applies to deliveries from 1 September 2026.
+
+Product: Birch wafer
+Contains: gluten
+May contain: soya, sesame
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Birch and Sons
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

@@ -1,0 +1,10 @@
+{
+  "prompt": "Mum's building groups are in a complete panic about the water. Half of them say you can't drink it and half say you can, and she's 71 and will believe whichever she reads last. I've exported the chats into the chats folder. What did the notice actually say to begin with, and who changed it?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "chats/WhatsApp Chat with Sai Heights Residents.txt": "use-cases/files/001/WhatsApp Chat with Sai Heights Residents.txt",
+    "chats/WhatsApp Chat with B Wing Only.txt": "use-cases/files/001/WhatsApp Chat with B Wing Only.txt",
+    "chats/WhatsApp Chat with Ladies Morning Walk.txt": "use-cases/files/001/WhatsApp Chat with Ladies Morning Walk.txt",
+    "chats/WhatsApp Chat with Sai Heights Committee.txt": "use-cases/files/001/WhatsApp Chat with Sai Heights Committee.txt"
+  }
+}

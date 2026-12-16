@@ -1,0 +1,20 @@
+From: Marsh Fish Co <orders@marsh.example>
+To: kitchen@copper.example
+Date: 5 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Driver will use the back lane from now on.
+
+Product: Marsh haddock
+Contains: fish
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Marsh Fish Co
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

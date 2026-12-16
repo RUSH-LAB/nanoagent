@@ -1,0 +1,55 @@
+From: Tolley Foods <orders@tolley.example>
+To: kitchen@salt.example
+Date: 7 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Prices on dairy lines go up slightly next month.
+
+Product: Tolley dijon mustard
+Contains: mustard, sulphites
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley mirin
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley hot honey
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley bouquet paste
+Contains: celery
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley maple syrup
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley spice blend
+Contains: none
+May contain: mustard
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley smoked salt
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley vanilla paste
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Tolley Foods
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

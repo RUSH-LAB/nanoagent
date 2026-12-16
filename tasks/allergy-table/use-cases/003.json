@@ -1,0 +1,29 @@
+{
+  "prompt": "Chef's off and I'm running the pass. A regular just told us her son has developed both a tree nut and a peanut allergy. Can you go through everything and tell me what's safe for him, dish by dish?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "delivery notes/Delivery note 01.txt": "use-cases/files/003/Delivery note 01.txt",
+    "delivery notes/Delivery note 02.txt": "use-cases/files/003/Delivery note 02.txt",
+    "delivery notes/Delivery note 03.txt": "use-cases/files/003/Delivery note 03.txt",
+    "delivery notes/Delivery note 04.txt": "use-cases/files/003/Delivery note 04.txt",
+    "delivery notes/Delivery note 05.txt": "use-cases/files/003/Delivery note 05.txt",
+    "Menu.txt": "use-cases/files/003/Menu.txt",
+    "Opening log.csv": "use-cases/files/003/Opening log.csv",
+    "Recipe book.txt": "use-cases/files/003/Recipe book.txt",
+    "Recipe changes.txt": "use-cases/files/003/Recipe changes.txt",
+    "supplier emails/Supplier email 01.txt": "use-cases/files/003/Supplier email 01.txt",
+    "supplier emails/Supplier email 02.txt": "use-cases/files/003/Supplier email 02.txt",
+    "supplier emails/Supplier email 03.txt": "use-cases/files/003/Supplier email 03.txt",
+    "supplier emails/Supplier email 04.txt": "use-cases/files/003/Supplier email 04.txt",
+    "supplier emails/Supplier email 05.txt": "use-cases/files/003/Supplier email 05.txt",
+    "supplier emails/Supplier email 06.txt": "use-cases/files/003/Supplier email 06.txt",
+    "supplier emails/Supplier email 07.txt": "use-cases/files/003/Supplier email 07.txt",
+    "supplier emails/Supplier email 08.txt": "use-cases/files/003/Supplier email 08.txt",
+    "supplier emails/Supplier email 09.txt": "use-cases/files/003/Supplier email 09.txt",
+    "supplier emails/Supplier email 10.txt": "use-cases/files/003/Supplier email 10.txt",
+    "supplier emails/Supplier email 11.txt": "use-cases/files/003/Supplier email 11.txt",
+    "supplier emails/Supplier email 12.txt": "use-cases/files/003/Supplier email 12.txt",
+    "supplier emails/Supplier email 13.txt": "use-cases/files/003/Supplier email 13.txt",
+    "supplier emails/Supplier email 14.txt": "use-cases/files/003/Supplier email 14.txt"
+  }
+}

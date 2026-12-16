@@ -1,0 +1,65 @@
+From: Kestrel Wholesale <orders@kestrel.example>
+To: kitchen@salt.example
+Date: 4 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Do return the blue trays when you can.
+
+Product: Kestrel rapeseed oil
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel white miso
+Contains: soya
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel fried shallots
+Contains: gluten
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel rice flour
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel chilli crisp
+Contains: soya
+May contain: peanuts
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel pearl barley
+Contains: gluten
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel seed butter
+Contains: none
+May contain: nuts
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel toasted seeds
+Contains: sesame
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel spice blend
+Contains: celery
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel mango sorbet
+Contains: none
+May contain: milk
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Kestrel Wholesale
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

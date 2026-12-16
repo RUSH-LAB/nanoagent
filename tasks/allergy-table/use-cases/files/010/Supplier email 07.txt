@@ -1,0 +1,21 @@
+From: Orchard Dairy and Meats <orders@orchard.example>
+To: kitchen@salt.example
+Date: 15 October 2026
+Subject: Order confirmation
+
+Hello chef,
+
+Your order is in and will be on the usual run.
+
+Kind regards,
+Orchard Dairy and Meats
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Orchard egg yolks
+> Contains: eggs
+> Product: Orchard soured cream
+> Contains: milk

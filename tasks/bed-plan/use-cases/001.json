@@ -1,0 +1,11 @@
+{
+  "prompt": "It's that time again. Where can the potatoes, carrots and kale go this spring? I've put my diaries and seed list in the folder, I can never remember what was where.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "diary/Garden diary 2023.txt": "use-cases/files/001/Garden diary 2023.txt",
+    "diary/Garden diary 2024.txt": "use-cases/files/001/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/001/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/001/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/001/Seed list.txt"
+  }
+}

@@ -1,0 +1,80 @@
+From: Fenn Produce <orders@fenn.example>
+To: kitchen@salt.example
+Date: 3 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Apologies for the short crate last time, credit is on your account.
+
+Product: Fenn sourdough
+Contains: gluten
+May contain: soya
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn lemon
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn white wine vinegar
+Contains: sulphites
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn aubergine
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn puffed rice
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn rice flour
+Contains: none
+May contain: soya
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn cornflour
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn lime
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn roast squash
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn toasted seeds
+Contains: none
+May contain: mustard
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn apples
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn sweet potatoes
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn ginger biscuits
+Contains: gluten, eggs
+May contain: nuts
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Fenn Produce
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

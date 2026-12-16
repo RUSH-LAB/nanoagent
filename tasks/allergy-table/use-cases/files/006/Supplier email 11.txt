@@ -1,0 +1,21 @@
+From: Marsh Fish Co <orders@marsh.example>
+To: kitchen@salt.example
+Date: 4 November 2026
+Subject: Holiday hours
+
+Hello chef,
+
+We are closed on the public holiday, please order a day early.
+
+Kind regards,
+Marsh Fish Co
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Marsh brown crab
+> Contains: crustaceans
+> Product: Marsh squid
+> Contains: molluscs

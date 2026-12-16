@@ -1,0 +1,21 @@
+From: Birch and Sons <orders@birch.example>
+To: kitchen@salt.example
+Date: 14 November 2026
+Subject: Trays and crates
+
+Hello chef,
+
+We are short of blue trays, please leave empties by the door.
+
+Kind regards,
+Birch and Sons
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Birch sourdough
+> Contains: gluten
+> Product: Birch white miso
+> Contains: soya, gluten

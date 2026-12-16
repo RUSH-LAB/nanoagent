@@ -1,0 +1,13 @@
+{
+  "prompt": "They're charging me for everything, even a shed. What do I honestly owe here and what's left of my 800?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/005/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/005/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/005/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/005/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/005/Email 02.txt",
+    "emails/Email 03.txt": "use-cases/files/005/Email 03.txt",
+    "Scheme guidance.txt": "use-cases/files/005/Scheme guidance.txt"
+  }
+}

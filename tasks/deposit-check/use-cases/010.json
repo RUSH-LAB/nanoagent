@@ -1,0 +1,14 @@
+{
+  "prompt": "Foundry Row deposit: what's the most they can reasonably hold on to, line by line?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/010/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/010/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/010/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/010/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/010/Email 02.txt",
+    "emails/Email 03.txt": "use-cases/files/010/Email 03.txt",
+    "emails/Email 04.txt": "use-cases/files/010/Email 04.txt",
+    "Scheme guidance.txt": "use-cases/files/010/Scheme guidance.txt"
+  }
+}

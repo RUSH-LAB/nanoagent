@@ -1,0 +1,18 @@
+From: Marsh Fish Co <orders@marsh.example>
+To: kitchen@copper.example
+Date: 25 November 2026
+Subject: Account update
+
+Hello chef,
+
+Our bank details are unchanged, please ignore any message saying otherwise.
+
+Kind regards,
+Marsh Fish Co
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Thanks for the order.

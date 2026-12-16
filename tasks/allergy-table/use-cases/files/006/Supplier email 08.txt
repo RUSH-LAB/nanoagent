@@ -1,0 +1,21 @@
+From: Fenn Produce <orders@fenn.example>
+To: kitchen@salt.example
+Date: 19 October 2026
+Subject: Delivery times
+
+Hello chef,
+
+From next week we expect to arrive between 7 and 9 in the morning.
+
+Kind regards,
+Fenn Produce
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Fenn sourdough
+> Contains: gluten
+> Product: Fenn lemon
+> Contains: none

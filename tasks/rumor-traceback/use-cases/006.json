@@ -1,0 +1,10 @@
+{
+  "prompt": "I work nights so I sleep during the day, and my dialysis machine battery only lasts a few hours. There are loads of power cut messages in the colony chats and they all look the same to me. Are they? If any say something different I need to know which was first.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "chats/WhatsApp Chat with Rose Colony.txt": "use-cases/files/006/WhatsApp Chat with Rose Colony.txt",
+    "chats/WhatsApp Chat with Rose Colony Shops.txt": "use-cases/files/006/WhatsApp Chat with Rose Colony Shops.txt",
+    "chats/WhatsApp Chat with Night Shift Carpool.txt": "use-cases/files/006/WhatsApp Chat with Night Shift Carpool.txt",
+    "chats/WhatsApp Chat with Rose Colony Ladies.txt": "use-cases/files/006/WhatsApp Chat with Rose Colony Ladies.txt"
+  }
+}

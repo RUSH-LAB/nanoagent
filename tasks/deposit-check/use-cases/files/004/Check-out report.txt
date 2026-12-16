@@ -1,0 +1,11 @@
+Check-out inventory
+9 Canal Street
+Date of inspection: 12 October 2026
+Cleanliness: not left clean
+
+- Bedroom mattress: Poor
+- Kitchen oven: Poor
+- Bathroom blind: Fair
+- Lounge carpet: Poor
+
+Signed: tenant and agent

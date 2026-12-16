@@ -1,0 +1,12 @@
+{
+  "prompt": "we moved out in September after not quite a year. agent sent this list today. which of these are fair and how much should come back to me?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/002/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/002/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/002/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/002/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/002/Email 02.txt",
+    "Scheme guidance.txt": "use-cases/files/002/Scheme guidance.txt"
+  }
+}
