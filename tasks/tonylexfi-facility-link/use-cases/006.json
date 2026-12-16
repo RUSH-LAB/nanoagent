@@ -1,0 +1,8 @@
+{
+  "prompt": "The state's survey of skilled nursing facilities around Fresno came back and went through our key prep this morning. Can you link each survey record to our facility master? Both exports are attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "facility_master.csv": "use-cases/files/006/facility_master.csv",
+    "incoming_feed.csv": "use-cases/files/006/incoming_feed.csv"
+  }
+}

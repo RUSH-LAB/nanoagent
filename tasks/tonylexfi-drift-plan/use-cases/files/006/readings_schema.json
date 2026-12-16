@@ -1,0 +1,30 @@
+[
+  {
+    "name": "device_id",
+    "type": "INT64",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "temp_c",
+    "type": "FLOAT",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "humidity",
+    "type": "FLOAT64"
+  },
+  {
+    "name": "lux",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "door_open",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "firmware",
+    "type": "STRING"
+  }
+]

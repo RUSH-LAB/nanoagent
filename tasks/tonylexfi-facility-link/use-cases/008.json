@@ -1,0 +1,8 @@
+{
+  "prompt": "Every year the state sends us its rural health clinic survey and every year I lose a day matching it by hand. This year's file is attached, already run through key prep, together with our facility master export. Could you link each survey record to the master facility it belongs to? If a record could be more than one facility, or none of ours, leave it unlinked and tell me.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "facility_master.csv": "use-cases/files/008/facility_master.csv",
+    "incoming_feed.csv": "use-cases/files/008/incoming_feed.csv"
+  }
+}
