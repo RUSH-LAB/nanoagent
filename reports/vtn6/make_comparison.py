@@ -16,6 +16,8 @@ For each model in report.yaml, it writes beside it:
   harness error, and those that stopped with setup_error.txt and no result;
 - calls_plot.pdf: on the first model, per task, each harness's mean model calls and seconds per run, a variant's bar
   with its paired 95% interval (the stats.tex interval of its difference, placed around its own mean);
+- difficulty.tex: each task's level by the course rule, from the mean tool calls of Codex's Task 0 run on each case
+  on the first model;
 - comparison_numbers.tex: a macro for every number the text states, and the line count of the largest case file;
 - system_prompt_<variant>.tex: each data-query version's whole system prompt, as its first run's transcript records
   it, and quoted_<name>.tex: each prompts/<name>.txt, the prompts the report quotes; both as typewriter text, line by
@@ -177,6 +179,32 @@ def completeness(config: ReportConfig) -> tuple[list[str], list[str]]:
     return table, lines
 
 
+def difficulty(config: ReportConfig) -> tuple[list[str], list[str]]:
+    """Each task's level by the course rule (final-project.md): the mean tool calls over its cases of Codex's Task 0
+    run on the first (default) model, easy at 2 or fewer, medium above 2 up to 4, hard above 4. Its table and macros."""
+    model, found = config.models[0].replace("/", "_"), {}
+    for task, harness, folder_model, folder in folders(config):
+        if harness == "codex" and folder_model == model and (folder / "result.json").is_file():
+            result = json.loads((folder / "result.json").read_text(encoding="utf-8"))
+            found.setdefault((task, result["run"]["case"]), []).append(result)
+    rows, lines = [], []
+    for task in config.tasks:
+        calls = []
+        for case in plugins.use_cases(task):
+            if not (made := found.get((task, case.id))):
+                raise SystemExit(f"outputs/ has no current Codex run of {task} case {case.id} on {config.models[0]}")
+            calls.append(min(made, key=lambda r: r["run"]["started_at"])["efficiency"]["tool_calls"])
+        average = mean(calls)
+        level = "easy" if average <= 2 else "medium" if average <= 4 else "hard"
+        label = task.removeprefix("triage-")
+        rows.append(f"{tex(label)} & {len(calls)} & {average:.1f} & {level} \\\\")
+        key = macro("Level", label)
+        lines += [f"\\newcommand{{\\{key}Cases}}{{{len(calls)}}}", f"\\newcommand{{\\{key}Tools}}{{{average:.1f}}}", f"\\newcommand{{\\{key}Level}}{{{level}}}"]
+    table = ["\\begin{center}\\small", "\\begin{tabular}{lrrl}\\toprule", "Task & Cases & Mean tool calls & Level \\\\\\midrule",
+             *rows, "\\bottomrule\\end{tabular}\\end{center}\n"]
+    return table, lines
+
+
 def quote(text: str) -> str:
     """Text as typewriter lines, its special characters escaped, an empty line a small gap."""
     def escape(line: str) -> str:
@@ -258,6 +286,9 @@ def main(config: ReportConfig) -> None:
     grouped = runs(config)
     figure(config, grouped)
     table, lines = completeness(config)
+    levels, more = difficulty(config)
+    lines += more
+    (HERE / "difficulty.tex").write_text("\n".join(levels), encoding="utf-8")
     for name, version, tag in VARIANTS:
         parts, tests, more = variant(config, grouped, name, tag)
         lines += more
