@@ -1,0 +1,9 @@
+{
+  "prompt": "A player swears the app scored their game wrong on November 2nd. I pulled the analytics events from their session, plus our puzzle schedule and the allowed-word list, all attached. Can you work out what every guess should have shown, whether they solved it, and in how many attempts?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "session-events.jsonl": "use-cases/files/006/session-events.jsonl",
+    "puzzles.csv": "use-cases/files/006/puzzles.csv",
+    "words.txt": "use-cases/files/006/words.txt"
+  }
+}

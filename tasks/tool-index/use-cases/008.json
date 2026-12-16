@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's the full tool export from our analytics server. Please turn it into the short index, one line per tool, so our agent doesn't have to read all the schemas every turn.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "tools.json": "use-cases/files/008/tools.json"
+  }
+}

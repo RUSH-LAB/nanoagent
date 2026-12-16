@@ -1,0 +1,8 @@
+{
+  "prompt": "The reporting agent keeps passing lists our API refuses. I've attached the function definitions and its calls from the last run. For each call, which parameters are invalid?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "tools.json": "use-cases/files/008/tools.json",
+    "calls.jsonl": "use-cases/files/008/calls.jsonl"
+  }
+}

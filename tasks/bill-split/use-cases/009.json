@@ -1,0 +1,7 @@
+{
+  "prompt": "Splitting Thursday at the wine bar, receipt attached. Omar and I each did the Northwest red flight, and Bea had a glass of pinot and a glass of riesling. The three of us shared the cheese board and the truffle fries. Gus was driving and only had water. I had a $30 voucher that only counted toward the flights and the cheese board, and we tipped 20%. Who owes what? I'm Ruth.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "Receipt - Cellar Door Wine Bar.eml": "use-cases/files/009/Receipt - Cellar Door Wine Bar.eml"
+  }
+}

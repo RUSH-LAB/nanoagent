@@ -1,0 +1,8 @@
+{
+  "prompt": "Here's a session log from our coding agent plus the tool definitions it had. Our harness validates arguments strictly and some calls were refused, but I can't tell which from the logs. Check every call and list what each one gets wrong.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "tools.json": "use-cases/files/010/tools.json",
+    "calls.jsonl": "use-cases/files/010/calls.jsonl"
+  }
+}

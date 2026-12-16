@@ -1,0 +1,30 @@
+{"id": "c-1041", "name": "list_airports", "arguments": "{\"city\": \"Lisbon\"}"}
+{"id": "c-1042", "name": "list_airports", "arguments": "{}"}
+{"id": "c-1043", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"LIS\", \"depart_date\": \"2025-09-12\", \"return_date\": \"2025-09-21\", \"passengers\": 2, \"cabin\": \"economy\", \"max_stops\": 1}"}
+{"id": "c-1044", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"LIS\", \"depart_date\": \"2025-09-12\", \"return_date\": \"2025-09-21\", \"passengers\": 2, \"cabin\": \"economy\", \"max_stops\": 1.0}"}
+{"id": "c-1045", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"LIS\", \"depart_date\": \"2025-09-12\", \"return_date\": \"2025-09-21\", \"passengers\": 2, \"cabin\": \"economy\", \"max_stops\": 3}"}
+{"id": "c-1046", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"LIS\", \"depart_date\": \"2025-09-12\", \"passengers\": 2, \"max_stops\": \"0\"}"}
+{"id": "c-1047", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"LIS\", \"depart_date\": \"2025-09-12\", \"passengers\": 2, \"max_stops\": true}"}
+{"id": "c-1048", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"LIS\", \"depart_date\": \"2025-09-12\", \"passengers\": 2, \"max_stops\": 0, \"cabin\": \"Premium Economy\"}"}
+{"id": "c-1049", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"LIS\", \"depart_date\": \"2025-09-12\", \"passengers\": 2, \"max_stops\": 0, \"cabin\": \"premium_economy\"}"}
+{"id": "c-1050", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"LIS\", \"depart_date\": \"2025-09-12\", \"passengers\": null, \"cabin\": \"business \"}"}
+{"id": "c-1051", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"LIS\", \"depart_date\": \"2025-09-12\", \"cabin\": \"business\", \"flexible_dates\": \"false\"}"}
+{"id": "c-1052", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": \"OPO\", \"depart_date\": \"2025-09-12\", \"passengers\": 2, \"flexible_dates\": 0, \"cabin\": 2}"}
+{"id": "c-1053", "name": "search_flights", "arguments": "{\"origin\": \"\", \"destination\": \"OPO\", \"depart_date\": \"2025-09-12\", \"passengers\": 0, \"flexible_dates\": false}"}
+{"id": "c-1054", "name": "search_flights", "arguments": "{\"origin\": \"BOS\", \"destination\": null, \"depart_date\": null, \"passengers\": 2}"}
+{"id": "c-1055", "name": "search_flights", "arguments": "{\"from\": \"BOS\", \"to\": \"LIS\", \"depart_date\": \"2025-09-12\", \"passengers\": 2}"}
+{"id": "c-1056", "name": "hold_seat", "arguments": "{\"flight_id\": \"TP218-20250912\", \"seat\": \"23A\", \"passenger_index\": 0}"}
+{"id": "c-1057", "name": "hold_seat", "arguments": "{\"flight_id\": \"TP218-20250912\", \"seat\": \"23B\", \"passenger_index\": 1.0}"}
+{"id": "c-1058", "name": "hold_seat", "arguments": "{\"flight_id\": \"TP218-20250912\", \"seat\": 23, \"passenger_index\": 1}"}
+{"id": "c-1059", "name": "hold_seat", "arguments": "{\"flight_id\": \"TP218-20250912\", \"seat\": \"23B\", \"passenger_index\": 1}"}
+{"id": "c-1060", "name": "book_offer", "arguments": "{\"offer_id\": \"off_9KQ2\", \"passengers\": 2, \"payment_token\": \"tok_4eC39HqLyjWDarjtT1zdp7dc\", \"insurance\": false, \"bags\": 2}"}
+{"id": "c-1061", "name": "book_offer", "arguments": "{\"offer_id\": \"off_9KQ2\", \"passengers\": 2, \"payment_token\": \"tok_4eC39HqLyjWDarjtT1zdp7dc\", \"bags\": 4}"}
+{"id": "c-1062", "name": "book_offer", "arguments": "{\"offer_id\": \"off_9KQ2\", \"passengers\": 2, \"payment_token\": \"tok_4eC39HqLyjWDarjtT1zdp7dc\", \"bags\": \"2\"}"}
+{"id": "c-1063", "name": "book_offer", "arguments": "{\"offer_id\": \"off_9KQ2\", \"passengers\": 2, \"payment_token\": null, \"insurance\": null, \"bags\": 2.0}"}
+{"id": "c-1064", "name": "book_offer", "arguments": "{\"offer_id\": \"off_9KQ2\", \"passengers\": 2e0, \"insurance\": \"no\"}"}
+{"id": "c-1065", "name": "get_booking", "arguments": "{\"booking_ref\": \"QX7T4M\"}"}
+{"id": "c-1066", "name": "get_booking", "arguments": "{\"bookingRef\": \"QX7T4M\"}"}
+{"id": "c-1067", "name": "cancel_booking", "arguments": "{\"booking_ref\": \"QX7T4M\", \"refund_to\": \"credit\"}"}
+{"id": "c-1068", "name": "cancel_booking", "arguments": "{\"booking_ref\": \"QX7T4M\", \"refund_to\": \"Travel_Credit\", \"reason\": \"schedule change\"}"}
+{"id": "c-1069", "name": "cancel_booking", "arguments": "{\"booking_ref\": \"QX7T4M\", \"refund_to\": \"travel_credit\"}"}
+{"id": "c-1070", "name": "list_airports", "arguments": "{\"city\": \"Porto\", \"limit\": \"3\"}"}

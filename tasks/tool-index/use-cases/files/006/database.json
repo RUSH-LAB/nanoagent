@@ -1,0 +1,105 @@
+[
+  {
+    "name": "query",
+    "description": "Run a read-only SQL query and return the rows as JSON. Statements other than SELECT and WITH are rejected.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sql"
+      ]
+    }
+  },
+  {
+    "name": "list_tables",
+    "description": "List the tables in a schema with their row estimates.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "list_schemas",
+    "description": "List the schemas the connection can see.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "describe_table",
+    "description": "   \n\t  ",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "table"
+      ]
+    }
+  },
+  {
+    "name": "explain_query",
+    "description": "Show the planner's plan for a query without running it.\tUse analyze for real timings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string"
+        },
+        "analyze": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sql"
+      ]
+    }
+  },
+  {
+    "name": "sample_rows",
+    "description": "Return a few random rows from a table, at most 50.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "table"
+      ]
+    }
+  },
+  {
+    "name": "Query",
+    "description": "Run a SQL statement with write access. Only available to admin connections.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sql"
+      ]
+    }
+  }
+]

@@ -1,0 +1,18 @@
+# WordWise debug replay v3
+puzzle: practice
+answer: cheek
+build: 1.8.0 (412)
+tester: rhea.b
+
+00:00:03 typed "geese"
+00:00:11 typed "Creek"
+00:00:19 typed "xxxxx"
+00:00:30 typed "elder"
+00:00:41 typed "cheer"
+00:00:44 typed "cheer"
+00:00:58 typed "Cheeks"
+00:01:10 typed "check"
+00:01:25 typed "cheep"
+00:01:31 typed "cheek"
+00:01:33 typed "cheek"
+# end of replay
