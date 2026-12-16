@@ -95,6 +95,7 @@ class Harness(Enum):
     CLAUDE = "claude"
     CODEX = "codex"
     HERMES = "hermes"
+    HERMES_LEAN = "hermes-lean"
     PI = "pi"
     DSH = "dsh"
 
@@ -156,6 +157,9 @@ class Model(Enum):
     """The models a run may use, by OpenRouter id: each needs its settings in the config's models (README.md)."""
 
     DEEPSEEK_V4_1_FLASH = "deepseek/deepseek-v4.1-flash-1017"
+    GPT_6_LUNA = "openai/gpt-6-luna"
+    GEMINI_3_1_FLASH_LITE = "google/gemini-3.1-flash-lite"
+    GEMINI_3_5_FLASH_LITE = "google/gemini-3.5-flash-lite"
 
 
 @dataclass
@@ -320,6 +324,10 @@ def run_prefix(plugin: str, task_code_hash: str, benchmark_version: str, case: s
     return "--".join(f"{name}-{value}" for name, value in values.items())
 
 
+# hermes-lean's release suffix, harnesses.HERMES_LEAN, which its runner reports (record checks the two agree).
+HERMES_LEAN = "lean.2"
+
+
 def harness_version(harness: str) -> str:
     """The release of the harness a run uses, known before it starts: the npm release benchmark/harnesses-npm
     installs (claude, codex, dsh), the hermes-agent release pyproject.toml pins, and the PI release benchmark/pi-runner
@@ -329,6 +337,8 @@ def harness_version(harness: str) -> str:
         return f"{harness_version(base(harness))}+{plugins.code_hash(HARNESSES / harness)}"
     if harness == "hermes":
         return importlib.metadata.version("hermes-agent")
+    if harness == "hermes-lean":
+        return f"{importlib.metadata.version('hermes-agent')}+{HERMES_LEAN}"
     if harness == "pi":
         return json.loads((HERE / "pi-runner/node_modules/@earendil-works/pi-coding-agent/package.json").read_text(encoding="utf-8"))["version"]
     return npm_version(harness)
