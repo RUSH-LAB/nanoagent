@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #100 (WyattBellinger, wb20): Wb20 task cases
+- Merged: no: the task was dropped (unreasonable/) and its folder deleted by staff in bccb901fe after the PR's base; the PR adds cases 006-010 and a line in its SKILL.md, a modify/delete conflict with that deletion. The deletion is kept (the PR's files for this task left out, as the manager's rule for a staff-deleted dropped task says); the rest of PR #100 is merged
+- What changed: skill/plan-installation/SKILL.md: a new sentence, 'Resolve YAML aliases and merge keys before reading depends_on. If a service defines its own depends_on, that value replaces the inherited one in full.'; use-cases/006-010.json with files/ (docker-compose.yml or compose.yaml) and verifiers/verifier_006-010.py: 006 a transcoding farm moving to systemd units; 007 an old file with links; 008 optional (required: false) depends_on entries; 009 a circular dependency to locate; 010 start order for an onboarding doc
+- Review points it touches: Decision: unchanged, the task stays dropped and deleted; nothing in the PR addresses its reason (a topological sort any model does; Docker Compose already orders services and reports loops)
+- Your update:
