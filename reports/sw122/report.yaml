@@ -1,0 +1,11 @@
+_ > make_numbers.ReportConfig:
+
+# Our tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/: Sara's, then Chloe's.
+tasks: [bill-split, meal-plan-grocery, schema-call-check, tool-index, word-guess, grade-calculator, thrift-markdown, binge-watch-planner, context-trimmer, library-fines]
+# The models of our runs, as named in benchmark/config.yaml: the reference harnesses run on each (Task 0); the
+# experiment, and the figure, on the first.
+models: [deepseek/deepseek-v4.1-flash-1017, openai/gpt-oss-120b]
+# The reference harnesses, for Task 0; pi is also the experiment's baseline.
+harnesses: [claude, codex, hermes, pi, dsh]
+# The experiment's harnesses, pi with N extra tools offered eagerly or lazily, on the first model only.
+experiment: [pi-eager-5, pi-lazy-5, pi-eager-10, pi-lazy-10, pi-eager-20, pi-lazy-20, pi-eager-50, pi-lazy-50]
