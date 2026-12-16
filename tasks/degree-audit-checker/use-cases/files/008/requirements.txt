@@ -1,0 +1,45 @@
+B.A. in Data Science: Degree Requirements
+
+Students must earn at least 120 credit hours. Each course may be used toward only one requirement below. Courses used toward a requirement must be passed with a C- or better, except where any passing grade is accepted.
+
+Data Science Core (complete all of these, C- or better)
+  COMP 140 Computational Thinking (4)
+  STAT 310 Probability and Statistics (3)
+  DSCI 301 Data Science Tools (3)
+  MATH 355 Matrix Analysis (3)
+
+Programming (complete one of these, C- or better)
+  COMP 182 Algorithmic Thinking (4)
+  COMP 215 Program Design (4)
+
+Statistical Modeling (complete two of these, C- or better)
+  STAT 405 Statistical Computing (3)
+  STAT 413 Statistical Learning (3)
+  STAT 421 Time Series Analysis (3)
+  STAT 315 Statistics for Data Science (4)
+
+Machine Learning (complete one of these, C- or better)
+  COMP 440 Artificial Intelligence (3)
+  COMP 441 Large-Scale Machine Learning (3)
+  STAT 413 Statistical Learning (3)
+
+Data Electives (9 credit hours from these, C- or better)
+  COMP 330 Tools and Models for Data Science (3)
+  COMP 441 Large-Scale Machine Learning (3)
+  COMP 487 Computer Vision (3)
+  STAT 421 Time Series Analysis (3)
+  STAT 405 Statistical Computing (3)
+  DSCI 435 Data Science Capstone (4)
+  COMP 382 Reasoning about Algorithms (3)
+  ECON 309 Econometrics (3)
+
+Domain Area (6 credit hours from these, any passing grade)
+  ECON 100 Principles of Economics (3)
+  ECON 309 Econometrics (3)
+  BIOS 201 Cell Biology (3)
+  BIOS 325 Genomics (3)
+  POLI 209 Political Methods (3)
+  PSYC 101 Introduction to Psychology (3)
+
+Capstone (complete all of these, C- or better)
+  DSCI 435 Data Science Capstone (4)

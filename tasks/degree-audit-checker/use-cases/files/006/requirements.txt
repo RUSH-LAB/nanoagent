@@ -1,0 +1,54 @@
+B.S. in Computer Science: Degree Requirements
+
+Students must earn at least 120 credit hours. Each course may be used toward only one requirement below. Courses used toward a requirement must be passed with a C- or better, except where any passing grade is accepted.
+
+Computer Science Core (complete all of these, C- or better)
+  COMP 140 Computational Thinking (4)
+  COMP 182 Algorithmic Thinking (4)
+  COMP 215 Program Design (4)
+  COMP 222 Computer Organization (4)
+  COMP 321 Computer Systems (4)
+
+Mathematics (complete all of these, C- or better)
+  MATH 101 Calculus I (3)
+  MATH 102 Calculus II (3)
+  MATH 354 Linear Algebra (3)
+
+Statistics (complete one of these, C- or better)
+  STAT 310 Probability and Statistics (3)
+  STAT 315 Statistics for Data Science (4)
+  ELEC 303 Random Signals (3)
+
+Theory (complete one of these, C- or better)
+  COMP 382 Reasoning about Algorithms (3)
+  COMP 409 Logic in Computer Science (3)
+  COMP 481 Automata and Formal Languages (3)
+
+Systems (complete one of these, C- or better)
+  COMP 410 Operating Systems (4)
+  COMP 412 Compiler Construction (4)
+  COMP 421 Distributed Systems (3)
+
+Upper-Level Electives (12 credit hours from these, C- or better)
+  COMP 310 Software Engineering (3)
+  COMP 330 Tools and Models for Data Science (3)
+  COMP 340 Human-Computer Interaction (3)
+  COMP 382 Reasoning about Algorithms (3)
+  COMP 409 Logic in Computer Science (3)
+  COMP 410 Operating Systems (4)
+  COMP 412 Compiler Construction (4)
+  COMP 421 Distributed Systems (3)
+  COMP 440 Artificial Intelligence (3)
+  COMP 441 Large-Scale Machine Learning (3)
+  COMP 447 Cryptography (3)
+  COMP 448 Computer Graphics (3)
+  COMP 481 Automata and Formal Languages (3)
+  COMP 487 Computer Vision (3)
+
+Natural Science (8 credit hours from these, any passing grade)
+  PHYS 101 Mechanics (4)
+  PHYS 102 Electricity and Magnetism (4)
+  CHEM 121 General Chemistry I (4)
+  CHEM 122 General Chemistry II (4)
+  BIOS 201 Cell Biology (3)
+  ESCI 101 Earth Systems (3)
