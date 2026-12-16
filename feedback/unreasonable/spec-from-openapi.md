@@ -45,3 +45,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #83 (tonylexfi, am555): am555/fs72: claude-onepass harness, its comparison on all ten tasks, and the team report
+- Merged: no: merging #83 conflicts with the staff drop of catalog-every-source (staff commit c6c2e1943 deleted tasks/catalog-every-source; #83, which carries #97, modifies its verifiers: modify/delete conflicts in verifiers/listing.py, sources.py and verifier_001-005.py). Resolving would mean choosing between the staff drop and the student content, so the merge was aborted. #83 also carries #77 (am555's cases 006-010), the claude-onepass harness, a qwen/qwen3.7-flash entry in benchmark/run.py and benchmark/config.yaml, and reports/am555/ and reports/fs72/; none of it is on the branch
+- What changed: verifiers/api.py, contract.py, engine.py and fixtures/records.json removed; a generic API simulator in the skill's tools/api.py (102 lines changed) and per-vendor fixtures (aqua-metrics, brightdesk, ledgerline, mintleaf, orbitcast, tidewater-freight .json, sealed by fixtures/seal.py) replace them; connector.py rewritten to check each endpoint's pagination and auth against the simulated API; cases 001-005's .api/session.bin rebuilt; use-cases/006-010.json added, each with a vendor OpenAPI document and .api/session.bin, and verifier_006-010.py. SKILL.md: the API may also require a param it calls optional, put records elsewhere or match another form of a value; the API wins over the document; never use a deprecated operation; a filter value is the one the API matches on, looking up an id through the API when the person names something filtered by id
+- Review points it touches: Decision (Drop: developer-only data engineering on a made-up vendor API, an invented settings format): not addressed; vendors are still made up and simulated by the skill's script. Verifier, Too vague / Corner cases: the review says a spec leaving out a required param would pass; the skill now says to send a param the API requires, and connector.py is rewritten (whether it now rejects that was not checked, as the PR was not merged). Skills: the SKILL.md probing and params rules are expanded
+- Your update:

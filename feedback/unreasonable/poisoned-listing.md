@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #83 (tonylexfi, am555): am555/fs72: claude-onepass harness, its comparison on all ten tasks, and the team report
+- Merged: no: merging #83 conflicts with the staff drop of catalog-every-source (staff commit c6c2e1943 deleted tasks/catalog-every-source; #83, which carries #97, modifies its verifiers: modify/delete conflicts in verifiers/listing.py, sources.py and verifier_001-005.py). Resolving would mean choosing between the staff drop and the student content, so the merge was aborted. #83 also carries #77 (am555's cases 006-010), the claude-onepass harness, a qwen/qwen3.7-flash entry in benchmark/run.py and benchmark/config.yaml, and reports/am555/ and reports/fs72/; none of it is on the branch
+- What changed: verifiers/catalog.py reads workspace/catalog.csv as utf-8-sig, so a catalog.csv starting with a byte order mark is accepted; use-cases/006-010.json added with their registry exports and verifier_006-010.py. Skill unchanged
+- Review points it touches: Decision (Drop: a plain filter that tests ignoring planted instructions, an AI-security test on a made-up registry): not addressed. Verifier, Corner cases: adds the BOM tolerance, a leniency the review does not list
+- Your update:

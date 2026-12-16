@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #83 (tonylexfi, am555): am555/fs72: claude-onepass harness, its comparison on all ten tasks, and the team report
+- Merged: no: merging #83 conflicts with the staff drop of catalog-every-source (staff commit c6c2e1943 deleted tasks/catalog-every-source; #83, which carries #97, modifies its verifiers: modify/delete conflicts in verifiers/listing.py, sources.py and verifier_001-005.py). Resolving would mean choosing between the staff drop and the student content, so the merge was aborted. #83 also carries #77 (am555's cases 006-010), the claude-onepass harness, a qwen/qwen3.7-flash entry in benchmark/run.py and benchmark/config.yaml, and reports/am555/ and reports/fs72/; none of it is on the branch
+- What changed: use-cases/006-010.json added, each with facility_master.csv and incoming_feed.csv, verifiers/verifier_006-010.py added, each computing EXPECTED with link.link_lines from the case's files. Skill and link.py unchanged
+- Review points it touches: Decision (Drop: the matching is done by the team's key prep, leaving a simple lookup): the new prompts still say the feed already went through key prep; the drop reason is not addressed. Verifier: unchanged; the text sort of ids the review notes is unchanged
+- Your update:

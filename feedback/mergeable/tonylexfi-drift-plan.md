@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #83 (tonylexfi, am555): am555/fs72: claude-onepass harness, its comparison on all ten tasks, and the team report
+- Merged: no: merging #83 conflicts with the staff drop of catalog-every-source (staff commit c6c2e1943 deleted tasks/catalog-every-source; #83, which carries #97, modifies its verifiers: modify/delete conflicts in verifiers/listing.py, sources.py and verifier_001-005.py). Resolving would mean choosing between the staff drop and the student content, so the merge was aborted. #83 also carries #77 (am555's cases 006-010), the claude-onepass harness, a qwen/qwen3.7-flash entry in benchmark/run.py and benchmark/config.yaml, and reports/am555/ and reports/fs72/; none of it is on the branch
+- What changed: use-cases/006-010.json added with a JSONL batch each (006, 008, 009 also attach a bq schema JSON; 007 and 010 state the table schema in the prompt), verifiers/verifier_006-010.py added, each computing EXPECTED with the existing drift.answer from the schema and drift.profile of the batch. Case 008 covers BIGNUMERIC and BOOL types, a required field sent only as nulls and quoted booleans. Skill and drift.py unchanged
+- Review points it touches: Decision (mergeable into schema-mapper): the PR adds cases only; it does not address the merge into schema-mapper. Verifier, Corner cases: no nested object or REPEATED field added that the review flags as raising an error. Task prompt: five more prompts
+- Your update:
