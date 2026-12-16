@@ -1,0 +1,37 @@
+\paragraph{deepseek-v4.1-flash-1017.}
+\begin{center}\footnotesize
+\begin{tabular}{llrrrrrr}\toprule
+Task & Harness & Right & Tool calls & Model calls & Input tokens & Seconds & Cost \\\midrule
+heavy-hitters & pi & 30/30 & 4.20 & 4.30 $\pm$ 0.69 & 9,798 & 7.0 $\pm$ 1.4 & \$0.095 \\
+ & data-query-v2 & 30/30 & 4.80 & 3.90 $\pm$ 0.91 & 10,903 & 4.6 $\pm$ 1.2 & \$0.084 \\
+log-templates & pi & 30/30 & 5.93 & 6.20 $\pm$ 1.70 & 18,953 & 9.7 $\pm$ 2.6 & \$0.128 \\
+ & data-query-v2 & 30/30 & 5.93 & 6.43 $\pm$ 0.99 & 22,804 & 8.1 $\pm$ 1.8 & \$0.122 \\
+blast-radius & pi & 30/30 & 5.23 & 5.47 $\pm$ 1.59 & 15,274 & 8.9 $\pm$ 4.1 & \$0.120 \\
+ & data-query-v2 & 30/30 & 4.87 & 4.33 $\pm$ 0.79 & 12,602 & 6.8 $\pm$ 7.7 & \$0.092 \\
+similar-incidents & pi & 30/30 & 4.60 & 5.37 $\pm$ 1.02 & 14,920 & 7.8 $\pm$ 2.2 & \$0.101 \\
+ & data-query-v2 & 30/30 & 4.57 & 5.33 $\pm$ 0.87 & 17,936 & 6.2 $\pm$ 2.0 & \$0.097 \\
+root-cause & pi & 30/30 & 4.70 & 4.23 $\pm$ 0.56 & 11,492 & 8.7 $\pm$ 1.9 & \$0.123 \\
+ & data-query-v2 & 30/30 & 5.63 & 4.73 $\pm$ 0.73 & 16,298 & 8.0 $\pm$ 1.7 & \$0.143 \\
+\midrule
+all & pi & 150/150 & 4.93 & 5.11 $\pm$ 1.42 & 14,087 & 8.4 $\pm$ 2.8 & \$0.568 \\
+ & data-query-v2 & 150/150 & 5.16 & 4.95 $\pm$ 1.23 & 16,109 & 6.7 $\pm$ 4.0 & \$0.538 \\
+\bottomrule\end{tabular}\end{center}
+
+\paragraph{qwen3.7-flash.}
+\begin{center}\footnotesize
+\begin{tabular}{llrrrrrr}\toprule
+Task & Harness & Right & Tool calls & Model calls & Input tokens & Seconds & Cost \\\midrule
+heavy-hitters & pi & 9/30 & 5.97 & 6.53 $\pm$ 2.57 & 28,940 & 24.0 $\pm$ 8.4 & \$0.028 \\
+ & data-query-v2 & 14/30 & 5.27 & 5.37 $\pm$ 1.28 & 34,897 & 20.2 $\pm$ 16.3 & \$0.050 \\
+log-templates & pi & 8/30 & 8.40 & 9.13 $\pm$ 9.29 & 229,743 & 169.6 $\pm$ 293.0 & \$0.242 \\
+ & data-query-v2 & 16/30 & 6.70 & 7.03 $\pm$ 2.23 & 47,216 & 268.1 $\pm$ 382.5 & \$0.042 \\
+blast-radius & pi & 14/30 & 5.43 & 6.13 $\pm$ 2.38 & 19,627 & 49.9 $\pm$ 158.4 & \$0.014 \\
+ & data-query-v2 & 11/30 & 5.40 & 6.13 $\pm$ 2.55 & 20,956 & 18.9 $\pm$ 6.6 & \$0.015 \\
+similar-incidents & pi & 15/30 & 4.33 & 4.87 $\pm$ 0.67 & 14,893 & 318.1 $\pm$ 413.2 & \$0.017 \\
+ & data-query-v2 & 22/30 & 4.77 & 5.67 $\pm$ 1.22 & 21,331 & 169.8 $\pm$ 327.5 & \$0.019 \\
+root-cause & pi & 9/30 & 4.10 & 3.53 $\pm$ 1.09 & 11,261 & 45.3 $\pm$ 48.3 & \$0.024 \\
+ & data-query-v2 & 21/30 & 7.37 & 5.63 $\pm$ 2.07 & 26,560 & 51.4 $\pm$ 28.5 & \$0.032 \\
+\midrule
+all & pi & 55/150 & 5.65 & 6.04 $\pm$ 4.85 & 60,893 & 121.4 $\pm$ 262.8 & \$0.325 \\
+ & data-query-v2 & 84/150 & 5.90 & 5.97 $\pm$ 2.03 & 30,192 & 105.7 $\pm$ 246.1 & \$0.159 \\
+\bottomrule\end{tabular}\end{center}

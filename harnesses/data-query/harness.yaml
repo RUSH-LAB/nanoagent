@@ -1,0 +1,9 @@
+base: pi
+system_prompt: >-
+  To count, filter or group the rows of a CSV, JSONL or log file, call the query tool of the data-query server: one
+  call reads the whole file and answers exact counts, so there is no need to look at the file first or write a script.
+  For the number of distinct values of one column within each group, use group_by with distinct. The tool's counts
+  are exact: answer from them rather than checking them again with a script. /tmp is not writable; write scratch
+  files in the working directory.
+mcp_servers:
+  data-query: {command: python3, args: [./query_server.py]}

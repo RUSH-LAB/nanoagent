@@ -1,0 +1,37 @@
+\paragraph{deepseek-v4.1-flash-1017.}
+\begin{center}\footnotesize
+\begin{tabular}{llrrrrrr}\toprule
+Task & Harness & Right & Tool calls & Model calls & Input tokens & Seconds & Cost \\\midrule
+heavy-hitters & pi & 30/30 & 4.20 & 4.30 $\pm$ 0.69 & 9,798 & 7.0 $\pm$ 1.4 & \$0.095 \\
+ & data-query & 30/30 & 4.90 & 3.63 $\pm$ 0.71 & 10,365 & 5.4 $\pm$ 1.2 & \$0.078 \\
+log-templates & pi & 30/30 & 5.93 & 6.20 $\pm$ 1.70 & 18,953 & 9.7 $\pm$ 2.6 & \$0.128 \\
+ & data-query & 30/30 & 5.67 & 6.07 $\pm$ 1.29 & 21,540 & 10.0 $\pm$ 2.6 & \$0.123 \\
+blast-radius & pi & 30/30 & 5.23 & 5.47 $\pm$ 1.59 & 15,274 & 8.9 $\pm$ 4.1 & \$0.120 \\
+ & data-query & 30/30 & 4.90 & 3.90 $\pm$ 0.87 & 11,406 & 5.7 $\pm$ 1.5 & \$0.084 \\
+similar-incidents & pi & 30/30 & 4.60 & 5.37 $\pm$ 1.02 & 14,920 & 7.8 $\pm$ 2.2 & \$0.101 \\
+ & data-query & 30/30 & 4.30 & 4.97 $\pm$ 0.84 & 16,134 & 7.2 $\pm$ 1.7 & \$0.093 \\
+root-cause & pi & 30/30 & 4.70 & 4.23 $\pm$ 0.56 & 11,492 & 8.7 $\pm$ 1.9 & \$0.123 \\
+ & data-query & 30/30 & 5.37 & 4.27 $\pm$ 0.68 & 14,567 & 8.6 $\pm$ 1.6 & \$0.137 \\
+\midrule
+all & pi & 150/150 & 4.93 & 5.11 $\pm$ 1.42 & 14,087 & 8.4 $\pm$ 2.8 & \$0.568 \\
+ & data-query & 150/150 & 5.03 & 4.57 $\pm$ 1.26 & 14,803 & 7.4 $\pm$ 2.5 & \$0.514 \\
+\bottomrule\end{tabular}\end{center}
+
+\paragraph{qwen3.7-flash.}
+\begin{center}\footnotesize
+\begin{tabular}{llrrrrrr}\toprule
+Task & Harness & Right & Tool calls & Model calls & Input tokens & Seconds & Cost \\\midrule
+heavy-hitters & pi & 9/30 & 5.97 & 6.53 $\pm$ 2.57 & 28,940 & 24.0 $\pm$ 8.4 & \$0.028 \\
+ & data-query & 4/30 & 4.57 & 5.30 $\pm$ 1.51 & 18,264 & 19.1 $\pm$ 9.4 & \$0.015 \\
+log-templates & pi & 8/30 & 8.40 & 9.13 $\pm$ 9.29 & 229,743 & 169.6 $\pm$ 293.0 & \$0.242 \\
+ & data-query & 9/30 & 9.03 & 9.70 $\pm$ 3.46 & 90,976 & 160.8 $\pm$ 290.9 & \$0.075 \\
+blast-radius & pi & 14/30 & 5.43 & 6.13 $\pm$ 2.38 & 19,627 & 49.9 $\pm$ 158.4 & \$0.014 \\
+ & data-query & 1/30 & 4.63 & 5.53 $\pm$ 1.73 & 17,406 & 18.5 $\pm$ 4.3 & \$0.015 \\
+similar-incidents & pi & 15/30 & 4.33 & 4.87 $\pm$ 0.67 & 14,893 & 318.1 $\pm$ 413.2 & \$0.017 \\
+ & data-query & 18/30 & 5.57 & 6.27 $\pm$ 1.88 & 24,727 & 114.4 $\pm$ 262.6 & \$0.020 \\
+root-cause & pi & 9/30 & 4.10 & 3.53 $\pm$ 1.09 & 11,261 & 45.3 $\pm$ 48.3 & \$0.024 \\
+ & data-query & 12/30 & 7.83 & 5.97 $\pm$ 2.75 & 26,628 & 49.1 $\pm$ 22.6 & \$0.030 \\
+\midrule
+all & pi & 55/150 & 5.65 & 6.04 $\pm$ 4.85 & 60,893 & 121.4 $\pm$ 262.8 & \$0.325 \\
+ & data-query & 44/150 & 6.33 & 6.55 $\pm$ 2.87 & 35,600 & 72.4 $\pm$ 184.4 & \$0.155 \\
+\bottomrule\end{tabular}\end{center}
