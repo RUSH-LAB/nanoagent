@@ -46,6 +46,33 @@ models > dict[run.Model, run.ModelSettings]:
     context_window: 1048576
     input_modalities: [text, image]
     prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+  # OpenAI (standard tier): on 2026-12-08 OpenRouter listed it for gpt-6-luna with tools and reasoning, 100% uptime
+  # over the last 30 minutes, the model's whole context (1050000) and 128000 output tokens, at list prices with a
+  # cache write price of 0.125. Smoke-tested as Task 0's second model (Codex only).
+  openai/gpt-6-luna:
+    provider: openai
+    max_output_tokens: 128000
+    context_window: 1050000
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.10, cached_input: 0.01, cache_write: 0.125, output: 0.50}
+  # Google AI Studio (standard tier): on 2026-12-08 OpenRouter listed it for gemini-3.1-flash-lite with tools and
+  # reasoning, 100% uptime over the last 30 minutes, the model's whole context (1048576) and 65536 output tokens,
+  # at list prices with a cache write price of 0.0833. Smoke-tested as Task 0's second model (Codex only).
+  google/gemini-3.1-flash-lite:
+    provider: google-ai-studio
+    max_output_tokens: 65536
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.25, cached_input: 0.025, cache_write: 0.0833, output: 1.50}
+  # Google AI Studio (standard tier): on 2026-12-08 OpenRouter listed it for gemini-3.5-flash-lite with tools and
+  # reasoning, 100% uptime over the last 30 minutes, the model's whole context (1048576) and 65536 output tokens,
+  # at list prices with a cache write price of 0.0833. Task 0's second model, and the comparison's second.
+  google/gemini-3.5-flash-lite:
+    provider: google-ai-studio
+    max_output_tokens: 65536
+    context_window: 1048576
+    input_modalities: [text, image]
+    prices > run.Prices: {input: 0.30, cached_input: 0.03, cache_write: 0.0833, output: 2.50}
 
 # Every harness gets this system prompt (where it takes one, replacing or added to its own: README.md).
 system_prompt: You are a helpful assistant.
@@ -60,6 +87,8 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   claude: {skills: .claude/skills}
   codex: {sandbox: danger-full-access, skills: .agents/skills}
   hermes: {skills: .hermes/skills}
+  # Hermes, leaner for one-shot tasks (harnesses.run_hermes_lean); it reads its skill from the same folder.
+  hermes-lean: {skills: .hermes/skills}
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}

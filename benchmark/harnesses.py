@@ -1438,7 +1438,51 @@ def hermes_socket_in_temp(module: Any) -> None:
     exec(compile("\n" * (function.__code__.co_firstlineno - 1) + patched, module.__file__, "exec"), module.__dict__)
 
 
-def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
+# hermes-lean: Hermes 0.19.0 as hermes runs it, leaner for one-shot tasks (README.md, "A run"):
+# - toolsets a one-shot run has no use for are off, and with them their tool definitions and their sections of
+#   Hermes's system prompt: memory and session_search (across sessions), clarify (no one answers), todo, tts;
+# - the skill is in its system prompt (SOUL.md) from the start, so the skills toolset is off too, and with it the
+#   mandatory skill_view call, skill_manage and the skill review Hermes starts after a long run;
+# - a few lines on working in few turns and ending in the skill's output format, its tags included;
+# - a check before it stops: when the skill's output format names one tag (`<answer>`) and the final reply
+#   holds no such block, one more user turn asks for the answer again in that format (the proxy records it
+#   as an injected turn); it never sees the expected answer;
+# - execute_code's scripts keep the sandbox's HTTPS proxy, which Hermes strips from their environment
+#   (tools/code_execution_tool.py, _scrub_child_env), so they reach the case's hosts as its shell does.
+# Its release is hermes-agent's with HERMES_LEAN, changed with every change to it, so its runs start afresh.
+HERMES_LEAN = "lean.2"
+HERMES_LEAN_OFF = ["memory", "session_search", "clarify", "todo", "tts", "skills"]
+HERMES_LEAN_PROMPT = """
+
+Work in as few model turns as you can: request independent tool calls together, and do a whole computation in one script rather than in many small commands. When your instructions give an output format, end with a reply in exactly that format, and wrap the answer in the tags it names even though you run in a terminal."""
+HERMES_LEAN_SKILL = """
+
+# Skill: {name}
+
+This skill is already loaded: follow it. Its folder is {folder}; any file it mentions is there.
+
+{text}"""
+
+
+HERMES_LEAN_RECHECK = "Your reply has no <{tag}> ... </{tag}> block. Give your final answer again, in the output format your instructions give, inside <{tag}> and </{tag}>."
+
+
+def hermes_lean_tag(skills: Path) -> str | None:
+    """The one tag the installed skills' output format sections close (e.g. answer for `</answer>`), or None."""
+    tags = {tag for path in skills.glob("*/SKILL.md") for section in re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)
+            if section.lower().startswith("output format") for tag in re.findall(r"</([A-Za-z][\w-]*)>", section)}
+    return tags.pop() if len(tags) == 1 else None
+
+
+def hermes_lean_prompt(skills: Path) -> str:
+    """HERMES_LEAN_PROMPT and each installed skill's SKILL.md, for SOUL.md; fails if there is no skill."""
+    found = sorted(skills.glob("*/SKILL.md"))
+    if not found:
+        raise RuntimeError(f"hermes-lean found no skill in {skills}")
+    return HERMES_LEAN_PROMPT + "".join(HERMES_LEAN_SKILL.format(name=path.parent.name, folder=path.parent, text=path.read_text(encoding="utf-8").strip()) for path in found)
+
+
+def run_hermes(workspace: Path, prompt: str, options: dict[str, Any], lean: bool = False) -> dict[str, Any]:
     model, provider = required(options, "model"), required(options, "provider")
     base_url, key = required(options, "base_url"), required(options, "api_key_env")
     # The profile's clock starts before Hermes loads, as other harnesses' start before they boot.
@@ -1456,6 +1500,8 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     if callbacks != set(HERMES_CALLBACKS):
         raise RuntimeError(f"Hermes's AIAgent takes callbacks the relay does not know: {sorted(callbacks ^ set(HERMES_CALLBACKS))}")
 
+    tag = hermes_lean_tag(Path.home() / ".hermes" / "skills") if lean else None
+
     class ProfiledAgent(run_agent.AIAgent):
         def __init__(self, *args: Any, **kwargs: Any) -> None:
             super().__init__(*args, **kwargs)
@@ -1470,7 +1516,10 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
         def run_conversation(self, user_message: Any, *args: Any, **kwargs: Any) -> dict[str, Any]:
             run = super().run_conversation
             if getattr(self, "_subagent_id", None) is None:
-                return run(user_message, *args, **kwargs)
+                result = run(user_message, *args, **kwargs)
+                if tag and not result.get("failed") and not re.search(f"<{tag}>.*?</{tag}>", result.get("final_response") or "", re.S):
+                    result = run(HERMES_LEAN_RECHECK.format(tag=tag), conversation_history=result["messages"])
+                return result
             return relay.subagent(self, user_message, lambda: run(user_message, *args, **kwargs))
 
         def _interruptible_api_call(self, api_kwargs: dict) -> Any:
@@ -1487,7 +1536,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # sandbox's private home), which replaces only its identity line, the rest of its prompt kept.
     soul = Path.home() / ".hermes" / "SOUL.md"
     soul.parent.mkdir(parents=True, exist_ok=True)
-    soul.write_text(required(options, "system_prompt"), encoding="utf-8")
+    soul.write_text(required(options, "system_prompt") + (hermes_lean_prompt(soul.parent / "skills") if lean else ""), encoding="utf-8")
     # The model's context window and whether it takes images, Hermes's explicit overrides of its own lookups
     # (model.context_length, model.supports_vision). A single agent loop: Hermes's delegation toolset
     # (delegate_task) is suppressed (agent.disabled_toolsets).
@@ -1499,8 +1548,9 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     path.write_text(f"export PATH={shlex.quote(os.environ['PATH'])}\n", encoding="utf-8")
     servers = mcp_servers(options)
     (soul.parent / "config.yaml").write_text(
-        f"model:\n  context_length: {int(required(options, 'context_window'))}\n  supports_vision: {vision}\nagent:\n  disabled_toolsets: [delegation]\n"
+        f"model:\n  context_length: {int(required(options, 'context_window'))}\n  supports_vision: {vision}\nagent:\n  disabled_toolsets: [{', '.join(['delegation', *(HERMES_LEAN_OFF if lean else [])])}]\n"
         f"terminal:\n  shell_init_files: [{json.dumps(str(path))}]\n"
+        + ("  env_passthrough: [HTTPS_PROXY, https_proxy, NO_PROXY, no_proxy]\nskills:\n  creation_nudge_interval: 0\n" if lean else "")
         # A variant's MCP servers (tools/mcp_tool.py reads mcp_servers; JSON is YAML).
         + (f"mcp_servers: {json.dumps(servers)}\n" if servers else ""),
         encoding="utf-8",
@@ -1571,7 +1621,11 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     failed = bool(result.get("failed")) or not answer.strip()
     reported = {"cost": result.get("estimated_cost_usd"), "cost_status": result.get("cost_status"), "api_calls": result.get("api_calls")}
     error = (result.get("error") or "Hermes produced no answer") if failed else None
-    return done(installed_version("hermes-agent"), answer, relay.profiler.finish(total), error, reported)
+    return done(installed_version("hermes-agent") + (f"+{HERMES_LEAN}" if lean else ""), answer, relay.profiler.finish(total), error, reported)
+
+
+def run_hermes_lean(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, Any]:
+    return run_hermes(workspace, prompt, options, lean=True)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1948,7 +2002,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
     return done(version, final["text"], relay.profiler.finish(), "; ".join(problems) or None, None)
 
 
-RUNNERS = {"claude": run_claude, "codex": run_codex, "hermes": run_hermes, "dsh": run_dsh}
+RUNNERS = {"claude": run_claude, "codex": run_codex, "hermes": run_hermes, "hermes-lean": run_hermes_lean, "dsh": run_dsh}
 
 
 def main(name: str) -> int:
@@ -1967,7 +2021,7 @@ def main(name: str) -> int:
         print(f"{name} failed: {error}", file=sys.stderr)
         version = getattr(error, "version", None)
         emit({"type": "error", "error": f"{name} failed: {error}", **({"version": version} if version else {})})
-    if name == "hermes":
+    if name in ("hermes", "hermes-lean"):
         # As `hermes -z` ends (hermes_cli.main._exit_after_oneshot): its background threads end with it.
         sys.stderr.flush()
         os._exit(0)
