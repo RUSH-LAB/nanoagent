@@ -1,0 +1,26 @@
+From: Stock Administration <stockadmin@lumenfield.example>
+Subject: Your Restricted Stock Unit Award
+
+Hi Priya,
+
+Congratulations! The Compensation Committee of the Board of Directors of Lumenfield, Inc. has approved the
+restricted stock unit award below under the Lumenfield, Inc. 2021 Equity Incentive Plan. Please log in to the equity
+portal within 60 days to review and accept your award agreement.
+
+NOTICE OF RESTRICTED STOCK UNIT AWARD
+
+  Participant: Priya Raman
+  Award Number: RSU-3014
+  Grant Date: {{-10m+6d|%B %-d, %Y}}
+  Vesting Commencement Date: {{-11m|%B %-d, %Y}}
+  Number of Restricted Stock Units: 3,333
+  Vesting Schedule: 4 years, 1 year cliff, monthly
+
+Each restricted stock unit represents the right to receive one share of Lumenfield, Inc. common stock when it
+vests, subject to your continuous service through each vesting date. Shares will be released within 30 days
+after each vesting date. Units that have not vested when your service ends are forfeited.
+
+If you have questions about your award, reply to this email or contact stockadmin@lumenfield.example.
+
+Stock Administration
+Lumenfield, Inc.

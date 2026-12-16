@@ -1,0 +1,7 @@
+{
+  "prompt": "Board's in the screenshot. I have to place a J, and after that only a square piece is left. Best drop for the J?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "screenshot.png": "use-cases/files/009/screenshot.png"
+  }
+}

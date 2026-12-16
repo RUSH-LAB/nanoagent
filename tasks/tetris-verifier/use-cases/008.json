@@ -1,0 +1,7 @@
+{
+  "prompt": "Almost done with this level: I'm holding an L and the very last piece is the long straight one. What's the best spot for the L? Here's a screenshot of the board.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "screenshot.png": "use-cases/files/008/screenshot.png"
+  }
+}

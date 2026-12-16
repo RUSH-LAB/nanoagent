@@ -1,0 +1,17 @@
+$ python sweeper_bot.py --size 5 --mines 4 --seed 3141
+[setup] board 5x5, 4 mines, seed 3141
+[setup] mines (row, col): (0, 2) (3, 3) (4, 1) (4, 2)
+[setup] first click (row, col): (0, 4)
+[solver] frontier heuristic v3, lookahead 2
+[plan] click order (cell index): 15 5 17 20 19 6 12 7 10 11 24 23 18 1 16 22 21 2 0
+[run] executing plan...
+Traceback (most recent call last):
+  File "/home/dev/sweeper/sweeper_bot.py", line 212, in <module>
+    main()
+  File "/home/dev/sweeper/sweeper_bot.py", line 205, in main
+    result = runner.execute(plan)
+  File "/home/dev/sweeper/runner.py", line 88, in execute
+    self.render(cell)
+  File "/home/dev/sweeper/runner.py", line 131, in render
+    glyph = GLYPHS[self.board.clue(cell)]
+KeyError: None

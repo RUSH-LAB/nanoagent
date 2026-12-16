@@ -1,0 +1,7 @@
+{
+  "prompt": "Our Minesweeper prototype froze the moment the autoplayer started working through its queue, so we never saw how that game ended. The log from that session is attached. Heads up, the engine writes positions as x and y, x being the column from the left and y the row from the top, both starting at 0. Would the queue have cleared the board, and which of its clicks would really have opened something?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "game.log": "use-cases/files/010/game.log"
+  }
+}
