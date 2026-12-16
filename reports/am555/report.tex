@@ -7,8 +7,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{hyperref}
 \usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=black,urlcolor=blue!60!black]{hyperref}
 \usepackage{microtype}
 \usepackage[font=small,labelfont=bf,skip=4pt]{caption}
 % Fewer pages holding only floats.
@@ -59,7 +59,8 @@ definitions.
 We ran every case of our tasks once on each of the benchmark's five reference harnesses (\texttt{claude}, \texttt{codex},
 \texttt{hermes}, \texttt{pi} and \texttt{dsh}, at the releases the benchmark pins), at benchmark version 0.6.2, on two
 models through OpenRouter. The first is \DS{} (\texttt{deepseek/deepseek-v4.1-flash-1017}), the benchmark's default,
-served by Nebius. The second is \QW{} (\texttt{qwen/qwen3.7-flash}), served by Alibaba, which we added to
+served by Nebius. The second is \QW{} (\texttt{qwen/qwen3.7-flash}), served by Alibaba. We added it as the course
+instructions say, with one line in \texttt{Model} in \texttt{benchmark/run.py} and an entry in
 \texttt{benchmark/config.yaml} with the limits and prices listed on OpenRouter. We used these commands:
 \begin{quote}\small\begin{verbatim}
 ./run.sh sweep 'tasks=[<our tasks>]'
@@ -241,8 +242,8 @@ and the base's Task 0 run counts as its first. We only compare results within th
 \section*{6. Harness Modifications}
 We added one folder, \texttt{harnesses/claude-onepass/}, which holds only \texttt{harness.yaml}. It names
 \texttt{claude} as the base and adds three instructions, which the benchmark appends after its own system prompt (``You
-are a helpful assistant.''). Nothing in \texttt{benchmark/} changes, and the tools, skills, sandbox and model settings
-are Claude Code's own:
+are a helpful assistant.''). Apart from adding \QW{} (section 0), nothing in \texttt{benchmark/} changes, and the tools,
+skills, sandbox and model settings are Claude Code's own:
 \needspace{17\baselineskip}
 \begin{quote}\small\begin{verbatim}
 base: claude
@@ -263,6 +264,12 @@ The benchmark versions a variant by its base's release plus a hash of its folder
 \texttt{2.1.332+505affc0}. Our first wording was vaguer (``read your skill's instructions and every file \ldots{} in one
 shell command''). With it, the agent still read files one by one and wrote scripts to \texttt{/tmp}, which the sandbox
 blocks. Those runs have a different version and are not counted.
+
+Our code is in three pull requests to RUSH-LAB/nanoagent, all against its \texttt{student-benchmark} branch. am555's cases
+006--010 are in \href{https://github.com/RUSH-LAB/nanoagent/pull/77}{\#77}, and fs72's task fixes and new tasks in
+\href{https://github.com/RUSH-LAB/nanoagent/pull/97}{\#97}. The variant, the two edits that add \QW{} and this report's
+folder are in \href{https://github.com/RUSH-LAB/nanoagent/pull/83}{\#83}. That folder includes
+\texttt{make\_numbers.py}, which builds every number, table and the main figure from the runs.
 
 \section*{7. Evaluation Metrics}
 Our main metrics are model calls per case, since those are the turns we want to remove, and input tokens per case,
