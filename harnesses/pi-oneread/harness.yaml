@@ -1,0 +1,5 @@
+# pi with one more tool, open: the task's skill and every starting file in one result, from the MCP server beside this file.
+base: pi
+system_prompt: Before anything else, call the tool mcp__case__open once. It returns this task's skill and every file in the working directory in a single result, so do not spend another tool call on reading the skill file or looking at those files. The files are still on disk, so code you run should open them by name instead of copying their text.
+mcp_servers:
+  case: {command: python3, args: [./case_server.py]}
