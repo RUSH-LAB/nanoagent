@@ -14,7 +14,9 @@ For each model in report.yaml, it writes beside it:
 - completeness.tex: every reference harness and model of Task 0 (dsh included, though report.yaml leaves it out of
   the Task 0 tables): its run folders, the runs that finished with a result, right or not, those that ended in a
   harness error, and those that stopped with setup_error.txt and no result;
-- comparison_numbers.tex: a macro for every number the text states;
+- calls_plot.pdf: on the first model, per task, each harness's mean model calls and seconds per run, a variant's bar
+  with its paired 95% interval (the stats.tex interval of its difference, placed around its own mean);
+- comparison_numbers.tex: a macro for every number the text states, and the line count of the largest case file;
 - system_prompt_<variant>.tex: each data-query version's whole system prompt, as its first run's transcript records
   it, and quoted_<name>.tex: each prompts/<name>.txt, the prompts the report quotes; both as typewriter text, line by
   line, with LaTeX's special characters escaped.
@@ -225,8 +227,36 @@ def variant(config: ReportConfig, grouped: dict, name: str, tag: str) -> tuple[l
     return parts, tests, lines
 
 
+def figure(config: ReportConfig, grouped: dict) -> None:
+    """calls_plot.pdf: on the first model, per task, the mean model calls and seconds per run of pi and each variant,
+    a variant's bar with its paired 95% interval around pi's mean."""
+    import matplotlib.pyplot as plt
+
+    model, harnesses = config.models[0], ["pi", *(name for name, _, _ in VARIANTS)]
+    colors, width = ["#2a78d6", "#eb6834", "#1baf7a"], 0.8 / len(harnesses)
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4))
+    for ax, name, label in zip(axes, ("calls", "seconds"), ("Mean model calls per run", "Mean seconds per run")):
+        for i, harness in enumerate(harnesses):
+            xs = [t + (i - (len(harnesses) - 1) / 2) * width for t in range(len(config.tasks))]
+            means = [mean(MEASURES[name](r) for case in grouped[task, harness, model] for r in case) for task in config.tasks]
+            errors = None
+            if harness != "pi":
+                tests = [paired(grouped[task, "pi", model], grouped[task, harness, model]) for task in config.tasks]
+                errors = [[p[name] - p[name + "low"] for p in tests], [p[name + "high"] - p[name] for p in tests]]
+            ax.bar(xs, means, width * 0.92, color=colors[i], label=harness, yerr=errors, capsize=2, error_kw={"elinewidth": 1})
+        ax.set_xticks(range(len(config.tasks)), [t.removeprefix("triage-") for t in config.tasks], rotation=20, fontsize=8)
+        ax.set_title(label, fontsize=9)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", alpha=0.3)
+        ax.set_axisbelow(True)
+    axes[0].legend(fontsize=8, frameon=False)
+    fig.tight_layout()
+    fig.savefig(HERE / "calls_plot.pdf")
+
+
 def main(config: ReportConfig) -> None:
     grouped = runs(config)
+    figure(config, grouped)
     table, lines = completeness(config)
     for name, version, tag in VARIANTS:
         parts, tests, more = variant(config, grouped, name, tag)
@@ -238,6 +268,8 @@ def main(config: ReportConfig) -> None:
         (HERE / f"system_prompt{tag or '_v1'}.tex").write_text(quote(next(e["content"] for e in entries if e["type"] == "system_prompt")), encoding="utf-8")
     for path in sorted((HERE / "prompts").glob("*.txt")):
         (HERE / f"quoted_{path.stem}.tex").write_text(quote(path.read_text(encoding="utf-8")), encoding="utf-8")
+    largest = max(sum(1 for _ in path.open("rb")) for task in config.tasks for path in (ROOT / "tasks" / task / "use-cases" / "files").rglob("*") if path.is_file())
+    lines.append(f"\\newcommand{{\\LargestFileLines}}{{{largest:,}}}")
     (HERE / "completeness.tex").write_text("\n".join(table), encoding="utf-8")
     (HERE / "comparison_numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote the comparison, tests, completeness, prompt and number files in {HERE}")
