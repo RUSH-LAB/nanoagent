@@ -1,0 +1,10 @@
+id,name,publisher,license,superseded_by,registered_by
+osm-kenya-2025-06,OpenStreetMap Kenya extract (June 2025),OpenStreetMap contributors,ODbL-1.0,,mw
+healthsites-ken,healthsites.io Kenya,Global Healthsites Mapping Project,ODbL-1.0,,mw
+kerra-rural-roads,KeRRA rural road network,Kenya Rural Roads Authority via Kenya Open Data,CC-BY-SA-4.0,,ao
+esa-worldcover-2021,ESA WorldCover 10 m 2021 v200,European Space Agency,CC-BY-4.0,,mw
+srtm-gl1,SRTM GL1 30 m elevation,NASA / USGS,CC0-1.0,,mw
+worldpop-ken-2020-constrained,WorldPop Kenya 2020 constrained 100 m,WorldPop,CC-BY-4.0,,ao
+geoboundaries-ken-adm2,geoBoundaries Kenya ADM2,William & Mary geoLab,CC-BY-4.0,,ao
+echis-visits-2024,eCHIS household visits 2024,Ministry of Health (partner share),proprietary,,ao
+kmhfl-facilities-2023,Kenya Master Health Facility List (2023 pull),Ministry of Health,CC-BY-4.0,,mw

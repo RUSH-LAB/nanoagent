@@ -1,0 +1,7 @@
+{
+  "prompt": "winter is always slow for the mobility team but I want to know for sure. were any of our sources not downloaded even once in Q1 2026? thinking of retiring them",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".usage/session.bin": "use-cases/files/009/.usage/session.bin"
+  }
+}

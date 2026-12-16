@@ -1,0 +1,8 @@
+{
+  "prompt": "I run payroll for a handful of small businesses through Mintleaf. For Harbor & Vine I'd like their active employees synced into our reporting database, nobody who has left or is on leave. The Mintleaf API document is in the folder. Could you write the source spec for it?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "mintleaf-openapi.json": "use-cases/files/010/mintleaf-openapi.json",
+    ".api/session.bin": "use-cases/files/010/.api/session.bin"
+  }
+}

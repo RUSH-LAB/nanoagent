@@ -1,0 +1,32 @@
+[
+  {
+    "name": "shipment_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "carrier",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "weight_kg",
+    "type": "FLOAT64",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "pallets",
+    "type": "INTEGER",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "hazmat",
+    "type": "BOOLEAN",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "eta_days",
+    "type": "INTEGER",
+    "mode": "NULLABLE"
+  }
+]

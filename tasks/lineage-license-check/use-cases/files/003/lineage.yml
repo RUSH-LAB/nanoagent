@@ -1,0 +1,54 @@
+# Data lineage, Science & Monitoring program
+# Each dataset we produce lists what it was built from.
+#   dataset: <name>   another of our datasets (see below)
+#   source: <id>      an external source, id as in the data catalog
+datasets:
+  - name: stream_health_scores_2024
+    title: Stream Health Report Card 2024
+    owner: science-monitoring
+    description: >
+      Site-level and subwatershed grades (A-F) for nitrogen, phosphorus, water
+      clarity and benthic health, 2024 season. Feeds the public report card.
+    inputs:
+      - dataset: site_grades
+      - dataset: subwatershed_rollup
+
+  - name: site_grades
+    title: Site grades
+    owner: science-monitoring
+    inputs:
+      - dataset: readings_qc
+      - source: cbp-thresholds-2022
+
+  - name: readings_qc
+    title: Quality-controlled readings
+    owner: science-monitoring
+    description: Volunteer and agency readings merged, flagged values removed, units harmonised.
+    inputs:
+      - source: cmc-volunteer-readings-2023
+      - source: usgs-nwis-wq-md
+      - source: md-dnr-core-trend
+
+  - name: subwatershed_rollup
+    title: Subwatershed roll-up
+    owner: science-monitoring
+    description: Area-weighted site grades per HUC12, adjusted for land use.
+    inputs:
+      - dataset: site_grades
+      - dataset: landuse_by_huc12
+      - source: usgs-wbd-huc12
+
+  - name: landuse_by_huc12
+    title: Land use share by HUC12
+    owner: science-monitoring
+    inputs:
+      - source: chesapeake-lulc-2013
+      - source: usgs-wbd-huc12
+
+  - name: volunteer_effort_dashboard
+    title: Volunteer effort dashboard
+    owner: outreach
+    description: Sampling events per volunteer group per month. Internal.
+    inputs:
+      - source: cmc-volunteer-readings-2024
+      - source: salesforce-volunteer-roster

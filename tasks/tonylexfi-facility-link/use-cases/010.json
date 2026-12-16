@@ -1,0 +1,8 @@
+{
+  "prompt": "From our data steward: \"The licensing board's psychiatric hospital list is in and the prep step already put the keys on it. Can we get each record linked to the master before Friday?\" The board's export and our master are attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "facility_master.csv": "use-cases/files/010/facility_master.csv",
+    "incoming_feed.csv": "use-cases/files/010/incoming_feed.csv"
+  }
+}

@@ -1,0 +1,12 @@
+id,name,publisher,license,superseded_by,retrieved,storage
+dma-ais-2023,AIS data 2023 (Danish waters),Danish Maritime Authority,CC-BY-4.0,,2024-02-11,s3://mdl-raw/ais/dma/
+kystverket-ais-2023,AIS historical data 2023,Norwegian Coastal Administration (Kystverket),CC-BY-4.0,,2024-02-19,s3://mdl-raw/ais/kystverket/
+spire-sat-ais-northsea-2023,Spire Maritime satellite AIS North Sea 2023,Spire Global,proprietary,,2024-03-01,s3://mdl-restricted/spire/
+marinetraffic-ais-2022,MarineTraffic historical AIS 2022 (academic licence),MarineTraffic,proprietary,,2023-01-20,s3://mdl-restricted/marinetraffic/
+imo-ghg4-emission-factors,Fourth IMO GHG Study emission factors,International Maritime Organization,CC-BY-4.0,,2023-01-05,s3://mdl-raw/factors/
+eu-mrv-2023,EU MRV emissions report (THETIS-MRV) 2023,European Maritime Safety Agency,CC-BY-4.0,,2024-07-01,s3://mdl-raw/mrv/
+gfw-vessel-identity-v1,Global Fishing Watch vessel identity v1,Global Fishing Watch,CC-BY-NC-4.0,gfw-vessel-identity-v2,2022-11-14,s3://mdl-raw/gfw/v1/
+gfw-vessel-identity-v2,Global Fishing Watch vessel identity v2,Global Fishing Watch,CC-BY-SA-4.0,gfw-vessel-identity-v3,2023-09-30,s3://mdl-raw/gfw/v2/
+gfw-vessel-identity-v3,Global Fishing Watch vessel identity v3,Global Fishing Watch,CC-BY-4.0,,2025-05-12,s3://mdl-raw/gfw/v3/
+osm-port-areas-northsea,OpenStreetMap harbour and port areas (North Sea coasts),OpenStreetMap contributors,ODbL-1.0,,2024-01-30,s3://mdl-raw/osm/
+nga-world-port-index,World Port Index (Pub 150),US National Geospatial-Intelligence Agency,CC0-1.0,,2024-01-30,s3://mdl-raw/wpi/

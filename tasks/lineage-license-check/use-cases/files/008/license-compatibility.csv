@@ -1,0 +1,7 @@
+input license,credit required,CC0-1.0,CC-BY-4.0,CC-BY-SA-4.0,CC-BY-NC-4.0,ODbL-1.0,notes
+CC0-1.0,no,yes,yes,yes,yes,yes,
+CC-BY-4.0,yes,no,yes,yes,yes,yes,
+CC-BY-SA-4.0,yes,no,no,yes,no,no,ShareAlike: the output must be BY-SA (and BY-SA cannot be combined with NC)
+CC-BY-NC-4.0,yes,no,no,no,yes,no,
+ODbL-1.0,yes,no,no,no,no,yes,Derivative database must stay ODbL
+proprietary,yes,no,no,no,no,no,Licensed vendor data (Spire / MarineTraffic): never redistributed; the contracts require an acknowledgement in every publication that used it

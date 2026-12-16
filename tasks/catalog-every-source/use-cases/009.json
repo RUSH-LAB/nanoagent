@@ -1,0 +1,7 @@
+{
+  "prompt": "Security wants a list of the paid, proprietary feeds in finance and health that we read out of the SQL warehouse, so they can rotate the vendor credentials. Only the ones that got an update in 2024 or since, anything older is being decommissioned anyway. What have we got?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/009/.catalog/session.bin"
+  }
+}

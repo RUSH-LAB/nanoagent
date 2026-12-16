@@ -1,0 +1,278 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Orbitcast Analytics API",
+    "version": "4.1.0",
+    "description": "Download and listener analytics for the podcasts you host on Orbitcast."
+  },
+  "servers": [
+    {
+      "url": "https://stats.orbitcast.example",
+      "description": "Analytics v3 host. Deprecated: read-only since 2026-05-01.",
+      "x-deprecated": true
+    },
+    {
+      "url": "https://analytics.orbitcast.example",
+      "description": "Production"
+    },
+    {
+      "url": "https://analytics.staging.orbitcast.example",
+      "description": "Staging: synthetic data, reset nightly"
+    }
+  ],
+  "security": [
+    {
+      "OrbitcastOAuth": []
+    }
+  ],
+  "paths": {
+    "/v4/me": {
+      "get": {
+        "operationId": "getAccount",
+        "summary": "The account the token belongs to",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "plan": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/shows": {
+      "get": {
+        "operationId": "listShows",
+        "summary": "List the shows on your account",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Shows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Show"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v4/episodes": {
+      "get": {
+        "operationId": "listEpisodes",
+        "summary": "List episodes with their download counts, oldest first",
+        "description": "Download counts are licensed as a separate analytics product, so this operation takes the analytics key rather than your OAuth token.",
+        "security": [
+          {
+            "AnalyticsKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "show_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only episodes of this show"
+          },
+          {
+            "name": "published_after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Only episodes published on or after this date"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The paging.cursors.after of the previous response"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            },
+            "description": "Episodes per response"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Episodes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Episode"
+                      }
+                    },
+                    "paging": {
+                      "type": "object",
+                      "properties": {
+                        "cursors": {
+                          "type": "object",
+                          "properties": {
+                            "before": {
+                              "type": "string"
+                            },
+                            "after": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "OrbitcastOAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "An OAuth access token for your Orbitcast account. Hosts keep it in the credential named ORBITCAST_ACCESS_TOKEN.",
+        "x-credential-ref": "ORBITCAST_ACCESS_TOKEN"
+      },
+      "AnalyticsKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Orbitcast-Analytics-Key",
+        "description": "The analytics add-on's key, from Account > Analytics. Hosts keep it in the credential named ORBITCAST_ANALYTICS_KEY.",
+        "x-credential-ref": "ORBITCAST_ANALYTICS_KEY"
+      }
+    },
+    "schemas": {
+      "Show": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          }
+        }
+      },
+      "Episode": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "show_id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer"
+          },
+          "published_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "duration_s": {
+            "type": "integer"
+          },
+          "downloads_7d": {
+            "type": "integer"
+          },
+          "downloads_total": {
+            "type": "integer"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

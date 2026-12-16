@@ -1,4 +1,5 @@
-"""The bundled mock catalog (fixtures/catalog.json) and how a filter picks its sources.
+"""The student's mock catalog and how a filter picks its sources (src/plugin/sources.py), reading the catalog a case's
+session holds instead of the bundled fixtures/catalog.json, so each case's answer comes from its own starting files.
 
 The catalog lists outdated sources next to the current versions that supersede them. The API filters by domain
 only; the rest of a task's filter, and dropping outdated listings, is the agent's job.
@@ -6,13 +7,7 @@ only; the rest of a task's filter, and dropping outdated listings, is the agent'
 
 from __future__ import annotations
 
-import json
-from functools import cache
-from pathlib import Path
-
 from contract import AccessMethod, Domain, Format, License, Source, SourceFilter
-
-FIXTURE = Path(__file__).with_name("catalog.json")
 
 
 def build_output(row, kind):
@@ -21,10 +16,8 @@ def build_output(row, kind):
     return kind(**{name: enums[name](value) if name in enums else value for name, value in row.items()})
 
 
-@cache
-def catalog() -> tuple[Source, ...]:
-    """Every source in the mock catalog, in catalog (id) order."""
-    rows = json.loads(FIXTURE.read_text(encoding="utf-8"))["sources"]
+def catalog(rows: list[dict]) -> tuple[Source, ...]:
+    """Every source in the catalog's rows, in the order the catalog lists them."""
     return tuple(build_output(row, Source) for row in rows)
 
 
@@ -38,15 +31,6 @@ def matches(source: Source, wanted: SourceFilter) -> bool:
     )
 
 
-def matching(wanted: SourceFilter) -> list[Source]:
+def matching(rows: list[dict], wanted: SourceFilter) -> list[Source]:
     """Every current source the filter matches: the task's answer."""
-    return [source for source in catalog() if source.superseded_by is None and matches(source, wanted)]
-
-
-def in_domains(domains: list[Domain]) -> list[Source]:
-    """What the API lists for these domains (empty: every domain), outdated listings included."""
-    return [source for source in catalog() if not domains or source.domain in domains]
-
-
-def known_ids() -> frozenset[str]:
-    return frozenset(source.id for source in catalog())
+    return [source for source in catalog(rows) if source.superseded_by is None and matches(source, wanted)]

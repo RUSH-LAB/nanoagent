@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one before the energy team retro: were any of the energy team's sources left unused in Q1 2026? Nobody downloading them, I mean. We want to know if there's anything to retire.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".usage/session.bin": "use-cases/files/005/.usage/session.bin"
+  }
+}

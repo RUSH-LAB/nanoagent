@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one. A partner agency's system only takes XML, and their lawyers will only sign off on CC0 data. Do we have any transport feeds in XML under CC0 that were updated in 2024 or later?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".catalog/session.bin": "use-cases/files/007/.catalog/session.bin"
+  }
+}

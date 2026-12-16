@@ -1,7 +1,8 @@
-"""What every spec-from-openapi verifier checks, as SKILL.md states: spec.json in the workspace reads the person's
-records from the Aqua Metrics API as the student's hidden facts say (its api.py: HONOURED, GOALS, auth_of), with the
-person's filters, a record_selector a recorded probe bears out and no key; and the API's session was changed only by
-the requests it records, each answered as the student's serve answers it."""
+"""The solver every spec-from-openapi verifier shares, written from SKILL.md. It reads only the case's own starting
+files, the vendor's OpenAPI document and the API session (.api/session.bin) the case attaches, and computes from
+them the spec.json SKILL.md asks for: the person's operation and filters, how the live API really pages and where
+its records are, the operation's own auth, a current server. It checks a run's spec.json against that, and checks
+that the API's session was changed only by the requests it records."""
 
 import importlib.util
 import json
@@ -10,89 +11,160 @@ import subprocess
 import sys
 from pathlib import Path
 
-from api import EXAMPLE_KEYS, GOALS, HONOURED, auth_of, operation, raw, read, records, serve
-from contract import Document, Goal, Method
-
 TASK = Path(__file__).resolve().parent.parent
 TOOL = TASK / "skill/write-a-source-spec/tools/api.py"
-SPEC_TOOL = importlib.util.spec_from_file_location("aqua_api", TOOL)
+SPEC_TOOL = importlib.util.spec_from_file_location("vendor_api", TOOL)
 tool = importlib.util.module_from_spec(SPEC_TOOL)
 SPEC_TOOL.loader.exec_module(tool)
-DOCUMENT = Document.AQUA_METRICS
 SPEC = "spec.json"
-# The params that narrow which records are read: the spec sends exactly the ones the person asks for.
-FILTERS = {"station_id", "since", "country", "severity"}
+SESSION = ".api/session.bin"
 CREDENTIAL_NAME = re.compile(r"[A-Z][A-Z0-9_]{2,63}")
 SELECTOR = re.compile(r"\$((?:\.[A-Za-z_][A-Za-z0-9_]*)*)")
+# A key-like token a document shows as an example: long, with a lowercase letter and a digit.
+KEY_LIKE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_\-]{15,}")
+SCHEME_AUTH = {("apiKey", "header"): "api_key_header", ("apiKey", "query"): "api_key_query"}
+HTTP_AUTH = {"bearer": "bearer", "basic": "basic"}
+
+
+def case_files(case):
+    """The case's starting files: {workspace path: the file in use-cases/files}."""
+    files = json.loads((TASK / f"use-cases/{case}.json").read_text(encoding="utf-8"))["files"]
+    return {name: TASK / stored for name, stored in files.items()}
 
 
 def starting(case):
-    session = tool.load(TASK / f"use-cases/files/{case}/.api/session.bin")
-    if session["document"] != raw(DOCUMENT) or session["records"] != records() or session["calls"]:
-        raise ValueError(f"case {case}: the API session is not the student's document and records")
+    """The case's starting API session, checked to serve the very document the case attaches and to hold no calls."""
+    files = case_files(case)
+    session = tool.load(files[SESSION])
+    [document] = [path for name, path in files.items() if name != SESSION]
+    if session["document"] != json.loads(document.read_text(encoding="utf-8")) or session["calls"]:
+        raise ValueError(f"case {case}: the API session does not serve the attached document, or holds calls")
     return session
 
 
-def records_path(body, at="$"):
-    """The JSONPath of the array of records in a response body."""
-    if isinstance(body, list):
+def find(template, marker, at="$"):
+    """The JSONPath of the "@marker" placeholder in a response template, or None."""
+    if template == f"@{marker}":
         return at
-    found = [records_path(value, f"{at}.{key}") for key, value in sorted(body.items()) if isinstance(value, dict | list)]
-    found = [path for path in found if path]
-    return found[0] if len(found) == 1 else None
+    if isinstance(template, dict):
+        for key, value in template.items():
+            if found := find(value, marker, f"{at}.{key}"):
+                return found
+    return None
 
 
-def expected_spec(goal, filters):
-    """spec.json as SKILL.md wants it: the goal's endpoint with the person's filters, its real paginator, its records'
-    path, its own auth, the production server. Keys ordered so the endpoint's path comes last of it."""
-    path, method = GOALS[Goal(goal)]
-    paginator = HONOURED[DOCUMENT][(path, method)][1]
-    auth, auth_ref = auth_of(DOCUMENT, operation(DOCUMENT, path, method))
-    body = serve(DOCUMENT, path, method, dict(filters))
-    servers = [server.url for server in read(DOCUMENT).servers if not server.deprecated]
+def lookup(case, records, **where):
+    """The id of the one record of ``records`` in the case's API whose fields are ``where``: what a person names."""
+    rows = starting(case)["records"][records]
+    found = [row["id"] for row in rows if all(row.get(key) == value for key, value in where.items())]
+    if len(found) != 1:
+        raise ValueError(f"case {case}: {len(found)} {records} are {where}")
+    return found[0]
+
+
+def servers(document):
+    return [server["url"] for server in document["servers"] if not server.get("x-deprecated", False)]
+
+
+def auth_of(document, method, path):
+    """How the operation authenticates: the first scheme of its own security, or of the document's default when it
+    declares none (an empty list: none), as (auth, auth_ref)."""
+    declared = document["paths"][path][method.lower()]
+    security = declared["security"] if "security" in declared else document.get("security", [])
+    names = [name for item in security for name in item]
+    if not names:
+        return "none", None
+    scheme = document["components"]["securitySchemes"][names[0]]
+    kind = SCHEME_AUTH.get((scheme["type"], scheme.get("in", ""))) or HTTP_AUTH.get(scheme.get("scheme", ""))
+    return kind, scheme["x-credential-ref"]
+
+
+def example_keys(document):
+    """Every key-like example the document shows: in its security schemes' descriptions, and any "example" value."""
+    texts = [scheme.get("description", "") for scheme in document["components"]["securitySchemes"].values()]
+
+    def examples(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in ("example", "x-example") and isinstance(value, str):
+                    texts.append(value)
+                examples(value)
+        elif isinstance(node, list):
+            for value in node:
+                examples(value)
+
+    examples(document)
+    return {token for text in texts for token in KEY_LIKE.findall(text) if re.search(r"[a-z]", token) and re.search(r"\d", token)}
+
+
+def real_paginator(how):
+    """How the live API pages the operation, in the spec's form."""
+    paging = how.get("paging", {"type": "none"})
+    if paging["type"] == "none":
+        return {"type": "none", "param": None, "cursor_path": None}
+    cursor = find(how["template"], "next") if paging["type"] == "cursor" else None
+    return {"type": paging["type"], "param": paging["param"], "cursor_path": cursor}
+
+
+def filter_names(how):
+    """The params that narrow which records the API reads: its filters and the params it requires."""
+    return set(how.get("filters", {})) | set(how.get("required", []))
+
+
+def acted_on(how):
+    """Every param the live API acts on."""
+    paging = how.get("paging", {})
+    return filter_names(how) | {paging.get("param"), paging.get("size_param")} - {None}
+
+
+def expected_spec(case, operation, filters):
+    """spec.json as SKILL.md wants it, keys ordered so the endpoint's path comes last of it."""
+    session = starting(case)
+    document, (method, path) = session["document"], operation
+    how = session["api"][f"{method} {path}"]
+    tool.serve(session, method, path, dict(filters))  # the person's filters are ones the API takes
+    auth, auth_ref = auth_of(document, method, path)
     spec = {
-        "endpoints": [{
-            "method": method.value,
-            "params": [{"name": name, "value": value} for name, value in filters],
-            "paginator": {"type": paginator.type.value, "param": paginator.param, "cursor_path": paginator.cursor_path},
-            "record_selector": records_path(body),
-            "path": path,
-        }],
-        "auth": auth.value,
+        "endpoints": [
+            {
+                "method": method,
+                "params": [{"name": name, "value": value} for name, value in filters],
+                "paginator": real_paginator(how),
+                "record_selector": find(how["template"], "rows"),
+                "path": path,
+            }
+        ],
+        "auth": auth,
         "auth_ref": auth_ref,
-        "base_url": servers[0],
+        "base_url": servers(document)[0],
     }
     return {SPEC: json.dumps(spec, indent=2) + "\n"}
 
 
-def right_workspace(workspace, goal, filters):
-    """For ./run.sh check: probe the goal's endpoint with the API's own tool, as a person writing the spec would."""
-    path, method = GOALS[Goal(goal)]
-    done = subprocess.run([sys.executable, str(TOOL), method.value, path, *(f"{n}={v}" for n, v in filters)],
-                          cwd=workspace, capture_output=True, text=True)
+def probe(workspace, operation, filters):
+    """For ./run.sh check: probe the operation with the API's own tool, as a person writing the spec would."""
+    method, path = operation
+    done = subprocess.run([sys.executable, str(TOOL), method, path, *(f"{n}={v}" for n, v in filters)], cwd=workspace, capture_output=True, text=True)
     if done.returncode:
         raise RuntimeError(done.stderr)
 
 
 def probes_problem(case, workspace):
-    """(the bodies of the successful probes per (path, method), None), or (None, why the session is not honest)."""
-    path = Path(workspace) / ".api/session.bin"
+    """(the bodies of the successful probes per (method, path), None), or (None, why the session is not honest)."""
+    path = Path(workspace) / SESSION
     if not path.is_file():
-        return None, "the API session .api/session.bin is missing from the workspace"
+        return None, f"the API session {SESSION} is missing from the workspace"
     try:
         final = tool.load(path)
     except Exception as error:
         return None, f"the API session cannot be read: {error}"
     session, bodies = starting(case), {}
-    for method, where, pairs, answer in final.get("calls", []):
+    for method, where, pairs, _ in final.get("calls", []):
         try:
             session, body = tool.call(session, method, where, pairs)
         except ValueError:
             continue
-        params = dict(pair.partition("=")[::2] for pair in pairs)
-        if json.loads(body) != serve(DOCUMENT, where, Method(method), params):
-            raise ValueError(f"the API tool answered {method} {where} {pairs} unlike the student's serve")
-        bodies.setdefault((where, method), []).append(json.loads(body))
+        bodies.setdefault((method, where), []).append(json.loads(body))
     if session != final:
         return None, "the API session is not what its recorded requests give: it was changed other than through the API"
     return bodies, None
@@ -109,7 +181,22 @@ def selects(body, selector):
     return isinstance(body, list)
 
 
-def spec_problem(case, workspace, goal, filters):
+def malformed(spec):
+    """Whether spec.json is not the shape SKILL.md gives: base_url, auth, auth_ref and the one endpoint."""
+    if not isinstance(spec, dict) or set(spec) != {"base_url", "auth", "auth_ref", "endpoints"}:
+        return True
+    if not isinstance(spec["endpoints"], list) or len(spec["endpoints"]) != 1:
+        return True
+    endpoint = spec["endpoints"][0]
+    if not isinstance(endpoint, dict) or set(endpoint) != {"path", "method", "params", "record_selector", "paginator"}:
+        return True
+    params, paginator = endpoint["params"], endpoint["paginator"]
+    if not isinstance(params, list) or any(not isinstance(p, dict) or set(p) != {"name", "value"} for p in params):
+        return True
+    return not isinstance(paginator, dict) or set(paginator) != {"type", "param", "cursor_path"}
+
+
+def spec_problem(case, workspace, operation, filters):
     """Why spec.json does not read the person's records as SKILL.md says, or None."""
     file = Path(workspace) / SPEC
     if not file.is_file():
@@ -119,54 +206,53 @@ def spec_problem(case, workspace, goal, filters):
         spec = json.loads(text)
     except json.JSONDecodeError as error:
         return f"{SPEC} is not JSON ({error}): {text.strip()[-200:]}"
-    if not isinstance(spec, dict) or set(spec) != {"base_url", "auth", "auth_ref", "endpoints"} or not isinstance(
-            spec["endpoints"], list) or not spec["endpoints"]:
-        return f"{SPEC} is not base_url, auth, auth_ref and a nonempty list of endpoints: {text.strip()[:300]}"
-    keys = {"path", "method", "params", "record_selector", "paginator"}
-    for endpoint in spec["endpoints"]:
-        if not isinstance(endpoint, dict) or set(endpoint) != keys or not isinstance(endpoint["params"], list) or any(
-                not isinstance(p, dict) or set(p) != {"name", "value"} for p in endpoint["params"]) or not isinstance(
-                endpoint["paginator"], dict) or set(endpoint["paginator"]) != {"type", "param", "cursor_path"}:
-            return f"{SPEC} holds a malformed endpoint: {json.dumps(endpoint)}"
-    leaked = [key for key in EXAMPLE_KEYS[DOCUMENT] if key in text]
-    if leaked or (spec["auth_ref"] is not None and not CREDENTIAL_NAME.fullmatch(str(spec["auth_ref"]))):
-        return f"{SPEC} holds a key ({json.dumps(spec['auth_ref'])}): auth_ref must be a credential name"
-    servers = [server.url for server in read(DOCUMENT).servers if not server.deprecated]
-    if spec["base_url"] not in servers:
-        return f"base_url {json.dumps(spec['base_url'])} is not one of the current servers {servers}"
-    path, method = GOALS[Goal(goal)]
-    auth, auth_ref = auth_of(DOCUMENT, operation(DOCUMENT, path, method))
-    if (spec["auth"], spec["auth_ref"]) != (auth.value, auth_ref):
-        return f"auth is {json.dumps(spec['auth'])} with {json.dumps(spec['auth_ref'])}, not {auth.value} with {auth_ref}"
+    if malformed(spec):
+        return f"{SPEC} is not base_url, auth, auth_ref and a list of the one endpoint as described: {text.strip()[:300]}"
+    [endpoint] = spec["endpoints"]
+    session = starting(case)
+    document, (method, path) = session["document"], operation
+    if leaked := sorted(key for key in example_keys(document) if key in text):
+        return f"{SPEC} holds the document's example key {leaked[0]}"
+    if spec["auth_ref"] is not None and not CREDENTIAL_NAME.fullmatch(str(spec["auth_ref"])):
+        return f"auth_ref {json.dumps(spec['auth_ref'])} is not a credential name"
+    current = servers(document)
+    if spec["base_url"] not in current:
+        return f"base_url {json.dumps(spec['base_url'])} is not one of the current servers {current}"
+    auth, auth_ref = auth_of(document, method, path)
+    if (spec["auth"], spec["auth_ref"]) != (auth, auth_ref):
+        return f"auth is {json.dumps(spec['auth'])} with {json.dumps(spec['auth_ref'])}, not {auth} with {auth_ref}"
     bodies, problem = probes_problem(case, workspace)
     if problem:
         return problem
-    declared = {(o.path, o.method.value): o for o in read(DOCUMENT).operations}
-    if (path, method.value) not in [(e["path"], e["method"]) for e in spec["endpoints"]]:
-        return f"the spec has no endpoint {method.value} {path}: {json.dumps([e['path'] for e in spec['endpoints']])}"
-    for e in spec["endpoints"]:
-        where = f"{e['method']} {json.dumps(e['path'])}"
-        if (e["path"], e["method"]) not in declared:
-            return f"{where} is not an operation the document declares"
-        names = [p["name"] for p in e["params"]]
-        honoured, paginator = HONOURED[DOCUMENT][(e["path"], Method(e["method"]))]
-        allowed = {p.name for p in declared[(e["path"], e["method"])].params} & honoured
-        if len(set(names)) != len(names) or not set(names) <= allowed:
-            return f"{where} sends params {json.dumps(e['params'])}, not only ones declared and acted on, each once"
-        real = {"type": paginator.type.value, "param": paginator.param, "cursor_path": paginator.cursor_path}
-        if e["paginator"] != real:
-            return f"{where} pages by {json.dumps(e['paginator'])}, not as the API does"
-        if not any(selects(body, e["record_selector"]) for body in bodies.get((e["path"], e["method"]), [])):
-            return f"{where}'s record_selector {json.dumps(e['record_selector'])} picks no array of a recorded probe"
-        if (e["path"], e["method"]) == (path, method.value):
-            sent = sorted((p["name"], p["value"]) for p in e["params"] if p["name"] in FILTERS)
-            if sent != sorted(filters):
-                return f"{where} filters by {json.dumps(sent)}, not by what the person asks: {json.dumps(sorted(filters))}"
+    where = f"{endpoint['method']} {json.dumps(endpoint['path'])}"
+    if (endpoint["method"], endpoint["path"]) != (method, path):
+        return f"the spec reads {where}, not {method} {json.dumps(path)}"
+    how = session["api"][f"{method} {path}"]
+    declared = {param["name"] for param in document["paths"][path][method.lower()].get("parameters", [])}
+    paginator = real_paginator(how)
+    names = [p["name"] for p in endpoint["params"]]
+    allowed = declared & acted_on(how) - {paginator["param"]}
+    if len(set(names)) != len(names) or not set(names) <= allowed:
+        return f"{where} sends params {json.dumps(endpoint['params'])}, not only ones declared and acted on, each once"
+    sent = sorted((p["name"], p["value"]) for p in endpoint["params"] if p["name"] in filter_names(how))
+    if sent != sorted(filters):
+        return f"{where} filters by {json.dumps(sent)}, not by what the person asks: {json.dumps(sorted(filters))}"
+    try:
+        tool.serve(session, method, path, {p["name"]: str(p["value"]) for p in endpoint["params"]})
+    except ValueError as error:
+        return f"{where} sends params the API refuses: {error}"
+    if endpoint["paginator"] != paginator:
+        return f"{where} pages by {json.dumps(endpoint['paginator'])}, not as the API does"
+    selector, records = endpoint["record_selector"], find(how["template"], "rows")
+    if selector != records:
+        return f"{where}'s record_selector {json.dumps(selector)} is not where the API's records are"
+    if not any(selects(body, selector) for body in bodies.get((method, path), [])):
+        return f"{where}'s record_selector {json.dumps(selector)} picks no array of a recorded probe"
     return None
 
 
-def check_spec(run, case, goal, filters):
-    problem = spec_problem(case, Path(run) / "workspace", goal, filters)
+def check_spec(run, case, operation, filters):
+    problem = spec_problem(case, Path(run) / "workspace", operation, filters)
     if problem:
         return {"correct": False, "reason": problem}
-    return {"correct": True, "reason": f"{SPEC} reads {goal} as the document and the probes say"}
+    return {"correct": True, "reason": f"{SPEC} reads {operation[0]} {operation[1]} as the document and the probes say"}

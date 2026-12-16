@@ -1,0 +1,1115 @@
+{
+ "api": {
+  "GET /api/v2/tickets": {
+   "records": "tickets",
+   "filters": {
+    "assignee_id": {
+     "field": "assignee_id"
+    },
+    "status": {
+     "field": "status"
+    },
+    "priority": {
+     "field": "priority"
+    }
+   },
+   "paging": {
+    "type": "page",
+    "param": "page",
+    "size": 25,
+    "size_param": "per_page",
+    "max": 100
+   },
+   "template": {
+    "tickets": "@rows",
+    "page": "@page",
+    "per_page": "@limit",
+    "next_page": "@next_page",
+    "count": "@total"
+   }
+  },
+  "GET /api/v2/agents": {
+   "records": "agents",
+   "filters": {
+    "role": {
+     "field": "role"
+    }
+   },
+   "paging": {
+    "type": "none"
+   },
+   "template": {
+    "agents": "@rows"
+   }
+  },
+  "GET /api/v2/groups": {
+   "records": "groups",
+   "paging": {
+    "type": "none"
+   },
+   "template": {
+    "groups": "@rows"
+   }
+  }
+ },
+ "records": {
+  "tickets": [
+   {
+    "id": 218340,
+    "subject": "Kettle won't switch off after boiling",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1000@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-01T08:00:00Z"
+   },
+   {
+    "id": 218344,
+    "subject": "Descaling instructions",
+    "status": "new",
+    "priority": "low",
+    "assignee_id": "agt_2Bn6Yc",
+    "requester_email": "customer1037@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-01T09:13:00Z"
+   },
+   {
+    "id": 218346,
+    "subject": "Can I swap to the 1.7 L model?",
+    "status": "open",
+    "priority": "high",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1074@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-02T10:26:00Z"
+   },
+   {
+    "id": 218350,
+    "subject": "Discount code not applied",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer1111@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-02T11:39:00Z"
+   },
+   {
+    "id": 218352,
+    "subject": "Order arrived twice",
+    "status": "solved",
+    "priority": "urgent",
+    "assignee_id": "agt_5Rk1Ve",
+    "requester_email": "customer1148@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-03T12:52:00Z"
+   },
+   {
+    "id": 218356,
+    "subject": "Change delivery address",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1185@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-03T13:05:00Z"
+   },
+   {
+    "id": 218358,
+    "subject": "Toaster crumb tray stuck",
+    "status": "closed",
+    "priority": "low",
+    "assignee_id": "agt_8Mx3Js",
+    "requester_email": "customer1222@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-04T14:18:00Z"
+   },
+   {
+    "id": 218362,
+    "subject": "Wrong colour delivered",
+    "status": "pending",
+    "priority": "high",
+    "assignee_id": "agt_6Lp9Wd",
+    "requester_email": "customer1259@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-04T15:31:00Z"
+   },
+   {
+    "id": 218364,
+    "subject": "Return label not received",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1296@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-05T16:44:00Z"
+   },
+   {
+    "id": 218368,
+    "subject": "Warranty claim, base cracked",
+    "status": "new",
+    "priority": "urgent",
+    "assignee_id": "agt_1Dj5Ht",
+    "requester_email": "customer1333@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-05T17:57:00Z"
+   },
+   {
+    "id": 218370,
+    "subject": "Missing filter in the box",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_3Fw8Kd",
+    "requester_email": "customer1370@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-06T08:10:00Z"
+   },
+   {
+    "id": 218374,
+    "subject": "Where is my order?",
+    "status": "open",
+    "priority": "low",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1407@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-06T09:23:00Z"
+   },
+   {
+    "id": 218376,
+    "subject": "Invoice for business purchase",
+    "status": "solved",
+    "priority": "high",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer1444@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-07T10:36:00Z"
+   },
+   {
+    "id": 218380,
+    "subject": "Refund for damaged coil toaster",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1481@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-07T11:49:00Z"
+   },
+   {
+    "id": 218382,
+    "subject": "Lid hinge snapped after a week",
+    "status": "closed",
+    "priority": "urgent",
+    "assignee_id": "agt_2Bn6Yc",
+    "requester_email": "customer1518@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-08T12:02:00Z"
+   },
+   {
+    "id": 218386,
+    "subject": "Kettle won't switch off after boiling",
+    "status": "pending",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1555@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-08T13:15:00Z"
+   },
+   {
+    "id": 218388,
+    "subject": "Descaling instructions",
+    "status": "solved",
+    "priority": "low",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer1592@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-09T14:28:00Z"
+   },
+   {
+    "id": 218392,
+    "subject": "Can I swap to the 1.7 L model?",
+    "status": "new",
+    "priority": "high",
+    "assignee_id": "agt_5Rk1Ve",
+    "requester_email": "customer1629@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-09T15:41:00Z"
+   },
+   {
+    "id": 218394,
+    "subject": "Discount code not applied",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1666@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-10T16:54:00Z"
+   },
+   {
+    "id": 218398,
+    "subject": "Order arrived twice",
+    "status": "open",
+    "priority": "urgent",
+    "assignee_id": "agt_8Mx3Js",
+    "requester_email": "customer1703@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-10T17:07:00Z"
+   },
+   {
+    "id": 218400,
+    "subject": "Change delivery address",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_6Lp9Wd",
+    "requester_email": "customer1740@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-11T08:20:00Z"
+   },
+   {
+    "id": 218404,
+    "subject": "Toaster crumb tray stuck",
+    "status": "closed",
+    "priority": "low",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1777@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-11T09:33:00Z"
+   },
+   {
+    "id": 218406,
+    "subject": "Wrong colour delivered",
+    "status": "closed",
+    "priority": "high",
+    "assignee_id": "agt_1Dj5Ht",
+    "requester_email": "customer1814@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-12T10:46:00Z"
+   },
+   {
+    "id": 218410,
+    "subject": "Return label not received",
+    "status": "pending",
+    "priority": "normal",
+    "assignee_id": "agt_3Fw8Kd",
+    "requester_email": "customer1851@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-12T11:59:00Z"
+   },
+   {
+    "id": 218412,
+    "subject": "Warranty claim, base cracked",
+    "status": "solved",
+    "priority": "urgent",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1888@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-13T12:12:00Z"
+   },
+   {
+    "id": 218416,
+    "subject": "Missing filter in the box",
+    "status": "new",
+    "priority": "normal",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer1925@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-13T13:25:00Z"
+   },
+   {
+    "id": 218418,
+    "subject": "Where is my order?",
+    "status": "open",
+    "priority": "low",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer1962@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-14T14:38:00Z"
+   },
+   {
+    "id": 218422,
+    "subject": "Invoice for business purchase",
+    "status": "open",
+    "priority": "high",
+    "assignee_id": "agt_2Bn6Yc",
+    "requester_email": "customer1999@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-14T15:51:00Z"
+   },
+   {
+    "id": 218424,
+    "subject": "Refund for damaged coil toaster",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2036@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-15T16:04:00Z"
+   },
+   {
+    "id": 218428,
+    "subject": "Lid hinge snapped after a week",
+    "status": "closed",
+    "priority": "urgent",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer2073@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-15T17:17:00Z"
+   },
+   {
+    "id": 218430,
+    "subject": "Kettle won't switch off after boiling",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_5Rk1Ve",
+    "requester_email": "customer2110@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-16T08:30:00Z"
+   },
+   {
+    "id": 218434,
+    "subject": "Descaling instructions",
+    "status": "pending",
+    "priority": "low",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2147@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-16T09:43:00Z"
+   },
+   {
+    "id": 218436,
+    "subject": "Can I swap to the 1.7 L model?",
+    "status": "solved",
+    "priority": "high",
+    "assignee_id": "agt_8Mx3Js",
+    "requester_email": "customer2184@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-17T10:56:00Z"
+   },
+   {
+    "id": 218440,
+    "subject": "Discount code not applied",
+    "status": "new",
+    "priority": "normal",
+    "assignee_id": "agt_6Lp9Wd",
+    "requester_email": "customer2221@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-17T11:09:00Z"
+   },
+   {
+    "id": 218442,
+    "subject": "Order arrived twice",
+    "status": "open",
+    "priority": "urgent",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2258@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-18T12:22:00Z"
+   },
+   {
+    "id": 218446,
+    "subject": "Change delivery address",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_1Dj5Ht",
+    "requester_email": "customer2295@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-18T13:35:00Z"
+   },
+   {
+    "id": 218448,
+    "subject": "Toaster crumb tray stuck",
+    "status": "solved",
+    "priority": "low",
+    "assignee_id": "agt_3Fw8Kd",
+    "requester_email": "customer2332@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-19T14:48:00Z"
+   },
+   {
+    "id": 218452,
+    "subject": "Wrong colour delivered",
+    "status": "closed",
+    "priority": "high",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2369@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-19T15:01:00Z"
+   },
+   {
+    "id": 218454,
+    "subject": "Return label not received",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer2406@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-20T16:14:00Z"
+   },
+   {
+    "id": 218458,
+    "subject": "Warranty claim, base cracked",
+    "status": "pending",
+    "priority": "urgent",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2443@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-20T17:27:00Z"
+   },
+   {
+    "id": 218460,
+    "subject": "Missing filter in the box",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_2Bn6Yc",
+    "requester_email": "customer2480@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-21T08:40:00Z"
+   },
+   {
+    "id": 218464,
+    "subject": "Where is my order?",
+    "status": "new",
+    "priority": "low",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2517@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-21T09:53:00Z"
+   },
+   {
+    "id": 218466,
+    "subject": "Invoice for business purchase",
+    "status": "open",
+    "priority": "high",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer2554@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-22T10:06:00Z"
+   },
+   {
+    "id": 218470,
+    "subject": "Refund for damaged coil toaster",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_5Rk1Ve",
+    "requester_email": "customer2591@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-22T11:19:00Z"
+   },
+   {
+    "id": 218472,
+    "subject": "Lid hinge snapped after a week",
+    "status": "solved",
+    "priority": "urgent",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2628@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-23T12:32:00Z"
+   },
+   {
+    "id": 218476,
+    "subject": "Kettle won't switch off after boiling",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_8Mx3Js",
+    "requester_email": "customer2665@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-23T13:45:00Z"
+   },
+   {
+    "id": 218478,
+    "subject": "Descaling instructions",
+    "status": "closed",
+    "priority": "low",
+    "assignee_id": "agt_6Lp9Wd",
+    "requester_email": "customer2702@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-24T14:58:00Z"
+   },
+   {
+    "id": 218482,
+    "subject": "Can I swap to the 1.7 L model?",
+    "status": "pending",
+    "priority": "high",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2739@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-24T15:11:00Z"
+   },
+   {
+    "id": 218484,
+    "subject": "Discount code not applied",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_1Dj5Ht",
+    "requester_email": "customer2776@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-25T16:24:00Z"
+   },
+   {
+    "id": 218488,
+    "subject": "Order arrived twice",
+    "status": "new",
+    "priority": "urgent",
+    "assignee_id": "agt_3Fw8Kd",
+    "requester_email": "customer2813@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-25T17:37:00Z"
+   },
+   {
+    "id": 218490,
+    "subject": "Change delivery address",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2850@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-26T08:50:00Z"
+   },
+   {
+    "id": 218494,
+    "subject": "Toaster crumb tray stuck",
+    "status": "open",
+    "priority": "low",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer2887@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-26T09:03:00Z"
+   },
+   {
+    "id": 218496,
+    "subject": "Wrong colour delivered",
+    "status": "solved",
+    "priority": "high",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2924@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-27T10:16:00Z"
+   },
+   {
+    "id": 218500,
+    "subject": "Return label not received",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_2Bn6Yc",
+    "requester_email": "customer2961@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-27T11:29:00Z"
+   },
+   {
+    "id": 218502,
+    "subject": "Warranty claim, base cracked",
+    "status": "closed",
+    "priority": "urgent",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer2998@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-28T12:42:00Z"
+   },
+   {
+    "id": 218506,
+    "subject": "Missing filter in the box",
+    "status": "pending",
+    "priority": "normal",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer3035@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-28T13:55:00Z"
+   },
+   {
+    "id": 218508,
+    "subject": "Where is my order?",
+    "status": "solved",
+    "priority": "low",
+    "assignee_id": "agt_5Rk1Ve",
+    "requester_email": "customer3072@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-29T14:08:00Z"
+   },
+   {
+    "id": 218512,
+    "subject": "Invoice for business purchase",
+    "status": "new",
+    "priority": "high",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3109@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-29T15:21:00Z"
+   },
+   {
+    "id": 218514,
+    "subject": "Refund for damaged coil toaster",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_8Mx3Js",
+    "requester_email": "customer3146@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-30T16:34:00Z"
+   },
+   {
+    "id": 218518,
+    "subject": "Lid hinge snapped after a week",
+    "status": "open",
+    "priority": "urgent",
+    "assignee_id": "agt_6Lp9Wd",
+    "requester_email": "customer3183@mail.example",
+    "channel": "chat",
+    "created_at": "2026-10-30T17:47:00Z"
+   },
+   {
+    "id": 218520,
+    "subject": "Kettle won't switch off after boiling",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3220@mail.example",
+    "channel": "email",
+    "created_at": "2026-10-31T08:00:00Z"
+   },
+   {
+    "id": 218524,
+    "subject": "Descaling instructions",
+    "status": "closed",
+    "priority": "low",
+    "assignee_id": "agt_1Dj5Ht",
+    "requester_email": "customer3257@mail.example",
+    "channel": "web",
+    "created_at": "2026-10-31T09:13:00Z"
+   },
+   {
+    "id": 218526,
+    "subject": "Can I swap to the 1.7 L model?",
+    "status": "closed",
+    "priority": "high",
+    "assignee_id": "agt_3Fw8Kd",
+    "requester_email": "customer3294@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-01T10:26:00Z"
+   },
+   {
+    "id": 218530,
+    "subject": "Discount code not applied",
+    "status": "pending",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3331@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-01T11:39:00Z"
+   },
+   {
+    "id": 218532,
+    "subject": "Order arrived twice",
+    "status": "solved",
+    "priority": "urgent",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer3368@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-02T12:52:00Z"
+   },
+   {
+    "id": 218536,
+    "subject": "Change delivery address",
+    "status": "new",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3405@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-02T13:05:00Z"
+   },
+   {
+    "id": 218538,
+    "subject": "Toaster crumb tray stuck",
+    "status": "open",
+    "priority": "low",
+    "assignee_id": "agt_2Bn6Yc",
+    "requester_email": "customer3442@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-03T14:18:00Z"
+   },
+   {
+    "id": 218542,
+    "subject": "Wrong colour delivered",
+    "status": "open",
+    "priority": "high",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3479@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-03T15:31:00Z"
+   },
+   {
+    "id": 218544,
+    "subject": "Return label not received",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer3516@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-04T16:44:00Z"
+   },
+   {
+    "id": 218548,
+    "subject": "Warranty claim, base cracked",
+    "status": "closed",
+    "priority": "urgent",
+    "assignee_id": "agt_5Rk1Ve",
+    "requester_email": "customer3553@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-04T17:57:00Z"
+   },
+   {
+    "id": 218550,
+    "subject": "Missing filter in the box",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3590@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-05T08:10:00Z"
+   },
+   {
+    "id": 218554,
+    "subject": "Where is my order?",
+    "status": "pending",
+    "priority": "low",
+    "assignee_id": "agt_8Mx3Js",
+    "requester_email": "customer3627@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-05T09:23:00Z"
+   },
+   {
+    "id": 218556,
+    "subject": "Invoice for business purchase",
+    "status": "solved",
+    "priority": "high",
+    "assignee_id": "agt_6Lp9Wd",
+    "requester_email": "customer3664@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-06T10:36:00Z"
+   },
+   {
+    "id": 218560,
+    "subject": "Refund for damaged coil toaster",
+    "status": "new",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3701@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-06T11:49:00Z"
+   },
+   {
+    "id": 218562,
+    "subject": "Lid hinge snapped after a week",
+    "status": "open",
+    "priority": "urgent",
+    "assignee_id": "agt_1Dj5Ht",
+    "requester_email": "customer3738@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-07T12:02:00Z"
+   },
+   {
+    "id": 218566,
+    "subject": "Kettle won't switch off after boiling",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_3Fw8Kd",
+    "requester_email": "customer3775@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-07T13:15:00Z"
+   },
+   {
+    "id": 218568,
+    "subject": "Descaling instructions",
+    "status": "solved",
+    "priority": "low",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3812@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-08T14:28:00Z"
+   },
+   {
+    "id": 218572,
+    "subject": "Can I swap to the 1.7 L model?",
+    "status": "closed",
+    "priority": "high",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer3849@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-08T15:41:00Z"
+   },
+   {
+    "id": 218574,
+    "subject": "Discount code not applied",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3886@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-09T16:54:00Z"
+   },
+   {
+    "id": 218578,
+    "subject": "Order arrived twice",
+    "status": "pending",
+    "priority": "urgent",
+    "assignee_id": "agt_2Bn6Yc",
+    "requester_email": "customer3923@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-09T17:07:00Z"
+   },
+   {
+    "id": 218580,
+    "subject": "Change delivery address",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer3960@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-10T08:20:00Z"
+   },
+   {
+    "id": 218584,
+    "subject": "Toaster crumb tray stuck",
+    "status": "new",
+    "priority": "low",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer3997@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-10T09:33:00Z"
+   },
+   {
+    "id": 218586,
+    "subject": "Wrong colour delivered",
+    "status": "open",
+    "priority": "high",
+    "assignee_id": "agt_5Rk1Ve",
+    "requester_email": "customer4034@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-11T10:46:00Z"
+   },
+   {
+    "id": 218590,
+    "subject": "Return label not received",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer4071@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-11T11:59:00Z"
+   },
+   {
+    "id": 218592,
+    "subject": "Warranty claim, base cracked",
+    "status": "solved",
+    "priority": "urgent",
+    "assignee_id": "agt_8Mx3Js",
+    "requester_email": "customer4108@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-12T12:12:00Z"
+   },
+   {
+    "id": 218596,
+    "subject": "Missing filter in the box",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_6Lp9Wd",
+    "requester_email": "customer4145@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-12T13:25:00Z"
+   },
+   {
+    "id": 218598,
+    "subject": "Where is my order?",
+    "status": "closed",
+    "priority": "low",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer4182@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-13T14:38:00Z"
+   },
+   {
+    "id": 218602,
+    "subject": "Invoice for business purchase",
+    "status": "pending",
+    "priority": "high",
+    "assignee_id": "agt_1Dj5Ht",
+    "requester_email": "customer4219@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-13T15:51:00Z"
+   },
+   {
+    "id": 218604,
+    "subject": "Refund for damaged coil toaster",
+    "status": "solved",
+    "priority": "normal",
+    "assignee_id": "agt_3Fw8Kd",
+    "requester_email": "customer4256@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-14T16:04:00Z"
+   },
+   {
+    "id": 218608,
+    "subject": "Lid hinge snapped after a week",
+    "status": "new",
+    "priority": "urgent",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer4293@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-14T17:17:00Z"
+   },
+   {
+    "id": 218610,
+    "subject": "Kettle won't switch off after boiling",
+    "status": "open",
+    "priority": "normal",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer4330@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-15T08:30:00Z"
+   },
+   {
+    "id": 218614,
+    "subject": "Descaling instructions",
+    "status": "open",
+    "priority": "low",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer4367@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-15T09:43:00Z"
+   },
+   {
+    "id": 218616,
+    "subject": "Can I swap to the 1.7 L model?",
+    "status": "solved",
+    "priority": "high",
+    "assignee_id": "agt_2Bn6Yc",
+    "requester_email": "customer4404@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-16T10:56:00Z"
+   },
+   {
+    "id": 218620,
+    "subject": "Discount code not applied",
+    "status": "closed",
+    "priority": "normal",
+    "assignee_id": "agt_7Hq2Lm",
+    "requester_email": "customer4441@mail.example",
+    "channel": "email",
+    "created_at": "2026-11-16T11:09:00Z"
+   },
+   {
+    "id": 218622,
+    "subject": "Order arrived twice",
+    "status": "closed",
+    "priority": "urgent",
+    "assignee_id": "agt_9Tz4Pa",
+    "requester_email": "customer4478@mail.example",
+    "channel": "web",
+    "created_at": "2026-11-17T12:22:00Z"
+   },
+   {
+    "id": 218626,
+    "subject": "Change delivery address",
+    "status": "pending",
+    "priority": "normal",
+    "assignee_id": "agt_5Rk1Ve",
+    "requester_email": "customer4515@mail.example",
+    "channel": "chat",
+    "created_at": "2026-11-17T13:35:00Z"
+   }
+  ],
+  "agents": [
+   {
+    "id": "agt_3Fw8Kd",
+    "legacy_id": 40211,
+    "name": "Marcus Oyelaran",
+    "email": "marcus@kettleandcoil.example",
+    "role": "lead",
+    "active": true
+   },
+   {
+    "id": "agt_7Hq2Lm",
+    "legacy_id": 40317,
+    "name": "Priya Raman",
+    "email": "priya@kettleandcoil.example",
+    "role": "agent",
+    "active": true
+   },
+   {
+    "id": "agt_9Tz4Pa",
+    "legacy_id": 40322,
+    "name": "Priya Ramesh",
+    "email": "priya@kettleandcoil.example",
+    "role": "agent",
+    "active": true
+   },
+   {
+    "id": "agt_2Bn6Yc",
+    "legacy_id": 40340,
+    "name": "Tom\u00e1s Ibarra",
+    "email": "tomas@kettleandcoil.example",
+    "role": "agent",
+    "active": true
+   },
+   {
+    "id": "agt_5Rk1Ve",
+    "legacy_id": 40388,
+    "name": "Hannah Kowalczyk",
+    "email": "hannah@kettleandcoil.example",
+    "role": "agent",
+    "active": true
+   },
+   {
+    "id": "agt_8Mx3Js",
+    "legacy_id": 40402,
+    "name": "Jun Takeda",
+    "email": "jun@kettleandcoil.example",
+    "role": "agent",
+    "active": true
+   },
+   {
+    "id": "agt_4Cv7Qn",
+    "legacy_id": 40415,
+    "name": "Aisha Bello",
+    "email": "aisha@kettleandcoil.example",
+    "role": "admin",
+    "active": true
+   },
+   {
+    "id": "agt_6Lp9Wd",
+    "legacy_id": 40431,
+    "name": "Gareth Lloyd",
+    "email": "gareth@kettleandcoil.example",
+    "role": "agent",
+    "active": true
+   },
+   {
+    "id": "agt_1Dj5Ht",
+    "legacy_id": 40466,
+    "name": "Sofia Lindqvist",
+    "email": "sofia@kettleandcoil.example",
+    "role": "agent",
+    "active": true
+   },
+   {
+    "id": "agt_0Xa2Gu",
+    "legacy_id": 40490,
+    "name": "Noah Brennan",
+    "email": "noah@kettleandcoil.example",
+    "role": "light_agent",
+    "active": true
+   }
+  ],
+  "groups": [
+   {
+    "id": 3101,
+    "name": "Orders and delivery"
+   },
+   {
+    "id": 3102,
+    "name": "Warranty and returns"
+   },
+   {
+    "id": 3103,
+    "name": "Business accounts"
+   }
+  ]
+ }
+}
