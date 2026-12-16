@@ -1,0 +1,7 @@
+{
+  "prompt": "Coinbase question on the attached YC list. Which companies overlap with Coinbase on industry and also carry the Banking and Exchange tag? I need the full overlap for each one.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "companies.csv": "use-cases/files/009/companies.csv"
+  }
+}

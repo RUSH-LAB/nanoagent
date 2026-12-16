@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's my reminder to feed the seedlings. Which days does it go off in April 2027?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "seedlings.ics": "use-cases/files/008/seedlings.ics"
+  }
+}

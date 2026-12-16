@@ -1,0 +1,7 @@
+{
+  "prompt": "Going back through our 2017 pipeline for the annual review, and Algolia came in that year. Based on the YC directory export attached, who did it compete with, and what risk score and recommendation did our rubric give it as of 2017?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

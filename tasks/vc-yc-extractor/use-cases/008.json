@@ -1,0 +1,7 @@
+{
+  "prompt": "Looking at the attached YC directory snapshot, which B2B companies came out of the winter batches in 2012 or 2013?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}

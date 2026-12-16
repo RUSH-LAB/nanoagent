@@ -1,0 +1,4 @@
+{
+  "prompt": "I'm entering our department's textbooks into the new library system and it wants ISBN-13s. For the algorithms textbook I only have 0-262-03384-4 off the back of an old copy. Does that pass as an ISBN-13?",
+  "verifier": "verifiers/verifier_008.py"
+}

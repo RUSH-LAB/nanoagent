@@ -1,0 +1,4 @@
+{
+  "prompt": "Forwarded from Hannah:\n\nHi, these five came in through the scout program this month. Can you add them to the tracker?\nAldermoor Capital Tools, 1.2亿 RMB Series B, Winter 2016\nBrisa Mobility, €0.65 million, s17\nCormorant Space, $1,500,000 Series D, W14\nDrumlin Agritech, not disclosed Series C, X25\nElmwood Clinics, £19.5m Series B, SUMMER '20\n\nThanks!\n\nCould you do the usual normalization on these, with the total and undisclosed count?",
+  "verifier": "verifiers/verifier_010.py"
+}

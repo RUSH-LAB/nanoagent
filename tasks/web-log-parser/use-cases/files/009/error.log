@@ -1,0 +1,12 @@
+2026/06/07 14:02:11 [notice] 940#940: signal 1 (SIGHUP) received from 21877, reconfiguring
+2026/06/07 14:02:11 [notice] 940#940: reconfiguring
+2026/06/07 14:02:11 [notice] 940#940: using the "epoll" event method
+2026/06/07 14:02:11 [notice] 940#940: start worker processes
+2026/06/07 14:09:38 [info] 21880#21880: *4021 SSL_do_handshake() failed (SSL: error:0A00006C:SSL routines::bad key share) while SSL handshaking, client: 45.148.10.92, server: 0.0.0.0:443
+2026/06/07 14:15:20 [warn] 21880#21880: *4130 limiting requests, excess: 10.520 by zone "login", client: 91.92.251.103, server: portal.mapleridgeclinic.ca, request: "POST /login HTTP/1.1", host: "portal.mapleridgeclinic.ca"
+2026/06/07 14:15:21 [error] 21880#21880: *4131 limiting requests, excess: 10.840 by zone "login", client: 91.92.251.103, server: portal.mapleridgeclinic.ca, request: "POST /login HTTP/1.1", host: "portal.mapleridgeclinic.ca"
+2026/06/07 14:22:47 [error] 21880#21880: *4310 upstream sent too big header while reading response header from upstream, client: 142.112.60.7, server: portal.mapleridgeclinic.ca, request: "GET /appointments/calendar?week=23 HTTP/2.0", upstream: "http://127.0.0.1:8000/appointments/calendar?week=23", host: "portal.mapleridgeclinic.ca"
+2026/06/07 14:31:02 [info] 21880#21880: *4402 client 142.112.60.7 closed keepalive connection
+2026/06/07 14:36:55 [crit] 21880#21880: *4471 open() "/var/lib/nginx/body/0000000032" failed (13: Permission denied), client: 142.112.88.51, server: portal.mapleridgeclinic.ca, request: "POST /documents/upload HTTP/2.0", host: "portal.mapleridgeclinic.ca"
+2026/06/07 14:40:18 [warn] 21880#21880: *4502 upstream server temporarily disabled while reading response header from upstream, client: 142.112.60.7, server: portal.mapleridgeclinic.ca, request: "GET /messages HTTP/2.0", upstream: "http://127.0.0.1:8000/messages", host: "portal.mapleridgeclinic.ca"
+2026/06/07 14:52:09 [info] 21880#21880: *4588 client timed out (110: Connection timed out) while waiting for request, client: 70.27.141.9, server: 0.0.0.0:443

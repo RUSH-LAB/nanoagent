@@ -1,0 +1,11 @@
+_ > make_numbers.ReportConfig:
+
+# Our tasks: as620's five, then yh207's five (Step 3 of the announcement), as named in tasks/.
+tasks: [vc-data-normalizer, vc-yc-extractor, vc-graph-builder, vc-query-evaluator, vc-report-generator, web-log-parser, identifier-validator, rrule-expander, sqlite-query-writer, contact-deduplicator]
+# The models of our runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017]
+# The reference harnesses for Task 0, then our two variants of pi.
+harnesses: [claude, codex, hermes, pi, dsh, pi-sketch, pi-sketch-v2]
+# Baseline and variant pairs compared case by case, and the bootstrap resamples of each comparison.
+comparisons: [[pi, pi-sketch], [pi, pi-sketch-v2]]
+bootstrap: 5000

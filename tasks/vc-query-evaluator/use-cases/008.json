@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm mapping dev tools comps for Algolia. From the attached YC companies, which ones share an industry with Algolia and are tagged Engineering, Product and Design? Note what each one has in common with Algolia.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "companies.csv": "use-cases/files/008/companies.csv"
+  }
+}

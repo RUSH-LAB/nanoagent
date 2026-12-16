@@ -1,0 +1,7 @@
+{
+  "prompt": "Two partners sent me fintech names for the graph and they overlap. Priya's list is Brex, Coinbase and Truebill. Marco's is Coinbase, Groww and Sendwave. Can you merge them, Priya's first, and give me the edges from the YC export I attached?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}

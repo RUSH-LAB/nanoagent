@@ -1,0 +1,11 @@
+# pi with one more tool: profile_files, a bounded summary of every attached file made with reservoir sampling, KMV
+# distinct-count estimates and a Count-Min sketch (sketch_server.py), offered so the agent looks at its files in one
+# call instead of listing and printing them one by one.
+base: pi
+system_prompt: >-
+  Before you look at any file in the working directory, call the profile_files tool once: it summarizes every file
+  there (types, sizes, rows or lines, columns, sample rows and frequent values). Use that summary instead of listing
+  or printing the files, then write code that reads the files in full to compute the answer. Its counts are
+  estimates, never the answer.
+mcp_servers:
+  sketch: {command: python3, args: [./sketch_server.py]}

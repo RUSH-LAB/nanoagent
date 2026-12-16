@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is the sheet from our spring portfolio review. The partners each typed rounds and batches their own way, and there are a couple of currencies in there. Please normalize every company and give me the total disclosed and the number that didn't disclose.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "spring_review.csv": "use-cases/files/009/spring_review.csv"
+  }
+}

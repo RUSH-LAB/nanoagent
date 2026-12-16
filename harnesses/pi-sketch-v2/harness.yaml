@@ -1,0 +1,10 @@
+# Version 2 of pi-sketch (harnesses/pi-sketch): the same profile_files tool with its summary cut to 1,500 characters
+# and no sketch of long non-tabular files (sketch_server.py), and a prompt that keeps the skill first.
+base: pi
+system_prompt: >-
+  Read the task's skill first, as usual, and follow its output format. Then, before you look at any file in the
+  working directory, call the profile_files tool once: it summarizes every file there. Use that summary instead of
+  listing or printing the files, then write code that reads the files in full to compute the answer. Its counts are
+  estimates, never the answer.
+mcp_servers:
+  sketch: {command: python3, args: [./sketch_server.py]}

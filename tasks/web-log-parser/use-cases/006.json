@@ -1,0 +1,7 @@
+{
+  "prompt": "I upgraded PHP on our little pottery shop's server early this morning and half the pages started failing. Here's nginx's error log. What kinds of errors are in there, and how many of each?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "error.log": "use-cases/files/006/error.log"
+  }
+}

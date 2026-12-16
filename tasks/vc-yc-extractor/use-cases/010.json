@@ -1,0 +1,7 @@
+{
+  "prompt": "For our health fund's LP letter I need the healthcare startups that went through a YC summer batch sometime from 2017 to 2020, both years counted. The saved directory page is attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "yc_directory.html": "use-cases/files/001/yc_directory.html"
+  }
+}

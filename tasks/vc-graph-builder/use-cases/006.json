@@ -1,0 +1,7 @@
+{
+  "prompt": "Media and storage corner of the graph. In this order: The Athletic, Twitch, Dropbox. What are the edges, going by the attached YC export?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "companies.csv": "use-cases/files/001/companies.csv"
+  }
+}
