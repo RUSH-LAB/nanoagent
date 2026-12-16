@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #98 (raghavbollam, rrb6): Raghav Reddy Bollam (rrb6) - task submissions
+- Merged: no: the task was dropped (unreasonable/) and its folder deleted by staff in bccb901fe after the PR's base; the PR adds cases 006-010 to it without addressing the drop reason, so merging them would recreate a folder with no skill, env or 001-005 (./run.sh check task=dns-zone-resolution-simulator: "problem: skill/ must hold exactly one <name>/SKILL.md, not 0"). These files were left out and the deletion kept; the rest of PR #98 is merged
+- What changed: use-cases/006-010.json with files/ (playhouse.zone, freight.zone, radio.zone, festival.zone, tiles.zone) and verifiers/verifier_006-010.py: A/AAAA lookups through CNAME chains on BIND zone files; 008 mixed-case names (Feed.Radio.Example), 009 a captioner added to a live pool
+- Review points it touches: Decision: unchanged, the task stays dropped and deleted; nothing in the PR addresses its reason (a technical job only for IT admins; DNS tools already answer these lookups)
+- Your update:
