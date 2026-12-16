@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: yes (caption-writer's files left out; on the merged branch the 10-case check passes for all nine tasks)
+- What changed: cases 006-010 added: 006 win at once rather than block, 007 only the centre holds the draw, 008 a fork for X on 4 by 4, 009 O loses whatever it plays and the best move loses latest, 010 a fork for O on 4 by 4. Skill and solver (ttt.py) unchanged.
+- Review points it touches: Decision: the drop (textbook minimax any model writes; no one asks an AI for their move in a game played for fun) is not addressed: the new cases are more positions.
+- Your update:

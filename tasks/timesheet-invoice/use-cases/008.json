@@ -1,0 +1,7 @@
+{
+  "prompt": "July invoices from my Toggl export please. Vega Pharma is $80 an hour, Sunfield Schools $55 and Kaya Imports $50.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "Toggl_time_entries_2025-07-01_to_2025-07-31.csv": "use-cases/files/008/Toggl_time_entries_2025-07-01_to_2025-07-31.csv"
+  }
+}

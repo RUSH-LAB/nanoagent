@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #63 (aidenvierra, ahv5): av- tasks: add use cases 006 to 010 to each of the five tasks
+- Merged: yes
+- What changed: cases 006-010 added, each a screenshot.png and a verifier holding the givens read from it as facts and solving with the shared solver (grid.py): 006 the player's entries in blue, one wrong; 007 givens with no solution though no row, column or box repeats (checked: the givens in verifier_007.py match the screenshot); 008 an expert puzzle with the player's pencil notes in many cells; 009 a nearly finished puzzle, most cells the player's; 010 a dark mode screenshot, givens in white and entries in teal. SKILL.md, env/, cases 001-005 and the solver unchanged.
+- Review points it touches: Task prompt: five more prompts. Difficulty: the review's reason (keep only the printed givens, ignore the player's entries and notes; some puzzles have no solution) is now exercised by entries (006, 009), notes (008), dark mode (010) and an unsolvable puzzle (007). Decision: the task stays in visual-game/; the PR does not bear on that decision.
+- Your update:

@@ -1,0 +1,11 @@
+{
+  "prompt": "We need the field support queue at sequence 14788 for the audit. This bundle is all we have from cold storage. Can you check whether it can restore the queue and leave the manifest?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/008/backup_catalog.csv",
+    "snapshots/field-14786.csv": "use-cases/files/008/snapshots/field-14786.csv",
+    "snapshots/field-14789.csv": "use-cases/files/008/snapshots/field-14789.csv",
+    "journal/field-14787.jsonl": "use-cases/files/008/journal/field-14787.jsonl",
+    "journal/field-14788-14789.jsonl": "use-cases/files/008/journal/field-14788-14789.jsonl"
+  }
+}

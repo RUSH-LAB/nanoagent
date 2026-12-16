@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #63 (aidenvierra, ahv5): av- tasks: add use cases 006 to 010 to each of the five tasks
+- Merged: yes
+- What changed: cases 006-010 added, each computing EXPECTED with the shared solver (linear.py): 006 four cafe item prices from an attached CSV of Monday orders and card charges (team_coffee_orders_nov.csv); 007 fruit prices where the third total is the sum of the first two (many solutions); 008 ticket prices from three nights' takings that contradict each other (no solution); 009 a homework system whose exact answer has fractions; 010 three kitchen roles' hourly rates from an attached CSV of hours and wage bills (wages_summary_Q3.csv). SKILL.md, env/, cases 001-005 and the solver unchanged.
+- Review points it touches: Task prompt: five more prompts, two with the facts in an attached spreadsheet rather than the message. Difficulty: the review's reason (repeated facts leave many answers, contradicting facts none) is now exercised by 007 and 008 too.
+- Your update:

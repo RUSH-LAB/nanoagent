@@ -1,0 +1,3 @@
+po_id,po_line,supplier_id,ordered_qty,unit_price_cents
+PO-58565,10,GULF-PAPER,70,2080
+PO-58565,20,GULF-PAPER,15,3499

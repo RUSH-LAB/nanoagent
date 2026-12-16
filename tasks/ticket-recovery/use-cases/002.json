@@ -1,0 +1,11 @@
+{
+  "prompt": "Could you rebuild the billing queue through sequence 2203 from this recovery bundle? The backup job flagged the newest export, so please give me the manifest along with any restored rows.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/002/backup_catalog.csv",
+    "snapshots/billing-2199.csv": "use-cases/files/002/snapshots/billing-2199.csv",
+    "snapshots/billing-2201.csv": "use-cases/files/002/snapshots/billing-2201.csv",
+    "journal/billing-2200-2201.jsonl": "use-cases/files/002/journal/billing-2200-2201.jsonl",
+    "journal/billing-2202-2203.jsonl": "use-cases/files/002/journal/billing-2202-2203.jsonl"
+  }
+}

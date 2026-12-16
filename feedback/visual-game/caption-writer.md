@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: no for this task: the rest of the PR is merged, but this task's files are left out, since the staff dropped caption-writer and deleted it from tasks/ after the PR's base (c6c2e1943, submissions/invalid.json); the manager's rule is to keep such a deletion
+- What changed: cases 006-010 added (006-010.json, verifier_006-010.py, a pair of PNG pictures per case: a good and a wormy apple, a die showing five and four, a plain frog and a frog prince, a fish facing left and right, a tree with and without a star), each a clue true of one picture and false of the other. The task's folder is no longer in tasks/ on this branch, so these would be the only files of it.
+- Review points it touches: Decision: the drop (the hint pattern is invented for one game; a general hint could not be checked by code) is not addressed: the skill is unchanged and the new cases use the same hint pattern.
+- Your update:

@@ -1,0 +1,7 @@
+{
+  "prompt": "There's an alternate reality game running on a forum I'm on and this post appeared overnight from an account nobody recognises. I copied the text exactly into the attached file. People are saying it's a simple substitution but nobody has cracked it. Any luck?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "forum_post.txt": "use-cases/files/008/forum_post.txt"
+  }
+}

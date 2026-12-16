@@ -1,0 +1,15 @@
+{
+  "prompt": "Can you restore the integration tests in warehouse export CI? The check was narrowed during the database rollout, and the contribution guide now lists both suites again.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/005/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/005/CONTRIBUTING.md",
+    "ci-failure.log": "use-cases/files/005/ci-failure.log",
+    "exporter/README.md": "use-cases/files/005/exporter/README.md",
+    "exporter/pyproject.toml": "use-cases/files/005/exporter/pyproject.toml",
+    "exporter/src/warehouse_export/__init__.py": "use-cases/files/005/exporter/src/warehouse_export/__init__.py",
+    "exporter/tests/integration/test_export_roundtrip.py": "use-cases/files/005/exporter/tests/integration/test_export_roundtrip.py",
+    "exporter/tests/unit/test_export.py": "use-cases/files/005/exporter/tests/unit/test_export.py",
+    "exporter/uv.lock": "use-cases/files/005/exporter/uv.lock"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "We've been playing four in a row on a 4 by 4 board at the cafe and I'm X, my move. Top row is O, O, empty, X. The second row is completely empty. Third row: empty, X, X, empty. Bottom row: O, empty, O, X. What's my best move?",
+  "verifier": "verifiers/verifier_008.py"
+}

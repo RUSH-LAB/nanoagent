@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you convert the order database from our East Bay warehouse pilot for the new importer? I need the file for tomorrow's handoff.",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/001/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_001.py"
+}

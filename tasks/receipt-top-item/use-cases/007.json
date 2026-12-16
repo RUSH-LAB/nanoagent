@@ -1,0 +1,7 @@
+{
+  "prompt": "My husband swears the bath towels were the most expensive thing on this receipt and I'm pretty sure he's wrong. Settle it for us: which item actually cost the most, and how much?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "receipt.jpg": "use-cases/files/007/receipt.jpg"
+  }
+}

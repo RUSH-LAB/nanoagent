@@ -1,0 +1,11 @@
+{
+  "prompt": "Meetings for the coming week, please. Calendars for Rania, Tomas, Beatriz, Chen and Dana are attached, and we can book Room 314 (3 seats) and the Reading Room (5). Group meeting is all five of us. Then Paper sync (Rania and Tomas), Microscope training (Dana and Beatriz, 2 hours), Grant planning (Chen, Rania and Beatriz, 2 hours), Code review (Tomas and Dana), Thesis check-in (Chen and Beatriz), Safety walk-through (Chen, Dana and Tomas) and Reading list (Beatriz and Rania). Anything without a length is an hour, and each meeting needs one seat per person in it. Put whatever fits into schedule.csv.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "beatriz.ics": "use-cases/files/009/beatriz.ics",
+    "chen.ics": "use-cases/files/009/chen.ics",
+    "dana.ics": "use-cases/files/009/dana.ics",
+    "rania.ics": "use-cases/files/009/rania.ics",
+    "tomas.ics": "use-cases/files/009/tomas.ics"
+  }
+}

@@ -1,0 +1,3 @@
+Prepare all required actions
+Getting action download info
+Error: The actions actions/checkout@v4 and astral-sh/setup-uv@main are not allowed because this organization requires actions to be pinned to a full-length commit SHA.

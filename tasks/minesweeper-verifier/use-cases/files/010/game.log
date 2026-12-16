@@ -1,0 +1,29 @@
+[21:14:07.512] INFO  Game: scene loaded, difficulty Custom
+[21:14:07.519] INFO  MineField: new 5x5 field, 4 mines
+[21:14:07.520] DEBUG MineField: mine placed at x=1 y=2
+[21:14:07.520] DEBUG MineField: mine placed at x=1 y=4
+[21:14:07.520] DEBUG MineField: mine placed at x=2 y=2
+[21:14:07.520] DEBUG MineField: mine placed at x=4 y=0
+[21:14:09.004] INFO  Input: opening click at x=2 y=0
+[21:14:09.006] INFO  MineField: opened 8 cells
+[21:14:09.231] INFO  AutoPlayer: queued 17 clicks
+[21:14:09.232] DEBUG AutoPlayer: queue[0] x=4 y=1
+[21:14:09.232] DEBUG AutoPlayer: queue[1] x=3 y=4
+[21:14:09.232] DEBUG AutoPlayer: queue[2] x=2 y=3
+[21:14:09.232] DEBUG AutoPlayer: queue[3] x=4 y=4
+[21:14:09.232] DEBUG AutoPlayer: queue[4] x=0 y=2
+[21:14:09.232] DEBUG AutoPlayer: queue[5] x=0 y=4
+[21:14:09.232] DEBUG AutoPlayer: queue[6] x=0 y=3
+[21:14:09.232] DEBUG AutoPlayer: queue[7] x=4 y=3
+[21:14:09.232] DEBUG AutoPlayer: queue[8] x=2 y=4
+[21:14:09.232] DEBUG AutoPlayer: queue[9] x=1 y=3
+[21:14:09.232] DEBUG AutoPlayer: queue[10] x=1 y=2
+[21:14:09.232] DEBUG AutoPlayer: queue[11] x=2 y=2
+[21:14:09.232] DEBUG AutoPlayer: queue[12] x=4 y=0
+[21:14:09.232] DEBUG AutoPlayer: queue[13] x=4 y=2
+[21:14:09.232] DEBUG AutoPlayer: queue[14] x=3 y=3
+[21:14:09.232] DEBUG AutoPlayer: queue[15] x=3 y=2
+[21:14:09.232] DEBUG AutoPlayer: queue[16] x=1 y=4
+[21:14:09.240] INFO  AutoPlayer: starting playback
+[21:14:09.241] WARN  Renderer: frame took 2304 ms
+[21:14:11.545] WARN  Renderer: frame took 5011 ms

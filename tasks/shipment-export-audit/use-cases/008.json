@@ -1,0 +1,9 @@
+{
+  "prompt": "The carrier says the overflow batch had no handoffs. A customer still saw parcels from it. Would you pull the follow-up IDs from the attached exports?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/008/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/008/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/008/adapter_events.jsonl"
+  }
+}

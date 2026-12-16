@@ -1,0 +1,7 @@
+{
+  "prompt": "Finance bounced my expenses because the coffee orders I put on my card don't have item prices, the cafe only prints the total. I've attached the spreadsheet of what we ordered each Monday in November and what got charged. Can you work out what a flat white, a muffin, a toastie and a smoothie each cost so I can itemise it?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "team_coffee_orders_nov.csv": "use-cases/files/006/team_coffee_orders_nov.csv"
+  }
+}

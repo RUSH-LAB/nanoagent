@@ -1,0 +1,21 @@
+From: Stock Plan Services <stockplans@halcyonrobotics.example>
+Subject: Restricted Stock Unit Award Notification
+
+Dear Mei,
+
+You have been granted the restricted stock unit award below under the Halcyon Robotics, Inc. Equity Incentive Plan.
+Your award agreement is available in your stock plan account.
+
+NOTICE OF RESTRICTED STOCK UNIT AWARD
+
+  Participant: Mei Tanaka
+  Award Number: RS-58763
+  Grant Date: {{-3m+18d|%B %-d, %Y}}
+  Vesting Commencement Date: {{-3m|%B %-d, %Y}}
+  Number of Restricted Stock Units: 1,000
+  Vesting Schedule: 4 years, monthly
+
+Units vest only while you remain in service. Unvested units are forfeited when your service ends.
+
+Stock Plan Services
+Halcyon Robotics, Inc.

@@ -46,3 +46,17 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #68 (TheMissingPower, ll151): Add ca-overtime-payroll and whs-handicap-index
+- Merged: no: its checks fail on the merged result. On a merge into this branch, complementary-or-contrastive cases 006-010 cannot compute EXPECTED (verifier_006.py: phonology.solve(*WORDS, "k", "q") raises "ValueError: too many values to unpack (expected 2)", the same in 007-010): they are written against the solver the staff rebuilt after the PR's base (47d2a858e, 7cf3bca14), and use the made-up-language word sets the staff Revise decision replaces. The PR is one commit and is not merged in part; on the same trial merge the 10-case check passes for ca-overtime-payroll, whs-handicap-index, shortest-path-grid and word-ladder. The same commit is also in #71.
+- What changed: verifiers/words.py (a pasted copy of the dictionary) removed; ladder.py reads the skill's dictionary.json; SKILL.md adds "If either of the person's two words is not in the dictionary, no ladder exists"; prompts of 001, 003 and 005 no longer restate the rules; cases 006-010 added: 006 a start word not in the dictionary (blog to post), 007 the person's ladder goes through a non-word (solo to yolk), 008 a nine-word ladder through obscure words (lamb to snow), 009 zoom to text, 010 fast to slow for a running club's newsletter.
+- Review points it touches: Decision (Drop: a word puzzle played for fun and the textbook BFS exercise; what counts as a word depends on the word list): not addressed. Verifier: EXPECTED would now come from the skill's dictionary.json, not a pasted copy. Skills: one rule added.
+- Your update:
+
+### PR #71 (chengostalgic, jc270; with TheMissingPower, ll151): Complete ten team tasks with deterministic verifiers and ten cases each
+- Merged: no: merging it into this branch conflicts in content in tasks/complementary-or-contrastive/verifiers/phonology.py, verifier_002.py, verifier_003.py and verifier_005.py, the staff rebuild on real languages (47d2a858e, 7cf3bca14) against the student's revision of the old made-up-language version; resolving would mean choosing between staff and student content, so the merge was aborted. (Its modify/delete conflict on tasks/deadlock-doctor/verifiers/snapshot.py, a task the staff deleted, would have kept the deletion.) The PR also contains #68's commit, whose complementary-or-contrastive cases 006-010 fail on this branch. Checked on the PR branch itself, the 10-case check passes for database-crash-recovery, trace-router-packet and file-permission-check; chess-forced-mate's new cases 006-010, put on this branch next to the staff's Stockfish solver, pass the 10-case check with all ten cases.
+- What changed: everything #68 changed (dictionary from the skill's dictionary.json, the not-in-dictionary rule, prompts, cases 006-010), plus answer() no longer takes a hand-picked everyday-word ladder checked against the search (verifier_002 and 003 now give only the two words), and answer lines have runs of whitespace collapsed.
+- Review points it touches: Decision (Drop: a word puzzle played for fun and the textbook BFS exercise): not addressed. Verifier: EXPECTED would be the search's own ladder, with no hand-picked ladder in a verifier.
+- Your update:

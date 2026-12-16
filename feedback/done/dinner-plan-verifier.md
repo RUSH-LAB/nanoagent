@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #73 (hosung-k1m, hk63): hk63 - add rsu-next-vest and cases 006-010 for dinner-plan-verifier, minesweeper-verifier, pogo-calculate-verifier, tetris-verifier
+- Merged: yes (on the merged branch the 10-case check passes for all ten cases)
+- What changed: cases 006-010 added (prompt-only, verifier_006-010.py with the shared solver): 006 sleepover pizzas, two on one baking stone in one oven; 007 chili and bread with rising time, start any time after noon; 008 baked mac and cheese, home at 4:15; 009 Sunday roast potatoes and cod with a hold of up to half an hour (no plan fits: Start: not possible); 010 date night with panna cotta that needs 4 hours in the fridge. Skill, env and cases 001-005 unchanged.
+- Review points it touches: Task prompt: five more prompts. Difficulty: the new cases add one oven slot shared by two dishes (006), long passive steps (007, 010) and an impossible plan (009).
+- Your update:

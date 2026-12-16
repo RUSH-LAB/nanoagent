@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: yes (caption-writer's files left out; on the merged branch the 10-case check passes for all nine tasks)
+- What changed: cases 006-010 added, each a level file (level_36, 42, 09, 47, 53 .txt) and a verifier. Skill and solver unchanged.
+- Review points it touches: Decision: the drop (a made-up block-puzzle game, a few lines of code the skill spells out, game-developer work) is not addressed: the new cases are more levels of the same game.
+- Your update:

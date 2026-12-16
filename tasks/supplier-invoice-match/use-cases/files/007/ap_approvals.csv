@@ -1,0 +1,2 @@
+invoice_id,po_id,po_line,quantity,status
+PS-6857,PO-59035,10,10,approved

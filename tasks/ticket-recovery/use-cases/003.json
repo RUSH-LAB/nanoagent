@@ -1,0 +1,11 @@
+{
+  "prompt": "I gave the incident lead a restore point of commit 553 for the dispatch queue. See whether the archive can get us there and leave the manifest either way.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/003/backup_catalog.csv",
+    "snapshots/dispatch-550.csv": "use-cases/files/003/snapshots/dispatch-550.csv",
+    "snapshots/dispatch-554.csv": "use-cases/files/003/snapshots/dispatch-554.csv",
+    "journal/dispatch-551.jsonl": "use-cases/files/003/journal/dispatch-551.jsonl",
+    "journal/dispatch-553-554.jsonl": "use-cases/files/003/journal/dispatch-553-554.jsonl"
+  }
+}

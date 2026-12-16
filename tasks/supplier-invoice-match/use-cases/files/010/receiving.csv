@@ -1,0 +1,3 @@
+movement_id,po_id,po_line,movement,quantity,status
+GR-91904,PO-59602,10,receipt,50,posted
+GR-91907,PO-59644,10,receipt,12,posted

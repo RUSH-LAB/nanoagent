@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, I manage a small gym in Valencia and we're switching to a new membership app that uses a standard customer record. Attached is our member list from the old software. Could you go through it column by column and tell me where each one goes? A few of them I'm honestly not sure about.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "socios.csv": "use-cases/files/009/socios.csv"
+  }
+}

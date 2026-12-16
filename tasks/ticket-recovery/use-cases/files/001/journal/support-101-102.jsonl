@@ -1,0 +1,2 @@
+{"sequence":101,"state":"committed","changes":[{"op":"upsert","ticket_id":"INC-48211","subject":"VPN reconnect loop","status":"closed","assignee":"Mina Cho"}]}
+{"sequence":102,"state":"committed","changes":[{"op":"upsert","ticket_id":"INC-48217","subject":"Mailbox handoff request","status":"open","assignee":""}]}

@@ -1,0 +1,9 @@
+{
+  "prompt": "Can you check the Denver export before Support opens tickets? Engineering mentioned a retry on an empty page, and I only need shipments that actually look wrong.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/010/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/010/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/010/adapter_events.jsonl"
+  }
+}

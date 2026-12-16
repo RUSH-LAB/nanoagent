@@ -1,0 +1,2 @@
+{"event_id":"ev-b23a","timestamp_utc":"2026-07-23T14:05:44Z","batch_id":"BAY-0723","event":"request_failed","reason_code":"repeated_cursor"}
+{"event_id":"ev-b23b","timestamp_utc":"2026-07-23T14:05:45Z","batch_id":"BAY-0723","shipment_id":"PCL-314017","event":"record_dropped","reason_code":"cursor_loop_rollback"}

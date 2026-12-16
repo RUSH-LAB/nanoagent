@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #60 (XcutingUnicorn235, rl218): rl218 tasks: fix schema-mapper and meeting-scheduler, add listening-recap, timesheet-invoice, run-splits
+- Merged: yes
+- What changed: verifiers/schedule.py read_busy: an event now blocks every whole hour it touches (an event ending at 12:30 blocks 12:00-13:00); before, an event ending at half past freed that hour. rules.py, schedule.py and verifier_001-005 otherwise only reformatted (long lines joined). Cases 006-010 added (a design studio, a food bank whose Town hall needs 14 seats though the largest room holds 10, a dental practice, a lab with lengths left to the default hour and one seat per person, a team whose new member has an empty calendar and a three-hour workshop). SKILL.md, env/ and cases 001-005's prompts and files unchanged; EXPECTED of 001-005 is the same as before the PR.
+- Review points it touches: Verifier, Corner cases: the review notes events are read only with whole-hour DTEND (schedule.py:30) and an event with minutes would be misread; an end with minutes now blocks the hour it ends in (an event that starts with minutes or crosses midnight is still read by its start hour and day). Verifier, Corner cases: the review's "in every case the most that fit is one fewer than asked" no longer holds for every case: in 006 (6 of 6) and 010 (7 of 7) every meeting fits; in 007 (5 of 6, its Town hall needs 14 seats and the largest room holds 10), 008 (5 of 6) and 009 (7 of 8) one does not. Task prompt: five more prompts (006-010).
+- Your update:

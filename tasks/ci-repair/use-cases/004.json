@@ -1,0 +1,14 @@
+{
+  "prompt": "I fixed the indexer code, but its last run went green despite a lint error and a skipped build. Can you make both checks block a merge? The old run log is attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/004/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/004/CONTRIBUTING.md",
+    "ci-failure.log": "use-cases/files/004/ci-failure.log",
+    "indexer/README.md": "use-cases/files/004/indexer/README.md",
+    "indexer/pyproject.toml": "use-cases/files/004/indexer/pyproject.toml",
+    "indexer/src/document_indexer/__init__.py": "use-cases/files/004/indexer/src/document_indexer/__init__.py",
+    "indexer/tests/test_document_indexer.py": "use-cases/files/004/indexer/tests/test_document_indexer.py",
+    "indexer/uv.lock": "use-cases/files/004/indexer/uv.lock"
+  }
+}

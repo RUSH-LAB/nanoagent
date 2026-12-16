@@ -1,0 +1,4 @@
+movement_id,po_id,po_line,movement,quantity,status
+GR-88744,PO-58210,10,receipt,70,posted
+GR-88745,PO-58210,10,receipt,30,pending
+GR-88744,PO-58210,20,receipt,40,posted

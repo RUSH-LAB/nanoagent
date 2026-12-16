@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: yes (caption-writer's files left out; on the merged branch the 10-case check passes for all nine tasks)
+- What changed: cases 006-010 added, each a chart.svg and a verifier: 006 Toronto's value, 007 Celtics minus Lakers titles, 008 how many bars are above 5 (two sit exactly on 5, per the PR), 009 the smallest category, 010 the largest value.
+- Review points it touches: Decision: the drop (well-known public data anyone looks up, measuring bars is a coding exercise, tests chart reading not a skill) is not addressed: 007 is again public data (NBA titles) and the skill is unchanged.
+- Your update:

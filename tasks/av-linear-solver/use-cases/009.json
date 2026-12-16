@@ -1,0 +1,4 @@
+{
+  "prompt": "Can you check my daughter's homework? Question 4 is to solve 4x plus y minus 3z equals 2, 2x minus 3y plus z equals 7, and x plus 2y plus 2z equals minus 1. She got x is about 1.14 and y is about minus 1.45 but her teacher always wants exact answers, so what should x, y and z be?",
+  "verifier": "verifiers/verifier_009.py"
+}

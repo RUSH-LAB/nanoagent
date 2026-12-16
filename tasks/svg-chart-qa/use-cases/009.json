@@ -1,0 +1,7 @@
+{
+  "prompt": "A friend made me this chart of the 8000 metre peaks for a talk I'm giving at our hiking club, and at the low end the bars all look the same height to me. Which of them is actually the lowest?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "chart.svg": "use-cases/files/009/chart.svg"
+  }
+}

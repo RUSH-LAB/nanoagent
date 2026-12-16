@@ -1,0 +1,3 @@
+{"event_id":"ev-d25a","timestamp_utc":"2026-11-25T07:08:14Z","batch_id":"DEN-1125","event":"request_failed","reason_code":"http_503"}
+{"event_id":"ev-d25b","timestamp_utc":"2026-11-25T07:08:18Z","batch_id":"DEN-1125","event":"request_recovered","reason_code":"http_200"}
+{"event_id":"ev-d25c","timestamp_utc":"2026-11-25T07:08:19Z","batch_id":"DEN-1125","shipment_id":"PCL-917108","event":"record_dropped","reason_code":"earlier_page_rollback"}

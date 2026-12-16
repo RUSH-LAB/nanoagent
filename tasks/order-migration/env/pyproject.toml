@@ -1,0 +1,6 @@
+[project]
+name = "order-migration"
+version = "0.1.0"
+description = "The Python environment for the order migration task."
+requires-python = ">=3.13"
+dependencies = []

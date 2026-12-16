@@ -1,0 +1,6 @@
+Permissions
+Contents: write
+Run uv run --frozen ruff check jobs || true
+F821 Undefined name `ticket_count`
+Found 1 error.
+Step completed successfully.

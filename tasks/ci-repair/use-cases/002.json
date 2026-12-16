@@ -1,0 +1,14 @@
+{
+  "prompt": "Could you restore the CI checks on pull requests? We noticed the CSV mailer went through review without a check. Keep the push checks we use for branch builds too.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/002/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/002/CONTRIBUTING.md",
+    "README.md": "use-cases/files/002/README.md",
+    "ci-failure.log": "use-cases/files/002/ci-failure.log",
+    "pyproject.toml": "use-cases/files/002/pyproject.toml",
+    "src/csv_mailer/__init__.py": "use-cases/files/002/src/csv_mailer/__init__.py",
+    "tests/test_csv_mailer.py": "use-cases/files/002/tests/test_csv_mailer.py",
+    "uv.lock": "use-cases/files/002/uv.lock"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Please work out what I should invoice for November. Brightwater Clinic is normally $150 an hour, but we agreed $95 for the Staff training project. Kestrel Foods is $135. Toggl export is attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Toggl_time_entries_2025-11-01_to_2025-11-30.csv": "use-cases/files/004/Toggl_time_entries_2025-11-01_to_2025-11-30.csv"
+  }
+}

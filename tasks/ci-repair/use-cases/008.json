@@ -1,0 +1,14 @@
+{
+  "prompt": "From release engineering: pull requests pass, but the label renderer never starts in the merge queue. Could you fix the trigger and update the runner? I saved the annotation.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/008/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/008/CONTRIBUTING.md",
+    "ci-failure.log": "use-cases/files/008/ci-failure.log",
+    "packages/render/README.md": "use-cases/files/008/packages/render/README.md",
+    "packages/render/pyproject.toml": "use-cases/files/008/packages/render/pyproject.toml",
+    "packages/render/src/label_renderer/__init__.py": "use-cases/files/008/packages/render/src/label_renderer/__init__.py",
+    "packages/render/tests/test_label_renderer.py": "use-cases/files/008/packages/render/tests/test_label_renderer.py",
+    "packages/render/uv.lock": "use-cases/files/008/packages/render/uv.lock"
+  }
+}

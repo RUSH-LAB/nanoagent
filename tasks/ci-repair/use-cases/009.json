@@ -1,0 +1,14 @@
+{
+  "prompt": "Support jobs CI is swallowing lint failures. Please fix that and put checkout back to read-only.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/009/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/009/CONTRIBUTING.md",
+    "ci-failure.log": "use-cases/files/009/ci-failure.log",
+    "support/README.md": "use-cases/files/009/support/README.md",
+    "support/jobs/support_jobs/__init__.py": "use-cases/files/009/support/jobs/support_jobs/__init__.py",
+    "support/pyproject.toml": "use-cases/files/009/support/pyproject.toml",
+    "support/tests/test_support_jobs.py": "use-cases/files/009/support/tests/test_support_jobs.py",
+    "support/uv.lock": "use-cases/files/009/support/uv.lock"
+  }
+}

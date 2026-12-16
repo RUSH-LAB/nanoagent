@@ -1,0 +1,7 @@
+{
+  "prompt": "The repair shop's export is attached. The same fastener can be billed at two rates on one ticket. Please get these orders ready for the new importer.",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/002/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_002.py"
+}

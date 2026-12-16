@@ -1,0 +1,4 @@
+{
+  "prompt": "Teaching my daughter tic tac toe and I want to show her the right reply here. She's X and started in the top left corner, I put my O next to it in the top middle, and then she took the right hand square of the middle row. It's my turn as O. What's the best move?",
+  "verifier": "verifiers/verifier_007.py"
+}

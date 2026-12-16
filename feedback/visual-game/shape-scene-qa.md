@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: yes (caption-writer's files left out; on the merged branch the 10-case check passes for all nine tasks)
+- What changed: cases 006-010 added, each a PNG scene and a verifier: 006 triangles below the large green square, 007 the color of the circle nearest the small purple circle, 008 the size of the circle nearest the red triangle, 009 whether anything blue is below the yellow triangle (no), 010 large shapes left of the small gray circle.
+- Review points it touches: Decision: the drop (a test of the model's vision, like CLEVR, not a need for a skill) is not addressed: the new cases are more computer-generated scenes.
+- Your update:

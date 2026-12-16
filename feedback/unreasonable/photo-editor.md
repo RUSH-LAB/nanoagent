@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: yes (caption-writer's files left out; on the merged branch the 10-case check passes for all nine tasks)
+- What changed: cases 006-010 added, each a pair of pixel-art PNGs (slime and slime_ice, banner_red and banner_blue, bat and bat_hanging, hammer and hammer_gold_floor, fish and goldfish_jump) and a verifier for the edits that make one from the other. Skill and solver unchanged.
+- Review points it touches: Decision: the drop (a brute-force puzzle over eight orientations and color swaps, the made-up studio's palette and operation names, game-developer work) is not addressed: the skill is unchanged and the new cases are more sprite pairs.
+- Your update:

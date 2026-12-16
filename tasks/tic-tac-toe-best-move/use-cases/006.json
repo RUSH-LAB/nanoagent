@@ -1,0 +1,4 @@
+{
+  "prompt": "Me and my nephew are playing noughts and crosses on a napkin while we wait for food. I'm crosses and it's my go. I've got the top left and top middle squares, he's got the bottom left and bottom middle, and the rest of the grid is empty. Where should I put my cross?",
+  "verifier": "verifiers/verifier_006.py"
+}

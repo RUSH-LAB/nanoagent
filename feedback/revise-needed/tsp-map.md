@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: yes (caption-writer's files left out; on the merged branch the 10-case check passes for all nine tasks)
+- What changed: cases 006-010 added (prompt-only, no files): 006 seven flower drops by bike, where nearest-first is longer; 007 a geocache loop where rounding the exact total gives 229 m, not 228 m from rounded legs; 008 eight vending machines; 009 a night guard's patrol measured from the gatehouse, two points west; 010 four towers on a straight promenade and a kiosk off it. Every case gives the places as metres east and north on a grid. Skill and solver unchanged.
+- Review points it touches: Decision (Revise: give real addresses or places and use a real map, not metres on a grid): not addressed; all five new cases give coordinates in metres. Task prompt: five more prompts, written as a florist, a scout leader, a campus restocker, a forwarded site manager and a lifeguard.
+- Your update:

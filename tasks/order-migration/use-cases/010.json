@@ -1,0 +1,7 @@
+{
+  "prompt": "The outlet attached its returns-week database for the upgrade. Please prepare the new database if it's ready. If you hit a bad record, tell me where to start with the outlet manager.",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/010/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_010.py"
+}

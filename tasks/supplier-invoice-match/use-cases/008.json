@@ -1,0 +1,10 @@
+{
+  "prompt": "Please check the brewery parts bill for me. Returns has started a pickup request, but I need the review for the exports we closed with.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "purchase_orders.csv": "use-cases/files/008/purchase_orders.csv",
+    "receiving.csv": "use-cases/files/008/receiving.csv",
+    "ap_approvals.csv": "use-cases/files/008/ap_approvals.csv",
+    "pending_invoice_lines.csv": "use-cases/files/008/pending_invoice_lines.csv"
+  }
+}

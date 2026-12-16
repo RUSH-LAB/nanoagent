@@ -1,0 +1,7 @@
+{
+  "prompt": "Activity page question: \"How many large shapes are to the left of the small gray circle?\" My daughter counted 3 but I'm not sure that's right. Can you work it out? I've attached the page.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "activity_page.png": "use-cases/files/010/activity_page.png"
+  }
+}

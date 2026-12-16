@@ -1,0 +1,8 @@
+{
+  "prompt": "Hey, quick one before I head out. For capture the flag we ship banner_red.png and banner_blue.png, and the blue team's banner is just the red team's with the two team colours traded. I'd like to delete the blue file and generate it from the red one when a match loads. What ops do I need to run on the red banner?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "banner_red.png": "use-cases/files/007/banner_red.png",
+    "banner_blue.png": "use-cases/files/007/banner_blue.png"
+  }
+}

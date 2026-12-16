@@ -1,20 +1,18 @@
-"""The shared solver and check of schema-mapper: the export in the case's CSV is the submission's export for its
-case number; each column's field is what its generator planned and its careful_reading confirms."""
+"""The shared check of schema-mapper: EXPECTED is computed by the solver (columns.py) from the case's own export,
+read from use-cases/files/, and the agent's <answer> lines must equal it, line for line in the file's order."""
 
 import json
 import re
 from pathlib import Path
 
-from generator import careful_reading, case, value_fits
+from columns import mapping
+
+FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 
 
-def expected(number: int) -> list[str]:
-    lines = []
-    for column in case(number).columns:
-        if careful_reading(column.header_fits, value_fits(column.kind)) != frozenset({column.target}):
-            raise ValueError(f"case {number}: {column.header!r} is not decided")
-        lines.append(f"{column.header}: {column.target.value}")
-    return lines
+def expected(case_file: str) -> list[str]:
+    """The answer for the export at use-cases/files/<case_file>."""
+    return mapping(FILES / case_file)
 
 
 def answer_lines(run):

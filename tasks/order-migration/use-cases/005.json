@@ -1,0 +1,7 @@
+{
+  "prompt": "We need a database for the new importer from this combined export from our original store and the new service center. The references need to line up with the labels already on the packing slips.",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/005/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_005.py"
+}

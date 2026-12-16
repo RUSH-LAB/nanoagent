@@ -1,0 +1,7 @@
+{
+  "prompt": "I ran the Austin half in February and only just found the GPX from my Garmin. Could you break it down into mile splits for me? Total distance and moving time too.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "Austin_Half_Marathon.gpx": "use-cases/files/003/Austin_Half_Marathon.gpx"
+  }
+}

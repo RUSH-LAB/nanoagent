@@ -1,0 +1,7 @@
+{
+  "prompt": "debugging my solver, it dumped the board and its plan before running. in the grid a 1 is a mine. did the plan clear the board, and which of the clicks were real?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "solver_dump.txt": "use-cases/files/008/solver_dump.txt"
+  }
+}

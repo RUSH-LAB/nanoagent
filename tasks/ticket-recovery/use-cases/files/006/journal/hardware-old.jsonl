@@ -1,0 +1,2 @@
+{"sequence":8931,"state":"committed","changes":[{"op":"upsert","ticket_id":"HW-2899","subject":"Desk headset not charging","status":"open","assignee":"Sumi Datta"}]}
+{"sequence":8931,"state":"committed","changes":[{"op":"upsert","ticket_id":"HW-2899","subject":"Conference headset not charging","status":"open","assignee":"Sumi Datta"}]}

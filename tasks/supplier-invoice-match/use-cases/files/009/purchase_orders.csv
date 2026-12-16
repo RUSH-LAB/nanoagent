@@ -1,0 +1,4 @@
+po_id,po_line,supplier_id,ordered_qty,unit_price_cents
+PO-59328,10,RED-RIVER-MRO,14,1470
+PO-59328,20,RED-RIVER-MRO,8,4200
+PO-59328,30,RED-RIVER-MRO,4,6500

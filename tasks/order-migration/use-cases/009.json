@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you handle the parts desk export for the importer? They moved from tablet order forms last month and I can ask that team if an old record is going to block the transfer.",
+  "files": {
+    "legacy-orders.sqlite": "use-cases/files/009/legacy-orders.sqlite"
+  },
+  "verifier": "verifiers/verifier_009.py"
+}

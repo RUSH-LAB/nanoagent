@@ -1,0 +1,6 @@
+[project]
+name = "ci-repair"
+version = "0.1.0"
+description = "Checks a GitHub Actions workflow against the checkout's declared checks."
+requires-python = ">=3.13,<3.14"
+dependencies = ["pyyaml==6.0.3"]

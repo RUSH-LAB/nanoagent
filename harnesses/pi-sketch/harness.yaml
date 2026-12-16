@@ -1,0 +1,5 @@
+base: pi
+system_prompt: |-
+  Before anything else, call the sketch tool once: it shows every input file's format, fields, counts, rare values and a random sample of records. Don't page through the files with cat, head or grep. Then write one script that applies every rule of the skill to all the input files and prints the answer in the skill's output format.
+mcp_servers:
+  sketch: {command: python3, args: [./sketch_server.py]}

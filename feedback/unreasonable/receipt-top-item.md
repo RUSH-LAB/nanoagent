@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: yes (caption-writer's files left out; on the merged branch the 10-case check passes for all nine tasks)
+- What changed: cases 006-010 added (a receipt.jpg each); verifiers/receipts.py gains receipts 006-010 typed in as what the photos show, and a cashback field printed under the total (006 a deli where the dearest per-pound item is small and the winner a quantity line, 007 a general store where a taxed item would win with tax added). Receipts 001-005 unchanged; per the PR, photos rendered with the staff's generator from aca283138.
+- Review points it touches: Decision: the drop (too trivial to need a skill: picking the biggest line of one clean, computer-drawn receipt from a made-up store) is not addressed: the new cases are more computer-drawn receipts.
+- Your update:

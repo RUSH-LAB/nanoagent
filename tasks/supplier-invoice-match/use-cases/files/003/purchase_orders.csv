@@ -1,0 +1,3 @@
+po_id,po_line,supplier_id,ordered_qty,unit_price_cents
+PO-58309,10,METRO-RACK,100,2899
+PO-58309,20,METRO-RACK,20,450

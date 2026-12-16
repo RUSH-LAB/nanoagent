@@ -1,0 +1,3 @@
+{"sequence":7601,"state":"committed","changes":[{"op":"upsert","ticket_id":"RET-5295","subject":"Return label expired","status":"open","assignee":"Alma Cruz"}]}
+{"sequence":7602,"state":"committed","changes":[{"op":"upsert","ticket_id":"RET-5294","subject":"Pickup window missed","status":"closed","assignee":"Ellis Park"}]}
+{"sequence":7603,"state":"committed","changes":[{"op":"delete","ticket_id":"RET-5295"}]}

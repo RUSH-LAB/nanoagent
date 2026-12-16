@@ -1,0 +1,10 @@
+{
+  "prompt": "The supplier says this is the final bill for the shelving order. Could you check what can clear using the receiving and AP exports?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "purchase_orders.csv": "use-cases/files/003/purchase_orders.csv",
+    "receiving.csv": "use-cases/files/003/receiving.csv",
+    "ap_approvals.csv": "use-cases/files/003/ap_approvals.csv",
+    "pending_invoice_lines.csv": "use-cases/files/003/pending_invoice_lines.csv"
+  }
+}

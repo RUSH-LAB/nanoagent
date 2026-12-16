@@ -1,0 +1,9 @@
+{
+  "prompt": "Could you review the Albany incident before we close it? The customer export has two different updates for one parcel and I need the follow-up list.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/007/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/007/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/007/adapter_events.jsonl"
+  }
+}

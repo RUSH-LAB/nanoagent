@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #63 (aidenvierra, ahv5): av- tasks: add use cases 006 to 010 to each of the five tasks
+- Merged: yes
+- What changed: cases 006-010 added, each a level file and a verifier using the shared solver (route.py), any shortest route accepted: 006 a large boss level (196 moves), 007 a river the player may not be able to cross (river_crossing.txt), 008 a tiny tutorial room (1 move), 009 a vault whose exit looks reachable but is not (Route: none), 010 an arena with pillars and a pool. SKILL.md, env/, cases 001-005 and the solver unchanged.
+- Review points it touches: Task prompt: five more prompts; 007 and 009 name the level file, as a level designer who made it would. Difficulty: the review's reason (walls, water and doors change what is walkable, some levels have no way out) now also covers a much larger map (006) and a trivial one (008).
+- Your update:

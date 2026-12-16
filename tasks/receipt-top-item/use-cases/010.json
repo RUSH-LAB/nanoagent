@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm tracking every dollar I spend this month. Grabbed a few things at the corner market on my way home from work, photo of the receipt is attached. Which item was the most expensive, and what did it come to?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "receipt.jpg": "use-cases/files/010/receipt.jpg"
+  }
+}
