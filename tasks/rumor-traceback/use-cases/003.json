@@ -1,0 +1,10 @@
+{
+  "prompt": "I'm the newly elected secretary (lucky me) and people are already accusing each other of tampering with the meeting notice. Before I say anything to anyone I need to know exactly how it changed, step by step, and whose phone each new version came from. Exports are attached.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "chats/WhatsApp Chat with Palm Grove Owners.txt": "use-cases/files/003/WhatsApp Chat with Palm Grove Owners.txt",
+    "chats/WhatsApp Chat with Palm Grove Tenants.txt": "use-cases/files/003/WhatsApp Chat with Palm Grove Tenants.txt",
+    "chats/WhatsApp Chat with Block C.txt": "use-cases/files/003/WhatsApp Chat with Block C.txt",
+    "chats/WhatsApp Chat with Seniors Circle.txt": "use-cases/files/003/WhatsApp Chat with Seniors Circle.txt"
+  }
+}

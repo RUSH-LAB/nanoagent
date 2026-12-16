@@ -1,0 +1,10 @@
+{
+  "prompt": "Organising the potluck was supposed to be the fun part. Now someone's apparently bringing chicken and the Jains are upset. I wrote one message. Find me every version of it that's out there and who set each one off, please.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "chats/WhatsApp Chat with Potluck Volunteers.txt": "use-cases/files/007/WhatsApp Chat with Potluck Volunteers.txt",
+    "chats/WhatsApp Chat with Orchid Towers.txt": "use-cases/files/007/WhatsApp Chat with Orchid Towers.txt",
+    "chats/WhatsApp Chat with Floor 5 Friends.txt": "use-cases/files/007/WhatsApp Chat with Floor 5 Friends.txt",
+    "chats/WhatsApp Chat with Orchid Parents.txt": "use-cases/files/007/WhatsApp Chat with Orchid Parents.txt"
+  }
+}

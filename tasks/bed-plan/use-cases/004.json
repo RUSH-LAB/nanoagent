@@ -1,0 +1,10 @@
+{
+  "prompt": "planning weekend! where do leeks, peas and parsnips go? eight beds now since we took on the next plot",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "diary/Garden diary 2024.txt": "use-cases/files/004/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/004/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/004/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/004/Seed list.txt"
+  }
+}

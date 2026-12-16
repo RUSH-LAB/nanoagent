@@ -1,0 +1,12 @@
+{
+  "prompt": "Spring plan for the whole plot please: courgettes, carrots, broad beans and cabbages. Tell me every bed each one could go in.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "diary/Garden diary 2020.txt": "use-cases/files/010/Garden diary 2020.txt",
+    "diary/Garden diary 2023.txt": "use-cases/files/010/Garden diary 2023.txt",
+    "diary/Garden diary 2024.txt": "use-cases/files/010/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/010/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/010/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/010/Seed list.txt"
+  }
+}

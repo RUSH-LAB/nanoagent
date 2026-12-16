@@ -1,0 +1,65 @@
+From: Birch and Sons <orders@birch.example>
+To: kitchen@copper.example
+Date: 2 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Could you confirm your standing order by Wednesday?
+
+Product: Birch wholegrain mustard
+Contains: mustard
+May contain: sulphites
+Applies to deliveries from 1 September 2026.
+
+Product: Birch pumpkin seed blend
+Contains: none
+May contain: nuts
+Applies to deliveries from 1 September 2026.
+
+Product: Birch vegetable bouillon
+Contains: none
+May contain: mustard, celery
+Applies to deliveries from 1 September 2026.
+
+Product: Birch flatbread
+Contains: gluten
+May contain: milk
+Applies to deliveries from 1 September 2026.
+
+Product: Birch herb paste
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Birch plain flour
+Contains: gluten
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Birch hard cheese
+Contains: milk
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Birch pappardelle
+Contains: gluten, eggs
+May contain: soya
+Applies to deliveries from 1 September 2026.
+
+Product: Birch dark chocolate
+Contains: none
+May contain: peanuts
+Applies to deliveries from 1 September 2026.
+
+Product: Birch praline crumb
+Contains: nuts, milk
+May contain: peanuts
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Birch and Sons
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

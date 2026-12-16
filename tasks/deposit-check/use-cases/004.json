@@ -1,0 +1,14 @@
+{
+  "prompt": "Can you sanity check these deductions before I reply? We told them about the oven back in the spring and they never came.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "Check-in report.txt": "use-cases/files/004/Check-in report.txt",
+    "Check-out report.txt": "use-cases/files/004/Check-out report.txt",
+    "Deductions from landlord.txt": "use-cases/files/004/Deductions from landlord.txt",
+    "emails/Email 01.txt": "use-cases/files/004/Email 01.txt",
+    "emails/Email 02.txt": "use-cases/files/004/Email 02.txt",
+    "emails/Email 03.txt": "use-cases/files/004/Email 03.txt",
+    "emails/Email 04.txt": "use-cases/files/004/Email 04.txt",
+    "Scheme guidance.txt": "use-cases/files/004/Scheme guidance.txt"
+  }
+}

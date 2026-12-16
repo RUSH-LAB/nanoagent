@@ -1,0 +1,19 @@
+From: Marsh Fish Co <orders@marsh.example>
+To: kitchen@salt.example
+Date: 24 November 2026
+Subject: New season list
+
+Hello chef,
+
+The winter list is being printed and the driver will drop one in.
+
+Kind regards,
+Marsh Fish Co
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Marsh squid
+> Contains: molluscs

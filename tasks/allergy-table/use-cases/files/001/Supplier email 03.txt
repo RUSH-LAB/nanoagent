@@ -1,0 +1,65 @@
+From: Kestrel Wholesale <orders@kestrel.example>
+To: kitchen@copper.example
+Date: 4 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Prices on dairy lines go up slightly next month.
+
+Product: Kestrel rapeseed oil
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel pumpkin seed blend
+Contains: none
+May contain: sesame
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel red lentils
+Contains: none
+May contain: gluten
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel curry paste
+Contains: none
+May contain: sesame
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel chickpeas
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel mayonnaise
+Contains: soya
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel lager
+Contains: gluten
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel arborio rice
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel tinned tomatoes
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Kestrel dark chocolate
+Contains: soya
+May contain: milk, nuts
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Kestrel Wholesale
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

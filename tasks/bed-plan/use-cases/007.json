@@ -1,0 +1,10 @@
+{
+  "prompt": "My partner wants french beans, I want onions, and apparently they sulk if they're neighbours. Work out the possible beds for each from the diaries, please.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "diary/Garden diary 2024.txt": "use-cases/files/007/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/007/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/007/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/007/Seed list.txt"
+  }
+}

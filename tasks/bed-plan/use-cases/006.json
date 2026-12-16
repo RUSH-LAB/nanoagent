@@ -1,0 +1,11 @@
+{
+  "prompt": "Just the salad-ish stuff this time: lettuce, carrots and chard. Where can each of them go?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "diary/Garden diary 2023.txt": "use-cases/files/006/Garden diary 2023.txt",
+    "diary/Garden diary 2024.txt": "use-cases/files/006/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/006/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/006/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/006/Seed list.txt"
+  }
+}

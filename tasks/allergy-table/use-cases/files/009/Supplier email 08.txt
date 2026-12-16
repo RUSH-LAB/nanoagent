@@ -1,0 +1,26 @@
+From: Birch and Sons <orders@birch.example>
+To: kitchen@copper.example
+Date: 21 October 2026
+Subject: Recipe change: flatbread
+
+Hello chef,
+
+Please note our depot is closed on bank holidays.
+
+Product: Birch flatbread
+Contains: gluten
+May contain: none
+Applies to deliveries from 25 October 2026.
+
+Kind regards,
+Birch and Sons
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Birch wholegrain mustard
+> Contains: mustard
+> Product: Birch pumpkin seed blend
+> Contains: none

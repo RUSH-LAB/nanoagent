@@ -1,0 +1,23 @@
+From: Kestrel Wholesale <orders@kestrel.example>
+To: kitchen@salt.example
+Date: 4 December 2026
+Subject: Recipe change: mango sorbet
+
+Hello chef,
+
+Please note our depot is closed on bank holidays.
+
+Product: Kestrel mango sorbet
+Contains: none
+May contain: milk, peanuts
+Applies to deliveries from 14 December 2026.
+
+Kind regards,
+Kestrel Wholesale
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Thanks for the order.

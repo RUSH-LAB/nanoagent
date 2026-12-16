@@ -1,0 +1,90 @@
+From: Fenn Produce <orders@fenn.example>
+To: kitchen@copper.example
+Date: 3 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Please note our depot is closed on bank holidays.
+
+Product: Fenn beetroot
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn cider vinegar
+Contains: sulphites
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn honey
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn breadcrumbs
+Contains: gluten
+May contain: soya
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn red lentils
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn onions
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn parsley
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn flatbread
+Contains: gluten
+May contain: sesame
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn garlic
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn plain flour
+Contains: gluten
+May contain: soya
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn potatoes
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn mushrooms
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn soffritto
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn courgette
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Fenn caster sugar
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Fenn Produce
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

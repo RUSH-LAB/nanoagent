@@ -1,0 +1,23 @@
+From: Tolley Foods <orders@tolley.example>
+To: kitchen@copper.example
+Date: 26 November 2026
+Subject: Recipe change: curry paste
+
+Hello chef,
+
+Prices on dairy lines go up slightly next month.
+
+Product: Tolley curry paste
+Contains: none
+May contain: peanuts
+Applies to deliveries from 1 December 2026.
+
+Kind regards,
+Tolley Foods
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Thanks for the order.

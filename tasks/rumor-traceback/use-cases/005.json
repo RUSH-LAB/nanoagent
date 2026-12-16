@@ -1,0 +1,10 @@
+{
+  "prompt": "Dad wants to go to the eye camp and take three of his friends. There's an argument in his groups about who gets free glasses. Could you check the chats and tell me what the original announcement said and whether anyone altered it? I don't want four old men turning up and being refused.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "chats/WhatsApp Chat with Retired Friends.txt": "use-cases/files/005/WhatsApp Chat with Retired Friends.txt",
+    "chats/WhatsApp Chat with Temple Road Residents.txt": "use-cases/files/005/WhatsApp Chat with Temple Road Residents.txt",
+    "chats/WhatsApp Chat with Laughter Club.txt": "use-cases/files/005/WhatsApp Chat with Laughter Club.txt",
+    "chats/WhatsApp Chat with Ward 18 Updates.txt": "use-cases/files/005/WhatsApp Chat with Ward 18 Updates.txt"
+  }
+}

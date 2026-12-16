@@ -1,0 +1,50 @@
+From: Orchard Dairy and Meats <orders@orchard.example>
+To: kitchen@salt.example
+Date: 6 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Thank you for your continued custom.
+
+Product: Orchard egg yolks
+Contains: eggs
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Orchard soured cream
+Contains: milk
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Orchard halloumi
+Contains: milk
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Orchard butter
+Contains: milk
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Orchard pork belly
+Contains: none
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Orchard mash
+Contains: milk
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Orchard cream
+Contains: milk
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Orchard Dairy and Meats
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

@@ -1,0 +1,10 @@
+{
+  "prompt": "Could you tell me which beds are free for onions, broad beans and lettuce this year? Diaries attached. I keep autumn things in so check what's still in.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "diary/Garden diary 2024.txt": "use-cases/files/002/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/002/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/002/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/002/Seed list.txt"
+  }
+}

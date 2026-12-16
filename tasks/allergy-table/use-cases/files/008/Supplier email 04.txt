@@ -1,0 +1,35 @@
+From: Marsh Fish Co <orders@marsh.example>
+To: kitchen@salt.example
+Date: 5 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Prices on dairy lines go up slightly next month.
+
+Product: Marsh brown crab
+Contains: crustaceans
+May contain: molluscs
+Applies to deliveries from 1 September 2026.
+
+Product: Marsh squid
+Contains: molluscs
+May contain: crustaceans, fish
+Applies to deliveries from 1 September 2026.
+
+Product: Marsh mussels
+Contains: molluscs
+May contain: crustaceans
+Applies to deliveries from 1 September 2026.
+
+Product: Marsh fish bones
+Contains: fish
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Marsh Fish Co
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

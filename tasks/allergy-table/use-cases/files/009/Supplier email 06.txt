@@ -1,0 +1,60 @@
+From: Tolley Foods <orders@tolley.example>
+To: kitchen@copper.example
+Date: 7 September 2026
+Subject: Product information sheet
+
+Hello chef,
+
+Do return the blue trays when you can.
+
+Product: Tolley wholegrain mustard
+Contains: mustard
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley vegetable bouillon
+Contains: celery
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley curry paste
+Contains: mustard
+May contain: peanuts
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley herb paste
+Contains: sesame
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley pickled turnip
+Contains: sulphites
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley capers
+Contains: sulphites
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley soffritto
+Contains: celery
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley praline crumb
+Contains: nuts
+May contain: sesame
+Applies to deliveries from 1 September 2026.
+
+Product: Tolley lemon curd
+Contains: eggs, milk
+May contain: none
+Applies to deliveries from 1 September 2026.
+
+Kind regards,
+Tolley Foods
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.

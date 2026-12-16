@@ -1,0 +1,12 @@
+{
+  "prompt": "Is there anywhere at all I can put brassicas this year? Specifically the sprouting broccoli and some kale. I have a horrible feeling the answer is no.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "diary/Garden diary 2021.txt": "use-cases/files/008/Garden diary 2021.txt",
+    "diary/Garden diary 2022.txt": "use-cases/files/008/Garden diary 2022.txt",
+    "diary/Garden diary 2024.txt": "use-cases/files/008/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/008/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/008/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/008/Seed list.txt"
+  }
+}

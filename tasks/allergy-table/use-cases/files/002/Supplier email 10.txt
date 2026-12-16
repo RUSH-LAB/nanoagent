@@ -1,0 +1,26 @@
+From: Birch and Sons <orders@birch.example>
+To: kitchen@salt.example
+Date: 28 October 2026
+Subject: Recipe change: ginger biscuits
+
+Hello chef,
+
+Prices on dairy lines go up slightly next month.
+
+Product: Birch ginger biscuits
+Contains: gluten, soya
+May contain: milk, peanuts
+Applies to deliveries from 1 November 2026.
+
+Kind regards,
+Birch and Sons
+
+This email and any attachments are confidential and intended only for the named recipient.
+Allergen information is correct at the time of sending and may change.
+Please check labels on receipt. We accept no liability for errors in onward communication.
+
+> Earlier message:
+> Product: Birch sourdough
+> Contains: gluten
+> Product: Birch white miso
+> Contains: soya, gluten

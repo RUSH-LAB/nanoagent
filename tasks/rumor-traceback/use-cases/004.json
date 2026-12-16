@@ -1,0 +1,10 @@
+{
+  "prompt": "Biscuit is still missing and someone just told me they've been calling a number that rings a stranger!! Please go through these and find which numbers are going around that are wrong and who first sent each, so I can message them and ask them to delete it.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "chats/WhatsApp Chat with Lakeview Neighbours.txt": "use-cases/files/004/WhatsApp Chat with Lakeview Neighbours.txt",
+    "chats/WhatsApp Chat with Dog Parents.txt": "use-cases/files/004/WhatsApp Chat with Dog Parents.txt",
+    "chats/WhatsApp Chat with Morning Joggers.txt": "use-cases/files/004/WhatsApp Chat with Morning Joggers.txt",
+    "chats/WhatsApp Chat with Lakeview Buy Sell.txt": "use-cases/files/004/WhatsApp Chat with Lakeview Buy Sell.txt"
+  }
+}

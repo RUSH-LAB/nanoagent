@@ -1,0 +1,11 @@
+{
+  "prompt": "Which of my beds could have tomatoes outdoors this summer, and which could have a squash? Everything I've written down is in there.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "diary/Garden diary 2023.txt": "use-cases/files/005/Garden diary 2023.txt",
+    "diary/Garden diary 2024.txt": "use-cases/files/005/Garden diary 2024.txt",
+    "diary/Garden diary 2025.txt": "use-cases/files/005/Garden diary 2025.txt",
+    "diary/Garden diary 2026.txt": "use-cases/files/005/Garden diary 2026.txt",
+    "Seed list.txt": "use-cases/files/005/Seed list.txt"
+  }
+}

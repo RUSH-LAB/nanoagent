@@ -1,0 +1,10 @@
+{
+  "prompt": "I drive my neighbour to chemo on Fridays and our lane is apparently shut. The messages don't agree on anything. Can you trace how the road notice got from whatever it originally was to all these versions?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "chats/WhatsApp Chat with Mill Lane.txt": "use-cases/files/009/WhatsApp Chat with Mill Lane.txt",
+    "chats/WhatsApp Chat with Lotus School Staff.txt": "use-cases/files/009/WhatsApp Chat with Lotus School Staff.txt",
+    "chats/WhatsApp Chat with Lotus Parents.txt": "use-cases/files/009/WhatsApp Chat with Lotus Parents.txt",
+    "chats/WhatsApp Chat with Auto Drivers.txt": "use-cases/files/009/WhatsApp Chat with Auto Drivers.txt"
+  }
+}

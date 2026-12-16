@@ -1,0 +1,10 @@
+{
+  "prompt": "can you sort this out for me? parents groups are sending different versions of the school closure message and i need to know whether to book a day off. chats are in the folder. what was the real one, and who's been changing it",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "chats/WhatsApp Chat with Class 4B Parents.txt": "use-cases/files/002/WhatsApp Chat with Class 4B Parents.txt",
+    "chats/WhatsApp Chat with Bus Route 7.txt": "use-cases/files/002/WhatsApp Chat with Bus Route 7.txt",
+    "chats/WhatsApp Chat with Grade 4 Activities.txt": "use-cases/files/002/WhatsApp Chat with Grade 4 Activities.txt",
+    "chats/WhatsApp Chat with Sector 9 Mums.txt": "use-cases/files/002/WhatsApp Chat with Sector 9 Mums.txt"
+  }
+}
