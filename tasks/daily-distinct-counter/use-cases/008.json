@@ -1,5 +1,0 @@
-{
-  "prompt": "The old reservation portal was taken offline for the August shutdown. Can you check the daily active accounts for August 10 through 12, 2025? I've included the full cutover export, so some traffic may be from before or after the shutdown.",
-  "verifier": "verifiers/verifier_008.py",
-  "files": {"cutover.csv": "use-cases/files/008/cutover.csv"}
-}

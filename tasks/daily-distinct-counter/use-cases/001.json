@@ -1,5 +1,0 @@
-{
-  "prompt": "The attendance chart for our January workshop shows page views instead of people. Could you give me the daily headcount for January 12 through 14, 2026, from the portal activity export?",
-  "verifier": "verifiers/verifier_001.py",
-  "files": {"portal_activity.csv": "use-cases/files/001/portal_activity.csv"}
-}

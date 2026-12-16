@@ -1,8 +1,0 @@
-{
-  "prompt": "Web and mobile sent me separate activity exports for the ticket presale. Some customers switched devices halfway through checkout. I need one daily audience figure for each day of May 15–17, 2026, across both channels.",
-  "verifier": "verifiers/verifier_005.py",
-  "files": {
-    "web_activity.csv": "use-cases/files/005/web_activity.csv",
-    "mobile_activity.csv": "use-cases/files/005/mobile_activity.csv"
-  }
-}

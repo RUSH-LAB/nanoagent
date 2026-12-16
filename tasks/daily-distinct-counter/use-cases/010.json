@@ -1,9 +1,0 @@
-{
-  "prompt": "Can you finish the daily usage column for the museum guide pilot, September 27 through October 3, 2025? The kiosks buffered events while the network was down. I've included the original download, the retry batch and the spare kiosk's export.",
-  "verifier": "verifiers/verifier_010.py",
-  "files": {
-    "guide_activity.csv": "use-cases/files/010/guide_activity.csv",
-    "buffer_retry.csv": "use-cases/files/010/buffer_retry.csv",
-    "spare_kiosk.csv": "use-cases/files/010/spare_kiosk.csv"
-  }
-}

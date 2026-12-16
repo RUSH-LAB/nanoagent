@@ -1,5 +1,0 @@
-{
-  "prompt": "Can you check the daily account totals for the badge migration trial, March 3 and 4, 2026? My spreadsheet turned some of the badge IDs into numbers when I opened the export.",
-  "verifier": "verifiers/verifier_003.py",
-  "files": {"badge_activity.csv": "use-cases/files/003/badge_activity.csv"}
-}

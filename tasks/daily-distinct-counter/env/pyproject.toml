@@ -1,6 +1,0 @@
-[project]
-name = "daily-distinct-counter"
-version = "0.1.0"
-description = "Count daily active users from event exports."
-requires-python = ">=3.13"
-dependencies = []
