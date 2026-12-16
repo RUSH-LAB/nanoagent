@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #105 (haotianxia, hx50): Tasks (hx50, sz128): cases 006-010 for nine kept tasks, and sportsbrief-schedule, a new task
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/ and verifiers/verifier_006-010.py added, each using the shared solver; skill, solver and cases 001-005 unchanged. 006 an export sorted by outlet with story IDs out of publication order; 007 a running story republished with new scores (no duplicate, answer 'Duplicates: none'); 008 one-line briefs shorter than the shingle; 009 a pair exactly at the threshold and a copy differing only in punctuation; 010 single-word shingles with reordered sentences
+- Review points it touches: Verifier, Corner cases: adds a pair exactly at the threshold (009), texts shorter than the shingle (008) and an updated story that is not a copy (007). Task prompt: five more prompts
+- Your update:

@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #105 (haotianxia, sz128): Tasks (hx50, sz128): cases 006-010 for nine kept tasks, and sportsbrief-schedule, a new task
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: skill/find-free-slots/SKILL.md: a new paragraph on calendar-export CSVs (Subject, Start Date, Start Time, End Date, End Time, Show As): entries shown as Free are ignored, blank times mean midnight, overnight entries are clipped to the day. verifiers/slots.py: new calendar_answer. EXPECTED of 001-005 unchanged. Cases 006-010 added: two or three calendar exports combined, an overnight entry, an all-day entry, entries marked free, entries back to back, no open slot (010, 'Total: 0')
+- Review points it touches: Skills: the skill now also reads CSV calendar exports, with the Free, blank-time and overnight rules. Verifier: the solver gains the export reader. Task prompt: five more prompts; their booking grids start at odd times ('from 8:10 … every 20 minutes', 'first possible start is 9:05 and the rest are every 25 minutes'); three cases have a single slot
+- Your update:

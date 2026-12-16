@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #105 (haotianxia, hx50): Tasks (hx50, sz128): cases 006-010 for nine kept tasks, and sportsbrief-schedule, a new task
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/ and verifiers/verifier_006-010.py added, each using the shared solver; skill, solver and cases 001-005 unchanged. 006 the day before the season (no scores, every team 0-0); 007 a 16-game season where 13-3, 9-7, 5-11 and 1-15 round half up; 008 a sheet out of date order with two rescheduled games; 009 a twelve-team conference with games to make up; 010 an opening weekend led by a 1-0 team
+- Review points it touches: Verifier, Corner cases: adds half-up rounding of win percentages (007) and out-of-order and rescheduled games (008); 006 has no scores, so any approach gives every team 0-0 in name order and only the 0-0 formatting is tested. Task prompt: five more prompts
+- Your update:

@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #105 (haotianxia, sz128): Tasks (hx50, sz128): cases 006-010 for nine kept tasks, and sportsbrief-schedule, a new task
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/001-005.json: each prompt now names the year of the ship day ('Friday the 12th' became 'March 12, 2027'), which their verifiers already assumed; their answers are unchanged. use-cases/006-010.json with files/ and verifiers/verifier_006-010.py added, each using the shared solver; skill and solver unchanged. Lots with the same expiry date; a lot expiring on the ship day; a lot with nothing on hand and the same product in another pack size; an order that cannot be filled, one partly filled, one filled exactly
+- Review points it touches: Task prompt: 001-005 now state the full ship date; five more prompts. Verifier, Corner cases: adds equal expiry dates, expiry on the ship day and a zero-stock lot
+- Your update:

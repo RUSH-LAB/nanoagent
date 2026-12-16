@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #105 (haotianxia, sz128): Tasks (hx50, sz128): cases 006-010 for nine kept tasks, and sportsbrief-schedule, a new task
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json with files/006-010/ (bank_statement.csv, ledger.csv) and verifiers/verifier_006-010.py added, each using the shared solver; skill, solver and cases 001-005 unchanged. 006 a payment split over several transfers; 007 a payment and its reversal; 008 a reference on one side only; 009 references one character apart and a difference of a cent; 010 an empty bank statement
+- Review points it touches: Verifier, Corner cases: adds split payments (006), near-identical references (009) and an empty statement (010); 007 repeats 002's debit-and-return netting to 0.00 and 008 repeats 004's swapped amounts. Task prompt: five more prompts; 007's 'which references really have entries on each side even when they net to zero' restates a skill rule
+- Your update:
