@@ -48,3 +48,15 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #55 (tejassaboo, tss10): Five Travel Policy Tasks (Tejas Saboo)
+- Merged: yes
+- What changed: SKILL.md rewritten to say only: follow the handbook in policy.txt beside it (added: the organization's real handbook, verbatim), what the search-results file holds, and the answer: one line, Booked: <option id> or Refused: <every reason that applies> from a fixed list (ELIGIBILITY, FREQUENCY, DISTANCE, ADVANCE_PURCHASE, APPROVAL, GROUP_TRAVEL, DESTINATION, NO_COMPLIANT_FLIGHT), the same format as PR #51. The hold outcome is gone. The PR states this departs from the checklist item that the skill states every rule that decides the answer, with Prof. Anshumali's approval, so that a harness can pass the handbook in full or compressed. verifiers/rules.py and booking.py rewritten; contract.py and world.py removed. Cases 001-005 revised, 006-010 added.
+- Review points it touches:
+  - Decision (mergeable into alaska-aam60-flight-policy): not merged; now shares alaska's answer format and structure.
+  - Skills: rules now only in policy.txt (TAMU-CC Travel Guidebook 2022, 7,731 words).
+  - Verifier: new solver; check passes on 10 cases and 366 run dates.
+  - Difficulty: PR's Codex pilot 9/10 right, 13.7 mean tool calls; the miss (005) refused with DESTINATION where ELIGIBILITY is expected.
+- Your update:

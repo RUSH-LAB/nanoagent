@@ -48,3 +48,15 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #55 (tejassaboo, tss10): Five Travel Policy Tasks (Tejas Saboo)
+- Merged: yes
+- What changed: SKILL.md rewritten to say only: follow the handbook in policy.txt beside it (added: the organization's real handbook, verbatim), what the search-results file holds, and the answer: one line, Booked: <option id> or Refused: <every reason that applies> from a fixed list (ELIGIBILITY, FREQUENCY, DISTANCE, ADVANCE_PURCHASE, APPROVAL, GROUP_TRAVEL, DESTINATION, NO_COMPLIANT_FLIGHT), the same format as PR #51. The hold outcome is gone. The PR states this departs from the checklist item that the skill states every rule that decides the answer, with Prof. Anshumali's approval, so that a harness can pass the handbook in full or compressed. verifiers/rules.py and booking.py rewritten; contract.py and world.py removed. Cases 001-005 revised (prompts and search results), cases 006-010 added; 008's prompt no longer names the Fly America rule.
+- Review points it touches:
+  - Decision (done, released): the released task's skill, answer format and cases change.
+  - Skills: the review says the agent has no source for the rules since the manual is not attached; the manual (Administrative Manual 60, 10,574 words) is now in the skill folder as policy.txt and the skill restates no rule.
+  - Verifier: new solver and answer format (no hold); check passes on 10 cases and 366 run dates.
+  - Difficulty (hard): PR's Codex pilot 10/10 right, 12.6 mean tool calls.
+- Your update:
