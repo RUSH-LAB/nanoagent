@@ -1,0 +1,9 @@
+Date,Entry No,Account,Reference,Memo,Amount
+{{-1m+2d}},JE-38291,Utilities,UTIL-9224,Direct debit North Electric,-214.56
+{{-1m+4d}},JE-38292,Utilities,UTIL-9224,Debit cancellation,214.56
+{{-1m+8d}},JE-38293,Accounts receivable,INV-6233,Horizon payment,876.10
+{{-1m+9d}},JE-38294,Accounts payable,PAY-3991,Willow supplier payment,-150.00
+{{-1m+10d}},JE-38295,Accounts payable,PAY-3991,Returned Willow payment,150.00
+{{-1m+12d}},JE-38296,Cash receipts,DEP-8551,Mistaken duplicate deposit,51.24
+{{-1m+13d}},JE-38297,Cash receipts,DEP-8551,Reverse duplicate deposit,-51.24
+{{-1m+15d}},JE-38298,Accounts payable,PAY-3991,Reissued Willow payment,-152.00

@@ -1,0 +1,15 @@
+event_id,user_id,event_time,event_name
+ev623156,u_6024,2027-01-01 00:31,livestream_resume
+ev623138,u_3103,2026-12-31 23:39,web_open
+ev623160,u_3103,2027-01-01 00:25,chat_send
+ev623143,u_6024,2026-12-31 23:43,livestream_play
+ev623149,u_4651,2026-12-31 23:58,livestream_play
+ev623167,u_4651,2027-01-01 01:01,livestream_pause
+ev623148,u_3103,2026-12-31 23:54,chat_open
+ev623155,u_3103,2027-01-01 00:19,chat_send
+ev623158,u_4651,2027-01-01 00:23,chat_open
+ev623139,u_6024,2026-12-31 23:39,web_open
+ev623153,u_6024,2027-01-01 00:06,livestream_pause
+ev623166,u_4651,2027-01-01 00:48,chat_send
+ev623164,u_6024,2027-01-01 00:57,chat_send
+ev623169,u_3103,2027-01-01 00:51,livestream_end

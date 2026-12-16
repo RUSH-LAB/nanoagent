@@ -1,0 +1,8 @@
+{
+  "prompt": "The library board needs a timeline from kickoff for the branch move. The moving company and our branch team each sent a sheet. When do Public Desk Setup, Library Reopen and Lease Handover start and finish, and when is the whole move over? Working days are fine.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "branch-setup.csv": "use-cases/files/008/branch-setup.csv",
+    "moving-company.csv": "use-cases/files/008/moving-company.csv"
+  }
+}

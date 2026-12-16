@@ -1,0 +1,13 @@
+event_id,user_id,event_time,event_name
+ev651006,u_3350,2027-05-05 07:38,bike_selected
+ev651013,u_3350,2027-05-05 07:55,receipt_printed
+ev651010,u_3812,2027-05-05 07:46,bike_selected
+ev651020,u_4280,2027-05-05 09:22,start_screen
+ev651024,u_4891,2027-05-05 09:44,help_open
+ev651001,u_3350,2027-05-05 07:36,start_screen
+ev651011,u_3350,2027-05-05 07:46,payment_success
+ev651009,u_3812,2027-05-05 07:45,start_screen
+ev651029,u_4280,2027-05-05 09:39,receipt_printed
+ev651021,u_4280,2027-05-05 09:30,dock_map
+ev651031,u_3812,2027-05-05 11:03,help_open
+ev651005,u_6122,2027-05-05 07:36,dock_map

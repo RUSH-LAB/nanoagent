@@ -1,0 +1,7 @@
+{
+  "prompt": "For the theater's July 21, 2027 delivery, can you allocate exactly 60 cases of the 12 ounce compostable cold cups? I've put the lot export here so you can tell the pickers what to pull and note anything we can't ship.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "lot_inventory.csv": "use-cases/files/010/lot_inventory.csv"
+  }
+}

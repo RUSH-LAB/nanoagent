@@ -1,0 +1,10 @@
+Task,Duration,Predecessors,Not Before
+Lease Handover,0,Old Room Repairs;Wall Inspection;Return Access Cards,17
+Wall Inspection,2,Old Room Repairs,
+Old Room Repairs,5,Clear Old Space,
+Return Access Cards,1,Clear Old Space,
+Clear Old Space,2,Shelving Transfer;Furniture Pickup,
+Furniture Pickup,1,Inventory Old Furniture,12
+Inventory Old Furniture,3,,
+Shelving Transfer,3,New Keys;Box Collections,
+Box Collections,4,

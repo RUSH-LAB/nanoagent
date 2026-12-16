@@ -1,0 +1,10 @@
+Task,Duration,Predecessors,Not Before
+Collection Signoff,1,Mount Objects;Read Sensors;Visitor Route Test,
+Mount Objects,3,Condition Check;Display Cases;Gallery Paint,
+Read Sensors,2,Calibrate Sensors;Display Cases,
+Calibrate Sensors,1,Lighting Track,
+Condition Check,1,Crate Arrival,
+Crate Arrival,10,Crate Bookings,
+Crate Bookings,1,,
+Display Cases,5,Wall Repair,9
+Proof Guide,2,Condition Check,

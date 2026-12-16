@@ -1,0 +1,160 @@
+{
+  "home_team": "Lakeside Cranes",
+  "away_team": "Canyon Hawks",
+  "home_score": 91,
+  "away_score": 84,
+  "players": [
+    {
+      "player": "Noor Halvorsen",
+      "team": "Lakeside Cranes",
+      "minutes": 36,
+      "points": 24,
+      "rebounds": 14,
+      "assists": 3
+    },
+    {
+      "player": "Priya Venkat",
+      "team": "Lakeside Cranes",
+      "minutes": 34,
+      "points": 19,
+      "rebounds": 4,
+      "assists": 8
+    },
+    {
+      "player": "Dara Molina",
+      "team": "Lakeside Cranes",
+      "minutes": 33,
+      "points": 16,
+      "rebounds": 6,
+      "assists": 5
+    },
+    {
+      "player": "Quinn Abara",
+      "team": "Lakeside Cranes",
+      "minutes": 30,
+      "points": 11,
+      "rebounds": 7,
+      "assists": 2
+    },
+    {
+      "player": "Lena Fischer",
+      "team": "Lakeside Cranes",
+      "minutes": 28,
+      "points": 9,
+      "rebounds": 5,
+      "assists": 4
+    },
+    {
+      "player": "Rory Castell",
+      "team": "Lakeside Cranes",
+      "minutes": 22,
+      "points": 6,
+      "rebounds": 3,
+      "assists": 1
+    },
+    {
+      "player": "Mei Tanaka",
+      "team": "Lakeside Cranes",
+      "minutes": 20,
+      "points": 4,
+      "rebounds": 2,
+      "assists": 3
+    },
+    {
+      "player": "Abby Lorne",
+      "team": "Lakeside Cranes",
+      "minutes": 18,
+      "points": 2,
+      "rebounds": 4,
+      "assists": 0
+    },
+    {
+      "player": "Sam Ochoa",
+      "team": "Lakeside Cranes",
+      "minutes": 12,
+      "points": 0,
+      "rebounds": 1,
+      "assists": 1
+    },
+    {
+      "player": "Jules Hart",
+      "team": "Lakeside Cranes",
+      "minutes": 7,
+      "points": 0,
+      "rebounds": 0,
+      "assists": 0
+    },
+    {
+      "player": "Dev Anand",
+      "team": "Canyon Hawks",
+      "minutes": 37,
+      "points": 22,
+      "rebounds": 5,
+      "assists": 6
+    },
+    {
+      "player": "Cam Okoye",
+      "team": "Canyon Hawks",
+      "minutes": 35,
+      "points": 18,
+      "rebounds": 9,
+      "assists": 2
+    },
+    {
+      "player": "Teodora Mills",
+      "team": "Canyon Hawks",
+      "minutes": 32,
+      "points": 14,
+      "rebounds": 6,
+      "assists": 4
+    },
+    {
+      "player": "Imogen Vale",
+      "team": "Canyon Hawks",
+      "minutes": 31,
+      "points": 10,
+      "rebounds": 8,
+      "assists": 3
+    },
+    {
+      "player": "Bex Larsen",
+      "team": "Canyon Hawks",
+      "minutes": 29,
+      "points": 9,
+      "rebounds": 3,
+      "assists": 5
+    },
+    {
+      "player": "Nia Calloway",
+      "team": "Canyon Hawks",
+      "minutes": 24,
+      "points": 7,
+      "rebounds": 4,
+      "assists": 1
+    },
+    {
+      "player": "Ro Delgado",
+      "team": "Canyon Hawks",
+      "minutes": 21,
+      "points": 4,
+      "rebounds": 2,
+      "assists": 2
+    },
+    {
+      "player": "Tam Nguyen",
+      "team": "Canyon Hawks",
+      "minutes": 17,
+      "points": 0,
+      "rebounds": 3,
+      "assists": 0
+    },
+    {
+      "player": "Ash Whitlock",
+      "team": "Canyon Hawks",
+      "minutes": 14,
+      "points": 0,
+      "rebounds": 1,
+      "assists": 1
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "These checkout events came from the batch we use to look at the self-service queue. Could you split the events into sessions per shopper? Use a five minute timeout.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "events.csv": "use-cases/files/008/events.csv"
+  }
+}

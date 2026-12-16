@@ -3,9 +3,14 @@ one "HH:MM-HH:MM" line each in start order, then "Total: N", as SKILL.md states.
 (submissions/sz-free-slot-grid/verifier/operation.py, expected): starts at the window's start plus whole steps, a
 slot must end by the window's end, intervals are half-open, and a zero-length block blocks nothing."""
 
+import csv
 import json
 import re
+from datetime import date, datetime
 from pathlib import Path
+
+
+FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 
 
 def minutes(clock):
@@ -35,6 +40,28 @@ def answer(window, length, step, blocked):
     """EXPECTED: one "HH:MM-HH:MM" line per slot, then "Total: N"."""
     rows = expected(window, length, step, blocked)
     return [f"{clock(start)}-{clock(end)}" for start, end in rows] + [f"Total: {len(rows)}"]
+
+
+def calendar_answer(case, filenames, day, window, length, step):
+    """Combine the busy parts of the supplied calendars on the requested local date."""
+    blocked = []
+    for filename in filenames:
+        with (FILES / case / filename).open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["Show As"].strip().casefold() == "free":
+                    continue
+                bounds = []
+                for edge in ("Start", "End"):
+                    stamp = datetime.combine(
+                        date.fromisoformat(row[f"{edge} Date"]),
+                        datetime.strptime(row[f"{edge} Time"] or "00:00", "%H:%M").time(),
+                    )
+                    minute = (stamp.date() - day).days * 1440 + stamp.hour * 60 + stamp.minute
+                    bounds.append(minute)
+                start, end = max(0, bounds[0]), min(1440, bounds[1])
+                if start < end:
+                    blocked.append((clock(start), clock(end)))
+    return answer(window, length, step, blocked)
 
 
 def answer_lines(run):
