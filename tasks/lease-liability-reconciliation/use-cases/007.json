@@ -1,0 +1,7 @@
+{
+  "prompt": "How much interest would be missed by discounting only the operating portfolio when reconciling all leases? Give the positive omitted amount.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "apple-filing.csv": "use-cases/files/007/apple-filing.csv"
+  }
+}

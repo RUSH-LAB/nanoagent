@@ -1,0 +1,8 @@
+debt maturities at december 31 2024 were as follows (in millions)
+category,subcategory,2025,2026,2027,2028,2029,thereafter,adjustments,total_debt_maturities
+company_excluding_ford_credit,public_unsecured_debt_securities,$176,"$3,972",$—,$550,$202,"$12,335",$(217),"$17,018"
+company_excluding_ford_credit,short-term_and_other_debt,"$1,592",$135,"$1,049",$94,$96,$726,$(56),"$3,636"
+company_excluding_ford_credit,total,"$1,768","$4,107","$1,049",$644,$298,"$13,061",$(273),"$20,654"
+ford_credit,unsecured_debt,"$29,084","$12,879","$11,467","$6,786","$6,414","$12,061","$(1,235)","$77,456"
+ford_credit,asset-backed_debt,"$24,250","$19,491","$8,759","$5,358","$2,616",$—,$(62),"$60,412"
+ford_credit,total,"$53,334","$32,370","$20,226","$12,144","$9,030","$12,061","$(1,297)","$137,868"

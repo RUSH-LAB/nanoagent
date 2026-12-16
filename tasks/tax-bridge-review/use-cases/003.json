@@ -1,0 +1,7 @@
+{
+  "prompt": "For 2024, calculate the provision in the schedule\u2019s dollar units after removing only the state aid decision.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "apple-filing.csv": "use-cases/files/003/apple-filing.csv"
+  }
+}

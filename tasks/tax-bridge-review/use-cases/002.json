@@ -1,0 +1,7 @@
+{
+  "prompt": "What would the 2024 effective rate have been without GILTI, holding every other bridge item fixed? Give percent.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "gs-filing.csv": "use-cases/files/002/gs-filing.csv"
+  }
+}

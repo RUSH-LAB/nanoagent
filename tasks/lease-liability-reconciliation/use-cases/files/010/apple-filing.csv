@@ -1,0 +1,11 @@
+"lease liability maturities as of september 28, 2024, are as follows (in millions):"
+year,operating_leases,finance_leases,total
+2025,"$1,820",$171,"$1,991"
+2026,"1,914",131,"2,045"
+2027,"1,674",59,"1,733"
+2028,"1,360",38,"1,398"
+2029,"1,187",36,"1,223"
+thereafter,"5,563",837,"6,400"
+total_undiscounted_liabilities,"13,518","1,272","14,790"
+less:_imputed_interest,"(1,984)",(376),"(2,360)"
+total_lease_liabilities,"$11,534",$896,"$12,430"

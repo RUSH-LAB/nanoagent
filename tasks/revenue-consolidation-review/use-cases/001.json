@@ -1,0 +1,7 @@
+{
+  "prompt": "In 2024 how much affiliate fee revenue survived consolidation across Entertainment and Sports? Apply the intersegment adjustment.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "disney-filing.csv": "use-cases/files/001/disney-filing.csv"
+  }
+}

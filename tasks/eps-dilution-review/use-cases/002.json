@@ -1,0 +1,7 @@
+{
+  "prompt": "Rebuild diluted EPS for the loss year 2022 using attributable earnings and the applicable share base.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "ford-filing.csv": "use-cases/files/002/ford-filing.csv"
+  }
+}

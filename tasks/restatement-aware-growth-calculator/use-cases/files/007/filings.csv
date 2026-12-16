@@ -1,0 +1,5 @@
+source_id,company,fiscal_year,published_date,filing_kind,value,currency,unit_scale
+0001844611-24-000012,Fjordlight Marine,FY2023,2024-03-11,original,142000,USD,thousand
+0001844611-25-000013,Fjordlight Marine,FY2024,2025-03-12,original,152,USD,million
+0001844611-25-000029,Fjordlight Marine,FY2024,2025-05-19,amended,140,EUR,million
+0001844611-25-000031,Fjordlight Marine,FY2023,2025-06-03,amended,131,EUR,million

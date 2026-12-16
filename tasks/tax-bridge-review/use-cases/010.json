@@ -1,0 +1,7 @@
+{
+  "prompt": "For 2023, reconstruct the effective rate starting with the statutory rate and adding every displayed percentage adjustment. Give percent.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "caterpillar-filing.csv": "use-cases/files/010/caterpillar-filing.csv"
+  }
+}

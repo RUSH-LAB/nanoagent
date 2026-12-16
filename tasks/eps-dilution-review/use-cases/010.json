@@ -1,0 +1,7 @@
+{
+  "prompt": "How many million fewer weighted diluted shares did Apple have in 2024 than in 2022? Use the sum of basic shares and awards in each period.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "apple-filing.csv": "use-cases/files/010/apple-filing.csv"
+  }
+}

@@ -1,0 +1,12 @@
+the following table presents revenues disaggregated by type (in millions)
+revenue_type,2022,2023,2024
+google_search_&_other,"$162,450","$175,033","$198,084"
+youtube_ads,"29,243","31,510","36,147"
+google_network,"32,780","31,312","30,359"
+google_advertising,"224,473","237,855","264,590"
+google_subscriptions_platforms_and_devices,"29,055","34,688","40,340"
+google_services_total,"253,528","272,543","304,930"
+google_cloud,"26,280","33,088","43,229"
+other_bets,"1,068","1,527","1,648"
+hedging_gains_(losses),"1,960",236,211
+total_revenues,"$282,836","$307,394","$350,018"

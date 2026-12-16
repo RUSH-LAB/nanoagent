@@ -1,0 +1,7 @@
+{
+  "prompt": "At December 2024 what share of undiscounted operating payments was removed as imputed interest? Give a positive percentage.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "gs-filing.csv": "use-cases/files/006/gs-filing.csv"
+  }
+}
