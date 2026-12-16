@@ -53,7 +53,7 @@ TBA
 - Merged: yes (on the merged branch the 10-case check passes for all ten cases)
 - What changed: cases 006-010 added, each with the board and clicks in a developer's file: 006 a crashed bot's console output, a win reached only by flooding through diagonal zeros; 007 the third of five games in an overnight JSON-lines log; 008 a solver's numpy dump with mines as a 0/1 grid; 009 an unfinished regression test (test_replay.py), a loss; 010 a game engine's log with cells as x (column) and y (row). Skill, env and cases 001-005 unchanged.
 - Review points it touches: Decision (Drop: a test tool for people who build Minesweeper bots, a general coding exercise, made-up boards): not addressed; the new cases are again bot developers' logs and tests.
-- Your update: Drop confirmed (2026-12-16): the new cases are more bot and engine logs and do not change why the task was dropped; it stays in visual-game.
+- Your update:
 
 ### AI review of the current version
 

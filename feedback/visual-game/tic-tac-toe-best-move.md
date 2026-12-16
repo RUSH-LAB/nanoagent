@@ -53,7 +53,7 @@ TBA
 - Merged: yes (caption-writer's files left out; on the merged branch the 10-case check passes for all nine tasks)
 - What changed: cases 006-010 added: 006 win at once rather than block, 007 only the centre holds the draw, 008 a fork for X on 4 by 4, 009 O loses whatever it plays and the best move loses latest, 010 a fork for O on 4 by 4. Skill and solver (ttt.py) unchanged.
 - Review points it touches: Decision: the drop (textbook minimax any model writes; no one asks an AI for their move in a game played for fun) is not addressed: the new cases are more positions.
-- Your update: Drop confirmed (2026-12-16): the new cases are more positions and do not change why the task was dropped; it stays in visual-game.
+- Your update:
 
 ### AI review of the current version
 
