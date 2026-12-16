@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #92 (vedant-80, vjb5): vjb5: use cases 006-010 for three tasks, and two new tasks (debt-payoff-plan, tax-refund-estimate)
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json (facts in the prompt, no files) and verifiers/verifier_006-010.py added, each calling the task's existing solver with the facts the prompt states; skill, solver and cases 001-005 unchanged. 006 a grandmother starting a fund, five-year program, fifteen years out; 007-009 include a cost raised at month 12 just before the first bill and a first bill due now that savings fully cover; 008 nothing saved, a one-year program 8 years out at 0% return; 010 a forwarded message with $21,500 in a 529, 6% cost growth and a $450 plan to check
+- Review points it touches: Verifier, Corner cases: adds a 0% return (008) and a first bill due now that savings fully cover, next to case 003's first bill due now. The PR notes an unchanged issue in staff case 003: the skill does not say whether Saved at enrollment includes the extra savings asked for when no monthly plan works, and dsh and claude runs often add it. Task prompt: five more prompts
+- Your update:

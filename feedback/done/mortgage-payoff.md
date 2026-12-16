@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #92 (vedant-80, vjb5): vjb5: use cases 006-010 for three tasks, and two new tasks (debt-payoff-plan, tax-refund-estimate)
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases; uv run ruff check . passes
+- What changed: use-cases/006-010.json (facts in the prompt, no files) and verifiers/verifier_006-010.py added, each calling the task's existing solver with the facts the prompt states; skill, solver and cases 001-005 unchanged. 006 $1,180.45 left with $500 extra; 008 $250,000 at 8% paying $1,500 plus $100, below the interest even with the extra, so neither schedule pays off; 010 a $2,140 bill of which $1,482.13 is principal and interest (escrow in the statement total)
+- Review points it touches: Verifier, Corner cases: 008 adds a payment below the interest even with the extra (both never), next to cases 003 and 005; 010 adds escrow in the statement total. Task prompt: five more prompts, one with the payment to separate from escrow
+- Your update:
