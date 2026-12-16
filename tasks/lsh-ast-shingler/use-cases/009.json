@@ -1,0 +1,7 @@
+{
+  "prompt": "I rewrote the command handler of my little text adventure with match statements last week. I'd like the AST 3-shingles of the new version in shingles.csv so I can see whether my structural diff tool notices the rewrite.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "commands.py": "use-cases/files/009/commands.py"
+  }
+}

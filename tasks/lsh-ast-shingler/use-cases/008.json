@@ -1,0 +1,7 @@
+{
+  "prompt": "Dana asked in the PR thread whether adding type hints to units.py changed its structure much. Could you run the 2-shingle profile on the new typed version and put it in shingles.csv?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "units.py": "use-cases/files/008/units.py"
+  }
+}

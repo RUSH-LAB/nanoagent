@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm a TA for HIST 2210 and one of the essay 3 submissions, Marisol Reyes's, read a lot like something I'd seen before. Our department's similarity checker exported MinHash signatures for her essay, the other essays in my section, one from last fall that got flagged back then, and a web page I suspect she used. They're 200 values each and the checker's default is 50 bands of 4 rows. Which documents would be LSH candidates for her essay, hist2210-essay3-reyes-m, and on which bands?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "signatures.jsonl": "use-cases/files/009/signatures.jsonl"
+  }
+}
