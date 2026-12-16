@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you total up October for my two support clients from Toggl? Dr. Alvarez Family Practice is $85 an hour and Hollis & Grant LLP is $105.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "Toggl_time_entries_2025-10-01_to_2025-10-31.csv": "use-cases/files/007/Toggl_time_entries_2025-10-01_to_2025-10-31.csv"
+  }
+}

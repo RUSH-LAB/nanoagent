@@ -1,0 +1,9 @@
+{
+  "prompt": "my 2024 spotify numbers please, from the export in this folder. total minutes, top 5 artists, top 5 songs",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "Streaming_History_Audio_2023-2024_0.json": "use-cases/files/007/Streaming_History_Audio_2023-2024_0.json",
+    "Streaming_History_Audio_2024-2025_2.json": "use-cases/files/007/Streaming_History_Audio_2024-2025_2.json",
+    "Streaming_History_Audio_2024_1.json": "use-cases/files/007/Streaming_History_Audio_2024_1.json"
+  }
+}

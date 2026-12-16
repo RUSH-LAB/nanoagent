@@ -1,0 +1,7 @@
+{
+  "prompt": "Here's my Sunday 10k from Strava. I had to stop at a couple of lights, so I want my real moving time and splits per km, not the elapsed time.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "Morning_Run.gpx": "use-cases/files/002/Morning_Run.gpx"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "September invoices please, from the Toggl export. Orbit Games is $95 an hour and Maple Street Bakery is $60. Fair warning, I worked some very late nights around the end of the month.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "Toggl_time_entries_2025-08-25_to_2025-10-03.csv": "use-cases/files/005/Toggl_time_entries_2025-08-25_to_2025-10-03.csv"
+  }
+}

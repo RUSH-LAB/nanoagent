@@ -1,0 +1,7 @@
+{
+  "prompt": "Ana here. Leo and I need to invoice the first week of December, Monday the 1st through Sunday the 7th, from our Toggl export. Copperline Brewing is $100 an hour except Hosting & care, which is $60. Wildflower Florist is $85.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "Toggl_time_entries_2025-12-01_to_2025-12-07.csv": "use-cases/files/010/Toggl_time_entries_2025-12-01_to_2025-12-07.csv"
+  }
+}

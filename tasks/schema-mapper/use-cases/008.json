@@ -1,0 +1,7 @@
+{
+  "prompt": "Our old order system only exports numbered columns, no real names. Can you work out what each one actually is and map it to our customer fields? Leave out anything we wouldn't import.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "cust.csv": "use-cases/files/008/cust.csv"
+  }
+}

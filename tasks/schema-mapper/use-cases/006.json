@@ -1,0 +1,7 @@
+{
+  "prompt": "Hallo! I run a small online shop in Freiburg and we're finally moving our customers into a proper CRM. Here's the customer list I exported from the old shop software, Excel saved it. Which of the CRM's customer fields does each column belong in, and which ones should I leave out?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "kunden_export.csv": "use-cases/files/006/kunden_export.csv"
+  }
+}

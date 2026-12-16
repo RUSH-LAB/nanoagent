@@ -1,0 +1,8 @@
+{
+  "prompt": "I accidentally saved my easy run as two activities when I stopped to tie my shoe. Can you treat them as one run and give me the km splits?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "activity_a.gpx": "use-cases/files/008/activity_a.gpx",
+    "activity_b.gpx": "use-cases/files/008/activity_b.gpx"
+  }
+}
