@@ -1,0 +1,7 @@
+{
+  "prompt": "A backhoe cut the fiber between agg-north and core-a, and we already took the agg-south to ring-2 link down for transceiver replacement. With both links out, what path and total cost will OSPF pick from campus-gw to cloud-gw in the attached topology?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "topology.csv": "use-cases/files/006/topology.csv"
+  }
+}

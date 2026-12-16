@@ -1,0 +1,8 @@
+{
+  "prompt": "Preparing our December freeze sign-off for the ten days from midnight UTC on December 1, 2026 through midnight UTC on December 11, 2026. The attached manifest has eight jobs and the blackout CSV includes a cancelled zero-length window. Please run the complete overlap audit.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "jobs.json": "use-cases/files/010/jobs.json",
+    "blackouts.csv": "use-cases/files/010/blackouts.csv"
+  }
+}

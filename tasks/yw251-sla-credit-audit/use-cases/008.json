@@ -1,0 +1,8 @@
+{
+  "prompt": "We negotiated custom SLA percentages on two boutique data APIs with odd monthly fees. Please compute our September 2026 credits from the attached contract and outage log.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "contracts.json": "use-cases/files/008/contracts.json",
+    "incidents.csv": "use-cases/files/008/incidents.csv"
+  }
+}

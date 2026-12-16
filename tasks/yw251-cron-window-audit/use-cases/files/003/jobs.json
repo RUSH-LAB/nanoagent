@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "job_id": "legacy-reconcile",
+      "schedule": "0 3 10 * 1",
+      "duration_minutes": 30,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "midmonth-audit",
+      "schedule": "15 14 15 * 3",
+      "duration_minutes": 40,
+      "enabled": true,
+      "allow_in_blackout": false
+    }
+  ]
+}

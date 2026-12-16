@@ -1,0 +1,8 @@
+{
+  "prompt": "A customer sat idle for two minutes and then fired four heavy export requests back to back, assuming unused quota accumulated indefinitely. Replay the attached requests against policies.json and save decisions.csv.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "policies.json": "use-cases/files/007/policies.json",
+    "requests.jsonl": "use-cases/files/007/requests.jsonl"
+  }
+}

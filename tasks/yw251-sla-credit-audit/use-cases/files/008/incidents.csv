@@ -1,0 +1,3 @@
+incident_id,service,start_utc,end_utc,cause,planned_maintenance
+inc-801,enrichment-api,2026-09-10T08:00:00Z,2026-09-10T09:00:00Z,worker_crash,false
+inc-802,geocoder-api,2026-09-12T00:00:00Z,2026-09-12T04:00:00Z,datacenter_outage,false

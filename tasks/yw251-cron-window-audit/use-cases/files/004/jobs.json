@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "job_id": "sun-zero",
+      "schedule": "15-45/15 2 * * 0",
+      "duration_minutes": 10,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "sun-seven",
+      "schedule": "0 2-10/4 * * 7",
+      "duration_minutes": 30,
+      "enabled": true,
+      "allow_in_blackout": false
+    },
+    {
+      "job_id": "sat-step",
+      "schedule": "30 6/6 * * 6",
+      "duration_minutes": 20,
+      "enabled": true,
+      "allow_in_blackout": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Our monitoring system fired four overlapping alerts during the May 2026 outage on the checkout service, so the raw sum looks way worse than reality. Using the attached contract and incident log, what are the real merged downtime figures and SLA credits for May 2026?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "contracts.json": "use-cases/files/002/contracts.json",
+    "incidents.csv": "use-cases/files/002/incidents.csv"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "August 2026 was rough because a regional power failure knocked out our primary database for over eight hours, and the incident export arrived unsorted with back-to-back handoff entries. Could you compute the full August 2026 credit breakdown?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "contracts.json": "use-cases/files/009/contracts.json",
+    "incidents.csv": "use-cases/files/009/incidents.csv"
+  }
+}

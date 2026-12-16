@@ -1,0 +1,8 @@
+{
+  "prompt": "Our reseller recently added two model aliases we have never benchmarked, and one call returned an empty string. Check the attached log against our five known reference models and save audit.csv.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "references.json": "use-cases/files/009/references.json",
+    "api_log.jsonl": "use-cases/files/009/api_log.jsonl"
+  }
+}

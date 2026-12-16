@@ -1,0 +1,10 @@
+{"call_id": "m01", "model": "alpha-7b", "prompt_id": "q1", "temperature": 0, "output": "Law of inertia"}
+{"call_id": "m02", "model": "alpha-7b", "prompt_id": "q1", "temperature": 0, "output": "Law of inertia.\n"}
+{"call_id": "m03", "model": "beta-14b", "prompt_id": "q1", "temperature": 0, "output": "Newton’s first law is the law of inertia."}
+{"call_id": "m04", "model": "beta-14b", "prompt_id": "q1", "temperature": 0, "output": "Newton's first law is the law of inertia."}
+{"call_id": "m05", "model": "gamma-32b", "prompt_id": "q2", "temperature": 0, "output": " 0 degrees Celsius."}
+{"call_id": "m06", "model": "alpha-7b", "prompt_id": "q2", "temperature": 0, "output": "0°C"}
+{"call_id": "m07", "model": "gamma-32b", "prompt_id": "q3", "temperature": 0, "output": "Gracias"}
+{"call_id": "m08", "model": "gamma-32b", "prompt_id": "q3", "temperature": 0, "output": "gracias"}
+{"call_id": "m09", "model": "beta-14b", "prompt_id": "q3", "temperature": 0, "output": "Gracias."}
+{"call_id": "m10", "model": "alpha-7b", "prompt_id": "q3", "temperature": 0, "output": "Gracias. "}

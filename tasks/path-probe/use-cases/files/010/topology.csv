@@ -1,0 +1,23 @@
+Side A,Interface A,Side B,Interface B,OSPF cost
+hou-edge,Hu0/0,dal-core,Hu0/0,20
+hou-edge,Hu0/1,aus-pop,Hu0/0,15
+hou-edge,Hu0/2,nol-pop,Hu0/0,35
+aus-pop,Hu0/1,dal-core,Hu0/1,20
+aus-pop,Hu0/2,den-core,Hu0/0,45
+dal-core,Hu0/2,atl-core,Hu0/0,30
+dal-core,Hu0/3,chi-core,Hu0/0,35
+dal-core,Hu0/4,den-core,Hu0/1,30
+nol-pop,Hu0/1,atl-core,Hu0/1,25
+atl-core,Hu0/2,iad-core,Hu0/0,25
+atl-core,Hu0/3,nyc-edge,Hu0/0,45
+den-core,Hu0/2,chi-core,Hu0/1,25
+den-core,Hu0/3,sea-pop,Hu0/0,40
+chi-core,Hu0/2,iad-core,Hu0/1,30
+chi-core,Hu0/3,nyc-core,Hu0/0,30
+chi-core,Hu0/4,tor-pop,Hu0/0,20
+tor-pop,Hu0/1,bos-pop,Hu0/0,25
+tor-pop,Hu0/2,nyc-core,Hu0/1,25
+iad-core,Hu0/2,nyc-core,Hu0/2,15
+iad-core,Hu0/3,nyc-edge,Hu0/1,20
+nyc-core,Hu0/3,nyc-edge,Hu0/2,10
+bos-pop,Hu0/1,nyc-edge,Hu0/3,20

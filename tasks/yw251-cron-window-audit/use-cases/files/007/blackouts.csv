@@ -1,0 +1,4 @@
+window_id,start_utc,end_utc,reason
+win-z,2026-10-13T01:45:00Z,2026-10-13T02:15:00Z,dns_cutover
+win-a,2026-10-13T02:10:00Z,2026-10-13T03:00:00Z,storage_snapshot
+win-m,2026-10-13T03:20:00Z,2026-10-13T04:00:00Z,network_check

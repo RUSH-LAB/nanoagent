@@ -1,0 +1,7 @@
+incident_id,service,start_utc,end_utc,cause,planned_maintenance
+inc-201,checkout-api,2026-05-09T14:00:00Z,2026-05-09T14:20:00Z,lb_crash,false
+inc-202,checkout-api,2026-05-09T14:05:00Z,2026-05-09T14:25:00Z,lb_crash,false
+inc-203,checkout-api,2026-05-09T14:10:00Z,2026-05-09T14:30:00Z,lb_crash,false
+inc-204,checkout-api,2026-05-09T14:15:00Z,2026-05-09T14:28:00Z,pod_eviction,false
+inc-205,search-index,2026-05-20T08:00:00Z,2026-05-20T08:48:00Z,shard_stall,false
+inc-206,search-index,2026-05-20T08:30:00Z,2026-05-20T08:45:00Z,shard_stall,false

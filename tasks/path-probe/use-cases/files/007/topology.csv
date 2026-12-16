@@ -1,0 +1,11 @@
+Side A,Interface A,Side B,Interface B,OSPF cost
+metro-hub,Ten0/0/0,branch-west,Ten0/0/0,120
+metro-n1,Ten0/0/0,branch-west,Ten0/0/1,15
+metro-n2,Ten0/0/0,metro-n1,Ten0/0/1,15
+metro-n3,Ten0/0/0,metro-n2,Ten0/0/1,15
+metro-n4,Ten0/0/0,metro-n3,Ten0/0/1,15
+metro-hub,Ten0/0/1,metro-n4,Ten0/0/1,15
+metro-s1,Ten0/0/0,branch-west,Ten0/0/2,45
+metro-hub,Ten0/0/2,metro-s1,Ten0/0/1,50
+metro-n2,Ten0/0/2,metro-s1,Ten0/0/2,60
+metro-n3,Ten0/0/2,metro-hub,Ten0/0/3,80

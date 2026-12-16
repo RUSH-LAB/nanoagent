@@ -1,0 +1,8 @@
+{
+  "prompt": "The raw March 2026 incident CSV from support has some garbage entries in it, including customer misconfigurations, an internal staging service that isn't under contract, and a couple of timestamps where end is not after start. Can you filter it properly and calculate the March 2026 credits?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "contracts.json": "use-cases/files/005/contracts.json",
+    "incidents.csv": "use-cases/files/005/incidents.csv"
+  }
+}

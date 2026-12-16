@@ -1,0 +1,16 @@
+{
+  "architectures": [
+    "Gemma2ForCausalLM"
+  ],
+  "model_type": "gemma2",
+  "hidden_size": 3072,
+  "intermediate_size": 12288,
+  "num_hidden_layers": 28,
+  "num_attention_heads": 16,
+  "head_dim": 256,
+  "vocab_size": 128000,
+  "max_position_embeddings": 131072,
+  "attention_bias": true,
+  "tie_word_embeddings": false,
+  "torch_dtype": "float16"
+}

@@ -1,0 +1,33 @@
+{
+  "models": [
+    "alpha-7b",
+    "beta-14b",
+    "gamma-32b"
+  ],
+  "probes": {
+    "q1": {
+      "prompt": "Name Newton's first law briefly.",
+      "reference_outputs": {
+        "alpha-7b": "Law of inertia.",
+        "beta-14b": "Newton's first law is the law of inertia.",
+        "gamma-32b": "An object at rest stays at rest."
+      }
+    },
+    "q2": {
+      "prompt": "Give the freezing point of water in Celsius.",
+      "reference_outputs": {
+        "alpha-7b": "0 C",
+        "beta-14b": "0°C",
+        "gamma-32b": "0 degrees Celsius."
+      }
+    },
+    "q3": {
+      "prompt": "Translate 'thank you' to Spanish.",
+      "reference_outputs": {
+        "alpha-7b": "Gracias.",
+        "beta-14b": "Gracias!",
+        "gamma-32b": "gracias"
+      }
+    }
+  }
+}

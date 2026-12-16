@@ -1,0 +1,7 @@
+{
+  "prompt": "We have a rough maintenance night on the national WAN: dal-core to atl-core and chi-core to nyc-core are both down for scheduled upgrades, and a carrier fault just knocked out iad-core to nyc-edge. From the attached topology, what OSPF path and cost will traffic from hou-edge to nyc-edge take right now?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "topology.csv": "use-cases/files/010/topology.csv"
+  }
+}

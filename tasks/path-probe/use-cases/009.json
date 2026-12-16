@@ -1,0 +1,7 @@
+{
+  "prompt": "Trying to trace traffic from site-src to site-dst in this messy legacy topology export. Several low-cost first hops look tempting but run into congested links further down. What is the true lowest-cost OSPF path and its total cost?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "topology.csv": "use-cases/files/009/topology.csv"
+  }
+}

@@ -1,0 +1,8 @@
+incident_id,service,start_utc,end_utc,cause,planned_maintenance
+inc-501,payments-api,2026-03-03T09:00:00Z,2026-03-03T10:30:00Z,client_cert_expired,false
+inc-502,payments-api,2026-03-07T14:00:00Z,2026-03-07T14:00:00Z,gateway_bug,false
+inc-503,payments-api,2026-03-10T16:30:00Z,2026-03-10T16:10:00Z,gateway_bug,false
+inc-504,payments-api,2026-03-12T11:00:00Z,2026-03-12T11:25:00Z,gateway_bug,false
+inc-505,staging-sandbox,2026-03-15T00:00:00Z,2026-03-15T06:00:00Z,power_loss,false
+inc-506,webhook-relay,2026-03-22T03:00:00Z,2026-03-22T03:50:00Z,queue_corrupt,false
+inc-507,webhook-relay,2026-03-25T04:00:00Z,2026-03-25T05:00:00Z,customer_misconfig,false

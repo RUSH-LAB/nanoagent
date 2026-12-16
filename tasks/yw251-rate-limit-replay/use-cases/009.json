@@ -1,0 +1,8 @@
+{
+  "prompt": "After we upgraded two tenants to higher plans, we want to confirm zero requests would have been rejected on yesterday's trace. Please replay the attached log against the updated policies and write decisions.csv.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "policies.json": "use-cases/files/009/policies.json",
+    "requests.jsonl": "use-cases/files/009/requests.jsonl"
+  }
+}
