@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #89 (gitaher, x1): Add cases 006–010 for ten PersonalTrader tasks
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged. Each case attaches balances.csv: 006 Friday balances at 3.75% risk-free, 007 a monthly statement with a correction in the middle, 008 the first trading week of June 2025, 009 a monthly series ending where it started at 4.25%, 010 weekly NAVs across a fund migration at 2%
+- Review points it touches: Verifier, Corner cases: 007 and 010 ask whether the file is usable first (the invalid path the review lists for case 004); 009 is a flat-return year. The half-unit tolerance on the 4th decimal is unchanged. Task prompt: five more prompts
+- Your update:

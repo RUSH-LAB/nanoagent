@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #89 (gitaher, x1): Add cases 006–010 for ten PersonalTrader tasks
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged. Each case attaches memories.csv; profile, ticker, regime, cutoff time, TTL and count are typed into the verifier from the prompt (006 balanced SPY bear, 90-day lifetime, eight slots; 007 income TLT bear, 21 days, two; 008 growth AAPL bull, 120 days, six; 009 conservative MSFT bull, 100 days, one; 010 aggressive NVDA bear, 60 days, five)
+- Review points it touches: Decision (Drop: developer-only trading-bot memory scoring, a filter-add-sort exercise): not addressed; the cases are of the same kind
+- Your update:

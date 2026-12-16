@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #89 (gitaher, x1): Add cases 006–010 for ten PersonalTrader tasks
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged. Each case attaches trades.csv; opening cash and closing marks are typed into the verifier from the prompt (006 $1,005 with same-day orders, 007 $4,000 INTC in three batches then trimmed, 008 $501 round trip with no holdings left, 009 $2,500 with cancelled rows, 010 $3,000 expecting Status: invalid-input)
+- Review points it touches: Decision (Drop: the practice app already shows the account; invented ordering and rejection rules): not addressed; the cases are of the same kind
+- Your update:

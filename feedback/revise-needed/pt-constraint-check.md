@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #89 (gitaher, x1): Add cases 006–010 for ten PersonalTrader tasks
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged. Each case attaches a proposal.csv and states the caps, cash minimum and approved list in the prompt (typed into the verifier): 006 a rounded cash balance, 007 a utility replaced by a bank, 008 a hedge, 009 a small residual, 010 five names with a full exception list
+- Review points it touches: Decision (Revise: case 002's prompt tickers differ from its verifier's): case 002 is not changed, so the mismatch stays. The new cases use real tickers in both prompt and verifier. Task prompt: five more prompts
+- Your update:

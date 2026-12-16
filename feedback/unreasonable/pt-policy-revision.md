@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #89 (gitaher, x1): Add cases 006–010 for ten PersonalTrader tasks
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged. Each case attaches feedback.csv; review time, candidate thresholds and current setting are typed into the verifier from the prompt (006 Sep 10 with 35/55/70/90 at 65; 007 May 6 with 75/45/101 at 75; 008 Nov 30 with 0/50/95/101 at 50; 009 July 5 with 71/75/85 at 73; 010 Nov 2 with 59-62 at 60)
+- Review points it touches: Decision (Drop: quant-desk confidence cut-off tuning with made-up costs): not addressed; the cases are of the same kind
+- Your update:

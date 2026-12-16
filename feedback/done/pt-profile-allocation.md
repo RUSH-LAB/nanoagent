@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #89 (gitaher, x1): Add cases 006–010 for ten PersonalTrader tasks
+- Merged: yes. ./run.sh check fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); check with its case list widened to 001-010 in memory passes every check, all 10 cases
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged. Each case attaches screen.csv; position, sector and cash limits are typed into the verifier from the prompt (006 22.5/37.5/12, 007 30/40/25 with two tied energy stocks, 008 banks only 18/45/8, 009 signed scores 15/30/10, 010 a 63% cash minimum 16/25)
+- Review points it touches: Verifier, Corner cases: 007 has tied scores (accepted in any split, as the review says); 006 uses non-round limits (22.5%, 37.5%), the review notes rounded weights could break a cap or the optimum by more than 1e-6 with non-round limits. Task prompt: five more prompts
+- Your update:
