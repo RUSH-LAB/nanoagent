@@ -1,0 +1,8 @@
+{
+  "prompt": "So I've never booked one of these federal grant trips before and I'm a little nervous about it. One of our geologists at the Division of Geological and Geophysical Surveys, Dr. Ingrid Solberg, is presenting at a conference in Frankfurt and needs a flight from Anchorage on {{+40d>mon>work|%A %B %-d}}. Her trip is paid out of our USGS grant, so it's federal money. I asked our federal grants officer, and she checked the Department of Transportation's list for me. She says the Condor nonstop is covered by the U.S.-EU Open Skies agreement and is fine for Fly America, but the Air Canada flights through Vancouver aren't covered. The agency, the deputy commissioner and the Governor's Office have all approved the trip. I've attached what the booking tool came back with. Which one should I book? I'd hate to get this wrong and have the grant refuse to pay for it!",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/008/search_results.csv"
+  }
+}

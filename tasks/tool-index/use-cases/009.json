@@ -1,0 +1,7 @@
+{
+  "prompt": "Platform team here. Our on-call bot's tools are in the attached export, some written by the Montréal folks so a few descriptions are in French. I need the compact index for the bot's prompt, one line each.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "platform-tools.json": "use-cases/files/009/platform-tools.json"
+  }
+}

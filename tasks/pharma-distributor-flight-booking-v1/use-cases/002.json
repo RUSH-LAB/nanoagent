@@ -1,0 +1,8 @@
+{
+  "prompt": "Marcus Lee from the Northeast region is flying Philadelphia to Dallas on {{+15d>work|%B %-d}} for the supplier audit and wants to get in around 11:30 that morning. He mentioned he'd rather not be stuck with a fare he can't change. Search attached. What should we book?",
+  "verifier": "verifiers/verifier_002.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/002/fare_search.csv"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "Need a flight for Dr. Miriam Castellanos in Public Health. She uses a power wheelchair and has an ADA accommodation plan on file with Kris Lindqvist, our campus ADA/504 coordinator. Kris already sent the University Travel Office the written description: nonstop flights only, because every connection means another transfer to an aisle chair and another gate check of her wheelchair. Her trip request went through with the accommodation in it, approved by her chair and our financial approver. She flies Omaha to Atlanta on {{+26d>work-1d|%A %B %-d}} for a meeting at the CDC the next morning. Search is attached, which one do I book?",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/006/search_results.csv"
+  }
+}

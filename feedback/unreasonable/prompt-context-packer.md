@@ -46,3 +46,14 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #48 (aneesha2500, an127): Tasks of an127: cases 006-010 for four tasks, a rounding fix, and new task harness-run-comparison
+- Merged: yes
+- What changed: added use cases 006-010 (queries q01, q02, q06, q08, q09 at new budgets and floors, with their retrieved.json files and verifier_006.py-010.py using the existing packer.py). Skill, cases 001-005 and packer.py unchanged.
+- Review points it touches:
+  - Decision (drop: developer-only, textbook knapsack, made-up template): not addressed; the task is the same, with five more cases.
+  - Verifier, Corner cases: unchanged; new cases have two candidates exactly at the 0.174 floor with equal similarity, a budget where nothing fits, and greedy picks that are not the best.
+  - Difficulty: PR's Codex pilot 10/10 right, 7.5 mean tool calls.
+- Your update:

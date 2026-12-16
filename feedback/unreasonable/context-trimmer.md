@@ -46,3 +46,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #58 (chloep23, NetID not given in the PR; Chloe Park): Chloe Park: added library-fines task and cases 006–010 for four existing tasks
+- Merged: no for this task: the rest of the PR is merged, but its context-trimmer cases 006-010 (use-cases, files and verifiers) are left out, since staff dropped and deleted the task (653d98448) and the PR does not address the drop reason.
+- What changed: added use cases 006-010 (support-bot sessions to trim under a history budget: an outage bot at 400 tokens, a bakery bot at 300 after a long customer message, a move-service bot at 250, and two more; verifier_006.py-010.py) to a task folder that no longer exists on the branch.
+- Review points it touches:
+  - Decision (drop: invented rule and log format for one made-up bot, general coding exercise): not addressed.
+- Your update:

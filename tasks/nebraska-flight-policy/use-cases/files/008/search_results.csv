@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+3EKN-DN2G,Delta Air Lines,Economy,442.00,Available,No,Outbound,DL 3866,LNK,{{+40d>work}} 06:30,MSP,{{+40d>work}} 08:00,1h 30m
+3EKN-DN2G,Delta Air Lines,Economy,442.00,Available,No,Outbound,DL 1693,MSP,{{+40d>work}} 09:35,YYC,{{+40d>work}} 11:20,2h 45m
+JVG9-VNM6,United Airlines,Economy,468.00,Available,No,Outbound,UA 5502,LNK,{{+40d>work}} 06:00,DEN,{{+40d>work}} 06:50,1h 50m
+JVG9-VNM6,United Airlines,Economy,468.00,Available,No,Outbound,UA 2109,DEN,{{+40d>work}} 08:15,YYC,{{+40d>work}} 10:20,2h 05m
+9XUZ-CCRB,United Airlines,Business,1140.00,Available,Yes,Outbound,UA 5502,LNK,{{+40d>work}} 06:00,DEN,{{+40d>work}} 06:50,1h 50m
+9XUZ-CCRB,United Airlines,Business,1140.00,Available,Yes,Outbound,UA 2109,DEN,{{+40d>work}} 08:15,YYC,{{+40d>work}} 10:20,2h 05m
+WNML-88JS,American Airlines,Economy,509.00,Available,No,Outbound,AA 3519,LNK,{{+40d>work}} 07:10,DFW,{{+40d>work}} 09:05,1h 55m
+WNML-88JS,American Airlines,Economy,509.00,Available,No,Outbound,AA 2734,DFW,{{+40d>work}} 10:40,YYC,{{+40d>work}} 13:05,3h 25m
+9CR8-GPWE,United Airlines,Economy,431.00,Sold out,No,Outbound,UA 5390,LNK,{{+40d>work}} 12:15,DEN,{{+40d>work}} 13:05,1h 50m
+9CR8-GPWE,United Airlines,Economy,431.00,Sold out,No,Outbound,UA 1876,DEN,{{+40d>work}} 14:30,YYC,{{+40d>work}} 16:35,2h 05m

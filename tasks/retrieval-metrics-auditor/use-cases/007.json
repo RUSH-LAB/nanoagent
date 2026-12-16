@@ -1,0 +1,7 @@
+{
+  "prompt": "Attached is the export from the token-overlap baseline (brute force over token trigrams, always returns its top 5). Need recall, precision, MRR, hit rate, empty rate and the p50 and p95 latency for the writeup.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "results.csv": "use-cases/files/007/results.csv"
+  }
+}

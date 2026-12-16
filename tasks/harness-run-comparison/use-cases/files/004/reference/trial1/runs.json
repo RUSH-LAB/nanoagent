@@ -1,0 +1,273 @@
+{
+  "_": "step2_submit_run.RunsReport",
+  "runs": [
+    {
+      "harness": "nanoagent",
+      "run_id": "d18e2ca1-1770-4111-9674-19eb776a5777",
+      "status": "complete",
+      "replayed": false,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "endpoint_profile": "openrouter",
+      "limits": {
+        "cpus": 1,
+        "pids": 256,
+        "memory_mb": 1024,
+        "tmp_bytes": 67108864,
+        "build_files": 100000,
+        "max_cost_usd": 1.5,
+        "wall_time_ms": 600000,
+        "build_wall_ms": 600000,
+        "build_memory_mb": 3072,
+        "build_tmp_bytes": 536870912,
+        "internet_access": true,
+        "max_model_calls": 50,
+        "workspace_bytes": 268435456,
+        "workspace_files": 20000,
+        "build_output_bytes": 1073741824,
+        "max_output_tokens_per_call": 32768
+      },
+      "case_ids": [
+        "prompt-context-packer-01",
+        "prompt-context-packer-02",
+        "prompt-context-packer-03"
+      ],
+      "metrics": {
+        "total_tokens": {
+          "total": 70195,
+          "missing_attempts": 0
+        },
+        "input_tokens": {
+          "total": 62415,
+          "missing_attempts": 0
+        },
+        "output_tokens": {
+          "total": 7780,
+          "missing_attempts": 0
+        },
+        "cache_read_tokens": {
+          "total": 47872,
+          "missing_attempts": 0
+        },
+        "cache_write_tokens": {
+          "total": 0,
+          "missing_attempts": 0
+        },
+        "elapsed_ms": {
+          "total": 115948,
+          "missing_attempts": 0
+        },
+        "tool_calls": {
+          "total": 21,
+          "missing_attempts": 0
+        }
+      },
+      "score": {
+        "value": 0.3333333333333333,
+        "passed": 1,
+        "scored": 3,
+        "total": 3,
+        "unscored": 0,
+        "verifier_errors": 0,
+        "complete": true,
+        "unavailable_reason": null
+      },
+      "attempts": [
+        {
+          "case_id": "prompt-context-packer-01",
+          "attempt_id": "8d2f1ff9-8142-4f57-978d-451764efea48",
+          "attempt_no": 1,
+          "state": "final",
+          "execution_status": "answered",
+          "verdict": "pass",
+          "explanation": null,
+          "verifier_error": null,
+          "checks": null,
+          "sealed": true,
+          "coverage": {
+            "status": "complete",
+            "reasons": [],
+            "redacted": [],
+            "rejected": [],
+            "truncated": [],
+            "loss_reasons": [],
+            "missing_sources": [],
+            "expected_sources": [
+              "worker",
+              "gateway",
+              "process",
+              "tool_broker"
+            ],
+            "observed_sources": [
+              "gateway",
+              "process",
+              "tool_broker",
+              "worker"
+            ],
+            "collector_complete": true
+          },
+          "metrics": {
+            "cpu_ns": 2276020707,
+            "elapsed_ms": 44450,
+            "elapsed_ns": 44449691333,
+            "tool_calls": 8,
+            "model_calls": 7,
+            "estimated_ns": null,
+            "input_tokens": 27240,
+            "total_tokens": 29971,
+            "missing_calls": {
+              "input": 0,
+              "total": 0,
+              "output": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "no_request_ns": 19127011292,
+            "output_tokens": 2731,
+            "timing_method": {
+              "id": "rush-timing/1",
+              "clock_tolerance_ns": 1000000,
+              "reference_tokens_per_second": 100
+            },
+            "usage_complete": true,
+            "outside_waits_ns": null,
+            "cache_read_tokens": 21248,
+            "cache_write_tokens": 0,
+            "tool_calls_complete": true,
+            "estimated_ns_unknown": "dependency evidence is incomplete",
+            "outside_waits_ns_unknown": "wait or branch coverage is incomplete"
+          }
+        },
+        {
+          "case_id": "prompt-context-packer-02",
+          "attempt_id": "c7fd460a-f8d5-4acf-ba3d-151f937be5b1",
+          "attempt_no": 1,
+          "state": "final",
+          "execution_status": "answered",
+          "verdict": "fail",
+          "explanation": null,
+          "verifier_error": null,
+          "checks": null,
+          "sealed": true,
+          "coverage": {
+            "status": "complete",
+            "reasons": [],
+            "redacted": [],
+            "rejected": [],
+            "truncated": [],
+            "loss_reasons": [],
+            "missing_sources": [],
+            "expected_sources": [
+              "worker",
+              "gateway",
+              "process",
+              "tool_broker"
+            ],
+            "observed_sources": [
+              "gateway",
+              "process",
+              "tool_broker",
+              "worker"
+            ],
+            "collector_complete": true
+          },
+          "metrics": {
+            "cpu_ns": 2100056083,
+            "elapsed_ms": 40676,
+            "elapsed_ns": 40676040083,
+            "tool_calls": 6,
+            "model_calls": 4,
+            "estimated_ns": null,
+            "input_tokens": 14387,
+            "total_tokens": 17994,
+            "missing_calls": {
+              "input": 0,
+              "total": 0,
+              "output": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "no_request_ns": 11037741875,
+            "output_tokens": 3607,
+            "timing_method": {
+              "id": "rush-timing/1",
+              "clock_tolerance_ns": 1000000,
+              "reference_tokens_per_second": 100
+            },
+            "usage_complete": true,
+            "outside_waits_ns": null,
+            "cache_read_tokens": 9728,
+            "cache_write_tokens": 0,
+            "tool_calls_complete": true,
+            "estimated_ns_unknown": "dependency evidence is incomplete",
+            "outside_waits_ns_unknown": "wait or branch coverage is incomplete"
+          }
+        },
+        {
+          "case_id": "prompt-context-packer-03",
+          "attempt_id": "b164f40e-abf4-45f9-b14e-909383071b6f",
+          "attempt_no": 1,
+          "state": "final",
+          "execution_status": "answered",
+          "verdict": "fail",
+          "explanation": null,
+          "verifier_error": null,
+          "checks": null,
+          "sealed": true,
+          "coverage": {
+            "status": "complete",
+            "reasons": [],
+            "redacted": [],
+            "rejected": [],
+            "truncated": [],
+            "loss_reasons": [],
+            "missing_sources": [],
+            "expected_sources": [
+              "worker",
+              "gateway",
+              "process",
+              "tool_broker"
+            ],
+            "observed_sources": [
+              "gateway",
+              "process",
+              "tool_broker",
+              "worker"
+            ],
+            "collector_complete": true
+          },
+          "metrics": {
+            "cpu_ns": 2449276416,
+            "elapsed_ms": 30822,
+            "elapsed_ns": 30821620250,
+            "tool_calls": 7,
+            "model_calls": 6,
+            "estimated_ns": null,
+            "input_tokens": 20788,
+            "total_tokens": 22230,
+            "missing_calls": {
+              "input": 0,
+              "total": 0,
+              "output": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "no_request_ns": 14732798584,
+            "output_tokens": 1442,
+            "timing_method": {
+              "id": "rush-timing/1",
+              "clock_tolerance_ns": 1000000,
+              "reference_tokens_per_second": 100
+            },
+            "usage_complete": true,
+            "outside_waits_ns": null,
+            "cache_read_tokens": 16896,
+            "cache_write_tokens": 0,
+            "tool_calls_complete": true,
+            "estimated_ns_unknown": "dependency evidence is incomplete",
+            "outside_waits_ns_unknown": "wait or branch coverage is incomplete"
+          }
+        }
+      ]
+    }
+  ]
+}

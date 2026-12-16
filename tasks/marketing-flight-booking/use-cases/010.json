@@ -1,0 +1,8 @@
+{
+  "prompt": "For the agency summit in Orlando: 21 people from our agency's Chicago office want to fly O'Hare to Orlando together on {{+28d>work|%B %-d}}, around 8 in the morning. They come from five departments, no more than six from any one, and every department has more than 60 staff. Fares attached. Which flight should we put the group on?",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/010/fare_search.csv"
+  }
+}

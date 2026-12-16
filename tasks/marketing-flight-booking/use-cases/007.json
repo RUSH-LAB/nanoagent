@@ -1,0 +1,8 @@
+{
+  "prompt": "Isabel Torres is flying Miami to Bogotá on {{+16d>work|%B %-d}} in the afternoon, around 4, to present to the bank client. It's only about three and a half hours, but our agency CFO approved business for this trip ahead of time. Fares attached.",
+  "verifier": "verifiers/verifier_007.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/007/fare_search.csv"
+  }
+}

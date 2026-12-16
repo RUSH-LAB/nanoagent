@@ -1,0 +1,8 @@
+{
+  "prompt": "Mateo Ruiz is flying JFK to Cancún on {{+20d>work|%B %-d}} for the resort client's launch event, around 9 in the morning. He asked for business. Fare search attached.",
+  "verifier": "verifiers/verifier_004.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/004/fare_search.csv"
+  }
+}

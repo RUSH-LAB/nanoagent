@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Changes,Direction,Flight,From,Departs,To,Arrives,Duration
+ZDLQ-WCNZ,Delta Air Lines,Economy,274.00,Available,No,With fee,Outbound,DL 1748,IAD,{{+19d>work-1d}} 07:05,ATL,{{+19d>work-1d}} 09:10,2h 05m
+ZDLQ-WCNZ,Delta Air Lines,Economy,274.00,Available,No,With fee,Outbound,DL 1093,ATL,{{+19d>work-1d}} 10:25,LAX,{{+19d>work-1d}} 11:55,4h 30m
+SZWK-QJTQ,United Airlines,Economy,239.00,Sold out,No,With fee,Outbound,UA 1196,IAD,{{+19d>work-1d}} 08:00,LAX,{{+19d>work-1d}} 10:39,5h 39m
+8XJS-GW9V,United Airlines,Economy Plus,318.00,Available,No,With fee,Outbound,UA 1196,IAD,{{+19d>work-1d}} 08:00,LAX,{{+19d>work-1d}} 10:39,5h 39m
+PTXN-GSUF,United Airlines,Basic Economy,209.00,Available,No,Not allowed,Outbound,UA 1196,IAD,{{+19d>work-1d}} 08:00,LAX,{{+19d>work-1d}} 10:39,5h 39m
+QK9L-BXJ3,United Airlines,Economy,259.00,Available,No,With fee,Outbound,UA 1196,IAD,{{+19d>work-1d}} 08:00,LAX,{{+19d>work-1d}} 10:39,5h 39m
+LU5W-F5W8,United Airlines,Economy,281.00,Available,No,With fee,Outbound,UA 2033,IAD,{{+19d>work-1d}} 12:15,LAX,{{+19d>work-1d}} 14:58,5h 43m
+DSUD-R7KG,United Airlines,Premium Economy,598.00,Available,No,With fee,Outbound,UA 1196,IAD,{{+19d>work-1d}} 08:00,LAX,{{+19d>work-1d}} 10:39,5h 39m

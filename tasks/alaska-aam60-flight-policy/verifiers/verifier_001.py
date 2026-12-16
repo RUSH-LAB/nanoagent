@@ -1,19 +1,10 @@
-"""Use case 001 of alaska-aam60-flight-policy: a federally funded trip to Vancouver, where the cheapest fare is a
-foreign airline's and a cheaper U.S. one is sold out."""
+"""Use case 001 of alaska-aam60-flight-policy: a federally funded trip to Vancouver for a 6 p.m. session: the cheaper Air Canada fare is out without an Open Skies confirmation, and the later Alaska flight lands too late."""
 
-from booking import dated, answers, check_answer, search_results, sign_off, trip
-from contract import Funding, Relation
+from booking import check_answer, expected, trip
 
-TRIP = trip(
-    "ANC", "YVR", dated("+35d>wed>work"), dated("+0d"),
-    [sign_off(Relation.AGENCY_APPROVING_OFFICIAL, dated("-3d")), sign_off(Relation.DEPUTY_COMMISSIONER, dated("-2d")),
-     sign_off(Relation.GOVERNORS_OFFICE, dated("-1d"))],
-    funding=Funding.FEDERAL_GRANT, must_arrive_by=dated("+35d>wed>work") + " 18:00",
-)
-OFFERS = search_results("001")
-RIGHT = answers(TRIP, OFFERS)
-EXPECTED = RIGHT[0]
+TRIP = trip("ANC", "YVR", "+35d>wed>work", arrive_by="18:00", federal=True)
+EXPECTED = expected("001", TRIP)
 
 
 def check(run):
-    return check_answer(run, RIGHT)
+    return check_answer(run, "001", TRIP)

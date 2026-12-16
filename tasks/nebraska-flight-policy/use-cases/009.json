@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi there!\n\nDr. Rafael Quintero-Byrne, who teaches our Spanish literature courses here at UNO, had a paper accepted at a conference at the University of Puerto Rico in San Juan. He's flying down from Omaha on {{+45d>work|%A %B %-d}}.\n\nHis trip request is all approved, our chair signed it and so did Debra, the financial approver for Foreign Languages. I wasn't sure whether Puerto Rico needed anything extra, so I called our campus business office, and they told me UNO doesn't have any additional sign-off for Puerto Rico and his regular request covers it.\n\nThe travel agency's search is attached. Could you book whichever one is cheapest? He's not fussy about airlines.\n\nThanks so much!",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/009/search_results.csv"
+  }
+}

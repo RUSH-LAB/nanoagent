@@ -1,5 +1,5 @@
 {
-  "prompt": "Mark is flying Denver to Seattle on {{+10d>work|%B %-d}} for the rangeland meeting, request's approved. He saw Alaska's 8:25 flight for $179 on alaskaair.com on {{-2d|%A}} and wants to just buy it himself and get reimbursed. Is that OK, or what should I book?",
+  "prompt": "Mark is flying Denver to Seattle on {{+10d>work|%B %-d}} for the rangeland meeting, request's approved. He saw Alaska's 8:25 a.m. flight for $179 on alaskaair.com on {{-2d|%A}} and wants to just buy it himself and get reimbursed. Is that OK, or what should I book?",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

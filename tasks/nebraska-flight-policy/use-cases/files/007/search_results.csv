@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+FKZH-W6XD,United Airlines,Economy,412.00,Available,No,Outbound,UA 2245,OMA,{{+18d>work}} 08:20,ORD,{{+18d>work}} 09:50,1h 30m
+FKZH-W6XD,United Airlines,Economy,412.00,Available,No,Outbound,UA 5876,ORD,{{+18d>work}} 11:05,YUL,{{+18d>work}} 14:10,2h 05m
+DR93-4P7Z,Delta Air Lines,Economy,398.00,Sold out,No,Outbound,DL 1781,OMA,{{+18d>work}} 06:00,DTW,{{+18d>work}} 09:12,2h 12m
+DR93-4P7Z,Delta Air Lines,Economy,398.00,Sold out,No,Outbound,DL 4950,DTW,{{+18d>work}} 10:30,YUL,{{+18d>work}} 12:05,1h 35m
+4QR5-8MQ2,Delta Air Lines,Economy,405.00,Available,No,Outbound,DL 2509,OMA,{{+18d>work}} 07:05,MSP,{{+18d>work}} 08:30,1h 25m
+4QR5-8MQ2,Delta Air Lines,Economy,405.00,Available,No,Outbound,DL 4312,MSP,{{+18d>work}} 09:55,YUL,{{+18d>work}} 13:42,2h 47m
+6EYV-ERWM,Delta Air Lines,First,689.00,Available,Yes,Outbound,DL 2509,OMA,{{+18d>work}} 07:05,MSP,{{+18d>work}} 08:30,1h 25m
+6EYV-ERWM,Delta Air Lines,First,689.00,Available,Yes,Outbound,DL 4312,MSP,{{+18d>work}} 09:55,YUL,{{+18d>work}} 13:42,2h 47m
+ZMYC-2TB5,American Airlines,Economy,437.00,Available,No,Outbound,AA 3412,OMA,{{+18d>work}} 10:15,ORD,{{+18d>work}} 11:46,1h 31m
+ZMYC-2TB5,American Airlines,Economy,437.00,Available,No,Outbound,AA 3985,ORD,{{+18d>work}} 13:10,YUL,{{+18d>work}} 16:15,2h 05m

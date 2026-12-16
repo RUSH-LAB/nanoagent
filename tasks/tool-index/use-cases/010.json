@@ -1,0 +1,7 @@
+{
+  "prompt": "We generated these tools from the orders API spec and the descriptions are basically the raw Markdown docs. Can you give me the compact one-line index for them?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "orders-api-tools.json": "use-cases/files/010/orders-api-tools.json"
+  }
+}

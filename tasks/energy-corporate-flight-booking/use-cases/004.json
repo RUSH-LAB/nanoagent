@@ -1,5 +1,5 @@
 {
-  "prompt": "From Sam Okafor: \"Hi, could you book my next home visit? Phoenix to Boston on {{+21d|%B %-d}}, back on {{+24d|%B %-d}}. My manager already approved it. The family's still in our house in Boston.\" For the file: Sam's Phoenix assignment started {{-67d|%B %-d}} and finishes {{+23d|%B %-d}}, Boston is 2,754 miles by road, and Sam's last home visit left on {{-6d|%B %-d}}. Search results attached.",
+  "prompt": "From Sam Okafor: \"Hi, could you book my next home visit? Phoenix to Boston on {{+21d|%B %-d}}, back on {{+24d|%B %-d}}. My manager already approved it. The family's still in our house in Boston.\" For the file: Sam's Phoenix assignment started {{-67d|%B %-d, %Y}} and finishes {{+330d|%B %-d, %Y}}, Boston is 2,754 miles by road, and Sam's last home visit left on {{-6d|%B %-d}}. Search results attached.",
   "verifier": "verifiers/verifier_004.py",
   "dates": "relative",
   "files": {

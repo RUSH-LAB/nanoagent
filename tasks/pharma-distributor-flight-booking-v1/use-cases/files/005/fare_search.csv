@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+3d|%Y%m%d}}-01,Frontier Airlines,Economy,"Non-refundable, no changes",129.00,F9 2110,DEN,{{+3d}} 06:15,SLC,{{+3d}} 07:30,1h 15m
+{{+3d|%Y%m%d}}-02,Southwest Airlines,Economy,"Non-refundable, changes for a fee",179.00,WN 4402,DEN,{{+3d}} 07:25,SLC,{{+3d}} 08:40,1h 15m
+{{+3d|%Y%m%d}}-03,United Airlines,Economy,"Non-refundable, changes for a fee",205.00,UA 1088,DEN,{{+3d}} 08:40,SLC,{{+3d}} 09:55,1h 15m
+{{+3d|%Y%m%d}}-04,Delta Air Lines,Economy,"Non-refundable, changes for a fee",188.00,DL 3341,DEN,{{+3d}} 09:55,SLC,{{+3d}} 11:10,1h 15m

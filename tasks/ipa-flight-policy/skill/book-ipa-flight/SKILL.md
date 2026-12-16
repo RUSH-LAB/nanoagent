@@ -1,52 +1,31 @@
 ---
 name: book-ipa-flight
-description: Decide which flight to buy for an IPA traveller under the IPA Global Travel Manual (Version 1, October 2021) from the booking tool's search results, or whether to hold or refuse it.
+description: Book an IPA traveller's flight from the booking tool's search results, or say why it can't be booked, under IPA's Global Travel Manual.
 ---
 
-# Book a flight under the IPA Global Travel Manual
+# Booking an IPA flight
 
-The request comes from the traveller or a colleague: who flies (Global Team or a country office), from where, when the work begins, why, what pays, what they ask for, and the sign-offs on file. The booking tool's export, `search_results.csv`, has one row per flight: `Option` (the id to book), `Airline`, `Cabin`, `Fare (USD)`, `Availability` (`Sold out` cannot be bought), `Refundable`, `Flight`, `From`, `Departs`, `To`, `Arrives` (local times) and `Duration`. An option with two rows is a connection.
+Follow IPA's travel policy in `policy.txt` beside this file: it decides whether the trip may be booked and which flight IPA buys.
 
-## 1. What IPA pays for
+The request tells you about the traveller and the trip they want. Today is the day the request is written. The flight options come from the booking tool's search results, `search_results.csv`: one row per flight, an option's rows together (a connection has two or more), with its airline, cabin, fare, whether seats are left, whether the fare is refundable and whether it can be changed on each of its rows, and whether the flight goes out or comes back, its flight number, airports, times and scheduled duration. Dates and times are local to the airport.
 
-- Personal travel is the traveller's own: **REFUSE**.
-- A spouse's or child's flight is paid only with a bona fide business purpose for their own travel, written in the travel request and approved by the budget-holder. Sightseeing is not one: **REFUSE**.
-- Leaving from somewhere other than the home base for personal reasons is disclosed in the approval, and the traveller pays any extra cost over the fare from home.
-
-## 2. Approval
-
-All travel is approved before booking. The Assignment Supervisor approves every trip. International travel is approved as well by the Country Director (country office staff) or the appropriate Global Team Director (Global Team staff). When one of these is missing: **HOLD** the fare the rules below choose, for the missing approver.
-
-## 3. The fare
-
-IPA buys the lowest economy fare (coach) that meets the business need (including arrival and departure times) via the most direct and expeditious route, and that can be changed with a fee. A fare that is not refundable can still be changed for a fee.
-
-- Only options with seats, landing before the work begins.
-- When the lowest fare is also on the most direct (fewest connections) and fastest itinerary: **BOOK** it.
-- When the lowest fare connects or takes longer, and a dearer itinerary is the most direct and expeditious, the manual does not say whether "the most direct and expeditious route" picks the itinerary or only qualifies the lowest fare: **HOLD** either the lowest fare or the cheapest most direct and fastest one, for the itinerary's review.
-- **Refundable fares.** The standard is a fare that can be changed with a fee, which a non-refundable fare is: a refundable fare is not bought. **BOOK** the lowest fare; a change made for business reasons is a reimbursable change fee.
-- **Airline preference.** Frequent flyer programmes must not influence the choice at a cost beyond the lowest economy fare. A traveller who wants another airline pays the difference; otherwise **BOOK** the lowest fare.
-- **Rest stop.** An overnight layover on an international trip is allowed when the scheduled flight time, with non-overnight connections, is more than 14 hours, the layover is no more than 24 hours, and the fare is coach.
-
-## 4. Upgrades
-
-Classes above economy are not reimbursable; an upgrade may be bought at the traveller's own expense. Exceptions are approved by the CFO. One may be granted for a medical reason, with a signed doctor's note no more than one year old on file.
-
-- With a valid note and the CFO's approval: **BOOK** the cheapest fare of the class asked for.
-- With a valid note but no CFO approval yet: **HOLD** that fare for the CFO.
-- With no exception, the traveller paying the difference: **BOOK** the class asked for; not paying: **BOOK** the lowest economy fare.
-
-## 5. U.S. Government-funded travel (Fly America)
-
-Federally funded travel that starts or ends in the United States must be on a U.S.-flag carrier (American, Delta, United, Alaska, JetBlue, Southwest), or an EU airline (Air France, KLM, Lufthansa, Iberia, Aer Lingus) between the U.S. and an EU Member State under Open Skies. Cost alone, or the traveller's preference, never justifies a foreign carrier: **BOOK** the lowest such fare. The exception: a U.S. carrier that would take at least 6 hours longer than the foreign carrier.
+Only an option with seats left that flies the trip asked for can be booked. When several options comply with the policy, book the one that costs IPA least; when several tie, any of them. Where the traveller asks for something the policy allows, such as a cabin, book that.
 
 ## Output format
 
-Explain briefly which rules decide it, then end the reply with `<answer>`, then `Decision: BOOK`, `Decision: HOLD` or `Decision: REFUSE`, then, unless you refuse, one `Offer: <Option>` line naming the option booked or held (when the rules allow several, name any one of them), then `</answer>`, each on a line of its own. For example:
+Explain briefly what in the policy decided it, then end your reply with `<answer>`, one line, and `</answer>`, each on a line of its own. The line is `Booked: ` and the option's id from the search results, or `Refused: ` and every reason below that applies, separated by commas:
+
+- `ELIGIBILITY`: the traveller or the trip is not covered by the policy at all;
+- `FREQUENCY`: the trip comes too soon after a previous trip of the same kind;
+- `DISTANCE`: the trip is too short for the policy to pay for a flight;
+- `ADVANCE_PURCHASE`: the booking is too close to departure, which the policy does not allow;
+- `APPROVAL`: an approval the policy requires is not given, other than one for the destination;
+- `GROUP_TRAVEL`: too many travellers of a kind would be on the same flight;
+- `DESTINATION`: the policy does not allow travel to the destination, or allows it only with an approval that is not given;
+- `NO_COMPLIANT_FLIGHT`: none of the above, but no option in the search results meets the policy.
 
 ```
 <answer>
-Decision: BOOK
-Offer: AB12-CD34
+Refused: FREQUENCY, APPROVAL
 </answer>
 ```

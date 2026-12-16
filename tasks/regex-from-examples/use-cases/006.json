@@ -1,0 +1,4 @@
+{
+  "prompt": "We're adding Canadian addresses to checkout and I need the pattern for the postal code field. We store it the way Canada Post prints it: letter, digit, letter, one space, digit, letter, digit, all capitals. Some letters never appear anywhere in a postal code, D, F, I, O, Q and U, and W and Z are never the first letter. Can you write it?",
+  "verifier": "verifiers/verifier_006.py"
+}

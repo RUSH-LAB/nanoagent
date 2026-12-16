@@ -1,0 +1,7 @@
+{
+  "prompt": "quick one for a unit test: MinHash value of these character shingles from a product title, just a single hash function, seed 31337",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "shingles.json": "use-cases/files/008/shingles.json"
+  }
+}

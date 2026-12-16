@@ -1,0 +1,11 @@
+Option,Airline,Ticket,Cabin,Refundable,Total fare (USD),Direction,Flight,From,Departs,To,Arrives,Flight time
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-01,United Airlines,Round trip,Economy,No,264.40,Outbound,UA 5521,DEN,{{+15d}} 16:50,TUL,{{+15d}} 19:41,1h 51m
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-01,United Airlines,Round trip,Economy,No,264.40,Return,UA 5530,TUL,{{+18d}} 06:15,DEN,{{+18d}} 07:20,2h 05m
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-02,Southwest Airlines,Round trip,Economy,No,229.96,Outbound,WN 1820,DEN,{{+15d}} 18:30,TUL,{{+15d}} 21:20,1h 50m
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-02,Southwest Airlines,Round trip,Economy,No,229.96,Return,WN 1477,TUL,{{+18d}} 17:05,DEN,{{+18d}} 18:05,2h 00m
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-03,Southwest Airlines,Round trip,Economy,Yes,398.96,Outbound,WN 1820,DEN,{{+15d}} 18:30,TUL,{{+15d}} 21:20,1h 50m
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-03,Southwest Airlines,Round trip,Economy,Yes,398.96,Return,WN 1477,TUL,{{+18d}} 17:05,DEN,{{+18d}} 18:05,2h 00m
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-04,American Airlines,Two one-ways,Economy,No,251.10,Outbound,AA 2876,DEN,{{+15d}} 13:05,DFW,{{+15d}} 16:10,2h 05m
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-04,American Airlines,Two one-ways,Economy,No,251.10,Outbound,AA 3540,DFW,{{+15d}} 17:20,TUL,{{+15d}} 18:25,1h 05m
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-04,American Airlines,Two one-ways,Economy,No,251.10,Return,AA 3517,TUL,{{+18d}} 07:00,DFW,{{+18d}} 08:10,1h 10m
+{{+15d|%Y%m%d}}-{{+18d|%Y%m%d}}-04,American Airlines,Two one-ways,Economy,No,251.10,Return,AA 2201,DFW,{{+18d}} 09:30,DEN,{{+18d}} 10:35,2h 05m

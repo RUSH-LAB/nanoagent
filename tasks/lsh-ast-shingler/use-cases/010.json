@@ -1,0 +1,7 @@
+{
+  "prompt": "Next one for the dedup index is the async price fetcher. 4-shingles into shingles.csv, please.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "fetch_prices.py": "use-cases/files/010/fetch_prices.py"
+  }
+}

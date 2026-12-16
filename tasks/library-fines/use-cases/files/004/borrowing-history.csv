@@ -1,0 +1,8 @@
+Date,Activity,Barcode,Title,Format,Amount
+05/04/2026,Checked out,30614008812345,Fourth Wing,Book,
+05/04/2026,Checked out,30614008819901,Iron Flame,Book,
+05/11/2026,Checked out,30614007703318,Barbie,DVD,
+05/22/2026,Returned,30614007703318,Barbie,DVD,
+07/01/2026,Declared lost,30614008812345,Fourth Wing,Book,28.99
+07/01/2026,Declared lost,30614008819901,Iron Flame,Book,29.99
+07/20/2026,Returned,30614008819901,Iron Flame,Book,

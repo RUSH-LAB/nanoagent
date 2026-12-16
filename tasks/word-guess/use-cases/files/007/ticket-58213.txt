@@ -1,0 +1,27 @@
+Ticket #58213 - "The game says the answer isn't a word??"
+Status: Open    Priority: Normal    Channel: In-app feedback
+Requester: Mira K. (player id 88140)
+Created: 2025-12-25 10:14 PST
+
+--- Message from Mira K., 2025-12-25 10:14 PST ---
+Hi, today's puzzle (#299) is broken. I'm 100% sure the answer was OTTER because my
+friend got it, but when I typed it the game wouldn't take it. Twice! Then I ran out
+of tries and it told me I lost. Here's everything I typed, copied from my history
+screen:
+
+  outer
+  OTTER
+  tower
+  older
+  water
+  otter
+  enter
+  other
+  after
+  otter
+
+Please fix this, I had a 41 day streak :(
+
+--- Internal note from Dev (support), 2025-12-25 11:02 PST ---
+Forwarding to engineering. Can someone confirm what the game should have shown for
+each of these?

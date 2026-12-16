@@ -1,0 +1,5 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+25d>work|%Y%m%d}}-01,British Airways,Scheduled,Business,3,Web fare,2900.00,BA 178,JFK,{{+25d>work}} 18:30,LHR,{{+25d>work+1d}} 06:40,7h 10m
+{{+25d>work|%Y%m%d}}-02,American Airlines,Scheduled,Business,3,Corporate,3350.00,AA 100,JFK,{{+25d>work}} 18:15,LHR,{{+25d>work+1d}} 06:25,7h 10m
+{{+25d>work|%Y%m%d}}-03,Virgin Atlantic,Scheduled,Business,3,Published,3180.00,VS 4,JFK,{{+25d>work}} 20:00,LHR,{{+25d>work+1d}} 08:05,7h 05m
+{{+25d>work|%Y%m%d}}-04,Virgin Atlantic,Scheduled,Economy,3,Published,890.00,VS 4,JFK,{{+25d>work}} 20:00,LHR,{{+25d>work+1d}} 08:05,7h 05m

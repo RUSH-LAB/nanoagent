@@ -49,3 +49,14 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #48 (aneesha2500, an127): Tasks of an127: cases 006-010 for four tasks, a rounding fix, and new task harness-run-comparison
+- Merged: yes
+- What changed: added use cases 006-010 (use-cases/006.json-010.json, files/006-010/ with MBPP test-split solutions and, in 006, a non-.py assignment sheet; verifiers/verifier_006.py-010.py using the existing tagger.py). Skill, cases 001-005 and tagger.py unchanged.
+- Review points it touches:
+  - Decision (revise, small fix: answer order depends on the computer's file-name sort, case 004's Node.py): not addressed; tagger.py and the skill's "sorted by file name" are unchanged.
+  - Verifier, Corner cases: unchanged; the new cases add look-alikes (self.items.pop() in a method, if inside a comprehension, set(...), a non-.py file in the folder), a 10-file batch and an all-none batch.
+  - Difficulty: PR's Codex pilot 10/10 right, 4.9 mean tool calls.
+- Your update:

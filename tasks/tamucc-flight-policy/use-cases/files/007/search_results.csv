@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Fare type,Availability,Contract,Flight,From,Departs,To,Arrives,Duration
+J9EX-4LKP,Copa Airlines,Economy,418.00,Non-refundable,Available,,CM 382,IAH,{{+40d>work-1d}} 08:20,PTY,{{+40d>work-1d}} 13:10,3h 50m
+Q7FN-X4JA,American Airlines,Economy,604.00,Non-refundable,Available,,AA 2457,IAH,{{+40d>work-1d}} 07:00,MIA,{{+40d>work-1d}} 10:35,2h 35m
+Q7FN-X4JA,American Airlines,Economy,604.00,Non-refundable,Available,,AA 1153,MIA,{{+40d>work-1d}} 12:15,PTY,{{+40d>work-1d}} 15:10,2h 55m
+5GWC-R8VD,United Airlines operated by Copa Airlines,Economy,466.00,Non-refundable,Available,,UA 6801,IAH,{{+40d>work-1d}} 08:20,PTY,{{+40d>work-1d}} 13:10,3h 50m
+TB6R-Q3NH,Avianca,Economy,389.00,Non-refundable,Available,,AV 595,IAH,{{+40d>work-1d}} 06:40,SAL,{{+40d>work-1d}} 09:15,2h 35m
+TB6R-Q3NH,Avianca,Economy,389.00,Non-refundable,Available,,AV 634,SAL,{{+40d>work-1d}} 10:30,PTY,{{+40d>work-1d}} 13:20,1h 50m
+MZ2T-7HBU,United Airlines,Economy,539.00,Non-refundable,Available,,UA 1489,IAH,{{+40d>work-1d}} 17:05,PTY,{{+40d>work-1d}} 21:55,3h 50m
+8RLS-D5YK,Copa Airlines,Business,1280.00,Non-refundable,Available,,CM 382,IAH,{{+40d>work-1d}} 08:20,PTY,{{+40d>work-1d}} 13:10,3h 50m

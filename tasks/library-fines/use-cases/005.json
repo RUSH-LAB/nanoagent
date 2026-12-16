@@ -1,0 +1,8 @@
+{
+  "prompt": "I paid some of my fines at the desk already but I'm not sure the rest of what Harbor View is asking for adds up. Here's my borrowing history and their fines page. Could you go item by item and tell me what's still owed after what I paid?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/005/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/005/fines-policy.txt"
+  }
+}

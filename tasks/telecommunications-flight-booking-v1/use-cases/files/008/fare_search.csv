@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+12d>work|%Y%m%d}}-01,United Airlines,Economy,"Non-refundable, changes for a fee",310.00,UA 1810,LAS,{{+12d>work}} 07:00,ORD,{{+12d>work}} 12:55,3h 55m
+{{+12d>work|%Y%m%d}}-02,United Airlines,First,"Non-refundable, changes for a fee",289.00,UA 1810,LAS,{{+12d>work}} 07:00,ORD,{{+12d>work}} 12:55,3h 55m
+{{+12d>work|%Y%m%d}}-03,American Airlines,Economy,"Non-refundable, changes for a fee",335.00,AA 1204,LAS,{{+12d>work}} 08:20,ORD,{{+12d>work}} 14:10,3h 50m

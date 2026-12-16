@@ -1,0 +1,2 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+19d>work|%Y%m%d}}-01,American Airlines,Scheduled,Economy,3,Published,312.00,AA 819,MIA,{{+19d>work}} 11:30,PAP,{{+19d>work}} 13:25,1h 55m

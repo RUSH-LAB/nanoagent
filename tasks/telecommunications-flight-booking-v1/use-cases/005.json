@@ -1,0 +1,8 @@
+{
+  "prompt": "Hannah Weiss, our lead engineer on the AT&T Europe interconnect, is flying Washington Dulles to Madrid on {{+21d>work|%B %-d}}. The AT&T sponsor approved the trip and pre-approved business class for it. She picked United 120, leaving 5:30 p.m. and landing 7:30 the next morning. Search attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/005/fare_search.csv"
+  }
+}

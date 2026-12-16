@@ -49,3 +49,19 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #49 (as620-rgb, as620 and yh207): Add use cases 006-010 to the ten tasks of as620 and yh207
+- Merged: no: the PR's contact-deduplicator cases 006-010 were written against the student's solver from before the staff rebuild (commits 020d2087e, f5389ceca: phone numbers compared with libphonenumber in E.164, read in the person's country). Their verifiers call contacts.expected(case, file[, columns]) without a region, and the PR states its case 009 expects phones with and without +1 not to match, the rule the staff fix replaced. On the merged branch `./run.sh check` with cases widened to 001-010 fails on contact-deduplicator 006-010 (verifier_010.py: AttributeError: 'tuple' object has no attribute 'upper' in phonenumbers.parse; 006-009 fail to load). The PR is merged whole or not at all. The other nine tasks' cases pass the stock check (only the expected 001-005 line) and the widened check.
+- What changed: added use cases 006-010 (an iPhone vCard, a Google export, an Outlook export, a Mac vCard, a Google export with Lisbon and Tokyo numbers; verifier_006.py-010.py calling contacts.expected(case, file) or with a column tuple, with no region).
+- Review points it touches:
+  - Decision (revise: compare phones with libphonenumber in E.164, read in the person's country): already done by staff on the branch; the PR's cases predate it and its case 009 is described as phones with and without +1 not matching, the rule the staff fix replaced.
+  - Verifier: the new verifiers do not load against the rebuilt contacts.py (no region argument).
+- Your update:
+
+### PR #50 (as620-rgb, as620 and yh207): pi-sketch and pi-sketch-v2: pi with a streaming file profile (reservoir sampling, KMV, Count-Min), and our report
+- Merged: no: the PR is stacked on #49 and carries its commit f792c8cce (the same cases 006-010), so merging it brings in #49's contact-deduplicator cases, which fail against the staff-rebuilt solver (widened `./run.sh check task=contact-deduplicator` on the merged branch: cases 006-010 fail to load). Its own commits add harnesses/pi-sketch, harnesses/pi-sketch-v2 and reports/as620/ and change no task.
+- What changed: for this task, the same use cases 006-010 as PR #49 (no other change).
+- Review points it touches: as for PR #49 above.
+- Your update:

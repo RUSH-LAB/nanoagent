@@ -48,3 +48,18 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #49 (as620-rgb, as620 and yh207): Add use cases 006-010 to the ten tasks of as620 and yh207
+- Merged: no: the PR's contact-deduplicator cases 006-010 were written against the student's solver from before the staff rebuild (commits 020d2087e, f5389ceca: phone numbers compared with libphonenumber in E.164, read in the person's country). Their verifiers call contacts.expected(case, file[, columns]) without a region, and the PR states its case 009 expects phones with and without +1 not to match, the rule the staff fix replaced. On the merged branch `./run.sh check` with cases widened to 001-010 fails on contact-deduplicator 006-010 (verifier_010.py: AttributeError: 'tuple' object has no attribute 'upper' in phonenumbers.parse; 006-009 fail to load). The PR is merged whole or not at all. The other nine tasks' cases pass the stock check (only the expected 001-005 line) and the widened check.
+- What changed: added use cases 006-010 (screens of Algolia 2017, Lucira Health 2015, Clipboard 2026, Embark Trucks 2019, Heap 2015 from the attached YC directory export; verifier_006.py-010.py). Skill, cases 001-005 and the shared solver unchanged.
+- Review points it touches:
+  - Decision (revise: look the company up on YC's public directory and the web, judge competitors by what companies do, fund-style criteria): not addressed; the new cases keep the attached export, the second-industry-tag competitor rule and the risk-score rubric.
+- Your update:
+
+### PR #50 (as620-rgb, as620 and yh207): pi-sketch and pi-sketch-v2: pi with a streaming file profile (reservoir sampling, KMV, Count-Min), and our report
+- Merged: no: the PR is stacked on #49 and carries its commit f792c8cce (the same cases 006-010), so merging it brings in #49's contact-deduplicator cases, which fail against the staff-rebuilt solver (widened `./run.sh check task=contact-deduplicator` on the merged branch: cases 006-010 fail to load). Its own commits add harnesses/pi-sketch, harnesses/pi-sketch-v2 and reports/as620/ and change no task.
+- What changed: for this task, the same use cases 006-010 as PR #49 (no other change).
+- Review points it touches: as for PR #49 above.
+- Your update:

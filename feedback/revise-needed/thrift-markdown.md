@@ -49,3 +49,13 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #58 (chloep23, NetID not given in the PR; Chloe Park): Chloe Park: added library-fines task and cases 006–010 for four existing tasks
+- Merged: yes
+- What changed: added use cases 006-010 (colour-of-the-week markdowns: purple with maybe no purple tags out, yellow on the book table with small prices, white half off on the seasonal rail, and two more; each attaches tagged_items.csv; verifier_006.py-010.py). Skill, cases 001-005 and the solver unchanged.
+- Review points it touches:
+  - Decision (revise: every prompt attaches a till export that would already know the price; the items should be typed or photographed, or the shop's donation sheet attached): not addressed; the new cases also attach tagged_items.csv.
+  - Difficulty: PR's Codex pilot 4.0 mean tool calls.
+- Your update:

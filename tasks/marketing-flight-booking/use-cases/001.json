@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you book Jess Moreno from JFK to Chicago O'Hare on {{+12d>work|%A, %B %-d}}? She'd like to leave around 8 a.m. for the client pitch. The fare search from Concur is attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/001/fare_search.csv"
+  }
+}

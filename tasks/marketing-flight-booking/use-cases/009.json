@@ -1,0 +1,8 @@
+{
+  "prompt": "Booking Chidi Okafor JFK to Lagos on {{+21d>work|%B %-d}}, the late-evening departures around 9 p.m., for the telecom client's campaign launch. Lagos is a 4 on the risk page. Economy is fine. Search attached.",
+  "verifier": "verifiers/verifier_009.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/009/fare_search.csv"
+  }
+}

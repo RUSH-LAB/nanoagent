@@ -1,0 +1,11 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Changes,Direction,Flight,From,Departs,To,Arrives,Duration
+52AF-4EXM,Emirates,Economy,1019.00,Sold out,No,With fee,Outbound,EK 720,NBO,{{+31d>mon>work-1d}} 00:55,DXB,{{+31d>mon>work-1d}} 07:05,5h 10m
+52AF-4EXM,Emirates,Economy,1019.00,Sold out,No,With fee,Outbound,EK 231,DXB,{{+31d>mon>work-1d}} 09:05,IAD,{{+31d>mon>work-1d}} 15:05,15h 00m
+HJ3Y-ZZPK,Qatar Airways,Economy,978.00,Available,No,With fee,Outbound,QR 1340,NBO,{{+31d>mon>work-1d}} 23:55,DOH,{{+31d>mon>work}} 05:05,5h 10m
+HJ3Y-ZZPK,Qatar Airways,Economy,978.00,Available,No,With fee,Outbound,QR 707,DOH,{{+31d>mon>work}} 08:20,IAD,{{+31d>mon>work}} 14:45,14h 25m
+RJQZ-N7H6,KLM,Economy,1064.00,Available,No,With fee,Outbound,KL 566,NBO,{{+31d>mon>work-2d}} 23:25,AMS,{{+31d>mon>work-1d}} 06:15,8h 50m
+RJQZ-N7H6,KLM,Economy,1064.00,Available,No,With fee,Outbound,KL 651,AMS,{{+31d>mon>work-1d}} 10:00,IAD,{{+31d>mon>work-1d}} 12:20,8h 20m
+ZNYA-TE76,KLM,Premium Economy,1890.00,Available,No,With fee,Outbound,KL 566,NBO,{{+31d>mon>work-2d}} 23:25,AMS,{{+31d>mon>work-1d}} 06:15,8h 50m
+ZNYA-TE76,KLM,Premium Economy,1890.00,Available,No,With fee,Outbound,KL 651,AMS,{{+31d>mon>work-1d}} 10:00,IAD,{{+31d>mon>work-1d}} 12:20,8h 20m
+6NZJ-B892,Lufthansa,Economy,1131.00,Available,No,With fee,Outbound,LH 591,NBO,{{+31d>mon>work-2d}} 22:10,FRA,{{+31d>mon>work-1d}} 05:30,9h 20m
+6NZJ-B892,Lufthansa,Economy,1131.00,Available,No,With fee,Outbound,LH 418,FRA,{{+31d>mon>work-1d}} 10:05,IAD,{{+31d>mon>work-1d}} 13:05,9h 00m

@@ -1,0 +1,5 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+9d>work|%Y%m%d}}-01,United Airlines,Economy,"Non-refundable, changes for a fee",288.00,UA 1402,JFK,{{+9d>work}} 08:00,DEN,{{+9d>work}} 10:25,4h 25m
+{{+9d>work|%Y%m%d}}-02,JetBlue,Economy,"Non-refundable, changes for a fee",199.00,B6 2023,JFK,{{+9d>work}} 06:00,DEN,{{+9d>work}} 08:25,4h 25m
+{{+9d>work|%Y%m%d}}-03,Frontier Airlines,Economy,"Non-refundable, no changes",151.00,F9 1640,JFK,{{+9d>work}} 10:30,DEN,{{+9d>work}} 12:55,4h 25m
+{{+9d>work|%Y%m%d}}-04,Delta Air Lines,Economy,"Non-refundable, changes for a fee",264.00,DL 1171,JFK,{{+9d>work}} 09:10,DEN,{{+9d>work}} 11:42,4h 32m

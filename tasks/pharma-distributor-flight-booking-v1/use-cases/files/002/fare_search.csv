@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+15d>work|%Y%m%d}}-01,American Airlines,Economy,"Basic economy, no changes or refunds",158.00,AA 1102,PHL,{{+15d>work}} 08:05,DFW,{{+15d>work}} 10:40,3h 35m
+{{+15d>work|%Y%m%d}}-02,American Airlines,Economy,"Non-refundable, changes for a fee",214.00,AA 1102,PHL,{{+15d>work}} 08:05,DFW,{{+15d>work}} 10:40,3h 35m
+{{+15d>work|%Y%m%d}}-03,American Airlines,Economy,"Refundable",489.00,AA 1102,PHL,{{+15d>work}} 08:05,DFW,{{+15d>work}} 10:40,3h 35m
+{{+15d>work|%Y%m%d}}-04,Spirit Airlines,Economy,"Non-refundable, no changes",149.00,NK 211,PHL,{{+15d>work}} 14:30,DFW,{{+15d>work}} 17:05,3h 35m
+{{+15d>work|%Y%m%d}}-05,United Airlines,Economy,"Non-refundable, changes for a fee",199.00,UA 1580,PHL,{{+15d>work}} 06:00,IAH,{{+15d>work}} 08:40,3h 40m
+{{+15d>work|%Y%m%d}}-05,United Airlines,Economy,"Non-refundable, changes for a fee",199.00,UA 2210,IAH,{{+15d>work}} 10:00,DFW,{{+15d>work}} 11:05,1h 05m

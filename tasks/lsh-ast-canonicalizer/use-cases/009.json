@@ -1,0 +1,8 @@
+{
+  "prompt": "I just did a big rename pass on our chat bot's handlers.py and kept the old one as handlers_backup.py. I only meant to change names, nothing else. Could you make name-neutral versions of both so I can diff them and see whether anything else slipped in?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "handlers.py": "use-cases/files/009/handlers.py",
+    "handlers_backup.py": "use-cases/files/009/handlers_backup.py"
+  }
+}

@@ -1,0 +1,7 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+13d>work|%Y%m%d}}-01,American Airlines,Economy,"Non-refundable, changes for a fee",412.00,AA 1402,DFW,{{+13d>work}} 09:00,ATL,{{+13d>work}} 12:05,2h 05m
+{{+13d>work|%Y%m%d}}-02,American Airlines,Economy,"Refundable",688.00,AA 1402,DFW,{{+13d>work}} 09:00,ATL,{{+13d>work}} 12:05,2h 05m
+{{+13d>work|%Y%m%d}}-03,Delta Air Lines,Economy,"Non-refundable, changes for a fee",298.00,DL 1544,DFW,{{+13d>work}} 10:30,ATL,{{+13d>work}} 13:30,2h 00m
+{{+13d>work|%Y%m%d}}-04,United Airlines,Economy,"Non-refundable, changes for a fee",265.00,UA 1820,DFW,{{+13d>work}} 08:15,IAH,{{+13d>work}} 09:20,1h 05m
+{{+13d>work|%Y%m%d}}-04,United Airlines,Economy,"Non-refundable, changes for a fee",265.00,UA 2115,IAH,{{+13d>work}} 10:20,ATL,{{+13d>work}} 13:00,1h 40m
+{{+13d>work|%Y%m%d}}-05,Spirit Airlines,Economy,"Non-refundable, no changes",129.00,NK 803,DFW,{{+13d>work}} 14:20,ATL,{{+13d>work}} 17:25,2h 05m

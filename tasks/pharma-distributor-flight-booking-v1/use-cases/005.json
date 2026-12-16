@@ -1,0 +1,8 @@
+{
+  "prompt": "Senior VP sign-off is in for Omar Haddad's last-minute trip: Denver to Salt Lake City on {{+3d|%A, %B %-d}}, landing around 10 in the morning for the plant inspection. Fares attached, please book the right one.",
+  "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/005/fare_search.csv"
+  }
+}

@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+18d>work|%Y%m%d}}-01,Delta Air Lines,Economy,"Non-refundable, changes for a fee",268.00,DL 1309,DTW,{{+18d>work}} 15:05,BNA,{{+18d>work}} 16:30,1h 25m
+{{+18d>work|%Y%m%d}}-02,Southwest Airlines,Economy,"Non-refundable, changes for a fee",174.00,WN 3317,DTW,{{+18d>work}} 15:50,BNA,{{+18d>work}} 17:20,1h 30m
+{{+18d>work|%Y%m%d}}-03,Spirit Airlines,Economy,"Non-refundable, no changes",98.00,NK 905,DTW,{{+18d>work}} 17:15,BNA,{{+18d>work}} 18:45,1h 30m

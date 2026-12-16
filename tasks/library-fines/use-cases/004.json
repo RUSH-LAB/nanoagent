@@ -1,0 +1,8 @@
+{
+  "prompt": "I moved apartments this summer and two of my library books disappeared in the chaos, so Westfield marked them lost. Then one of them turned up in a box and I brought it back. I've attached my account history and their policy page. What do I owe them now?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/004/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/004/fines-policy.txt"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "My partner's away next week so it's TV time! I want to watch Paper Lanterns first, three 40 minute episodes, then Ninefold, two episodes of 50 minutes, and then catch up on Brightwater Bakes, I'm on episode 8 and episodes 8 and 9 are 25 minutes each. Nothing's leaving the service as far as I know. I can watch weekday evenings from 7 till 12:30am and weekends 11am to noon, but I'm on nights a lot, my work calendar's attached. Plan it for me?",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "calendar.ics": "use-cases/files/010/calendar.ics"
+  }
+}

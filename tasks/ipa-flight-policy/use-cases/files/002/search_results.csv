@@ -1,6 +1,6 @@
-Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
-5QNK-5G64,American Airlines,Economy,199.00,Sold out,No,Outbound,AA 1302,DCA,{{+8d>work}} 06:00,ORD,{{+8d>work}} 07:20,2h 20m
-CHYD-A8JM,United Airlines,Economy,214.00,Available,No,Outbound,UA 3512,DCA,{{+8d>work}} 06:30,EWR,{{+8d>work}} 07:45,1h 15m
-CHYD-A8JM,United Airlines,Economy,214.00,Available,No,Outbound,UA 1147,EWR,{{+8d>work}} 08:40,ORD,{{+8d>work}} 10:10,2h 30m
-B3EJ-4295,American Airlines,Economy,289.00,Available,No,Outbound,AA 2140,DCA,{{+8d>work}} 08:00,ORD,{{+8d>work}} 09:20,2h 20m
-4S7W-AHJQ,United Airlines,Economy,312.00,Available,No,Outbound,UA 618,DCA,{{+8d>work}} 10:15,ORD,{{+8d>work}} 11:40,2h 25m
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Changes,Direction,Flight,From,Departs,To,Arrives,Duration
+5QNK-5G64,American Airlines,Economy,199.00,Sold out,No,With fee,Outbound,AA 1302,DCA,{{+8d>work}} 06:00,ORD,{{+8d>work}} 07:20,2h 20m
+CHYD-A8JM,United Airlines,Economy,214.00,Available,No,With fee,Outbound,UA 3512,DCA,{{+8d>work}} 11:05,EWR,{{+8d>work}} 12:20,1h 15m
+CHYD-A8JM,United Airlines,Economy,214.00,Available,No,With fee,Outbound,UA 1147,EWR,{{+8d>work}} 13:55,ORD,{{+8d>work}} 15:35,2h 40m
+B3EJ-4295,American Airlines,Economy,289.00,Available,No,With fee,Outbound,AA 2140,DCA,{{+8d>work}} 08:00,ORD,{{+8d>work}} 09:20,2h 20m
+4S7W-AHJQ,United Airlines,Economy,312.00,Available,No,With fee,Outbound,UA 618,DCA,{{+8d>work}} 10:15,ORD,{{+8d>work}} 11:40,2h 25m

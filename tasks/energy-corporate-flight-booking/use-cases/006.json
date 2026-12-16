@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi, Dana Whitfield on the Chicago assignment wants to head home to Minneapolis for a few days, leaving O'Hare on {{+20d|%A, %B %-d}} and flying back that {{+23d|%A}}. Her husband and kids are still at the house in Minneapolis, which is 400 miles even by road. The assignment runs {{-60d|%B %-d}} to {{+120d|%B %-d}}, her last trip home left on {{-1d|%B %-d}}, and her manager has OK'd this one. Fares are attached.",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/006/fare_search.csv"
+  }
+}

@@ -1,0 +1,9 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Changes,Direction,Flight,From,Departs,To,Arrives,Duration
+GEJ5-WY4B,United Airlines,Economy,702.00,Sold out,No,With fee,Outbound,UA 914,IAD,{{+26d>work-2d}} 18:05,CDG,{{+26d>work-1d}} 07:45,7h 40m
+R8DN-C3VU,Lufthansa,Economy,815.00,Available,No,With fee,Outbound,LH 419,IAD,{{+26d>work-2d}} 17:55,FRA,{{+26d>work-1d}} 07:50,7h 55m
+R8DN-C3VU,Lufthansa,Economy,815.00,Available,No,With fee,Outbound,LH 1028,FRA,{{+26d>work-1d}} 09:35,CDG,{{+26d>work-1d}} 10:50,1h 15m
+MVR3-K7PD,Air France,Economy,742.00,Available,No,With fee,Outbound,AF 55,IAD,{{+26d>work-2d}} 18:40,CDG,{{+26d>work-1d}} 08:15,7h 35m
+4FKS-ZP7A,United Airlines,Economy,968.00,Available,No,With fee,Outbound,UA 914,IAD,{{+26d>work-2d}} 18:05,CDG,{{+26d>work-1d}} 07:45,7h 40m
+KY2T-H6XE,Delta Air Lines,Economy,1034.00,Available,No,With fee,Outbound,DL 5874,IAD,{{+26d>work-2d}} 14:10,JFK,{{+26d>work-2d}} 15:30,1h 20m
+KY2T-H6XE,Delta Air Lines,Economy,1034.00,Available,No,With fee,Outbound,DL 264,JFK,{{+26d>work-2d}} 17:30,CDG,{{+26d>work-1d}} 06:55,7h 25m
+T2HW-9NQC,Air France,Premium Economy,1640.00,Available,No,With fee,Outbound,AF 55,IAD,{{+26d>work-2d}} 18:40,CDG,{{+26d>work-1d}} 08:15,7h 35m

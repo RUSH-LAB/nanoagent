@@ -1,0 +1,10 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+4HNB-RX2E,JetBlue,Economy,289.00,Available,No,Outbound,B6 434,BOS,{{+22d>work}} 07:00,SFO,{{+22d>work}} 10:35,6h 35m
+V9TM-6CJA,JetBlue,Business,1265.00,Available,No,Outbound,B6 434,BOS,{{+22d>work}} 07:00,SFO,{{+22d>work}} 10:35,6h 35m
+8PDU-LK3W,United Airlines,Economy,338.00,Available,No,Outbound,UA 1990,BOS,{{+22d>work}} 08:15,SFO,{{+22d>work}} 11:45,6h 30m
+N2XQ-E7FS,United Airlines,Business,1150.00,Sold out,No,Outbound,UA 1990,BOS,{{+22d>work}} 08:15,SFO,{{+22d>work}} 11:45,6h 30m
+T3EZ-M9WA,American Airlines,Economy,305.00,Available,No,Outbound,AA 2101,BOS,{{+22d>work}} 09:00,ORD,{{+22d>work}} 10:50,2h 50m
+T3EZ-M9WA,American Airlines,Economy,305.00,Available,No,Outbound,AA 1420,ORD,{{+22d>work}} 12:10,SFO,{{+22d>work}} 14:45,4h 35m
+B7HC-2QNP,American Airlines,Business,1320.00,Available,No,Outbound,AA 2101,BOS,{{+22d>work}} 09:00,ORD,{{+22d>work}} 10:50,2h 50m
+B7HC-2QNP,American Airlines,Business,1320.00,Available,No,Outbound,AA 1420,ORD,{{+22d>work}} 12:10,SFO,{{+22d>work}} 14:45,4h 35m
+GK6R-Y8VB,Alaska Airlines,Economy,312.00,Available,No,Outbound,AS 7,BOS,{{+22d>work}} 10:30,SFO,{{+22d>work}} 14:05,6h 35m

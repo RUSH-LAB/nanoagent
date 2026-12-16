@@ -1,0 +1,8 @@
+{
+  "prompt": "Hi there, I hope your week is going well! I'm chairing a session at the national nursing education conference in Nashville at 6:30 in the evening on {{+33d>work|%A, %B %o}}, and I'd love to fly up from Corpus Christi that same day, as long as I'm on the ground by 5 so there's time to get to the hotel, change, and find the room before it starts. This comes out of the college's faculty development money, which is a state account, and my Concur travel request is already approved. I usually fly American because the state contract is with them, right? So whatever you think is best on that front. I've attached the search results. Thank you so much, you're a lifesaver! Ana Villarreal, School of Nursing",
+  "verifier": "verifiers/verifier_010.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/010/search_results.csv"
+  }
+}

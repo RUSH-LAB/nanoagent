@@ -1,0 +1,10 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+A4LC-9TZE,American Airlines,Economy,219.00,Sold out,No,Outbound,AA 5120,CHS,{{+26d>work}} 06:45,CLT,{{+26d>work}} 07:50,1h 05m
+A4LC-9TZE,American Airlines,Economy,219.00,Sold out,No,Outbound,AA 1955,CLT,{{+26d>work}} 08:55,DEN,{{+26d>work}} 10:40,3h 45m
+7QKD-M2RA,Southwest Airlines,Economy,238.00,Available,No,Outbound,WN 1873,CHS,{{+26d>work}} 06:00,DEN,{{+26d>work}} 08:05,4h 05m
+H8WN-3PUF,United Airlines,Economy,264.00,Available,No,Outbound,UA 1422,CHS,{{+26d>work}} 07:10,IAD,{{+26d>work}} 08:40,1h 30m
+H8WN-3PUF,United Airlines,Economy,264.00,Available,No,Outbound,UA 335,IAD,{{+26d>work}} 09:45,DEN,{{+26d>work}} 11:35,3h 50m
+R6YB-JX4V,Delta Air Lines,Economy,281.00,Available,No,Outbound,DL 1150,CHS,{{+26d>work}} 08:20,ATL,{{+26d>work}} 09:35,1h 15m
+R6YB-JX4V,Delta Air Lines,Economy,281.00,Available,No,Outbound,DL 2510,ATL,{{+26d>work}} 10:30,DEN,{{+26d>work}} 11:55,3h 25m
+2MGS-PQ8H,United Airlines,Economy,305.00,Available,No,Outbound,UA 2219,CHS,{{+26d>work}} 12:15,DEN,{{+26d>work}} 14:20,4h 05m
+KD3F-W7NC,United Airlines,Economy (upgradeable),412.00,Available,No,Outbound,UA 2219,CHS,{{+26d>work}} 12:15,DEN,{{+26d>work}} 14:20,4h 05m

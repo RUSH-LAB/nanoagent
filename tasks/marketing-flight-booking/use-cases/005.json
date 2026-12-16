@@ -1,0 +1,8 @@
+{
+  "prompt": "Olivia Grant needs JFK to London Heathrow on {{+25d>work|%B %-d}}, the evening flights around 7 p.m., for the agency network review. She'd like business. Results attached.",
+  "verifier": "verifiers/verifier_005.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/005/fare_search.csv"
+  }
+}

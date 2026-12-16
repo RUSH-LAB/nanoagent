@@ -1,0 +1,8 @@
+{
+  "prompt": "This one's a little unusual, sorry. I'm starting a three-week on-site implementation at a customer in Denver and fly out of Charleston on {{+26d>work|%A, %B %-d}}. My wife, Grace Mensah, is coming out with me for the first stretch. She works remotely, and honestly it's just easier for our family if she's there with me. Karen Whitfield, our SVP of Professional Services, signed off on Grace's travel before anything was booked, and the Accounts Payable forms are already in. I'm already booked on United that morning, but Grace doesn't need to be on my flight, she just needs to get to Denver the same day. The Charleston to Denver results are attached. What should I book her on?",
+  "verifier": "verifiers/verifier_006.py",
+  "dates": "relative",
+  "files": {
+    "search_results.csv": "use-cases/files/006/search_results.csv"
+  }
+}

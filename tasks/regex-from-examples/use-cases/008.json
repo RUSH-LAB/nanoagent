@@ -1,0 +1,4 @@
+{
+  "prompt": "Our support form takes US phone numbers and the current pattern lets junk through. We accept exactly two ways of writing one: the area code in parentheses followed by a space, like (212) 555-0187, or dashes all the way, like 212-555-0187. Neither the area code nor the three digits after it can start with 0 or 1. No country code, no dots, no other spacing. What pattern should I put in?",
+  "verifier": "verifiers/verifier_008.py"
+}

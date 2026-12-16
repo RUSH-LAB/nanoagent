@@ -31,11 +31,13 @@ TITLE = re.compile(r"(.+?) \(serves (\d+)\)")
 LINE = re.compile(r"- (.+?), (\d+(?: \d+/\d+|/\d+)?)(?: (\S+))?")
 
 
-def recipes(case: str) -> dict[str, Recipe]:
-    """The case's recipe book, recipes.txt: each "Name (serves N)" heading and its "- ingredient, amount [unit]" lines
-    (a bare number is a count; "1 1/2" is one and a half), keyed by the recipe's name in lower case."""
+def recipes(case: str, books: tuple[str, ...] = ("recipes.txt",)) -> dict[str, Recipe]:
+    """The case's recipe books, the starting files ``books``: each "Name (serves N)" heading and its
+    "- ingredient, amount [unit]" lines (a bare number is a count; "1 1/2" is one and a half), keyed by the recipe's
+    name in lower case."""
     book, current = {}, None
-    for text in (TASK / f"use-cases/files/{case}/recipes.txt").read_text(encoding="utf-8").splitlines():
+    texts = [(TASK / f"use-cases/files/{case}/{name}").read_text(encoding="utf-8") for name in books]
+    for text in "\n".join(texts).splitlines():
         if title := TITLE.fullmatch(text.strip()):
             current = Recipe(title[1].lower(), title[2], [])
             book[current.name] = current
@@ -45,9 +47,10 @@ def recipes(case: str) -> dict[str, Recipe]:
     return book
 
 
-def expected(case: str, plan: list[tuple[str, int]], pantry: list[tuple[str, str, str]]) -> list[str]:
+def expected(case: str, plan: list[tuple[str, int]], pantry: list[tuple[str, str, str]],
+             books: tuple[str, ...] = ("recipes.txt",)) -> list[str]:
     stock = [Stock(*item) for item in pantry]
-    items, flags = shopping([Meal(name, str(servings)) for name, servings in plan], stock, recipes(case), units())
+    items, flags = shopping([Meal(name, str(servings)) for name, servings in plan], stock, recipes(case, books), units())
     return ([f"Buy: {item.ingredient} {item.amount} {item.unit.value}" for item in items] or ["Buy: nothing"]) + [
         f"Flag: {flag.ingredient}" for flag in flags]
 

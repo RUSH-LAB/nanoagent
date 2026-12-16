@@ -1,0 +1,8 @@
+{
+  "prompt": "Andre Baptiste wants to fly Miami to Port-au-Prince on {{+19d>work|%B %-d}} around 11 a.m. to meet the NGO client. The risk management page has Haiti at 5 right now, and nobody's asked Crisis Management about it yet. Fare search attached.",
+  "verifier": "verifiers/verifier_008.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/008/fare_search.csv"
+  }
+}

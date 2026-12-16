@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm halfway through moving my old blog posts over to Python 3. Can you check the Python blocks in the status codes post and tell me which ones still won't parse?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "status-codes.md": "use-cases/files/008/status-codes.md"
+  }
+}

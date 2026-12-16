@@ -1,0 +1,8 @@
+{
+  "prompt": "Before I hand this to the airline integration team, can you validate the travel agent's calls? Its tool definitions and the call log are attached. I need every violation per call, and which calls are clean.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "tools.json": "use-cases/files/009/tools.json",
+    "calls.jsonl": "use-cases/files/009/calls.jsonl"
+  }
+}

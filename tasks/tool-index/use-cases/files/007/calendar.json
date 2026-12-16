@@ -1,0 +1,131 @@
+[
+  {
+    "name": "list_events",
+    "description": "List events between two times, expanding recurring events.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    }
+  },
+  {
+    "name": "create_event",
+    "description": "Create an event and send invitations to its attendees.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "start"
+      ]
+    }
+  },
+  {
+    "name": "update_event",
+    "description": "Change an event's time, title, location or attendees.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id"
+      ]
+    }
+  },
+  {
+    "name": "delete_event",
+    "description": "Delete an event and notify its attendees.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id"
+      ]
+    }
+  },
+  {
+    "name": "find_free_time",
+    "description": "Find times when every attendee is free.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "attendees": {
+          "type": "array"
+        },
+        "duration_minutes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "attendees"
+      ]
+    }
+  },
+  {
+    "name": "search",
+    "description": "Search events by title, description or attendee.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "get_settings",
+    "description": "Get the calendar's time zone, working hours and default reminders.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "Respond",
+    "description": "Accept, decline or tentatively accept an invitation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "response": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "response"
+      ]
+    }
+  }
+]

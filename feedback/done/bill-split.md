@@ -47,3 +47,14 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #56 (23saraw, NetID not given in the PR; Sara Wan): Add use cases 006-010 to bill-split, meal-plan-grocery, schema-call-check, tool-index and word-guess
+- Merged: yes
+- What changed: added use cases 006-010, each with restaurants' emailed receipts (.eml: Osteria Lucca; Halyard bar tab and dinner check together in 007; Red Lantern Hot Pot; Cellar Door Wine Bar; Foundry Ale House); prices, quantities, tax rates and promos are read from the receipts by a new shared reader verifiers/emailed.py, and who had what is typed from the prompt. Skill, cases 001-005 and bill.py unchanged.
+- Review points it touches:
+  - Task prompt: the new cases attach receipts instead of stating prices in the prompt.
+  - Verifier: EXPECTED for 006-010 is computed from the .eml files; new cases include a promo on one receipt section only, food and liquor taxed separately, a treated birthday guest and A to Z ties in rounding. The review's corner case on Python's name order for ties is unchanged.
+  - Difficulty (medium): PR's Codex pilot 20/20 right over two repeats, 3.9 mean tool calls.
+- Your update:

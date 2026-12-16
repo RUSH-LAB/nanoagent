@@ -1,0 +1,13 @@
+Option,Airline,Cabin,Fare (USD),Availability,Refundable,Direction,Flight,From,Departs,To,Arrives,Duration
+XCRT-5W5D,Alaska Airlines,Economy,254.00,Available,No,Outbound,AS 155,FAI,{{+27d>tue>work}} 08:45,ANC,{{+27d>tue>work}} 09:45,1h 00m
+XCRT-5W5D,Alaska Airlines,Economy,254.00,Available,No,Outbound,AS 65,ANC,{{+27d>tue>work}} 10:50,JNU,{{+27d>tue>work}} 12:30,1h 40m
+35HR-7MRL,Alaska Airlines,Economy,341.00,Sold out,Yes,Outbound,AS 121,FAI,{{+27d>tue>work}} 06:00,ANC,{{+27d>tue>work}} 07:00,1h 00m
+35HR-7MRL,Alaska Airlines,Economy,341.00,Sold out,Yes,Outbound,AS 63,ANC,{{+27d>tue>work}} 08:05,JNU,{{+27d>tue>work}} 09:45,1h 40m
+WWQ8-3D97,Alaska Airlines,First,612.00,Available,Yes,Outbound,AS 155,FAI,{{+27d>tue>work}} 08:45,ANC,{{+27d>tue>work}} 09:45,1h 00m
+WWQ8-3D97,Alaska Airlines,First,612.00,Available,Yes,Outbound,AS 65,ANC,{{+27d>tue>work}} 10:50,JNU,{{+27d>tue>work}} 12:30,1h 40m
+LGF5-RFJL,Alaska Airlines,Economy,397.00,Available,Yes,Outbound,AS 155,FAI,{{+27d>tue>work}} 08:45,ANC,{{+27d>tue>work}} 09:45,1h 00m
+LGF5-RFJL,Alaska Airlines,Economy,397.00,Available,Yes,Outbound,AS 65,ANC,{{+27d>tue>work}} 10:50,JNU,{{+27d>tue>work}} 12:30,1h 40m
+ZW7K-X7P5,Alaska Airlines,Economy,268.00,Available,No,Outbound,AS 121,FAI,{{+27d>tue>work}} 06:00,ANC,{{+27d>tue>work}} 07:00,1h 00m
+ZW7K-X7P5,Alaska Airlines,Economy,268.00,Available,No,Outbound,AS 63,ANC,{{+27d>tue>work}} 08:05,JNU,{{+27d>tue>work}} 09:45,1h 40m
+U2DW-NL7E,Alaska Airlines,Economy,452.00,Available,Yes,Outbound,AS 121,FAI,{{+27d>tue>work}} 06:00,ANC,{{+27d>tue>work}} 07:00,1h 00m
+U2DW-NL7E,Alaska Airlines,Economy,452.00,Available,Yes,Outbound,AS 63,ANC,{{+27d>tue>work}} 08:05,JNU,{{+27d>tue>work}} 09:45,1h 40m

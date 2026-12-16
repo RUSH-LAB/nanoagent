@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you make my grocery list for the week from my kitchen notebook? Dal tadka on Monday for 4 and again on Thursday for 2, with jeera rice for 6 across those two nights. Palak paneer for 3, roti for 6 and cucumber raita for 4. And masala chai every morning for my wife and me, one each for all 7 days. In the kitchen I have about 3 cups of basmati, a kilo of toor dal, half a litre of milk, a 400 ml jar of ghee and 4 onions.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "recipes.txt": "use-cases/files/009/recipes.txt"
+  }
+}

@@ -1,0 +1,5 @@
+Option,Airline,Service,Cabin,Aircraft cabins,Fare type,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+20d>work|%Y%m%d}}-01,Delta Air Lines,Scheduled,Business,3,Published,980.00,DL 1023,JFK,{{+20d>work}} 08:45,CUN,{{+20d>work}} 12:35,4h 50m
+{{+20d>work|%Y%m%d}}-02,Delta Air Lines,Scheduled,Economy,3,Published,410.00,DL 1023,JFK,{{+20d>work}} 08:45,CUN,{{+20d>work}} 12:35,4h 50m
+{{+20d>work|%Y%m%d}}-03,JetBlue,Scheduled,Economy,2,Published,388.00,B6 1863,JFK,{{+20d>work}} 10:30,CUN,{{+20d>work}} 14:15,4h 45m
+{{+20d>work|%Y%m%d}}-04,American Airlines,Scheduled,Economy,3,Web fare,299.00,AA 2681,JFK,{{+20d>work}} 07:30,CUN,{{+20d>work}} 11:20,4h 50m

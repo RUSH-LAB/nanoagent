@@ -1,0 +1,9 @@
+{
+  "prompt": "Support escalated this ticket to me, it's in the folder along with the puzzle schedule and the word list the app ships with. Before I reply to the player, what should the game have shown for each thing the player typed, did they solve it, and how many attempts did they use?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "ticket-58213.txt": "use-cases/files/007/ticket-58213.txt",
+    "puzzles.csv": "use-cases/files/007/puzzles.csv",
+    "words.txt": "use-cases/files/007/words.txt"
+  }
+}

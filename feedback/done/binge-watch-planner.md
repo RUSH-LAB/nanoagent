@@ -47,3 +47,16 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #58 (chloep23, NetID not given in the PR; Chloe Park): Chloe Park: added library-fines task and cases 006–010 for four existing tasks
+- Merged: yes
+- What changed: free time now comes from the person's calendar export (calendar.ics) and the watching hours they state, not from slots typed in the prompt. SKILL.md gains a Free time section (watching hours past midnight belong to the evening they start; timed events are busy, overlapping events merge; all-day, TRANSP:TRANSPARENT and STATUS:CANCELLED events are not busy; only next week, the Monday to Sunday after today, counts; folded lines are joined) and drops "slots never merge, even when one ends exactly when the next begins". Cases 001-005 rewritten with calendar.ics files and relative dates; new verifiers/calendar_slots.py; cases 006-010 added. Check passes on 10 cases and 366 run dates.
+- Review points it touches:
+  - Decision (done, released): the released task's skill, prompts and verifiers change.
+  - Task prompt: the person now gives watching hours and attaches a calendar instead of listing free slots.
+  - Skills: new free-time rules from the calendar; the rule that adjacent slots never merge is removed.
+  - Verifier: slots computed from calendar.ics by calendar_slots.py; cases are relative to the run date.
+  - Difficulty (medium; the PR measured 1.1 mean tool calls before): PR's Codex pilot over 4 mean tool calls after the change (4.2-6.9 range given).
+- Your update:

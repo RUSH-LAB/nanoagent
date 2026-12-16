@@ -1,0 +1,8 @@
+{
+  "prompt": "Can you book Rachel Kim on a flight from O'Hare to Memphis for the distribution center review on {{+12d>work|%A, %B %-d}}? She'd like to land around 2 in the afternoon. The agency's fare search is attached.",
+  "verifier": "verifiers/verifier_001.py",
+  "dates": "relative",
+  "files": {
+    "fare_search.csv": "use-cases/files/001/fare_search.csv"
+  }
+}

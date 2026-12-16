@@ -1,0 +1,17 @@
+query_id,retrieved,relevant,latency_ms
+mbpp-388,,,5.13
+mbpp-503,mbpp-690,mbpp-690,4.94
+mbpp-375,,,5.75
+mbpp-395,,,8.22
+mbpp-456,,,3.0
+mbpp-346,,,6.61
+mbpp-336,mbpp-820 mbpp-840 mbpp-904,mbpp-820 mbpp-840,1.66
+mbpp-288,,,6.01
+mbpp-79,mbpp-964,mbpp-964,4.09
+mbpp-409,mbpp-562,,3.8
+mbpp-66,mbpp-700 mbpp-942,mbpp-700,3.2
+mbpp-190,,,3.29
+mbpp-56,,,7.32
+mbpp-309,,,2.3
+mbpp-462,,,6.74
+mbpp-227,mbpp-672,mbpp-672,5.41

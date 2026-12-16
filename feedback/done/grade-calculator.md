@@ -47,3 +47,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #58 (chloep23, NetID not given in the PR; Chloe Park): Chloe Park: added library-fines task and cases 006–010 for four existing tasks
+- Merged: yes
+- What changed: added use cases 006-010 (syllabus and gradebook export for PSYC 220, SPAN 201, CS 150 lab section and two more courses, each writing grades.csv; verifier_006.py-010.py). Skill, cases 001-005 and the solver unchanged.
+- Review points it touches:
+  - Difficulty (medium): PR's Codex pilot over 4 mean tool calls (the PR gives 4.2-6.9 for its tasks other than thrift-markdown).
+- Your update:

@@ -1,0 +1,7 @@
+{
+  "prompt": "Weird one. This request came back in under 50 ms, I think it was answered from the semantic cache, but there's an error in the logs too. Trace attached. Can you run the usual audit? The explainer model, if it shows up at all, is Qwen2.5-Coder-1.5B-Instruct at $0.50 in and $1.50 out per million tokens.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "runs.json": "use-cases/files/009/runs.json"
+  }
+}

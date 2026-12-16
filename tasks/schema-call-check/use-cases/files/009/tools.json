@@ -1,0 +1,165 @@
+[
+  {
+    "name": "search_flights",
+    "description": "Search flights.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "description": "IATA code."
+        },
+        "destination": {
+          "type": "string",
+          "description": "IATA code."
+        },
+        "depart_date": {
+          "type": "string"
+        },
+        "return_date": {
+          "type": "string"
+        },
+        "passengers": {
+          "type": "integer"
+        },
+        "cabin": {
+          "type": "string",
+          "enum": [
+            "economy",
+            "premium_economy",
+            "business",
+            "first"
+          ]
+        },
+        "max_stops": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        },
+        "flexible_dates": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "origin",
+        "destination",
+        "depart_date",
+        "passengers"
+      ]
+    }
+  },
+  {
+    "name": "hold_seat",
+    "description": "Hold a seat on a flight for one passenger.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "flight_id": {
+          "type": "string"
+        },
+        "seat": {
+          "type": "string"
+        },
+        "passenger_index": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "flight_id",
+        "seat",
+        "passenger_index"
+      ]
+    }
+  },
+  {
+    "name": "book_offer",
+    "description": "Book a held offer.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "offer_id": {
+          "type": "string"
+        },
+        "passengers": {
+          "type": "integer"
+        },
+        "payment_token": {
+          "type": "string"
+        },
+        "insurance": {
+          "type": "boolean"
+        },
+        "bags": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "required": [
+        "offer_id",
+        "passengers",
+        "payment_token"
+      ]
+    }
+  },
+  {
+    "name": "get_booking",
+    "description": "Look up a booking.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "booking_ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "booking_ref"
+      ]
+    }
+  },
+  {
+    "name": "cancel_booking",
+    "description": "Cancel a booking.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "booking_ref": {
+          "type": "string"
+        },
+        "refund_to": {
+          "type": "string",
+          "enum": [
+            "card",
+            "travel_credit"
+          ]
+        }
+      },
+      "required": [
+        "booking_ref"
+      ]
+    }
+  },
+  {
+    "name": "list_airports",
+    "description": "Airports near a city, all of them when no city is given.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": []
+    }
+  }
+]

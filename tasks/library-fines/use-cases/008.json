@@ -1,0 +1,8 @@
+{
+  "prompt": "Lakeside library wants a dollar something from me and I'm curious how they got there. I borrowed Atomic Habits twice this winter and a movie once. Here's my history and their rules.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "borrowing-history.csv": "use-cases/files/008/borrowing-history.csv",
+    "fines-policy.txt": "use-cases/files/008/fines-policy.txt"
+  }
+}

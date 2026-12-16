@@ -1,0 +1,7 @@
+{
+  "prompt": "Please canonicalize log_summary.py for the near-duplicate index, same as we do for the other ops scripts.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "log_summary.py": "use-cases/files/007/log_summary.py"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "These are three trials of just the reference nanoagent harness on the trace auditor. Nothing to compare yet, I only want its pass count, mean tokens and time per case as a baseline row I can use later.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "trial1/runs.json": "use-cases/files/007/trial1/runs.json",
+    "trial2/runs.json": "use-cases/files/007/trial2/runs.json",
+    "trial3/runs.json": "use-cases/files/007/trial3/runs.json"
+  }
+}

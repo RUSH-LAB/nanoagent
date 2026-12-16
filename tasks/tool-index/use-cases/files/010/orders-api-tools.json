@@ -1,0 +1,293 @@
+[
+  {
+    "name": "listOrders",
+    "description": "Lists orders, newest first.\n\nFilters:\n- `status`: one of `pending`, `paid`, `shipped`, `cancelled`\n- `customerId`\n\nResults are paginated with `cursor`.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "customerId": {
+          "type": "string"
+        },
+        "cursor": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "getOrder",
+    "description": "Returns one order with its line items, payments and shipments.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "orderId"
+      ]
+    }
+  },
+  {
+    "name": "createOrder",
+    "description": "Creates an order in `pending` status.\nStock is reserved for 30 minutes. **Note:** prices are taken from the catalog at creation time, not at payment.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "customerId",
+        "items"
+      ]
+    }
+  },
+  {
+    "name": "cancelOrder",
+    "description": "Cancels an order that has not shipped.\n\nReserved stock is released and any payment is refunded in full.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "orderId"
+      ]
+    }
+  },
+  {
+    "name": "refundOrder",
+    "description": "Refunds part or all of a paid order. Partial refunds take an `amount` in the order's currency, e.g. `12.50`. Refunds can't exceed what was paid.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "orderId"
+      ]
+    }
+  },
+  {
+    "name": "listOrderShipments",
+    "description": "Lists an order's shipments with carrier and tracking number.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "orderId"
+      ]
+    }
+  },
+  {
+    "name": "createShipment",
+    "description": "Creates a shipment for some or all of an order's items and buys the label from the carrier. Fails if the address can't be validated by the carrier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array"
+        },
+        "carrier": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "orderId",
+        "items"
+      ]
+    }
+  },
+  {
+    "name": "getShipment",
+    "description": "Returns a shipment with its tracking events.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "shipmentId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "shipmentId"
+      ]
+    }
+  },
+  {
+    "name": "listCustomers",
+    "description": "",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "cursor": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "getCustomer",
+    "description": "Returns a customer with their addresses.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "customerId"
+      ]
+    }
+  },
+  {
+    "name": "createCustomer",
+    "description": "Creates a customer. Email must be unique.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "email"
+      ]
+    }
+  },
+  {
+    "name": "updateCustomer",
+    "description": "Updates a customer's name, email or default address.\nOnly the fields you send are changed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "customerId"
+      ]
+    }
+  },
+  {
+    "name": "getInventory",
+    "description": "Returns stock per SKU per warehouse.\n\n| field | meaning |\n|---|---|\n| onHand | units on the shelf |\n| reserved | units held by pending orders |",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string"
+        },
+        "warehouseId": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "adjustInventory",
+    "description": "Adds or removes stock for a SKU in a warehouse.\nUse a negative `delta` to remove. Every adjustment is logged with its `reason`.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string"
+        },
+        "warehouseId": {
+          "type": "string"
+        },
+        "delta": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sku",
+        "warehouseId",
+        "delta"
+      ]
+    }
+  },
+  {
+    "name": "listWarehouses",
+    "description": "Lists warehouses and their addresses.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "getOrderById",
+    "description": "Deprecated. Use getOrder.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "createOrders",
+    "description": "Creates up to 50 orders in one request; each succeeds or fails on its own, and the response lists the result of every order in request order.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "orders": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "orders"
+      ]
+    }
+  },
+  {
+    "name": "health",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  }
+]

@@ -46,3 +46,15 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #48 (aneesha2500, an127): Tasks of an127: cases 006-010 for four tasks, a rounding fix, and new task harness-run-comparison
+- Merged: yes
+- What changed: added use cases 006-010 (three of the student's unused traces and two hand-made ones: a semantic-cache answer with no LLM call while the retriever fails, and a gpt-4o-mini grader whose parser fails; verifier_006.py-010.py). SKILL.md step 7 now says a half at the 7th decimal rounds up (0.0007185 is 0.000719); verifiers/runs.py computes cost with Fraction and rounds ROUND_HALF_UP. Case 002's expected cost changes from 0.000718 to 0.000719.
+- Review points it touches:
+  - Decision (drop: developer job the tracing tools already show, general coding exercise): not addressed.
+  - Skills: the cost rule now states half-up rounding.
+  - Verifier: cost is computed exactly instead of with floats; the review's corner case (cost accepted within 0.0000005 and any digits, 0.0013684 passes) is unchanged, since check_answer is untouched.
+  - Difficulty: PR's Codex pilot 10/10 right, 4.3 mean tool calls.
+- Your update:

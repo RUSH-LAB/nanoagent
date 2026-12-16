@@ -1,0 +1,8 @@
+{
+  "prompt": "I'm a freelance photographer so my trips are all over the place, a couple of buses one day and a train across town the next. Attached is my Harbour Bay card history for the two weeks from the 21st of September, plus their fares page. I want to put the right travel cost on each day's invoice, so what should I have been charged per day, and overall?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "harbour-bay-trip-history.csv": "use-cases/files/005/harbour-bay-trip-history.csv",
+    "harbour-bay-fares.html": "use-cases/files/005/harbour-bay-fares.html"
+  }
+}

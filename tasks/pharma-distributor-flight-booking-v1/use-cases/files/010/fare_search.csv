@@ -1,0 +1,4 @@
+Option,Airline,Cabin,Fare rules,Fare (USD),Flight,From,Departs,To,Arrives,Air time
+{{+16d>work|%Y%m%d}}-01,Southwest Airlines,Economy,"Non-refundable, changes for a fee",139.00,WN 2218,SFO,{{+16d>work}} 20:40,LAS,{{+16d>work}} 22:10,1h 30m
+{{+16d>work|%Y%m%d}}-02,Frontier Airlines,Economy,"Non-refundable, no changes",97.00,F9 3302,SFO,{{+16d>work}} 22:50,LAS,{{+16d>work+1d}} 00:20,1h 30m
+{{+16d>work|%Y%m%d}}-03,Spirit Airlines,Economy,"Non-refundable, no changes",79.00,NK 1418,SFO,{{+16d>work}} 19:45,LAS,{{+16d>work}} 21:15,1h 30m

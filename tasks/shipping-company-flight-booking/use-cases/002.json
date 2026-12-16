@@ -1,5 +1,5 @@
 {
-  "prompt": "Lucia Herrera from port operations has to get down to Bogotá for the terminal audit and can leave Miami any day from {{+4d|%A the %o}} to {{+8d|%A the %o}}. She asked for business and she's checking one bag. I searched all five days, results attached. What should I book her on, and what does she end up paying for the bag?",
+  "prompt": "Lucia Herrera from port operations has to get down to Bogotá for the terminal audit, leaving Miami on {{+9d>work|%A the %o}}. She asked for business. The search for that day is attached. What should I book her on?",
   "verifier": "verifiers/verifier_002.py",
   "dates": "relative",
   "files": {

@@ -1,0 +1,170 @@
+[
+  {
+    "name": "run_report",
+    "description": "Run a report over a date range.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "segment_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "metrics",
+        "start_date",
+        "end_date"
+      ]
+    }
+  },
+  {
+    "name": "compare_periods",
+    "description": "Compare one metric across periods.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "periods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "as_percent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "metric",
+        "periods"
+      ]
+    }
+  },
+  {
+    "name": "set_alert",
+    "description": "Alert people when a metric crosses a threshold.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "emails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "critical"
+          ]
+        },
+        "weekdays": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "metric",
+        "threshold",
+        "emails"
+      ]
+    }
+  },
+  {
+    "name": "tag_rows",
+    "description": "Tag rows of a report.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "string"
+        },
+        "row_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "tag": {
+          "type": "string"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        }
+      },
+      "required": [
+        "report_id",
+        "row_ids",
+        "tag"
+      ]
+    }
+  },
+  {
+    "name": "export_csv",
+    "description": "Export a report as CSV.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "include_header": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "report_id"
+      ]
+    }
+  }
+]
