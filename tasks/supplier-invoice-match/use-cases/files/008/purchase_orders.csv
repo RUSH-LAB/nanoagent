@@ -1,0 +1,3 @@
+po_id,po_line,supplier_id,ordered_qty,unit_price_cents
+PO-59144,10,FOUNDRY-PARTS,20,7890
+PO-59144,20,FOUNDRY-PARTS,16,2135

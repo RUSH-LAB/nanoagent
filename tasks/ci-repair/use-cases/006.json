@@ -1,0 +1,19 @@
+{
+  "prompt": "Could you fix CI for the inventory monorepo? The API package finishes but the schema tool fails in the job. Please keep the checks the guide lists for both packages.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/006/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/006/CONTRIBUTING.md",
+    "backend/api/README.md": "use-cases/files/006/backend/api/README.md",
+    "backend/api/pyproject.toml": "use-cases/files/006/backend/api/pyproject.toml",
+    "backend/api/src/inventory_api/__init__.py": "use-cases/files/006/backend/api/src/inventory_api/__init__.py",
+    "backend/api/tests/test_inventory_api.py": "use-cases/files/006/backend/api/tests/test_inventory_api.py",
+    "backend/api/uv.lock": "use-cases/files/006/backend/api/uv.lock",
+    "ci-failure.log": "use-cases/files/006/ci-failure.log",
+    "tools/schema/README.md": "use-cases/files/006/tools/schema/README.md",
+    "tools/schema/pyproject.toml": "use-cases/files/006/tools/schema/pyproject.toml",
+    "tools/schema/schema_check/schema_validator/__init__.py": "use-cases/files/006/tools/schema/schema_check/schema_validator/__init__.py",
+    "tools/schema/tests/test_schema_validator.py": "use-cases/files/006/tools/schema/tests/test_schema_validator.py",
+    "tools/schema/uv.lock": "use-cases/files/006/tools/schema/uv.lock"
+  }
+}

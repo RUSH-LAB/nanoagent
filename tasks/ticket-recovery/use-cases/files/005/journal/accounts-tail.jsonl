@@ -1,0 +1,2 @@
+{"sequence":4098,"state":"pending","changes":[{"op":"upsert","ticket_id":"ACC-71925","subject":"Reset access for shift lead","status":"closed","assignee":"Kiko Moore"}]}
+{"sequence":4099,"state":"committed","changes":[{"op":"upsert","ticket_id":"ACC-71932","subject":"Two invites for a new hire","status":"open","assignee":"Lena Ali"}]}

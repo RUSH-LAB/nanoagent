@@ -1,0 +1,2 @@
+{"sequence":3131,"state":"pending","changes":[{"op":"upsert","ticket_id":"HD-6281","subject":"Scanner profile keeps resetting","status":"closed","assignee":"Lou Patel"}]}
+{"sequence":3133,"state":"pending","changes":[{"op":"delete","ticket_id":"HD-6290"}]}

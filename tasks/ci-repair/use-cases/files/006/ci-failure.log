@@ -1,0 +1,4 @@
+Run uv run --frozen ruff check schema_check
+Working directory: /home/runner/work/inventory/inventory/backend/api
+error: Failed to lint schema_check: No such file or directory (os error 2)
+Process completed with exit code 2.

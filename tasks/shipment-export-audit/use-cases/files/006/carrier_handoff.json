@@ -1,0 +1,24 @@
+[
+  {
+    "batch_id": "OMA-0924A",
+    "shipments": [
+      {
+        "shipment_id": "PCL-634071",
+        "carrier_status": "in_transit"
+      }
+    ]
+  },
+  {
+    "batch_id": "OMA-0924B",
+    "shipments": [
+      {
+        "shipment_id": "PCL-634071",
+        "carrier_status": "delivered"
+      },
+      {
+        "shipment_id": "PCL-634970",
+        "carrier_status": "created"
+      }
+    ]
+  }
+]

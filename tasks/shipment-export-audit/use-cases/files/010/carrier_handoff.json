@@ -1,0 +1,19 @@
+[
+  {
+    "batch_id": "DEN-1125",
+    "shipments": [
+      {
+        "shipment_id": "PCL-916402",
+        "carrier_status": "created"
+      },
+      {
+        "shipment_id": "PCL-916739",
+        "carrier_status": "in_transit"
+      },
+      {
+        "shipment_id": "PCL-917108",
+        "carrier_status": "delivered"
+      }
+    ]
+  }
+]

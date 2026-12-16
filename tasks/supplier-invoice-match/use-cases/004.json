@@ -1,0 +1,10 @@
+{
+  "prompt": "I think the paper bill used the new rate before Procurement updated the order. Can you check the pending lines and give me the hold decisions?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "purchase_orders.csv": "use-cases/files/004/purchase_orders.csv",
+    "receiving.csv": "use-cases/files/004/receiving.csv",
+    "ap_approvals.csv": "use-cases/files/004/ap_approvals.csv",
+    "pending_invoice_lines.csv": "use-cases/files/004/pending_invoice_lines.csv"
+  }
+}

@@ -1,0 +1,5 @@
+Merge queue annotation
+The CI checks workflow was not scheduled for merge group ref gh-readonly-queue/main/pr-118.
+Last pull request run
+Requested runner label: ubuntu-22.04
+Repository workflow guide: ubuntu-24.04.

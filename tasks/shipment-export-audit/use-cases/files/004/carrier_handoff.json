@@ -1,0 +1,19 @@
+[
+  {
+    "batch_id": "PHX-0819",
+    "shipments": [
+      {
+        "shipment_id": "PCL-517050",
+        "carrier_status": "delivered"
+      },
+      {
+        "shipment_id": "PCL-517257",
+        "carrier_status": "in_transit"
+      },
+      {
+        "shipment_id": "PCL-518699",
+        "carrier_status": "delivered"
+      }
+    ]
+  }
+]

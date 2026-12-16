@@ -1,0 +1,19 @@
+[
+  {
+    "batch_id": "GEG-0907",
+    "shipments": [
+      {
+        "shipment_id": "PCL-601190",
+        "carrier_status": "created"
+      },
+      {
+        "shipment_id": "PCL-601254",
+        "carrier_status": "in_transit"
+      },
+      {
+        "shipment_id": "PCL-602831",
+        "carrier_status": "delivered"
+      }
+    ]
+  }
+]

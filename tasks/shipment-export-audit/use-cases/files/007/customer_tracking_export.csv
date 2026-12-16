@@ -1,0 +1,5 @@
+batch_id,shipment_id,tracking_status
+ALB-1008,PCL-751104,delivered
+ALB-1008,PCL-751104,moving
+ALB-1008,PCL-751772,pending
+ALB-1008,PCL-752081,moving

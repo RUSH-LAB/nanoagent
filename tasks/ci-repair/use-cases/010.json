@@ -1,0 +1,14 @@
+{
+  "prompt": "Please fix the Harbor Reports CI workflow. The test job works, but the separate packaging job still builds from the old export directory. The run log and contribution guide are attached.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".github/workflows/ci.yml": "use-cases/files/010/.github/workflows/ci.yml",
+    "CONTRIBUTING.md": "use-cases/files/010/CONTRIBUTING.md",
+    "ci-failure.log": "use-cases/files/010/ci-failure.log",
+    "reports/README.md": "use-cases/files/010/reports/README.md",
+    "reports/pyproject.toml": "use-cases/files/010/reports/pyproject.toml",
+    "reports/src/harbor_reports/__init__.py": "use-cases/files/010/reports/src/harbor_reports/__init__.py",
+    "reports/tests/test_harbor_reports.py": "use-cases/files/010/reports/tests/test_harbor_reports.py",
+    "reports/uv.lock": "use-cases/files/010/reports/uv.lock"
+  }
+}

@@ -1,0 +1,3 @@
+{"event_id":"ev-t03c","timestamp_utc":"2026-11-03T09:03:12Z","batch_id":"TCM-1103","shipment_id":"PCL-843168","event":"record_dropped","reason_code":"tracking_record_conflict"}
+{"event_id":"ev-t03a","timestamp_utc":"2026-11-03T09:03:11Z","batch_id":"TCM-1103","shipment_id":"PCL-843168","event":"record_dropped","reason_code":"malformed_record"}
+{"event_id":"ev-t03b","timestamp_utc":"2026-11-03T09:03:12Z","batch_id":"TCM-1103","shipment_id":"PCL-843168","event":"record_dropped","reason_code":"unknown_carrier_status"}

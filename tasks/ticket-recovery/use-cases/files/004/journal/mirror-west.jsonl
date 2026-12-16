@@ -1,0 +1,2 @@
+{"sequence":7602,"state":"committed","changes":[{"op":"upsert","ticket_id":"RET-5294","subject":"Carrier never arrived","status":"open","assignee":"Ellis Park"}]}
+{"sequence":7604,"state":"committed","changes":[{"op":"upsert","ticket_id":"RET-5307","subject":"Return not scanned at dock","status":"pending","assignee":"Alma Cruz"}]}

@@ -1,0 +1,10 @@
+{
+  "prompt": "The returns queue needs to go back through sequence 7604. We received separate journal exports from both archive mirrors. Please see if you can restore it and record the result.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/004/backup_catalog.csv",
+    "snapshots/returns-7600.csv": "use-cases/files/004/snapshots/returns-7600.csv",
+    "journal/mirror-east.jsonl": "use-cases/files/004/journal/mirror-east.jsonl",
+    "journal/mirror-west.jsonl": "use-cases/files/004/journal/mirror-west.jsonl"
+  }
+}

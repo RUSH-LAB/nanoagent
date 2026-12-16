@@ -1,0 +1,4 @@
+ticket_id,subject,status,assignee
+INC-48211,VPN reconnect loop,open,Mina Cho
+INC-48213,Invoice PDF fails to render,pending,Dev Patel
+INC-48214,Welcome alert sent twice,closed,Alba Stone

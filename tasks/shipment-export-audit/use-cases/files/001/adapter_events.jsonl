@@ -1,0 +1,2 @@
+{"event_id":"ev-r17a","timestamp_utc":"2026-06-17T08:31:03Z","batch_id":"RIC-0617","event":"request_failed","reason_code":"http_429"}
+{"event_id":"ev-r17b","timestamp_utc":"2026-06-17T08:31:06Z","batch_id":"RIC-0617","event":"request_recovered","reason_code":"http_200"}

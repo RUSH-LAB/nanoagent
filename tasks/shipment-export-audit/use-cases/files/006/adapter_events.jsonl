@@ -1,0 +1,2 @@
+{"event_id":"ev-o24a","timestamp_utc":"2026-09-24T10:22:28Z","batch_id":"OMA-0924A","shipment_id":"PCL-634970","event":"wrong_batch","reason_code":"batch_key_mismatch"}
+{"event_id":"ev-o24b","timestamp_utc":"2026-09-24T10:22:28Z","batch_id":"OMA-0923Z","shipment_id":"PCL-634552","event":"wrong_batch","reason_code":"batch_key_mismatch"}

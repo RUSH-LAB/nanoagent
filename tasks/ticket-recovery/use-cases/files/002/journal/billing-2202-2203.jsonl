@@ -1,0 +1,2 @@
+{"sequence":2202,"state":"committed","changes":[{"op":"upsert","ticket_id":"BIL-6715","subject":"Credit memo missing from June statement","status":"pending","assignee":"Veronica Lam"}]}
+{"sequence":2203,"state":"committed","changes":[{"op":"upsert","ticket_id":"BIL-6719","subject":"Update remittance instructions","status":"open","assignee":"Toby Shah"}]}

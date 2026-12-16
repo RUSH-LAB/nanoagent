@@ -1,0 +1,4 @@
+batch_id,shipment_id,tracking_status
+DEN-1125,PCL-916402,pending
+DEN-1125,PCL-916739,moving
+DEN-1125,PCL-917108,moving

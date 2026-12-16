@@ -1,0 +1,10 @@
+{
+  "prompt": "Receiving says the second pallet is still on the truck. Please review the pending lab supply invoice and mark any lines AP should hold.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "purchase_orders.csv": "use-cases/files/002/purchase_orders.csv",
+    "receiving.csv": "use-cases/files/002/receiving.csv",
+    "ap_approvals.csv": "use-cases/files/002/ap_approvals.csv",
+    "pending_invoice_lines.csv": "use-cases/files/002/pending_invoice_lines.csv"
+  }
+}

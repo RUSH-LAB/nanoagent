@@ -1,0 +1,9 @@
+{
+  "prompt": "Support heard from the Baytown depot about a missing tracking row. Can you send the follow-up list using the exports and incident trace?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/002/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/002/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/002/adapter_events.jsonl"
+  }
+}

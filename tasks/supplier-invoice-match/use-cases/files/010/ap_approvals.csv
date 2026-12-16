@@ -1,0 +1,3 @@
+invoice_id,po_id,po_line,quantity,status
+CF-7023,PO-59602,10,50,approved
+GC-8764,PO-59644,10,12,approved

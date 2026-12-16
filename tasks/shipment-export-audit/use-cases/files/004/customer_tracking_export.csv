@@ -1,0 +1,4 @@
+batch_id,shipment_id,tracking_status
+PHX-0819,PCL-517050,moving
+PHX-0819,PCL-517257,moving
+PHX-0819,PCL-518699,delivered

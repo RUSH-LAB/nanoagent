@@ -1,0 +1,9 @@
+{
+  "prompt": "Please send the Tacoma tracking follow-up list from the incident bundle. The adapter events came from two workers and may be out of order.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "customer_tracking_export.csv": "use-cases/files/009/customer_tracking_export.csv",
+    "carrier_handoff.json": "use-cases/files/009/carrier_handoff.json",
+    "adapter_events.jsonl": "use-cases/files/009/adapter_events.jsonl"
+  }
+}

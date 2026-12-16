@@ -1,0 +1,10 @@
+{
+  "prompt": "We are closing the old onboarding queue and need the archived state through commit 3. Please reconstruct it using the recovery exports and record how it was restored.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "backup_catalog.csv": "use-cases/files/007/backup_catalog.csv",
+    "snapshots/onboarding-initial.csv": "use-cases/files/007/snapshots/onboarding-initial.csv",
+    "journal/onboarding-1-2.jsonl": "use-cases/files/007/journal/onboarding-1-2.jsonl",
+    "journal/onboarding-3.jsonl": "use-cases/files/007/journal/onboarding-3.jsonl"
+  }
+}

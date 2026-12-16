@@ -1,0 +1,4 @@
+invoice_id,invoice_line,supplier_id,po_id,po_line,quantity,unit_price_cents
+EL-10285,1,EAST-LIFT,PO-58618,10,4,17750
+ND-24403,1,NORTH-DOCK,PO-58702,40,12,5495
+ND-24403,2,NORTH-DOCK,PO-58702,10,12,5495
