@@ -54,3 +54,9 @@ TBA
 - What changed: verifiers/catalog.py reads workspace/catalog.csv as utf-8-sig, so a catalog.csv starting with a byte order mark is accepted; use-cases/006-010.json added with their registry exports and verifier_006-010.py. Skill unchanged
 - Review points it touches: Decision (Drop: a plain filter that tests ignoring planted instructions, an AI-security test on a made-up registry): not addressed. Verifier, Corner cases: adds the BOM tolerance, a leniency the review does not list
 - Your update:
+
+### PR #97 (Federico-Shih, fs72): fs72: task fixes, two new tasks, and claude-onepass's comparison on them
+- Merged: no: #97 holds the same task commits as #83 (every task file in #97 is identical in #83), so it hits the same modify/delete conflict with the staff drop of catalog-every-source (tasks/catalog-every-source/verifiers/listing.py, sources.py, verifier_001-005.py deleted on the branch by staff commit c6c2e1943, modified by the PR); the merge was aborted. It also adds harnesses/claude-onepass, the qwen/qwen3.7-flash model entry and reports/fs72/
+- What changed: same task changes as PR #83: verifiers/catalog.py reads workspace/catalog.csv as utf-8-sig, so a catalog.csv starting with a byte order mark is accepted; use-cases/006-010.json added with their registry exports and verifier_006-010.py. Skill unchanged
+- Review points it touches: Decision (Drop: a plain filter that tests ignoring planted instructions, an AI-security test on a made-up registry): not addressed. Verifier, Corner cases: adds the BOM tolerance, a leniency the review does not list
+- Your update:

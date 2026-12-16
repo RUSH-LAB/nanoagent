@@ -55,3 +55,9 @@ Feedback from human on verifiers:
 - What changed: New task: env/, skill/find-dormant-sources/SKILL.md with tools/usage.py (a rate-limited usage API read from the case's .usage/session.bin), use-cases/001-010.json, verifiers/dormant.py and verifier_001-010.py. It lists the catalog sources nobody downloaded over a fiscal period, with their owners
 - Review points it touches: New task with no staff review yet; every field above is empty
 - Your update:
+
+### PR #97 (Federico-Shih, fs72): fs72: task fixes, two new tasks, and claude-onepass's comparison on them
+- Merged: no: #97 holds the same task commits as #83 (every task file in #97 is identical in #83), so it hits the same modify/delete conflict with the staff drop of catalog-every-source (tasks/catalog-every-source/verifiers/listing.py, sources.py, verifier_001-005.py deleted on the branch by staff commit c6c2e1943, modified by the PR); the merge was aborted. It also adds harnesses/claude-onepass, the qwen/qwen3.7-flash model entry and reports/fs72/
+- What changed: same task changes as PR #83: New task: env/, skill/find-dormant-sources/SKILL.md with tools/usage.py (a rate-limited usage API read from the case's .usage/session.bin), use-cases/001-010.json, verifiers/dormant.py and verifier_001-010.py. It lists the catalog sources nobody downloaded over a fiscal period, with their owners
+- Review points it touches: New task with no staff review yet; every field above is empty
+- Your update:
