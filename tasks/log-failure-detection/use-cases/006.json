@@ -1,0 +1,8 @@
+{
+  "prompt": "I’m reviewing the overnight batch jobs for our retail stores on January 14, 2026. Our log viewer only exports a few hours at a time, so I save the night’s log in two separate files. Can you tell me how each of the following jobs ended up and how many tries each job took?\npull-supplier-feeds\n\nsync-store-stock\n\nrecalc-prices\n\npublish-price-tags\n\nsend-reorder-emails\n\narchive-receipts",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "scheduler-0000-0230.log": "use-cases/files/006/scheduler-0000-0230.log",
+    "scheduler-0200-0500.log": "use-cases/files/006/scheduler-0200-0500.log"
+  }
+}

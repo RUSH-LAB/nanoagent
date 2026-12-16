@@ -1,0 +1,8 @@
+{
+  "prompt": "I am in charge of the water utility batch server and need to review its operations on Sunday, March 1, 2026 (UTC). I’ve included the crontab, which shows which jobs are supposed to run, alongside the execution log. Tell me which jobs were scheduled to run that day and their current status.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "crontab.txt": "use-cases/files/009/crontab.txt",
+    "scheduler.log": "use-cases/files/009/scheduler.log"
+  }
+}

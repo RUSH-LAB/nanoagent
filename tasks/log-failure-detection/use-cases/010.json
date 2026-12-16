@@ -1,0 +1,7 @@
+{
+  "prompt": "Our news site’s scheduler crashed overnight and has recently come back online. I need to see the final status of all the jobs I was responsible for that night before determining my next move. Here are the jobs: index-articles\n\nindex-articles-archive\n\ntranscode-clips\n\ntranscode-clips-hd\n\nbuild-homepage\n\nbuild-homepage-nordic\n\nsend-newsletter\n\nresize-images\n\nsync-subscribers\n\nexport-ad-stats\n\npurge-cdn-cache\n\nbackup-media-store",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "scheduler.log": "use-cases/files/010/scheduler.log"
+  }
+}

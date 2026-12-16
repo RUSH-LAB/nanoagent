@@ -16,16 +16,16 @@ the report should show and which columns it has. Fix the query.
   more than once.
 - Run your query on the copy (Python's `sqlite3` works) and check its rows against what the report should show,
   worked out by hand from the data.
-- The query must be right for any data in this schema, not only for the copy: the report's rules, not the rows you
-  see, decide it. It is checked on other databases with the same schema.
 
-## The query
+## Output format
+
+The query:
 
 - One read-only `SELECT` statement.
 - Exactly the columns the person names, in that order, named with `AS` aliases.
 - Exactly the rows the report should have; row order does not matter.
-
-## Output format
+- The query must be right for any data in this schema, not only for the copy: the report's rules, not the rows you
+  see, decide it. It is checked on other databases with the same schema.
 
 Explain briefly what was wrong, then end your reply with `<answer>` on a line of its own, the repaired query (one or
 more lines, no code fence), then `</answer>` on a line of its own:

@@ -1,0 +1,18 @@
+Date,Invoice,Customer,Method,Amount
+2026-01-16,LM-25098,Bellweather Apartments,Check,1850.00
+2026-01-22,LM-25107,Eastgate Medical Plaza,ACH,2640.00
+2026-01-30,LM-25112,Marlow Creek HOA,ACH,2800.00
+2026-01-30,LM-26002,Marlow Creek HOA,ACH,2800.00
+2026-02-03,LM-26003,Bellweather Apartments,ACH,2000.00
+2026-02-12,LM-26007,Ardmore Business Park,ACH,1725.00
+2026-02-18,LM-25115,Tilden Brewery,Card,1475.00
+2026-02-20,LM-26005,Ferndale Swim Club,Check,1000.00
+2026-02-27,LM-26002,Marlow Creek HOA,ACH,2800.00
+2026-03-03,LM-26003,Bellweather Apartments,ACH,2000.00
+2026-03-06,LM-26011,Calloway Funeral Home,Check,912.50
+2026-03-11,LM-25103,Kettering Dental Group,Card,880.00
+2026-03-13,LM-26009,Eastgate Medical Plaza,Wire,4000.00
+2026-03-17,LM-26012,St. Brendan Parish,Check,500.00
+2026-03-20,LM-26013,Hobart & Lyle Accounting,Card,585.00
+2026-03-27,LM-26015,Dogwood Elementary PTA,Check,340.00
+2026-03-31,LM-26002,Marlow Creek HOA,ACH,2800.00
