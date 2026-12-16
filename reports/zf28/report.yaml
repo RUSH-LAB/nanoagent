@@ -1,0 +1,11 @@
+_ > make_numbers.ReportConfig:
+
+# Your tasks, each team member's own 5 (Step 3 of the announcement), as named in tasks/.
+tasks: [event-order-planner, flight-router, currency-exchange, parcel-postage, oscar-film-finder, citations-not-on-pubmed, pubmed-coauthor-paper-count, pubmed-full-text-available, citation-field-mismatch, refill-too-soon]
+# The models of your runs, as named in benchmark/config.yaml; the figure shows the first.
+models: [deepseek/deepseek-v4.1-flash-1017, z-ai/glm-5.3-flash]
+# The reference harnesses of Task 0; the baseline's table goes in the body, the others' in the appendix.
+harnesses: [claude, codex, hermes, pi, dsh]
+# The harness ours builds on (compare.py compares the two).
+baseline: pi
+pending: []

@@ -42,6 +42,7 @@ The figures, measured alike for every harness:
 """
 
 import asyncio
+import hashlib
 import importlib.metadata
 import json
 import os
@@ -98,6 +99,8 @@ class Harness(Enum):
     HERMES_LEAN = "hermes-lean"
     PI = "pi"
     DSH = "dsh"
+    # pi with one python tool in place of its coding tools, its interpreter kept for the whole run (pi-runner/src/repl.ts).
+    PI_REPL = "pi-repl"
 
 
 def variant(harness: str) -> dict[str, Any] | None:
@@ -165,6 +168,7 @@ class Model(Enum):
     GPT_OSS_120B = "openai/gpt-oss-120b"
     GPT_5_NANO = "openai/gpt-5-nano"
     QWEN_3_5_FLASH = "qwen/qwen3.5-flash-02-23"
+    GLM_5_3_FLASH = "z-ai/glm-5.3-flash"
 
 
 @dataclass
@@ -174,6 +178,8 @@ class HarnessOptions(Config):
 
     sandbox: str | None = None
     tools: str | None = None
+    # pi-repl: "stateful", the python tool in place of PI's coding tools (pi-runner/src/repl.ts).
+    python: str | None = None
     # The folder of the harness's home it reads skills from, where the run installs the case's skill.
     skills: str = MISSING
 
@@ -346,6 +352,8 @@ def harness_version(harness: str) -> str:
         return f"{importlib.metadata.version('hermes-agent')}+{HERMES_LEAN}"
     if harness == "pi":
         return json.loads((HERE / "pi-runner/node_modules/@earendil-works/pi-coding-agent/package.json").read_text(encoding="utf-8"))["version"]
+    if harness == "pi-repl":
+        return f"{harness_version('pi')}+repl.{hashlib.sha256((HERE / 'pi-runner/src/repl.ts').read_bytes()).hexdigest()[:8]}"
     return npm_version(harness)
 
 
@@ -430,7 +438,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     if servers := mcp_servers(harness):
         options["mcp_servers"] = json.dumps(servers)
     (raw / runner_name).mkdir()
-    command = ["node", str(HERE / "pi-runner/dist/index.js")] if runner_name == "pi" else [sys.executable, "-P", "-c", RUNNER, str(HERE / "profiler.py"), str(HERE / "harnesses.py"), runner_name]
+    command = ["node", str(HERE / "pi-runner/dist/index.js")] if runner_name in ("pi", "pi-repl") else [sys.executable, "-P", "-c", RUNNER, str(HERE / "profiler.py"), str(HERE / "harnesses.py"), runner_name]
     timeline: list[dict[str, Any]] = []
     started = wall = used = None
     result: RunnerResult | None = None

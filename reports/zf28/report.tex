@@ -1,0 +1,425 @@
+% Final Project Report — COMP 580
+% Every numerical result in the prose comes from macros in numbers.tex or compare.tex.
+% Build: from the repo's top, `uv run --with matplotlib reports/zf28/make_numbers.py` regenerates numbers.tex,
+% compare.tex, compare_table.tex, task0.tex, task0_appendix.tex, prompts.tex, main_plot.pdf and failures_*_generated.tex:
+% never edit those by hand. The failure summaries under the Task 0 tables are kept by hand in failures_<harness>.tex
+% (check them against failures_<harness>_generated.tex after each rerun).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\setlist{nosep,leftmargin=1.4em}
+\emergencystretch=1.5em
+
+% Placeholder macro for teammate aw153's pending tasks; remove once finalized.
+\newcommand{\aw}[1]{\textcolor{red}{#1}}
+
+\input{numbers.tex}
+\input{compare.tex}
+
+\title{Stateful Execution for Coding Agents: Replacing Ephemeral Tools\\with a Persistent Python REPL}
+\author{Zhouxiang Fang (NetID: \texttt{zf28}) \and Andrew Wen (NetID: \texttt{aw153})}
+\date{}
+
+\begin{document}
+\maketitle
+
+\setcounter{section}{-1}
+%-------------------------------------------------------------------------------
+\section{Explore and Evaluate the Benchmark (Task 0)}
+\label{sec:task0}
+
+Each benchmark \emph{task} pairs plain-English skill instructions with 10 \emph{cases}, where every case specifies a
+user prompt, any starting files or permitted web hosts, and a deterministic Python \emph{verifier} that computes the
+ground-truth answer and checks the agent's final reply. A \emph{run} executes one agent harness on one case and model;
+it is counted as \emph{right} only if the verifier accepts the final answer block, while runtime or proxy errors count
+as failures.
+
+Before developing our modification, we evaluated the benchmark's reference harness \texttt{pi} on our tasks
+(Section~\ref{sec:tasks}) using two models accessed through OpenRouter: DeepSeek V4.1 Flash (the benchmark default) and
+GLM-5.3 Flash. We focus the main text on \texttt{pi}, the baseline harness we extend; exploratory Task~0 evaluations for
+the benchmark's additional reference harnesses appear in Appendix~\ref{app:task0}. Table~\ref{tab:task0} reports
+per-run averages organized by task and model: \textbf{Cached} tokens served from the provider's prompt cache, total
+\textbf{Input} tokens (which include cached tokens), \textbf{Output} tokens generated, accuracy (\textbf{Right}), and
+wall-clock \textbf{Latency} in seconds. On DeepSeek, \texttt{pi} reflects three runs per case (shared with the paired
+evaluation in Section~\ref{sec:baseline}); on GLM, each case is run once. Every failed run and its root cause are
+summarized below the table.
+
+\begin{table}[H]
+\centering
+\caption{Task~0 baseline results for \texttt{pi}: per-run averages by task and model (DeepSeek: DeepSeek V4.1 Flash, 3
+runs/case; GLM: GLM-5.3 Flash, 1 run/case). Input tokens include cached tokens.}
+\label{tab:task0}
+\input{task0.tex}
+\end{table}
+
+On DeepSeek, \texttt{pi} solved \PiDeepseekVFourOneFlashOneZeroOneSevenRight{} of
+\PiDeepseekVFourOneFlashOneZeroOneSevenRuns{} runs; on GLM, it solved
+\PiGlmFiveThreeFlashRight{} of \PiGlmFiveThreeFlashRuns{}. For Zhouxiang's tasks, across both
+sets of runs, nearly all failures were attributable to model errors rather
+than harness defects, including paraphrasing task names extracted from
+prose (\emph{event-order-planner}~002), omitting required answer tags,
+misclassifying impossible or missing-data edge cases, and making minor
+rounding and pricing errors. Similarly, for Andrew's runs, \emph{pubmed-full-text-available} (\DeepSeekPubmedFullTextAvailableRightBase{}
+correct), DeepSeek's only failure was an incorrectly ordered free-full-text list (we note that mismatches in order are intentionally marked as incorrect here 
+both in our verifier and in our analysis, as it closely matches what you would use such a tool for in reality and reflecting the massive inconvenience a mixed up order 
+can bring, all else being equal)
+, while GLM's four failures consisted of an omitted unmatched
+reference (\emph{citations-not-on-pubmed}~006), incorrect or reordered
+free-full-text lists (\emph{pubmed-full-text-available}~001 and~002),
+and an incomplete identification of citation field mismatches
+(\emph{citation-field-mismatch}~009). 
+Both models correctly solved all \emph{pubmed-coauthor-paper-count} and \emph{refill-too-soon} runs. The only infrastructure failure across either set of runs
+was a single provider timeout on DeepSeek (\emph{currency-exchange}~001).
+
+%-------------------------------------------------------------------------------
+\section{Task Selection}
+\label{sec:tasks}
+
+Our evaluation covers our team's ten tasks (five per member). \texttt{zf28}'s five tasks span structured planning,
+graph search, live financial lookups, rule-heavy tabular pricing, and historical record filtering:
+\begin{itemize}
+\item \emph{event-order-planner}: produce a valid topological ordering of tasks with prerequisite constraints, or report
+that no valid order exists.
+\item \emph{flight-router}: compute a minimum-hop route between two airports or cities from OpenFlights airport and
+route tables, or identify the specific reason no route exists.
+\item \emph{currency-exchange}: convert an amount on a historical date using European Central Bank (ECB) reference
+rates fetched from ECB endpoints, applying business-day rollback rules.
+\item \emph{parcel-postage}: compute USPS Ground Advantage retail postage from a rate table and origin ZIP zone chart,
+or assign the appropriate exception status when a parcel cannot be priced.
+\item \emph{oscar-film-finder}: query Academy Award nomination records hosted on GitHub to list films satisfying
+multi-criteria nomination and win conditions over specified year ranges.
+\end{itemize}
+\texttt{Andrew Wen}'s five tasks span various forms of lookups and reference checking against PubMed, as well as a pharmaceutical/prescription refill compliance audit:
+\begin{itemize}
+\item \emph{citations-not-on-pubmed}: given a numbered reference list, report which entries PubMed cannot match to exactly one record.
+\item \emph{pubmed-coauthor-paper-count}: count the personal authors PubMed lists on a paper identified by PMID, DOI, or citation, leaving out collective names.
+\item \emph{pubmed-full-text-available}: given papers by PMID, DOI, or a remembered name, list which ones PubMed marks as free full text.
+\item \emph{citation-field-mismatch}: given a numbered Vancouver reference list, mark an entry whose title, year, author list, or journal disagrees with that record (and also identify which column(s) are wrong). 
+\item \emph{refill-too-soon}: audit a clinic dispensing log and mark every data row first, ok, too soon, or unusable. Each patient and drug has its own supply clock. The earliest usable fill is first. A later fill is too soon when it is dispensed before the previous usable fill has run down to an early window (one quarter of that fill’s days supply, or one tenth for a schedule II drug, rounded down). A too-soon fill is reported and leaves the clock where it is. An allowed refill is ok and moves the due date. A row with a missing or impossible date, or a days supply that is blank, zero, negative, or not a whole number, is unusable: it is reported and then ignored, so it neither starts nor moves a clock. 
+
+\end{itemize}
+
+These tasks are representative of practical data-centric agent workflows and directly stress the bottleneck targeted by
+our hypothesis (Section~\ref{sec:idea}). Every case requires the agent to ingest external data---local files up to
+several megabytes or remote web datasets---and perform multi-step inspection, filtering, calculation, and structured
+formatting across turns. On DeepSeek, \texttt{pi} averages between \DeepSeekEventOrderPlannerToolsBase{} and
+\DeepSeekCitationFieldMismatchToolsBase{} tool calls per run across these ten tasks (confirming multi-step complexity; the
+official difficulty check is reported in Appendix~\ref{app:task0}), creating repeated opportunities to reuse loaded state
+rather than re-reading or re-fetching data. For instance, the four pubmed tasks first fetch individual records and then filter/analyze them in various ways, 
+thus allowing for reuse when subsequent inputs may have duplicates. 
+
+%-------------------------------------------------------------------------------
+\section{Task Validation}
+\label{sec:validation}
+
+Every task verifier is a deterministic Python program that makes zero LLM calls. Rather than checking hardcoded answers,
+each verifier computes the ground-truth result directly from the case's input files or frozen authoritative data
+snapshots using shared task logic, and validates the last \texttt{<answer>} block of the agent's final reply line by
+line:
+\begin{itemize}
+\item \emph{event-order-planner}: constructs the dependency graph from the case's task list and accepts any ordering
+containing every task once with all prerequisites satisfied; cycles or undefined prerequisites require
+\emph{impossible}.
+\item \emph{flight-router}: builds the directed flight graph from the attached OpenFlights files and computes
+minimum-hop distance via breadth-first search, accepting any valid shortest path and distinguishing \emph{no such
+airport}, \emph{no such city}, \emph{no flights}, and \emph{no route}.
+\item \emph{currency-exchange}: performs exact-decimal conversion against archived ECB historical rates, rolling back
+to the latest prior business day on weekends/holidays and expecting \emph{No rate} when no rate existed.
+\item \emph{parcel-postage}: reads parcels, rate tables, and zone charts directly from each case's files to verify every
+parcel's exact postage or error status (\emph{too\_heavy}, \emph{too\_large}, \emph{invalid\_zip},
+\emph{invalid\_parcel}, or \emph{no\_zone}).
+\item \emph{oscar-film-finder}: evaluates the case's award predicates over complete 1928--2025 nomination records built
+under the task's rules and verifies the sorted film list by year and title.
+\item \emph{citations-not-on-pubmed}: each reference has a saved PubMed result, one record, none, or more than one. The verifier iterates the list and keeps the numbers that are not one record to compare against the agent's final output
+\item \emph{pubmed-coauthor-paper-count}: the paper's byline is the saved ESummary author list. The count is the number of rows whose type is \texttt{Author}. This is compared against the agent's reported output. 
+\item \emph{pubmed-full-text-available}: the verifier compares the agent's selection over the saved E-utilities replies. It keeps list order, and a repeated PMID or the same DOI in another case is kept once. A name the user remembered is emitted as that paper's PMID. 
+\item \emph{citation-field-mismatch}: the verifier compares the agent's output with the saved reference metadata for each entry obtained directly from E-Utilities. No PMID, or a line that does not parse, is \texttt{N unresolved}. A resolved entry is compared on title, year, authors, and journal, and the line names the fields that differ. 
+\item \emph{refill-too-soon}: the verifier reads \texttt{dispensing.csv} and recomputes every row from the file via a pure python analysis on the individual CSV columns, which is then compared against the agent's output. Each data row is \texttt{first}, \texttt{ok}, \texttt{too soon}, or \texttt{unusable}.
+\end{itemize}
+
+Because each verifier derives its reference answer directly from input files or complete historical snapshots, modifying
+any input immediately updates the expected result, while flexible equivalence checks (accepting any valid topological
+order or shortest route) prevent false rejections. At the same time, strict line-level and exact-decimal checking
+catches subtle corner cases, including off-by-one-cent rounding, missing nodes, wrong exception labels, and malformed
+output blocks. Using a coding agent (Claude Code) following the course's handoff guide and the prompt in Appendix~\ref{app:prompts}, we
+authored cases 006--010 and their verifiers for all ten tasks (001--010 for \texttt{citation-field-mismatch} and \texttt{refill-too-soon}, two new tasks) and updated \emph{parcel-postage} cases 001, 003, and 005
+to read parcels directly from \texttt{orders.csv} instead of embedded constants. Similarly, the various pubmed tasks were also updated to 
+reference static copies of retrieved results for individual evaluation cases from e-utilities for consistency in evaluation. \emph{refill-too-soon} has no saved reply: the verifier reads the case's \texttt{dispensing.csv} and recomputes every row.
+All tasks passed the benchmark's task checker on cases 001--005 prior to addition of new cases, and we manually inspected every failed run's verdict (Table~\ref{tab:task0} and Appendix~\ref{app:task0}). 
+The user prompts for all new and modified cases are listed in
+Appendix~\ref{app:prompts}. 
+
+%-------------------------------------------------------------------------------
+\section{Idea and Hypothesis}
+\label{sec:idea}
+
+The baseline harness \texttt{pi} equips the model with four stateless coding tools: \texttt{read}, \texttt{bash},
+\texttt{edit}, and \texttt{write}. Whenever the agent needs to inspect data or compute an intermediate result, it writes
+or invokes a short-lived command whose in-memory state disappears as soon as the tool call returns. We replace these
+four tools with a single \texttt{python} tool backed by a persistent interpreter that lives for the entire run, keeping
+variables, imports, parsed tables, and helper functions available across consecutive turns.
+
+Our hypothesis is that, holding the underlying LLM and task cases fixed, this stateful harness (\texttt{pi-repl})
+reduces average input tokens and monetary cost per run relative to \texttt{pi} without degrading task accuracy. Two
+mechanisms drive this expected improvement: first, retaining parsed files and fetched datasets in memory allows later
+calls to query and filter data directly rather than re-reading, re-fetching, or re-printing large intermediate outputs
+into the conversation context (which is re-sent on every subsequent model call); second, consolidating four tool schemas
+into one lowers per-turn prompt overhead. We test this claim through paired within-model comparisons of \texttt{pi-repl}
+against unmodified \texttt{pi} across all benchmark cases.
+
+%-------------------------------------------------------------------------------
+\section{Dataset Design and Variation}
+\label{sec:data}
+
+Although our dataset contains \CaseCount{} cases across \TaskCount{} tasks, evaluating each case over three repeated trials on DeepSeek (300 paired runs per
+harness) and cross-checking on a second model (GLM) provides sufficient statistical coverage to separate consistent
+harness effects from run-to-run noise. Crucially, the tasks vary along three orthogonal axes that govern whether
+persistent state helps:
+\begin{itemize}
+\item \textbf{Data source and scale}: attached local files up to several megabytes (\emph{event-order-planner},
+\emph{flight-router}, \emph{parcel-postage}, \emph{refill-too-soon}) versus live web endpoints (\emph{currency-exchange},
+\emph{oscar-film-finder}, the various pubmed and citation tasks). Lightweight cases in \emph{event-order-planner} also act as a natural control where
+cross-turn data reuse has minimal leverage.
+\item \textbf{Input structure and cleanliness}: tidy CSV tables alongside real-world exports with renamed columns,
+e-mailed hotel invoices, forwarded warehouse notes, Markdown checklists, and multi-board merges,
+holiday/missing exchange rates, unpriceable parcels, non-competitive honorary awards, and citation lists of various formats and complexity
+\item \textbf{Edge cases and non-existence}: dependency cycles, undefined prerequisites, unknown cities or airports,
+holiday/missing exchange rates, unpriceable parcels, non-competitive honorary awards, an unmatched or ambiguous DOI, a collective author, a free-full-text hit that is not the same as a PMC hit.
+\end{itemize}
+
+This diversity reduces the risk that observed gains are a narrow artifact of one file format or domain. To ensure our
+evaluation isolates the harness change rather than unrelated shortcuts, every comparison is paired by case (canceling
+between-case difficulty variance), all prompts, skills, input files, and verifiers remain strictly unmodified across
+harnesses, \texttt{pi-repl} contains no task-specific prompts or heuristics, and both harnesses are metered identically
+by the benchmark proxy.
+
+%-------------------------------------------------------------------------------
+\section{Baseline and Fair Comparisons}
+\label{sec:baseline}
+
+We evaluate two harnesses under strictly controlled, apples-to-apples conditions:
+\begin{itemize}
+\item \textbf{Baseline (\texttt{pi})}: the benchmark's unmodified \texttt{pi} reference harness (coding agent v1.8.0,
+\href{https://github.com/earendil-works/pi}{\nolinkurl{github.com/earendil-works/pi}}), invoked through the course
+benchmark runner (\href{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark}{\nolinkurl{github.com/RUSH-LAB/nanoagent}},
+branch \texttt{student-benchmark}).
+\item \textbf{Modified harness (\texttt{pi-repl})}: the identical runner configured with our single persistent Python
+tool (Section~\ref{sec:harness}).
+\end{itemize}
+
+All comparisons are performed strictly within each model, holding all other conditions identical:
+\begin{itemize}
+\item \textbf{Models and settings}: DeepSeek V4.1 Flash (\nolinkurl{deepseek-v4.1-flash-1017} on OpenRouter's Nebius
+provider, medium reasoning effort; 3 runs per case) and, as a cross-model check, GLM-5.3 Flash
+(\nolinkurl{glm-5.3-flash} on Z.ai; 1 run per case).
+\item \textbf{Fixed inputs and environment}: all \CaseCount{} cases with unmodified user prompts,
+skills, starting files, verifiers, the benchmark's system prompt, sandbox constraints, and timeout limits.
+\end{itemize}
+Numerical baseline results for \texttt{pi} are reported per task in Table~\ref{tab:task0} and compared directly beside
+\texttt{pi-repl} in Table~\ref{tab:compare}.
+
+%-------------------------------------------------------------------------------
+\section{Harness Modifications}
+\label{sec:harness}
+
+Our modification lives entirely inside the benchmark's \texttt{pi} runner and is controlled by a single harness option
+(\texttt{python: stateful}) that registers \texttt{pi-repl} alongside unmodified \texttt{pi}. Specifically:
+\begin{itemize}
+\item \textbf{Persistent Python tool}: we added a REPL tool module that spawns one long-lived Python process per run.
+Each tool call executes sequentially in the same global namespace, preserving variables, imports, and functions across
+turns and printing the value of trailing expressions as in an interactive session.
+\item \textbf{Tool substitution}: when enabled, the runner exposes only this \texttt{python} tool in place of
+\texttt{pi}'s four default coding tools (\texttt{read}, \texttt{bash}, \texttt{edit}, \texttt{write}).
+\item \textbf{Preserved runtime behavior}: the agent loop, context handling, system prompt (using \texttt{pi}'s built-in
+skill-list wording for harnesses without a \texttt{read} tool), and output truncation policy (retaining the last 2,000
+lines or 50\,KB while saving full output to disk) remain unchanged from \texttt{pi}.
+\end{itemize}
+Because no other loop or prompt logic changes, any performance difference isolates the shift from four ephemeral tools
+to a single persistent interpreter. The harness is registered under a content-hashed version identifier derived from the
+REPL module so any edit to the tool automatically invalidates prior cached runs.
+
+%-------------------------------------------------------------------------------
+\section{Evaluation Metrics}
+\label{sec:metrics}
+
+Alongside the full Task~0 measurements (Section~\ref{sec:task0}), we evaluate our hypothesis on three primary per-run
+metrics:
+\begin{itemize}
+\item \textbf{Input tokens}: the direct target of our hypothesis, because every model call re-sends the accumulated
+conversation context, amplifying redundant tool outputs across turns.
+\item \textbf{Cost (USD)}: total token spend at provider pricing. Because cached input tokens are billed far below
+uncached input and output tokens, total input tokens alone could mask whether savings or increases occurred in cheap
+cached reads or expensive uncached/output tokens.
+\item \textbf{Runs right}: binary verifier accuracy, ensuring efficiency gains do not trade off correctness.
+\end{itemize}
+To diagnose the underlying mechanism and prevent hidden regressions, we also track uncached input tokens, output tokens,
+model calls, tool calls, tool-result length, and wall-clock latency.
+
+\textbf{Statistical aggregation.} For each case, we first average each metric across its repeats; we then report the
+percent change of \texttt{pi-repl}'s mean over cases relative to \texttt{pi}'s, together with a 95\% confidence interval
+from a paired case-level bootstrap that resamples cases with both harnesses jointly.
+
+\textbf{Stability and sources of variation.} Individual LLM runs exhibit substantial stochasticity: across the three
+DeepSeek repeats, the mean within-case relative standard deviation is \DeepSeekAllInputSpreadBase{} (\texttt{pi}) and
+\DeepSeekAllInputSpreadNew{} (\texttt{pi-repl}) for input tokens, and \DeepSeekAllCostSpreadBase{} and
+\DeepSeekAllCostSpreadNew{} for cost. However, the aggregate paired comparison is stable across repeats: evaluating only
+repeat~1, 2, or~3 yields overall input changes of \DeepSeekAllInputRepeatOneChange{},
+\DeepSeekAllInputRepeatTwoChange{}, and \DeepSeekAllInputRepeatThreeChange{}, and cost changes of
+\DeepSeekAllCostRepeatOneChange{}, \DeepSeekAllCostRepeatTwoChange{}, and \DeepSeekAllCostRepeatThreeChange{}. Additional
+variation can arise from provider-side prompt-cache hit rates, remote endpoint latency, and rare outlier tool commands;
+we account for these by pairing cases within each model, separating cached from uncached cost, and inspecting latency and
+error outliers explicitly. Because GLM uses one run per case, its confidence intervals are correspondingly wider.
+
+%-------------------------------------------------------------------------------
+\section{Experimental Results}
+\label{sec:results}
+
+Figure~\ref{fig:main} and Table~\ref{tab:compare} compare \texttt{pi-repl} against \texttt{pi} separately for each
+model.
+
+\textbf{DeepSeek V4.1 Flash.} Across all \CaseCount{} cases, \texttt{pi-repl} reduced average cost per run by \DeepSeekAllCostSize{} (95\% CI: \DeepSeekAllCostLow{} to \DeepSeekAllCostHigh{}, lower on \DeepSeekAllCostLower{}
+cases) while preserving accuracy (\DeepSeekAllRightNew{} runs right vs.\ \DeepSeekAllRightBase{} for \texttt{pi}). Total
+input tokens changed by \DeepSeekAllInputChange{} (\DeepSeekAllInputLow{} to \DeepSeekAllInputHigh{}), an interval
+spanning zero. Cost fell more sharply than total input because the highest-priced components dropped:
+uncached input fell by \DeepSeekAllUncachedSize{} and output tokens by \DeepSeekAllOutputSize{}, whereas most of the
+extra input on two tasks was served cheaply from the prompt cache. At a task level, input and cost fell together on \emph{flight-router}, \emph{oscar-film-finder}, \emph{pubmed-full-text-available}, and \emph{citation-field-mismatch}. Input rose on \emph{currency-exchange}, \emph{parcel-postage}, and \emph{citations-not-on-pubmed}, and moved little on \emph{event-order-planner}, \emph{pubmed-coauthor-paper-count}, and \emph{refill-too-soon}. Cost still fell on \emph{event-order-planner} and \emph{pubmed-coauthor-paper-count}, and was about flat on \emph{refill-too-soon}. Mean latency increased by \DeepSeekAllSecondsSize{} due to a
+single outlier run (Section~\ref{sec:flight}); excluding that run, \texttt{pi-repl} averaged \SecondsWithoutSlowest{}\,s
+versus \DeepSeekAllSecondsBase{}\,s for \texttt{pi}.
+
+\textbf{GLM-5.3 Flash (cross-model check).} With one run per case, \texttt{pi-repl} reduced total input tokens by \GLMAllInputSize{} (\GLMAllInputLow{} to \GLMAllInputHigh{}) and cost by \GLMAllCostSize{} (\GLMAllCostLow{} to
+\GLMAllCostHigh{}), with comparable accuracy (\GLMAllRightNew{} vs.\ \GLMAllRightBase{} runs right). Gains were largest on \emph{oscar-film-finder}. \emph{parcel-postage} again rose in both input and cost. The four PubMed tasks all used fewer input tokens, while \emph{refill-too-soon} was about flat (\GLMRefillTooSoonInputChange{} input, \GLMRefillTooSoonCostChange{} cost). 
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{main_plot.pdf}
+\caption{DeepSeek V4.1 Flash: percent change per run for \texttt{pi-repl} relative to \texttt{pi} in input tokens,
+output tokens, and cost across tasks and overall, with 95\% paired bootstrap confidence intervals.}
+\label{fig:main}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Within-model comparison of \texttt{pi} and \texttt{pi-repl}: per-run averages, percent change with 95\% paired
+bootstrap confidence intervals, and runs right (DeepSeek: DeepSeek V4.1 Flash; GLM: GLM-5.3 Flash).}
+\label{tab:compare}
+\begin{adjustbox}{max width=\linewidth}
+\input{compare_table.tex}
+\end{adjustbox}
+\end{table}
+
+\subsection{event-order-planner}
+On DeepSeek, \texttt{pi-repl} lowered input tokens by \DeepSeekEventOrderPlannerInputSize{} and cost by \DeepSeekEventOrderPlannerCostSize{} (lower on \DeepSeekEventOrderPlannerCostLower{} cases), with identical accuracy
+(\DeepSeekEventOrderPlannerRightNew{}, as both harnesses failed case~002 by paraphrasing prose task names). Because the
+input task lists are small, persistent data reuse plays only a minor role, and \texttt{pi-repl} actually took more model calls (\DeepSeekEventOrderPlannerCallsBase{} to \DeepSeekEventOrderPlannerCallsNew{} per run). Instead, the
+savings come from lower per-turn overhead: consolidating four tools into one shrinks the tool schema from \SchemaBase{}
+to \SchemaNew{} characters, and model replies were \DeepSeekEventOrderPlannerOutputSize{} shorter. This is consistent with a smaller schema saving tokens even when little state needs to be carried across turns.
+
+\subsection{flight-router}
+\label{sec:flight}
+\texttt{pi-repl} reduced DeepSeek input tokens by \DeepSeekFlightRouterInputSize{} and cost by \DeepSeekFlightRouterCostSize{} (lower on \DeepSeekFlightRouterCostLower{} cases), with 100\% accuracy
+(\DeepSeekFlightRouterRightNew{}) on both harnesses; GLM showed a matching reduction (\GLMFlightRouterInputChange{} input,
+\GLMFlightRouterCostChange{} cost). Keeping the parsed OpenFlights airport and route tables in memory lets later search and validation steps reuse them;
+both uncached input (\DeepSeekFlightRouterUncachedChange{}) and output tokens (\DeepSeekFlightRouterOutputChange{})
+fell. Mean DeepSeek latency rose from
+\DeepSeekFlightRouterSecondsBase{}\,s to \DeepSeekFlightRouterSecondsNew{}\,s solely because of one outlier run
+(case~\SlowestCase{}) that executed \texttt{find /} across the entire filesystem, spending \SlowestToolSeconds{}\,s of
+its \SlowestSeconds{}\,s total duration searching for files already in the working directory---an unconstrained shell
+action equally possible under \texttt{pi}'s \texttt{bash} tool.
+
+\subsection{currency-exchange}
+On DeepSeek, \texttt{pi-repl} increased input tokens by \DeepSeekCurrencyExchangeInputSize{} and cost by \DeepSeekCurrencyExchangeCostSize{}, with \DeepSeekCurrencyExchangeRightNew{} runs right versus
+\DeepSeekCurrencyExchangeRightBase{} for \texttt{pi}. Inspection of the trajectories reveals an environmental confounder
+rather than a failure of persistent state: the sandbox's Python runtime could not verify the ECB server's TLS
+certificate, whereas \texttt{curl} (used naturally by \texttt{pi} via \texttt{bash}) succeeded immediately. Every
+\texttt{pi-repl} run (\CertErrorsNew{}, vs.\ \CertErrorsBase{} for \texttt{pi}) hit a Python certificate error first,
+injecting roughly \CertErrorText{} characters of tracebacks per run into the context before recovering by disabling
+verification (\CertOff{} runs) or shelling out to \texttt{curl} (\CertCurl{} runs), inflating tool output volume by
+\DeepSeekCurrencyExchangeTextSize{}. This highlights a practical caveat of replacing shell tools with Python: TLS
+verification failures that \texttt{curl} avoids can easily offset stateful efficiency gains.
+
+\subsection{parcel-postage}
+On DeepSeek, \texttt{pi-repl} increased input tokens by \DeepSeekParcelPostageInputSize{} while keeping cost roughly
+flat (\DeepSeekParcelPostageCostChange{}) and accuracy identical (\DeepSeekParcelPostageRightNew{}). Unlike
+\emph{currency-exchange}, tool output volume barely changed (\DeepSeekParcelPostageTextBase{} vs.\
+\DeepSeekParcelPostageTextNew{} characters); instead, \texttt{pi-repl} took more model calls per run
+(\DeepSeekParcelPostageCallsBase{} to \DeepSeekParcelPostageCallsNew{}). Because each extra turn re-sends the conversation prefix primarily from the
+prompt cache, total input rose while uncached input fell (\DeepSeekParcelPostageUncachedChange{}) and DeepSeek cost did
+not increase. On GLM, where uncached input rose as well (\GLMParcelPostageUncachedChange{}), the same increase in model calls (\GLMParcelPostageCallsBase{}
+to \GLMParcelPostageCallsNew{}) raised both input (\GLMParcelPostageInputChange{}) and cost
+(\GLMParcelPostageCostChange{}), suggesting that extra model turns can outweigh stateful reuse.
+
+\subsection{oscar-film-finder}
+\texttt{pi-repl} achieved its clearest validation of the hypothesis on \emph{oscar-film-finder}. On DeepSeek, it reduced input tokens by \DeepSeekOscarFilmFinderInputSize{} and cost by \DeepSeekOscarFilmFinderCostSize{} (improving on
+\DeepSeekOscarFilmFinderInputLower{} and \DeepSeekOscarFilmFinderCostLower{} cases, respectively) while maintaining
+100\% accuracy (\DeepSeekOscarFilmFinderRightNew{}). Holding the fetched GitHub nomination records in memory reduced
+redundant remote fetches (\OscarFetchBase{} to \OscarFetchNew{} per run) and overall tool calls
+(\DeepSeekOscarFilmFinderToolsBase{} to \DeepSeekOscarFilmFinderToolsNew{}). The effect was even larger on GLM
+(\GLMOscarFilmFinderInputChange{} input, \GLMOscarFilmFinderCostChange{} cost), where \texttt{pi-repl} halved the
+average number of model calls (\GLMOscarFilmFinderCallsBase{} to \GLMOscarFilmFinderCallsNew{}) while solving all 10
+cases.
+
+\subsection{citations-not-on-pubmed}
+On DeepSeek, \texttt{pi-repl} changed input tokens by \DeepSeekCitationsNotOnPubmedInputChange{} (\DeepSeekCitationsNotOnPubmedInputLow{} to \DeepSeekCitationsNotOnPubmedInputHigh{}) and cost by \DeepSeekCitationsNotOnPubmedCostChange{} (\DeepSeekCitationsNotOnPubmedCostLow{} to \DeepSeekCitationsNotOnPubmedCostHigh{}), with both intervals including zero. Accuracy was identical (\DeepSeekCitationsNotOnPubmedRightNew{}). Each reference is its own PubMed lookup, so a persistent interpreter has a record to reuse only when the agent fetches more than it needs on the first call. GLM, with one run per case, did show the hypothesized drop (\GLMCitationsNotOnPubmedInputChange{} input, \GLMCitationsNotOnPubmedCostChange{} cost) at the same accuracy (\GLMCitationsNotOnPubmedRightNew{} versus \GLMCitationsNotOnPubmedRightBase{}).
+
+\subsection{pubmed-coauthor-paper-count}
+On DeepSeek, input tokens changed by \DeepSeekPubmedCoauthorPaperCountInputChange{} (\DeepSeekPubmedCoauthorPaperCountInputLow{} to \DeepSeekPubmedCoauthorPaperCountInputHigh{}), an interval that includes zero, while cost fell by \DeepSeekPubmedCoauthorPaperCountCostSize{} (\DeepSeekPubmedCoauthorPaperCountCostLow{} to \DeepSeekPubmedCoauthorPaperCountCostHigh{}, lower on \DeepSeekPubmedCoauthorPaperCountCostLower{} cases). Both harnesses were right on every run (\DeepSeekPubmedCoauthorPaperCountRightNew{}). The task is a short lookup of one byline, so the savings are closer to the smaller tool schema than to a large table kept in memory. GLM reduced input by \GLMPubmedCoauthorPaperCountInputChange{} and cost by \GLMPubmedCoauthorPaperCountCostChange{}, with one fewer run right (\GLMPubmedCoauthorPaperCountRightNew{} versus \GLMPubmedCoauthorPaperCountRightBase{}).
+
+\subsection{pubmed-full-text-available}
+On DeepSeek, \texttt{pi-repl} reduced input tokens by \DeepSeekPubmedFullTextAvailableInputSize{} (\DeepSeekPubmedFullTextAvailableInputLow{} to \DeepSeekPubmedFullTextAvailableInputHigh{}) and cost by \DeepSeekPubmedFullTextAvailableCostSize{} (lower on \DeepSeekPubmedFullTextAvailableCostLower{} cases), and it was right on \DeepSeekPubmedFullTextAvailableRightNew{} runs against \DeepSeekPubmedFullTextAvailableRightBase{} for \texttt{pi}. The agent looks up several papers and then applies one filter. Keeping those records in the interpreter avoids printing them back into the next prompt. GLM moved the same way (\GLMPubmedFullTextAvailableInputChange{} input, \GLMPubmedFullTextAvailableCostChange{} cost) and was right more often (\GLMPubmedFullTextAvailableRightNew{} versus \GLMPubmedFullTextAvailableRightBase{}).
+
+\subsection{citation-field-mismatch}
+On DeepSeek, input tokens fell by \DeepSeekCitationFieldMismatchInputSize{} (\DeepSeekCitationFieldMismatchInputLow{} to \DeepSeekCitationFieldMismatchInputHigh{}) and cost by \DeepSeekCitationFieldMismatchCostSize{} (lower on \DeepSeekCitationFieldMismatchCostLower{} cases), with accuracy unchanged at \DeepSeekCitationFieldMismatchRightNew{}. Tool calls fell from \DeepSeekCitationFieldMismatchToolsBase{} to \DeepSeekCitationFieldMismatchToolsNew{} per run. The task fetches a record and then checks four fields against it, which is the reuse the hypothesis describes. GLM cut input by \GLMCitationFieldMismatchInputChange{} and cost by \GLMCitationFieldMismatchCostChange{}, but accuracy fell from \GLMCitationFieldMismatchRightBase{} to \GLMCitationFieldMismatchRightNew{}, so the token saving on this model was not free.
+
+\subsection{refill-too-soon}
+On DeepSeek, input tokens changed by \DeepSeekRefillTooSoonInputChange{} (\DeepSeekRefillTooSoonInputLow{} to \DeepSeekRefillTooSoonInputHigh{}) and cost by \DeepSeekRefillTooSoonCostChange{} (\DeepSeekRefillTooSoonCostLow{} to \DeepSeekRefillTooSoonCostHigh{}), both intervals including zero, with every run right (\DeepSeekRefillTooSoonRightNew{}). Model calls rose from \DeepSeekRefillTooSoonCallsBase{} to \DeepSeekRefillTooSoonCallsNew{} per run. The log fits in one read, so a persistent interpreter has little repeated data to keep, and the extra turns spend what the smaller schema saves. GLM was about flat on input (\GLMRefillTooSoonInputChange{}) and cost (\GLMRefillTooSoonCostChange{}) and was right less often (\GLMRefillTooSoonRightNew{} versus \GLMRefillTooSoonRightBase{}).
+
+\FloatBarrier
+%-------------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+Replacing \texttt{pi}'s four ephemeral coding tools with a single persistent Python REPL reduced per-run monetary cost by \DeepSeekAllCostSize{} on DeepSeek V4.1 Flash (\DeepSeekAllCostLow{} to \DeepSeekAllCostHigh{}) with unchanged accuracy (\DeepSeekAllRightNew{} vs.\ \DeepSeekAllRightBase{}), and reduced cost by \GLMAllCostSize{} on GLM-5.3 Flash (\GLMAllCostLow{} to \GLMAllCostHigh{}). Across \CaseCount{} paired cases and three independent DeepSeek repeats whose aggregate shifts closely agree, the hypothesis is supported for cost and, on DeepSeek, for accuracy, and conditionally supported for input tokens. Persistent state cuts tokens when the agent loads a dataset once and queries it again (\emph{flight-router}, \emph{oscar-film-finder}, \emph{pubmed-full-text-available}, \emph{citation-field-mismatch}), and a smaller tool schema saves cost even when little state is carried (\emph{event-order-planner}, \emph{pubmed-coauthor-paper-count}). The gain disappears when each item is a separate lookup (\emph{citations-not-on-pubmed}), when the interpreter hits a TLS verification error that \texttt{curl} avoids (\emph{currency-exchange}), or when a small local file leads to extra model turns (\emph{parcel-postage}, \emph{refill-too-soon}). Letting the interpreter verify the ECB certificate as \texttt{curl} does would remove the largest overhead the modification added. On GLM the totals move the same way, with two fewer runs right (\GLMAllRightNew{} vs.\ \GLMAllRightBase{}).
+
+%===============================================================================
+\appendix
+\section{Task 0: Additional Reference Harnesses and Difficulty Verification}
+\label{app:task0}
+
+During Task~0 exploration, we also evaluated the benchmark's four other reference harnesses (\texttt{claude},
+\texttt{codex}, \texttt{hermes}, and \texttt{dsh}) on both models with one run per case; across all five reference harnesses, the \TotalRuns{} runs in the Task~0 tables (including \texttt{pi}'s three DeepSeek
+runs per case) cost \$\TotalCost{} in total. Two \texttt{dsh} runs on GLM
+(\emph{currency-exchange}~003 and~004) terminated in the benchmark recorder before writing a result due to a missing
+proxy clock entry; both were re-run, and the \texttt{dsh} table reflects the completed runs.
+
+To verify the benchmark's multi-step task-difficulty criterion (average $>2$ tool calls per case on \texttt{codex} with
+DeepSeek V4.1 Flash), \texttt{codex} averaged \EventOrderPlannerCodexTools{} tool calls on \emph{event-order-planner},
+\FlightRouterCodexTools{} on \emph{flight-router}, \CurrencyExchangeCodexTools{} on \emph{currency-exchange},
+\ParcelPostageCodexTools{} on \emph{parcel-postage}, \OscarFilmFinderCodexTools{} on \emph{oscar-film-finder}, \CitationsNotOnPubmedCodexTools{} on \emph{citations-not-on-pubmed}, \PubmedCoauthorPaperCountCodexTools{} on \emph{pubmed-coauthor-paper-count}, \PubmedFullTextAvailableCodexTools{} on \emph{pubmed-full-text-available}, \CitationFieldMismatchCodexTools{} on \emph{citation-field-mismatch}, and \RefillTooSoonCodexTools{} on \emph{refill-too-soon}. All ten tasks are above the easy threshold of 2.
+
+
+\input{task0_appendix.tex}
+
+%-------------------------------------------------------------------------------
+\section{Validator Development Prompt and Case Prompts}
+\label{app:prompts}
+
+\paragraph{Prompt used to write the verifiers.} The prompt given to the coding agent (translated from Chinese):
+``We have already set up \texttt{pi} as the baseline and added the improvement of a stateful Python tool. Now, strictly
+following the requirements from start to finish, complete the data and run the experiments''
+
+\paragraph{Case prompts.}
+
+\input{prompts.tex}
+
+\end{document}
