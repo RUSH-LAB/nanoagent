@@ -1,0 +1,439 @@
+% The final report. From the repo's top:
+%   uv run --with matplotlib reports/lh111/make_numbers.py    (writes numbers.tex, task0.tex, compare.tex, main_plot.pdf)
+%   cd reports/lh111 && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\input{numbers.tex}
+
+\title{codex-lean: Fewer Tool Calls on Financial-Agent Tasks\\through Batching Instructions in the System Prompt}
+\author{Lijia Huang (lh111) \and Jinzhe Xu (x1)}
+\date{}
+
+\begin{document}
+\maketitle
+\sloppy
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+We ran all five reference harnesses (Claude Code, Codex, Hermes, pi and dsh) on our 10 tasks (100 cases) with two
+models at benchmark version 0.6.2: \texttt{deepseek/deepseek-v4.1-flash-1017} (provider Nebius, the benchmark's
+default) and \texttt{anthropic/claude-haiku-5.5} (provider Claude Platform on AWS, which we added to
+\texttt{benchmark/run.py} and \texttt{benchmark/config.yaml}). Each reference harness ran once per case on each model;
+on DeepSeek, Codex ran 3 times per case, interleaved with our codex-lean, for the comparison in Section 5. Every run used
+the default settings (reasoning effort \texttt{medium}). \texttt{<tasks>} is our 10 tasks:
+
+{\small\begin{verbatim}
+./run.sh sweep 'tasks=[<tasks>]' 'harnesses=[codex,codex-lean]' repeats=3 max_parallel=4
+./run.sh sweep 'tasks=[<tasks>]' 'harnesses=[pi]' max_parallel=4
+./run.sh sweep 'tasks=[<tasks>]' 'harnesses=[claude,hermes,dsh]' max_parallel=2
+./run.sh sweep 'tasks=[<tasks>]' 'harnesses=[codex,pi]' 'models=[anthropic/claude-haiku-5.5]'
+./run.sh sweep 'tasks=[<tasks>]' 'harnesses=[claude]' 'models=[anthropic/claude-haiku-5.5]'
+./run.sh sweep 'tasks=[<tasks>]' 'harnesses=[hermes,dsh]' 'models=[anthropic/claude-haiku-5.5]'
+\end{verbatim}}
+
+(\texttt{max\_parallel} only lowers how many runs go at once, because our OpenRouter key could not reserve credit for
+8; it changes nothing inside a run.) These \TotalRuns{} runs cost \$\TotalCost{} in all. Summary, with runs right, mean
+tool calls and mean input tokens per run (cached included):
+
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{DeepSeek V4.1 Flash} & \multicolumn{3}{c}{Claude Haiku 5.5} \\
+Harness & Right & Calls & Input & Right & Calls & Input \\\midrule
+Claude Code & \ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight{}/\ClaudeDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \ClaudeDeepseekVFourOneFlashOneZeroOneSevenCalls{} & \ClaudeDeepseekVFourOneFlashOneZeroOneSevenInput{} & \ClaudeClaudeHaikuFiveFiveRight{}/\ClaudeClaudeHaikuFiveFiveRuns{} & \ClaudeClaudeHaikuFiveFiveCalls{} & \ClaudeClaudeHaikuFiveFiveInput{} \\
+Codex & \CodexDeepseekVFourOneFlashOneZeroOneSevenRight{}/\CodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \CodexDeepseekVFourOneFlashOneZeroOneSevenCalls{} & \CodexDeepseekVFourOneFlashOneZeroOneSevenInput{} & \CodexClaudeHaikuFiveFiveRight{}/\CodexClaudeHaikuFiveFiveRuns{} & \CodexClaudeHaikuFiveFiveCalls{} & \CodexClaudeHaikuFiveFiveInput{} \\
+Hermes & \HermesDeepseekVFourOneFlashOneZeroOneSevenRight{}/\HermesDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \HermesDeepseekVFourOneFlashOneZeroOneSevenCalls{} & \HermesDeepseekVFourOneFlashOneZeroOneSevenInput{} & \HermesClaudeHaikuFiveFiveRight{}/\HermesClaudeHaikuFiveFiveRuns{} & \HermesClaudeHaikuFiveFiveCalls{} & \HermesClaudeHaikuFiveFiveInput{} \\
+pi & \PiDeepseekVFourOneFlashOneZeroOneSevenRight{}/\PiDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \PiDeepseekVFourOneFlashOneZeroOneSevenCalls{} & \PiDeepseekVFourOneFlashOneZeroOneSevenInput{} & \PiClaudeHaikuFiveFiveRight{}/\PiClaudeHaikuFiveFiveRuns{} & \PiClaudeHaikuFiveFiveCalls{} & \PiClaudeHaikuFiveFiveInput{} \\
+dsh & \DshDeepseekVFourOneFlashOneZeroOneSevenRight{}/\DshDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \DshDeepseekVFourOneFlashOneZeroOneSevenCalls{} & \DshDeepseekVFourOneFlashOneZeroOneSevenInput{} & \DshClaudeHaikuFiveFiveRight{}/\DshClaudeHaikuFiveFiveRuns{} & \DshClaudeHaikuFiveFiveCalls{} & \DshClaudeHaikuFiveFiveInput{} \\
+\midrule
+codex-lean (ours) & \CodexLeanDeepseekVFourOneFlashOneZeroOneSevenRight{}/\CodexLeanDeepseekVFourOneFlashOneZeroOneSevenRuns{} & \CodexLeanDeepseekVFourOneFlashOneZeroOneSevenCalls{} & \CodexLeanDeepseekVFourOneFlashOneZeroOneSevenInput{} & \multicolumn{3}{c}{not run} \\
+\bottomrule\end{tabular}\end{center}
+
+\emph{What succeeds.} On DeepSeek, every harness solves almost every case, from
+\ClaudeDeepseekVFourOneFlashOneZeroOneSevenRight{} to \HermesDeepseekVFourOneFlashOneZeroOneSevenRight{} of 100 on a
+single run per case. Most failures there are \texttt{pt-constraint-check} case 002, which every harness fails for a
+reason in the task itself (Section 2), plus a few rule misreadings (for example a closed position taken as needing no
+final price in \texttt{pt-trade-replay} case 010, or the wrong candidate thresholds in \texttt{pt-policy-revision}).
+The harnesses differ much more in cost than in accuracy: mean input tokens per run range from
+\PiDeepseekVFourOneFlashOneZeroOneSevenInput{} (pi) to \HermesDeepseekVFourOneFlashOneZeroOneSevenInput{} (Hermes) for a
+similar number of tool calls. This suggests the difference lies mostly in each harness's own prompt and context rather
+than in the work done, but we did not measure the prompt sizes directly.
+
+\emph{What fails.} Haiku is less accurate than DeepSeek on every harness that ran, and its failures are mostly about the
+answer format, not the computation. Claude Code got \ClaudeClaudeHaikuFiveFiveRight{} of 100: most of its failures are
+final replies with no \texttt{<answer>} block at all, because it often answered in prose, sometimes with caveats for the
+user, and in a few runs without any tool call. Hermes (\HermesClaudeHaikuFiveFiveRight) lost a few runs the same way, but
+most of its failures are wrong values. Codex (\CodexClaudeHaikuFiveFiveRight) failed more on values (a wrong cash figure in a trade replay, a
+suboptimal allocation, a mislabeled moving average) and a few times on the missing block. Every pi run and every dsh run
+on Haiku failed before its first model call: the benchmark's proxy answered 401 with ``the request does not carry this
+run's token''. This is an incompatibility between those two runners and the proxy for this Anthropic model, not a
+property of the model or the tasks; we report the runs as failures, as the rules require. The per-task tables below list
+every failed run.
+
+\input{task0.tex}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{1. Task Selection}
+Our 10 tasks come from PersonalTrader, a multi-agent stock-trading assistant we are building. Each task is a step such
+an assistant has to get exactly right. lh111 contributed five tasks. \texttt{pt-profile-allocation} turns a scored stock
+screen into weights that maximize the total score under a position cap, a sector cap and a cash floor.
+\texttt{pt-constraint-check} lists every limit a proposed allocation breaks: disallowed ticker, negative weight, position
+cap, sector cap, cash floor, and weights not summing to 100\%. \texttt{pt-portfolio-metrics} computes cumulative return,
+annualized volatility, Sharpe ratio and maximum drawdown from a value series. \texttt{pt-trade-replay} replays a trade log
+in date order, rejects trades that cannot execute, and reports positions, cash, realized P\&L, fees, turnover, HHI and cash
+exposure. \texttt{pt-edgar-extractor} pulls revenue, net income and total assets for the latest period out of 10-K or 10-Q
+statement text. x1 contributed the other five. \texttt{pt-technical-signals} computes short and long
+moving averages, RSI and a crossover signal as of a date. \texttt{pt-purged-walkforward} lays out walk-forward train,
+validation and test folds with a label-horizon gap and an embargo. \texttt{pt-news-asof} picks the news a model could
+really have seen at a decision time, with syndicated copies counted once. \texttt{pt-policy-revision} picks a signal's
+confidence threshold from calibration feedback with fixed error costs. \texttt{pt-feedback-memory} picks which past
+trade-feedback memories to recall, ranked by profile, symbol and regime match, leaving out expired and unresolved ones.
+
+These tasks fit our hypothesis (Section 3) because each one has the same shape: read one or more input files (CSV
+exports, filing text, or a table in the message), then do a multi-step deterministic computation with several rules.
+A coding agent can do this in two or three tool calls (read everything, compute in one script, check), or in many
+(read each file separately, compute each quantity separately, re-read files). That freedom is what our change targets.
+They are also not trivial: with Codex on the default model, the mean tool calls per run is above 2 on every task, from
+\CodexPtConstraintCheckCalls{} (\texttt{pt-constraint-check}) to \CodexPtTradeReplayCalls{} (\texttt{pt-trade-replay}),
+so every task is medium or hard by the course's definition.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{2. Task Validation}
+Every verifier follows the same pattern, with no LLM call. (1) It computes the expected answer at run time with a
+reference implementation of the task's rules, reading the case's own starting files (\texttt{use-cases/files/NNN/}) or
+the values the prompt states, so editing an input file changes the answer. (2) It takes the last
+\texttt{<answer>...</answer>} block of the agent's final message from \texttt{transcript.json}, normalizes whitespace, and
+compares it line by line with the expected lines. A missing block, a missing or extra line, a duplicate line or one
+wrong value fails the run, and the reason names the first difference.
+
+\emph{Two kinds of tolerance.} The verifiers use small tolerances in two different places, and they mean different things.
+(1) \emph{Answer tolerance}: how close a number in the agent's answer must be to the expected one. Most tasks compare
+the answer lines as text, so a number must match exactly at the decimals the skill's \emph{Output format} prescribes
+(for example 2 decimals for cash in \texttt{pt-trade-replay}, whole dollars in \texttt{pt-edgar-extractor}). Two tasks
+compare numerically instead: \texttt{pt-portfolio-metrics} accepts a value within half a unit of the 4th decimal
+($5\times10^{-5}$) of the exact value, which is exactly what correct rounding to 4 decimals can produce, and
+\texttt{pt-profile-allocation} accepts weights within $10^{-6}$ percentage points of a limit, only to absorb
+floating-point error. (2) \emph{Rule tolerance}: a margin inside the reference rules themselves, which decides the
+expected answer. In \texttt{pt-constraint-check}, a weight is compared with its limit with a margin of $10^{-9}$, so a
+weight exactly at its limit is not a violation, and the weights must sum to 1 within $10^{-6}$, so a cash balance
+rounded by a custodian (case 006) does not count as a broken total. Neither kind lets a wrong answer pass: the first is
+below the precision the output format asks for, and the second is part of the rules the skill states. Per task:
+
+\begin{itemize}
+\item \textbf{pt-profile-allocation}: the reference fills tickers in descending score order up to the position cap, the
+remaining sector room and the budget after the cash floor. Because the three limits nest, this greedy fill is exactly
+optimal for the linear objective. Ties can give several optimal allocations, so the checker accepts any allocation that
+meets every limit and sums to 100\% (both within $10^{-6}$ percentage points), uses only screened tickers with positive weights, and reaches the
+optimal total score.
+\item \textbf{pt-constraint-check}: six rules in code (disallowed ticker, negative weight, max position, max sector, min
+cash, weights summing to 1), with the two rule margins above ($10^{-9}$ for limits, $10^{-6}$ for the total). The
+checker compares the verdict line and the set of \texttt{Violation:} lines, and catches missing, extra and duplicate
+violations.
+\item \textbf{pt-portfolio-metrics}: input validation (at least two rows, positive finite values, strictly increasing ISO
+dates), then simple returns, sample standard deviation annualized by the square root of the periods per year, Sharpe ratio
+against the stated risk-free rate, and running-peak maximum drawdown. Each value must be within $5\times10^{-5}$ of the exact one. Undefined metrics must be \texttt{n/a}, and an invalid series must give \texttt{invalid}.
+\item \textbf{pt-trade-replay}: input validation (positive cash, unique trade ids, a positive final price for every
+traded ticker), a row check (side, positive quantity and price, non-negative fee), then a replay in date order with
+first-in-first-out lots that rejects sells beyond the shares held and buys whose cost plus fee exceeds the cash. The
+checker compares status, every position, cash, realized P\&L, fees, turnover, HHI, cash exposure and the sorted
+rejected ids.
+\item \textbf{pt-edgar-extractor}: a parser of the statement pages finds the income statement and the balance sheet by
+their headings, reads the units (thousands or millions), maps each column to its period, and picks the latest period
+(the three-month column for a quarterly filing). It then takes total revenue, net income attributable to the company
+(not to non-controlling interests) and total assets, as full dollars, with parentheses read as negative values.
+\item \textbf{pt-technical-signals}: closes up to the cutoff date, simple moving averages over the two windows, a simple
+(non-smoothed) RSI over the period, and a buy/sell/hold rule on price versus short average versus long average.
+\item \textbf{pt-purged-walkforward}: folds laid out over the trading sessions in the price file, with a gap of label horizon
+plus embargo before validation and before test, stepping by the test size, and no partial final fold.
+\item \textbf{pt-news-asof}: an article counts only if it was published within the lookback window, was received by the
+cutoff (no look-ahead), and names one of the symbols. Syndicated copies of one story keep only the earliest received
+copy. The answer is the ids in the order received.
+\item \textbf{pt-policy-revision}: only calibration rows resolved by the cutoff count. Each candidate threshold costs 1 per
+skipped signal and 3 per acted-on wrong signal. The lowest cost wins, with ties broken by distance to the current
+threshold, then by the lower threshold. The checker also compares every cost line and the rows used.
+\item \textbf{pt-feedback-memory}: drop unresolved memories and those older than the TTL at the cutoff, score
+$4\cdot\text{profile} + 2\cdot\text{symbol} + 1\cdot\text{regime}$ match, drop score 0, then rank by score, utility, recency
+and id, and keep the top $k$.
+\end{itemize}
+
+\paragraph{How we developed and checked the validators.} Cases 001--005 and their verifiers were written by course staff
+from our original submissions. We added cases 006--010 with OpenAI Codex, in one session in our project folder, on
+December 13--14. We did not write a separate prompt for each verifier: we gave the agent the course documents and our
+task repositories, in two batches, and asked it to finish the remaining work. The user messages, translated from the
+Chinese originals (line numbers refer to the session log; the repository lists are shortened):
+\begin{itemize}\itemsep0pt
+\item Line 71: ``Next, check \texttt{final-project.md} again; it is the latest project document. Do any of the tasks
+need changes?''
+\item Line 81: ``I will check my five tasks first; the teammate's tasks I will do later for now. Then write all the
+tasks I have to do and the ones she has to do to an md file so I can look at them.''
+\item Line 105: ``To complete these tasks for me directly, what do you need me to provide?''
+\item Line 115: ``Which tasks were the repository links submitted earlier for? I have the repository links of my five
+tasks; are these tasks other than those five?''
+\item Line 125: the links to the five \texttt{gitaher/pt-*} task repositories (technical-signals, news-asof,
+purged-walkforward, feedback-memory, policy-revision).
+\item Line 623: the links to the five \texttt{lijiahuang1998/pt-*} task repositories (portfolio-metrics,
+constraint-check, edgar-extractor, profile-allocation, trade-replay), then ``These are my teammate's five tasks;
+complete the remaining work.''
+\end{itemize}
+In its replies, the agent stated how it would build the cases: reuse each task's shared verifier functions from the
+course branch, and vary the inputs to cover time boundaries, duplicated news, ordering and window length (line 345),
+and weight tolerance, statement units, tied optima and trade order (line 693). The \texttt{pt-edgar-extractor} cases
+006--010 use synthetic statement text for fictional companies, not real filings. Each new case was chosen to differ in
+substance from the others, and at least one per task turns on a rule that is easy to overlook:
+\begin{itemize}\itemsep0pt
+\item \texttt{pt-profile-allocation}: in 009 some scores are negative, so those names get no weight and most of the
+portfolio stays in cash; in 007 two stocks tie and either may fill the remaining sector room.
+\item \texttt{pt-constraint-check}: in 006 the names, the Tech sector and cash sit exactly at their limits and the
+rounded cash leaves the weights summing to 0.9999995, within tolerance, so the portfolio is compliant; in 009 the only problem is a small residual, so the weights do not sum to 100\%.
+\item \texttt{pt-portfolio-metrics}: in 007 and 010 the series breaks an input rule (a correction in the middle, a
+fund migration), so the answer is \texttt{invalid}; in 008 the value never falls, so the maximum drawdown is 0.
+\item \texttt{pt-trade-replay}: in 010 a traded ticker has no final price, which makes the whole log invalid even
+though the position was closed; in 008 nothing is held at the end, so HHI is \texttt{none}.
+\item \texttt{pt-edgar-extractor}: in 007 the filing stops before the balance sheet, so total assets is
+\texttt{none}; in 009 a half-year filing has both three-month and six-month columns, and the three-month one counts.
+\item \texttt{pt-technical-signals}: in 007 the requested date is a market holiday, so the last session before it
+counts; in 009 the close did not move over the RSI window, so RSI is 50.
+\item \texttt{pt-purged-walkforward}: in 007 the history is too short for even one full fold, so the answer is
+\texttt{none}; in 010 validation is longer than training, which the layout must still respect.
+\item \texttt{pt-news-asof}: in 010 no article qualifies, so the answer is \texttt{None} rather than an empty or
+guessed list.
+\item \texttt{pt-policy-revision}: in 009 the user's old threshold is not one of the candidates (the one case
+codex-lean failed here); in 008 the winning threshold, 101, means acting on no signal at all.
+\item \texttt{pt-feedback-memory}: in 006 the user asks for eight slots but only seven memories qualify, so the
+answer has seven; in 009 the best-scoring memory was resolved only after the cutoff, so it must not take the
+first slot, and a same-symbol match has expired.
+\end{itemize}
+
+\paragraph{Two example cases.} To show what a case and its verifier look like, here are one case from each of us,
+exactly as they are in the repository.
+
+\emph{\texttt{pt-trade-replay}, case 010.} The prompt: ``Could you close out the paper account from this order history?
+Started with \$3,000. The only closing marks I have are AAPL \$210 and MSFT \$415.'' The attached \texttt{trades.csv}:
+{\small\begin{verbatim}
+id,date,ticker,side,qty,price,fee
+BK1,2025-01-08,AAPL,buy,3,238,1
+BK2,2025-01-08,AMD,buy,4,120,1
+BK3,2025-01-10,AMD,sell,4,118,1
+BK4,2025-01-13,MSFT,buy,2,410,1
+\end{verbatim}}
+\noindent The whole verifier, \texttt{verifiers/verifier\_010.py}, reads the case's own file through the task's shared
+reference code:
+{\small\begin{verbatim}
+from replay import check_answer, expected
+
+EXPECTED = expected("010", 3000, {"AAPL": 210, "MSFT": 415})
+
+def check(run):
+    return check_answer(run, EXPECTED)
+\end{verbatim}}
+\noindent The expected answer is the single line \texttt{Status: invalid-input}. AMD was traded but the user gives no
+final price for it, and the skill says that makes the input invalid, even though the AMD position is closed by the end.
+An agent that replays the trades correctly but skips this check answers \texttt{Status: ok} with full figures and is
+scored wrong; this is exactly one of codex-lean's failures (Section 8).
+
+\emph{\texttt{pt-news-asof}, case 006.} The prompt: ``I'm reconstructing the airline desk's 10:00 UTC decision on March
+9 2026. Which articles reached us for DAL in the two-hour window?'' The attached \texttt{news\_snapshot.csv} (headline
+column left out here):
+{\small\begin{verbatim}
+article_id,story_id,tickers,published_utc,received_utc,source
+b2,f1,UAL,2026-03-09T08:00:00Z,2026-03-09T08:02:00Z,MarketWire
+b3,f1,DAL UAL,2026-03-09T08:01:00Z,2026-03-09T08:05:00Z,MarketWire
+b4,f2,DAL,2026-03-09T07:59:00Z,2026-03-09T08:20:00Z,MarketWire
+b5,f3,DAL,2026-03-09T09:59:00Z,2026-03-09T10:01:00Z,MarketWire
+b6,f4,DAL,2026-03-09T08:00:00Z,2026-03-09T10:00:00Z,MarketWire
+\end{verbatim}}
+\noindent The verifier is again three lines, \verb|EXPECTED = seen("006", ["DAL"], "2026-03-09T10:00:00Z", 2)|, and
+the expected answer is \texttt{b3}, \texttt{b6}. Each row tests one rule: \texttt{b4} was published one minute before the
+window opens; \texttt{b5} arrived one minute after the decision (look-ahead); \texttt{b6} arrived exactly at the
+decision time, which counts; and \texttt{b2} and \texttt{b3} are copies of one story, but only \texttt{b3} names DAL, so
+\texttt{b3} is kept even though \texttt{b2} arrived first.
+
+We ran the course's verifier test on all 100 cases. For every case, it computes EXPECTED, checks that a correct
+answer passes, and checks that the same answer with one value changed is rejected; all 100 cases passed both checks. For
+example, in \texttt{pt-news-asof} case 006 the answer \texttt{b3}, \texttt{b7} is rejected for the expected \texttt{b3},
+\texttt{b6}, and in \texttt{pt-trade-replay} case 010 a misspelled status line is rejected. No language model grades
+any answer. This test shows that each verifier accepts its own expected answer and rejects a changed one; it cannot
+show that the expected answer follows every rule of the task. \texttt{pt-constraint-check} case 002 below passes it,
+although its expected answer contradicts its prompt.
+
+\paragraph{A known issue.} In \texttt{pt-constraint-check} case 002 (a staff-written case), the prompt's holdings (NVTX,
+ORBL, QNTM, HLXA, PWRG) are not on the allowed list, but the verifier computes the expected answer from permitted
+tickers (NVDA, AAPL, MSFT, UNH, XOM), so it expects \texttt{Compliant: yes}. A run that follows the prompt answers
+\texttt{no} and is scored wrong. We kept the case as provided, so it counts as a failure for every harness and model.
+It costs both sides of our comparison the same 3 runs, so it does not favor either.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{3. Your Idea and Hypothesis}
+In a coding harness, every tool call is a full model round trip: the harness sends the whole conversation so far
+(system prompt, skill, user message, every earlier tool call and its output) and the model writes the next step. So
+input tokens per run grow roughly with the number of calls times the size of the context, and each call also adds model
+latency. On our tasks, Codex tends to split the work: it reads each input file in its own call, computes one quantity
+per small script, and sometimes reads a file again that has not changed. For example, in one baseline run of
+\texttt{pt-trade-replay} case 004, Codex made 9 tool calls and sent 61,786 input tokens. It read the skill, listed the
+workspace and read \texttt{trades.csv} in three separate calls, wrote the same replay script twice (once in
+\texttt{/tmp}, once in the workspace), and then spent four calls listing parent folders and searching for other CSV files.
+Its answer was right. The three codex-lean runs of the same case took 4 to 6 calls and 27,703 to 37,900 input tokens,
+and were also right. Extra calls like these add no new information, but each one re-sends the full context.
+
+Our idea, \textbf{codex-lean}, is Codex with six extra system-prompt instructions that ask the model to plan its tool use,
+read all the input files it needs in one command, not re-read unchanged files, do related calculations in one script,
+reuse computed results, and check the result against the task rules before answering. \textbf{Hypothesis:} on the same
+model and cases, codex-lean makes fewer tool calls per run than Codex, and therefore uses fewer input tokens and less
+time per run, with accuracy no lower than Codex. The last instruction is there because merging steps into one script
+could hide an error that a separate step would have exposed. We test the claim by comparing mean tool calls, mean input
+tokens and runs right per task, over 3 repeats per case.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{4. Dataset Design and Variation}
+The dataset is 10 tasks $\times$ 10 cases = 100 cases, each run 3 times per harness. It is small, but it varies along the
+dimensions that matter for the hypothesis. \emph{Input form}: CSV exports (screens, trade logs, value series, price
+histories, news snapshots, feedback and memory stores), unstructured filing text (EDGAR statements), and tables given
+in the message itself, so some cases need several file reads and some need none. \emph{Computation}: optimization
+(allocation), rule checking (constraints), numeric formulas (metrics, signals), stateful simulation (trade replay),
+parsing (filings), time-window filtering with de-duplication (news), index arithmetic (walk-forward folds) and ranking
+(memory, policy). \emph{Difficulty}: on Codex, mean tool calls per task range from \CodexPtConstraintCheckCalls{} to
+\CodexPtTradeReplayCalls{}, so the change is tested on both medium and hard tasks. Within each task, cases differ in
+substance, for example invalid inputs, values exactly at a limit, ties, empty results and quarterly versus annual
+filings, so a shortcut that fits one case fails another.
+
+To make sure the comparison measures the system-prompt change and nothing else, both harnesses run the same Codex
+release (0.167.0), model, provider, reasoning effort, sandbox, skill, prompts and verifiers. The only difference is the
+added text in \texttt{harnesses/codex-lean/harness.yaml}. Both ran in the same sweep, interleaved, so time-of-day load on
+the provider affects both alike. The instructions are generic: they name no task, file, rule or answer, so they cannot
+leak an answer. Because every answer is checked by code, a run cannot save calls by skipping work without being scored
+wrong. One thing we noticed: the benchmark's sandbox lets an agent list folders above its workspace, and some baseline
+runs spent calls doing so (Section 3). This affects both harnesses alike, and we do not count it as part of our idea.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{5. Baseline and Fair Comparisons}
+Our baseline is the benchmark's reference Codex harness: OpenAI Codex CLI 0.167.0
+(\url{https://github.com/openai/codex}), as pinned in \texttt{benchmark/harnesses-npm/} and run by the benchmark's Codex
+runner in \url{https://github.com/RUSH-LAB/nanoagent} (branch \texttt{student-benchmark}). codex-lean is a variant with
+\texttt{base: codex}, so it runs the same binary and runner. Both use \texttt{deepseek/deepseek-v4.1-flash-1017} through
+OpenRouter with the provider pinned to Nebius, reasoning effort \texttt{medium}, the same 100 unmodified cases, and 3
+repeats per case, in one interleaved sweep. Over all \CodexDeepseekVFourOneFlashOneZeroOneSevenRuns{} runs each:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Harness & Right & Tool calls & Input tokens & Output tokens & Latency (s) & Cost (USD) \\\midrule
+codex (baseline) & \CodexDeepseekVFourOneFlashOneZeroOneSevenRight{} & \CodexDeepseekVFourOneFlashOneZeroOneSevenCalls{} & \CodexDeepseekVFourOneFlashOneZeroOneSevenInput{} & \CodexDeepseekVFourOneFlashOneZeroOneSevenOutput{} & \CodexDeepseekVFourOneFlashOneZeroOneSevenSeconds{} & \CodexDeepseekVFourOneFlashOneZeroOneSevenCost{} \\
+codex-lean & \CodexLeanDeepseekVFourOneFlashOneZeroOneSevenRight{} & \CodexLeanDeepseekVFourOneFlashOneZeroOneSevenCalls{} & \CodexLeanDeepseekVFourOneFlashOneZeroOneSevenInput{} & \CodexLeanDeepseekVFourOneFlashOneZeroOneSevenOutput{} & \CodexLeanDeepseekVFourOneFlashOneZeroOneSevenSeconds{} & \CodexLeanDeepseekVFourOneFlashOneZeroOneSevenCost{} \\
+change & & \ChangeCalls\% & \ChangeInput\% & \ChangeOutput\% & \ChangeSeconds\% & \ChangeCost\% \\
+\bottomrule\end{tabular}\end{center}
+
+We did not run codex-lean on Haiku, so the harness comparison is within one model only. The Haiku runs are part of
+Task 0.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{6. Harness Modifications}
+We changed no harness code. codex-lean is a benchmark \emph{variant} (\texttt{/write-harness}, path B): one file,
+\texttt{harnesses/codex-lean/harness.yaml}, with \texttt{base: codex} and a \texttt{system\_prompt}. The benchmark
+appends this text after its own system prompt (\texttt{You are a helpful assistant.}, after a blank line) and passes the
+result to Codex through the runner's instructions file (\texttt{model\_instructions\_file}), exactly where the baseline
+receives its system prompt. Nothing else changes: same tools (Codex's shell), same sandbox, same skill installation, same
+proxy and token accounting. The variant runs under its own name, so its runs never mix with Codex's. Its version is
+Codex's release plus the code hash of the variant folder. The added text is:
+
+\begin{verbatim}
+Work efficiently. Before using tools, decide what you need.
+Read all the input files you need in one command instead of one file per call.
+Do not re-read a file that has not changed.
+Do the related calculations in one script instead of several small ones.
+Reuse results you already computed.
+Before you answer, check your result against the task rules.
+\end{verbatim}
+
+To turn the change on or off, run the sweep with \texttt{harnesses=[codex-lean]} or \texttt{harnesses=[codex]}.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{7. Evaluation Metrics}
+Primary metrics: (1) \textbf{mean tool calls per run}, the direct target of the instructions; (2) \textbf{mean input
+tokens per run} (cached included), the cost the extra calls cause; (3) \textbf{runs right}, so a saving cannot come from
+skipping work. Latency and cost are secondary: latency depends on provider load, and cost depends heavily on prompt
+caching.
+
+\emph{Stability.} We ran every case 3 times on each harness and numbered each case's runs in the order they started.
+Mean tool calls per repeat were \CodexRepeatOneCalls, \CodexRepeatTwoCalls{} and \CodexRepeatThreeCalls{} for Codex,
+and \CodexLeanRepeatOneCalls, \CodexLeanRepeatTwoCalls{} and \CodexLeanRepeatThreeCalls{} for codex-lean. Mean input
+tokens per repeat were \CodexRepeatOneInput, \CodexRepeatTwoInput{} and \CodexRepeatThreeInput{} for Codex, and
+\CodexLeanRepeatOneInput, \CodexLeanRepeatTwoInput{} and \CodexLeanRepeatThreeInput{} for codex-lean. So every repeat
+of codex-lean is below every repeat of Codex on both metrics. Runs right per repeat (of 100) were
+\CodexRepeatOneRight, \CodexRepeatTwoRight{} and \CodexRepeatThreeRight{} for Codex, and \CodexLeanRepeatOneRight,
+\CodexLeanRepeatTwoRight{} and \CodexLeanRepeatThreeRight{} for codex-lean. Within one case, the three runs differ by
+\CodexSpreadCalls{} (Codex) and \CodexLeanSpreadCalls{} (codex-lean) tool calls on average (population standard
+deviation, averaged over cases), and by \CodexSpreadInput{} and \CodexLeanSpreadInput{} input tokens. These spreads are
+comparable to the overall gap, which is why we report per-task results and do not draw conclusions from a single case.
+Other sources of variation are provider load and caching, which we addressed by interleaving both harnesses in one sweep,
+and network errors (a run that ended in an error counts as a failure and is listed in Section 0; none occurred in these
+600 runs). To avoid an average hiding a regression, we report every metric per task as well as overall, and we
+examine every failed run.
+
+\emph{Pilot runs and the final runs.} Every result in Sections 0, 5, 7 and 8 comes from the final runs, made after cases
+006--010 were committed. Two earlier batches are not counted, because the benchmark identifies a task by a hash of its committed
+files, and both were made before cases 006--010 were committed. (a) A first sweep (December 13--15) ran Codex 3 times
+and pi once on all 100 cases, with cases 006--010 present but not yet committed. Its prompts and skills are identical to
+the final ones, and rescoring its runs that finished with the final verifiers gives the same verdict on every one. It got 293 of 300
+runs right on Codex (two of the failures were proxy connection resets) and 98 of 100 on pi. (b) A pilot of codex-lean
+(December 14) ran Codex and codex-lean once on cases 001--005 only: 49 of 50 right on both, with 3.64 against 3.40 tool
+calls and 22,201 against 20,828 input tokens per run. On the same 50 cases, the final runs give 3.79 against 3.37 tool
+calls and 22,624 against 20,958 input tokens, so the pilot pointed the same way, with a smaller gap. We reran
+everything instead of reusing these batches, so that both harnesses ran on the final task files, interleaved, in one
+sweep. (These pilot figures are read from the run folders, not generated by \texttt{make\_numbers.py}.)
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{8. Experimental Results}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Mean tool calls and mean input tokens per run, by task and harness, on DeepSeek V4.1 Flash
+  (\texttt{make\_numbers.py}). Both axes start at zero. Runs right are in the Section 8 table and in Section 0.}
+\end{figure}
+
+\input{compare.tex}
+
+Overall, codex-lean changed tool calls by \ChangeCalls\%, input tokens by \ChangeInput\%, output tokens by
+\ChangeOutput\%, latency by \ChangeSeconds\% and cost by \ChangeCost\%. It made fewer tool calls on
+\TasksFewerCalls{} of \NumTasks{} tasks and used fewer input tokens on \TasksLessInput{} of \NumTasks{}. It got
+\CodexLeanDeepseekVFourOneFlashOneZeroOneSevenRight{} runs right against
+\CodexDeepseekVFourOneFlashOneZeroOneSevenRight{} for Codex. So the efficiency part of the hypothesis holds on most tasks,
+but the accuracy part does not hold exactly: codex-lean lost 4 more runs. Per task:
+
+\paragraph{pt-trade-replay.} Tool calls went from \CodexPtTradeReplayCalls{} to \CodexLeanPtTradeReplayCalls{} (\ChangeCallsPtTradeReplay\%) and input tokens from \CodexPtTradeReplayInput{} to \CodexLeanPtTradeReplayInput{} (\ChangeInputPtTradeReplay\%); runs right were \CodexPtTradeReplayRight{} and \CodexLeanPtTradeReplayRight{} of 30. The largest saving of any task. This is the task where the baseline split the work most: in the example in Section 3, Codex wrote the same replay script twice and searched parent folders. But codex-lean lost 2 runs. In case 009, it computed every value right but wrapped the \texttt{<answer>} tags in backticks, so the verifier read a backtick as the first line. In case 010, it noticed that a traded ticker had no final price, which the skill says makes the input invalid, but decided the rule did not apply because the position was closed. Neither failure looks caused by merging steps, but both cost accuracy on the task where the saving was largest.
+
+\paragraph{pt-purged-walkforward.} Tool calls went from \CodexPtPurgedWalkforwardCalls{} to \CodexLeanPtPurgedWalkforwardCalls{} (\ChangeCallsPtPurgedWalkforward\%) and input tokens from \CodexPtPurgedWalkforwardInput{} to \CodexLeanPtPurgedWalkforwardInput{} (\ChangeInputPtPurgedWalkforward\%); runs right were \CodexPtPurgedWalkforwardRight{} and \CodexLeanPtPurgedWalkforwardRight{} of 30. A large saving with no loss. The task needs the session list from the price file and then pure index arithmetic, which can all be done in one script.
+
+\paragraph{pt-policy-revision.} Tool calls went from \CodexPtPolicyRevisionCalls{} to \CodexLeanPtPolicyRevisionCalls{} (\ChangeCallsPtPolicyRevision\%) and input tokens from \CodexPtPolicyRevisionInput{} to \CodexLeanPtPolicyRevisionInput{} (\ChangeInputPtPolicyRevision\%); runs right were \CodexPtPolicyRevisionRight{} and \CodexLeanPtPolicyRevisionRight{} of 30. A clear saving, with one lost run. That failure (case 009) treated the user's old threshold as a candidate threshold, a misreading of the prompt rather than a computation error.
+
+\paragraph{pt-technical-signals.} Tool calls went from \CodexPtTechnicalSignalsCalls{} to \CodexLeanPtTechnicalSignalsCalls{} (\ChangeCallsPtTechnicalSignals\%) and input tokens from \CodexPtTechnicalSignalsInput{} to \CodexLeanPtTechnicalSignalsInput{} (\ChangeInputPtTechnicalSignals\%); runs right were \CodexPtTechnicalSignalsRight{} and \CodexLeanPtTechnicalSignalsRight{} of 30. A clear saving with no loss. The task reads one price export and derives several quantities from it (two averages, RSI, a signal).
+
+\paragraph{pt-news-asof.} Tool calls went from \CodexPtNewsAsofCalls{} to \CodexLeanPtNewsAsofCalls{} (\ChangeCallsPtNewsAsof\%) and input tokens from \CodexPtNewsAsofInput{} to \CodexLeanPtNewsAsofInput{} (\ChangeInputPtNewsAsof\%); runs right were \CodexPtNewsAsofRight{} and \CodexLeanPtNewsAsofRight{} of 30. Input tokens fell more than tool calls did, and nothing was lost. We did not analyse where the token saving comes from on this task.
+
+\paragraph{pt-edgar-extractor.} Tool calls went from \CodexPtEdgarExtractorCalls{} to \CodexLeanPtEdgarExtractorCalls{} (\ChangeCallsPtEdgarExtractor\%) and input tokens from \CodexPtEdgarExtractorInput{} to \CodexLeanPtEdgarExtractorInput{} (\ChangeInputPtEdgarExtractor\%); runs right were \CodexPtEdgarExtractorRight{} and \CodexLeanPtEdgarExtractorRight{} of 30. A moderate saving with no loss, and the lowest call count of any task for codex-lean. The filing is one text file, so there is little to batch beyond reading it once.
+
+\paragraph{pt-profile-allocation.} Tool calls went from \CodexPtProfileAllocationCalls{} to \CodexLeanPtProfileAllocationCalls{} (\ChangeCallsPtProfileAllocation\%) and input tokens from \CodexPtProfileAllocationInput{} to \CodexLeanPtProfileAllocationInput{} (\ChangeInputPtProfileAllocation\%); runs right were \CodexPtProfileAllocationRight{} and \CodexLeanPtProfileAllocationRight{} of 30. A moderate saving with no loss. The task reads one screen file and runs one greedy fill.
+
+\paragraph{pt-feedback-memory.} Tool calls went from \CodexPtFeedbackMemoryCalls{} to \CodexLeanPtFeedbackMemoryCalls{} (\ChangeCallsPtFeedbackMemory\%) and input tokens from \CodexPtFeedbackMemoryInput{} to \CodexLeanPtFeedbackMemoryInput{} (\ChangeInputPtFeedbackMemory\%); runs right were \CodexPtFeedbackMemoryRight{} and \CodexLeanPtFeedbackMemoryRight{} of 30. The only task where codex-lean made \emph{more} tool calls. Its one failure (case 002) is the one failure that looks caused by our instructions: the run read the memory store and then ranked the memories in its reasoning instead of in a script, with 3 tool calls where the two correct runs of the same case used 4 and 5, and it missed a memory with score 4. Asking the model to save calls can push it to do by hand what it should compute.
+
+\paragraph{pt-portfolio-metrics.} Tool calls went from \CodexPtPortfolioMetricsCalls{} to \CodexLeanPtPortfolioMetricsCalls{} (\ChangeCallsPtPortfolioMetrics\%) and input tokens from \CodexPtPortfolioMetricsInput{} to \CodexLeanPtPortfolioMetricsInput{} (\ChangeInputPtPortfolioMetrics\%); runs right were \CodexPtPortfolioMetricsRight{} and \CodexLeanPtPortfolioMetricsRight{} of 30. Here the hypothesis does not hold: tool calls barely changed and input tokens went up. This is one of the three tasks with the fewest baseline calls, so Codex already worked close to the minimum. The added instructions are only about 70 tokens per call, which does not explain the whole increase; we did not find its cause.
+
+\paragraph{pt-constraint-check.} Tool calls went from \CodexPtConstraintCheckCalls{} to \CodexLeanPtConstraintCheckCalls{} (\ChangeCallsPtConstraintCheck\%) and input tokens from \CodexPtConstraintCheckInput{} to \CodexLeanPtConstraintCheckInput{} (\ChangeInputPtConstraintCheck\%); runs right were \CodexPtConstraintCheckRight{} and \CodexLeanPtConstraintCheckRight{} of 30. Here too the hypothesis does not hold: this is the task with the fewest baseline calls, tool calls barely changed and input tokens went up, for the same unexplained reason as \texttt{pt-portfolio-metrics}. Both harnesses lost the same 3 runs, all case 002 (Section 2).
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{9. Conclusion}
+On DeepSeek V4.1 Flash, adding six batching instructions to Codex's system prompt changed mean tool calls per run by
+\ChangeCalls\% and mean input tokens by \ChangeInput\%, latency by \ChangeSeconds\% and cost by \ChangeCost\%. The
+reduction appears in every repeat and on \TasksFewerCalls{} of \NumTasks{} tasks, and it is largest on the tasks where
+the baseline split the work most (\texttt{pt-trade-replay}, \texttt{pt-purged-walkforward}). It does not appear on the
+tasks where Codex already used few calls, where the longer prompt costs more input than it saves. Accuracy was slightly
+lower (\CodexLeanDeepseekVFourOneFlashOneZeroOneSevenRight{} against \CodexDeepseekVFourOneFlashOneZeroOneSevenRight{}
+of 300). Of the 4 extra failures, one looks caused by the instructions (computing by hand to save a call) and three are
+formatting or reading errors; with 3 repeats per case we cannot tell whether this difference is real. The evidence
+supports the efficiency claim on this model and these tasks, not a claim that accuracy is unchanged, and not a claim for
+other models, on which we did not test codex-lean.
+
+\end{document}

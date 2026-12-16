@@ -1,0 +1,7 @@
+{
+  "prompt": "Our nightly run uses an aggressive profile on NVDA. For the bear scenario on Nov 5 2026 at midnight UTC, can you reconstruct the top five from this archive with a 60-day expiry?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "memories.csv": "use-cases/files/010/memories.csv"
+  }
+}

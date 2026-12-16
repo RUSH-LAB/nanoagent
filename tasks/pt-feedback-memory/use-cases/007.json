@@ -1,0 +1,7 @@
+{
+  "prompt": "At 9pm UTC on Nov 25 2026, which two memories lead for income / TLT / bear? I've attached our merged store. Use a 21-day lifetime.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "memories.csv": "use-cases/files/007/memories.csv"
+  }
+}

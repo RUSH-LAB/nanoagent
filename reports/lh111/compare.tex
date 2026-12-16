@@ -1,0 +1,16 @@
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}\toprule
+ & \multicolumn{2}{c}{Right} & \multicolumn{2}{c}{Tool calls} & \multicolumn{3}{c}{Input tokens} & \multicolumn{2}{c}{Latency (s)} \\
+Task & codex & codex-lean & codex & codex-lean & codex & codex-lean & change & codex & codex-lean \\\midrule
+pt-profile-allocation & 30/30 & 30/30 & 3.60 & 3.33 & 19,768 & 18,282 & -7.5\% & 7.0 & 5.5 \\
+pt-constraint-check & 27/30 & 27/30 & 3.17 & 3.13 & 18,480 & 19,068 & +3.2\% & 6.4 & 5.1 \\
+pt-portfolio-metrics & 30/30 & 30/30 & 3.53 & 3.37 & 19,113 & 19,956 & +4.4\% & 5.1 & 4.7 \\
+pt-trade-replay & 30/30 & 28/30 & 4.73 & 3.83 & 30,784 & 23,568 & -23.4\% & 9.1 & 6.3 \\
+pt-edgar-extractor & 30/30 & 30/30 & 3.27 & 2.97 & 21,186 & 19,749 & -6.8\% & 5.9 & 4.9 \\
+pt-technical-signals & 30/30 & 30/30 & 4.07 & 3.57 & 27,061 & 23,358 & -13.7\% & 6.9 & 6.4 \\
+pt-purged-walkforward & 30/30 & 30/30 & 4.30 & 3.63 & 25,667 & 21,199 & -17.4\% & 7.0 & 5.3 \\
+pt-news-asof & 30/30 & 30/30 & 3.57 & 3.47 & 22,606 & 19,738 & -12.7\% & 6.2 & 4.9 \\
+pt-policy-revision & 30/30 & 29/30 & 4.17 & 3.70 & 27,142 & 22,807 & -16.0\% & 7.8 & 5.6 \\
+pt-feedback-memory & 30/30 & 29/30 & 4.10 & 4.30 & 27,015 & 26,312 & -2.6\% & 8.2 & 6.5 \\
+\midrule All & 297/300 & 293/300 & 3.85 & 3.53 & 23,882 & 21,404 & -10.4\% & 7.0 & 5.5 \\
+\bottomrule\end{tabular}\end{center}
