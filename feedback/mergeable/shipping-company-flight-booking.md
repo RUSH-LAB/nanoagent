@@ -61,3 +61,24 @@ TBA
   - Verifier: new solver; check passes on 10 cases and 366 run dates.
   - Difficulty: PR's Codex pilot 10/10 right, 11.5 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into alaska-aam60-flight-policy (same job: pick a flight under an organization's air rules). | Still holds, more so: the skill is now the shared team template (policy.txt + Booked/Refused line), near word for word the alaska-aam60 SKILL.md; only the handbook (Pitney Bowes) and the CSV columns differ. |
+| Task prompt | Natural; one-way flight plus "does he pay anything for the bag?". | Still natural, bag question dropped and date windows narrowed to one day. 006: "Can you book Tomás Rivera from fleet engineering to Lima for the vessel survey? He leaves Miami on … and asked for business since it's a long flight." 004 now gives the answer away: "Her consulting agreement doesn't bring her under our travel policy." The maritime framing (reefer vessels, dry dock, naval architects) does not fit Pitney Bowes, a mailing company. |
+| Skills | Stated the company's rules itself (no consultants, business >6h or transatlantic, 7 days ahead, lowest +$100, $30 bag cap). | States no rules: SKILL.md says follow `policy.txt` (Pitney Bowes T&E handbook, verbatim), book the cheapest compliant option, and defines the Booked/Refused line with 8 reason codes. Departs from the write-task "skill states every rule" item (PR says approved). |
+| Verifier | rules.solve from the CSV + trip facts in each verifier; ties accepted. | Same shape, smaller solver (rules.py:57-69): coverage, no charter, business only if wanted and transatlantic or international >6h, else cheapest Economy, else NO_COMPLIANT_FLIGHT. Offers are read from the case's CSV; covered/international/transatlantic/wants_business are typed by hand in each verifier_0NN.py. Every rule it applies is in policy.txt:127,153-157. |
+| Use cases | 001-005 | 001-010. All ten are one shape: cheapest option in the allowed cabin, with a charter, first-class or longer connection as distractor. 006 repeats 002 (MIA, six-hour boundary not met → coach); 010 repeats 001+005 (transatlantic business; covered contractor; cheapest business connects); 008 repeats 002's cheaper-charter trap. Only 004 (ELIGIBILITY) and 009 (NO_COMPLIANT_FLIGHT) refuse; FREQUENCY, DISTANCE, ADVANCE_PURCHASE, APPROVAL, GROUP_TRAVEL and DESTINATION never apply. Weakest: 004 (prompt states the refusal), 006 and 008 (near-duplicates). |
+| Difficulty | TBA | Lower than before: no bag-fee arithmetic, no multi-day window or 7-day rule; one day's search of 3-9 rows. PR's Codex pilot 10/10. |
+
+- Open points from the staff review: the review raised none beyond the merge decision; the decision's summary of the rules (no consultants, $30 bag) is now outdated — consultants are refused only via ELIGIBILITY when the prompt says the agreement does not cover them (004.json), and the bag rule is gone from the solver (rules.py:1-13) though still in policy.txt:129. The "Offer:" spacing corner case is gone; booking.py:61-67 now strips around ":" and ",".
+- New problems:
+  - 003 rests on a handbook conflict: policy.txt:155 says first class is never reimbursed, policy.txt:273 lists it as non-reimbursable only "by anyone other than an SMT member"; a VP may be SMT. The answer (coach, 01) still follows from policy.txt:153 (coach within the U.S.), so the key is right, but the case docstring's "first class is never reimbursed" is not what the handbook says.
+  - 004 hands the agent the decision in the prompt, so the case tests nothing but the answer format.
+  - Case 005 keeps "Carry-on only", a leftover of the removed bag question (harmless).
+  - `./run.sh check task=shipping-company-flight-booking` reports only the expected "exactly 001.json ... 005.json" problem.
+- **Suggested decision: mergeable** — same job as alaska-aam60-flight-policy and the other team flight-policy tasks, now with the identical skill template; the ten cases add no rule those tasks lack and repeat each other (006≈002, 010≈001+005).

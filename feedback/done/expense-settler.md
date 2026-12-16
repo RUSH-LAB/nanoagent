@@ -56,3 +56,20 @@ TBA
 - Review points it touches:
   - Difficulty (hard): PR's Codex pilot 9/10 right, 5.7 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: PR #53 only adds cases 006-010; SKILL.md, 001-005, settle.py and checks.py are unchanged (`git diff 5e473e8e4 HEAD -- tasks/expense-settler` touches only the new files). |
+| Task prompt | Natural | Natural: "Cabin weekend expenses are in the attached sheet. Can you work out who owes whom? As few transfers as possible please, half of us only met that weekend..." (007). 008 tells a camping trip in words like 005; 010 says "the Brennans" while the sheet uses `Brennan x2`, as a real family sheet would. |
+| Skills | Bundle: whole cents, leftover cents in listed order, refunds, `xN` shares, most zero-sum groups | Unchanged; the new cases use only rules it states (refunds 009, `x2`/`x3` shares 008-010, treats 008). |
+| Verifier | Balances and minimum computed by checks.py/settle.py from the sheet; any fewest settling set accepted | Same code: 006/007/009/010 read their own expenses.csv via `sheet()`; 008 types the five expenses from the prompt (`verifier_008.py:7`), matching it (no leftover cents, so the unstated sharer order does not matter). No rule beyond the skill. |
+| Use cases | 001-005 | 001-010. Computed: 006 already even (none), 007 min 4 vs biggest-to-biggest 5, 008 min 3, 009 min 5 (one creditor), 010 min 2 (one creditor). Realistic sheets, no template. Only 007 adds a fewest-payments trap; 009 and 010 test balances (refunds, weights) with a trivial settlement. 006 is weak (see below). |
+| Difficulty | Hard | Medium-hard now: the PR's Codex pilot was 9/10 right, 5.7 mean tool calls; 3 of the 5 new cases have a single creditor or no payments, so the hard part (most zero-sum groups) is tested only by 001, 004 and 007. |
+
+- Open points from the staff review: names with a space would not match `\S+` in `LINE` (`tasks/expense-settler/verifiers/settle.py:14`): still open but harmless, every name in 006-010 is one word.
+- New problems: case 006 is degenerate: each 100.00 bill is paid by the first-listed sharer and the three rotate, so any consistent leftover-cent rule (first listed, last listed, to the payer, dropped) leaves everyone at 0; the answer `none` is reached without applying the skill's rule, and only an invented debt fails. Otherwise none; `./run.sh check task=expense-settler` reports only the expected 001-005 count line, and all ten verifiers load and their `plan()` matches `minimum()`.
+- **Suggested decision: done** — The new cases are natural, computed by the same deterministic code from their own files, and 007 adds a real fewest-payments trap; 006 could be made to depend on the leftover-cent order (e.g. a bill whose payer is not listed first).

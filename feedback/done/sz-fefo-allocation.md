@@ -55,3 +55,20 @@ TBA
 - What changed: use-cases/001-005.json: each prompt now names the year of the ship day ('Friday the 12th' became 'March 12, 2027'), which their verifiers already assumed; their answers are unchanged. use-cases/006-010.json with files/ and verifiers/verifier_006-010.py added, each using the shared solver; skill and solver unchanged. Lots with the same expiry date; a lot expiring on the ship day; a lot with nothing on hand and the same product in another pack size; an order that cannot be filled, one partly filled, one filled exactly
 - Review points it touches: Task prompt: 001-005 now state the full ship date; five more prompts. Verifier, Corner cases: adds equal expiry dates, expiry on the ship day and a zero-stock lot
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Done (box unticked); only corner-case notes | Still holds: skill, env and solver unchanged; 001-005 only gained the ship year; 006-010 added |
+| Task prompt | Natural: "We've got an order for 45 cases of the 500 ml saline going out on Friday the 12th..." | Still natural: 008 "Checking the May 6, 2027 dispatch for the café group. They ordered 80 cases of the 750 ml apple cider vinegar..." Every new prompt explicitly asks about a shortage ("flag any shortage", "what we are short"), a mild hint; 010's "allocate exactly 60 cases" reads oddly |
+| Skills | Bundle skill: eligible on or after ship day, first expiry first out, ties by lot number, shortage line | Unchanged (`skill/allocate-stock/SKILL.md`); it states every rule the new cases turn on |
+| Verifier | Solver `operation.expected` over the case's lot_inventory.csv, item code, quantity and ship date typed from the prompt; exact lines in order | Same: each new verifier is one `pick_lines(...)` call (e.g. `verifiers/verifier_008.py:5`), computed from the case's CSV; no rule beyond the skill. Computed: 006 A9809 16/A9814 17/A9874 15, short 0; 007 short 22; 008 V2413 9/V2434 12/V2460 25, short 34; 009 T3038 13/T3046 9/T3053 15, short 0; 010 C1103 16/C1122 20/C1154 24, short 0 |
+| Use cases | 001-005 | 001-010, but 006-010 reuse 001-005's traps on new products rather than new substance: every one has a lot expired the day before the ship day, a lot expiring on it, and sibling items as distractors; 006 and 009 (tied expiry dates, filled) repeat 001/002; 007 (nothing eligible, short = whole order) repeats 003; 008 (partly short, lot with 0 on hand, tie out of export order) repeats 001/004. Data are realistic, the CSVs follow one layout, prompts are individually written. Weakest: 007 (=003) and 009 (=006) |
+| Difficulty | Easy | Easy; no new kind of trap |
+
+- Open points from the staff review: lot numbers in a tie sorted as text — still open and still untested, every lot ID in 006-010 has the same length (`verifiers/operation.py:27`). Item code typed by hand from the prompt — still so (`verifiers/verifier_006.py:5` etc.). Case 002's "Lot export from the WMS" — still open (`use-cases/002.json:2`).
+- New problems: none of substance. `./run.sh check task=sz-fefo-allocation` fails only on the 001-005 count line.
+- **Suggested decision: done** — The new cases are computed by the same deterministic solver from their own files and their prompts are natural; they add volume rather than new rules, and the 002 wording fix from the staff review is still to do.

@@ -55,3 +55,20 @@ TBA
 - What changed: use-cases/006-010.json with files/006-010/policy.json and verifiers/verifier_006-010.py added, each using the task's shared solver on the case's policy.json; skill, solver and cases 001-005 unchanged. 006 a Finance group and a finance group after a directory migration (case-sensitive group ids); 007 a user and a group both named deploy; 008 a deny for rotation students that does not cover the folder Noor deleted from; 009 folders known only by number; 010 billing-admins and whether an admin there can read everything
 - Review points it touches: Verifier, Corner cases: adds group ids that differ only in case (006), a user and a group with one name (007) and a deny whose scope is narrower than the person thinks (008). Task prompt: five more prompts
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done (Medium, RAG/access control; one natural prompt, verifier computed by code) | Still holds: PR #100 adds cases 006-010 only; skill, solver (verifiers/policy.py) and acl.py are unchanged |
+| Task prompt | Natural: "Can you go through the permissions on the studio's shared drive? ..." | Natural: 008 "I thought we had blocked the rotation students from deleting anything in raw data, but Noor just deleted files out of one of the sequencing runs by accident..." is a real complaint with a reason to ask; no prompt names the output files |
+| Skills | evaluate-access: nesting, propagate/inherit, deny beats allow, no implied actions, case-sensitive sorted CSVs | Unchanged (no diff in skill/ since 5e473e8e4) |
+| Verifier | Every row of both CSVs compared exactly, expected rows from the case's policy.json by verifiers/policy.py | Same: verifier_006-010.py call `expected("<case>")`, which reads use-cases/files/<case>/policy.json (acl.py:14-16); 007 and 009 attach it as access-policy.json and permissions-export.json, same file. Every rule the new cases hinge on is stated in the skill |
+| Use cases | 001-005 | 001-010, each new case turns on a different skill rule: 006 groups `Finance` vs `finance` (case-sensitive IDs); 007 user `deploy` and group `deploy` (user deploy is only in `everyone`); 008 `students-no-delete` has no `propagate`, so Noor's delete is allowed in raw-data/sequencing-runs (checked with the solver); 009 numeric folder IDs, so the sort is by character (`1150` < `20734` < `3301` ... `90211`, and `c-1007` before `c-998`); 010 `admin` does not imply `read`, so grace.ho gets default-deny reading billing and billing/customers. The policies are invented but plausible, as in 001-004. 006 is the weakest: its case-sensitivity trap is close to 005's capital `Leads` |
+| Difficulty | Medium | Medium: one script still solves every case; the new cases add traps (propagate default, sort order, user/group name clash) but no new kind of work |
+
+- Open points from the staff review: The file names memberships.csv and decisions.csv appear only in the skill and in no prompt: still open, and the five new prompts don't name them either (use-cases/006-010.json). That is acceptable, since the skill states them. Rows are compared by position (acl.py:73-75), which the skill states: unchanged. "Unique and specific: No": unchanged, because the skill is unchanged.
+- New problems: none. `./run.sh check` could not run in this worktree (no .venv). I recomputed the expected files for 006-010 with the task's solver: 60-96 decision rows each, no validation errors.
+- **Suggested decision: done** — The PR adds five different, natural cases on the unchanged skill and code-computed verifier; nothing in the staff review is invalidated.

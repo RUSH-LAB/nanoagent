@@ -61,3 +61,20 @@ TBA
 - What changed: no task change beyond PR #89: it carries #89's cases 006-010 for this task, identical to what #89 merged
 - Review points it touches: none beyond PR #89's; its report notes every harness fails pt-constraint-check case 002, whose verifier uses different tickers from its prompt
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: only cases 006-010 and their verifiers were added (PR #89); skill, rules.py, metrics.py and 001-005 are unchanged (`git diff 5e473e8e4 HEAD` shows 15 added files only) |
+| Task prompt | Natural: "I downloaded my account history from my broker ... Use 2% for the risk-free rate." | Natural: 006 "Can you run the standard performance numbers on my Friday balances? We used 3.75% for the risk-free rate in this review." Short, conversational; 006 doesn't name the four metrics, the skill does |
+| Skills | States the conventions: sample std, arithmetic mean in Sharpe, 252/52/12 by spacing, invalid series | Unchanged (SKILL.md:13-24); it covers every rule the new cases need: weekly → 52 (006, 010), out-of-order date → invalid (007), no rate → 0 (007, 008) |
+| Verifier | Code-computed by rules.py from each case's series; 4-decimal tolerance of half a unit | Same: each verifier_006-010.py calls `solve(read_csv(case, "balances.csv", "Value"), rate, periods)`; rate and periods match the prompts and file spacing. No rule beyond the skill; half-unit tolerance unchanged (metrics.py:16) |
+| Use cases | 001-005 | 001-010. 006 weekly $-formatted values at 3.75%; 007 monthly file with 2025-04-30 before 2025-03-31 → invalid; 008 five daily closes with a flat day, no rate (Sharpe 13.90); 009 monthly year that ends where it started yet has a positive arithmetic mean (Sharpe -0.1552 at 4.25%); 010 weekly NAVs with a 0 → invalid. Weak: 010 repeats 004's $0 trap; 007 and 010 prompts ("Is it usable?", "if the data holds up") point at the invalid answer |
+| Difficulty | Easy | Easy; 009 (zero cumulative return, non-zero Sharpe) and 007 (out-of-order date, not covered by 001-005) add a little |
+
+- Open points from the staff review: the half-unit tolerance on the 4th decimal (metrics.py:16) is still open, unchanged by the PRs; no other issue was raised.
+- New problems: 010 is the same trap as 004 (a zero value → invalid; files/010/balances.csv:4 vs files/004/account_history.csv:3), so it adds no new substance; 007's prompt calls the out-of-order row "a correction" and both 007 and 010 ask whether the file is usable, which hints the answer. Real-looking but invented data in 006-010 (round values in 007-010). `./run.sh check task=pt-portfolio-metrics` fails only on the expected 001-005 file-count line.
+- **Suggested decision: done** — the new cases are verified by the same code from their own files and follow the unchanged skill; 010 is a near-repeat of 004 and could be swapped for a different trap, but that does not block.

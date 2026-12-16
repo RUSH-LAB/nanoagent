@@ -68,3 +68,20 @@ TBA
 - What changed: use-cases/006-010.json with files/ (box_score.json and a recap) and verifiers/verifier_006-010.py added, each using the shared solver; skill, solver and cases 001-005 unchanged. 006 two players with one surname, a line of zeros and a player with no line; 007 a recap that swaps the two scores; 008 every wording of the five comparisons at its boundary; 009 twenty claims from a double-overtime game; 010 a box score from another game than the prompt names
 - Review points it touches: Verifier, Corner cases: adds shared surnames (006), swapped scores (007) and comparison boundaries (008). Task prompt: five more prompts; in 010 the prompt says the box score is from Friday's Otters and Wolves game while files/010/box_score.json is Prairie Bison vs Bayou Herons, so every claim is 'not found'
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into sportsbrief-budget; box scores should be looked up by the agent, not attached | Still holds: same job and skill; 006-010 attach every box score too, so the look-up point is unchanged |
+| Task prompt | Natural; 001 attaches a real Raptors-Celtics box score | 006 opens "I'm the sports editor at the Ridgemont student paper. Saturday's women's game ended Ridgemont Owls 68, Coastal Tech Mariners 61": natural, own voice per case. Still a numbered claim list with an attached box score |
+| Skills | check-claims: comparison words, team = final score only, three labels, `Claim N: label (number)` | Unchanged (`git diff 5e473e8e4 HEAD` touches no skill file) |
+| Verifier | factcheck.py + rules.evaluate compute each line from the box score and the claims | Unchanged solver; verifier_006-010 pass the case's file (and GAME=None for JSON boxes, which carry teams and score) to it, so EXPECTED is still computed from the case's own files. No rule beyond the skill |
+| Use cases | 001-005, real 2025 NBA games | 001-010. 006 shared surname, zero line, player with no line; 007 recap swaps the scores; 008 every comparison word at its boundary (high school, 32-minute game); 009 20 claims, double overtime (minutes sum to 290 = 5 x 58). Different in substance; sums check out. All five are invented teams and players (realistic, not real data). Weak: 010 |
+| Difficulty | TBA | TBA; 006-009 add boundary and swap traps but stay one lookup per claim |
+
+- Open points from the staff review: agent should look up the box score rather than have it attached: still open, every new case attaches it (use-cases/006.json-010.json "files"). Real 2025 NBA data: 001-005 only; 006-010 are fictional (e.g. use-cases/files/009/lynx_foxes_2ot.csv, Harbor Lynx vs Summit Foxes).
+- New problems: 010's box score (Prairie Bison vs Bayou Herons, use-cases/files/010/box_score.json) is not the game the prompt names (Otters and Wolves), so all four answers are `not found`: a one-label case whose file exists only to set a trap; a real person would get "wrong file", not a fact-check. Smaller: 007 claim 5 (Harbor Lynx) and 009 claim 20 (Lakeside Cranes) name teams from other cases' files that a writer would not put in this game's story.
+- **Suggested decision: mergeable** — the PR adds cases but not a new job; the task still belongs merged into sportsbrief-budget, and on merge 010 should be dropped or replaced by a case with the right game's box score.

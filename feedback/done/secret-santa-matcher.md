@@ -55,3 +55,20 @@ TBA
 - What changed: use-cases/006-010.json and verifiers/verifier_006-010.py added (no files, as in 001-005: each verifier lists the group and the ruled-out pairs from its prompt and solves with the shared santa.py); skill, solver and cases 001-005 unchanged. 006 six friends in one loop, last year's draw rules out only the same giver to the same person (read both ways, no draw exists); 007 a six-person family where two people can each receive only from the same giver: Impossible; 008 ten people over two households with couples, four of last year's draws and a request; 009 an office swap where mutual pairs are allowed; 010 a book club loop with a member who dropped out still in last year's draws
 - Review points it touches: Verifier, Corner cases: adds a second Impossible case (007, after 001-005's) with a different cause, a mutual pair allowed outside a loop (009) and a departed member in last year's draws (010). Task prompt: five more prompts
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done (box unticked, no decision line); review found no problems | Still holds: PR #99 only added cases 006-010 and their verifiers; skill, santa.py and 001-005 unchanged |
+| Task prompt | Natural (001 family circle) | Natural: "Doing the Christmas draw for my side of the family and my head is spinning. It's Uncle Ray, Aunt June and their son Toby..." (007); 010 is a forwarded group-chat message. Each states its rules in everyday words, no lists or field names |
+| Skills | Bundle; couples/households both ways, last year and requests one way, one loop vs any pairing, exhaustive search for Impossible | Unchanged (SKILL.md not in the diff) |
+| Verifier | Computed by santa.py from PEOPLE/EXCLUDED in each verifier; any valid draw accepted | Same scheme for 006-010; I checked every EXCLUDED list against its prompt and they match. 007 and 008 add aliases ("Uncle Ray", "Grandpa Walt"...). No rule beyond the skill: a departed member (010) is simply left out of PEOPLE, so a draw naming Felix fails as "not in the group" |
+| Use cases | 001-005 | 001-010, each a different trap, checked by brute force over all permutations: 006 one loop exists (12) only if last year is read one way, read both ways none exists; 007 Impossible because Ray and June can each receive only from Ana (004's cause was three givers for two receivers); 008 ten people, two households, 6494 valid loops; 009 any pairing, only 2 valid draws, both with a mutual pair, so wrongly demanding one loop gives Impossible; 010 Felix out but in last year's draws, 44 valid loops. Weakest: 008, where reading last year both ways still leaves draws, so it mainly tests applying 27 exclusions |
+| Difficulty | Medium | Medium; Impossible is now the answer in 3 of 10 (003, 004, 007) |
+
+- Open points from the staff review: none were open. The corner-case note "the only alias is Grandma Rosa in case 001" is now out of date: verifier_007.py:11 and verifier_008.py:11 add aliases for "Uncle Ray"/"Aunt June" and "Grandpa Walt"/"Grandma Bev".
+- New problems: none. `./run.sh check task=secret-santa-matcher` fails only on the expected "use-cases/ must hold exactly 001.json ... 005.json".
+- **Suggested decision: done** — the five new cases match their prompts, are computed by the existing solver, and each tests a different rule from the skill.

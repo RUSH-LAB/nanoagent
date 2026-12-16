@@ -58,3 +58,20 @@ TBA
   - Verifier: EXPECTED for 006-010 is computed from the .eml files; new cases include a promo on one receipt section only, food and liquor taxed separately, a treated birthday guest and A to Z ties in rounding. The review's corner case on Python's name order for ties is unchanged.
   - Difficulty (medium): PR's Codex pilot 20/20 right over two repeats, 3.9 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: PR #56 only adds cases 006-010 and a receipt reader; skill, 001-005, bill.py and rules.py are unchanged. |
+| Task prompt | Natural; prices, tax and tip stated in the prompt | Natural: "Can you work out what everyone owes me for Friday's dinner at Osteria Lucca? I put the whole thing on my card and the receipt email is in this folder." Prices, tax rates and promos now come from attached .eml receipts; only who had what and the tip are in the prompt. |
+| Skills | One general split-bill skill: coupon, food/alcohol tax, tip before coupon, treat, A to Z cent rounding | Unchanged. It says nothing about reading receipts or combining two checks (case 007), which the cases handle without a new rule. |
+| Verifier | Exact fractions in rules.py from the bill each verifier types out from the prompt | Still code: emailed.py parses item lines, tax rates and the promo from the case's own .eml; verifiers type only who shared each line, the tip and the 009 voucher's items (all from the prompt). No rule beyond the skill. |
+| Use cases | 001-005 | 001-010. New ones differ in substance: 006 promo on one receipt section only (focaccia excluded), 007 two receipts, a late arrival and a treated birthday guest, 008 even split testing A to Z ties, 009 dollar voucher on two items and a $0.00 guest, 010 seven people, food/liquor taxes, treated guest. Real-looking receipts, no template. 008 is the weakest: one equal four-way split, only the tie-break is tested. |
+| Difficulty | Medium | Still medium; the PR's Codex pilot was 20/20 right over two repeats, 3.9 mean tool calls. Reading receipts adds little. |
+
+- Open points from the staff review: Python's name order for ties vs the skill's "A to Z": still open, `tasks/bill-split/verifiers/rules.py:57` and `bill.py:26` use plain `sorted`; no new case has names where it differs (008: Abby, Ines, Mateo, Zhou). Case 002 "I" is Marcus: unchanged.
+- New problems: case 007's expected total is $366.09 (exact sum over both receipts, rounded once), but the two receipts charged $76.83 + $289.25 = $366.08 (`use-cases/files/007/*.eml`); the shares the verifier wants exceed what Beatriz actually paid by one cent, and an agent that splits each receipt separately and adds them fails. The skill's rounding rule supports $366.09, so this is a realism nit, not a verifier bug. Otherwise none; `./run.sh check task=bill-split` reports only the expected 001-005 count line, and all ten verifiers load.
+- **Suggested decision: done** — The new cases are natural, read real-looking receipts through deterministic code and test the skill's rules in new combinations; the 007 one-cent gap could be removed by making its two-receipt totals agree with the single-rounding rule.

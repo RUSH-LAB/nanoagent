@@ -56,3 +56,20 @@ TBA
 - What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py); skill and solver unchanged
 - Review points it touches: Task prompt: five more examples. Verifier: the official `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem, and the same check with CASES widened to 001–010 in memory passes all 10 cases
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done (boxes not ticked) | Still holds: only cases 006-010 were added; SKILL.md, screen.py, covenants.py and 001-005 are unchanged. |
+| Task prompt | Natural: an analyst asks for FY2024 covenant tests on an attached spread export | Still natural: "I'm waiting for the final spreads on a couple of the nursery loans. Where does the FY2025 portfolio stand on a 4x maximum leverage test and 2x minimum interest coverage with what's in the system now?" (007). 008 ("Our dashboard shows exactly 2.50x") and 009 ("Two subsidiaries reported losses and one had an interest credit") point at their traps. |
+| Skills | screen-covenants: convert units, tested year only, exact ratio vs limit, missing/non-positive denominator untestable, fixed answer lines | Unchanged. 006 now exercises the existing rule "unless the person names which ones" (SKILL.md:14). |
+| Verifier | expected lines computed by screen.py from the case's export; every line compared exactly | Unchanged and still code-computed from each case's own CSV (verifier_006-010 call `from_export` + `expected`); 006 filters to the two borrowers the prompt names, as the skill says. No rule beyond the skill. |
+| Use cases | 001-005 | 001-010, all FY2025 exports. 006 named subset (Harbor Yarn excluded) with both ratios exactly on the limits; 007 figures missing for FY2025 but present for FY2024 (insufficient data); 008 coverage 2.4995 vs 2.5005, both showing 2.50 (one fails); 009 negative EBITDA, negative EBIT (coverage -2.29 fails), negative and zero interest; 010 a borrower with only FY2024 figures is left out, 2.345 rounds half up to 2.35 and passes, coverage exactly 3.10. Weakest: 009 repeats 004's rules (negative EBITDA, negative interest, negative EBIT); 008 repeats 001's exact-vs-rounded rule (Bexley 3.5004x) on coverage; 007 repeats 002's missing-figure-other-year rule. Data are invented but realistic and not templated. |
+| Difficulty | Easy | Easy; 006 (subset) and 010 (borrower with only an old year, half-up display) add two new ways to slip. |
+
+- Open points from the staff review: line order still not checked (covenants.py:54 only tests membership and count), still more lenient than the skill. Negative-ratio rounding direction is still unstated in the skill, but 009's only negative ratio (-3.2/1.4 = -2.2857) is not a tie, so it does not matter.
+- New problems: none. `./run.sh check task=financial-covenant-screener` reports only the expected "exactly 001.json ... 005.json" problem; the EXPECTED lines above were computed by importing each verifier.
+- **Suggested decision: done** — the five new cases are code-computed from their own exports and each adds a distinct trap; 007-009 partly repeat rules 001-004 already test, but with different data.

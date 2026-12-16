@@ -60,3 +60,23 @@ TBA
   - Verifier: new solver; check passes on 10 cases and 366 run dates.
   - Difficulty: PR's Codex pilot 9/10 right, 5.3 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into alaska-aam60-flight-policy (same book-or-refuse job under an employer's travel rules) | Still holds: the task stays separate, and now even shares the answer format (Booked / Refused: <categories>) of the other PR #51/#55 travel tasks, so a merge is simpler |
+| Task prompt | Natural (case 001's home-visit request) | Still natural. Case 007: "Renee Castillo (Denver assignment, {{-100d}} through {{+150d}}) wants to fly home to Tulsa ... She's divorced and lives on her own, and she kept her condo in Tulsa", facts in a coordinator's own words, no field list. Case 006's "which is 400 miles even by road" is slightly leading |
+| Skills | SKILL.md restated nine refusal rules and the fare rule | SKILL.md now only points to `policy.txt` (Chevron's real TDA handbook, 961 lines), describes the fare search and defines the answer line; the agent must find the rules in the handbook (home visits at policy.txt:684-708). Departs from the write-task "skill states every rule" item, with the PR's stated approval |
+| Verifier | Solver in rules.py computes the answer from the case's fare_search.csv and the prompt facts; facts typed by hand per verifier | Same shape: `rules.solve` from fare_search.csv plus a hand-entered `visit(...)` per verifier (e.g. verifier_006.py:5). Each rule in rules.py cites the handbook (91-365 days, duplicate housing, accompanied none, 400 mi, 4/2 weeks, 14-day, round-trip/economy/non-refundable at policy.txt:705); none goes beyond policy.txt + SKILL.md |
+| Use cases | 001-005 | 001-010. Answers on 2026-12-16: Booked 001, 003, 006; Refused 002 ADVANCE_PURCHASE, 004/008/010 ELIGIBILITY (assignment >365 d, accompanied with kept house, no duplicate housing: three different causes), 005 NO_COMPLIANT_FLIGHT, 007 FREQUENCY (single, 20 d), 009 ADVANCE_PURCHASE+APPROVAL. Data is realistic (real routes and carriers). Weak: 006 repeats 001/003's pattern (cheapest option is two one-ways, book the next round trip); no case is refused for DISTANCE (006 sits at exactly 400, which passes) |
+| Difficulty | TBA | PR's Codex pilot 9/10 right, 5.3 mean tool calls: easy to medium; the work is reading the handbook and filtering fares |
+
+- Open points from the staff review:
+  - Facts typed by hand in each verifier: still open by design (verifiers/verifier_001.py-010.py, one `visit(...)` line each); they match the prompts as checked for 001-010.
+  - 14-day edge relying on the run date: fixed in effect; all dates are relative placeholders and no case sits on day 14 (002 is +13d, 009 +9d, booked cases +16d or later). `./run.sh check task=energy-corporate-flight-booking` only fails on the expected "exactly 001-005" line.
+  - Merge into alaska-aam60-flight-policy: not done; the task is still separate.
+- New problems: none blocking. Minor: no DISTANCE refusal among the 10 cases; 006's "even by road" wording hints at the 400-mile edge.
+- **Suggested decision: mergeable** — Same job as the other flight-policy tasks; the rewrite uses the real handbook and a code-computed answer, and the 10 cases cover distinct rules, so the original decision stands.

@@ -57,3 +57,20 @@ TBA
 - What changed: use-cases/006-010.json with files/ and verifiers/verifier_006-010.py added, each using the shared solver; skill, solver and cases 001-005 unchanged. 006 an export sorted by outlet with story IDs out of publication order; 007 a running story republished with new scores (no duplicate, answer 'Duplicates: none'); 008 one-line briefs shorter than the shingle; 009 a pair exactly at the threshold and a copy differing only in punctuation; 010 single-word shingles with reordered sentences
 - Review points it touches: Verifier, Corner cases: adds a pair exactly at the threshold (009), texts shorter than the shingle (008) and an updated story that is not a copy (007). Task prompt: five more prompts
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into sportsbrief-budget (dedup first, then fit the rest into the word limit) | Still holds: PR #105 added cases only; the job is still the first half of the sportsbrief-budget editor's workflow |
+| Task prompt | Natural ("Which ones are just copies of something that ran earlier, and of what? We dedupe on 3-word shingles at 70%.") | Natural: 006 "Export for Tuesday through Thursday is attached. Same question as every week: which of these stories are copies of something that already ran…". 008 ("I know the check was built for full stories, but run it as is") and 010 ("Product is testing a looser matcher… single-word shingles") are a little staged but plausible |
+| Skills | Shingle Jaccard plus same-numbers rule and earliest-copy rule, only in the skill | Unchanged (no diff in skill/ since 5e473e8e4) |
+| Verifier | Expected lines computed by rules.duplicates from the case's stories.csv at the prompt's size and threshold | Unchanged; verifier_006-010 call the same `expected(case, SIZE, THRESHOLD)` with the values each prompt states, so still code-computed from the case's own file. No rule beyond the skill |
+| Use cases | 001-005 | 001-010. Different in substance: 006 export out of order with tied times (r03/r08 both 16:00, ID breaks the tie; r01 copies the earlier r06); 007 running gamer updates, every high-similarity pair has changed numbers, answer `Duplicates: none`; 008 ticker briefs at or below the shingle size (one-shingle texts); 009 pair exactly at 75.0% (r01/r02) and a punctuation-only copy (r05); 010 k=1 with reordered sentences, and "6,412" vs "6412" (r04/r05) which the numbers rule splits into different sets, so r05 is kept and r06 copies r04. Data is invented but realistic. Weakest: 010's r05, a comma in a number flips a verbatim copy to "update"; it follows the skill's "runs of digits" literally but a real editor would call it a copy |
+| Difficulty | TBA | Easy to medium: a short script; traps are the tie order (006), the exact-threshold pair (009), short texts (008) and the number-format split (010) |
+
+- Open points from the staff review: accented letters, code uses `[a-z0-9]` (tasks/sportsbrief-dedup/verifiers/rules.py:15) while the skill says "letters" (skill/dedup-stories/SKILL.md:14): still open, still harmless because all ten stories.csv files are ASCII only (grep for non-ASCII finds nothing). Difficulty TBA: still TBA in the staff part.
+- New problems: none from the PR. Pre-existing in the verifier: rules.py carries leftover code from another layout, a docstring naming a nonexistent tests/test_rules.py (rules.py:3), DATA_SHA256 for "week-01..03" corpora (rules.py:23), stamp_problem (rules.py:42) and corpus_problem (rules.py:152), none used by stories.py; worth trimming if merged. Case 010's "6,412" vs "6412" (see Use cases) is a debatable answer, not a wrong one.
+- **Suggested decision: mergeable** — the new cases are distinct and correctly computed, but the task is still the dedup step of sportsbrief-budget's job; cases 006-010 (especially 006, 007, 009) are good candidates to carry into the merged task.

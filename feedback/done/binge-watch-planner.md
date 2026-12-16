@@ -60,3 +60,23 @@ TBA
   - Verifier: slots computed from calendar.ics by calendar_slots.py; cases are relative to the run date.
   - Difficulty (medium; the PR measured 1.1 mean tool calls before): PR's Codex pilot over 4 mean tool calls after the change (4.2-6.9 range given).
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done (Medium, scheduling; natural prompt, verifier computed by rules.py) | Mostly holds, but case 008 is degenerate (see New problems) |
+| Task prompt | Natural: free slots typed out in the prompt ("I'm free Monday from 7 to 7:45pm and again from 8 to 9pm, ...") | Natural and less structured: the person gives watching hours and attaches calendar.ics, e.g. 009 "Ashfall is leaving next Wednesday at 10pm and I still have episodes 5, 6 and 7 ... I watch between 8 and 10:30 every evening but my calendar's pretty packed, I've attached it." |
+| Skills | Order, whole-episode fit, leaving check before slot check, midnight day rule, finished/left/out of time, line format; "slots never merge" | Adds a Free time section (hours past midnight belong to the evening they start; timed events busy, overlaps merge; all-day, TRANSP:TRANSPARENT, STATUS:CANCELLED not busy; only next Monday-Sunday; unfold lines); drops the no-merge rule. Planning rules unchanged |
+| Verifier | Expected lines simulated by rules.py/week.py from slots the verifier writes out from the prompt | Still computed by code from the case's own files: calendar_slots.py reads the rendered calendar.ics and subtracts busy events from the prompt's hours (calendar_slots.py:53-88), then week.expected plans. Each rule it applies (transparent, cancelled, all-day, next-week window) is in the skill. No RRULE/EXDATE in any calendar, so the parser not expanding recurrences is not exercised |
+| Use cases | 001-005 | 001-010 with Google-Calendar-style exports (4-13 events, decoys outside next week, transparent/all-day events). 006-010 differ in substance: 006 a transparent "maybe call Jess?" splits nothing (counting it busy changes Friday); 007 Friday slot to 02:00, Harbour Lights `left` without being reached; 009 leaving check on Ashfall 7; 010 night shifts leave a Friday 21:50-00:30 slot across midnight. Weak: 008 (below) |
+| Difficulty | Medium | Medium, a bit harder: the agent must now parse the .ics and subtract busy time before the same simulation (PR's Codex pilot: 1.1 → over 4 mean tool calls) |
+
+- Open points from the staff review: the review raised no issues. Its corner cases moved: the Wednesday 11pm-12:40am slot of old 001 is gone (001 now has no midnight slot); midnight is still tested by 004 (Friday 23:35-Saturday 01:00, Deep Shelf finished Saturday 00:25), 007 and 010. The "slots never merge" rule is removed from the skill, consistent with slots now being calendar gaps.
+- New problems:
+  - Case 008 is degenerate: every watching slot is 45 minutes (weekday 7:50-8:35am, verifier_008.py HOURS) and Iron Coast's pilot is 65 minutes, so nothing is ever watched whatever the calendar says; the expected answer is seven `none` lines and both shows `out of time` (computed for run dates 2026-12-16 and 2027-03-10). No calendar mistake changes it. Its prompt's "unless I'm not commuting that day" also hints that the all-day "Team day" event (files/008/calendar.ics) frees the morning, while the skill says all-day events are not busy; that ambiguity is hidden only because the answer cannot change.
+  - Only the description lines in 001 and 003 are folded, so the skill's unfolding rule never affects an answer (minor).
+  - `./run.sh check task=binge-watch-planner` stops at the 001-005 count rule only (expected for 10-case tasks).
+- **Suggested decision: revise-needed** — move from done to revise-needed for one fix: replace case 008 with one where the calendar and the leaving/fit rules change the answer. The skill, the code-computed verifier and the other nine cases are sound.

@@ -57,3 +57,20 @@ TBA
 - What changed: skill/find-free-slots/SKILL.md: a new paragraph on calendar-export CSVs (Subject, Start Date, Start Time, End Date, End Time, Show As): entries shown as Free are ignored, blank times mean midnight, overnight entries are clipped to the day. verifiers/slots.py: new calendar_answer. EXPECTED of 001-005 unchanged. Cases 006-010 added: two or three calendar exports combined, an overnight entry, an all-day entry, entries marked free, entries back to back, no open slot (010, 'Total: 0')
 - Review points it touches: Skills: the skill now also reads CSV calendar exports, with the Free, blank-time and overnight rules. Verifier: the solver gains the export reader. Task prompt: five more prompts; their booking grids start at odd times ('from 8:10 … every 20 minutes', 'first possible start is 9:05 and the rest are every 25 minutes'); three cases have a single slot
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into meeting-slot-finder (same job: fit a meeting into free time around a calendar) | Still holds, more so: 006-010 now combine several people's calendar exports, ignore entries shown as free and clip to one date, which is what meeting-slot-finder's skill already does with `.ics` files (TRANSPARENT/CANCELLED ignored). |
+| Task prompt | Natural | Natural: "Could you find a slot for the Northbank handover on February 18, 2027? The project lead and the training room both have to be free, so I've attached their calendars." Grids from odd openings ("every 25 minutes" from 9:05 in 008, "the badge desk only admits groups every 10 minutes from 8:35" in 010) are a little contrived. |
+| Skills | General; grid counts from the window's opening, zero-length entries block nothing | Same rules plus a paragraph on CSV exports: Free ignored; Busy, Tentative, Out of Office block; blank times mean midnight; overnight events clipped to the date. |
+| Verifier | Solver on window, length, step and blocks typed in from the prompt | 006-010: `calendar_answer` (`verifiers/slots.py:47`) reads the blocks from the case's own CSVs; only date, window, length and step are typed in from the prompt. No rule beyond the skill. |
+| Use cases | 001-005 | 001-010. 006-010 share one template: same six-column CSV, and each case has one Free entry, one zero-length Busy entry, a Tentative and an Out of Office entry, entries back to back; answers are tiny (one slot in 006, 007, 009; two in 008; none in 010). |
+| Difficulty | TBA | Easy to medium: a minute-level scan over at most a few dozen entries; the new cases add only CSV reading. |
+
+- Open points from the staff review: blocks typed in by hand: fixed for 006-010 (read from CSV by `calendar_answer`), unchanged for 001-005. Lenient slot normalization (`normal`, `slots.py:79`): still there, harmless.
+- New problems: the skill's new all-day and overnight rules change no answer. Recomputing 006-010 with multi-day entries ignored gives the same expected answer in every case: 007's overnight stacks fall outside the window or under other entries, and 008's and 010's all-day entries end at 00:00 on the day or are Free. Those rules are ×0 traps. Treating Free as busy changes nothing in 009 or 010, and ignoring Tentative or Out of Office changes nothing in 007. 010 (`Total: 0`) depends only on Tentative and Free.
+- **Suggested decision: mergeable** — The task is still the meeting-slot-finder job with a start-time grid, and the PR's calendar-export cases make it closer to that task; the new cases are also templated and leave the overnight/all-day rules untested.

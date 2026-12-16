@@ -62,3 +62,26 @@ TBA
   - Verifier: new solver; check passes on 10 cases and 366 run dates.
   - Difficulty: PR's Codex pilot 10/10 right, 7.3 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into alaska-aam60-flight-policy (same job, another organization's rules) | Still holds, more so: the skill, answer format (`Booked:`/`Refused:` with the same 8 labels) and verifier layout are now the same as alaska's; only policy.txt and the cases differ. |
+| Task prompt | Natural (001: Kevin Duarte, O'Hare to LAX) | Natural. New case 006: "This one's a little unusual, sorry. I'm starting a three-week on-site implementation at a customer in Denver and fly out of Charleston on …": an employee's own message about their spouse's ticket. 004 now says the VP "signed off on the trip and on business class" and asks "Which one do I book"; old 005 (double booking) replaced by a Mexico City trip with a State Department warning. |
+| Skills | Custom summary of Blackbaud's rules | SKILL.md states no rule: it says to follow `policy.txt` (Blackbaud Travel Policy 2014, 9,397 words, verbatim), describes the CSV, the tie and "book what the traveller asks if allowed" rules, and the one-line answer. Departs from the checklist's "skill states every deciding rule", per the PR with Prof. Anshumali's approval. |
+| Verifier | Code: rules.py solver on the CSV and the trip typed in each verifier | Still code: `rules.solve` on the case's own `search_results.csv` with the request's facts typed in each verifier (e.g. verifier_008.py:5); each rule cited to policy.txt lines (rules.py:1-35). Open readings (8-hour count, connection rule, upgradeable fares, <7 days, short drive) make the solver raise (rules.py:111-117, 145, 168, 172), so no case turns on them. Rules the agent applies come from policy.txt, not SKILL.md, by design. |
+| Use cases | 001-005 | 001-010, each a different rule, no template, realistic routes and fares: 006 spouse for convenience with SVP advance approval → cheapest available (7QKD-M2RA); 007 vacation leg on Concur/corporate card → Refused: ELIGIBILITY; 008 international over 8 h only with segments combined + VP approval → cheapest available business (M5JW-8YAG); 009 domestic medical exception approved by travel dept and VP → business (V9TM-6CJA); 010 asks for upgradeable fare → cheapest economy (5WRN-KC8D). 008 is the other side of 004's rule and 009 of 003's, but each turns on a different clause. |
+| Difficulty | Hard | Probably medium: PR's Codex pilot got 10/10 (7.3 mean tool calls). Only one of 10 cases is a refusal (007); the rest are "pick the cheapest compliant option". |
+
+- Open points from the staff review:
+  - Unclear 8-hour rule: fixed for scoring; the solver reads it every way and raises if the readings disagree (rules.py:139-146, 166-168), and 004/008 sit on the same side under all readings.
+  - Dates rendered from the run's day, so a run crossing midnight could be judged against other dates: still open, unchanged (booking.py:32 renders with `rundate.today`).
+  - Extra lines after the answer rejected: still so (booking.py:69, exactly one line inside `<answer>`); the skill says the answer is one line. `Booked` is compared case-sensitively (booking.py:77). Minor.
+- New problems:
+  - Cases 005 and 009 spell out the deciding facts and the doubt ("it isn't on the prohibited list … Someone on my team says trips like this need the CEO to sign off"; "The Travel Desk approved it, and so did his VP"), which points the agent at the clause tested. Natural for the persona; makes them easier.
+  - 010's trap is weak: the cheapest fare (5WRN-KC8D, Southwest $214) is below even United's non-upgradeable fare, so an agent that only takes the cheapest economy fare gets it right without reading the upgradeable-fare or frequent-flier clauses.
+  - `./run.sh check task=blackbaud-flight-policy` fails only on the expected "exactly 001.json ... 005.json" line. With the run date set to 2026-12-16 the solver gives one answer per case, no error: 001 P467-L4U5, 002 468H-6M9X, 003 SQDN-C4HQ, 004 FNDW-3N4Y, 005 X8RN-3VGA, 006-010 as above.
+- **Suggested decision: mergeable** — The cases are sound and computed by code from their files, but the task is still the same job as alaska-aam60-flight-policy, now with an identical skill shape and answer format, so the staff's merge decision holds.

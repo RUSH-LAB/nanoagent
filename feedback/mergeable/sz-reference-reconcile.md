@@ -57,3 +57,20 @@ TBA
 - What changed: use-cases/006-010.json with files/006-010/ (bank_statement.csv, ledger.csv) and verifiers/verifier_006-010.py added, each using the shared solver; skill, solver and cases 001-005 unchanged. 006 a payment split over several transfers; 007 a payment and its reversal; 008 a reference on one side only; 009 references one character apart and a difference of a cent; 010 an empty bank statement
 - Review points it touches: Verifier, Corner cases: adds split payments (006), near-identical references (009) and an empty statement (010); 007 repeats 002's debit-and-return netting to 0.00 and 008 repeats 004's swapped amounts. Task prompt: five more prompts; 007's 'which references really have entries on each side even when they net to zero' restates a skill rule
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into invoice-reconciliation (same job: match two sets of financial records and find where they disagree) | Still holds: PR #105 only added cases 006-010; the job, skill and solver are unchanged |
+| Task prompt | Natural (001: "Month end for {{-1m\|%B}}. Can you reconcile the bank statement against our ledger by payment reference?...") | 006: "Can you do the {{-1m\|%B}} bank rec for the print studio? Meridian paid one invoice in three transfers." Natural. 007 ("which references really have entries on each side even when they net to zero") restates skill rule 2, and 008 ("two venue deposit references were mixed up") names the error to find |
+| Skills | Group by exact reference, none vs 0.00, bank minus ledger, total gap ignores signs, alphabetical lines then Total | Unchanged (`git diff 5e473e8e4 HEAD` touches no skill file) |
+| Verifier | Computed by operation.expected from the case's own CSVs; order is code point sort while the skill says alphabetical | Same: verifier_006-010.py each call `reconcile_lines("00N", today)` (recon.py:29) on the case's own files; the code-point-vs-alphabetical point is still unstated, but 006-010 references are all upper case `XXX-NNNN`, so it never changes an answer |
+| Use cases | 001-005 | 001-010. New in substance: 009 (one-cent differences, SET-4260 vs SET-4265 one character apart, a cheque CHQ-922 of the same amount as DEP-6025) and 010 (header-only bank export, every bank side `none`, MOVE-7381 and INV-9206 netting on the ledger only). Weak: 006 repeats 001/003 (one ledger line against several transfers: INV-2042, INV-4102); 007 repeats 002 (debit and return netting to 0.00 on both sides, plus a ledger-only reference netting to 0.00 like REF-0077); 008 repeats 004 (two differences of opposite sign that cancel, here ±170.00) |
+| Difficulty | TBA | Easy to medium: about 8-10 references per case, simple sums; the traps (none vs 0.00, absolute total) are stated in the skill |
+
+- Open points from the staff review: code point sort vs "alphabetical" (operation.py:28) still open but harmless, all references in 001-010 share the upper-case `XXX-NNNN` pattern. Merge into invoice-reconciliation still open (no task-level change).
+- New problems: 006, 007 and 008 test the same rules as 001/003, 002 and 004 with other numbers; 007's and 008's prompts point at the answer (007 states rule 2, 008 names the swapped references). `./run.sh check task=sz-reference-reconcile` fails only on the 001-005 line, as expected.
+- **Suggested decision: mergeable** — the PR adds cases only, and the task is still the same reconciliation job as invoice-reconciliation; if kept on its own, 009 and 010 are the cases worth keeping.

@@ -60,3 +60,24 @@ TBA
   - Verifier: new solver; check passes on 10 cases and 366 run dates.
   - Difficulty: PR's Codex pilot 9/10 right, 13.7 mean tool calls; the miss (005) refused with DESTINATION where ELIGIBILITY is expected.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into alaska-aam60-flight-policy (same job, another organization's rules) | Still holds, more so: the task now has alaska's exact structure (skill points to a verbatim `policy.txt`, same `Booked:`/`Refused:` answer and 8 labels, same solver layout). |
+| Task prompt | Natural (001: Dr. Felix Romero, Houston to Denver) | Natural. New case 006: "Quick one before my next session. I'll be in El Paso that week for the regional higher-ed meeting, and from there I need to get to Austin …": a traveller's own note, signed "Renata". Some prompts hint at the rule tested (006 "Does Austin need anything else from me", 008 "Do I need to wait for an okay from the President"), natural for the persona. |
+| Skills | Custom summary of the guidebook rules (contract airline, Austin approval, Fly America, local-funds business class) | SKILL.md states no rule: follow `policy.txt` (TAMU-CC Travel Guidebook rev. 2/23/2022, verbatim, 853 lines, 7,731 words); it describes the CSV, the cheapest-compliant tie rule, and the answer format. Departs from the checklist's "skill states every deciding rule", per the PR with Prof. Anshumali's approval. |
+| Verifier | Code: solver on the case's export, trip facts typed by hand; Decision + set of Offer lines compared exactly | Still code: `rules.solve` on the case's own `search_results.csv` with the request's facts typed in each verifier (e.g. verifier_006.py:5); each rule is cited to policy.txt lines (rules.py:1-34). Open readings (STMP exception, "available" economy, fewest connections) are all enumerated and the solver raises if they disagree (rules.py:183-191), so no case turns on them. Rules come from policy.txt, not SKILL.md, by design. |
+| Use cases | 001-005 | 001-010, mostly different rules: 006 Austin on gift (local) funds, no President's approval needed (→ PX4N-9TRE); 007 federal grant to Panama, U.S. code-share on Copa's nonstop (→ 5GWC-R8VD); 008 D.C. trip, notice given is not an approval (→ 2DNR-VX6M); 009 candidate's spouse on state funds, no department-head approval (→ Refused: ELIGIBILITY, APPROVAL); 010 contract airline has no timely seat (→ V2YB-6HJE). No template; realistic routes and fares. Weakest: 007 tests the same Fly America/no-Open-Skies rule as 003, differing only by the code-share designator; 006 is the local-funds mirror of 002. |
+| Difficulty | TBA | Probably medium: PR's Codex pilot 9/10 (13.7 mean tool calls), the miss on 005 (DESTINATION instead of ELIGIBILITY); the agent must find the rules in a 7,731-word guidebook. |
+
+- Open points from the staff review:
+  - Trip facts typed by hand into each verifier: still so (verifier_00N.py `TRIP = trip(...)`), now with line-cited rules; acceptable, same as alaska.
+  - Contract fare not the lowest economy fare, solver expected both: fixed in form; that reading is now one of the enumerated readings and the solver raises if it changes the answer (rules.py:206-214, 189-190), so every case has one right option.
+  - First line matched exactly (`Decision: Book` rejected): the Decision line is gone; `Booked`/`Refused` is still compared case-sensitively (booking.py:76, 80), so `booked: X` fails. Minor, the skill gives the exact form.
+  - Repeated Offer line rejected / offer order free: no longer applies, one option id; refusal labels are a set in any order, duplicates rejected (booking.py:77).
+- New problems: none found. `./run.sh check task=tamucc-flight-policy` fails only on the expected "exactly 001.json ... 005.json" line; with the run date 2026-12-16 the solver gives one answer per case without error: 001 ZS83-T6CH, 002 Refused DESTINATION, 003 Q4CH-VFXU, 004 SEGA-K8YD, 005 Refused ELIGIBILITY, 006-010 as above.
+- **Suggested decision: mergeable** — The task is sound (code-computed answers from real guidebook text, natural prompts), but it is still the same job as alaska-aam60-flight-policy with another organization's policy, and the PR made the two structurally identical.

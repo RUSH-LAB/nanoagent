@@ -55,3 +55,20 @@ TBA
 - What changed: cases 006-010 added (prompt-only, verifier_006-010.py with the shared solver): 006 sleepover pizzas, two on one baking stone in one oven; 007 chili and bread with rising time, start any time after noon; 008 baked mac and cheese, home at 4:15; 009 Sunday roast potatoes and cod with a hold of up to half an hour (no plan fits: Start: not possible); 010 date night with panna cotta that needs 4 hours in the fridge. Skill, env and cases 001-005 unchanged.
 - Review points it touches: Task prompt: five more prompts. Difficulty: the new cases add one oven slot shared by two dishes (006), long passive steps (007, 010) and an impossible plan (009).
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Done (header unticked; all three sections reviewed) | Still holds: PR #73 only added cases 006-010 and their verifiers; skill, env, dinner.py, schedule.py and 001-005 are unchanged (`git diff 5e473e8e4 HEAD` shows only the 10 new files) |
+| Task prompt | Natural (roast chicken dinner at 6:30) | Natural: "Pizza night for my daughter's sleepover, and the girls want to eat at 6:30. The dough is already made..." (006); 008 is lower-case and terse like 004 ("baked mac and cheese for my son's birthday, dinner at 6..."), so the styles vary |
+| Skills | plan-dinner: one cook, one dish per oven/burner, cold ovens, heating counts as the start | Unchanged |
+| Verifier | Exact search (schedule.optimal_start) over the dinner typed from each prompt; Start line compared | Same: each new verifier types the prompt's dinner into `dinner(...)` and the answer is computed (006 17:25, 007 16:25, 008 17:13, 009 not possible, 010 15:26). No new rule outside the skill; 009's "about 20 minutes whichever way" matches dinner.py adding each change both ways; 007's chili has no stated window, so it ends exactly at serving, which the skill states |
+| Use cases | 001-005 | 001-010, each different in substance: 006 two dishes queued on one oven with a 45-minute preheat as the binding step; 007 long passive rises plus a 150-minute simmer that collides with kneading for the cook's hands; 008 two burner steps feeding one bake; 009 impossible because one oven cannot go 450 → 350 in time (unlike 002, which is impossible for lack of time after getting home); 010 a 4-hour fridge step sets the start. Realistic times; no weak case |
+| Difficulty | Hard | Still Hard: 007 and 010 need the cook conflict between overlapping chains, and 009 needs the temperature change counted to see it is impossible |
+
+- Open points from the staff review: 003's unstated 400↔450 change time (7 minutes) is unchanged (`tasks/dinner-plan-verifier/verifiers/verifier_003.py:16`) and still does not matter (answer 18:15 per the staff check). No other open points were raised.
+- New problems: none. 009's "from 3" start time does not matter, because the oven order alone makes it impossible; that is fine for a not-possible case. `./run.sh check task=dinner-plan-verifier` stops only at the 5-case rule (expected for 10 cases).
+- **Suggested decision: done** — The new cases are distinct, natural and computed by the same exact solver from each prompt's own numbers, so the done decision still holds.

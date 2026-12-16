@@ -55,3 +55,23 @@ TBA
 - What changed: use-cases/006-010.json with files/006-010/ (requirements.txt, transcript.txt) and verifiers/verifier_006-010.py added, each calling the shared degree.py/audit.py on the case's files; skill, solver and cases 001-005 unchanged. 006 a retaken course: the best grade counts and its credits count once, exactly 120 credits; 007 pass/fail, C- and D+ against 'C- or better' and 'any passing grade'; 008 a course that fits two requirements must go where everything completes; 009 a CS junior audited against the Economics page; 010 a course counts toward one requirement only, electives 6 credits short
 - Review points it touches: Verifier, Corner cases: adds retakes (006), pass/fail and grade thresholds (007), and a course placement that page order gets wrong (008). Task prompt: five more prompts
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: PR #99 only added cases 006-010 and their verifiers; skill, solver and 001-005 unchanged (`git diff 5e473e8e4 HEAD` shows insertions only under use-cases/ and verifier_006-010.py) |
+| Task prompt | Natural: a senior asks for an audit before applying to graduate | Still natural and varied, e.g. 006 "I retook linear algebra this past spring to try to pull my GPA up and ended up doing worse than the first time. Ugh."; 009 asks what is left if a CS student switched to economics |
+| Skills | Grade order, retakes, minimum grades, one requirement per course placed to complete the most, output form | Unchanged; skill/audit-degree/SKILL.md states every rule the new cases test (best grade on retake, P never meets C-, one requirement per course) |
+| Verifier | Computed from the case's own requirements.txt and transcript.txt by audit.solve and build_audit; exact line match | Same; verifier_006-010.py each call `degree.audit("<case>")` on the case's own files, no pasted answer |
+| Use cases | 001-005 | 001-010. 006 retake with a worse second grade (MATH 354 C- then D+, files/006/transcript.txt:37,57; credits exactly 120, so counting both attempts gives 123); 007 P, C- and D+ against the two grade rules (econ page); 008 STAT 413 must go to Machine Learning, which page-order greedy placement gets wrong; 009 a CS junior against the econ page, no shared courses, 77 credits; 010 COMP 382 and COMP 410 used for Theory and Systems leave electives 6 credits short. Each tests a different rule. The pages repeat: 006 and 010 use the CS page of 001/002/005, 008 the data science page of 003/004, 007 and 009 the same econ page (one school, realistic). 009 is the weakest: no shared course, no retake, only straight counting |
+| Difficulty | Hard | Hard still fits; 008 and 010 need the placement rule, 006 and 007 the grade rules |
+
+- Open points from the staff review:
+  - Tied best placements with different missing counts (solver keeps the first): still open in the skill and solver (audit.py `solve` keeps the first `satisfied > top`), but no case is affected: enumerating every placement for 006-010 gives a single set of missing counts among the best placements in each case.
+  - Requirement name is the page's title without the bracketed rule, not spelled out in the skill: still open (SKILL.md Output format says only "its name as the page writes it"); the new pages use the same header form, so it affects them the same way.
+  - "missing 1 credit" singular only implied: still open, no new case needs it (credit shortfalls are 3, 6, 9, 12).
+- New problems: none. `./run.sh check task=degree-audit-checker` fails only on the 001-005 case-count line.
+- **Suggested decision: done** — The PR adds five realistic cases, each testing a different stated rule, with answers computed by the same deterministic solver from the case's files; the open points are minor wording gaps that change no case's answer.

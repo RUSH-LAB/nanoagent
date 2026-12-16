@@ -55,3 +55,20 @@ TBA
 - What changed: cases 006-010 added, each computing EXPECTED with the shared solver (linear.py): 006 four cafe item prices from an attached CSV of Monday orders and card charges (team_coffee_orders_nov.csv); 007 fruit prices where the third total is the sum of the first two (many solutions); 008 ticket prices from three nights' takings that contradict each other (no solution); 009 a homework system whose exact answer has fractions; 010 three kitchen roles' hourly rates from an attached CSV of hours and wage bills (wages_summary_Q3.csv). SKILL.md, env/, cases 001-005 and the solver unchanged.
 - Review points it touches: Task prompt: five more prompts, two with the facts in an attached spreadsheet rather than the message. Difficulty: the review's reason (repeated facts leave many answers, contradicting facts none) is now exercised by 007 and 008 too.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Done (all sections filled, no blocking issue) | Still holds: PR #63 only added cases 006-010, `verifiers/sheet.py` and their verifiers; SKILL.md, env/, `linear.py` and 001-005 are unchanged. |
+| Task prompt | Natural (coffee-run receipts, 001) | Still natural, e.g. 010: "I run the kitchen at a small restaurant and I'm putting together next year's budget, but payroll only gives me the weekly total…"; 006 and 010 put the facts in an attached CSV, as a real person would. |
+| Skills | Bundle `solve-system`: exact elimination, one/none/many, fixed `<answer>` format | Unchanged. |
+| Verifier | Exact Gauss-Jordan from the author's A, b; name not compared; values compared as fractions | Same `linear.py`; 006 and 010 now build A, b from the case's own CSV (`sheet.py:12-15`), 007-009 hard-code them like 001-005. No rule is checked that the skill does not state. |
+| Use cases | 001-005: one (001, 004, 005), none (002), many (003) | 001-010. 006 (4 unknowns from CSV, flat white 3.85 … smoothie 5.9), 008 (none), 009 (8/7, -81/56, 0.375) and 010 (CSV, rates 14.75/18.2/22.5) add something. 007 is weak: built like 003 (third receipt = sum of the first two, total also summed), only the produce changed. 006 is the coffee-receipt story of 001 again, with a CSV and a fourth item. |
+| Difficulty | Medium | Medium: the CSV cases add reading a sheet, 009 tests the mixed fraction/decimal format; 007 and 008 repeat the many/none traps of 003 and 002. |
+
+- Open points from the staff review: label not compared — still open (`linear.py:94` matches `([^:]+)` and never uses group 1). Loose value spelling — still open (`linear.py:97` compares `Fraction(found[2])`, so `4.50` or `6/4` passes where the skill requires `4.5`/`3/2`). Square-system assumption — still holds: every case has as many facts as unknowns (006 is 4×4, the rest 3×3 or 2×2).
+- New problems: 007 duplicates 003's construction (dependent third row) in a new setting; 008 reuses the same "third row = first + second" pattern with a changed total (75/55/35 = 40+35 / 25+30 / 15+20, $1,700 ≠ $1,750), so three of the ten cases rely on one trick. 009's prompt gives the approximate answers (x ≈ 1.14, y ≈ -1.45), which checks the agent but also hints it. Otherwise none; EXPECTED computes for all ten (one/none/many as described above), and `./run.sh check task=av-linear-solver` fails only on the expected 001-005 count line.
+- **Suggested decision: done** — The new cases keep the natural prompts, real-looking data and code-computed verifier, and the verifier is unchanged; 007 is a weak near-repeat of 003 but not a blocker.

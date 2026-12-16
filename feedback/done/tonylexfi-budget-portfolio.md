@@ -62,3 +62,23 @@ TBA
 - What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py): no set within a two-vendor limit, a blank legal approval, a score tie broken by cost, one vendor beating every combination, a set spending exactly the budget, an alphabetical tie won by the longer set; skill and solver unchanged
 - Review points it touches: Task prompt: five more examples (flu-season dashboard, CMO attribution model, vessel data told in words, energy desk export, a lowercase retail note). Verifier: the new verifiers use the existing rules.py/vendors.py; the official `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem, and the same check with CASES widened to 001–010 in memory passes all 10 cases. Corner cases: the review noted the none answer is never tested; the PR says 006 has no set within a two-vendor limit. Difficulty (Medium): PR reports Codex 10/10 right, 4.0 mean tool calls
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: the skill, rules.py and vendors.py are unchanged, and the PRs only added cases 006-010 |
+| Task prompt | Natural, e.g. 001 (supply chain dashboard, vendors in the text) | Still natural, e.g. 006: "We're trying to lock in the data for the flu season dashboard before the steering committee meets...". Each new prompt gives the budget, limit and needs in plain words, and 006, 007 and 009 attach a tracker export with extra columns (Owner, Notes, Contract term) |
+| Skills | Both custom and bundle; it states legal approval, budget, limit, coverage, then score, cost and names | Unchanged (`git diff 5e473e8e4 HEAD` touches no skill file) |
+| Verifier | Exhaustive search in rules.py:expected from the case's vendors; budget, limit and needs typed by hand | Same for 006-010: the vendors come from the CSV (006, 007, 009) or are typed from the prompt (008, 010, which match the prompts), and the answer is computed by rules.py. It checks no rule the skill leaves out |
+| Use cases | 001-005 | 001-010. Each new case tests something different. 006 is none, and would not be if pending vendors counted (CityPulse + RxStream) or the limit were 3. 007 has a blank legal cell (Funnelworks) and a score tie at 20 that the lower cost settles ($11,500 vs $11,900). 008 is one vendor (MarineGrid, 16) against the best three-vendor set (15). 009 spends the budget exactly ($40,000, 16 vendors, limit 4). 010 has a score and cost tie (16, $10,000) that the alphabetical rule settles: Atlas+Mosaic+Quill beats Atlas+Zephyr. The data is realistic and not from a template. Weak: in 010 the unapproved Orbit Spend Panel changes nothing (with it approved the answer is the same), and in 008 everything is approved and the limit is not binding |
+| Difficulty | Medium | Still Medium. The PR reports Codex 10/10 right; the new cases are no harder in kind than 001-005 |
+
+- Open points from the staff review:
+  - The "none answer is never tested" note was already wrong for the old version: 003's expected answer is `Vendors: none` (GlobalScan is unapproved and four regions need four vendors with a limit of 3). Now 006 tests none as well.
+  - Sorting by code point (rules.py:5, `key=lambda row: row.id`) instead of alphabetically: still open. No case has a name where the two orders differ, so no answer changes.
+  - The Cost line accepts `$` and commas (vendors.py:35): still open, and still more lenient than the skill's "whole number".
+- New problems: none that make an answer wrong. In 010 the legal rule has no effect (Orbit Spend Panel approved or not gives the same answer), so that case tests only the tie rule.
+- **Suggested decision: done** — The PRs add five distinct, realistic cases. Their verifiers are computed by the unchanged solver from each case's own data. Every expected answer was recomputed and matches, and `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem.

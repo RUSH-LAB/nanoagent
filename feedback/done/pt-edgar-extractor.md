@@ -61,3 +61,24 @@ TBA
 - What changed: no task change beyond PR #89: it carries #89's cases 006-010 for this task, identical to what #89 merged
 - Review points it touches: none beyond PR #89's; its report notes every harness fails pt-constraint-check case 002, whose verifier uses different tickers from its prompt
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done (box not ticked) | Weakened: skill, filings.py and 001-005 are unchanged, but 006-010 are hand-made toy filings of companies that do not exist, and 010 makes the unstated dash-as-0 rule decide its answer. |
+| Task prompt | Natural: "Can you grab revenue, net income and total assets from the attached Chipotle 10-K pages? I need them in plain dollars for my model." | Mixed: 006 "Could you fill in our revenue, earnings and asset fields from Harbor's September 10-Q?" is natural, but 007 ("My copy ... cuts off early"), 008 ("The Mayridge 10-K extract starts with the balance sheet") and 009 ("half-year filing ... I need Q2") narrate the trap the file holds, sentences that exist only to make the case work. |
+| Skills | extract-fields: total revenue, company's share of net income, total assets; latest column, three-month column of a 10-Q; units, parentheses, `none` for a missing statement | Unchanged. |
+| Verifier | filings.py parses each case's own file; dash read as 0 not stated in the skill, but no targeted line was a dash | Still computed by code from each case's file (verifier_006-010.py call `answer(<file>)`): 006 67121000 / 4301000 / 181452000; 007 871000000 / -3000000 / none; 008 940105 / -43350 / 9092003; 009 37821000 / 1410000 / 316000000; 010 799000000 / 0 / 559000000. 010's net income comes from a `—` (files/010/north_pier.txt:13, filings.py:51-52), a rule the skill does not state. |
+| Use cases | 001-005: real EDGAR filings (Chipotle, Snap, Netflix, Uber, Ford) | 001-010. 006-010 are invented companies (Harbor Light Systems, Pine Vale Packaging, Mayridge Land Trust, Alder Ridge Medical, North Pier Logistics) with 14-19 line extracts no EDGAR filing looks like, each one a single trap from 001-005 restaged: 006 and 009 the 10-Q column (004), 007 no balance sheet plus noncontrolling share (003, 005), 008 no unit and newest-first columns, 010 noncontrolling share (005). Weakest: 007 and 010, which repeat 003/005 with toy numbers. |
+| Difficulty | Easy | Easy; the new files are shorter than the real ones, so easier still, except 010 whose answer hinges on reading `—` as 0. |
+
+- Open points from the staff review: the dash-as-0 parsing is still unstated in SKILL.md and is now load-bearing: 010's expected `Net income: 0` comes only from `—` (files/010/north_pier.txt:13; filings.py:51-52). An agent that reports `none` for it, which the skill's `none` rule could suggest, fails.
+- New problems:
+  - Data not real: 006-010 are hand-made filings of nonexistent companies, while README.md:40 requires starting files to be "what the person actually has, in the form they have it"; nobody holds a 10-K of a company that does not file one. 001-005 used real EDGAR text.
+  - 007's row "Net loss attributable to Pine Vale Packaging Inc. 23 29 (3)" (files/007/pine_vale_annual.txt:12) is labelled a loss but shows positive figures for 2023 and 2024; and the noncontrolling share (15) exceeds total net income (12), which no real statement in this form would show.
+  - 009's prompt calls a Form 10-Q a "half-year filing" (use-cases/009.json) and names Q2 itself, so the three-month column trap is given away in the prompt.
+  - `./run.sh check task=pt-edgar-extractor` fails only on "use-cases/ must hold exactly 001.json ... 005.json", as expected for a 10-case task.
+- **Suggested decision: revise-needed** — move from done to revise-needed: replace 006-010 with real EDGAR extracts (as 001-005 are) whose prompts don't narrate the file, and either state in SKILL.md that a dash means 0 or drop 010's dash.

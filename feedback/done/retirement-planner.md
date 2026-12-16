@@ -61,3 +61,20 @@ TBA
 - What changed: no task change beyond PR #92: it carries #92's task commits, identical to what #92 merged
 - Review points it touches: none beyond PR #92's
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: skill, solver (`retire.py`, `oracle.py`) and cases 001-005 are unchanged; PR #92 only adds 006-010. |
+| Task prompt | Natural (001: "Just turned 50 and my wife keeps asking when I can stop working...") | Still natural. 007 opens "I'm 40 and finally getting serious about retirement. My salary is $140,000 but after taxes and everything I take home about $98,000..."; 006 and 010 are terse ("38, 1.1M invested, 120k net, 60k spend...") but read like real forum shorthand. |
+| Skills | Bundle; 4% rule, defaults 9%/2%/2%, cent rounding, fixed output lines | Unchanged (`skill/project-retirement/SKILL.md`); it already states take-home only ("never estimate it from a gross salary"), which 007 now tests. |
+| Verifier | Code replay of the prompt's facts, exact lines to the cent | Same: each `verifier_006-010.py` calls the existing `answer(...)` with the prompt's facts (e.g. 007 `income_cents=9800000`, not the $140k salary; 009 `investments_cents=47000000` = $350k + $120k; 008 `wage_bps=0`). No rule beyond the skill. |
+| Use cases | 001-005 | 001-010. Answers: 006 43, 007 61, 008 never (not by 100), 009 56, 010 42. 007 (gross vs take-home) and 009 (two accounts to add) test new steps; 008 is a second "not by 100" but by a different cause (frozen pay vs 4% inflation, balance still $626,644.20) than 005 (2% return). 006 (all defaults, like 001) and 010 (all rates given, like 002) are plain goal-reached runs and add little. |
+| Difficulty | Easy | Easy, unchanged; 007 and 009 add one small trap each. |
+
+- Open points from the staff review: the review raised no issues to fix (Feedback from human on verifiers: TBA). Its corner-case note that the cent-exact balance depends on the skill's rounding still applies to all ten; the note that case 001 rests on the default 9% return now also applies to 006 (`verifier_006.py` passes no rates) and to the defaulted raise/inflation in 007 and 009.
+- New problems: none. `./run.sh check task=retirement-planner` fails only on the expected "use-cases/ must hold exactly 001.json ... 005.json" line.
+- **Suggested decision: done** — the PR adds five natural cases computed by the existing code with no skill or verifier change; 007, 008 and 009 add distinct traps, while 006 and 010 largely repeat 001 and 002.

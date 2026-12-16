@@ -55,3 +55,20 @@ TBA
 - What changed: cases 006-010 added (prompt-only): 006 a weather-boosted Mewtwo raid catch; 007 a Gible hatched from an egg received at trainer level 41 (now 42); 008 a wild Raichu, not the Alolan form, with a zero-star appraisal; 009 a wild Larvitar at trainer level 44, no weather boost; 010 a Dragonite from field research claimed to be a hundo (no spread fits: none). Skill, env and cases 001-005 unchanged.
 - Review points it touches: Task prompt: five more prompts. Difficulty: the new cases turn on encounter rules (weather-boosted raid level, egg level from when the egg was received, Alolan versus normal form, an appraisal, a research catch whose claimed IVs are impossible).
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Done (box unticked); no issue that blocks the task | Still holds: only cases 006-010 and their verifiers were added; skill, env, iv.py, game_master.py and 001-005 are unchanged |
+| Task prompt | Natural, e.g. "Just caught a 2,387 CP Mewtwo from a regular raid. What are its IVs?" | Still natural: 008 "Caught a normal Raichu in the wild yesterday, not the Alolan one. 951 CP, 88 HP, and the appraisal gave it zero stars lol." reads like a player's chat message |
+| Skills | Bundle skill: pinned Game Master commit, CP/HP formulas, encounter table, appraisal bands, answer lines | Unchanged; it already states every rule the new cases turn on (wild capped at 30, egg level capped at 20 and taken when received, form entry vs regular entry, 0-star band) |
+| Verifier | iv.py over base stats and multipliers saved from the pinned Game Master; exact set of lines | Same shared code: each new verifier is one `solve(...)` call with the prompt's facts (e.g. `verifiers/verifier_006.py:7`), so expected lines are computed, not pasted; no rule beyond the skill |
+| Use cases | 001-005 | 001-010. 007 (egg received at 41 → level 20), 008 (regular Raichu, 6 spreads over levels 17-18), 009 (trainer 44 but wild capped at 30, 3 spreads over levels 29-30) each test a different rule. 006 (weather raid, level 25) is 001's Mewtwo raid with one level changed; 010 is a second `none` case, like 005 (both research + appraisal), though the claimed-hundo framing differs. Same five species as before |
+| Difficulty | Medium | Medium; 007 and 009 add caps an agent easily ignores (level 41/44 stated in the prompt) |
+
+- Open points from the staff review: CP via floats and `int()` — still as before, unchanged code; stats table holds only the five species — still true, the new cases reuse them (`verifiers/game_master.py:45-50`, normal `RAICHU` was already there); extra spaces not rejected — still the case (`verifiers/pogo.py:27` collapses whitespace), harmless.
+- New problems: none of substance. Minor: `verifiers/pogo.py:1` docstring still says "The five cases'" now that ten use it. Expected answers computed here: 006 one spread, 007 three, 008 six, 009 three, 010 `none`; `./run.sh check task=pogo-calculate-verifier` fails only on the 001-005 count line.
+- **Suggested decision: done** — The new cases are computed by the same deterministic solver, their prompts are natural, and three of the five exercise encounter rules the first five did not (egg cap, wild cap, regular vs regional form); 006 and 010 are weaker but still valid.

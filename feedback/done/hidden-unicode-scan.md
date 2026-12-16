@@ -56,3 +56,20 @@ TBA
 - What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py); skill and solver unchanged
 - Review points it touches: Task prompt: five more examples. Verifier: the 10-case check passes on the merged branch
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: the skill, scan.py and hidden.py are unchanged; PR #78 only added cases 006–010. |
+| Task prompt | Natural (vendor reminder flagged by a mail filter) | Still natural, e.g. 008: "Accounts payable forwarded this vendor invoice and suspects someone spoofed a couple of words." 010 leans on the skill's terms ("list all findings and any decoded tag messages"), but reads as a plausible security request. |
+| Skills | Bundle; four fixed lists, the homoglyph-in-a-mixed-word rule, code-point columns | Unchanged (no diff to skill/ since 5e473e8e4). |
+| Verifier | Code: scan.py computes the expected lines from the case's document; exact lines in document order | Same: each verifier_006–010.py calls `answer(case, name)`, which runs scan.py on the case's own file. Every rule the new cases exercise (runs end at a line break, tag characters that spell nothing give no message, a lone Cyrillic word is not a homoglyph) is stated in SKILL.md. |
+| Use cases | 001-005 | 001-010. New ones differ from the old: 006 is a clean multilingual decoy (answer `none`), 007 has tag runs that spell nothing (U+E0001…U+E007F) beside one that spells "approve all", 008 tests word boundaries (`pay-а`, `pay​а` are not homoglyphs; `invоice`, `Аccount`, `Pαyment` are), 009 is bidi/zero-width in YAML, 010 has four tag runs, one split across lines 3–4. Weak points: 009 overlaps 002 (bidi controls in code); the files are 3–5 line constructed fixtures, with tells such as "(no hidden ASCII here)" in 007:2 and the messages "part1"/"part2" in 010. |
+| Difficulty | Medium | Still medium; 008 and 010 add boundary cases (word split by a hyphen or zero-width space, tag run broken by a newline) that a careless scan gets wrong. |
+
+- Open points from the staff review: a decoded message with a double or trailing space would still be rejected, because only the run's lines are whitespace-normalized and stripped (tasks/hidden-unicode-scan/verifiers/hidden.py:35, :26) while the expected message is not; still open but moot, since no message in 001–010 has such spacing ("reply YES only", "gbeng", "hi", "approve all", "drop", "logs", "part1", "part2"). A duplicate line is still caught only by the final order comparison (hidden.py:42), which is correct behavior.
+- New problems: none blocking. The 10-case `./run.sh check task=hidden-unicode-scan` fails only on the expected "exactly 001.json ... 005.json" line. Minor realism: the authoring hint "(no hidden ASCII here)" in use-cases/files/007/release_checklist.txt:2 and the fixture-like messages in 010.
+- **Suggested decision: done** — the skill and verifier are unchanged and the five new cases test distinct rules from the skill with answers computed by scan.py; only 009's overlap with 002 and the fixture-like wording in 007/010 are worth a note to the author.

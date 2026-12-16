@@ -58,3 +58,24 @@ TBA
 - Review points it touches:
   - Decision (mergeable into lsh-ast-canonicalizer, technical): not addressed; the task stays separate, with five more cases.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into lsh-ast-canonicalizer (technical), one step of the same copied-code checker | Still holds: PR #52 only adds cases 006-010; skill, 001-005, bands.py and candidates.py are unchanged, and the task is still one LSH banding step. |
+| Task prompt | Natural | Natural, and more varied than 001-005: "Hi! I run the web desk at a small paper in eastern Kentucky and I'm trying to get our duplicate checker to stop us from publishing the same wire story three times..." (006). Each new prompt states its bands x rows and query id in plain words. |
+| Skills | Consecutive-run bands, SHA-256 bucket of `<j>\|values`, most-shared-bands then doc_id order, Error on a bad signature, answer format | Unchanged. |
+| Verifier | Code: bands.py/candidates.py compute the lines from the case's signatures.jsonl | Still code: each verifier_006-010.py calls `expected(case, "signatures.jsonl", query, b, r)` on the case's own file; no rule beyond the skill. |
+| Use cases | 001-005 | 001-010. New ones differ in substance: 006 three candidates with a 6-6 tie (member-… before web-…), 20x5 layout; 007 no candidate although the 16 oz listing equals the query on 50 of 64 values (no band fully equal), against the user's stated expectation; 008 the query itself has 96 values instead of 128 (Error on the query, while 005 had a document short); 009 200 values in 50x4, single-band candidates incl. the last band 49; 010 a tie where string order puts post-1187 before post-984. Signatures are synthetic (no source texts), like 001-005. 008 is the weakest: same Error rule as 005. |
+| Difficulty | TBA | Easy to medium: a short script over one small JSONL file; the traps are 007's "expected" candidate, 008's query-first error and 010's string-vs-numeric tie. |
+
+- Open points from the staff review:
+  - Exact line comparison with no whitespace normalizing ("bands 0,3,7" rejected): still open, `tasks/lsh-band-matcher/verifiers/candidates.py:38` compares `line != right` after only `strip()`.
+  - Python string order vs the skill's "alphabetically" for uppercase ids: still open (`bands.py:37`), but every new doc_id is lowercase, so no case is affected; 010 relies on character order (post-1187 < post-984), which matches "alphabetically".
+  - " has " in an id breaking the Error name (`candidates.py:26`): still open, no new id contains it.
+  - Merge into lsh-ast-canonicalizer: not addressed.
+- New problems: 008's story says the re-index left some articles without the new signatures, but it is the new draft (the query) that has the old 96-value length, along with kb-0147 and kb-0088 (`use-cases/files/008/signatures.jsonl`); slightly odd, not wrong. Otherwise none; `./run.sh check task=lsh-band-matcher` reports only the expected 001-005 count line.
+- **Suggested decision: mergeable** — The new cases are natural and code-checked and add real traps (007, 010), but the task is still one technical step of the lsh copied-code checker and belongs in that merge.

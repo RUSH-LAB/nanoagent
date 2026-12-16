@@ -58,3 +58,20 @@ TBA
 - Review points it touches:
   - Decision (mergeable into lsh-ast-canonicalizer, technical): not addressed; the task stays separate, with five more cases.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into lsh-ast-canonicalizer (one copied-code checker of five lsh steps) | Still holds: PR #52 only adds cases 006-010; the task is still one step of the same pipeline, as separate as before. |
+| Task prompt | Natural ("Our Spark dedup job and the Python reference disagree on doc 4812...") | Natural: "Our inbox deduper treats this forwarded email oddly, so I dumped its shingles. The meeting announcement is in there twice..." (007). Each new prompt gives a reason to need the reference signature (flagged homework, catalog dedup, lecture demo, unit test). |
+| Skills | One sign-shingle-set skill: SHA-256 codes, prime 2^61-1, seeded a/b, exact strings | Unchanged (`skill/sign-shingle-set/SKILL.md`). |
+| Verifier | expected_signature in signer.py from the case's shingles.json; exact line match | Unchanged code; verifier_006.py-010.py each call `answer(case, hashes, seed)` on the case's own shingles.json with the prompt's hashes and seed. No rule beyond the skill. |
+| Use cases | 001-005 | 001-010. 007 (non-breaking spaces and curly quotes from Outlook vs the plain original: 47 distinct, 43 if normalised) and 010 (one "Café Society" in decomposed Unicode, 19 distinct vs 18) test the skill's "exact strings" rule in a new, realistic way; 006 is AST shingles with repeats (95 listed, 66 distinct). 008 (one hash, two repeated character shingles) and 009 (268 Gettysburg 4-word windows, no repeats, 24 hashes) only change size, so they are the weak cases; 009 tests nothing but scale. Real texts, no template. |
+| Difficulty | TBA | Still TBA; with a short script the arithmetic is easy, and the only trap is normalising or trimming shingles (003 before, 007/010 now). |
+
+- Open points from the staff review: Decision (merge into lsh-ast-canonicalizer): still open, PR #52 keeps the task separate. Empty shingle list crashes the solver (min of nothing, `tasks/lsh-minhash-signer/verifiers/signer.py:22`) and the skill does not define it: still open, but no case has an empty list. Difficulty TBA: still open.
+- New problems: none. `./run.sh check task=lsh-minhash-signer` reports only the expected 001-005 count line.
+- **Suggested decision: mergeable** — The new cases are natural and code-verified, and 007 and 010 add real exact-string traps, but the review's point stands: one step of the five-part copied-code checker, to be merged into lsh-ast-canonicalizer.

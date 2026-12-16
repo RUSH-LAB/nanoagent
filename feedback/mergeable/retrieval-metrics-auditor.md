@@ -60,3 +60,23 @@ TBA
   - Verifier, Corner cases: unchanged (nan and fewer decimals still accepted); the new cases add empty retrievals, fewer than 5 results and queries with nothing relevant.
   - Difficulty (TBA): PR's Codex pilot 10/10 right, 4.6 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into lsh-ast-canonicalizer (technical): textbook ML-engineer metrics step of the LSH code-search project | Still holds: PR #48 added only cases 006-010; skill and metrics.py unchanged, and the new cases are again MBPP retriever runs (LSH, token 3-gram, TF-IDF) |
+| Task prompt | Natural ("Can you audit last night's retrieval run?...") | Natural: "I tightened the AST LSH again, 16 bands of 8 rows with a 0.4 threshold... I have a feeling most of them came back with nothing" (006); 010 is a terse "numbers please". No rules restated in the prompts |
+| Skills | Nine metrics; precision always over 5, empty-relevant queries left out, nearest-rank percentiles, half-up 4 decimals | Unchanged (no diff in skill/ since 5e473e8e4) |
+| Verifier | Computed by metrics.py from the case's results file with exact fractions; nan and fewer decimals accepted | Unchanged; verifier_006-010 call the same `answer()` on each case's own file. Every rule it checks is stated in the skill |
+| Use cases | 001-005 | 001-010, same nine-line answer each time; 006-010 differ in data shape, not in job: 006 85% empty retrievals, 007 CSV with 12/18 queries unjudged, 008 cutoff gives short lists (precision-over-5 trap), 009 only 5/16 evaluated with recall 1.0 (teammate's "too good" doubt is wrong), 010 only 2/12 evaluated. Data consistent with each prompt (007 and 010 always return 5, 008 returns 0-5). No weak case |
+| Difficulty | TBA | PR's Codex pilot 10/10. Each case's answer changes under recall-over-all-queries and interpolated p95 (checked by script); 006/008/009 also under precision-over-retrieved. Mechanical once the skill is read: easy |
+
+- Open points from the staff review:
+  - Mergeable into lsh-ast-canonicalizer: still open, the task stays separate (no change outside use-cases/ and verifiers/verifier_006-010.py).
+  - nan accepted (`abs(nan - x) > 1e-9` is false): still open, `tasks/retrieval-metrics-auditor/verifiers/metrics.py` `check_answer` unchanged.
+  - Fewer than 4 decimals on an exact rate (0.5) accepted: still open, same line; the skill asks for all 4.
+- New problems: none. `./run.sh check task=retrieval-metrics-auditor` reports only the expected "use-cases/ must hold exactly 001.json ... 005.json".
+- **Suggested decision: mergeable** — Only cases were added; the task is still the metrics step of the LSH code-search group and the staff reason for merging it is unchanged. The two verifier leniencies (nan, short decimals) remain to fix when merged.

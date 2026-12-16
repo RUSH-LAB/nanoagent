@@ -61,3 +61,20 @@ TBA
 - What changed: no task change beyond PR #89: it carries #89's cases 006-010 for this task, identical to what #89 merged
 - Review points it touches: none beyond PR #89's; its report notes every harness fails pt-constraint-check case 002, whose verifier uses different tickers from its prompt
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done (Easy, portfolio allocation; natural prompts, optimum computed by rules.py) | Still holds: PR #89 adds cases 006-010 only; skill, rules.py, allocation.py and 001-005 are unchanged (`git diff 5e473e8e4 HEAD` shows only added files) |
+| Task prompt | Natural: "This week's screen from my scoring model is attached. My own account runs on what I call the moderate profile..." | Natural but terser and less situated than 001-005: 010 "A large withdrawal is coming, so the cash minimum is 63%. Can you optimize the remainder..." gives a reason; 007 ("Two energy stocks came out tied") and 009 ("Our revised model uses signed scores") announce their trap in the prompt |
+| Skills | allocate-by-score: fill best scores first under position cap, sector cap, cash floor; skip scores <= 0; ties in any order | Unchanged (no diff in skill/ since 5e473e8e4) |
+| Verifier | Checks every cap, sum 100% and total score against rules.best's optimum, 1e-6 tolerance | Same: verifier_006-010.py call `read_case("<case>", ...)` on the case's own screen.csv with the limits from the prompt (e.g. verifier_006.py:3 `position=22.5, sector=37.5, cash=12`, matching 006.json). Every rule the new cases need is stated in the skill |
+| Use cases | 001-005 | 001-010. Expected (from the solver): 006 non-round caps, Tech full after AMD 22.5% + MSFT 15% so ACN gets 0, KO 13%; 007 XOM/CVX tied at 0.92, Energy full at 40% so COP 0, cash 25%; 008 one sector (Banks), sector cap 45% binds, cash 55%; 009 scores 0 (T, DE) not held, WMT 0.01 held, cash 70%; 010 63% floor, Health full after UNH 16% + LLY 9%, three-way tie at 81 for the last 12%. 009 is close to 004 (negative scores, cash well above floor); 007 and 010 both rest on ties. Scores are model outputs, so invented values are realistic enough |
+| Difficulty | Easy | Easy: the same greedy fill solves all ten; the new cases add no new kind of work |
+
+- Open points from the staff review: Ties accepted in any split: confirmed by 007 and 010, where verdict compares only the total score (allocation.py:56-58). Rounded weights vs 1e-6 tolerance with non-round limits: 006 (22.5/37.5/12) has exact answers at one decimal (AMD 22.5, MSFT 15, KO 13), so it does not trigger it; still open in principle. "XYZ: 0%" rejected (allocation.py:41): still open, harmless since the skill says to leave out stocks with no weight. Case-sensitive tickers: unchanged.
+- New problems: none. `./run.sh check task=pt-profile-allocation` fails only on "use-cases/ must hold exactly 001.json ... 005.json" (expected for a 10-case task); every verifier_001-010 imports and computes EXPECTED.
+- **Suggested decision: done** — The PR adds five code-verified cases on the unchanged skill and verifier; 009 overlaps 004 and two prompts name their trap, but nothing in the staff review is invalidated.

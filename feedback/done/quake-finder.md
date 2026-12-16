@@ -56,3 +56,22 @@ TBA
 - Review points it touches:
   - Task prompt / Difficulty: the review says the agent queries the USGS catalog itself; the new cases attach saved event lists. PR's Codex pilot 10/10 right, 3.6 mean tool calls.
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: the PR only added cases 006-010 and their verifiers; skill, `found.py`, `quakes.py` and 001-005 are unchanged (`git diff 5e473e8e4 HEAD` touches only the ten new files). |
+| Task prompt | Natural (Tokyo 1995 talk) | Natural: 006 "My grandmother lived through the Chi-Chi earthquake in 1999 and says the shaking went on for weeks afterwards..." gives a real reason. 009 ("Reykjanes swarm 2021: the USGS quakes of magnitude 5 and up within 100 km of Reykjavik...") is a terse note but still something a person would type. No files attached: the agent still queries the live catalog (the PR note's "attach saved event lists" means the lists pasted in the verifiers). |
+| Skills | Bundle; eight cities, local-year bounds, haversine rounded to 3 decimals, tie to the earlier quake | Unchanged. All five new cities (Taipei, Reykjavik, Tokyo, Honolulu) are in its table (`SKILL.md` "The cities"). |
+| Verifier | Code computes the answer with quakes.py from events pasted in each verifier, not the live catalog | Same design for 006-010 (`verifier_006.py`-`verifier_010.py` call `answer(...)` on their own `EVENTS`); no rule beyond the skill. `./run.sh check task=quake-finder` fails only on the 001-005 count line. |
+| Use cases | 001-005 | 001-010. Each new case has a real limit that decides it: 007 is empty because the only M5.1 (usp000hnfb) is 117.0 km from Reykjavik; 008 includes usp000dcam at 2004-12-31 20:13 UTC = 2005-01-01 05:13 JST; 010 includes an M5.0 exactly at the minimum (hv5539979); 009 drops an M4.9 and an M5.0 at 110.3 km. Weak: 008 repeats 001's parameters (Tokyo, M5.0, 200 km) with another year, and 007/009 share Reykjavik, M5.0, 100 km; 006 is one aftershock sequence (8 of 9 quakes within 5 days of Chi-Chi) and 010 is trivial once the 300 km radius is applied (all 3 saved events qualify). |
+| Difficulty | Medium | Medium, unchanged; no new case puts a quake within a few km of the radius (closest is Taipei 192.6 km of 200). |
+
+- Open points from the staff review:
+  - Saved events vs. the live catalog: still open, and now for ten cases. Each verifier's `EVENTS` is a snapshot (e.g. `tasks/quake-finder/verifiers/verifier_008.py:8-26`); a later USGS revision of a magnitude, location or a new event would make a correct live answer fail.
+  - Spacing tolerance: unchanged; `found.py` forgives spaces around the colon and commas only (`check_answer`).
+- New problems: none beyond the parameter repeats named under Use cases.
+- **Suggested decision: done** — the PR adds five cases under the unchanged skill and verifier, each with a code-computed answer that a real limit (local year, exact minimum, radius) decides; the catalog-drift point stays as before.

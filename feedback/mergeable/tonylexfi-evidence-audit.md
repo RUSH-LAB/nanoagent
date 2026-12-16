@@ -64,3 +64,20 @@ TBA
 - What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py): a non-breaking space, links differing by a fragment or percent-encoding, a redirect with no quote and a 404 behind a redirect, quotes across line breaks, an en dash for a hyphen, a 206 status, an empty capture; skill and solver unchanged
 - Review points it touches: Task prompt: five more examples (newsletter, dredging story, campus paper, rent investigation, school bond story), each with a draft and captures.jsonl. Verifier: the official `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem, and the same check with CASES widened to 001–010 in memory passes all 10 cases. Decision (mergeable into pc-evidence-audit): unchanged by this PR; the pages still come as a capture log. Difficulty: PR reports Codex 10/10 right, 4.9 mean tool calls
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into pc-evidence-audit (same quote-against-cited-page job) | Still holds: PRs #77/#83 only added cases 006-010 (`git diff 5e473e8e4 HEAD` is 172 insertions, all new cases); `tasks/pc-evidence-audit` still exists and the job is the same |
+| Task prompt | "I'm fact-checking our budget story before it runs tonight..." Natural | Natural: "Tomorrow's newsletter leads with the bus network feature and I'd like a last look at the sourcing before it goes out to 40,000 subscribers." (006). 010 ("A reader emailed the corrections desk...") is short and real; none of the five names its trap |
+| Skills | `audit-footnotes`: footnote/capture-log format, six first-applies checks, exact comparison | Unchanged |
+| Verifier | `evidence.solve` + student `rules.expected` on the case's own files; sorted, case-insensitive compare | Unchanged; each `verifier_006-010.py` computes `EXPECTED = solve(case, draft, captures.jsonl)` from its own files. No rule beyond the skill: NBSP, fragment, percent-encoding, en dash, 206 and empty text all fall under the skill's "compare exactly" and "status other than 200" |
+| Use cases | 001-005 | 001-010, different in substance: 006 five verified plus one NBSP in the captured text (fn6); 007 a `#depth` fragment and a percent-encoded link (no capture), redirect with no quote (fn3, redirected wins), 404 behind a redirect (fn4, HTTP error wins); 008 quotes across a captured line break (fn2, fn3) and an en dash (fn4), curly apostrophe that does match (fn5); 009 14 footnotes with unused captures, an en dash `52–47` vs `52-47` (fn11), a quote on the wrong page (fn13), 503 (fn14); 010 status 206 and an empty capture. Weak: 006 rests on one invisible character, otherwise all verified |
+| Difficulty | TBA | Easy-Medium: rules are mechanical, the traps are invisible characters and check order; PR #77 reports Codex 10/10 |
+
+- Open points from the staff review: sorted, case-insensitive answer comparison (`verifiers/evidence.py:51`) — still open, `evidence.py` unchanged. `splitlines` on draft and log (`evidence.py:24,30`) and silent drop of footnote lines not matching `FOOTNOTE` (`evidence.py:19,25`) — still open; no new case has U+2028/U+0085 or a malformed footnote line. The merge into pc-evidence-audit — not addressed by the PRs.
+- New problems: none. Expected verdicts recomputed with `solve` for 006-010 and match the traps above (e.g. 007: verified, no capture, redirected, HTTP error, no capture, verified). `./run.sh check task=tonylexfi-evidence-audit` reports only the expected "must hold exactly 001.json ... 005.json" problem.
+- **Suggested decision: mergeable** — The PRs add five sound cases but leave the task's job identical to pc-evidence-audit, which is what the decision rested on.

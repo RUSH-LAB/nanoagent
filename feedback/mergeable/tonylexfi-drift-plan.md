@@ -64,3 +64,23 @@ TBA
 - What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py): numbers written with an exponent, fields renamed with capitals and a leading underscore, quoted booleans, a required field sent only as nulls, a forty-record batch with three faults, an age written as the text "null"; skill and solver unchanged
 - Review points it touches: Task prompt: five more examples, some giving the table schema in words, some as a bq schema file. Verifier: the official `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem, and the same check with CASES widened to 001–010 in memory passes all 10 cases. Decision (mergeable into schema-mapper): unchanged by this PR. Difficulty: PR reports Codex 9/10 right, 4.7 mean tool calls
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Mergeable into schema-mapper (same job: fitting an incoming data file into an existing table; developer-only data-pipeline work) | Still holds: the PRs add cases 006-010 only and do not change the job or address the overlap with schema-mapper |
+| Task prompt | Natural, e.g. 001 (meter_readings schema in words, vendor batch attached) | Still natural, e.g. 009: "Our 3PL switched warehouse systems last week, and attached is the first full day of shipments from the new one...". 007 and 010 state the schema in plain words ("a required whole number", "true or false"); 006, 008, 009 attach a bq schema file. None names the action or reason words |
+| Skills | Both custom and bundle; bq schema format, the team's action and reason words, nulls checked first | Unchanged (`git diff 5e473e8e4 HEAD` touches no skill file) |
+| Verifier | drift.expected computed from the case's schema (file or typed from the prompt) and drift.profile of the batch; every line compared exactly | Same for 006-010: each verifier calls the unchanged drift.answer on schema_file(...) or stated(...) and profile(...) of the case's own JSONL. The typed schemas of 007 and 010 match their prompts. It checks no rule the skill leaves out |
+| Use cases | 001-005 | 001-010, with realistic data and no template. 006: an exponent (`1e3`) widens lux, a nullable field sent only as nulls is retained, a new field mixing integers and numbers is added. 007: renamed `Email` and `Region`, `_synced_at` (character order puts capitals first; `email` becomes optional_absent). 008: a required field sent only as nulls (null_violation, not required_absent), quoted booleans, a new field mixing integers and strings (type_conflict). 009: forty records with one missing key, one `"1,250"` weight and one `2.5` eta. 010: an age written as the text `"null"`. Weak: 010 is thin; its empty-string comments change nothing (comment is nullable either way), leaving one type conflict and one new field |
+| Difficulty | TBA | Medium-easy: each case is a profile of a short file and fixed rules; the traps are exact-name matching, character-order sorting and needles in 009. The PR reports Codex 9/10 right |
+
+- Open points from the staff review:
+  - Mergeable into schema-mapper: still open; schema-mapper is now in [technical/schema-mapper.md](../technical/schema-mapper.md) and this task is unchanged in kind.
+  - Corner cases (a nested object or a REPEATED mode raises an error in drift.schema_file, drift.py:85, and drift.kind_of, drift.py:104): still unstated in the skill; no new case has one, so no case fails.
+  - Difficulty and Reason: still TBA.
+- New problems: none that make an answer wrong. Every expected answer for 001-010 was recomputed with drift.py; `./run.sh check task=tonylexfi-drift-plan` reports only the expected "exactly 001.json ... 005.json" problem.
+- **Suggested decision: mergeable** — The new cases are distinct and correctly computed, but they do not change what the task is, so the merge into schema-mapper still stands.

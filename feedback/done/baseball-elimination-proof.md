@@ -55,3 +55,20 @@ TBA
 - What changed: use-cases/006-010.json with files/006-010/ (teams.csv, schedule.csv) and verifiers/verifier_006-010.py added, each calling the shared race.py on the case's files; skill, solver and cases 001-005 unchanged. 006 North: the Sandpipers out only because a pair of rivals' combined bound is 12.5 against their best of 12 (exact comparison, no rounding); 007 South: games against the Comets themselves don't count toward the rivals, the Comets are alive; 008 South with two weekends left: a postponed game already made up is not still to play, four of six teams out; 009 an 8-team North where only a group of four or more rivals proves the Anglers out; 010 the Ferrets finished tied for most wins but are eliminated because two rivals still play each other
 - Review points it touches: Verifier, Corner cases: adds a fractional bound compared exactly (006), a made-up postponed game (008), a proof that needs four rivals (009) and a team tied for the lead yet eliminated (010). Task prompt: five more prompts
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: PR #99 only added cases 006-010 and their one-line verifiers; skill, race.py, division.py and 001-005 unchanged (`git diff 5e473e8e4 HEAD` is 20 added files, 0 changed). |
+| Task prompt | Natural: "Can you tell me which North teams are mathematically out of first place now? ..." | Still natural. 007: "We're the Comets and we've dug ourselves a deep hole in the South, but we still have a bunch of games left against the Herons. Half my teammates say we're done for the year." Each new prompt has its own sender and reason; facts in them match the files (010: Ferrets and Badgers on 13 wins, Ferrets' last game 2026-07-04). |
+| Skills | Bundle; general elimination test with group proofs, schedule-reading rules, output format | Unchanged (SKILL.md not in the diff). |
+| Verifier | Code-computed from teams.csv/schedule.csv with a max-flow solver; agent's group checked with an exact Fraction bound (race.py:76-79) | Unchanged; verifier_006-010.py each call `race.check(run, "<case>", "<division>")` on the case's own files. No rule beyond the skill: strict, exact comparison and the Postponed/Cancelled rules are all in SKILL.md. |
+| Use cases | 001-005 | 001-010, different in substance (computed minimum proving group per team): 006 Sandpipers need a pair (bound 25/2 vs best 12, the exact-comparison case); 007 Comets alive (best 22, Herons 20) unless the 3 Comets-Herons games are wrongly credited to the Herons; 008 two weekends left, a Postponed row (line 58) with its makeup, 4 of 6 out, Herons need a pair; 009 8-team division, Anglers need a group of 4; 010 Ferrets done at 13 wins, tied for most, out by a pair. Before, only 001 needed a group (size 3) and 005 had no eliminations. All 10 use the same invented league (same four fields, every season starting 2026-04-11, team names reshuffled between divisions), as 001-005 already did. No weak case. |
+| Difficulty | Hard | Still Hard, a bit harder: three of the new cases (006, 009, 010) need a multi-team proof, and 009's needs four rivals. |
+
+- Open points from the staff review: the colon/comma-in-team-name corner case (race.py:17, `(.+?): ` regex and split on ",") is still open in principle, but no team in 001-010 has a colon or comma in its name, so no case is affected. `./run.sh check task=baseball-elimination-proof` fails only on "use-cases/ must hold exactly 001.json ... 005.json", the expected line for a 10-case task.
+- New problems: none.
+- **Suggested decision: done** — The new cases add the group, exact-fraction, makeup-game and tie-for-lead traps the old set lacked, computed by the same unchanged code.

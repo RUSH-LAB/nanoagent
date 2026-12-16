@@ -61,3 +61,20 @@ TBA
 - What changed: no task change beyond PR #92: it carries #92's task commits, identical to what #92 merged
 - Review points it touches: none beyond PR #92's
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds: PR #92 only added cases 006-010 and their verifiers; skill, payoff.py, oracle.py and 001-005 are unchanged (`git diff 5e473e8e4 HEAD` shows 10 added files only). |
+| Task prompt | Natural (001 quoted) | Still natural: 010 opens "My monthly mortgage bill is $2,140, but the statement says $1,482.13 of that is principal and interest and the rest goes to escrow..." — a homeowner reading their statement, facts in prose, no files. |
+| Skills | Bundle; month-by-month cents simulation, never rules, 1200-month limit, six-line output | Unchanged (skill/simulate-payoff/SKILL.md not in the diff). |
+| Verifier | Decimal replay in oracle.py of the loan typed from each prompt; all six lines compared exactly | Same: each new verifier calls `answer(...)` from payoff.py with the prompt's balance, rate, payment and extra (e.g. verifier_010.py: 26840000, 525, 148213, 30000); no rule outside the skill. |
+| Use cases | 001-005 | 001-010. 007 ($425,000 at 6.75%, $2,756.54) baseline takes 361 months with a $2.27 last payment, a real trap for 360-month assumptions; 010 needs the P&I split from the escrow total; 006 (one month left, extra saves $0.00) differs from 002 (no extra). Weak: 009 ($147,890.12 at 3.25%, +$75.50) is an ordinary extra-payment case like 001; 008 (both never, payment below interest) repeats the never path of 003/005. |
+| Difficulty | Medium | Medium, unchanged; 006 and 009 are easier than the rest. |
+
+- Open points from the staff review: the review raised no issues (Feedback from human on verifiers: TBA); the 002 note that Months saved 0 / $0.00 is not shown in the skill still applies and now also to 006 (verifier_006 expects `Months saved: 0`, `Interest saved: $0.00`), but follows from the skill's formula in SKILL.md "Two schedules".
+- New problems: none. `./run.sh check task=mortgage-payoff` fails only on the expected "use-cases/ must hold exactly 001.json ... 005.json" line.
+- **Suggested decision: done** — the PR adds five correct, natural cases computed by the existing verifier code, with no change to skill or verifier; 009 and 008 add little beyond 001 and 003.

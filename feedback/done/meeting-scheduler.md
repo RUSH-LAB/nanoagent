@@ -55,3 +55,27 @@ TBA
 - What changed: verifiers/schedule.py read_busy: an event now blocks every whole hour it touches (an event ending at 12:30 blocks 12:00-13:00); before, an event ending at half past freed that hour. rules.py, schedule.py and verifier_001-005 otherwise only reformatted (long lines joined). Cases 006-010 added (a design studio, a food bank whose Town hall needs 14 seats though the largest room holds 10, a dental practice, a lab with lengths left to the default hour and one seat per person, a team whose new member has an empty calendar and a three-hour workshop). SKILL.md, env/ and cases 001-005's prompts and files unchanged; EXPECTED of 001-005 is the same as before the PR.
 - Review points it touches: Verifier, Corner cases: the review notes events are read only with whole-hour DTEND (schedule.py:30) and an event with minutes would be misread; an end with minutes now blocks the hour it ends in (an event that starts with minutes or crosses midnight is still read by its start hour and day). Verifier, Corner cases: the review's "in every case the most that fit is one fewer than asked" no longer holds for every case: in 006 (6 of 6) and 010 (7 of 7) every meeting fits; in 007 (5 of 6, its Town hall needs 14 seats and the largest room holds 10), 008 (5 of 6) and 009 (7 of 8) one does not. Task prompt: five more prompts (006-010).
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | done | Still holds; the verifier fix is right, but four of the five new cases are much easier than 001-005 (see Use cases). |
+| Task prompt | Natural (001: the product team, 8 meetings, three rooms) | Natural. 006 opens "Can you sort out next week for the studio? Calendars for all five of us are attached." 009 says "Anything without a length is an hour, and each meeting needs one seat per person in it", which reads like a real person's shorthand. |
+| Skills | Bundle; whole-hour starts 9:00-17:00, and a warning that first-come booking fits fewer meetings | Unchanged (SKILL.md is not in the diff). An event "blocks that person from its DTSTART to its DTEND", and the attendee rule "free for every hour" makes a 12:30 end block 12:00-13:00, which matches the new read_busy. |
+| Verifier | Code: rules.py checks the rules, and solve.py's exact search gives the maximum | Still code that reads each case's own .ics files (schedule.py:20-30). An event now blocks every whole hour it touches (schedule.py:28); the skill's rules already imply this, so it adds no rule the skill doesn't state. |
+| Use cases | 001-005 | 001-010. 006-010 use different organizations, names and rooms, with Outlook/Google PRODIDs and :30 ends, and they test different things: 007 has a meeting too big for every room, 009 has default lengths and seats, and 010 has an empty calendar and a 3-hour meeting. Weak: 006-009 need no search (see New problems). |
+| Difficulty | Hard: first-come booking fits fewer meetings than possible | Hard for 001-003 and 010 only. In 004-009, booking in prompt order at the first free slot already reaches the maximum. |
+
+- Open points from the staff review:
+  - Events read only with a whole-hour DTEND (old schedule.py:30): **fixed.** An end with minutes now blocks its hour (schedule.py:28). 008 and 010 have :30 starts and ends (e.g. 008/brennan.ics:13 `DTSTART:20261208T143000`). No event crosses midnight, so reading by start day is still correct for every case.
+  - "In every case the most that fit is one fewer than asked": **no longer true.** 006 (6 of 6) and 010 (7 of 7) fit every meeting.
+  - Calendars dated 7-11 Dec 2026 while prompts say "next week": still the same; the answer names only weekdays.
+  - Time format, case-sensitive titles, days and rooms: unchanged (schedule.py:17, 64-65, 87).
+  - Feedback from human on verifiers: still TBA.
+- New problems:
+  - I ran a first-come pass (meetings in prompt order, each at the first open day, hour and room that breaks no rule). It holds the maximum in 006 (6), 007 (5), 008 (5) and 009 (7). In 007-009 the missing meeting can never be placed: 007's Town hall needs 14 seats and the largest room has 10; 008's Supplier meeting has no hour on Thursday when Paloma and Brennan are both free; 009's Group meeting has no hour when all five are free. So these four cases never test the skill's main point, that booking in turn fits fewer meetings than a full search. Only 010 does: first-come gets 6 and the maximum is 7. Each case still has a plausible trap (for example, putting the Town hall in the Community Room anyway, or missing 009's default lengths and seats).
+  - `./run.sh check task=meeting-scheduler` fails only on the expected 001-005 rule ("use-cases/ must hold exactly 001.json ... 005.json").
+- **Suggested decision: done** — The verifier fix is correct, and the new cases are realistic and checked by code. I suggest asking the author to make 006-009 need search (as 001-003 and 010 do), not to change the category.

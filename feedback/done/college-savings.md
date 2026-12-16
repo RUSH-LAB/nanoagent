@@ -61,3 +61,20 @@ TBA
 - What changed: no task change beyond PR #92: it carries #92's task commits, identical to what #92 merged
 - Review points it touches: none beyond PR #92's
 - Your update:
+
+### AI review of the current version
+
+_Written by AI on 2026-12-16 against the task after the PRs; not yet checked by staff._
+
+| Field | Before (staff review, old version) | Now (current task) |
+|---|---|---|
+| Decision | Done (box unticked), Medium calculation task | Still holds: PRs #92/#93 only add cases 006-010 and their verifiers; skill, solver and 001-005 unchanged |
+| Task prompt | Natural: "My son starts college in exactly ten years. We have $8,000 saved..." | Still natural: 006 "I just became a grandmother and want to start a fund for my granddaughter's college..."; 008 is lowercase chat, 010 a forwarded message from a spouse. Facts in prose, no structured input |
+| Skills | Bundle; fixes step order, cent rounding, 5%/4% defaults | Unchanged since 5e473e8e4 |
+| Verifier | Six lines compared exactly; expected computed by calculations.py from each prompt's numbers | Same: verifier_006-010 call `expected(...)` from plan.py with the prompt's facts (checked: 87 months for "seven years and three months", 0 bps for "no interest", M=12 for "a year from now"); no rule beyond the skill |
+| Use cases | 001-005 | 001-010, different in substance: 006 five-year program 15 years out, budget short; 007 M=12, cost raised at month 12 before the first bill; 008 nothing saved, one-year program, 0% return; 009 M=0 with savings covering all bills (contribution $0.00, budget fits); 010 only inflation given (6%), return defaults to 5%. Realistic amounts, no template. Weakest: 009, the only M=0 case besides 003 |
+| Difficulty | Medium | Medium; 007 (step 3 before step 4 at month 12) and 010 (one default, one given rate) add the most care |
+
+- Open points from the staff review: the staff review raised none. The point PR #92 noted is still open: in case 003 (no monthly plan), `Saved at enrollment` is the balance without the extra savings (calculations.py:113-115 keeps `result = no_saving`), but SKILL.md:41 only says "the balance just before the first bill is paid", and does not say whether the extra amount needed today is counted.
+- New problems: none in 006-010. The case 003 gap above can make a correct-minded agent fail line 2.
+- **Suggested decision: done** — The new cases are distinct, natural and computed by code; the one skill change still wanted is a sentence in SKILL.md:41 saying `Saved at enrollment` leaves out the extra savings when no monthly plan is possible.
