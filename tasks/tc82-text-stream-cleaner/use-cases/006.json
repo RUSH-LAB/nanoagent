@@ -1,0 +1,11 @@
+{
+  "prompt": "Snowed in and finally getting to the Appalachia batch. Could you clean the first two December shards using the config in the folder, save the cleaned files, and tell me how many tokens each one lost? An overall figure too.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "pipeline_config.json": "use-cases/files/006/pipeline_config.json",
+    "protected_terms.txt": "use-cases/files/006/protected_terms.txt",
+    "stopwords.txt": "use-cases/files/006/stopwords.txt",
+    "stream-app-2026-12-01.txt": "use-cases/files/006/stream-app-2026-12-01.txt",
+    "stream-app-2026-12-02.txt": "use-cases/files/006/stream-app-2026-12-02.txt"
+  }
+}

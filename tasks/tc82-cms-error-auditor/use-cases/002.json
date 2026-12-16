@@ -1,0 +1,11 @@
+{
+  "prompt": "the bay area sketch job crashed and restarted partway through the weekend. can you check whether its counts still hold up against the captures?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "bay-2026-11-06.txt": "use-cases/files/002/bay-2026-11-06.txt",
+    "bay-2026-11-07.txt": "use-cases/files/002/bay-2026-11-07.txt",
+    "bay-2026-11-08.txt": "use-cases/files/002/bay-2026-11-08.txt",
+    "cms_config.yaml": "use-cases/files/002/cms_config.yaml",
+    "estimates.csv": "use-cases/files/002/estimates.csv"
+  }
+}

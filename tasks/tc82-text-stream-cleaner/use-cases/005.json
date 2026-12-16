@@ -1,0 +1,11 @@
+{
+  "prompt": "Quick one. Clean the New Orleans shards per my config and tell me the token reduction for each plus the total.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "nola_protected.txt": "use-cases/files/005/nola_protected.txt",
+    "pipeline_config.json": "use-cases/files/005/pipeline_config.json",
+    "stopwords_en.txt": "use-cases/files/005/stopwords_en.txt",
+    "stream-nola-2026-11-27.txt": "use-cases/files/005/stream-nola-2026-11-27.txt",
+    "stream-nola-2026-11-28.txt": "use-cases/files/005/stream-nola-2026-11-28.txt"
+  }
+}

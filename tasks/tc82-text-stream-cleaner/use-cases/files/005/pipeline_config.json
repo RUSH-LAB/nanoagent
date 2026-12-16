@@ -1,0 +1,20 @@
+{
+  "shards": ["stream-nola-2026-11-27.txt", "stream-nola-2026-11-28.txt"],
+  "output_dir": "cleaned",
+  "stopwords": "stopwords_en.txt",
+  "protected_terms": "nola_protected.txt",
+  "drop_reposts": true,
+  "steps": ["strip_urls", "strip_mentions", "unhash", "lowercase", "strip_punctuation", "expand_contractions", "remove_stopwords"],
+  "contractions": {
+    "don't": "do not",
+    "can't": "can not",
+    "won't": "will not",
+    "it's": "it is",
+    "that's": "that is",
+    "i'm": "i am",
+    "we're": "we are",
+    "ain't": "is not",
+    "y'all": "you all",
+    "gonna": "going to"
+  }
+}

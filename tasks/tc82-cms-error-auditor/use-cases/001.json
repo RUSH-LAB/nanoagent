@@ -1,0 +1,11 @@
+{
+  "prompt": "Our Pittsburgh pilot sketch finished overnight and some of the numbers look high to me. Slippy comes back as 10 and I'd swear I only saw it a handful of times. Can you audit the estimates against the raw shards and tell me which ones break the sketch's guarantees?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "cms_config.json": "use-cases/files/001/cms_config.json",
+    "estimates.csv": "use-cases/files/001/estimates.csv",
+    "stream-2026-11-02.txt": "use-cases/files/001/stream-2026-11-02.txt",
+    "stream-2026-11-03.txt": "use-cases/files/001/stream-2026-11-03.txt",
+    "stream-2026-11-04.txt": "use-cases/files/001/stream-2026-11-04.txt"
+  }
+}

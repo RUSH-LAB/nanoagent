@@ -1,0 +1,23 @@
+{
+  "shards": ["stream-tx-2026-12-05.txt", "stream-tx-2026-12-06.txt"],
+  "output_dir": "out/clean-v2",
+  "stopwords": "stopwords.txt",
+  "protected_terms": "protected_terms.txt",
+  "drop_reposts": true,
+  "steps": ["strip_urls", "strip_mentions", "strip_hashtags", "normalize_quotes", "lowercase", "strip_punctuation", "remove_stopwords", "expand_contractions"],
+  "contractions": {
+    "don't": "do not",
+    "can't": "can not",
+    "won't": "will not",
+    "isn't": "is not",
+    "it's": "it is",
+    "that's": "that is",
+    "i'm": "i am",
+    "we're": "we are",
+    "they're": "they are",
+    "ain't": "is not",
+    "y'all": "you all",
+    "gonna": "going to",
+    "gotta": "got to"
+  }
+}
