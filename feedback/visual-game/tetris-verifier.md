@@ -51,6 +51,6 @@ TBA
 
 ### PR #73 (hosung-k1m, hk63): hk63 - add rsu-next-vest and cases 006-010 for dinner-plan-verifier, minesweeper-verifier, pogo-calculate-verifier, tetris-verifier
 - Merged: yes (on the merged branch the 10-case check passes for all ten cases)
-- What changed: cases 006-010 added, each a screenshot.png of a board with the current piece and the pieces to come (006 a J with I, O, S to come; 007 a T with Z; 008 an L with I; 009 a J with O; 010 an O with I and T, where the best play clears the board). Skill, env, solver and cases 001-005 unchanged. The boards in the verifiers were not compared with the screenshots in this review.
+- What changed: cases 006-010 added, each a screenshot.png of a board with the current piece and the pieces to come (006 a J with I, O, S to come; 007 a T with Z; 008 an L with I; 009 a J with O; 010 an O with I and T, where the best play clears the board). Skill, env, solver and cases 001-005 unchanged. Case 010's BOARD in its verifier was compared with its screenshot and matches; 006-009 were not compared.
 - Review points it touches: Decision (Drop: no player asks an AI where to drop a piece in a game played for fun, a visual reasoning test, the author's own puzzle scoring): not addressed; the new cases are more screenshots of the same kind.
 - Your update:
