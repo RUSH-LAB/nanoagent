@@ -1,0 +1,22 @@
+banner
+  link "Taskwell"
+  searchbox "Search tasks"
+  button "Notifications" "4 unread"
+  button "Account menu"
+navigation "Project settings"
+  link "General"
+  link "Members"
+  link "Notifications"
+  link "Labels"
+  link "Danger zone"
+main
+  heading "General" [level=1]
+  textbox "Project name" value="Spring launch"
+  textbox "Project key" value="SPL"
+  combobox "Default view" value="Board"
+  button "Save changes"
+  StaticText "Saved 34 min ago"
+contentinfo
+  link "Help"
+  link "Status"
+  StaticText "Taskwell v4.12"

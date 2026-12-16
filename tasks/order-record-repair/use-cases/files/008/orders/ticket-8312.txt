@@ -1,0 +1,7 @@
+order_id: ORD-10706
+email: oliver.grant@grantandhale.co.uk
+quantity: 3
+unit_price: 1.250,00
+country: Great Britain
+ship_date: 9/30/2027
+express: no

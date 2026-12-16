@@ -1,0 +1,7 @@
+{
+  "prompt": "Students keep emailing that they get stuck in the course site and can't find their grades. Our crawl of the student view is attached. Starting from the dashboard, which pages leave a student with no way to reach Grades?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/008/all_outlinks.csv"
+  }
+}

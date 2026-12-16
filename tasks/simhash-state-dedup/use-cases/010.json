@@ -1,0 +1,12 @@
+{
+  "prompt": "I logged into the library account a few times during the crawl and kept the captures, named by visit number. Dedupe them into page states for me.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "snapshots/visit-10.txt": "use-cases/files/010/snapshots/visit-10.txt",
+    "snapshots/visit-11.txt": "use-cases/files/010/snapshots/visit-11.txt",
+    "snapshots/visit-12.txt": "use-cases/files/010/snapshots/visit-12.txt",
+    "snapshots/visit-7.txt": "use-cases/files/010/snapshots/visit-7.txt",
+    "snapshots/visit-8.txt": "use-cases/files/010/snapshots/visit-8.txt",
+    "snapshots/visit-9.txt": "use-cases/files/010/snapshots/visit-9.txt"
+  }
+}

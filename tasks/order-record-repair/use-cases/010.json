@@ -1,0 +1,19 @@
+{
+  "prompt": "Last batch, I promise. Our wholesale portal saved its orders straight from its API, so these look like proper JSON, but a few numbers and blanks came through oddly. The files are in the orders folder. Same as before: repair them into the import format and leave blank whatever isn't valid.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "orders/ticket-1101.txt": "use-cases/files/010/orders/ticket-1101.txt",
+    "orders/ticket-1106.txt": "use-cases/files/010/orders/ticket-1106.txt",
+    "orders/ticket-1112.txt": "use-cases/files/010/orders/ticket-1112.txt",
+    "orders/ticket-1117.txt": "use-cases/files/010/orders/ticket-1117.txt",
+    "orders/ticket-1123.txt": "use-cases/files/010/orders/ticket-1123.txt",
+    "orders/ticket-1128.txt": "use-cases/files/010/orders/ticket-1128.txt",
+    "orders/ticket-1134.txt": "use-cases/files/010/orders/ticket-1134.txt",
+    "orders/ticket-1139.txt": "use-cases/files/010/orders/ticket-1139.txt",
+    "orders/ticket-1145.txt": "use-cases/files/010/orders/ticket-1145.txt",
+    "orders/ticket-1150.txt": "use-cases/files/010/orders/ticket-1150.txt",
+    "orders/ticket-1156.txt": "use-cases/files/010/orders/ticket-1156.txt",
+    "orders/ticket-1161.txt": "use-cases/files/010/orders/ticket-1161.txt",
+    "orders/ticket-1167.txt": "use-cases/files/010/orders/ticket-1167.txt"
+  }
+}

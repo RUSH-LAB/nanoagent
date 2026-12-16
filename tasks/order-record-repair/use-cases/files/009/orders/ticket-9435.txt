@@ -1,0 +1,8 @@
+order_id: ORD-10816
+email: priya.shah@shahspice.co.uk
+quantity: 6
+unit_price: $4.50
+country: UK
+ship_date: 12/29/2027
+express: yes
+Thanks so much and happy holidays

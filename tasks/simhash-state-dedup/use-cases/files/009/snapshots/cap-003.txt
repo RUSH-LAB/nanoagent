@@ -1,0 +1,18 @@
+banner
+  link "山海客運 首頁"
+  link "English"
+  link "會員登入"
+main
+  heading "查詢車次" [level=1]
+  combobox "出發站" value="台北轉運站"
+  combobox "抵達站" value="花蓮站"
+  textbox "乘車日期" value="週六"
+  spinbutton "全票" value="2"
+  button "查詢"
+  StaticText "剩餘時間 8:31"
+  StaticText "春節加班車開賣"
+  link "訂票紀錄" url=/orders?token=805032a7e
+contentinfo
+  link "客服中心"
+  link "隱私權政策"
+  StaticText "© 山海客運股份有限公司"

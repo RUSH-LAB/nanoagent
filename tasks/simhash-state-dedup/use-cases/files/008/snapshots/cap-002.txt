@@ -1,0 +1,35 @@
+banner
+  link "Pinecrest Books"
+  searchbox "Search books" value="travel novels"
+  link "Basket"
+main
+  heading "Results for travel novels" [level=1]
+  StaticText "Showing 4 of 214 results"
+  combobox "Sort by" value="Relevance"
+  list "Results"
+    listitem
+      link "The Salt Road"
+      StaticText "Ines Marlow"
+      StaticText "$16.99"
+      button "Add to basket"
+    listitem
+      link "Small Hours"
+      StaticText "Teo Barrett"
+      StaticText "$14.50"
+      button "Add to basket"
+    listitem
+      link "A Field Guide to Moss"
+      StaticText "R. Okafor"
+      StaticText "$22.00"
+      button "Add to basket"
+    listitem
+      link "North of Nowhere"
+      StaticText "Lena Hart"
+      StaticText "$12.99"
+      button "Add to basket"
+  button "Show more results"
+  link "Recently viewed" url=/recent?sid=7e59bd1a1d
+contentinfo
+  link "Store locator"
+  link "Gift cards"
+  StaticText "© Pinecrest Books"

@@ -1,0 +1,7 @@
+{
+  "prompt": "We put a catering quote form on the bakery site last month and not a single request has come in. I had the site crawled, export attached. Which pages that visitors can get to from the home page have no way through to the catering quote request?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "all_outlinks.csv": "use-cases/files/007/all_outlinks.csv"
+  }
+}

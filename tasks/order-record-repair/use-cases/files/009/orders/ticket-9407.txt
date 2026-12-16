@@ -1,0 +1,8 @@
+Hi team,
+order_id: ORD-10803
+email: sam.taylor@taylorandfinch.com
+quantity: 1
+unit_price: $120.00
+country: US
+ship_date: 2027-12-21
+express: no

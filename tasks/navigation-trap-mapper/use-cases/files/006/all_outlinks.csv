@@ -1,0 +1,48 @@
+Source,Destination,Anchor Text
+https://console.driftly.dev/,https://console.driftly.dev/projects,Projects
+https://console.driftly.dev/,https://console.driftly.dev/deployments,Deployments
+https://console.driftly.dev/,https://console.driftly.dev/logs,Logs
+https://console.driftly.dev/,https://console.driftly.dev/settings,Settings
+https://console.driftly.dev/,https://console.driftly.dev/docs,Docs
+https://console.driftly.dev/docs,https://console.driftly.dev/docs/webhooks,Webhooks guide
+https://console.driftly.dev/docs,https://console.driftly.dev/docs/cli,CLI
+https://console.driftly.dev/docs,https://console.driftly.dev/,Home
+https://console.driftly.dev/settings/webhooks,https://console.driftly.dev/settings/webhooks/new,Add endpoint
+https://console.driftly.dev/settings/webhooks,https://console.driftly.dev/,Home
+https://console.driftly.dev/settings/billing/invoices,https://console.driftly.dev/settings/billing,Back to billing
+https://console.driftly.dev/settings/billing/invoices,https://console.driftly.dev/,Home
+https://console.driftly.dev/legacy/status/history,https://console.driftly.dev/legacy/status,Current status
+https://console.driftly.dev/logs/live,https://console.driftly.dev/logs,Stop
+https://console.driftly.dev/logs/live,https://console.driftly.dev/,Home
+https://console.driftly.dev/legacy/status,https://console.driftly.dev/legacy/status/history,History
+https://console.driftly.dev/deployments,https://console.driftly.dev/deployments/d-8812,d-8812
+https://console.driftly.dev/deployments,https://console.driftly.dev/,Home
+https://console.driftly.dev/deployments/d-8812,https://console.driftly.dev/logs,View logs
+https://console.driftly.dev/deployments/d-8812,https://console.driftly.dev/,Home
+https://console.driftly.dev/projects/atlas/env,https://console.driftly.dev/,Home
+https://console.driftly.dev/settings/webhooks/new,https://console.driftly.dev/settings/webhooks,Save endpoint
+https://console.driftly.dev/settings/webhooks/new,https://console.driftly.dev/,Home
+https://console.driftly.dev/logs,https://console.driftly.dev/logs/live,Live tail
+https://console.driftly.dev/logs,https://console.driftly.dev/,Home
+https://console.driftly.dev/settings,https://console.driftly.dev/settings/team,Team
+https://console.driftly.dev/settings,https://console.driftly.dev/settings/billing,Billing
+https://console.driftly.dev/settings,https://console.driftly.dev/settings/webhooks,Webhooks
+https://console.driftly.dev/settings,https://console.driftly.dev/,Home
+https://console.driftly.dev/settings/team/invite,https://console.driftly.dev/settings/team,Done
+https://console.driftly.dev/settings/team/invite,https://console.driftly.dev/,Home
+https://console.driftly.dev/settings/billing,https://console.driftly.dev/settings/billing/invoices,Invoices
+https://console.driftly.dev/settings/billing,https://console.driftly.dev/,Home
+https://console.driftly.dev/docs/cli,https://console.driftly.dev/,Home
+https://console.driftly.dev/projects,https://console.driftly.dev/projects/new,New project
+https://console.driftly.dev/projects,https://console.driftly.dev/projects/atlas,atlas
+https://console.driftly.dev/projects,https://console.driftly.dev/,Home
+https://console.driftly.dev/projects/atlas,https://console.driftly.dev/projects/atlas/env,Environment variables
+https://console.driftly.dev/projects/atlas,https://console.driftly.dev/deployments,Deployments
+https://console.driftly.dev/projects/atlas,https://console.driftly.dev/,Home
+https://console.driftly.dev/settings/team,https://console.driftly.dev/settings/team/invite,Invite
+https://console.driftly.dev/settings/team,https://console.driftly.dev/,Home
+https://console.driftly.dev/docs/webhooks,https://console.driftly.dev/settings/webhooks,Open webhook settings
+https://console.driftly.dev/docs/webhooks,https://console.driftly.dev/,Home
+https://console.driftly.dev/projects/new,https://console.driftly.dev/projects,Cancel
+https://console.driftly.dev/projects/new,https://console.driftly.dev/,Home
+https://console.driftly.dev/changelog/2024,https://console.driftly.dev/changelog/2024/october,October
