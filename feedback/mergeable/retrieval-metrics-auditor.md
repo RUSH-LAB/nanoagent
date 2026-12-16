@@ -49,3 +49,14 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #48 (aneesha2500, an127): Tasks of an127: cases 006-010 for four tasks, a rounding fix, and new task harness-run-comparison
+- Merged: yes
+- What changed: added use cases 006-010 (five new MBPP eval runs: AST MinHash-LSH at two band settings, token 3-gram full scan, TF-IDF over problem statements with and without a cutoff; results.jsonl/results.csv files; verifier_006.py-010.py using the existing metrics.py). Skill, cases 001-005 and metrics.py unchanged.
+- Review points it touches:
+  - Decision (mergeable into lsh-ast-canonicalizer, technical): not addressed; the task stays separate.
+  - Verifier, Corner cases: unchanged (nan and fewer decimals still accepted); the new cases add empty retrievals, fewer than 5 results and queries with nothing relevant.
+  - Difficulty (TBA): PR's Codex pilot 10/10 right, 4.6 mean tool calls.
+- Your update:
