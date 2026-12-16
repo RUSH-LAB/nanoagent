@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+\input{extra.tex}
+
+\title{Read once, say once: folder reading and lossless repeat removal for file-heavy agent tasks}
+\author{NetIDs: mt180 \quad (teammate NetID not yet added)}
+\date{}
+
+\begin{document}
+\maketitle
+\noindent\emph{Scope.} This report covers one member's five tasks. Code and tasks were written with a coding agent (Claude Code)
+and checked with the benchmark's checker, scripted tests and pilot runs.
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+\textbf{What was run.} The reference harnesses \texttt{codex} and \texttt{pi}, on one model
+(\texttt{deepseek-v4.1-flash-1017}), one run per case, 10 cases per task, alongside the two variants of section 6.
+\textbf{Not run:} \texttt{claude}, \texttt{hermes}, \texttt{dsh} and a second model, for lack of time and budget. So this Task~0 is partial.
+Commands:
+\begin{verbatim}
+T='tasks=[rumor-traceback,prompt-book,allergy-table,deposit-check,bed-plan]'
+./run.sh sweep "$T" 'harnesses=[codex]' max_parallel=5
+./run.sh sweep "$T" 'harnesses=[pi,pi-batch,pi-cleaner]' max_parallel=5
+\end{verbatim}
+Each table has one row per harness: the mean over its runs of cached, input and output tokens and latency, and the runs right.
+Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{} runs cost \$\TotalCost{} in all.
+\input{task0.tex}
+\input{failures.tex}
+
+\section*{1. Task Selection}
+All five are jobs in which a person hands over a pile of their own files and needs one exact answer that no single file holds.
+\texttt{rumor-traceback}: from exported group chats, find a forwarded notice's original wording and who first sent each changed version.
+\texttt{prompt-book}: from a play script and 24 rehearsal reports, give an actor's current lines and cues.
+\texttt{allergy-table}: trace allergens through recipes, supplier emails, delivery notes and an opening log, for every dish.
+\texttt{deposit-check}: judge each of a landlord's deductions against inventories, emails and scheme guidance.
+\texttt{bed-plan}: from four or so years of garden diaries, say which beds may take each crop.
+They suit the hypothesis because they differ in how much text is repeated between files: the rehearsal reports and supplier emails carry the
+same blocks many times, while the chats, inventories and diaries repeat little. A method that removes repetition should help the former and
+do nothing for the latter.
+
+\section*{2. Task Validation}
+Each verifier is a program with no model call. A solver written from the skill's rules reads the case's own starting files and computes
+the expected lines; \texttt{check} parses the lines inside \texttt{<answer>} and names the first mismatch. Editing a file changes the answer.
+Facts told only in the prompt (which notice, which allergies, which crops) are arguments to the solver. All five pass
+\texttt{./run.sh check} on cases 001--005, which tests that a correct run is accepted and a run with one value changed is rejected; cases
+006--010 were tested the same way by a separate script. The verifiers were written by Claude Code from the task descriptions. Representative
+prompts used: a request to build each task after its one-paragraph description was agreed, and then, verbatim, ``now i want you to be your
+own critique and check everything once again and fix all the issues in the entire repo''. That review found and fixed: chat replies placed out of order; ambiguous
+date order; an added script line that came before the line it answered; a fryer rule that let a cold sauce contaminate oil; and menus that
+lacked descriptions the skill referred to. After the first comparison runs two faults in the tasks were fixed: \texttt{allergy-table} did not state how allergen names are spelled, and one
+\texttt{deposit-check} tenancy sat on the 12-month boundary. Both tasks were then rerun on every harness, and only those reruns are counted.
+\textbf{Difficulty.} Mean tool calls per case on \texttt{codex}: \RumorCodexTools, \PromptCodexTools, \AllergyCodexTools, \DepositCodexTools{} and
+\BedCodexTools{} in the order of section 1, all above the threshold of 2.
+Limits: agreement between solver and skill rests on review and on pilot runs, not on an
+independent second solver; \texttt{rumor-traceback} recognises copies by a word-similarity threshold that was checked on these cases only.
+
+\section*{3. Your Idea and Hypothesis}
+\textbf{Idea.} Give the agent one tool that reads the whole folder at once, and write each paragraph that repeats across files only once,
+with a label wherever it recurs. Emails are first passed through a rule-based cleaner (the \texttt{email\_thread} profile of the author's
+\texttt{input-cleaner} project, whose modules are copied into the harness folder) that drops address headers and signatures.
+\textbf{Hypothesis.} On tasks whose files repeat text, this lowers input tokens per run compared with the same harness reading the same folder
+uncleaned, without lowering the number of runs right. The mechanism: every model call resends the conversation so far, so a shorter tool
+result is paid for again on each later call. On files with little repetition the two should be equal.
+Offline, before any runs, the cleaning shortened the files by \PromptShorter\% (\texttt{prompt-book}), \AllergyShorter\% (\texttt{allergy-table}) and
+\RumorShorter\% (\texttt{rumor-traceback}).
+
+\section*{4. Dataset Design and Variation}
+Fifty cases across five tasks. They vary in file type (chat exports, a script and reports, emails and logs, inventories, diaries), in the
+reasoning needed (provenance, replaying edits, tracing nested ingredients, ordered rules with arithmetic, rules over history) and in
+repetition, from none to a quarter of the text. Within a task the cases vary the trap they turn on. To separate the effect of cleaning from
+the effect of merely reading all files at once, a control, \texttt{pi-batch}, has the identical tool and system prompt and returns the files
+unchanged. The cleaner never looks at a task's name, answer or rules, but its repeated-paragraph rule was chosen after looking at these tasks' files, so it is not tested on unseen ones. Limits: the files are synthetic, some were generated from a common
+layout, and one person's tasks on one model cannot show how far the result carries.
+
+\section*{5. Baseline and Fair Comparisons}
+The baseline for the cleaning claim is \texttt{pi-batch}; plain \texttt{pi}
+(\url{https://github.com/RUSH-LAB/nanoagent}, \texttt{student-benchmark}) is the reference harness both are built on, and \texttt{codex} is
+shown for context. All use the same model, settings, prompts, files and verifiers, unmodified between harnesses.
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Harness & Right (of 50) & Input tokens/run & Output tokens/run & Cost (\$) \\\midrule
+\input{summary.tex}
+\end{tabular}\end{center}
+
+\section*{6. Harness Modifications}
+\texttt{pi-batch} and \texttt{pi-cleaner} are variants of \texttt{pi} (the benchmark's ``path B''): a folder with a \texttt{harness.yaml}
+that adds a system-prompt sentence (call \texttt{read\_folder} once first) and one MCP server, \texttt{server.py}, using only the standard
+library. \texttt{pi} was chosen because it offers added tools directly, without a tool-discovery call. No benchmark or \texttt{pi} code
+changes. With the argument \texttt{raw} the server returns every text file under a folder; with \texttt{clean} it first applies the email
+profile to files that begin \texttt{From:}, then replaces any paragraph of 60 or more characters seen three or more times with a label and
+prints the paragraph once. Apart from the email headers and signatures, nothing is removed: each label stands for the exact paragraph.
+
+\section*{7. Evaluation Metrics}
+Primary: (1) runs right, because saving tokens is worthless if answers get worse; (2) input tokens per run including cached ones, the
+quantity the idea acts on; (3) cost, since output and cached tokens could offset an input saving. Latency is reported in section 0 but is
+affected by provider load and by running five at once. Each case was run once, so variation between repeated runs of the same case is
+\textbf{not measured}; differences in runs right of one or two cases should not be read as real.
+
+\section*{8. Experimental Results}
+\input{results.tex}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\section*{9. Conclusion}
+\input{conclusion.tex}
+\end{document}
