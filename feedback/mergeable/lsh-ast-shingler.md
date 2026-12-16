@@ -49,3 +49,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #52 (omar-dajani, od20): Add use cases 006-010 to the five lsh tasks
+- Merged: yes
+- What changed: added use cases 006-010 (AST shingles to shingles.csv: a package __init__ with only a version string at 5-shingles, two LRU cache take-home solutions, a typed units.py at 2-shingles, a match-statement command handler at 3-shingles, an async price fetcher at 4-shingles; files and verifier_006.py-010.py). Skill, cases 001-005 and the shared solver unchanged; each new verifier computes EXPECTED with the existing solver from the case's own files.
+- Review points it touches:
+  - Decision (mergeable into lsh-ast-canonicalizer, technical): not addressed; the task stays separate, with five more cases.
+- Your update:

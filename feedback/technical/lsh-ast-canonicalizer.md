@@ -49,3 +49,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #52 (omar-dajani, od20): Add use cases 006-010 to the five lsh tasks
+- Merged: yes
+- What changed: added use cases 006-010 (canonicalizing a teacher's grading script, log_summary.py, api_helpers.py for slides, handlers.py against handlers_backup.py after a rename pass, a library volunteer's loans.py; files and verifier_006.py-010.py). Skill, cases 001-005 and the shared solver unchanged; each new verifier computes EXPECTED with the existing solver from the case's own files.
+- Review points it touches:
+  - Decision (technical, merge later; base of the lsh group): unchanged; five more cases.
+- Your update:
