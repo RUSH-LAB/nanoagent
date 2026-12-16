@@ -1,0 +1,8 @@
+base: pi
+system_prompt: >-
+  Run every shell command with the mcp__memory__run tool, never with the bash tool. mcp__memory__run keeps a
+  Bloom-filter memory of the commands already run while the workspace was unchanged, and answers such a repeat with a
+  short note instead of running it again, since its output is already in this conversation. Pass force true only when
+  you need the command run again anyway.
+mcp_servers:
+  memory: {command: python3, args: [./already_tried_server.py]}
