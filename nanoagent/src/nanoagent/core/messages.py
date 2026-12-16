@@ -40,6 +40,23 @@ def assistant_message(reply: Reply) -> dict[str, Any]:
     return out
 
 
+def keep_recent_reasoning(messages: list[dict[str, Any]], keep: int) -> list[dict[str, Any]]:
+    """The request view of ``messages``: ``reasoning_content`` only on the last ``keep`` traces.
+
+    :func:`assistant_message` replays every turn's reasoning, and providers that accept the
+    field (DeepSeek, Qwen) bill each replayed trace as input on every later request, so a run of
+    n steps pays for the first trace n-1 times. Older traces explain tool calls whose results
+    are already in the transcript; the newest one explains the call whose result the model is
+    about to read. The transcript itself is left whole: only the copy sent to the model changes.
+    """
+    traced = [i for i, m in enumerate(messages) if m.get("role") == "assistant" and m.get("reasoning_content")]
+    drop = set(traced[: max(len(traced) - keep, 0)])
+    return [
+        {k: v for k, v in m.items() if k != "reasoning_content"} if i in drop else m
+        for i, m in enumerate(messages)
+    ]
+
+
 def last_assistant_text(messages: list[dict[str, Any]]) -> str:
     """Best-effort answer when the loop stops without a clean final reply."""
     for msg in reversed(messages):

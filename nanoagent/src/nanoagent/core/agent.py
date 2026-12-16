@@ -52,7 +52,7 @@ from nanoagent.core.compact import (
 )
 from nanoagent.core.dispatch import _is_arg_malformed, _unquote_arg_keys, invoke_tool_call
 from nanoagent.core.hooks import Hooks, RunHooks
-from nanoagent.core.messages import assistant_message, last_assistant_text
+from nanoagent.core.messages import assistant_message, keep_recent_reasoning, last_assistant_text
 from nanoagent.core.tool import build_tool_map, tool_progress, Tool
 from nanoagent.profiler import Profiler, RunProfile, StepProfiler
 
@@ -242,6 +242,7 @@ class Agent:
         compact: bool = False,
         hooks: Hooks | None = None,
         events: EventObserver | None = None,
+        reasoning_history: int | None = None,
     ) -> None:
         """``compact`` picks the ``context_window`` policy: ``False`` (the default, used by every
         batch/benchmark rollout) hard-stops with :attr:`StopReason.CONTEXT_WINDOW` once a reply's
@@ -252,6 +253,9 @@ class Agent:
         refuse a tool call — without editing it. ``events`` (see :mod:`nanoagent.execution.events`) is the
         opposite: it only watches, mirroring the run to an NDJSON stream. ``None``, the default
         for both, is not a no-op but no call at all.
+
+        ``reasoning_history`` caps how many of the latest reasoning traces each request replays
+        (see :func:`~nanoagent.core.messages.keep_recent_reasoning`); ``None`` replays them all.
         """
         self._tools = build_tool_map(tools)
         self._model = model
@@ -264,6 +268,7 @@ class Agent:
         self._compact = compact
         self._hooks = hooks
         self._events = events
+        self._reasoning_history = reasoning_history
         for tool in tools:
             tool.bind(self)
 
@@ -430,7 +435,12 @@ class Agent:
 
                         stream["on_delta"] = profiled_delta
                     try:
-                        reply = await self._model.query(transcript, self._tool_specs, **stream)
+                        request = (
+                            transcript
+                            if self._reasoning_history is None
+                            else keep_recent_reasoning(transcript, self._reasoning_history)
+                        )
+                        reply = await self._model.query(request, self._tool_specs, **stream)
                     except Exception as e:
                         model_record = profile_step.finish_model_call(
                             model_call, error=f"{type(e).__name__}: {e}"
