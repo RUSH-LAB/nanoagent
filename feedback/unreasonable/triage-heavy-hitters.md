@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #90 (vxanonymous, vtn6): vtn6: use cases 006-010 for the five triage tasks
+- Merged: no: the PR only adds use cases to the five triage tasks, all dropped by the staff review (feedback/unreasonable/), and does not address the drop reason (IT-only on-call work that log and incident tools already do)
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged; the data comes from seeded generators kept outside the repository. Each case attaches an access_log.csv window. Traps the PR lists: 429s outnumber every 5xx; a winner that leads only on 501 and 599; a hotspot at exactly 10.000%; lines moved to 15% and 5%
+- Review points it touches: Decision (Drop: IT-only on-call work that monitoring tools show by endpoint, a basic counting exercise): not addressed; the new cases are of the same kind. Task prompt: five more prompts
+- Your update:

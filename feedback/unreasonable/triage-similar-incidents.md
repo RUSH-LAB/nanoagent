@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #90 (vxanonymous, vtn6): vtn6: use cases 006-010 for the five triage tasks
+- Merged: no: the PR only adds use cases to the five triage tasks, all dropped by the staff review (feedback/unreasonable/), and does not address the drop reason (IT-only on-call work that log and incident tools already do)
+- What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged; the data comes from seeded generators kept outside the repository. Each case attaches incident-history.jsonl; the new incident's notes are typed into the verifier as the prompt quotes them. Traps the PR lists: two copies that tie only when case and punctuation are ignored; a long postmortem holding every phrase that still loses; the incident's own service as a decoy; notes that split wrongly on whitespace alone; two-word notes ("Disk full") with exactly one match
+- Review points it touches: Decision (Drop: incident tools already offer similar incidents; the answer depends on the author's three-word-phrase overlap measure): not addressed; the new cases are of the same kind. Task prompt: five more prompts
+- Your update:
