@@ -49,3 +49,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #63 (aidenvierra, ahv5): av- tasks: add use cases 006 to 010 to each of the five tasks
+- Merged: yes
+- What changed: cases 006-010 added, each verifier holding only the key as a fact and computing the plaintext with the shared solver (crack.py, cipher.py): 006 Caesar shift 11 on a postcard (postcard.txt); 007 Vigenère with keyword orchard on an escape room card, text in the prompt; 008 affine a = 5, b = 12 on a forum post (forum_post.txt); 009 a progressive shift from 0, punctuation and digits skipped, text in the prompt; 010 a random letter substitution on a letter (letter.txt). SKILL.md, env/, cases 001-005 and the solver unchanged.
+- Review points it touches: Task prompt: five more prompts (three with the message in an attached text file, two pasted). Difficulty: the review's reason (find which of six ciphers from the text alone, then the key) now covers five more ciphers and keys, including a keyed Vigenère and a random substitution.
+- Your update:

@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #63 (aidenvierra, ahv5): av- tasks: add use cases 006 to 010 to each of the five tasks
+- Merged: yes
+- What changed: cases 006-010 added (use-cases/006-010.json, verifier_006-010.py, files for 006 and 009), each computing EXPECTED with the shared solver (coins.py): 006 1002 decking screws from a supplier's trade price list (Harbour_Fixings_trade_prices_Dec.txt); 007 23 party bags in packs of 6, 10 and 15, which no mix makes; 008 a 13.5 m fence from 90/120/180/240 cm panels (metres to centimetres); 009 1001 exercise books from pack sizes on a saved product page (HTML); 010 31 people in full canoes of 2, 3 and 10 seats. SKILL.md, env/, cases 001-005 and the solver unchanged.
+- Review points it touches: Task prompt: five more prompts, two with an attached supplier file (a price list, a saved web page) where the sizes must be read from the file, not the message. Difficulty: the review's reason (an everyday story turned into sizes and an exact total, sometimes after a unit conversion) now also covers sizes read from a file and a case with no exact mix (007).
+- Your update:
