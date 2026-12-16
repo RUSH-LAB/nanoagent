@@ -47,3 +47,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #78 (RixinLiu, rl165): Tasks (rl165, yw251): cases 006-010 for seven kept tasks and three new deterministic tasks
+
+- Merged: yes (the merge keeps staff's removal of bpe-tokenize and cipher-crack)
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py); skill and solver unchanged
+- Review points it touches: Task prompt: five more examples. Verifier: the new verifiers use the existing solver; the 10-case check passes on the merged branch. Difficulty (Easy): PR reports Codex 3.20–5.50 mean tool calls per task over its ten tasks, 100/100 right
+- Your update:

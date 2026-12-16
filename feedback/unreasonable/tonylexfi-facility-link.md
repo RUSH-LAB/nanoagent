@@ -54,3 +54,10 @@ TBA
 - What changed: use-cases/006-010.json added, each with facility_master.csv and incoming_feed.csv, verifiers/verifier_006-010.py added, each computing EXPECTED with link.link_lines from the case's files. Skill and link.py unchanged
 - Review points it touches: Decision (Drop: the matching is done by the team's key prep, leaving a simple lookup): the new prompts still say the feed already went through key prep; the drop reason is not addressed. Verifier: unchanged; the text sort of ids the review notes is unchanged
 - Your update:
+
+### PR #77 (tonylexfi, am555): tonylexfi tasks: use cases 006–010 for five tasks (am555)
+
+- Merged: yes
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py): a CCN that lost its leading zero, a ZIP+4, a duplicate master listing, a CCN pointing away from the keys, a CCN two sites share, an address key off by a suite, a renamed hospital under the same CCN; skill and solver unchanged
+- Review points it touches: Decision (drop: the matching is already done by the team's cleaning script, leaving a lookup): not addressed; the new prompts still say the records went through key prep. Verifier: the official `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem, and the same check with CASES widened to 001–010 in memory passes all 10 cases
+- Your update:

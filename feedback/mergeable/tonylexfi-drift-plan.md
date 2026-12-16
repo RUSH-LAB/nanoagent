@@ -57,3 +57,10 @@ TBA
 - What changed: use-cases/006-010.json added with a JSONL batch each (006, 008, 009 also attach a bq schema JSON; 007 and 010 state the table schema in the prompt), verifiers/verifier_006-010.py added, each computing EXPECTED with the existing drift.answer from the schema and drift.profile of the batch. Case 008 covers BIGNUMERIC and BOOL types, a required field sent only as nulls and quoted booleans. Skill and drift.py unchanged
 - Review points it touches: Decision (mergeable into schema-mapper): the PR adds cases only; it does not address the merge into schema-mapper. Verifier, Corner cases: no nested object or REPEATED field added that the review flags as raising an error. Task prompt: five more prompts
 - Your update:
+
+### PR #77 (tonylexfi, am555): tonylexfi tasks: use cases 006–010 for five tasks (am555)
+
+- Merged: yes
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py): numbers written with an exponent, fields renamed with capitals and a leading underscore, quoted booleans, a required field sent only as nulls, a forty-record batch with three faults, an age written as the text "null"; skill and solver unchanged
+- Review points it touches: Task prompt: five more examples, some giving the table schema in words, some as a bq schema file. Verifier: the official `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem, and the same check with CASES widened to 001–010 in memory passes all 10 cases. Decision (mergeable into schema-mapper): unchanged by this PR. Difficulty: PR reports Codex 9/10 right, 4.7 mean tool calls
+- Your update:

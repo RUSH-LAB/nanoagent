@@ -49,3 +49,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #78 (RixinLiu, yw251): Tasks (rl165, yw251): cases 006-010 for seven kept tasks and three new deterministic tasks
+
+- Merged: no, for this task: staff removed it from tasks/, and the merge of #78 keeps that removal (the PR only added cases 006–010, which would re-create the folder with no skill); the rest of #78 is merged
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py), with 006–010's ciphertexts in attached notes, for a task staff already removed from tasks/
+- Review points it touches: Decision (duplicate of av-mystery-cipher): not addressed; its files alone would re-create the folder with no SKILL.md, which fails `./run.sh check`
+- Your update:

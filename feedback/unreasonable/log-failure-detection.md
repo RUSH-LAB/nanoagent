@@ -46,3 +46,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #85 (JamesVescovo24, jv88): jv88: extend and validate five tasks with cases 006–010
+
+- Merged: yes (the merge keeps staff's removal of dependency-ordering)
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) (a crontab instead of named jobs, overlapping exports, one log per machine, a machine with a wrong clock, the status at a given moment); SKILL.md and the solver verifiers/jobs.py change so repeated `seq` numbers are allowed and only break timestamp ties
+- Review points it touches: Decision (drop: invented scheduler log format; sort events and take the last): not addressed. Verifier: the 10-case check passes on the merged branch
+- Your update:

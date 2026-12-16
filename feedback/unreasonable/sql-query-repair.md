@@ -46,3 +46,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #85 (JamesVescovo24, jv88): jv88: extend and validate five tasks with cases 006–010
+
+- Merged: yes (the merge keeps staff's removal of dependency-ordering)
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) with their SQLite databases and queries; SKILL.md changes; the solver verifiers/repair.py now also tests each case's own databases and accepts queries that begin with WITH; new verifiers/reports.py computes 006–010's right rows; verifier_001–005 are rewritten for the new solver
+- Review points it touches: Decision (drop: a general SQL-fixing exercise on a made-up database): not addressed. Verifier: cases 001–005's verifiers change, and WITH queries are now accepted; the 10-case check passes on the merged branch
+- Your update:

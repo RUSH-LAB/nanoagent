@@ -57,3 +57,10 @@ TBA
 - What changed: use-cases/006-010.json added, each with a draft .md and a captures.jsonl, verifiers/verifier_006-010.py added, each computing EXPECTED with evidence.solve from the case's files. Expected verdicts include verified, not verbatim, no capture, redirected, HTTP error and no quote (009). Skill and evidence.py unchanged
 - Review points it touches: Decision (mergeable into pc-evidence-audit): the PR adds cases only; it does not address the merge. Verifier, Too vague: the sorted comparison and case-insensitive match the review flags are unchanged (evidence.py not edited). Task prompt: five more prompts (newsletter, harbor dredging, dining hall, rent burden, school bond)
 - Your update:
+
+### PR #77 (tonylexfi, am555): tonylexfi tasks: use cases 006–010 for five tasks (am555)
+
+- Merged: yes
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py): a non-breaking space, links differing by a fragment or percent-encoding, a redirect with no quote and a 404 behind a redirect, quotes across line breaks, an en dash for a hyphen, a 206 status, an empty capture; skill and solver unchanged
+- Review points it touches: Task prompt: five more examples (newsletter, dredging story, campus paper, rent investigation, school bond story), each with a draft and captures.jsonl. Verifier: the official `./run.sh check` reports only the expected "exactly 001.json ... 005.json" problem, and the same check with CASES widened to 001–010 in memory passes all 10 cases. Decision (mergeable into pc-evidence-audit): unchanged by this PR; the pages still come as a capture log. Difficulty: PR reports Codex 10/10 right, 4.9 mean tool calls
+- Your update:

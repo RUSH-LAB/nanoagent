@@ -46,3 +46,12 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #85 (JamesVescovo24, jv88): jv88: extend and validate five tasks with cases 006–010
+
+- Merged: no, for this task: staff removed dependency-ordering as a drop (bccb901fe); the merge of #85 keeps that removal, resolving the modify/delete conflicts on skill/order-jobs/SKILL.md and verifiers/workflows.py for the deletion; the rest of #85 is merged
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) (prerequisites of one job, jobs inside reusable workflows, a workflow after an unmerged patch); SKILL.md states the three requests; the parser verifiers/workflows.py handles them; for a task staff already removed from tasks/
+- Review points it touches: Decision (drop: a textbook topological sort on a GitHub Actions workflow): not addressed; the merge conflicts with the staff removal (modify/delete on SKILL.md and workflows.py)
+- Your update:

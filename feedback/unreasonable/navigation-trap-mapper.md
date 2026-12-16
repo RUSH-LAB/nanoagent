@@ -46,3 +46,19 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #75 (howardlinn, cc365): Tasks (cc365, cl330): fixes and use cases 006–010 for our ten tasks
+
+- Merged: yes (the merge keeps staff's removal of bloom-memory-auditor, browsing-retry-auditor and dead-end-escape-route)
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py); SKILL.md now says two URLs that differ in any way (a query string, a trailing slash) are two pages; the solver verifiers/navmap.py answers `none` when there are no trap pages (case 006)
+- Review points it touches: Decision (drop: a textbook graph exercise for web teams): not addressed. Skills: one new rule on URL identity. Verifier: solver change for the no-trap case; the 10-case check passes on the merged branch
+- Your update:
+
+### PR #76 (howardlinn, cc365): Harness pi-already-tried, gpt-oss-120b model, and report (cc365, cl330)
+
+- Merged: yes: its task changes are those of #75; its own part is the pi variant harnesses/pi-already-tried and reports/cc365; benchmark/config.yaml and run.py keep the openai/gpt-oss-120b entry already on the branch
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py); SKILL.md now says two URLs that differ in any way (a query string, a trailing slash) are two pages; the solver verifiers/navmap.py answers `none` when there are no trap pages (case 006)
+- Review points it touches: Decision (drop: a textbook graph exercise for web teams): not addressed. Skills: one new rule on URL identity. Verifier: solver change for the no-trap case; the 10-case check passes on the merged branch
+- Your update:

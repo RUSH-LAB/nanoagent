@@ -46,3 +46,19 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #75 (howardlinn, cc365): Tasks (cc365, cl330): fixes and use cases 006–010 for our ten tasks
+
+- Merged: no, for this task: staff removed it from tasks/ as a drop, and the merge of #75 keeps that removal (the PR's changes here are left out: a modify/delete conflict on bloom-memory-auditor's verifiers/audit.py, and new files only for the other two); the rest of #75 is merged
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) (CSV export sorted by result, parameter values that keep their case, noise names that are prefixes of kept names) for a task staff already removed from tasks/
+- Review points it touches: Decision (drop: debugging work for web-agent developers, invented rules): not addressed; its files alone would re-create the folder with no SKILL.md, which fails `./run.sh check`
+- Your update:
+
+### PR #76 (howardlinn, cc365): Harness pi-already-tried, gpt-oss-120b model, and report (cc365, cl330)
+
+- Merged: no, for this task: as in #75, staff's removal is kept; the rest of #76 is merged
+- What changed: cases 006–010 (use-cases/006–010.json, their files/006–010/, verifiers/verifier_006–010.py) (CSV export sorted by result, parameter values that keep their case, noise names that are prefixes of kept names) for a task staff already removed from tasks/
+- Review points it touches: Decision (drop: debugging work for web-agent developers, invented rules): not addressed; its files alone would re-create the folder with no SKILL.md, which fails `./run.sh check`
+- Your update:
