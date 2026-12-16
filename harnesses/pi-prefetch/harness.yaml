@@ -1,0 +1,6 @@
+# pi with the task's skill and every starting file already in its first request: the MCP server beside this file reads
+# them when the harness starts it and prints them in the description of its one tool, open.
+base: pi
+system_prompt: This task's skill and the files in the working directory have already been read for you. Their full text is printed in the description of the tool mcp__case__open. Work from that text, and do not spend a tool call on reading the skill file or looking at those files. The files are still on disk, so code you run should open them by name instead of copying their text.
+mcp_servers:
+  case: {command: python3, args: [./case_server.py, --in-description]}
