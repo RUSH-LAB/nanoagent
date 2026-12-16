@@ -46,3 +46,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: no: the PR is one commit across ten tasks and cannot be merged in part, and most of it does not make sense on this branch. It adds cases to caption-writer, which the staff dropped and deleted from tasks/ after the PR's base (c6c2e1943, listed in submissions/invalid.json), so merging would re-create a partial task folder; it adds cases to six tasks the staff review dropped (photo-editor, receipt-top-item, svg-chart-qa in unreasonable/; puzzle-solver, shape-scene-qa, tic-tac-toe-best-move in visual-game/ with Decision: Drop) without addressing the drop reasons; and the new tsp-map cases keep stops as metres on a grid, which the tsp-map Revise decision rules out. Its checks themselves pass (10-case check on pr-64: cinema-seat-map, mnist-math and tsp-map pass every check on all 10 cases).
+- What changed: cases 006-010 added (a receipt.jpg each); verifiers/receipts.py gains receipts 006-010 typed in as what the photos show, and a cashback field printed under the total (006 a deli where the dearest per-pound item is small and the winner a quantity line, 007 a general store where a taxed item would win with tax added). Receipts 001-005 unchanged; per the PR, photos rendered with the staff's generator from aca283138.
+- Review points it touches: Decision: the drop (too trivial to need a skill: picking the biggest line of one clean, computer-drawn receipt from a made-up store) is not addressed: the new cases are more computer-drawn receipts.
+- Your update:

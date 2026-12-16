@@ -47,3 +47,11 @@ Deterministic verifier judged by LLMs:
 Feedback from human on verifiers:
 
 TBA
+
+## Updates from student PRs
+
+### PR #64 (andrewhamara, ah315 and itamarbaryossef, ib38): Tasks (ah315, ib38): use cases 006-010 for nine kept tasks, and cinema-seat-map, a new task
+- Merged: no: the PR is one commit across ten tasks and cannot be merged in part, and most of it does not make sense on this branch. It adds cases to caption-writer, which the staff dropped and deleted from tasks/ after the PR's base (c6c2e1943, listed in submissions/invalid.json), so merging would re-create a partial task folder; it adds cases to six tasks the staff review dropped (photo-editor, receipt-top-item, svg-chart-qa in unreasonable/; puzzle-solver, shape-scene-qa, tic-tac-toe-best-move in visual-game/ with Decision: Drop) without addressing the drop reasons; and the new tsp-map cases keep stops as metres on a grid, which the tsp-map Revise decision rules out. Its checks themselves pass (10-case check on pr-64: cinema-seat-map, mnist-math and tsp-map pass every check on all 10 cases).
+- What changed: cases 006-010 added, each with handwritten-digit sheets made from the 100 MNIST digits bundled with the original submission: 006 three numbers multiplied; 007 spending more than was saved (a negative result, order never swapped); 008 two sheets taken in the order the prompt names, not by file name, with an average of exactly 16.125 rounded half up; 009 a fixed-box form whose leading zeros don't count, divided with a remainder; 010 one number on the first sheet less every number on the second. Skill and solver unchanged.
+- Review points it touches: Task prompt: five more prompts (a delivery note, savings, two scans, a fair form, opening and sales sheets). Difficulty: per the PR's Codex pilot, 17.6 tool calls on average and 9/10 right. Nothing in this task's own change conflicts with the staff review; it is not merged only because of the rest of the PR.
+- Your update:
