@@ -54,3 +54,9 @@ TBA
 - What changed: use-cases/006-010.json and their files/006-010/ inputs added, and verifiers/verifier_006-010.py, each computing EXPECTED with the task's existing solver from the case's own file; skill, solver and cases 001-005 unchanged. Each case attaches a daily price file; train, validation, test, horizon and embargo are typed into the verifier from the prompt (006 80/20/10, horizon 8, no embargo; 007 60/15/10, 5 and 3; 008 24/8/3, 1 and 4; 009 90/10/21, 15 and 2; 010 30/45/15, 5 and 1)
 - Review points it touches: Decision (Drop: quant/ML backtest setup, counting rows that standard tools do): not addressed; the cases are of the same kind
 - Your update:
+
+### PR #101 (lijiahuang1998, lh111): codex-lean: Codex with batching instructions, compared with Codex on the PersonalTrader tasks (lh111, x1)
+- Merged: no: `uv run ruff check .` fails on the merged result: "F541 f-string without any placeholders --> reports/lh111/make_numbers.py:233:9 ... Found 1 error", so the merge was undone. The PR also adds harnesses/codex-lean (codex plus six system-prompt lines on batching reads and scripts), the model anthropic/claude-haiku-5.5 (provider claude-on-aws) in benchmark/run.py and benchmark/config.yaml, and reports/lh111/
+- What changed: no task change beyond PR #89: it carries #89's cases 006-010 for this task, identical to what #89 merged
+- Review points it touches: none beyond PR #89's; its report notes every harness fails pt-constraint-check case 002, whose verifier uses different tickers from its prompt
+- Your update:
