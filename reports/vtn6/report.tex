@@ -1,0 +1,196 @@
+% The final report. Copy this folder to reports/<NetID>/, fill in report.yaml, then from the repo's top:
+%   uv run --with matplotlib reports/<NetID>/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   uv run --with matplotlib reports/vtn6/make_comparison.py    (writes comparison.tex, stats.tex, completeness.tex,
+%                                                                comparison_numbers.tex)
+%   cd reports/<NetID> && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex or comparison_numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+\input{comparison_numbers.tex}
+
+% A generated number by its parts, failing the build if it is missing: \cmp{harness}{task}{model}{key} from the
+% comparison table, \stat{task}{model}{key} and \ci{task}{model}{Calls or Seconds} from the paired tests (signed, so in
+% math), \cell{harness}{model}{key} from Task 0's completeness table.
+\newcommand{\Ds}{DeepseekVFourOneFlashOneZeroOneSeven}
+\newcommand{\Qw}{QwenThreeSevenFlash}
+\newcommand{\num}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\errmessage{no number #1}\fi}
+\newcommand{\cmp}[4]{\num{Cmp#1#2#3#4}}
+\newcommand{\stat}[3]{$\num{Stat#1#2#3}$}
+\newcommand{\ci}[3]{$[\num{Stat#1#2#3low}, \num{Stat#1#2#3high}]$}
+\newcommand{\cell}[3]{\num{Cell#1#2#3}}
+
+\title{An Exact Data-Query Tool for Log Triage Agents}
+\author{NetID: vtn6}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This report tests whether an exact data-query tool, added to the pi harness as the variant data-query, lets a coding agent answer five log-triage tasks with fewer model calls. On DeepSeek V4.1 Flash, over \cmp{DataQuery}{All}{\Ds}{Runs} runs per harness (fifty cases, three repeats each), data-query got \cmp{DataQuery}{All}{\Ds}{Right} right like pi, with \cmp{Change}{All}{\Ds}{Calls}\% fewer model calls and \cmp{Change}{All}{\Ds}{Seconds}\% less time, both significant by paired bootstrap tests. On Qwen 3.7 Flash runs right fell from pi's \cmp{Pi}{All}{\Qw}{Right} to \cmp{DataQuery}{All}{\Qw}{Right}, a loss significant only on blast-radius, where the model went to the tool without reading the skill's answer format. A follow-up prompt, written after those results, tells the model to read the skill first; on Qwen it got \cmp{DataQueryVTwo}{All}{\Qw}{Right} runs right against pi's \cmp{Pi}{All}{\Qw}{Right} ($p = \num{StatVTwoAll\Qw P}$), a lead that a held-out test has to confirm. In Task 0 every reference harness ran on both models, and dsh produced no comparable runs because of a proxy error in rebuilding its transcripts.
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+% The reference harnesses on your tasks (5 per team member) on two or more models, with the sweep commands; what succeeds, what fails and why.
+The reference harnesses ran on my five triage tasks, ten cases each, on two models: \texttt{deepseek/\allowbreak deepseek-v4.1-flash-1017}, the benchmark's default, and \texttt{qwen/qwen3.7-flash}, which I added to \texttt{benchmark/config.yaml} (provider Alibaba, its list prices). One sweep per model, DeepSeek first:
+\begin{verbatim}
+./run.sh sweep 'tasks=[triage-heavy-hitters,triage-log-templates,
+  triage-blast-radius,triage-similar-incidents,triage-root-cause]'
+  'harnesses=[claude,codex,hermes,pi,dsh]' 'models=[<model>]'
+  repeats=1 max_parallel=11
+\end{verbatim}
+The table below gives every harness and model and what became of its runs. A finished run has a result: right, wrong by the verifier's check, or an error of the harness's run (a provider error, the time limit, or a check of the benchmark's proxy). A setup failure stopped with \texttt{setup\_error.txt} and no result. pi's rows also hold its comparison runs (section 5), and data-query's DeepSeek rows hold five more runs, one per task, of a first Codex-based version (0.167.0+b7712022) smoke-tested on case 006; section 8 counts only each case's first three runs of the version it compares. Reruns follow one rule for every harness, the sweep's own: a run that finished with a result counts, whatever the result (a provider error included), and is never run again; a case whose run stopped with no result is run again, once. The reruns in the Task 0 tables are hermes's similar-incidents 005 on Qwen and dsh's cases on both models (below).
+
+\input{completeness.tex}
+
+\paragraph{dsh, on both models.} By the rule, every dsh case whose first run stopped with no result was run again once, a day later. Counting both rounds, on DeepSeek \cell{Dsh}{\Ds}{Setup} of dsh's \cell{Dsh}{\Ds}{Folders} runs, and on Qwen \cell{Dsh}{\Qw}{Setup} of its \cell{Dsh}{\Qw}{Folders}, stopped with no result, each \texttt{setup\_error.txt} ending in the same error of the benchmark's proxy, as in this run (Qwen, blast-radius 001):
+{\footnotesize\begin{verbatim}
+  File "benchmark/proxy.py", line 186, in conversation
+    raise RuntimeError(f"the harness sent a result of tool call {call}, which it never reported")
+RuntimeError: the harness sent a result of tool call call_59d732cdd6c14f5886f80089, which it
+never reported
+\end{verbatim}}
+\noindent After the harness exits, the proxy rebuilds the run's transcript from the model requests it relayed and the tool calls the harness reported in its events. A request carried the result of a tool call dsh never reported, so the proxy cannot attribute that text, and it records no result. The same error on both models, every task and nearly every run points at dsh's event reporting at its pinned version (0.2.2-rc.1), or the runner's reading of it. The runs that did finish, in either round, failed as well: \cell{Dsh}{\Ds}{Timeouts} on DeepSeek and \cell{Dsh}{\Qw}{Timeouts} on Qwen hit the time limit, and of the other Qwen runs one hit Alibaba's rate limit (429) and one its 400 for a tool call with an empty function name. With no answers to compare, dsh is left out of the Task 0 tables. Hermes hit the same error once, on Qwen (similar-incidents 005); by the rule that case was run again, and its table counts the second run.
+
+\paragraph{claude, on Qwen.} \cell{Claude}{\Qw}{Errors} of claude's \cell{Claude}{\Qw}{Folders} runs on Qwen ended with this error (log-templates 001):
+{\footnotesize\begin{verbatim}
+OpenRouter answered POST /api/v1/messages/count_tokens?beta=true with 200, not with the 404
+that is known to cost nothing:
+\end{verbatim}}
+\noindent Claude Code asks for a token count when its Read tool opens a file it estimates is large. The proxy relays the request to OpenRouter, which answered it 404, at no cost, for every model when the proxy was written; any other answer fails the run, since what it cost is unknown. For \texttt{qwen/qwen3.7-flash} OpenRouter answered 200, so each claude run that asked for a count failed there, before it could answer. No claude run on DeepSeek failed this way. The cause is how OpenRouter answers token counts for this model. These runs still count as failures with their error, like every other. Claude's one failure on DeepSeek was an OpenRouter 502 from the provider (log-templates 009). That run has a result, so by the rule it counts as a failure; a rerun of it, made before I fixed the rule, is left out of every table.
+
+\paragraph{Other failures} are listed under each task's table: Alibaba's rate limit (429), and its 400 for a tool call with an empty function name, both on Qwen; one Codex run on Qwen that ended when Codex could not parse its own output as JSON; dropped connections; the time limit; and, most often on Qwen, a final reply with no \texttt{<answer>} block. Each counts as a failure.
+
+Each task's table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{} runs cost \$\TotalCost{} in all.
+
+% The failure lists quote raw provider errors with long unbroken strings: a smaller font, looser lines, and a line
+% break allowed after every comma, colon, slash and brace.
+{\footnotesize\sloppy\emergencystretch=3em
+\catcode`\,=\active\def,{\char`\,\allowbreak}
+\catcode`\:=\active\def:{\char`\:\allowbreak}
+\catcode`\/=\active\def/{\char`\/\allowbreak}
+\def\{{\textbraceleft\allowbreak}\def\}{\textbraceright\allowbreak}
+\input{task0.tex}\par}
+
+\section*{1. Task Selection}
+% 1--2 paragraphs: your tasks (5 per team member), what each involves, and why they test your hypothesis.
+My five tasks are the first steps of an on-call incident: \emph{heavy-hitters} finds the endpoint behind a spike of 5xx errors in an access log and says whether it is a high-traffic endpoint; \emph{log-templates} masks the variable parts of each line of an application log and finds the error template that grew most from the first half to the second; \emph{blast-radius} finds the endpoint whose server errors reached the most distinct users, and how many users got any server error; \emph{similar-incidents} finds the past incident whose notes most closely repeat a new one's; and \emph{root-cause} walks a service dependency graph to find the failure that explains an outage's alerts.
+
+All five ask for exact answers, and the access logs run to thousands or tens of thousands of rows and the application logs to about a thousand lines, so an agent cannot count by reading and must compute. Two of them, heavy-hitters and blast-radius, are counting and grouping over a table: the shape a single exact query answers. The other three need masking, text similarity or a graph walk, which a query tool does not do. That split is the test: the tool should help on the first two, and its cost should show on the other three.
+
+\paragraph{Difficulty.} By the course rule, a task's level is its mean tool calls over its cases with the reference Codex harness on the default model (easy at 2 or fewer, medium above 2 up to 4, hard above 4). The table takes each case's Codex run on DeepSeek from Task 0; no run was made for it.
+\input{difficulty.tex}
+\noindent These means differ from the pilot table in PR \#90 (heavy-hitters 4.0, log-templates 5.4, blast-radius 5.6, similar-incidents 4.8, root-cause 4.2) because the pilot counted tool calls the same way over other runs: Codex's pilot runs, on the same prompts and skills, made before cases 006 to 010 were committed (so under an earlier task code hash); with one run per case the mean moves from run to run, and the pilot put heavy-hitters at exactly 4.0, medium.
+
+\section*{2. Task Validation}
+% How each verifier computes the answer with code and why it catches every corner case; the prompts of verifiers you wrote or changed.
+Every verifier computes its expected answer with code, never with a model: it calls its task's solver (\texttt{triage.py}, \texttt{radius.py}, \texttt{similar.py}, \texttt{outage.py}) on the case's own starting files, and the solver applies the skill's rules, so editing a file changes the answer. I added cases 006 to 010 to each task; each new verifier is a one-line call to the task's existing solver, which I did not change. Each new case has a trap built only from rules already in the skill: a 429 flood that outnumbers every 5xx, a hotspot at exactly the high-traffic line (an integer comparison), a WARN template growing faster than any ERROR, quoted subjects and hex ids that change the mask, a NAT scraper and a retry storm that make request counts pick the wrong endpoint, a near-duplicate incident that ties only after normalization, and a tie broken by name in the root cause. The data comes from seeded generators that assert each trap changes the answer; the files in \texttt{use-cases/files/} are the source of truth. All five tasks pass \texttt{./run.sh check} on cases 001 to 005, the cases it accepts. Cases 006 to 010 pass the same checks with \texttt{check.py}'s case list widened to ten locally; the committed \texttt{check.py} is unchanged.
+
+As an independent check of the new answers, a fresh coding agent that had seen neither the generators nor the verifiers got only each task's \texttt{SKILL.md} and the prompts and files of cases 006 to 010, wrote its own code, and computed every answer; each matched the verifier's expected answer exactly, ties included.
+
+The cases and verifiers were written by a coding agent (Claude Code) from these two prompts of mine, quoted verbatim:
+
+\paragraph{The handoff prompt.}
+\input{quoted_handoff.tex}
+\smallskip\noindent The \texttt{\$<amount>} placeholder was later set to \$30 (in the second prompt).
+
+\paragraph{The go, with four fixes.}
+\input{quoted_go-with-changes.tex}
+
+\section*{3. Your Idea and Hypothesis}
+% 1--2 paragraphs: the idea, a concrete hypothesis, and the mechanism behind the expected improvement.
+In the DeepSeek pilot, Codex never printed a whole file: it ran \texttt{head} and \texttt{wc}, then wrote a Python script, often more than once, to count. Each step is a model call that resends the whole conversation. The idea is a tool that answers the counting question in one call: \texttt{query} reads a CSV, JSONL or log file and returns its columns, its row count, and exact value counts and distinct counts per column, with an optional filter, grouping, and a distinct count per group.
+
+Hypothesis: on tasks whose answer is a count or a group-by over a table, the tool replaces the look-then-script loop, so the agent makes fewer model calls and finishes sooner, with no loss of accuracy since the counts are exact. On tasks the tool does not fit, it should cost a little: its definition and prompt add input tokens to every model call.
+
+\paragraph{Why the sketch idea was dropped.} My first idea, in the handoff prompt quoted in section 2, was a tool that profiles files with streaming sketches: Misra-Gries for the top values and HyperLogLog for distinct counts. I dropped it for three reasons. Every skill asks for an exact answer, such as an exact count of users or the one endpoint with the most errors, so an approximate count can make the answer wrong. The files are small enough to count exactly: the largest case file has \LargestFileLines{} lines, and one pass over it is cheap. And Task 0 showed that the cost lies in round trips: Codex and pi looked at a file's head and counted with scripts, and each model call resends the conversation. pi's DeepSeek runs averaged \cmp{Pi}{All}{\Ds}{Calls} model calls and \cmp{Pi}{All}{\Ds}{Input} input tokens per run.
+
+\section*{4. Dataset Design and Variation}
+% Why your tasks suffice, how they vary, and how the evaluation measures your idea and not something else.
+The fifty cases vary file size, column layout and trap, and the five tasks split into two the tool fits and three it does not, so the evaluation measures where the tool helps and what it costs where it does not. Every run of both harnesses gets the same files, prompt, skill, model and sandbox; only the added tool and four sentences of system prompt differ. Accuracy serves as a guard: the baseline is already near the ceiling on DeepSeek, so the question is whether the same answers come with fewer model calls and less time.
+
+\section*{5. Baseline and Fair Comparisons}
+% The baseline (with links), its numbers, and the same model, cases and settings for both.
+The baseline is the benchmark's pi harness (\href{https://www.npmjs.com/package/@earendil-works/pi-coding-agent}{\texttt{@earendil-works/pi-coding-agent}} 1.8.0, the release that \href{https://github.com/RUSH-LAB/nanoagent/tree/student-benchmark/benchmark/pi-runner}{\texttt{benchmark/pi-runner/}} bundles), which data-query builds on. I chose pi over Codex because on DeepSeek in Task 0 pi was as accurate as Codex with fewer input tokens, and because pi offers an MCP tool directly, while Codex hides it behind a \texttt{tool\_search} call that adds a step to every run. Both harnesses ran every case three times on each model, with the same settings:
+\begin{verbatim}
+./run.sh sweep 'tasks=[...]' 'harnesses=[pi,data-query]' 'models=[<model>]'
+  repeats=3
+\end{verbatim}
+\paragraph{What was chosen after seeing data.} There is no held-out set: every choice below was made on the same fifty cases the comparison reports. The harness was built in parallel with Task 0. Its first version was built on Codex (0.167.0+b7712022) and smoke-tested on DeepSeek on case 006 of each task, which is in the evaluation set; those five runs appear in section 0's tables and in no comparison. Its base, pi, and its first prompt were then chosen and smoke-tested on the same five cases; those five runs of the chosen version are the first runs of their cases, so they are among the three that count. The second prompt (version 2, the follow-up in section 8) was changed after seeing the first version's results on Qwen. Both prompts are in the appendix.
+
+No run was lost to the key's credit, so every case has three finished runs on each harness and model; where pi had more (its Qwen sweeps for Task 0 and for the comparison overlapped), only each case's first three count.
+
+\section*{6. Harness Modifications}
+% Exactly what you changed in the harness and where it fits.
+data-query is a variant (\texttt{harnesses/data-query/}): \texttt{harness.yaml} names pi as its base, adds one MCP server, and adds four sentences to the system prompt, none naming a task or an answer: use the query tool to count, filter or group a data file, since one call answers exact counts; use \texttt{group\_by} with \texttt{distinct} for distinct values per group; answer from the tool's exact counts without checking them again with a script; and \texttt{/tmp} is not writable, so scratch files go in the working directory. The server, \texttt{query\_server.py}, is standard-library Python that speaks MCP over stdio and reads the whole file on every call (no sampling). Version 2, the follow-up of section 8, is a separate variant, \texttt{harnesses/data-query-v2/}, with the same server and two prompt lines changed, so version 1 stays in \texttt{harnesses/data-query/} as it ran and its runs stay reproducible. Nothing in \texttt{benchmark/} changes for either; the only change there is the Qwen model entry.
+
+\section*{7. Evaluation Metrics}
+% Your 2--3 primary metrics, why, and how stable they are across repeats.
+The primary metrics are model calls per run, which counts the round trips the tool is meant to remove, and wall time per run; accuracy is the guard. Tool calls and input tokens are reported too, since the tool can raise both. Each mean is over a task's thirty runs (ten cases, three repeats), and the tables give the standard deviation over those runs for model calls and seconds; it mixes the spread across cases with the spread across repeats, so it is an upper bound on the noise between repeats.
+
+To test the differences, I pair the harnesses by case on each model. For model calls and seconds, each case gives the difference of the two harnesses' means over its three runs (data-query minus pi), and the tests table gives the mean of those differences over the cases with a 95\% bootstrap confidence interval (10,000 resamples of the cases, seed 0); a difference is significant when its interval excludes zero. For accuracy, a case is a win for data-query when more of its three runs are right than pi's, a loss when fewer, and a tie otherwise, and an exact two-sided sign test on wins against losses gives a $p$-value, significant below 0.05. Seconds on Qwen are not read: runs on both harnesses hit the time limit (\cmp{Pi}{All}{\Qw}{Timeouts} of pi's and \cmp{DataQuery}{All}{\Qw}{Timeouts} of data-query's), and the laptop slept for half an hour during the Qwen sweeps.
+
+\section*{8. Experimental Results}
+% 1--2 paragraphs per task: your method against the baseline on the same model.
+The main comparison is data-query as first built (version 1.8.0+11eec434) against pi. Figure~\ref{fig:calls} shows the DeepSeek means per task for pi and both versions. The first table gives each task's means, the second the paired tests of section 7, negative where data-query made fewer model calls or took less time.
+
+\input{comparison.tex}
+
+\paragraph{Paired tests.} W/L/T: the cases where data-query got more, fewer or as many of its three runs right as pi.
+\input{stats.tex}
+
+\paragraph{heavy-hitters.} On DeepSeek both harnesses got every run right, and data-query called the tool in \cmp{DataQuery}{HeavyHitters}{\Ds}{Queried} of its \cmp{DataQuery}{HeavyHitters}{\Ds}{Runs} runs. Model calls fell from \cmp{Pi}{HeavyHitters}{\Ds}{Calls} to \cmp{DataQuery}{HeavyHitters}{\Ds}{Calls} per run (\stat{HeavyHitters}{\Ds}{Calls}, \ci{HeavyHitters}{\Ds}{Calls}) and seconds from \cmp{Pi}{HeavyHitters}{\Ds}{Seconds} to \cmp{DataQuery}{HeavyHitters}{\Ds}{Seconds} (\stat{HeavyHitters}{\Ds}{Seconds}, \ci{HeavyHitters}{\Ds}{Seconds}), both significant. Tool calls rose from \cmp{Pi}{HeavyHitters}{\Ds}{Tools} to \cmp{DataQuery}{HeavyHitters}{\Ds}{Tools} and input tokens from \cmp{Pi}{HeavyHitters}{\Ds}{Input} to \cmp{DataQuery}{HeavyHitters}{\Ds}{Input}, since the model often sends several queries in one model call. On Qwen data-query also made significantly fewer model calls (\stat{HeavyHitters}{\Qw}{Calls}, \ci{HeavyHitters}{\Qw}{Calls}), and got \cmp{DataQuery}{HeavyHitters}{\Qw}{Right} runs right against pi's \cmp{Pi}{HeavyHitters}{\Qw}{Right}, with \stat{HeavyHitters}{\Qw}{Wins} wins and \stat{HeavyHitters}{\Qw}{Losses} losses over cases ($p = \num{StatHeavyHitters\Qw P}$), not significant.
+
+\paragraph{log-templates.} The tool does not fit, since masking each line is text work, and on DeepSeek data-query called it in only \cmp{DataQuery}{LogTemplates}{\Ds}{Queried} of \cmp{DataQuery}{LogTemplates}{\Ds}{Runs} runs. Neither model calls (\stat{LogTemplates}{\Ds}{Calls}, \ci{LogTemplates}{\Ds}{Calls}) nor seconds (\stat{LogTemplates}{\Ds}{Seconds}, \ci{LogTemplates}{\Ds}{Seconds}) differ significantly, while input tokens rose from \cmp{Pi}{LogTemplates}{\Ds}{Input} to \cmp{DataQuery}{LogTemplates}{\Ds}{Input} per run: the tool's definition and the added prompt ride along on every model call. On Qwen neither accuracy (\cmp{DataQuery}{LogTemplates}{\Qw}{Right} right against \cmp{Pi}{LogTemplates}{\Qw}{Right}, $p = \num{StatLogTemplates\Qw P}$) nor model calls (\ci{LogTemplates}{\Qw}{Calls}) differ significantly.
+
+\paragraph{blast-radius.} The tool fits best here: one query with \texttt{group\_by} and \texttt{distinct} answers the case. On DeepSeek, with every run right on both harnesses, model calls fell from \cmp{Pi}{BlastRadius}{\Ds}{Calls} to \cmp{DataQuery}{BlastRadius}{\Ds}{Calls} (\stat{BlastRadius}{\Ds}{Calls}, \ci{BlastRadius}{\Ds}{Calls}), seconds from \cmp{Pi}{BlastRadius}{\Ds}{Seconds} to \cmp{DataQuery}{BlastRadius}{\Ds}{Seconds} (\stat{BlastRadius}{\Ds}{Seconds}, \ci{BlastRadius}{\Ds}{Seconds}), both significant, and input tokens from \cmp{Pi}{BlastRadius}{\Ds}{Input} to \cmp{DataQuery}{BlastRadius}{\Ds}{Input}. On Qwen it is the one significant loss: data-query got \cmp{DataQuery}{BlastRadius}{\Qw}{Right} of \cmp{DataQuery}{BlastRadius}{\Qw}{Runs} runs right against pi's \cmp{Pi}{BlastRadius}{\Qw}{Right}, with \stat{BlastRadius}{\Qw}{Wins} wins and \stat{BlastRadius}{\Qw}{Losses} losses over cases ($p = \num{StatBlastRadius\Qw P}$). \cmp{DataQuery}{BlastRadius}{\Qw}{Noanswer} of its runs ended with no \texttt{<answer>} block, and only \cmp{DataQuery}{BlastRadius}{\Qw}{Skill} of them opened the skill, which gives the answer format, against \cmp{Pi}{BlastRadius}{\Qw}{Skill} of pi's. The transcripts state the right endpoint and user totals in prose: the model went straight to the tool and never learned the format, and the prompt's ``no need to look at the file first'' plausibly encourages that on this model.
+
+\paragraph{similar-incidents.} The tool cannot compute text similarity, and on DeepSeek data-query never called it (\cmp{DataQuery}{SimilarIncidents}{\Ds}{Queried} of \cmp{DataQuery}{SimilarIncidents}{\Ds}{Runs} runs). Model calls still fell slightly and significantly (\stat{SimilarIncidents}{\Ds}{Calls}, \ci{SimilarIncidents}{\Ds}{Calls}), with seconds not significantly different (\ci{SimilarIncidents}{\Ds}{Seconds}); with the tool unused, that drop comes from the added prompt, and the data-query runs did run fewer shell commands. Input tokens rose from \cmp{Pi}{SimilarIncidents}{\Ds}{Input} to \cmp{DataQuery}{SimilarIncidents}{\Ds}{Input}. On Qwen data-query called the tool in \cmp{DataQuery}{SimilarIncidents}{\Qw}{Queried} of \cmp{DataQuery}{SimilarIncidents}{\Qw}{Runs} runs, model calls rose significantly (\stat{SimilarIncidents}{\Qw}{Calls}, \ci{SimilarIncidents}{\Qw}{Calls}), and accuracy did not differ significantly (\cmp{DataQuery}{SimilarIncidents}{\Qw}{Right} right against \cmp{Pi}{SimilarIncidents}{\Qw}{Right}, $p = \num{StatSimilarIncidents\Qw P}$).
+
+\paragraph{root-cause.} On DeepSeek data-query called the tool in \cmp{DataQuery}{RootCause}{\Ds}{Queried} of \cmp{DataQuery}{RootCause}{\Ds}{Runs} runs, to read the alerts, but the graph walk is the work, and neither model calls (\ci{RootCause}{\Ds}{Calls}) nor seconds (\ci{RootCause}{\Ds}{Seconds}) differ significantly; input tokens rose from \cmp{Pi}{RootCause}{\Ds}{Input} to \cmp{DataQuery}{RootCause}{\Ds}{Input}. On Qwen data-query called it in \cmp{DataQuery}{RootCause}{\Qw}{Queried} of \cmp{DataQuery}{RootCause}{\Qw}{Runs} runs and made significantly more model calls (\stat{RootCause}{\Qw}{Calls}, \ci{RootCause}{\Qw}{Calls}), with accuracy not significantly different (\cmp{DataQuery}{RootCause}{\Qw}{Right} right against \cmp{Pi}{RootCause}{\Qw}{Right}, $p = \num{StatRootCause\Qw P}$).
+
+\paragraph{All tasks.} On DeepSeek data-query answered every case pi answered, \cmp{DataQuery}{All}{\Ds}{Right} of \cmp{DataQuery}{All}{\Ds}{Runs} against \cmp{Pi}{All}{\Ds}{Right} of \cmp{Pi}{All}{\Ds}{Runs}, with fewer model calls and less wall time: \cmp{DataQuery}{All}{\Ds}{Calls} model calls per run against \cmp{Pi}{All}{\Ds}{Calls} (\cmp{Change}{All}{\Ds}{Calls}\% fewer; \stat{All}{\Ds}{Calls}, \ci{All}{\Ds}{Calls}) and \cmp{DataQuery}{All}{\Ds}{Seconds} seconds against \cmp{Pi}{All}{\Ds}{Seconds} (\cmp{Change}{All}{\Ds}{Seconds}\% less; \stat{All}{\Ds}{Seconds}, \ci{All}{\Ds}{Seconds}), both significant, at \cmp{Change}{All}{\Ds}{Cost}\% lower cost. Tool calls rose slightly, \cmp{DataQuery}{All}{\Ds}{Tools} per run against \cmp{Pi}{All}{\Ds}{Tools}, and input tokens rose \cmp{Change}{All}{\Ds}{Input}\%, on the tasks where the tool is rarely or never used. On Qwen data-query got \cmp{DataQuery}{All}{\Qw}{Right} of \cmp{DataQuery}{All}{\Qw}{Runs} right against pi's \cmp{Pi}{All}{\Qw}{Right}; over all cases that is \stat{All}{\Qw}{Wins} wins and \stat{All}{\Qw}{Losses} losses ($p = \num{StatAll\Qw P}$), not significant, the loss coming from blast-radius. Most failures on both harnesses are a final reply with no \texttt{<answer>} block (\cmp{DataQuery}{All}{\Qw}{Noanswer} runs for data-query, \cmp{Pi}{All}{\Qw}{Noanswer} for pi). Model calls over all tasks did not differ significantly (\ci{All}{\Qw}{Calls}); tool calls rose \cmp{Change}{All}{\Qw}{Tools}\%, while input tokens fell \cmp{Change}{All}{\Qw}{Input}\% and cost \cmp{Change}{All}{\Qw}{Cost}\%, mostly because pi's log-templates runs ran long.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}\label{fig:main}
+\end{figure}
+
+\subsection*{Follow-up: data-query version 2}
+Version 2 (1.8.0+bf58bb4c, \texttt{harnesses/data-query-v2/}) was written after seeing version 1's results on Qwen, so it is a follow-up whose hypothesis came from those results, and it is measured on the same fifty cases, with no held-out set. It has the same tool and changes two lines of the prompt (appendix): ``there is no need to look at the file first or write a script'' becomes ``there is no need to write a script'', and a general line is added, ``Before answering, read the task's skill and give the answer in the format it asks for.'' Neither line names a task. It ran every case three times on each model, the morning after the pi runs it is compared with; those pi runs are the same as above, so what the provider did differently between the two days is not held fixed. The tables have the same form as above, with version 2 in place of version 1.
+
+\input{comparison_v2.tex}
+
+\paragraph{Paired tests, version 2 against pi.}
+\input{stats_v2.tex}
+
+\paragraph{DeepSeek.} Version 2 got every run right, as pi and version 1 did. Its seconds per run fell significantly over all tasks (\stat{VTwoAll}{\Ds}{Seconds}, \ci{VTwoAll}{\Ds}{Seconds}), but its model calls no longer did (\stat{VTwoAll}{\Ds}{Calls}, \ci{VTwoAll}{\Ds}{Calls}), against version 1's significant drop: the gains on heavy-hitters (\ci{VTwoHeavyHitters}{\Ds}{Calls}) and blast-radius (\ci{VTwoBlastRadius}{\Ds}{Calls}) held, while root-cause now took significantly more model calls than pi (\stat{VTwoRootCause}{\Ds}{Calls}, \ci{VTwoRootCause}{\Ds}{Calls}; \cmp{DataQueryVTwo}{RootCause}{\Ds}{Calls} per run against version 1's \cmp{DataQuery}{RootCause}{\Ds}{Calls}), where it queried the alerts in \cmp{DataQueryVTwo}{RootCause}{\Ds}{Queried} of \cmp{DataQueryVTwo}{RootCause}{\Ds}{Runs} runs against version 1's \cmp{DataQuery}{RootCause}{\Ds}{Queried}. Input tokens rose \cmp{ChangeVTwo}{All}{\Ds}{Input}\% over pi's.
+
+\paragraph{Qwen.} Version 2 got \cmp{DataQueryVTwo}{All}{\Qw}{Right} of \cmp{DataQueryVTwo}{All}{\Qw}{Runs} runs right against pi's \cmp{Pi}{All}{\Qw}{Right} and version 1's \cmp{DataQuery}{All}{\Qw}{Right}: \stat{VTwoAll}{\Qw}{Wins} wins and \stat{VTwoAll}{\Qw}{Losses} losses over cases ($p = \num{StatVTwoAll\Qw P}$), significant. By task, the gain is significant on similar-incidents (\cmp{DataQueryVTwo}{SimilarIncidents}{\Qw}{Right} against \cmp{Pi}{SimilarIncidents}{\Qw}{Right}, $p = \num{StatVTwoSimilarIncidents\Qw P}$) and root-cause (\cmp{DataQueryVTwo}{RootCause}{\Qw}{Right} against \cmp{Pi}{RootCause}{\Qw}{Right}, $p = \num{StatVTwoRootCause\Qw P}$), and not on heavy-hitters ($p = \num{StatVTwoHeavyHitters\Qw P}$) or log-templates ($p = \num{StatVTwoLogTemplates\Qw P}$). The runs with no \texttt{<answer>} block fell from version 1's \cmp{DataQuery}{All}{\Qw}{Noanswer} to \cmp{DataQueryVTwo}{All}{\Qw}{Noanswer}, and the runs that opened the skill rose from \cmp{DataQuery}{All}{\Qw}{Skill} to \cmp{DataQueryVTwo}{All}{\Qw}{Skill}. Blast-radius, the task the change was aimed at, recovered from version 1's \cmp{DataQuery}{BlastRadius}{\Qw}{Right} right to \cmp{DataQueryVTwo}{BlastRadius}{\Qw}{Right}, no longer significantly different from pi's \cmp{Pi}{BlastRadius}{\Qw}{Right} ($p = \num{StatVTwoBlastRadius\Qw P}$); but only \cmp{DataQueryVTwo}{BlastRadius}{\Qw}{Skill} of its runs opened the skill despite the new line, and \cmp{DataQueryVTwo}{BlastRadius}{\Qw}{Noanswer} still ended with no answer block. Model calls over all tasks did not differ significantly (\ci{VTwoAll}{\Qw}{Calls}): fewer on heavy-hitters (\ci{VTwoHeavyHitters}{\Qw}{Calls}), more on similar-incidents (\ci{VTwoSimilarIncidents}{\Qw}{Calls}) and root-cause (\ci{VTwoRootCause}{\Qw}{Calls}), each significant. \cmp{DataQueryVTwo}{All}{\Qw}{Timeouts} version 2 runs hit the time limit, so, as for version 1, seconds on Qwen are not read.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{calls_plot.pdf}
+  \caption{DeepSeek, per task: mean model calls and seconds per run for pi, data-query (version 1) and data-query-v2 (version 2), over each case's three runs. A variant's error bar is the paired 95\% bootstrap interval of its difference from pi (the tests tables), placed around its own mean; a variant whose interval does not reach the height of pi's bar differs significantly (\texttt{make\_comparison.py}).}\label{fig:calls}
+\end{figure}
+
+\section*{9. Conclusion}
+% 1 paragraph: what the experiments show and why the evidence supports it.
+On DeepSeek, an exact query tool does what it was built for: the same answers in significantly fewer model calls and less time, by paired tests over three repeats of every case on the same model, cases and settings, with the gain on the two tasks the tool fits. It has costs: tool calls rise slightly, and input tokens rise wherever the tool is offered but not used. Its effect also depends on the model: on Qwen 3.7 Flash it cut model calls on heavy-hitters but added them on similar-incidents and root-cause, and on blast-radius its prompt sent the model to the tool past the skill's output format, a significant loss of accuracy. A follow-up, version 2, written after those Qwen results, drops the line that told the model to skip looking and adds one telling it to read the skill and follow its answer format. On Qwen it got significantly more runs right than pi (\stat{VTwoAll}{\Qw}{Wins} case wins, \stat{VTwoAll}{\Qw}{Losses} losses) and closed most of version 1's blast-radius gap; on DeepSeek it kept every answer and the time saved, and its model calls no longer differed significantly from pi's, since on root-cause it queried the alerts more often and took more calls than pi. Because version 2 was shaped by the same cases it was measured on, and ran a day after pi, its Qwen gain is a lead that a held-out test has to confirm; the main finding stays version 1's on DeepSeek.
+
+\appendix
+\section*{Appendix: data-query's system prompts}
+Each version's whole system prompt, as its first run's transcript records it: the benchmark's line, then the variant's addition.
+
+\paragraph{Version 1 (1.8.0+11eec434), the main comparison.}
+\input{system_prompt_v1.tex}
+
+\paragraph{Version 2 (1.8.0+bf58bb4c), the follow-up.}
+\input{system_prompt_v2.tex}
+
+\end{document}

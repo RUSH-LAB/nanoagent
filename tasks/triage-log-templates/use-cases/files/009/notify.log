@@ -1,0 +1,900 @@
+2026-06-30T07:15:34.935Z INFO api GET /v1/notifications 200 53ms
+2026-06-30T07:15:37.522Z ERROR scheduler Job 67f50b40-6c8e-4102-9b12-3405565a6a88 missed its window by 82s
+2026-06-30T07:15:39.718Z INFO api GET /v1/notifications 304 112ms
+2026-06-30T07:15:41.937Z INFO scheduler Queued "Confirm your email address" for user 732149
+2026-06-30T07:15:42.449Z INFO api GET /v1/notifications 304 83ms
+2026-06-30T07:15:44.699Z INFO api GET /v1/notifications 200 56ms
+2026-06-30T07:15:45.006Z INFO scheduler Queued "Reset your password" for user 629424
+2026-06-30T07:15:47.368Z INFO api GET /v1/notifications 304 103ms
+2026-06-30T07:15:47.622Z INFO mailer Delivered message 1e42dfc5-3001-4289-945e-59e8f57eb0e1 in 482ms
+2026-06-30T07:15:48.736Z INFO scheduler Queued "Your parcel is out for delivery" for user 799587
+2026-06-30T07:15:49.816Z INFO api GET /v1/notifications 200 125ms
+2026-06-30T07:15:52.177Z INFO api GET /v1/notifications 200 112ms
+2026-06-30T07:15:54.094Z INFO scheduler Queued "Payment received for order 92782" for user 776078
+2026-06-30T07:15:54.286Z WARN mailer Relay 10.20.1.8:587 slow, 4s to accept
+2026-06-30T07:15:54.899Z INFO mailer Delivered message 2e85fda9-7657-4275-8871-150644ba4b79 in 462ms
+2026-06-30T07:15:56.098Z INFO mailer Delivered message 1b3e4887-6b93-4179-b894-2f01353d8cb7 in 655ms
+2026-06-30T07:15:58.403Z INFO api GET /v1/notifications 304 141ms
+2026-06-30T07:15:59.355Z INFO mailer Delivered message 6f709d6e-f38f-4f33-80aa-bb04a3f16108 in 792ms
+2026-06-30T07:15:59.669Z INFO mailer Delivered message 0cd23296-9ba9-41bf-919f-f369cf21bc2a in 579ms
+2026-06-30T07:16:02.069Z INFO mailer Delivered message a79cd327-54f2-4037-9632-b315af8fb112 in 145ms
+2026-06-30T07:16:02.601Z ERROR scheduler Job f128e885-d4cd-45c6-acbe-7e39ef8d6054 missed its window by 20s
+2026-06-30T07:16:02.896Z INFO mailer Delivered message 9c855491-4db2-4cef-9c29-da8d68a1dc06 in 712ms
+2026-06-30T07:16:03.515Z INFO mailer Delivered message 6b52c83d-9197-4d7a-bd70-1aba522c4ee4 in 111ms
+2026-06-30T07:16:04.451Z INFO api GET /v1/notifications 200 113ms
+2026-06-30T07:16:06.319Z INFO scheduler Queued "Your subscription renews on the 28th" for user 633660
+2026-06-30T07:16:08.066Z INFO mailer Delivered message 11002681-d27e-4848-8926-c08d42bc2087 in 720ms
+2026-06-30T07:16:09.208Z INFO mailer Delivered message b254127c-a17b-414c-acb0-3627aae01d67 in 483ms
+2026-06-30T07:16:11.698Z INFO scheduler Queued "Welcome to Fernway" for user 548432
+2026-06-30T07:16:12.264Z INFO scheduler Queued "Your subscription renews on the 17th" for user 627798
+2026-06-30T07:16:14.006Z INFO mailer Delivered message 0dd6362b-9584-4553-a7dc-6f8e64c58a28 in 243ms
+2026-06-30T07:16:15.139Z INFO api GET /v1/notifications 200 87ms
+2026-06-30T07:16:16.888Z INFO scheduler Queued "Your refund of 246.73 EUR is on its way" for user 134101
+2026-06-30T07:16:19.473Z INFO mailer Delivered message 299b75e4-61cd-44c5-8ac5-2e4d9a64ed58 in 235ms
+2026-06-30T07:16:20.776Z INFO mailer Delivered message ba9ea5d7-8403-4478-831a-c13e9321ca46 in 170ms
+2026-06-30T07:16:21.063Z INFO scheduler Queued "Confirm your email address" for user 759326
+2026-06-30T07:16:21.687Z INFO api GET /v1/notifications 200 197ms
+2026-06-30T07:16:22.951Z INFO api GET /v1/notifications 200 71ms
+2026-06-30T07:16:23.248Z INFO mailer Delivered message c8228425-214d-4e8d-93f3-f66391194204 in 637ms
+2026-06-30T07:16:23.431Z INFO api GET /v1/notifications 304 88ms
+2026-06-30T07:16:23.764Z INFO scheduler Queued "Confirm your email address" for user 807586
+2026-06-30T07:16:25.532Z INFO api GET /v1/notifications 200 25ms
+2026-06-30T07:16:26.842Z INFO mailer Delivered message 0c4daf5c-e508-46da-976d-66edd0d16001 in 743ms
+2026-06-30T07:16:27.478Z INFO api GET /v1/notifications 304 152ms
+2026-06-30T07:16:28.258Z INFO mailer Delivered message 3fffe92e-4dc4-4139-a383-a2fcbe028169 in 132ms
+2026-06-30T07:16:30.255Z INFO mailer Delivered message dcdcca8a-ed08-4510-bcc6-407a47ac0bbd in 262ms
+2026-06-30T07:16:30.894Z INFO mailer Delivered message 70b73c44-a134-4a1f-9fab-2bd0ff22eb96 in 585ms
+2026-06-30T07:16:33.256Z ERROR scheduler Job 65ebdc1d-835c-425d-b63e-9ff7be5600c3 missed its window by 7s
+2026-06-30T07:16:33.893Z INFO api GET /v1/notifications 200 133ms
+2026-06-30T07:16:35.494Z INFO api GET /v1/notifications 304 92ms
+2026-06-30T07:16:36.467Z ERROR scheduler Job 99fb43da-ffb7-4783-b31b-59b516827e02 missed its window by 48s
+2026-06-30T07:16:38.571Z INFO api GET /v1/notifications 304 129ms
+2026-06-30T07:16:39.128Z INFO scheduler Queued "Welcome to Fernway" for user 892104
+2026-06-30T07:16:40.860Z ERROR api Rate limit exceeded for client 5188 on route /v1/notifications
+2026-06-30T07:16:41.718Z INFO scheduler Queued "Payment received for order 68212" for user 233066
+2026-06-30T07:16:43.797Z INFO mailer Delivered message 9a3f3d3b-1690-449d-8ddf-9edf0e25ce64 in 875ms
+2026-06-30T07:16:45.313Z INFO scheduler Queued "Rate your last delivery" for user 601724
+2026-06-30T07:16:47.714Z INFO mailer Delivered message 2f6995e0-d49f-4249-8445-b1f566e4df44 in 492ms
+2026-06-30T07:16:48.871Z INFO api GET /v1/notifications 200 159ms
+2026-06-30T07:16:49.734Z INFO mailer Delivered message df74d6ad-fad2-43d1-aa9e-a1a8f84a8a7b in 893ms
+2026-06-30T07:16:50.892Z INFO api GET /v1/notifications 304 130ms
+2026-06-30T07:16:52.310Z INFO api GET /v1/notifications 304 13ms
+2026-06-30T07:16:53.338Z INFO scheduler Queued "Reset your password" for user 892029
+2026-06-30T07:16:55.000Z WARN mailer Relay 10.20.1.8:587 slow, 24s to accept
+2026-06-30T07:16:55.218Z INFO mailer Delivered message 941fa4c3-2d18-4501-a083-524ed5536db9 in 224ms
+2026-06-30T07:16:57.264Z INFO mailer Delivered message 2889450b-62fd-4169-a05b-c89d5727bbe8 in 566ms
+2026-06-30T07:16:58.663Z INFO scheduler Queued "Your parcel is out for delivery" for user 540535
+2026-06-30T07:17:00.637Z INFO mailer Delivered message f02663fb-58bb-44eb-a208-1d07600a1362 in 308ms
+2026-06-30T07:17:01.026Z INFO mailer Delivered message 6ef88f53-65b0-4d95-8311-805eaf4aab64 in 860ms
+2026-06-30T07:17:02.656Z INFO scheduler Queued "Your refund of 46.01 EUR is on its way" for user 575607
+2026-06-30T07:17:03.910Z INFO scheduler Queued "Receipt for invoice INV-30169" for user 150098
+2026-06-30T07:17:05.658Z INFO mailer Delivered message 2d621fe4-a078-48c2-bf6a-872316abfae1 in 280ms
+2026-06-30T07:17:07.156Z INFO api GET /v1/notifications 200 60ms
+2026-06-30T07:17:09.409Z INFO scheduler Queued "Payment received for order 23183" for user 810528
+2026-06-30T07:17:09.923Z INFO api GET /v1/notifications 200 50ms
+2026-06-30T07:17:11.718Z INFO api GET /v1/notifications 304 55ms
+2026-06-30T07:17:14.040Z INFO mailer Delivered message 3c7a3726-38fd-4038-bc6f-df831a244dac in 440ms
+2026-06-30T07:17:15.298Z INFO api GET /v1/notifications 304 92ms
+2026-06-30T07:17:17.833Z INFO scheduler Queued "Your order 46682 has shipped" for user 405237
+2026-06-30T07:17:20.416Z INFO mailer Delivered message a36754cb-8b31-4673-a359-6cdf92d7b3e6 in 879ms
+2026-06-30T07:17:22.659Z INFO api GET /v1/notifications 304 100ms
+2026-06-30T07:17:24.475Z ERROR api Rate limit exceeded for client 1288 on route /v1/notifications
+2026-06-30T07:17:25.243Z INFO scheduler Queued "Rate your last delivery" for user 667330
+2026-06-30T07:17:27.714Z INFO scheduler Queued "Payment received for order 31389" for user 986406
+2026-06-30T07:17:28.009Z INFO mailer Delivered message d25d22ac-a948-4107-8cff-a9af85335f47 in 682ms
+2026-06-30T07:17:29.453Z INFO mailer Delivered message f10693aa-a5e4-4901-a74d-f762b8219b8f in 234ms
+2026-06-30T07:17:30.506Z INFO api GET /v1/notifications 200 97ms
+2026-06-30T07:17:30.995Z INFO scheduler Queued "We miss you" for user 322710
+2026-06-30T07:17:31.562Z INFO mailer Delivered message 64f9b3db-3a92-440e-815c-41d502d5408d in 457ms
+2026-06-30T07:17:32.191Z INFO mailer Delivered message 4e9c9304-f188-40b1-bdc0-e4001af0389c in 611ms
+2026-06-30T07:17:32.403Z INFO mailer Delivered message a28d3c24-5d48-426e-b8fd-c7a65d0aa9b0 in 192ms
+2026-06-30T07:17:32.917Z INFO mailer Delivered message 506860f4-aae3-4e88-99d0-dc949a4e3eaa in 844ms
+2026-06-30T07:17:34.485Z INFO scheduler Queued "Payment received for order 58870" for user 196057
+2026-06-30T07:17:36.622Z INFO mailer Delivered message 44919df1-b851-4adf-9356-53201c60d1c4 in 110ms
+2026-06-30T07:17:37.891Z INFO mailer Delivered message 15a9e78d-79a4-4999-a047-e92eb9c64c4d in 855ms
+2026-06-30T07:17:38.945Z INFO api GET /v1/notifications 304 158ms
+2026-06-30T07:17:40.589Z INFO scheduler Queued "Rate your last delivery" for user 325310
+2026-06-30T07:17:42.768Z INFO api GET /v1/notifications 200 31ms
+2026-06-30T07:17:44.182Z INFO api GET /v1/notifications 200 136ms
+2026-06-30T07:17:46.511Z INFO mailer Delivered message 5ce859cd-2d46-4397-91ea-e1475d67b3d1 in 654ms
+2026-06-30T07:17:47.945Z INFO scheduler Queued "Your parcel is out for delivery" for user 459427
+2026-06-30T07:17:48.113Z INFO api GET /v1/notifications 304 131ms
+2026-06-30T07:17:50.323Z INFO scheduler Queued "Your subscription renews on the 10th" for user 931268
+2026-06-30T07:17:51.412Z INFO api GET /v1/notifications 200 183ms
+2026-06-30T07:17:52.209Z INFO mailer Delivered message b35d4b19-89d0-41da-b3a3-e9404f29691b in 601ms
+2026-06-30T07:17:52.627Z INFO scheduler Queued "Receipt for invoice INV-78565" for user 423842
+2026-06-30T07:17:54.636Z INFO api GET /v1/notifications 304 58ms
+2026-06-30T07:17:55.456Z INFO scheduler Queued "Confirm your email address" for user 588386
+2026-06-30T07:17:56.268Z ERROR scheduler Job eb27f1d8-3f87-4a7b-bccd-a35b88d64940 missed its window by 66s
+2026-06-30T07:17:56.546Z INFO scheduler Queued "Rate your last delivery" for user 559226
+2026-06-30T07:17:58.270Z WARN mailer Relay 10.20.1.7:587 slow, 28s to accept
+2026-06-30T07:17:59.810Z INFO scheduler Queued "Receipt for invoice INV-40326" for user 919241
+2026-06-30T07:18:00.400Z INFO api GET /v1/notifications 304 30ms
+2026-06-30T07:18:02.512Z INFO mailer Delivered message b9dedd80-22c0-4f83-8b6a-35a44076f594 in 178ms
+2026-06-30T07:18:02.902Z INFO mailer Delivered message 8675306b-e7b1-451d-8437-ba7ca1c3a604 in 453ms
+2026-06-30T07:18:04.797Z INFO scheduler Queued "We miss you" for user 709877
+2026-06-30T07:18:07.190Z INFO mailer Delivered message d2e6dc99-e897-4bb5-a45e-e5d37b2c7416 in 534ms
+2026-06-30T07:18:08.728Z ERROR mailer Failed to send "Your parcel is out for delivery" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:18:09.019Z INFO scheduler Queued "Confirm your email address" for user 996937
+2026-06-30T07:18:10.656Z INFO api GET /v1/notifications 200 101ms
+2026-06-30T07:18:12.812Z INFO scheduler Queued "Your parcel is out for delivery" for user 978676
+2026-06-30T07:18:14.820Z INFO api GET /v1/notifications 200 67ms
+2026-06-30T07:18:17.286Z INFO api GET /v1/notifications 304 126ms
+2026-06-30T07:18:19.153Z INFO mailer Delivered message 11d0f40d-6b71-4630-8e7f-9bb108beafb5 in 844ms
+2026-06-30T07:18:19.371Z WARN mailer Relay 10.20.1.6:587 slow, 24s to accept
+2026-06-30T07:18:20.229Z INFO scheduler Queued "Order 84844 is delayed" for user 717828
+2026-06-30T07:18:21.844Z INFO mailer Delivered message d25e47e3-a0e7-4857-8e23-c1bc7b2f2653 in 81ms
+2026-06-30T07:18:23.905Z INFO mailer Delivered message e6f8968b-70bf-4471-a515-7df30ea622c5 in 736ms
+2026-06-30T07:18:25.917Z INFO scheduler Queued "Rate your last delivery" for user 833861
+2026-06-30T07:18:28.229Z INFO mailer Delivered message 515ae826-6b1d-4d1c-b909-8cca7cff404c in 357ms
+2026-06-30T07:18:28.714Z INFO mailer Delivered message 90499f04-d3e2-45d0-91a2-dd36f84d7327 in 802ms
+2026-06-30T07:18:29.582Z INFO scheduler Queued "Rate your last delivery" for user 715514
+2026-06-30T07:18:29.853Z INFO api GET /v1/notifications 200 43ms
+2026-06-30T07:18:30.931Z ERROR scheduler Job f228c44f-e099-4810-ad99-b9efcde9bd2d missed its window by 41s
+2026-06-30T07:18:32.030Z INFO mailer Delivered message 2a4305ea-d916-429e-b593-431b4f8054cb in 893ms
+2026-06-30T07:18:33.870Z INFO scheduler Queued "Confirm your email address" for user 253395
+2026-06-30T07:18:34.704Z INFO scheduler Queued "We miss you" for user 728110
+2026-06-30T07:18:34.904Z INFO scheduler Queued "Your order 79495 has shipped" for user 612405
+2026-06-30T07:18:36.938Z INFO api GET /v1/notifications 200 115ms
+2026-06-30T07:18:39.239Z INFO mailer Delivered message cb8fa9e1-b5c2-41bb-9911-af1f28aa7b18 in 850ms
+2026-06-30T07:18:41.181Z INFO mailer Delivered message 9c1d63f1-28aa-4cd2-a0b1-8b3618a23733 in 414ms
+2026-06-30T07:18:43.177Z INFO scheduler Queued "Welcome to Fernway" for user 847756
+2026-06-30T07:18:44.770Z INFO mailer Delivered message e976bc5d-ea1c-4712-a818-d1e3bb53a6c7 in 431ms
+2026-06-30T07:18:45.398Z INFO scheduler Queued "Your parcel is out for delivery" for user 176089
+2026-06-30T07:18:47.991Z INFO mailer Delivered message 21d9f06b-d4cc-4da6-a3e6-e123a415c5c2 in 657ms
+2026-06-30T07:18:50.302Z INFO scheduler Queued "Welcome to Fernway" for user 791290
+2026-06-30T07:18:51.736Z INFO api GET /v1/notifications 200 179ms
+2026-06-30T07:18:52.256Z INFO api GET /v1/notifications 304 117ms
+2026-06-30T07:18:53.962Z INFO api GET /v1/notifications 200 106ms
+2026-06-30T07:18:55.274Z INFO mailer Delivered message add8752d-76cf-46d5-8386-c898ef8929a5 in 808ms
+2026-06-30T07:18:56.321Z INFO mailer Delivered message 20276fd6-5168-49cb-8ad8-534ed492ba15 in 625ms
+2026-06-30T07:18:56.988Z INFO scheduler Queued "We miss you" for user 827761
+2026-06-30T07:18:59.574Z INFO mailer Delivered message 771640c8-59ba-44d8-bf9e-01323b5d970e in 666ms
+2026-06-30T07:19:01.769Z INFO scheduler Queued "We miss you" for user 468572
+2026-06-30T07:19:03.377Z INFO mailer Delivered message 058188eb-9407-4ed2-9e51-7f03e80cc7dc in 788ms
+2026-06-30T07:19:04.296Z INFO scheduler Queued "We miss you" for user 962742
+2026-06-30T07:19:04.494Z INFO mailer Delivered message 5296e78f-b818-4d6f-b77f-36146b7e3be0 in 157ms
+2026-06-30T07:19:04.877Z INFO mailer Delivered message 093acd01-308a-4035-bd87-d146a1be8de8 in 347ms
+2026-06-30T07:19:05.266Z INFO mailer Delivered message 72631a90-9ed4-4087-aaa6-b818ed4c1f2d in 819ms
+2026-06-30T07:19:05.716Z INFO mailer Delivered message 89ae11fc-8218-4edc-9068-9fdf6d0c1c4b in 727ms
+2026-06-30T07:19:08.040Z INFO mailer Delivered message c088b0d4-6a54-4772-93b1-afd30c7db4bd in 575ms
+2026-06-30T07:19:08.236Z INFO scheduler Queued "We miss you" for user 232159
+2026-06-30T07:19:09.790Z INFO api GET /v1/notifications 304 17ms
+2026-06-30T07:19:11.539Z INFO mailer Delivered message a34c4098-f9aa-421c-bc5e-b4a5feb16202 in 339ms
+2026-06-30T07:19:13.695Z INFO scheduler Queued "Payment received for order 68643" for user 156108
+2026-06-30T07:19:14.545Z ERROR api Rate limit exceeded for client 1875 on route /v1/notifications
+2026-06-30T07:19:15.655Z INFO mailer Delivered message 36394229-cfe9-4039-96b0-5f2b7928b49d in 302ms
+2026-06-30T07:19:17.937Z INFO mailer Delivered message 337ed570-a75d-44e8-96e0-12fc48a4be84 in 168ms
+2026-06-30T07:19:18.367Z INFO scheduler Queued "We miss you" for user 635142
+2026-06-30T07:19:20.227Z INFO scheduler Queued "Welcome to Fernway" for user 705415
+2026-06-30T07:19:21.830Z INFO scheduler Queued "Your parcel is out for delivery" for user 151852
+2026-06-30T07:19:23.872Z INFO scheduler Queued "Rate your last delivery" for user 714735
+2026-06-30T07:19:26.398Z INFO api GET /v1/notifications 200 150ms
+2026-06-30T07:19:27.836Z INFO scheduler Queued "Your parcel is out for delivery" for user 248048
+2026-06-30T07:19:30.292Z INFO api GET /v1/notifications 200 153ms
+2026-06-30T07:19:31.808Z INFO scheduler Queued "Your parcel is out for delivery" for user 580846
+2026-06-30T07:19:33.014Z INFO mailer Delivered message 3fa95823-8039-4a44-9e51-594eafb21d2d in 573ms
+2026-06-30T07:19:34.604Z INFO scheduler Queued "Your order 96576 has shipped" for user 238583
+2026-06-30T07:19:35.102Z INFO api GET /v1/notifications 304 18ms
+2026-06-30T07:19:35.994Z INFO mailer Delivered message 5af52791-424a-42c7-8f56-c7a26a1850cd in 578ms
+2026-06-30T07:19:37.397Z INFO scheduler Queued "Payment received for order 62405" for user 823414
+2026-06-30T07:19:38.846Z INFO scheduler Queued "Your refund of 276.57 EUR is on its way" for user 947494
+2026-06-30T07:19:41.307Z INFO scheduler Queued "Rate your last delivery" for user 189464
+2026-06-30T07:19:41.942Z INFO api GET /v1/notifications 200 171ms
+2026-06-30T07:19:44.143Z INFO mailer Delivered message ccde00ab-0db0-45ce-9d36-3c789e429f2d in 431ms
+2026-06-30T07:19:45.652Z INFO api GET /v1/notifications 200 166ms
+2026-06-30T07:19:46.245Z INFO api GET /v1/notifications 200 83ms
+2026-06-30T07:19:46.648Z ERROR api Rate limit exceeded for client 5986 on route /v1/notifications
+2026-06-30T07:19:48.629Z INFO api GET /v1/notifications 200 103ms
+2026-06-30T07:19:49.268Z INFO api GET /v1/notifications 304 72ms
+2026-06-30T07:19:49.799Z INFO api GET /v1/notifications 200 86ms
+2026-06-30T07:19:50.714Z INFO mailer Delivered message 0eceadd9-cbe1-42bc-a9e3-a378023467e1 in 889ms
+2026-06-30T07:19:51.074Z INFO scheduler Queued "Rate your last delivery" for user 123992
+2026-06-30T07:19:53.373Z INFO scheduler Queued "Reset your password" for user 482489
+2026-06-30T07:19:54.244Z INFO api GET /v1/notifications 304 98ms
+2026-06-30T07:19:56.510Z INFO api GET /v1/notifications 304 54ms
+2026-06-30T07:19:57.505Z INFO scheduler Queued "We miss you" for user 697656
+2026-06-30T07:19:58.255Z ERROR api Rate limit exceeded for client 7398 on route /v1/notifications
+2026-06-30T07:19:58.761Z ERROR scheduler Job bc688462-709e-43a9-9112-f69128c18f6f missed its window by 65s
+2026-06-30T07:20:00.878Z INFO api GET /v1/notifications 200 20ms
+2026-06-30T07:20:02.526Z INFO mailer Delivered message 7e966176-5c18-49b2-9fa4-73144c9c71ce in 129ms
+2026-06-30T07:20:04.157Z ERROR scheduler Job 37bd1c50-a256-4dd7-baa6-c3d6867975bc missed its window by 73s
+2026-06-30T07:20:06.590Z ERROR mailer Failed to send "Your refund of 155.59 EUR is on its way" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:20:07.765Z INFO scheduler Queued "Your subscription renews on the 19th" for user 744245
+2026-06-30T07:20:08.726Z INFO api GET /v1/notifications 200 100ms
+2026-06-30T07:20:11.056Z WARN mailer Relay 10.20.1.6:587 slow, 10s to accept
+2026-06-30T07:20:11.247Z INFO scheduler Queued "Reset your password" for user 643160
+2026-06-30T07:20:13.250Z INFO mailer Delivered message 96f9e032-7b42-4591-bfc5-cff619d52946 in 876ms
+2026-06-30T07:20:15.729Z INFO mailer Delivered message be3a58d9-3f5f-4fd0-a50f-a6a6e5c0303c in 774ms
+2026-06-30T07:20:17.883Z INFO scheduler Queued "Your parcel is out for delivery" for user 326746
+2026-06-30T07:20:20.207Z INFO api GET /v1/notifications 200 166ms
+2026-06-30T07:20:20.765Z INFO api GET /v1/notifications 304 135ms
+2026-06-30T07:20:21.225Z INFO api GET /v1/notifications 200 149ms
+2026-06-30T07:20:23.512Z INFO mailer Delivered message adfb52be-d71b-4bd6-a146-8c9d7381cd9e in 340ms
+2026-06-30T07:20:25.253Z INFO mailer Delivered message 854d885d-ccbb-48df-8244-b70391a8861f in 199ms
+2026-06-30T07:20:26.591Z INFO api GET /v1/notifications 200 56ms
+2026-06-30T07:20:26.769Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:20:28.699Z INFO mailer Delivered message d7ca1c73-48a8-41ca-867e-89508ce64abc in 873ms
+2026-06-30T07:20:31.008Z INFO mailer Delivered message 75633f83-f51f-49f8-a26c-3caba27b5eb3 in 761ms
+2026-06-30T07:20:33.443Z INFO mailer Delivered message c64ad4e8-9925-4afe-9fa6-0a91bd8d8a60 in 674ms
+2026-06-30T07:20:35.633Z INFO mailer Delivered message 77bff5b1-8250-46c0-a9fd-90c0db9bcf6f in 126ms
+2026-06-30T07:20:36.021Z INFO scheduler Queued "Confirm your email address" for user 819920
+2026-06-30T07:20:36.275Z INFO mailer Delivered message ff610f15-7a91-4f31-a029-f4c1882a2ab0 in 115ms
+2026-06-30T07:20:38.189Z INFO mailer Delivered message 93a156fc-c68f-4dba-820a-f489690e1f94 in 257ms
+2026-06-30T07:20:40.455Z INFO api GET /v1/notifications 304 83ms
+2026-06-30T07:20:41.340Z INFO api GET /v1/notifications 200 74ms
+2026-06-30T07:20:43.924Z INFO scheduler Queued "Welcome to Fernway" for user 846078
+2026-06-30T07:20:45.331Z INFO mailer Delivered message 056d488f-0021-4f73-9861-61bb43abc957 in 869ms
+2026-06-30T07:20:47.661Z INFO scheduler Queued "Confirm your email address" for user 943769
+2026-06-30T07:20:48.477Z INFO api GET /v1/notifications 200 194ms
+2026-06-30T07:20:49.292Z INFO scheduler Queued "Your order 48516 has shipped" for user 289220
+2026-06-30T07:20:51.381Z INFO scheduler Queued "Your refund of 181.20 EUR is on its way" for user 837194
+2026-06-30T07:20:53.922Z INFO mailer Delivered message 8cf702f4-987a-4c28-8868-15cc5755ce08 in 527ms
+2026-06-30T07:20:55.991Z INFO mailer Delivered message 14f2cfe9-64ab-4db1-8958-cb0d96ac3989 in 435ms
+2026-06-30T07:20:56.749Z ERROR api Rate limit exceeded for client 2661 on route /v1/notifications
+2026-06-30T07:20:58.223Z INFO mailer Delivered message 850d7167-176b-41f5-ad82-d56654f335e0 in 860ms
+2026-06-30T07:20:58.577Z INFO scheduler Queued "Order 90433 is delayed" for user 990747
+2026-06-30T07:21:00.428Z ERROR mailer Failed to send "Your subscription renews on the 10th" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:21:02.208Z INFO scheduler Queued "Welcome to Fernway" for user 286504
+2026-06-30T07:21:04.624Z INFO mailer Delivered message b7dd9d18-1cb5-4902-97b9-a8d4d6a8bc19 in 165ms
+2026-06-30T07:21:06.524Z INFO api GET /v1/notifications 200 68ms
+2026-06-30T07:21:08.737Z INFO api GET /v1/notifications 200 26ms
+2026-06-30T07:21:10.027Z INFO scheduler Queued "Your parcel is out for delivery" for user 613069
+2026-06-30T07:21:11.430Z INFO api GET /v1/notifications 200 183ms
+2026-06-30T07:21:13.655Z INFO api GET /v1/notifications 200 20ms
+2026-06-30T07:21:14.838Z INFO mailer Delivered message ff8752c1-84f4-43d0-b209-6ebe4d4bce1d in 149ms
+2026-06-30T07:21:16.125Z INFO api GET /v1/notifications 200 137ms
+2026-06-30T07:21:18.601Z INFO api GET /v1/notifications 304 76ms
+2026-06-30T07:21:20.487Z INFO scheduler Queued "Confirm your email address" for user 776520
+2026-06-30T07:21:21.031Z INFO scheduler Queued "Your subscription renews on the 27th" for user 474465
+2026-06-30T07:21:22.368Z ERROR scheduler Job 3fd33024-d568-4788-8294-75e22aa0a9f8 missed its window by 42s
+2026-06-30T07:21:22.683Z INFO scheduler Queued "Order 42597 is delayed" for user 692176
+2026-06-30T07:21:23.540Z INFO api GET /v1/notifications 304 151ms
+2026-06-30T07:21:24.384Z INFO api GET /v1/notifications 200 32ms
+2026-06-30T07:21:24.820Z INFO scheduler Queued "Your order 48043 has shipped" for user 527465
+2026-06-30T07:21:26.778Z INFO scheduler Queued "Your order 15667 has shipped" for user 896766
+2026-06-30T07:21:29.359Z INFO api GET /v1/notifications 200 10ms
+2026-06-30T07:21:29.783Z INFO mailer Delivered message 7599fc45-3b4a-4a28-aa4a-72956b7506dd in 829ms
+2026-06-30T07:21:31.785Z INFO api GET /v1/notifications 304 77ms
+2026-06-30T07:21:33.622Z INFO scheduler Queued "Your refund of 36.02 EUR is on its way" for user 584372
+2026-06-30T07:21:35.974Z INFO mailer Delivered message 6dae03b3-ea68-4d3f-979b-44d509869fd6 in 149ms
+2026-06-30T07:21:38.121Z INFO mailer Delivered message 671be206-9745-4815-9333-c6cfc6dce680 in 681ms
+2026-06-30T07:21:39.173Z ERROR api Rate limit exceeded for client 8200 on route /v1/notifications
+2026-06-30T07:21:40.232Z INFO scheduler Queued "Confirm your email address" for user 325728
+2026-06-30T07:21:41.002Z INFO scheduler Queued "Payment received for order 92848" for user 291227
+2026-06-30T07:21:43.529Z INFO scheduler Queued "Rate your last delivery" for user 229729
+2026-06-30T07:21:45.711Z INFO mailer Delivered message 48104885-3e0e-4720-9456-e55a7f17289b in 726ms
+2026-06-30T07:21:47.119Z INFO scheduler Queued "Reset your password" for user 911811
+2026-06-30T07:21:48.939Z INFO mailer Delivered message e7f8a17b-76f4-4c15-a139-e49f688e3ad8 in 242ms
+2026-06-30T07:21:51.197Z INFO api GET /v1/notifications 304 195ms
+2026-06-30T07:21:53.666Z INFO api GET /v1/notifications 200 194ms
+2026-06-30T07:21:54.175Z INFO mailer Delivered message 48bfb0fb-a2cb-4bdf-bb98-ee737292ab45 in 424ms
+2026-06-30T07:21:56.771Z INFO scheduler Queued "We miss you" for user 953740
+2026-06-30T07:21:57.484Z INFO mailer Delivered message 2b987fe1-e168-4431-9f46-e92b62b53281 in 762ms
+2026-06-30T07:21:59.950Z INFO scheduler Queued "Rate your last delivery" for user 888832
+2026-06-30T07:22:00.693Z INFO api GET /v1/notifications 304 84ms
+2026-06-30T07:22:03.275Z WARN mailer Relay 10.20.1.8:587 slow, 3s to accept
+2026-06-30T07:22:05.412Z ERROR api Rate limit exceeded for client 1368 on route /v1/notifications
+2026-06-30T07:22:05.849Z INFO mailer Delivered message 41b53f8a-c091-403c-898a-e5dfb9b6d928 in 637ms
+2026-06-30T07:22:06.156Z INFO scheduler Queued "Your subscription renews on the 17th" for user 433130
+2026-06-30T07:22:08.024Z INFO mailer Delivered message 062ab4a9-846d-4715-8dc2-237ae54eedee in 220ms
+2026-06-30T07:22:09.927Z INFO scheduler Queued "Your order 49024 has shipped" for user 415084
+2026-06-30T07:22:10.791Z INFO scheduler Queued "Your parcel is out for delivery" for user 238302
+2026-06-30T07:22:12.740Z INFO api GET /v1/notifications 200 149ms
+2026-06-30T07:22:15.083Z INFO api GET /v1/notifications 304 53ms
+2026-06-30T07:22:16.790Z ERROR scheduler Job ca3fee80-37be-4cc3-b153-98a6713598cb missed its window by 12s
+2026-06-30T07:22:18.400Z ERROR api Rate limit exceeded for client 3959 on route /v1/notifications
+2026-06-30T07:22:20.692Z INFO api GET /v1/notifications 304 88ms
+2026-06-30T07:22:20.952Z INFO mailer Delivered message da24bf70-357e-46d9-afb3-3a7e631b166d in 896ms
+2026-06-30T07:22:21.993Z INFO mailer Delivered message af57e3c9-0615-491c-8ce5-3ae7c16be3b7 in 681ms
+2026-06-30T07:22:24.502Z INFO mailer Delivered message d5a6221e-3105-4c3f-9093-8581190fae83 in 683ms
+2026-06-30T07:22:26.984Z ERROR mailer Failed to send "Confirm your email address" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:22:29.212Z INFO scheduler Queued "Your refund of 66.41 EUR is on its way" for user 897132
+2026-06-30T07:22:30.913Z INFO mailer Delivered message 4070f752-48b7-4cd3-ad2a-16829328c6c2 in 424ms
+2026-06-30T07:22:31.867Z INFO mailer Delivered message c4939e43-80ad-4c1e-9e3c-d1b6c1121866 in 441ms
+2026-06-30T07:22:33.964Z INFO mailer Delivered message 0741f0d0-9590-423f-9e0b-4b45207d436f in 371ms
+2026-06-30T07:22:35.668Z INFO mailer Delivered message e654813f-1d5c-499e-b79c-afbe4c8fb377 in 721ms
+2026-06-30T07:22:37.649Z INFO scheduler Queued "Rate your last delivery" for user 725833
+2026-06-30T07:22:37.840Z INFO api GET /v1/notifications 304 200ms
+2026-06-30T07:22:38.948Z INFO scheduler Queued "Reset your password" for user 840660
+2026-06-30T07:22:41.472Z INFO scheduler Queued "Your refund of 148.68 EUR is on its way" for user 601710
+2026-06-30T07:22:43.900Z INFO mailer Delivered message 7e6c28a8-1e3b-4393-8988-76169b4555ae in 406ms
+2026-06-30T07:22:44.968Z INFO api GET /v1/notifications 200 135ms
+2026-06-30T07:22:47.134Z INFO scheduler Queued "Welcome to Fernway" for user 919345
+2026-06-30T07:22:48.787Z INFO mailer Delivered message b4d2901c-a127-40a2-b3bd-76aca241471b in 599ms
+2026-06-30T07:22:49.657Z INFO scheduler Queued "We miss you" for user 508676
+2026-06-30T07:22:51.537Z INFO scheduler Queued "Reset your password" for user 426268
+2026-06-30T07:22:53.095Z INFO scheduler Queued "Receipt for invoice INV-97226" for user 679970
+2026-06-30T07:22:55.236Z ERROR scheduler Job 30bce718-a01f-4841-bcab-6da273a9f9d7 missed its window by 35s
+2026-06-30T07:22:55.718Z INFO api GET /v1/notifications 304 151ms
+2026-06-30T07:22:55.938Z INFO api GET /v1/notifications 200 158ms
+2026-06-30T07:22:58.390Z INFO mailer Delivered message 6097a626-7765-4374-8b99-e2879fed843b in 757ms
+2026-06-30T07:22:59.653Z ERROR scheduler Job 30b1dd29-3cfb-4197-88dd-29802fa51d2c missed its window by 34s
+2026-06-30T07:22:59.933Z INFO scheduler Queued "Receipt for invoice INV-22881" for user 629816
+2026-06-30T07:23:02.369Z INFO mailer Delivered message 4ab26195-ae57-45c6-86d3-390d35b9d768 in 662ms
+2026-06-30T07:23:02.795Z INFO api GET /v1/notifications 200 58ms
+2026-06-30T07:23:05.191Z INFO api GET /v1/notifications 200 199ms
+2026-06-30T07:23:06.368Z INFO scheduler Queued "We miss you" for user 447555
+2026-06-30T07:23:08.398Z INFO scheduler Queued "Order 80022 is delayed" for user 378148
+2026-06-30T07:23:08.946Z INFO mailer Delivered message 14a50c32-2c42-4a0a-b96b-387f1c0404ce in 282ms
+2026-06-30T07:23:09.383Z INFO mailer Delivered message 9a36463a-53a8-44c1-9fad-b30fe03dba27 in 598ms
+2026-06-30T07:23:11.822Z INFO scheduler Queued "Payment received for order 39042" for user 965412
+2026-06-30T07:23:14.127Z INFO mailer Delivered message f76238f5-1046-4c93-97f3-ad7f2cc1be88 in 461ms
+2026-06-30T07:23:15.764Z INFO scheduler Queued "Welcome to Fernway" for user 699340
+2026-06-30T07:23:16.652Z INFO mailer Delivered message 0fb9ce66-2bb3-4f6f-b732-6fbc2042b096 in 358ms
+2026-06-30T07:23:16.894Z INFO scheduler Queued "Confirm your email address" for user 151770
+2026-06-30T07:23:18.891Z INFO mailer Delivered message 55c9620f-8f7e-4228-ad58-243cc6d2b60c in 814ms
+2026-06-30T07:23:21.458Z INFO api GET /v1/notifications 200 77ms
+2026-06-30T07:23:23.204Z INFO mailer Delivered message a7d3c086-2709-4b31-b4a3-832e00fb8e8d in 791ms
+2026-06-30T07:23:23.623Z INFO api GET /v1/notifications 304 182ms
+2026-06-30T07:23:24.905Z INFO mailer Delivered message 0b55f1f7-4e47-479a-a088-72d38ae0450a in 416ms
+2026-06-30T07:23:25.459Z INFO mailer Delivered message b85f2430-db04-4a50-8760-b04855d71736 in 320ms
+2026-06-30T07:23:27.521Z INFO scheduler Queued "Reset your password" for user 263095
+2026-06-30T07:23:28.023Z INFO mailer Delivered message e9d0ee6c-f79c-4d17-b06e-b6342160c32e in 701ms
+2026-06-30T07:23:29.840Z INFO mailer Delivered message fb854973-4a45-4030-8072-2f2425f4cc0d in 688ms
+2026-06-30T07:23:31.814Z ERROR scheduler Job 3b79bcb1-4320-45d7-8c19-2de5203b194d missed its window by 58s
+2026-06-30T07:23:32.837Z INFO scheduler Queued "Confirm your email address" for user 123394
+2026-06-30T07:23:34.224Z INFO mailer Delivered message 7371d91c-844f-4bfa-9bab-17160ec883a9 in 292ms
+2026-06-30T07:23:34.461Z INFO mailer Delivered message 232e8382-0c57-41c6-85fc-a4d77bb82f07 in 180ms
+2026-06-30T07:23:36.589Z INFO scheduler Queued "Your parcel is out for delivery" for user 556098
+2026-06-30T07:23:38.334Z INFO scheduler Queued "We miss you" for user 626668
+2026-06-30T07:23:39.972Z INFO mailer Delivered message b82b4a81-0878-4df1-9c4a-962a926a305d in 703ms
+2026-06-30T07:23:42.487Z INFO mailer Delivered message 2b6daf6c-06f2-488d-86f5-9f33e0bf32c2 in 410ms
+2026-06-30T07:23:43.881Z INFO mailer Delivered message 4d6eb05c-d47b-40ee-8424-3be29a51a85a in 357ms
+2026-06-30T07:23:45.357Z INFO scheduler Queued "Receipt for invoice INV-32786" for user 771158
+2026-06-30T07:23:46.059Z INFO mailer Delivered message 2df14519-c17c-41bc-9341-5353c71dd2b0 in 764ms
+2026-06-30T07:23:47.373Z INFO mailer Delivered message e099f47c-5ce5-47c6-9323-369d19ad14c8 in 531ms
+2026-06-30T07:23:48.697Z INFO mailer Delivered message 9bfb1c8e-01b9-4804-91d5-ec67a9d63ea1 in 663ms
+2026-06-30T07:23:48.857Z INFO mailer Delivered message 90ed8131-986a-4706-9924-52f59d7a04b5 in 241ms
+2026-06-30T07:23:51.206Z INFO api GET /v1/notifications 200 195ms
+2026-06-30T07:23:52.444Z INFO api GET /v1/notifications 200 152ms
+2026-06-30T07:23:54.475Z INFO api GET /v1/notifications 200 84ms
+2026-06-30T07:23:55.855Z INFO mailer Delivered message 4e41a0b0-6072-4f7e-b6f6-f4d0fafc07ef in 864ms
+2026-06-30T07:23:56.040Z INFO scheduler Queued "Your parcel is out for delivery" for user 207740
+2026-06-30T07:23:58.327Z ERROR api Rate limit exceeded for client 1838 on route /v1/notifications
+2026-06-30T07:23:58.669Z INFO mailer Delivered message 972fbccf-aa77-4050-a856-d03eb89e6198 in 439ms
+2026-06-30T07:24:00.906Z INFO scheduler Queued "Order 93647 is delayed" for user 964778
+2026-06-30T07:24:01.133Z ERROR mailer Failed to send "Rate your last delivery" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:24:01.470Z INFO api GET /v1/notifications 200 195ms
+2026-06-30T07:24:02.894Z INFO api GET /v1/notifications 200 200ms
+2026-06-30T07:24:04.764Z INFO mailer Delivered message 8297551c-ef14-4f09-8259-042fcfbe3444 in 340ms
+2026-06-30T07:24:06.401Z INFO mailer Delivered message 0642a366-19e4-4157-91f3-acd5266b4c6f in 885ms
+2026-06-30T07:24:08.908Z INFO api GET /v1/notifications 200 12ms
+2026-06-30T07:24:10.913Z INFO api GET /v1/notifications 304 64ms
+2026-06-30T07:24:12.843Z INFO mailer Delivered message 26ce651c-8b56-4624-b169-cf5e1e3a5958 in 733ms
+2026-06-30T07:24:15.359Z INFO scheduler Queued "Your order 26185 has shipped" for user 656450
+2026-06-30T07:24:17.246Z INFO mailer Delivered message 5700f616-b422-4034-a8cb-124a1d44b249 in 896ms
+2026-06-30T07:24:18.801Z INFO scheduler Queued "Your order 28091 has shipped" for user 954596
+2026-06-30T07:24:19.000Z INFO mailer Delivered message 6438cd32-2f5c-4dc4-afaf-0dc672ba902d in 666ms
+2026-06-30T07:24:21.300Z INFO api GET /v1/notifications 200 141ms
+2026-06-30T07:24:22.537Z INFO scheduler Queued "Payment received for order 45017" for user 980058
+2026-06-30T07:24:23.731Z INFO mailer Delivered message b508672d-8cce-4b4c-b104-6ad6a655a0b5 in 669ms
+2026-06-30T07:24:25.508Z INFO api GET /v1/notifications 304 80ms
+2026-06-30T07:24:26.288Z INFO scheduler Queued "Your refund of 100.47 EUR is on its way" for user 172442
+2026-06-30T07:24:27.674Z INFO scheduler Queued "Payment received for order 28039" for user 344685
+2026-06-30T07:24:28.149Z INFO api GET /v1/notifications 200 175ms
+2026-06-30T07:24:29.775Z INFO scheduler Queued "Confirm your email address" for user 145323
+2026-06-30T07:24:31.579Z INFO mailer Delivered message d1871193-8aae-4846-8ad8-c2c9258a0a48 in 849ms
+2026-06-30T07:24:31.729Z INFO mailer Delivered message 7e40e21a-e690-4a3d-838e-81775bf3e1dc in 228ms
+2026-06-30T07:24:33.751Z INFO mailer Delivered message 51f43ffc-1798-40e3-9fa2-abb536fa8d83 in 154ms
+2026-06-30T07:24:34.503Z INFO mailer Delivered message 22d7bedb-8e7d-47a8-b1c1-9d3f390d4251 in 406ms
+2026-06-30T07:24:35.307Z INFO mailer Delivered message c045ea3c-d19a-4505-9e16-2903d2278d82 in 636ms
+2026-06-30T07:24:35.604Z INFO api GET /v1/notifications 200 66ms
+2026-06-30T07:24:37.742Z INFO api GET /v1/notifications 200 41ms
+2026-06-30T07:24:38.109Z INFO scheduler Queued "Reset your password" for user 438588
+2026-06-30T07:24:39.266Z INFO scheduler Queued "Rate your last delivery" for user 816126
+2026-06-30T07:24:39.558Z ERROR scheduler Job 6020c711-0b0d-49bf-8f5d-2485b860c2d0 missed its window by 12s
+2026-06-30T07:24:41.678Z INFO scheduler Queued "Confirm your email address" for user 810037
+2026-06-30T07:24:42.123Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:24:43.262Z INFO mailer Delivered message 57419824-270f-4b44-a7d2-9a32e19cb0ef in 597ms
+2026-06-30T07:24:43.652Z WARN mailer Relay 10.20.1.5:587 slow, 17s to accept
+2026-06-30T07:24:44.834Z INFO mailer Delivered message aa547fbe-8445-40d5-9a56-ba8b0b3b2e2c in 491ms
+2026-06-30T07:24:47.065Z INFO mailer Delivered message 45f83fcf-a209-4aea-af6d-c836e2c6aa6f in 546ms
+2026-06-30T07:24:47.547Z INFO mailer Delivered message f683af9c-5ad7-4e0a-8e59-9fc7de4f09f6 in 717ms
+2026-06-30T07:24:49.274Z ERROR mailer Failed to send "Confirm your email address" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:24:51.297Z INFO api GET /v1/notifications 304 145ms
+2026-06-30T07:24:53.274Z INFO scheduler Queued "Your refund of 230.52 EUR is on its way" for user 457414
+2026-06-30T07:24:54.160Z INFO mailer Delivered message 3db50898-8224-48e7-bd1d-6e89085ab493 in 814ms
+2026-06-30T07:24:54.852Z INFO scheduler Queued "Your subscription renews on the 25th" for user 455380
+2026-06-30T07:24:55.372Z INFO api GET /v1/notifications 200 46ms
+2026-06-30T07:24:57.829Z INFO scheduler Queued "Payment received for order 74401" for user 623332
+2026-06-30T07:24:58.437Z INFO scheduler Queued "Receipt for invoice INV-58606" for user 712879
+2026-06-30T07:24:58.652Z INFO api GET /v1/notifications 200 175ms
+2026-06-30T07:25:00.102Z INFO mailer Delivered message 55333603-40bb-4b6e-adad-43f02015548c in 545ms
+2026-06-30T07:25:01.608Z INFO api GET /v1/notifications 200 161ms
+2026-06-30T07:25:02.102Z INFO api GET /v1/notifications 200 150ms
+2026-06-30T07:25:02.718Z INFO api GET /v1/notifications 200 43ms
+2026-06-30T07:25:03.079Z INFO mailer Delivered message e5ad1ce2-2e10-49be-bb0b-1ea03e7f19e0 in 491ms
+2026-06-30T07:25:03.688Z ERROR api Rate limit exceeded for client 6019 on route /v1/notifications
+2026-06-30T07:25:05.099Z WARN mailer Relay 10.20.1.6:587 slow, 25s to accept
+2026-06-30T07:25:06.179Z INFO api GET /v1/notifications 200 200ms
+2026-06-30T07:25:08.017Z INFO mailer Delivered message 012f26f5-948f-4c35-ac23-9b06e434a285 in 178ms
+2026-06-30T07:25:10.235Z INFO mailer Delivered message 1b98bd4e-c17d-4831-957a-48275d866e56 in 330ms
+2026-06-30T07:25:11.885Z INFO mailer Delivered message c182108e-a61a-4b4a-a37b-af1171253b8d in 127ms
+2026-06-30T07:25:14.221Z INFO mailer Delivered message 81a1c28e-b959-4880-b474-454c1de395c1 in 613ms
+2026-06-30T07:25:15.198Z INFO mailer Delivered message 5d1c5dcd-6919-44a3-9d90-b48663c03513 in 770ms
+2026-06-30T07:25:16.867Z INFO api GET /v1/notifications 200 141ms
+2026-06-30T07:25:17.872Z INFO scheduler Queued "Payment received for order 52181" for user 878065
+2026-06-30T07:25:20.193Z INFO mailer Delivered message c94000c1-94ea-4c26-9932-a8ccc360641a in 360ms
+2026-06-30T07:25:21.120Z INFO mailer Delivered message d7d1bd5f-55c5-4c6f-a4c3-ca15d8310f09 in 553ms
+2026-06-30T07:25:23.708Z INFO api GET /v1/notifications 200 88ms
+2026-06-30T07:25:23.951Z INFO scheduler Queued "Your refund of 267.89 EUR is on its way" for user 541503
+2026-06-30T07:25:24.603Z INFO mailer Delivered message f43aa66f-2a59-4fc2-81f3-b84c923fa378 in 812ms
+2026-06-30T07:25:27.183Z WARN mailer Relay 10.20.1.6:587 slow, 26s to accept
+2026-06-30T07:25:27.587Z INFO api GET /v1/notifications 200 78ms
+2026-06-30T07:25:30.173Z INFO mailer Delivered message 706f9a05-41b6-48d6-b438-4c863baa8d14 in 836ms
+2026-06-30T07:25:30.910Z INFO api GET /v1/notifications 304 178ms
+2026-06-30T07:25:33.461Z INFO api GET /v1/notifications 200 53ms
+2026-06-30T07:25:34.375Z INFO mailer Delivered message aa1817f4-b354-46c8-a2a1-2883c2f22940 in 380ms
+2026-06-30T07:25:34.761Z INFO mailer Delivered message 1c6426b1-ed00-4377-a01f-0c09b8953b2e in 681ms
+2026-06-30T07:25:35.097Z INFO mailer Delivered message e8124a6a-525b-4a2a-a515-b198295d5cbb in 238ms
+2026-06-30T07:25:36.785Z ERROR api Rate limit exceeded for client 1583 on route /v1/notifications
+2026-06-30T07:25:36.983Z INFO mailer Delivered message 916c03a3-f1fc-4e68-a1a6-ebb6564fdec8 in 373ms
+2026-06-30T07:25:37.744Z INFO scheduler Queued "Welcome to Fernway" for user 166422
+2026-06-30T07:25:39.093Z INFO scheduler Queued "Your subscription renews on the 13th" for user 237064
+2026-06-30T07:25:40.092Z INFO api GET /v1/notifications 304 131ms
+2026-06-30T07:25:41.317Z INFO mailer Delivered message bf7bb61e-a937-4559-9c08-9df712742304 in 353ms
+2026-06-30T07:25:43.055Z ERROR scheduler Job 30f551ab-0218-447d-805e-8a25c6f7d8d9 missed its window by 22s
+2026-06-30T07:25:43.579Z INFO scheduler Queued "Reset your password" for user 377779
+2026-06-30T07:25:45.936Z INFO mailer Delivered message ad911e66-d5c2-4cd7-8dbc-7e92bc62b92f in 629ms
+2026-06-30T07:25:47.779Z INFO mailer Delivered message de3fd752-909c-4fac-a473-17f1e11d56b7 in 812ms
+2026-06-30T07:25:47.959Z INFO api GET /v1/notifications 200 126ms
+2026-06-30T07:25:48.432Z INFO api GET /v1/notifications 200 91ms
+2026-06-30T07:25:48.865Z INFO api GET /v1/notifications 200 182ms
+2026-06-30T07:25:50.399Z INFO scheduler Queued "Order 47191 is delayed" for user 144121
+2026-06-30T07:25:52.175Z INFO scheduler Queued "Your parcel is out for delivery" for user 139885
+2026-06-30T07:25:52.480Z INFO mailer Delivered message 4e32696b-034c-4acd-b666-1aa87ecb5856 in 241ms
+2026-06-30T07:25:53.558Z INFO api GET /v1/notifications 200 170ms
+2026-06-30T07:25:55.553Z INFO mailer Delivered message a6f2772f-687d-4ebb-997e-66301bec46ef in 605ms
+2026-06-30T07:25:56.556Z INFO api GET /v1/notifications 200 105ms
+2026-06-30T07:25:58.490Z WARN mailer Relay 10.20.1.6:587 slow, 28s to accept
+2026-06-30T07:26:00.089Z INFO scheduler Queued "Welcome to Fernway" for user 777008
+2026-06-30T07:26:01.345Z INFO mailer Delivered message b862c454-14e2-49e0-8454-262f631031f4 in 651ms
+2026-06-30T07:26:03.751Z INFO scheduler Queued "Receipt for invoice INV-66769" for user 686587
+2026-06-30T07:26:04.177Z ERROR mailer Failed to send "Your refund of 251.91 EUR is on its way" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:26:04.424Z ERROR api Rate limit exceeded for client 2891 on route /v1/notifications
+2026-06-30T07:26:06.938Z ERROR api Rate limit exceeded for client 1612 on route /v1/notifications
+2026-06-30T07:26:07.116Z INFO api GET /v1/notifications 200 172ms
+2026-06-30T07:26:07.722Z INFO mailer Delivered message 15b17f52-1a86-4509-8c70-2783c56b5a2b in 644ms
+2026-06-30T07:26:10.285Z INFO api GET /v1/notifications 200 74ms
+2026-06-30T07:26:11.972Z INFO api GET /v1/notifications 304 154ms
+2026-06-30T07:26:12.845Z INFO scheduler Queued "Confirm your email address" for user 134496
+2026-06-30T07:26:14.439Z INFO api GET /v1/notifications 200 153ms
+2026-06-30T07:26:14.690Z INFO mailer Delivered message 44af93a9-d236-41ab-a9d6-d924380df7d1 in 698ms
+2026-06-30T07:26:16.270Z INFO mailer Delivered message 86728bc6-1c5f-460a-b363-97fb52d204d8 in 239ms
+2026-06-30T07:26:18.280Z WARN mailer Relay 10.20.1.8:587 slow, 12s to accept
+2026-06-30T07:26:19.221Z WARN mailer Relay 10.20.1.7:587 slow, 17s to accept
+2026-06-30T07:26:20.304Z INFO mailer Delivered message b93afe2c-9b36-462e-bfd7-5b877d7f6fe0 in 370ms
+2026-06-30T07:26:22.314Z WARN mailer Relay 10.20.1.8:587 slow, 30s to accept
+2026-06-30T07:26:23.750Z ERROR api Rate limit exceeded for client 4092 on route /v1/notifications
+2026-06-30T07:26:24.650Z ERROR api Rate limit exceeded for client 8717 on route /v1/notifications
+2026-06-30T07:26:25.928Z INFO scheduler Queued "Your subscription renews on the 12th" for user 854862
+2026-06-30T07:26:27.189Z INFO api GET /v1/notifications 200 48ms
+2026-06-30T07:26:28.067Z INFO api GET /v1/notifications 200 160ms
+2026-06-30T07:26:30.223Z ERROR api Rate limit exceeded for client 5385 on route /v1/notifications
+2026-06-30T07:26:32.080Z ERROR mailer Failed to send "Your refund of 225.11 EUR is on its way" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:26:33.046Z INFO api GET /v1/notifications 200 21ms
+2026-06-30T07:26:35.486Z WARN mailer Relay 10.20.1.8:587 slow, 4s to accept
+2026-06-30T07:26:36.930Z ERROR api Rate limit exceeded for client 3530 on route /v1/notifications
+2026-06-30T07:26:39.124Z INFO api GET /v1/notifications 200 97ms
+2026-06-30T07:26:40.664Z WARN mailer Relay 10.20.1.8:587 slow, 23s to accept
+2026-06-30T07:26:41.116Z INFO scheduler Queued "We miss you" for user 629464
+2026-06-30T07:26:41.845Z INFO api GET /v1/notifications 200 116ms
+2026-06-30T07:26:42.784Z ERROR api Rate limit exceeded for client 5713 on route /v1/notifications
+2026-06-30T07:26:44.625Z INFO scheduler Queued "Your refund of 97.78 EUR is on its way" for user 491907
+2026-06-30T07:26:46.372Z INFO mailer Delivered message 2afd00a2-58e1-4dc6-8662-5ebd3a5f0cc7 in 214ms
+2026-06-30T07:26:47.089Z ERROR api Rate limit exceeded for client 8084 on route /v1/notifications
+2026-06-30T07:26:48.192Z ERROR mailer Failed to send "Receipt for invoice INV-33126" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:26:49.108Z INFO mailer Delivered message ccb96ab5-0f75-4469-a137-dd7bf8a922f3 in 512ms
+2026-06-30T07:26:50.699Z ERROR api Rate limit exceeded for client 4259 on route /v1/notifications
+2026-06-30T07:26:52.215Z ERROR mailer Failed to send "Rate your last delivery" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:26:52.672Z INFO mailer Delivered message ad164b3f-45ac-4645-9488-e713a6759e27 in 415ms
+2026-06-30T07:26:54.881Z ERROR api Rate limit exceeded for client 2899 on route /v1/notifications
+2026-06-30T07:26:55.266Z ERROR mailer Failed to send "Your refund of 30.91 EUR is on its way" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:26:57.760Z WARN mailer Relay 10.20.1.8:587 slow, 19s to accept
+2026-06-30T07:26:59.802Z ERROR api Rate limit exceeded for client 1749 on route /v1/notifications
+2026-06-30T07:27:01.962Z INFO mailer Delivered message f7b37dee-b06f-438f-a53f-6b3845e0a7fb in 471ms
+2026-06-30T07:27:03.245Z INFO scheduler Queued "Order 93202 is delayed" for user 819077
+2026-06-30T07:27:04.507Z ERROR mailer Failed to send "Rate your last delivery" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:27:06.988Z INFO api GET /v1/notifications 200 125ms
+2026-06-30T07:27:08.362Z ERROR api Rate limit exceeded for client 7857 on route /v1/notifications
+2026-06-30T07:27:08.803Z INFO mailer Delivered message a4f9a712-4255-4aee-8464-2553a6e71713 in 501ms
+2026-06-30T07:27:10.479Z INFO api GET /v1/notifications 304 131ms
+2026-06-30T07:27:11.626Z INFO scheduler Queued "We miss you" for user 849145
+2026-06-30T07:27:13.686Z INFO mailer Delivered message c76f34e6-608f-47d5-910b-42ec9f0e5dde in 301ms
+2026-06-30T07:27:15.755Z INFO mailer Delivered message a5238415-d237-4235-9d20-e8f07dc110e6 in 871ms
+2026-06-30T07:27:16.205Z ERROR api Rate limit exceeded for client 1936 on route /v1/notifications
+2026-06-30T07:27:18.150Z INFO api GET /v1/notifications 200 168ms
+2026-06-30T07:27:18.823Z INFO scheduler Queued "Your refund of 160.78 EUR is on its way" for user 147272
+2026-06-30T07:27:20.538Z ERROR scheduler Job dc0cb973-f72d-484b-aadb-a339e5f62de4 missed its window by 68s
+2026-06-30T07:27:21.750Z INFO api GET /v1/notifications 304 78ms
+2026-06-30T07:27:23.040Z INFO api GET /v1/notifications 200 38ms
+2026-06-30T07:27:25.172Z INFO api GET /v1/notifications 200 71ms
+2026-06-30T07:27:26.602Z INFO mailer Delivered message d8467ae1-2514-4616-83a9-577aa025a80a in 786ms
+2026-06-30T07:27:29.083Z ERROR api Rate limit exceeded for client 5936 on route /v1/notifications
+2026-06-30T07:27:30.140Z INFO mailer Delivered message b94c7ed8-f315-4866-ab40-054156bc8ee4 in 528ms
+2026-06-30T07:27:30.574Z ERROR api Rate limit exceeded for client 8684 on route /v1/notifications
+2026-06-30T07:27:31.318Z INFO scheduler Queued "Reset your password" for user 263633
+2026-06-30T07:27:31.621Z WARN mailer Relay 10.20.1.6:587 slow, 8s to accept
+2026-06-30T07:27:33.118Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:27:33.955Z INFO mailer Delivered message 0696b490-de80-44cd-916f-91c9ff179352 in 394ms
+2026-06-30T07:27:34.590Z INFO mailer Delivered message 6b409638-4d04-4509-8b5e-a955ed896334 in 474ms
+2026-06-30T07:27:35.511Z INFO scheduler Queued "Your order 92697 has shipped" for user 320027
+2026-06-30T07:27:36.340Z INFO scheduler Queued "Your parcel is out for delivery" for user 932265
+2026-06-30T07:27:36.724Z INFO mailer Delivered message 7b9a41dc-83ad-4a64-a052-d36fc6c2f042 in 81ms
+2026-06-30T07:27:39.068Z INFO api GET /v1/notifications 200 34ms
+2026-06-30T07:27:40.318Z INFO mailer Delivered message 1dad0f69-8bff-49cd-80c3-a08e4401b40b in 255ms
+2026-06-30T07:27:41.656Z INFO mailer Delivered message 0a3afcc7-356c-4d29-b2e1-7632c2176669 in 237ms
+2026-06-30T07:27:42.021Z INFO scheduler Queued "Confirm your email address" for user 646252
+2026-06-30T07:27:42.559Z ERROR api Rate limit exceeded for client 8016 on route /v1/notifications
+2026-06-30T07:27:43.478Z INFO api GET /v1/notifications 304 35ms
+2026-06-30T07:27:44.233Z INFO scheduler Queued "Order 34865 is delayed" for user 307962
+2026-06-30T07:27:44.677Z INFO api GET /v1/notifications 200 18ms
+2026-06-30T07:27:45.867Z ERROR mailer Failed to send "Welcome to Fernway" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:27:46.027Z INFO api GET /v1/notifications 200 44ms
+2026-06-30T07:27:48.424Z INFO scheduler Queued "We miss you" for user 478644
+2026-06-30T07:27:49.150Z INFO scheduler Queued "Order 93139 is delayed" for user 670113
+2026-06-30T07:27:51.442Z INFO scheduler Queued "Reset your password" for user 281877
+2026-06-30T07:27:51.627Z INFO api GET /v1/notifications 304 133ms
+2026-06-30T07:27:52.796Z ERROR api Rate limit exceeded for client 5485 on route /v1/notifications
+2026-06-30T07:27:54.522Z INFO mailer Delivered message 8d38673b-6718-4572-9bc5-def281cf51e5 in 593ms
+2026-06-30T07:27:56.066Z INFO api GET /v1/notifications 200 112ms
+2026-06-30T07:27:58.579Z INFO mailer Delivered message 57ea52c7-32bc-4b10-b975-4218925ffd98 in 854ms
+2026-06-30T07:27:59.567Z ERROR api Rate limit exceeded for client 5328 on route /v1/notifications
+2026-06-30T07:28:00.388Z INFO api GET /v1/notifications 304 73ms
+2026-06-30T07:28:01.909Z INFO api GET /v1/notifications 200 151ms
+2026-06-30T07:28:03.113Z INFO scheduler Queued "Your parcel is out for delivery" for user 567372
+2026-06-30T07:28:05.356Z INFO scheduler Queued "Rate your last delivery" for user 322920
+2026-06-30T07:28:07.262Z ERROR scheduler Job df0ca594-4457-4934-bb1a-43e71fc542df missed its window by 78s
+2026-06-30T07:28:08.214Z INFO api GET /v1/notifications 200 107ms
+2026-06-30T07:28:10.687Z INFO scheduler Queued "Receipt for invoice INV-74319" for user 714360
+2026-06-30T07:28:12.413Z INFO scheduler Queued "Your parcel is out for delivery" for user 419188
+2026-06-30T07:28:12.736Z INFO scheduler Queued "Payment received for order 74764" for user 563604
+2026-06-30T07:28:14.991Z INFO mailer Delivered message 811b3de3-18bc-4f87-a14e-c60730d598fe in 883ms
+2026-06-30T07:28:17.314Z ERROR api Rate limit exceeded for client 2259 on route /v1/notifications
+2026-06-30T07:28:18.562Z INFO mailer Delivered message ca0ed01c-485b-43bc-9b69-64fe05246520 in 741ms
+2026-06-30T07:28:19.076Z INFO api GET /v1/notifications 200 131ms
+2026-06-30T07:28:21.122Z INFO api GET /v1/notifications 200 27ms
+2026-06-30T07:28:23.338Z INFO scheduler Queued "Your order 30168 has shipped" for user 657186
+2026-06-30T07:28:25.442Z INFO mailer Delivered message 7ac92ddd-2a24-4c62-ba59-8572f2468f30 in 356ms
+2026-06-30T07:28:26.645Z INFO api GET /v1/notifications 200 53ms
+2026-06-30T07:28:28.206Z ERROR scheduler Job fbf3649f-308c-4618-8874-5c4060e0c3b6 missed its window by 15s
+2026-06-30T07:28:30.246Z WARN mailer Relay 10.20.1.5:587 slow, 4s to accept
+2026-06-30T07:28:32.061Z INFO api GET /v1/notifications 200 70ms
+2026-06-30T07:28:34.434Z INFO api GET /v1/notifications 304 174ms
+2026-06-30T07:28:36.671Z INFO mailer Delivered message c7d69669-6664-4a00-a261-ff303c5567e7 in 815ms
+2026-06-30T07:28:38.869Z ERROR mailer Failed to send "We miss you" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:28:39.131Z INFO mailer Delivered message b3925cc6-563f-49cf-9371-554f0882b98c in 821ms
+2026-06-30T07:28:41.156Z INFO mailer Delivered message 1d0ef7d3-bac0-4dea-a333-fa402cf1487f in 365ms
+2026-06-30T07:28:42.478Z ERROR api Rate limit exceeded for client 6843 on route /v1/notifications
+2026-06-30T07:28:42.910Z ERROR scheduler Job f989479b-fbc7-4b2b-8ab8-1ccf35319a21 missed its window by 44s
+2026-06-30T07:28:43.249Z WARN mailer Relay 10.20.1.6:587 slow, 20s to accept
+2026-06-30T07:28:45.054Z INFO mailer Delivered message caa9687b-07d2-4319-b9c1-b8233e9c92f4 in 546ms
+2026-06-30T07:28:46.703Z INFO api GET /v1/notifications 200 182ms
+2026-06-30T07:28:48.738Z INFO api GET /v1/notifications 200 32ms
+2026-06-30T07:28:50.942Z INFO scheduler Queued "Your subscription renews on the 10th" for user 724923
+2026-06-30T07:28:51.570Z INFO scheduler Queued "Receipt for invoice INV-60195" for user 859254
+2026-06-30T07:28:52.738Z INFO api GET /v1/notifications 304 42ms
+2026-06-30T07:28:55.306Z WARN mailer Relay 10.20.1.6:587 slow, 20s to accept
+2026-06-30T07:28:55.623Z ERROR mailer Failed to send "Your refund of 169.59 EUR is on its way" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:28:58.101Z INFO scheduler Queued "Your refund of 101.25 EUR is on its way" for user 428219
+2026-06-30T07:28:59.247Z INFO mailer Delivered message 41e07c31-2bc6-434f-8da5-c70207448c20 in 631ms
+2026-06-30T07:29:00.592Z INFO api GET /v1/notifications 200 122ms
+2026-06-30T07:29:02.488Z INFO scheduler Queued "Your subscription renews on the 10th" for user 368933
+2026-06-30T07:29:03.235Z ERROR api Rate limit exceeded for client 4524 on route /v1/notifications
+2026-06-30T07:29:04.459Z ERROR scheduler Job 8b55fb6e-a0d4-48ca-9942-84ca0fd1fb8f missed its window by 58s
+2026-06-30T07:29:06.400Z ERROR api Rate limit exceeded for client 4141 on route /v1/notifications
+2026-06-30T07:29:06.955Z INFO mailer Delivered message 3ab3eb6b-96d7-4c79-88da-1a4a64c18318 in 209ms
+2026-06-30T07:29:09.492Z INFO scheduler Queued "Order 20617 is delayed" for user 695049
+2026-06-30T07:29:09.896Z INFO mailer Delivered message 47b50ac8-4afe-4ed6-a8d5-808ce817a3bb in 614ms
+2026-06-30T07:29:11.710Z INFO api GET /v1/notifications 200 142ms
+2026-06-30T07:29:12.705Z ERROR mailer Failed to send "Your refund of 123.10 EUR is on its way" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:29:13.331Z INFO scheduler Queued "Order 88006 is delayed" for user 554372
+2026-06-30T07:29:15.615Z INFO api GET /v1/notifications 200 171ms
+2026-06-30T07:29:15.773Z ERROR api Rate limit exceeded for client 5953 on route /v1/notifications
+2026-06-30T07:29:17.334Z INFO mailer Delivered message 435d793a-9e3d-45a4-abb0-833e157302bb in 863ms
+2026-06-30T07:29:19.475Z INFO scheduler Queued "Confirm your email address" for user 530261
+2026-06-30T07:29:20.459Z INFO scheduler Queued "Your parcel is out for delivery" for user 876972
+2026-06-30T07:29:21.078Z INFO scheduler Queued "We miss you" for user 499971
+2026-06-30T07:29:22.112Z INFO mailer Delivered message 205bda82-e5c3-4c51-9a61-27591d7bae09 in 506ms
+2026-06-30T07:29:24.580Z INFO scheduler Queued "Rate your last delivery" for user 486478
+2026-06-30T07:29:26.295Z INFO api GET /v1/notifications 200 76ms
+2026-06-30T07:29:27.178Z INFO scheduler Queued "Your parcel is out for delivery" for user 174692
+2026-06-30T07:29:28.826Z INFO scheduler Queued "Your parcel is out for delivery" for user 392308
+2026-06-30T07:29:29.603Z INFO api GET /v1/notifications 304 121ms
+2026-06-30T07:29:31.413Z ERROR api Rate limit exceeded for client 1798 on route /v1/notifications
+2026-06-30T07:29:31.959Z WARN mailer Relay 10.20.1.5:587 slow, 27s to accept
+2026-06-30T07:29:33.382Z INFO mailer Delivered message b7d34496-c248-4ea8-be1d-1f361fb0ec77 in 318ms
+2026-06-30T07:29:33.995Z ERROR api Rate limit exceeded for client 7610 on route /v1/notifications
+2026-06-30T07:29:36.441Z INFO mailer Delivered message 4300e19c-f0cc-4335-81e8-c501900fbca0 in 761ms
+2026-06-30T07:29:37.094Z INFO scheduler Queued "Your refund of 160.12 EUR is on its way" for user 554262
+2026-06-30T07:29:39.588Z INFO api GET /v1/notifications 200 133ms
+2026-06-30T07:29:41.284Z INFO scheduler Queued "Payment received for order 73973" for user 260092
+2026-06-30T07:29:43.797Z INFO scheduler Queued "Your subscription renews on the 21th" for user 732868
+2026-06-30T07:29:44.297Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:29:45.964Z INFO scheduler Queued "Confirm your email address" for user 642657
+2026-06-30T07:29:46.202Z ERROR api Rate limit exceeded for client 6852 on route /v1/notifications
+2026-06-30T07:29:46.693Z INFO api GET /v1/notifications 304 24ms
+2026-06-30T07:29:49.010Z INFO mailer Delivered message 4e70999a-0346-44e6-9d96-5f6493fffe0c in 276ms
+2026-06-30T07:29:50.294Z ERROR mailer Failed to send "Your order 78301 has shipped" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:29:50.667Z WARN mailer Relay 10.20.1.5:587 slow, 16s to accept
+2026-06-30T07:29:52.738Z INFO api GET /v1/notifications 200 62ms
+2026-06-30T07:29:54.308Z ERROR scheduler Job 56467dbb-e19c-4dc6-98c5-c754b6b54ea7 missed its window by 79s
+2026-06-30T07:29:54.987Z ERROR scheduler Job 04680967-16d3-4b21-ac64-3288f1565b93 missed its window by 48s
+2026-06-30T07:29:57.468Z INFO api GET /v1/notifications 200 188ms
+2026-06-30T07:29:59.209Z ERROR mailer Failed to send "Welcome to Fernway" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:29:59.491Z ERROR scheduler Job b629131a-df8d-4464-b2a3-05b350f72c7e missed its window by 26s
+2026-06-30T07:30:00.760Z ERROR mailer Failed to send "Receipt for invoice INV-93047" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:30:02.893Z INFO scheduler Queued "Your parcel is out for delivery" for user 269946
+2026-06-30T07:30:03.843Z INFO scheduler Queued "Welcome to Fernway" for user 451565
+2026-06-30T07:30:04.843Z ERROR api Rate limit exceeded for client 8657 on route /v1/notifications
+2026-06-30T07:30:05.803Z ERROR mailer Failed to send "Confirm your email address" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:30:08.209Z INFO scheduler Queued "Rate your last delivery" for user 864297
+2026-06-30T07:30:08.843Z INFO scheduler Queued "Rate your last delivery" for user 455382
+2026-06-30T07:30:09.147Z INFO api GET /v1/notifications 200 16ms
+2026-06-30T07:30:10.568Z INFO scheduler Queued "Your order 81359 has shipped" for user 716240
+2026-06-30T07:30:11.898Z ERROR api Rate limit exceeded for client 3182 on route /v1/notifications
+2026-06-30T07:30:13.446Z INFO api GET /v1/notifications 304 163ms
+2026-06-30T07:30:15.798Z INFO mailer Delivered message 75270d3a-269c-42a6-a127-744b23c1c916 in 274ms
+2026-06-30T07:30:16.771Z INFO api GET /v1/notifications 200 59ms
+2026-06-30T07:30:18.926Z INFO mailer Delivered message 6dc18c64-6bbc-4c61-96c2-25030c0e87a8 in 380ms
+2026-06-30T07:30:21.050Z INFO scheduler Queued "Receipt for invoice INV-82658" for user 476850
+2026-06-30T07:30:22.441Z INFO scheduler Queued "Receipt for invoice INV-92600" for user 852303
+2026-06-30T07:30:23.337Z INFO scheduler Queued "Your order 45168 has shipped" for user 885069
+2026-06-30T07:30:25.140Z INFO api GET /v1/notifications 200 69ms
+2026-06-30T07:30:25.956Z ERROR api Rate limit exceeded for client 9118 on route /v1/notifications
+2026-06-30T07:30:26.321Z ERROR api Rate limit exceeded for client 4476 on route /v1/notifications
+2026-06-30T07:30:26.884Z ERROR scheduler Job 25193f33-e010-4e21-8375-1dd1d15abdb9 missed its window by 69s
+2026-06-30T07:30:28.718Z INFO scheduler Queued "Rate your last delivery" for user 539444
+2026-06-30T07:30:28.869Z INFO mailer Delivered message 81f5429e-5896-410e-861c-d066571627d9 in 724ms
+2026-06-30T07:30:30.528Z INFO api GET /v1/notifications 200 144ms
+2026-06-30T07:30:31.955Z INFO scheduler Queued "Welcome to Fernway" for user 163890
+2026-06-30T07:30:33.681Z ERROR mailer Failed to send "Your refund of 113.46 EUR is on its way" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:30:35.804Z ERROR mailer Failed to send "Payment received for order 35556" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:30:38.371Z ERROR api Rate limit exceeded for client 6667 on route /v1/notifications
+2026-06-30T07:30:39.454Z ERROR mailer Failed to send "Your order 56393 has shipped" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:30:39.976Z INFO scheduler Queued "Order 60191 is delayed" for user 882259
+2026-06-30T07:30:41.703Z INFO mailer Delivered message 5c7398d9-0977-44c7-88ce-12fe8eb44cf7 in 774ms
+2026-06-30T07:30:43.741Z INFO mailer Delivered message 006829f2-4c72-490b-88c7-3067cd6bf616 in 405ms
+2026-06-30T07:30:45.219Z INFO scheduler Queued "Reset your password" for user 883360
+2026-06-30T07:30:47.744Z ERROR mailer Failed to send "Your subscription renews on the 8th" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:30:49.931Z INFO api GET /v1/notifications 200 74ms
+2026-06-30T07:30:50.371Z INFO scheduler Queued "We miss you" for user 143894
+2026-06-30T07:30:51.704Z INFO mailer Delivered message 96c40a08-f5d2-45df-acb1-8cfa0a319cfa in 116ms
+2026-06-30T07:30:52.987Z INFO api GET /v1/notifications 200 125ms
+2026-06-30T07:30:53.995Z INFO mailer Delivered message 4fbf7156-0608-44fb-a25f-37dede9cf940 in 882ms
+2026-06-30T07:30:55.890Z INFO mailer Delivered message b5accc54-84d7-4ef6-b054-2d82dd438c30 in 760ms
+2026-06-30T07:30:56.447Z INFO scheduler Queued "Rate your last delivery" for user 428538
+2026-06-30T07:30:56.626Z INFO api GET /v1/notifications 200 63ms
+2026-06-30T07:30:58.457Z INFO mailer Delivered message 7539753c-268f-4b3b-a30d-66829615af55 in 313ms
+2026-06-30T07:30:59.309Z INFO mailer Delivered message 29ae0b59-1741-4a32-8ec1-f8f32ddb2e71 in 87ms
+2026-06-30T07:31:01.763Z WARN mailer Relay 10.20.1.7:587 slow, 10s to accept
+2026-06-30T07:31:04.040Z INFO scheduler Queued "Confirm your email address" for user 630361
+2026-06-30T07:31:04.468Z ERROR mailer Failed to send "Payment received for order 56702" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:31:06.164Z ERROR mailer Failed to send "Payment received for order 95370" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:31:06.615Z INFO scheduler Queued "We miss you" for user 535116
+2026-06-30T07:31:08.092Z INFO scheduler Queued "Confirm your email address" for user 546192
+2026-06-30T07:31:09.125Z INFO api GET /v1/notifications 200 46ms
+2026-06-30T07:31:10.969Z ERROR api Rate limit exceeded for client 5189 on route /v1/notifications
+2026-06-30T07:31:12.753Z INFO scheduler Queued "Welcome to Fernway" for user 433205
+2026-06-30T07:31:13.937Z INFO scheduler Queued "Your refund of 280.60 EUR is on its way" for user 463405
+2026-06-30T07:31:14.351Z INFO mailer Delivered message 6d6a685d-30fc-435a-a538-58e64df14764 in 311ms
+2026-06-30T07:31:15.365Z ERROR api Rate limit exceeded for client 4294 on route /v1/notifications
+2026-06-30T07:31:17.741Z INFO mailer Delivered message fbec83f4-3702-4ba7-8eb4-9f017eb077ba in 421ms
+2026-06-30T07:31:19.172Z INFO mailer Delivered message 9aa1e76b-474a-4f0e-abd7-d42ba49e7b24 in 662ms
+2026-06-30T07:31:20.319Z ERROR mailer Failed to send "Order 88330 is delayed" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:31:21.132Z INFO api GET /v1/notifications 304 116ms
+2026-06-30T07:31:22.325Z INFO scheduler Queued "Receipt for invoice INV-63599" for user 131412
+2026-06-30T07:31:23.609Z ERROR api Rate limit exceeded for client 1712 on route /v1/notifications
+2026-06-30T07:31:25.364Z INFO mailer Delivered message 29b931cd-4d97-4e20-9ac0-30bdecd03bcc in 689ms
+2026-06-30T07:31:26.371Z ERROR mailer Failed to send "Payment received for order 86910" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:31:28.398Z INFO api GET /v1/notifications 200 65ms
+2026-06-30T07:31:30.674Z ERROR api Rate limit exceeded for client 6183 on route /v1/notifications
+2026-06-30T07:31:33.264Z ERROR scheduler Job 1fbb869d-166f-43f3-a4e2-57231ef565e6 missed its window by 30s
+2026-06-30T07:31:34.709Z ERROR scheduler Job e550986f-8f1f-4a5f-b8b3-98964171286d missed its window by 65s
+2026-06-30T07:31:35.388Z INFO mailer Delivered message 899582ce-234a-475c-a8e8-6a652c2ab78c in 650ms
+2026-06-30T07:31:37.053Z ERROR mailer Failed to send "Welcome to Fernway" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:31:39.263Z INFO api GET /v1/notifications 304 60ms
+2026-06-30T07:31:40.427Z INFO mailer Delivered message 68dc1e20-025f-4b94-b0c3-be040f9807f5 in 624ms
+2026-06-30T07:31:41.072Z WARN mailer Relay 10.20.1.7:587 slow, 9s to accept
+2026-06-30T07:31:41.322Z INFO scheduler Queued "Reset your password" for user 910604
+2026-06-30T07:31:43.272Z ERROR mailer Failed to send "Confirm your email address" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:31:44.785Z INFO mailer Delivered message 47ce7b64-226a-4bb2-ba97-0aca0c8e201a in 686ms
+2026-06-30T07:31:45.987Z ERROR mailer Failed to send "We miss you" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:31:48.333Z ERROR api Rate limit exceeded for client 7709 on route /v1/notifications
+2026-06-30T07:31:49.223Z ERROR mailer Failed to send "Your refund of 219.03 EUR is on its way" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:31:51.583Z INFO mailer Delivered message f22fb68e-5699-46db-9e29-46c6a34a6eb8 in 255ms
+2026-06-30T07:31:53.320Z ERROR scheduler Job 3c1862e1-9456-40af-ad1e-7118f672fcee missed its window by 69s
+2026-06-30T07:31:54.164Z INFO mailer Delivered message 245c90e5-1713-4483-9a16-07701fc8f7c4 in 283ms
+2026-06-30T07:31:55.495Z INFO api GET /v1/notifications 200 52ms
+2026-06-30T07:31:57.027Z ERROR api Rate limit exceeded for client 9222 on route /v1/notifications
+2026-06-30T07:31:57.557Z INFO api GET /v1/notifications 200 89ms
+2026-06-30T07:31:59.580Z INFO scheduler Queued "Your order 77057 has shipped" for user 287358
+2026-06-30T07:32:01.243Z ERROR api Rate limit exceeded for client 6538 on route /v1/notifications
+2026-06-30T07:32:01.984Z INFO mailer Delivered message e95ec004-6a20-4b20-83df-f4b173319779 in 635ms
+2026-06-30T07:32:03.385Z ERROR mailer Failed to send "Receipt for invoice INV-88310" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:32:04.485Z ERROR mailer Failed to send "Your order 59566 has shipped" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:32:07.055Z INFO api GET /v1/notifications 200 125ms
+2026-06-30T07:32:09.147Z INFO api GET /v1/notifications 304 41ms
+2026-06-30T07:32:09.696Z INFO api GET /v1/notifications 304 91ms
+2026-06-30T07:32:10.034Z ERROR mailer Failed to send "Your subscription renews on the 20th" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:32:10.574Z INFO mailer Delivered message 90cc6f79-ed42-4099-899c-fa964337d596 in 436ms
+2026-06-30T07:32:12.624Z ERROR mailer Failed to send "Confirm your email address" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:32:14.641Z INFO mailer Delivered message ec920755-e89c-47e2-a77e-bad8a4289cff in 559ms
+2026-06-30T07:32:15.240Z INFO mailer Delivered message 759e7cea-c310-483d-a505-3b8446156525 in 188ms
+2026-06-30T07:32:17.702Z ERROR mailer Failed to send "Your subscription renews on the 6th" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:32:18.252Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:32:19.909Z INFO mailer Delivered message a37a67a7-9821-4609-b1c2-815353ebe98c in 519ms
+2026-06-30T07:32:21.736Z INFO api GET /v1/notifications 200 72ms
+2026-06-30T07:32:22.979Z ERROR api Rate limit exceeded for client 6999 on route /v1/notifications
+2026-06-30T07:32:24.042Z INFO api GET /v1/notifications 200 28ms
+2026-06-30T07:32:24.930Z INFO scheduler Queued "Reset your password" for user 854427
+2026-06-30T07:32:25.956Z INFO mailer Delivered message 811e7488-f32b-4bd4-92ef-37b27d5e0664 in 241ms
+2026-06-30T07:32:28.026Z INFO scheduler Queued "Your refund of 107.69 EUR is on its way" for user 335799
+2026-06-30T07:32:28.212Z INFO mailer Delivered message 88774ef6-300e-4d8a-acf1-de213488f280 in 89ms
+2026-06-30T07:32:29.265Z INFO scheduler Queued "Receipt for invoice INV-67612" for user 682379
+2026-06-30T07:32:29.661Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:32:30.631Z INFO api GET /v1/notifications 200 14ms
+2026-06-30T07:32:32.413Z ERROR api Rate limit exceeded for client 9552 on route /v1/notifications
+2026-06-30T07:32:34.931Z WARN mailer Relay 10.20.1.6:587 slow, 11s to accept
+2026-06-30T07:32:35.475Z ERROR api Rate limit exceeded for client 9238 on route /v1/notifications
+2026-06-30T07:32:36.196Z INFO mailer Delivered message b060a215-5dc9-4b3e-b288-67404401d1a8 in 718ms
+2026-06-30T07:32:36.664Z ERROR mailer Failed to send "Rate your last delivery" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:32:37.126Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:32:38.167Z ERROR mailer Failed to send "Your parcel is out for delivery" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:32:40.707Z WARN mailer Relay 10.20.1.7:587 slow, 7s to accept
+2026-06-30T07:32:41.041Z INFO scheduler Queued "Payment received for order 48221" for user 794356
+2026-06-30T07:32:42.909Z ERROR mailer Failed to send "Receipt for invoice INV-27908" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:32:43.733Z INFO api GET /v1/notifications 200 69ms
+2026-06-30T07:32:45.518Z WARN mailer Relay 10.20.1.8:587 slow, 26s to accept
+2026-06-30T07:32:47.383Z INFO mailer Delivered message 270a646e-3005-42b3-bac3-d512042d3d2c in 331ms
+2026-06-30T07:32:48.108Z INFO api GET /v1/notifications 200 101ms
+2026-06-30T07:32:49.987Z INFO mailer Delivered message 5b7e5c9c-6982-4372-b5f1-ce385255759c in 538ms
+2026-06-30T07:32:50.706Z ERROR scheduler Job 60af9b27-e942-4f42-9a59-422b0f2f400c missed its window by 81s
+2026-06-30T07:32:52.617Z INFO scheduler Queued "Your refund of 214.16 EUR is on its way" for user 251143
+2026-06-30T07:32:53.584Z INFO mailer Delivered message 6165cab9-e468-4cae-8627-3412ae804556 in 134ms
+2026-06-30T07:32:55.729Z ERROR scheduler Job 9971642d-ed98-46a2-b9df-37eef7ba0022 missed its window by 5s
+2026-06-30T07:32:57.963Z WARN mailer Relay 10.20.1.5:587 slow, 7s to accept
+2026-06-30T07:32:58.908Z ERROR mailer Failed to send "We miss you" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:32:59.847Z INFO mailer Delivered message 1bc8ee0e-db57-4615-a892-7c1acf9db7ce in 91ms
+2026-06-30T07:33:00.990Z INFO api GET /v1/notifications 304 52ms
+2026-06-30T07:33:02.573Z WARN mailer Relay 10.20.1.8:587 slow, 14s to accept
+2026-06-30T07:33:02.781Z ERROR mailer Failed to send "Rate your last delivery" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:33:03.073Z INFO mailer Delivered message cf0f39d8-23f3-40c2-81e2-25b8b7354eba in 220ms
+2026-06-30T07:33:04.023Z INFO mailer Delivered message 4bc07661-d13c-4c6d-ab64-02ba67677d04 in 552ms
+2026-06-30T07:33:05.528Z ERROR scheduler Job 51dd0bdc-2a4c-45fe-a7e9-6e5408166fd0 missed its window by 75s
+2026-06-30T07:33:06.419Z INFO scheduler Queued "Reset your password" for user 991134
+2026-06-30T07:33:07.058Z ERROR api Rate limit exceeded for client 5486 on route /v1/notifications
+2026-06-30T07:33:08.265Z ERROR mailer Failed to send "Receipt for invoice INV-18799" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:33:10.559Z ERROR mailer Failed to send "Order 97161 is delayed" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:33:11.501Z ERROR api Rate limit exceeded for client 7244 on route /v1/notifications
+2026-06-30T07:33:11.808Z INFO scheduler Queued "Your refund of 144.54 EUR is on its way" for user 470648
+2026-06-30T07:33:11.980Z INFO mailer Delivered message fca9f6cb-d2d2-4ae2-b58c-c178f9a9f061 in 467ms
+2026-06-30T07:33:14.486Z WARN mailer Relay 10.20.1.5:587 slow, 2s to accept
+2026-06-30T07:33:14.959Z ERROR api Rate limit exceeded for client 5776 on route /v1/notifications
+2026-06-30T07:33:17.207Z INFO mailer Delivered message 7ad36f1e-38e6-49d0-a35b-73c48e93ffc2 in 782ms
+2026-06-30T07:33:18.005Z INFO mailer Delivered message 05424428-0a50-4b8b-a221-7263f93cbd30 in 259ms
+2026-06-30T07:33:19.143Z INFO mailer Delivered message 2885c01c-cedf-49a0-82b6-9fad67973ed8 in 521ms
+2026-06-30T07:33:20.548Z INFO mailer Delivered message dc9a4646-3fc5-4a9a-8bf5-ee7e944a68db in 513ms
+2026-06-30T07:33:22.038Z INFO mailer Delivered message 1351a866-1634-4923-9926-9d19c940f182 in 330ms
+2026-06-30T07:33:24.181Z INFO mailer Delivered message f26ac2b8-00a5-4f1f-8d2d-f8abdf6a1d92 in 387ms
+2026-06-30T07:33:25.604Z ERROR api Rate limit exceeded for client 2057 on route /v1/notifications
+2026-06-30T07:33:28.137Z INFO scheduler Queued "Confirm your email address" for user 460593
+2026-06-30T07:33:29.457Z ERROR api Rate limit exceeded for client 8501 on route /v1/notifications
+2026-06-30T07:33:30.206Z INFO scheduler Queued "Confirm your email address" for user 139161
+2026-06-30T07:33:31.008Z ERROR mailer Failed to send "Your subscription renews on the 15th" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:33:32.316Z ERROR api Rate limit exceeded for client 6504 on route /v1/notifications
+2026-06-30T07:33:32.487Z INFO scheduler Queued "Your order 34711 has shipped" for user 144651
+2026-06-30T07:33:33.188Z INFO mailer Delivered message ace57115-7627-44a0-8422-5ea2dc8a8c73 in 108ms
+2026-06-30T07:33:33.996Z ERROR mailer Failed to send "Payment received for order 30900" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:33:35.404Z ERROR mailer Failed to send "Welcome to Fernway" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:33:37.779Z ERROR mailer Failed to send "Confirm your email address" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:33:39.250Z INFO api GET /v1/notifications 200 133ms
+2026-06-30T07:33:41.641Z INFO scheduler Queued "Welcome to Fernway" for user 478226
+2026-06-30T07:33:42.656Z INFO mailer Delivered message d4b16ac8-23e0-41a3-b786-1b3caeaf3c20 in 196ms
+2026-06-30T07:33:45.137Z INFO scheduler Queued "Receipt for invoice INV-86757" for user 509629
+2026-06-30T07:33:46.915Z INFO api GET /v1/notifications 200 137ms
+2026-06-30T07:33:48.998Z INFO mailer Delivered message cd97a324-e2b3-4494-8577-f93b2601e454 in 351ms
+2026-06-30T07:33:50.857Z INFO mailer Delivered message 3434f069-defb-4bbc-9ba8-5acfdb9968d4 in 189ms
+2026-06-30T07:33:51.157Z INFO mailer Delivered message 01a8d240-51b5-4aaa-b22c-0d33f0ce5b93 in 515ms
+2026-06-30T07:33:53.334Z ERROR api Rate limit exceeded for client 4461 on route /v1/notifications
+2026-06-30T07:33:54.496Z INFO scheduler Queued "Receipt for invoice INV-78742" for user 643717
+2026-06-30T07:33:56.341Z INFO api GET /v1/notifications 304 132ms
+2026-06-30T07:33:57.205Z INFO mailer Delivered message 3da3b8aa-22bb-45af-81e6-b85a8c7e9599 in 120ms
+2026-06-30T07:33:58.474Z INFO scheduler Queued "We miss you" for user 881557
+2026-06-30T07:33:59.469Z INFO api GET /v1/notifications 200 185ms
+2026-06-30T07:34:00.315Z WARN mailer Relay 10.20.1.6:587 slow, 3s to accept
+2026-06-30T07:34:02.668Z INFO mailer Delivered message 16fee357-3f0d-4240-a0c1-84222d0f068e in 506ms
+2026-06-30T07:34:02.961Z INFO scheduler Queued "Your order 84911 has shipped" for user 303565
+2026-06-30T07:34:03.811Z ERROR mailer Failed to send "Order 10593 is delayed" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:34:04.367Z WARN mailer Relay 10.20.1.7:587 slow, 16s to accept
+2026-06-30T07:34:05.652Z ERROR mailer Failed to send "Receipt for invoice INV-20812" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:34:05.887Z INFO mailer Delivered message 7cc8267f-1f19-408a-a989-04721863703c in 213ms
+2026-06-30T07:34:06.640Z INFO api GET /v1/notifications 304 185ms
+2026-06-30T07:34:07.956Z ERROR scheduler Job 1a98ee6d-ced1-40c9-8205-12dab9bce419 missed its window by 33s
+2026-06-30T07:34:08.202Z INFO mailer Delivered message fc6f2971-c510-41d3-afc2-568a9a0d528b in 782ms
+2026-06-30T07:34:09.436Z INFO api GET /v1/notifications 200 175ms
+2026-06-30T07:34:11.213Z ERROR api Rate limit exceeded for client 5483 on route /v1/notifications
+2026-06-30T07:34:13.498Z INFO scheduler Queued "Your parcel is out for delivery" for user 596528
+2026-06-30T07:34:14.179Z INFO mailer Delivered message 27d56d6c-88db-42e8-9062-6707f223f2ff in 271ms
+2026-06-30T07:34:14.863Z INFO scheduler Queued "We miss you" for user 747948
+2026-06-30T07:34:17.075Z INFO api GET /v1/notifications 304 110ms
+2026-06-30T07:34:19.516Z INFO api GET /v1/notifications 200 85ms
+2026-06-30T07:34:22.080Z ERROR mailer Failed to send "Confirm your email address" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:34:22.774Z INFO mailer Delivered message 2f34cac3-ab32-4cc4-9d75-18a6931316f6 in 841ms
+2026-06-30T07:34:23.274Z INFO scheduler Queued "Your parcel is out for delivery" for user 510257
+2026-06-30T07:34:25.507Z INFO scheduler Queued "Your parcel is out for delivery" for user 505514
+2026-06-30T07:34:26.218Z INFO scheduler Queued "Payment received for order 75735" for user 178070
+2026-06-30T07:34:27.469Z INFO mailer Delivered message 367e08c5-ce98-42df-a5da-66a373e36791 in 514ms
+2026-06-30T07:34:30.012Z INFO scheduler Queued "Payment received for order 21019" for user 363661
+2026-06-30T07:34:30.334Z ERROR api Rate limit exceeded for client 5842 on route /v1/notifications
+2026-06-30T07:34:31.412Z ERROR scheduler Job 8ca3a895-b542-40ea-b3ab-b2e2ffac49c3 missed its window by 53s
+2026-06-30T07:34:32.944Z ERROR api Rate limit exceeded for client 8870 on route /v1/notifications
+2026-06-30T07:34:35.028Z WARN mailer Relay 10.20.1.8:587 slow, 28s to accept
+2026-06-30T07:34:35.964Z ERROR mailer Failed to send "We miss you" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:34:36.130Z INFO mailer Delivered message f7df8f50-9a3f-4f10-b33f-b72d6406ed14 in 252ms
+2026-06-30T07:34:36.880Z INFO scheduler Queued "Your parcel is out for delivery" for user 691000
+2026-06-30T07:34:38.870Z INFO scheduler Queued "Order 86773 is delayed" for user 546765
+2026-06-30T07:34:40.362Z INFO mailer Delivered message 8331f557-e884-41e0-9476-5d59eda6cf86 in 882ms
+2026-06-30T07:34:42.556Z INFO api GET /v1/notifications 304 57ms
+2026-06-30T07:34:43.164Z INFO api GET /v1/notifications 200 172ms
+2026-06-30T07:34:44.416Z INFO mailer Delivered message eb257686-7869-4901-8333-c90c48ded556 in 378ms
+2026-06-30T07:34:45.405Z INFO api GET /v1/notifications 200 64ms
+2026-06-30T07:34:47.598Z INFO scheduler Queued "Your refund of 84.71 EUR is on its way" for user 135825
+2026-06-30T07:34:47.787Z INFO scheduler Queued "Reset your password" for user 222700
+2026-06-30T07:34:49.807Z INFO mailer Delivered message 70c1e6a4-1c19-4c81-880d-6124e89b095c in 605ms
+2026-06-30T07:34:51.573Z INFO api GET /v1/notifications 200 176ms
+2026-06-30T07:34:52.129Z INFO api GET /v1/notifications 304 122ms
+2026-06-30T07:34:53.370Z INFO api GET /v1/notifications 304 154ms
+2026-06-30T07:34:54.702Z INFO mailer Delivered message 52dc0943-3d8a-4b54-86d2-58d39c8ec7c6 in 213ms
+2026-06-30T07:34:55.036Z INFO api GET /v1/notifications 200 67ms
+2026-06-30T07:34:56.748Z INFO scheduler Queued "Payment received for order 65935" for user 718527
+2026-06-30T07:34:56.992Z ERROR mailer Failed to send "Confirm your email address" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:34:57.322Z ERROR api Rate limit exceeded for client 6838 on route /v1/notifications
+2026-06-30T07:34:59.135Z INFO api GET /v1/notifications 200 110ms
+2026-06-30T07:34:59.424Z ERROR api Rate limit exceeded for client 9823 on route /v1/notifications
+2026-06-30T07:35:02.024Z INFO mailer Delivered message ec628195-f610-4b06-bebd-f70a08b78fb4 in 776ms
+2026-06-30T07:35:03.930Z INFO scheduler Queued "Order 78205 is delayed" for user 457181
+2026-06-30T07:35:05.407Z INFO api GET /v1/notifications 304 156ms
+2026-06-30T07:35:06.799Z ERROR scheduler Job 971463ad-c69c-480e-9cc8-14cd8b238c55 missed its window by 23s
+2026-06-30T07:35:07.045Z INFO scheduler Queued "Receipt for invoice INV-73888" for user 366579
+2026-06-30T07:35:08.506Z WARN mailer Relay 10.20.1.7:587 slow, 18s to accept
+2026-06-30T07:35:11.062Z INFO scheduler Queued "Welcome to Fernway" for user 506687
+2026-06-30T07:35:13.586Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:35:14.864Z INFO mailer Delivered message fb597e1b-bf2d-49b6-aa56-51491fd82221 in 90ms
+2026-06-30T07:35:16.562Z INFO mailer Delivered message ed474653-fb19-4727-939b-15110b902dec in 759ms
+2026-06-30T07:35:17.723Z ERROR mailer Failed to send "Your refund of 90.76 EUR is on its way" to smtp relay 10.20.1.7:587: connection reset
+2026-06-30T07:35:18.667Z INFO scheduler Queued "Your parcel is out for delivery" for user 585912
+2026-06-30T07:35:19.781Z INFO scheduler Queued "Your parcel is out for delivery" for user 717243
+2026-06-30T07:35:21.540Z INFO mailer Delivered message 76818766-31a3-44d2-bfb3-4e8d295e2044 in 705ms
+2026-06-30T07:35:24.007Z INFO mailer Delivered message b25a6c7d-6a81-4379-8afb-5185ba576dc4 in 750ms
+2026-06-30T07:35:24.319Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:35:25.414Z INFO mailer Delivered message 1b67d6b4-5766-4e86-8287-7aa3b959c518 in 220ms
+2026-06-30T07:35:25.668Z ERROR api Rate limit exceeded for client 2726 on route /v1/notifications
+2026-06-30T07:35:26.094Z ERROR mailer Failed to send "Your refund of 208.95 EUR is on its way" to smtp relay 10.20.1.8:587: connection reset
+2026-06-30T07:35:28.680Z INFO api GET /v1/notifications 200 138ms
+2026-06-30T07:35:29.398Z WARN mailer Relay 10.20.1.5:587 slow, 26s to accept
+2026-06-30T07:35:31.285Z ERROR mailer Failed to send "Payment received for order 42751" to smtp relay 10.20.1.5:587: connection reset
+2026-06-30T07:35:32.913Z ERROR scheduler Job 88e032ab-30cc-4a7c-8d92-2cfd03efeab0 missed its window by 83s
+2026-06-30T07:35:35.236Z INFO mailer Delivered message ffc253be-5aa7-4c38-a22f-5ca5769465a8 in 520ms
+2026-06-30T07:35:36.857Z ERROR scheduler Job 0d2e0ffa-08e0-49af-86f2-11eacb670f89 missed its window by 31s
+2026-06-30T07:35:38.894Z INFO mailer Delivered message 52b4ed1f-c342-4105-823d-adba9c84a2b4 in 199ms
+2026-06-30T07:35:40.644Z ERROR mailer Failed to send "Receipt for invoice INV-38049" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:35:42.623Z ERROR mailer Failed to send "Payment received for order 63092" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:35:44.162Z ERROR scheduler Job 07808ada-2d58-400b-b1b3-60f55ae780cd missed its window by 78s
+2026-06-30T07:35:46.049Z INFO api GET /v1/notifications 304 31ms
+2026-06-30T07:35:47.704Z INFO api GET /v1/notifications 200 186ms
+2026-06-30T07:35:49.796Z INFO api GET /v1/notifications 304 109ms
+2026-06-30T07:35:50.316Z ERROR api Rate limit exceeded for client 9769 on route /v1/notifications
+2026-06-30T07:35:51.066Z INFO mailer Delivered message 4f21a575-5e15-4041-a89b-36c378c15f57 in 549ms
+2026-06-30T07:35:52.916Z INFO mailer Delivered message baa31829-2f53-4b30-8ba9-b908cd157e33 in 752ms
+2026-06-30T07:35:53.722Z ERROR mailer Failed to send "Reset your password" to smtp relay 10.20.1.6:587: connection reset
+2026-06-30T07:35:55.811Z INFO api GET /v1/notifications 304 166ms
+2026-06-30T07:35:57.276Z INFO mailer Delivered message 42deaf0c-0c5e-4d32-a397-da6222b9fddc in 674ms
+2026-06-30T07:35:59.768Z INFO mailer Delivered message 79eb3cb1-67dd-4941-9535-e43f8c450031 in 752ms
+2026-06-30T07:36:02.034Z INFO api GET /v1/notifications 200 57ms
+2026-06-30T07:36:04.518Z INFO scheduler Queued "Your order 97917 has shipped" for user 463238
+2026-06-30T07:36:06.807Z INFO mailer Delivered message 0f3cd753-e750-4232-9ab0-511e8f02d40c in 174ms
+2026-06-30T07:36:09.335Z INFO mailer Delivered message 25c81ed0-9794-4b70-9af1-0f447b411ac7 in 665ms
+2026-06-30T07:36:11.214Z INFO scheduler Queued "Welcome to Fernway" for user 789606
+2026-06-30T07:36:11.758Z INFO scheduler Queued "Reset your password" for user 668208

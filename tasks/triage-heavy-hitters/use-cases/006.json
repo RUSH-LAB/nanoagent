@@ -1,0 +1,7 @@
+{
+  "prompt": "We had a wobble between 9am and 3pm UTC and support is blaming the login page, since people kept getting told they'd made too many requests. The load balancer access log for that window is attached. Where are the 5xx errors actually coming from, how many did that endpoint serve, and is it a high-traffic endpoint for us (10% or more of all requests)?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "access_log.csv": "use-cases/files/006/access_log.csv"
+  }
+}

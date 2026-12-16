@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you size the December 1st outage for me? The ALB access log export for that whole day, UTC, is attached. I need the endpoint whose server errors reached the most users, how many users that was, and how many users hit a server error anywhere.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "alb-logs-2026-12-01.csv": "use-cases/files/006/traffic/traffic-106-14000.csv"
+  }
+}

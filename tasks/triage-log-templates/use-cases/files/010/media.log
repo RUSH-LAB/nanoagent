@@ -1,0 +1,800 @@
+2026-09-09T02:03:18.830Z INFO gateway PUT /api/media 200 826ms
+2026-09-09T02:03:19.556Z INFO upload Stored object 9c6fc3815c34 size 8501KB
+2026-09-09T02:03:20.623Z INFO media Thumbnail job 87311dc134 finished in 968ms
+2026-09-09T02:03:22.027Z WARN media Queue depth 400 above 500
+2026-09-09T02:03:23.906Z INFO media Thumbnail job a9ed065621 finished in 1356ms
+2026-09-09T02:03:24.647Z INFO upload Stored object 8a8b146c8fdc size 7223KB
+2026-09-09T02:03:26.261Z ERROR upload Multipart upload faf3467a-52f0-4a03-aa2d-5506fcb510c3 aborted after 5 parts
+2026-09-09T02:03:27.709Z INFO gateway PUT /api/media 201 164ms
+2026-09-09T02:03:27.951Z INFO gateway PUT /api/media 201 1031ms
+2026-09-09T02:03:28.795Z INFO upload Stored object 1e71f527356b size 2652KB
+2026-09-09T02:03:29.142Z INFO media Thumbnail job e74e27f315 finished in 1430ms
+2026-09-09T02:03:29.993Z INFO upload Stored object 472e133213fe size 1288KB
+2026-09-09T02:03:32.579Z INFO media Thumbnail job 6363b58a66 finished in 992ms
+2026-09-09T02:03:33.549Z INFO upload Stored object ee9e0b0883dd size 4951KB
+2026-09-09T02:03:35.465Z INFO media Thumbnail job 295b432c85 finished in 592ms
+2026-09-09T02:03:35.795Z INFO media Thumbnail job a8dc28ac70 finished in 1949ms
+2026-09-09T02:03:37.140Z INFO media Thumbnail job 8f3b2ca3cd finished in 969ms
+2026-09-09T02:03:39.015Z INFO gateway PUT /api/media 200 811ms
+2026-09-09T02:03:40.529Z INFO upload Stored object 03d1d3f5c283 size 2314KB
+2026-09-09T02:03:41.772Z INFO media Thumbnail job b973dda6c2 finished in 1362ms
+2026-09-09T02:03:43.696Z INFO media Thumbnail job 33efaa410f finished in 1411ms
+2026-09-09T02:03:44.914Z INFO upload Stored object d844c91bebf0 size 4875KB
+2026-09-09T02:03:45.689Z INFO upload Stored object 8564262faaea size 2022KB
+2026-09-09T02:03:47.338Z INFO media Thumbnail job 53182b9b4e finished in 273ms
+2026-09-09T02:03:48.697Z INFO media Thumbnail job 8ed22bfebc finished in 1862ms
+2026-09-09T02:03:49.488Z INFO gateway PUT /api/media 201 1357ms
+2026-09-09T02:03:50.581Z INFO upload Stored object 16c1316afd0e size 6922KB
+2026-09-09T02:03:50.772Z INFO upload Stored object 28c07dd516ad size 6564KB
+2026-09-09T02:03:53.145Z ERROR media Thumbnail job f52231701d failed: source object missing
+2026-09-09T02:03:54.592Z INFO gateway PUT /api/media 201 1476ms
+2026-09-09T02:03:56.621Z INFO media Thumbnail job a25afeedce finished in 581ms
+2026-09-09T02:03:58.661Z INFO upload Stored object 84440b71042c size 1785KB
+2026-09-09T02:04:00.664Z INFO upload Stored object 51f13157ca2d size 1982KB
+2026-09-09T02:04:01.650Z INFO gateway PUT /api/media 201 848ms
+2026-09-09T02:04:03.848Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:04:05.901Z INFO gateway PUT /api/media 201 1290ms
+2026-09-09T02:04:08.468Z WARN media Queue depth 1569 above 1000
+2026-09-09T02:04:09.981Z INFO upload Stored object ab2649429a2d size 2261KB
+2026-09-09T02:04:11.989Z INFO media Thumbnail job c2df75157d finished in 1482ms
+2026-09-09T02:04:13.777Z INFO media Thumbnail job c84e9ed1c1 finished in 875ms
+2026-09-09T02:04:14.213Z INFO media Thumbnail job 20cd25c0c5 finished in 1708ms
+2026-09-09T02:04:16.167Z WARN media Queue depth 794 above 1000
+2026-09-09T02:04:18.122Z INFO upload Stored object 3f0cbfee172e size 2302KB
+2026-09-09T02:04:19.084Z INFO media Thumbnail job fe599f8f95 finished in 1794ms
+2026-09-09T02:04:20.340Z INFO upload Stored object 1da29d3e37b7 size 8841KB
+2026-09-09T02:04:20.764Z INFO media Thumbnail job e3a694826b finished in 1985ms
+2026-09-09T02:04:22.140Z INFO upload Stored object d691d6c005a8 size 8313KB
+2026-09-09T02:04:22.440Z INFO media Thumbnail job 20dc01123a finished in 1209ms
+2026-09-09T02:04:23.720Z INFO media Thumbnail job f28dc35455 finished in 1261ms
+2026-09-09T02:04:24.407Z INFO gateway PUT /api/media 201 300ms
+2026-09-09T02:04:26.576Z INFO gateway PUT /api/media 201 711ms
+2026-09-09T02:04:27.105Z INFO upload Stored object c7ba273bf0f7 size 3981KB
+2026-09-09T02:04:29.008Z INFO gateway PUT /api/media 201 543ms
+2026-09-09T02:04:30.728Z INFO upload Stored object 6ce1fe8839cd size 7900KB
+2026-09-09T02:04:32.849Z INFO media Thumbnail job ed07857d3d finished in 1322ms
+2026-09-09T02:04:35.118Z INFO media Thumbnail job eabe193c29 finished in 1368ms
+2026-09-09T02:04:36.221Z INFO gateway PUT /api/media 201 495ms
+2026-09-09T02:04:37.810Z INFO media Thumbnail job 550806eaa8 finished in 876ms
+2026-09-09T02:04:38.379Z INFO upload Stored object 0a8e9a8d1cbe size 991KB
+2026-09-09T02:04:39.191Z INFO gateway PUT /api/media 201 605ms
+2026-09-09T02:04:40.959Z INFO gateway PUT /api/media 200 672ms
+2026-09-09T02:04:42.360Z INFO gateway PUT /api/media 200 1219ms
+2026-09-09T02:04:44.945Z WARN media Queue depth 2028 above 500
+2026-09-09T02:04:46.631Z INFO gateway PUT /api/media 201 1298ms
+2026-09-09T02:04:48.351Z INFO upload Stored object 8b31cef6554f size 2351KB
+2026-09-09T02:04:50.931Z INFO media Thumbnail job ae7b321e68 finished in 1392ms
+2026-09-09T02:04:53.430Z INFO media Thumbnail job cf255de8a5 finished in 1280ms
+2026-09-09T02:04:55.083Z INFO upload Stored object 934d992b65f1 size 7267KB
+2026-09-09T02:04:57.318Z INFO upload Stored object 14b90cf5c8b4 size 4839KB
+2026-09-09T02:04:57.717Z INFO gateway PUT /api/media 200 161ms
+2026-09-09T02:04:59.263Z INFO upload Stored object 58a12dbd854b size 5387KB
+2026-09-09T02:05:00.356Z INFO upload Stored object 8f35b9fd80c9 size 6598KB
+2026-09-09T02:05:02.868Z INFO gateway PUT /api/media 201 1276ms
+2026-09-09T02:05:03.328Z INFO media Thumbnail job ca5166aacb finished in 998ms
+2026-09-09T02:05:05.921Z INFO media Thumbnail job 323b6055ad finished in 1287ms
+2026-09-09T02:05:07.266Z INFO upload Stored object d83e5b3bbc8a size 8868KB
+2026-09-09T02:05:08.300Z INFO upload Stored object 0d573aed0f8d size 8772KB
+2026-09-09T02:05:09.920Z INFO media Thumbnail job a86d126144 finished in 1047ms
+2026-09-09T02:05:12.364Z INFO gateway PUT /api/media 200 270ms
+2026-09-09T02:05:14.894Z INFO media Thumbnail job 9ee5140770 finished in 1295ms
+2026-09-09T02:05:16.702Z INFO upload Stored object b02873b57ed0 size 1800KB
+2026-09-09T02:05:17.050Z INFO media Thumbnail job 9a12ace79e finished in 1166ms
+2026-09-09T02:05:19.079Z INFO media Thumbnail job 2481101bef finished in 1925ms
+2026-09-09T02:05:20.027Z INFO gateway PUT /api/media 200 909ms
+2026-09-09T02:05:20.777Z INFO upload Stored object 49d2f3ec05d5 size 8209KB
+2026-09-09T02:05:21.859Z ERROR upload Multipart upload 76c1d072-40b4-4082-9b22-0116a98f7acd aborted after 6 parts
+2026-09-09T02:05:22.818Z INFO upload Stored object 8b7b247f0d6d size 2775KB
+2026-09-09T02:05:23.351Z INFO media Thumbnail job d7c276ce71 finished in 1128ms
+2026-09-09T02:05:25.585Z INFO gateway PUT /api/media 201 437ms
+2026-09-09T02:05:26.447Z INFO upload Stored object 3f658359b351 size 3561KB
+2026-09-09T02:05:27.166Z INFO media Thumbnail job 487cdfa4fb finished in 1483ms
+2026-09-09T02:05:28.831Z INFO media Thumbnail job 107317cf9d finished in 137ms
+2026-09-09T02:05:29.465Z INFO media Thumbnail job a7e261801e finished in 1032ms
+2026-09-09T02:05:30.391Z INFO media Thumbnail job 66025f9827 finished in 217ms
+2026-09-09T02:05:31.113Z INFO gateway PUT /api/media 200 303ms
+2026-09-09T02:05:32.814Z INFO media Thumbnail job fca82263cb finished in 1270ms
+2026-09-09T02:05:33.204Z INFO media Thumbnail job bcde64643e finished in 793ms
+2026-09-09T02:05:35.487Z INFO media Thumbnail job b20dfd8610 finished in 722ms
+2026-09-09T02:05:37.949Z ERROR upload Multipart upload 91935b1f-57a0-489e-912f-5116f4aecbdd aborted after 9 parts
+2026-09-09T02:05:38.609Z INFO media Thumbnail job dc10bc5046 finished in 737ms
+2026-09-09T02:05:39.457Z INFO gateway PUT /api/media 201 291ms
+2026-09-09T02:05:41.065Z INFO media Thumbnail job 2fab63eee5 finished in 911ms
+2026-09-09T02:05:42.352Z INFO media Thumbnail job c8c59a3376 finished in 1774ms
+2026-09-09T02:05:43.206Z INFO media Thumbnail job 7552ead9ff finished in 1021ms
+2026-09-09T02:05:43.927Z INFO upload Stored object b40ef8d94810 size 2710KB
+2026-09-09T02:05:45.221Z INFO media Thumbnail job 1c423966a7 finished in 1217ms
+2026-09-09T02:05:47.026Z INFO upload Stored object 6ea71de4ba85 size 3020KB
+2026-09-09T02:05:49.029Z INFO gateway PUT /api/media 201 1241ms
+2026-09-09T02:05:51.615Z INFO upload Stored object 3b48943df8fc size 6003KB
+2026-09-09T02:05:53.935Z INFO upload Stored object 7c2078288363 size 3173KB
+2026-09-09T02:05:54.829Z INFO upload Stored object d2a5a77aca75 size 4521KB
+2026-09-09T02:05:57.194Z INFO gateway PUT /api/media 200 641ms
+2026-09-09T02:05:57.701Z ERROR upload Multipart upload cb8b63b2-8070-4318-8215-9dbc5de6df99 aborted after 9 parts
+2026-09-09T02:05:58.281Z INFO gateway PUT /api/media 200 1177ms
+2026-09-09T02:05:59.896Z INFO media Thumbnail job d79851ad8e finished in 240ms
+2026-09-09T02:06:02.456Z INFO upload Stored object 5fcfb7f4c045 size 3786KB
+2026-09-09T02:06:03.675Z INFO upload Stored object 80ad1027ad56 size 937KB
+2026-09-09T02:06:04.030Z INFO upload Stored object 40db0aeab349 size 6509KB
+2026-09-09T02:06:05.775Z ERROR media Thumbnail job f5538f74dc failed: source object missing
+2026-09-09T02:06:06.923Z INFO media Thumbnail job 0359275f1a finished in 1060ms
+2026-09-09T02:06:07.245Z INFO gateway PUT /api/media 201 941ms
+2026-09-09T02:06:08.192Z INFO media Thumbnail job 0868fbf7d7 finished in 264ms
+2026-09-09T02:06:09.171Z ERROR media Transcode worker 3 crashed with exit code 137
+2026-09-09T02:06:11.702Z INFO upload Stored object f5c102c8284a size 3320KB
+2026-09-09T02:06:12.510Z INFO upload Stored object 5cff7ca0487b size 4452KB
+2026-09-09T02:06:13.266Z INFO media Thumbnail job 523ccb0d2e finished in 126ms
+2026-09-09T02:06:14.936Z INFO upload Stored object dc5c19717d03 size 7789KB
+2026-09-09T02:06:15.937Z INFO upload Stored object 6aba7a23e188 size 6000KB
+2026-09-09T02:06:18.327Z INFO media Thumbnail job 6da1244b5b finished in 399ms
+2026-09-09T02:06:20.157Z INFO media Thumbnail job 616913f3e1 finished in 272ms
+2026-09-09T02:06:22.227Z INFO media Thumbnail job d5416547b3 finished in 1647ms
+2026-09-09T02:06:24.141Z INFO gateway PUT /api/media 201 609ms
+2026-09-09T02:06:25.764Z INFO upload Stored object 4ea3d87d75b9 size 2114KB
+2026-09-09T02:06:27.665Z ERROR upload Multipart upload 6bca2074-2058-46ef-a246-0ae096cc4441 aborted after 4 parts
+2026-09-09T02:06:28.117Z INFO gateway PUT /api/media 200 162ms
+2026-09-09T02:06:30.164Z INFO media Thumbnail job ffbbaaa08a finished in 974ms
+2026-09-09T02:06:32.040Z INFO upload Stored object 6f61697e32da size 5561KB
+2026-09-09T02:06:33.749Z INFO gateway PUT /api/media 200 355ms
+2026-09-09T02:06:34.029Z INFO media Thumbnail job d43b256372 finished in 1816ms
+2026-09-09T02:06:34.345Z INFO gateway PUT /api/media 201 1322ms
+2026-09-09T02:06:34.625Z INFO media Thumbnail job effef9f142 finished in 1944ms
+2026-09-09T02:06:37.084Z INFO media Thumbnail job 6900d37063 finished in 1101ms
+2026-09-09T02:06:37.851Z INFO media Thumbnail job 1e99f89d87 finished in 479ms
+2026-09-09T02:06:38.325Z INFO upload Stored object d8923e007d16 size 5241KB
+2026-09-09T02:06:38.663Z WARN media Queue depth 2455 above 500
+2026-09-09T02:06:38.998Z INFO media Thumbnail job 85b6984654 finished in 765ms
+2026-09-09T02:06:40.635Z INFO gateway PUT /api/media 200 1124ms
+2026-09-09T02:06:43.204Z ERROR media Transcode worker 1 crashed with exit code 137
+2026-09-09T02:06:44.410Z INFO gateway PUT /api/media 201 1096ms
+2026-09-09T02:06:45.312Z INFO media Thumbnail job c34129e68d finished in 308ms
+2026-09-09T02:06:47.250Z INFO gateway PUT /api/media 200 257ms
+2026-09-09T02:06:48.488Z INFO media Thumbnail job 989fdf8d5f finished in 1393ms
+2026-09-09T02:06:49.202Z INFO gateway PUT /api/media 201 556ms
+2026-09-09T02:06:51.793Z INFO gateway PUT /api/media 201 1072ms
+2026-09-09T02:06:53.189Z INFO gateway PUT /api/media 201 1158ms
+2026-09-09T02:06:54.200Z INFO upload Stored object dbef0fc7a76d size 4245KB
+2026-09-09T02:06:55.532Z INFO upload Stored object 95f6dba336f4 size 7131KB
+2026-09-09T02:06:55.792Z INFO gateway PUT /api/media 201 1452ms
+2026-09-09T02:06:56.927Z INFO media Thumbnail job 6b556405e3 finished in 854ms
+2026-09-09T02:06:59.341Z WARN media Queue depth 1070 above 1000
+2026-09-09T02:07:01.420Z INFO upload Stored object e899378ec12d size 2357KB
+2026-09-09T02:07:03.202Z INFO upload Stored object b0a53aa14d86 size 4763KB
+2026-09-09T02:07:03.867Z INFO media Thumbnail job 7a226f1ca9 finished in 1074ms
+2026-09-09T02:07:04.807Z INFO upload Stored object ecedd66747d6 size 6524KB
+2026-09-09T02:07:06.673Z ERROR upload Multipart upload b0783b18-96a6-4aee-9254-994ac778889a aborted after 5 parts
+2026-09-09T02:07:08.758Z INFO gateway PUT /api/media 200 764ms
+2026-09-09T02:07:09.250Z INFO media Thumbnail job ba204f2131 finished in 1231ms
+2026-09-09T02:07:10.081Z INFO gateway PUT /api/media 200 1022ms
+2026-09-09T02:07:11.603Z INFO gateway PUT /api/media 201 886ms
+2026-09-09T02:07:13.342Z INFO media Thumbnail job 1e706136ad finished in 944ms
+2026-09-09T02:07:14.183Z INFO gateway PUT /api/media 201 869ms
+2026-09-09T02:07:14.384Z INFO gateway PUT /api/media 200 323ms
+2026-09-09T02:07:15.741Z INFO gateway PUT /api/media 201 371ms
+2026-09-09T02:07:18.026Z INFO upload Stored object 4c7f91c9a86a size 1372KB
+2026-09-09T02:07:18.713Z INFO media Thumbnail job ead9d9bcc1 finished in 738ms
+2026-09-09T02:07:20.761Z INFO media Thumbnail job c634242e20 finished in 438ms
+2026-09-09T02:07:23.121Z INFO media Thumbnail job f8854b2ce4 finished in 1619ms
+2026-09-09T02:07:23.532Z INFO upload Stored object c2d23d02ad47 size 4529KB
+2026-09-09T02:07:24.359Z INFO media Thumbnail job 411dd11075 finished in 1177ms
+2026-09-09T02:07:26.041Z INFO gateway PUT /api/media 200 271ms
+2026-09-09T02:07:28.284Z INFO media Thumbnail job 73419a346c finished in 771ms
+2026-09-09T02:07:28.929Z INFO media Thumbnail job 6a30f4c695 finished in 1663ms
+2026-09-09T02:07:29.723Z WARN media Queue depth 2497 above 500
+2026-09-09T02:07:30.626Z INFO upload Stored object 70aa69ce86a1 size 2066KB
+2026-09-09T02:07:31.400Z INFO gateway PUT /api/media 200 1051ms
+2026-09-09T02:07:32.989Z INFO media Thumbnail job 4946d4db92 finished in 1544ms
+2026-09-09T02:07:35.133Z INFO media Thumbnail job e5387b6325 finished in 692ms
+2026-09-09T02:07:35.405Z INFO upload Stored object 9cb30cea5014 size 6702KB
+2026-09-09T02:07:36.476Z INFO media Thumbnail job 2ed5890e0f finished in 1327ms
+2026-09-09T02:07:37.702Z ERROR media Thumbnail job 0a8b82a452 failed: source object missing
+2026-09-09T02:07:38.680Z INFO media Thumbnail job 79ab093807 finished in 1709ms
+2026-09-09T02:07:40.000Z INFO gateway PUT /api/media 200 231ms
+2026-09-09T02:07:41.093Z INFO media Thumbnail job 7fd6caf692 finished in 427ms
+2026-09-09T02:07:41.881Z INFO gateway PUT /api/media 200 292ms
+2026-09-09T02:07:43.942Z INFO gateway PUT /api/media 201 603ms
+2026-09-09T02:07:45.021Z INFO upload Stored object b3e69690164e size 6572KB
+2026-09-09T02:07:46.656Z INFO gateway PUT /api/media 200 934ms
+2026-09-09T02:07:47.983Z INFO upload Stored object d80989854ffd size 5089KB
+2026-09-09T02:07:49.813Z WARN media Queue depth 773 above 1000
+2026-09-09T02:07:52.321Z INFO upload Stored object 0ab8882ff159 size 2324KB
+2026-09-09T02:07:53.508Z INFO media Thumbnail job 2b94bd7b8a finished in 353ms
+2026-09-09T02:07:55.161Z ERROR upload Multipart upload a356d316-e1d1-41a3-bba7-38b681d90066 aborted after 9 parts
+2026-09-09T02:07:57.430Z INFO upload Stored object f99f82976831 size 4719KB
+2026-09-09T02:07:59.554Z INFO media Thumbnail job f07a8b25a9 finished in 261ms
+2026-09-09T02:08:00.802Z INFO gateway PUT /api/media 200 411ms
+2026-09-09T02:08:02.365Z INFO media Thumbnail job 6db7be17c1 finished in 955ms
+2026-09-09T02:08:03.812Z ERROR upload Multipart upload 516a7b91-5d44-4575-b417-397b0e82c29f aborted after 3 parts
+2026-09-09T02:08:04.761Z INFO gateway PUT /api/media 200 1486ms
+2026-09-09T02:08:06.606Z INFO media Thumbnail job d2991d6e76 finished in 1679ms
+2026-09-09T02:08:06.773Z INFO upload Stored object 6e9e3f857fd7 size 7443KB
+2026-09-09T02:08:08.579Z INFO upload Stored object 8f0099bcf3a4 size 5558KB
+2026-09-09T02:08:10.653Z ERROR upload Multipart upload bfc77faf-6038-4a8f-a8cf-9af6b109e7b4 aborted after 4 parts
+2026-09-09T02:08:11.202Z INFO upload Stored object 1abb191b89f6 size 8610KB
+2026-09-09T02:08:11.892Z INFO upload Stored object 1ee9a123ec14 size 6716KB
+2026-09-09T02:08:14.478Z INFO gateway PUT /api/media 201 1288ms
+2026-09-09T02:08:15.400Z INFO gateway PUT /api/media 200 289ms
+2026-09-09T02:08:15.587Z INFO media Thumbnail job 47cddbf0bb finished in 1139ms
+2026-09-09T02:08:16.631Z INFO upload Stored object 5c6323d3aaaf size 2234KB
+2026-09-09T02:08:16.865Z INFO upload Stored object f544b1c436d6 size 1949KB
+2026-09-09T02:08:18.817Z INFO upload Stored object 5cd87831116e size 4994KB
+2026-09-09T02:08:19.207Z INFO upload Stored object d8ab1e10e8ab size 7430KB
+2026-09-09T02:08:21.494Z WARN media Queue depth 1768 above 1000
+2026-09-09T02:08:23.191Z INFO media Thumbnail job abf57d2d68 finished in 215ms
+2026-09-09T02:08:23.535Z INFO media Thumbnail job c00c067602 finished in 1149ms
+2026-09-09T02:08:25.762Z INFO gateway PUT /api/media 201 997ms
+2026-09-09T02:08:27.625Z INFO gateway PUT /api/media 201 683ms
+2026-09-09T02:08:28.767Z INFO upload Stored object f6f82513dafd size 5612KB
+2026-09-09T02:08:30.305Z INFO upload Stored object 864af4ffc0dd size 524KB
+2026-09-09T02:08:31.970Z INFO upload Stored object c8a98bcd0d92 size 3247KB
+2026-09-09T02:08:33.535Z WARN media Queue depth 2391 above 500
+2026-09-09T02:08:34.358Z INFO upload Stored object f2e3e159304b size 4985KB
+2026-09-09T02:08:36.517Z ERROR media Transcode worker 1 crashed with exit code 137
+2026-09-09T02:08:37.084Z INFO gateway PUT /api/media 201 1230ms
+2026-09-09T02:08:38.560Z INFO media Thumbnail job 249f3b8358 finished in 991ms
+2026-09-09T02:08:39.644Z INFO media Thumbnail job 6f37395876 finished in 1961ms
+2026-09-09T02:08:41.208Z WARN media Queue depth 2336 above 500
+2026-09-09T02:08:43.151Z INFO gateway PUT /api/media 200 829ms
+2026-09-09T02:08:44.995Z INFO gateway PUT /api/media 201 1114ms
+2026-09-09T02:08:47.034Z INFO media Thumbnail job 4e18e9a7a6 finished in 490ms
+2026-09-09T02:08:48.880Z INFO gateway PUT /api/media 201 342ms
+2026-09-09T02:08:50.323Z ERROR media Thumbnail job 563b3b8e76 failed: source object missing
+2026-09-09T02:08:51.065Z ERROR upload Multipart upload 1ccbc2b8-15fe-454e-a15a-e525c3ced60b aborted after 4 parts
+2026-09-09T02:08:52.544Z INFO gateway PUT /api/media 201 914ms
+2026-09-09T02:08:53.639Z INFO media Thumbnail job 8cffb9c7f4 finished in 1381ms
+2026-09-09T02:08:54.657Z INFO upload Stored object ad8192d3614a size 1254KB
+2026-09-09T02:08:54.985Z INFO gateway PUT /api/media 200 773ms
+2026-09-09T02:08:56.844Z INFO media Thumbnail job 748aca6006 finished in 1871ms
+2026-09-09T02:08:58.201Z INFO gateway PUT /api/media 201 950ms
+2026-09-09T02:08:59.934Z INFO gateway PUT /api/media 201 1436ms
+2026-09-09T02:09:00.146Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:09:01.870Z INFO upload Stored object 2e9bbc2c561f size 4372KB
+2026-09-09T02:09:02.908Z ERROR media Transcode worker 7 crashed with exit code 137
+2026-09-09T02:09:03.930Z ERROR upload Multipart upload cba4528c-7a2a-4038-a9dc-998f92082a71 aborted after 9 parts
+2026-09-09T02:09:04.590Z ERROR media Thumbnail job 8ed7828988 failed: source object missing
+2026-09-09T02:09:06.752Z ERROR upload Multipart upload 88348ead-0be5-4636-9336-dbb4625930c8 aborted after 7 parts
+2026-09-09T02:09:09.075Z INFO upload Stored object e5998e82e8f6 size 704KB
+2026-09-09T02:09:09.658Z INFO gateway PUT /api/media 200 558ms
+2026-09-09T02:09:11.639Z INFO gateway PUT /api/media 201 1111ms
+2026-09-09T02:09:12.192Z INFO upload Stored object bd173b634916 size 4077KB
+2026-09-09T02:09:13.529Z INFO gateway PUT /api/media 201 1020ms
+2026-09-09T02:09:15.376Z INFO media Thumbnail job 2c96739b87 finished in 690ms
+2026-09-09T02:09:17.418Z INFO upload Stored object f62095505fed size 7864KB
+2026-09-09T02:09:17.677Z INFO gateway PUT /api/media 201 612ms
+2026-09-09T02:09:18.848Z INFO media Thumbnail job 7cc65737a1 finished in 1224ms
+2026-09-09T02:09:19.956Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:09:22.176Z INFO media Thumbnail job a58b749ed0 finished in 716ms
+2026-09-09T02:09:24.226Z INFO media Thumbnail job 084d84da2e finished in 819ms
+2026-09-09T02:09:24.522Z INFO gateway PUT /api/media 200 132ms
+2026-09-09T02:09:26.212Z INFO upload Stored object dd54b15b88d8 size 1036KB
+2026-09-09T02:09:27.154Z ERROR upload Multipart upload 43a4693d-5c0a-4033-803e-cfb32ccae0fd aborted after 7 parts
+2026-09-09T02:09:28.554Z INFO upload Stored object 0ff730122fb7 size 3493KB
+2026-09-09T02:09:29.304Z INFO upload Stored object 06d3d90d74c0 size 8168KB
+2026-09-09T02:09:30.738Z INFO upload Stored object 6330188cd011 size 5149KB
+2026-09-09T02:09:32.610Z ERROR media Transcode worker 2 crashed with exit code 137
+2026-09-09T02:09:34.755Z ERROR media Transcode worker 1 crashed with exit code 137
+2026-09-09T02:09:36.107Z INFO gateway PUT /api/media 200 398ms
+2026-09-09T02:09:38.353Z WARN media Queue depth 2740 above 500
+2026-09-09T02:09:39.614Z ERROR media Transcode worker 3 crashed with exit code 137
+2026-09-09T02:09:40.478Z INFO media Thumbnail job e33b2748e5 finished in 1560ms
+2026-09-09T02:09:42.620Z INFO media Thumbnail job 5f1929206f finished in 117ms
+2026-09-09T02:09:43.784Z WARN media Queue depth 1668 above 500
+2026-09-09T02:09:45.190Z INFO media Thumbnail job 4e43c3f5f0 finished in 829ms
+2026-09-09T02:09:47.078Z INFO gateway PUT /api/media 200 1226ms
+2026-09-09T02:09:49.253Z INFO media Thumbnail job a75b2b09b9 finished in 499ms
+2026-09-09T02:09:49.935Z INFO media Thumbnail job 8ae0391348 finished in 209ms
+2026-09-09T02:09:50.174Z INFO media Thumbnail job b802cfc7d7 finished in 1308ms
+2026-09-09T02:09:52.420Z INFO media Thumbnail job 20ea0b39c6 finished in 585ms
+2026-09-09T02:09:54.272Z INFO gateway PUT /api/media 200 240ms
+2026-09-09T02:09:54.853Z INFO media Thumbnail job 623384bd4f finished in 758ms
+2026-09-09T02:09:56.581Z INFO gateway PUT /api/media 201 545ms
+2026-09-09T02:09:58.083Z INFO upload Stored object 6c17c4d11f68 size 5832KB
+2026-09-09T02:10:00.673Z INFO gateway PUT /api/media 201 90ms
+2026-09-09T02:10:00.962Z ERROR media Transcode worker 5 crashed with exit code 137
+2026-09-09T02:10:01.276Z INFO upload Stored object 508afad92ca3 size 7335KB
+2026-09-09T02:10:03.380Z INFO upload Stored object 57bee2361a7e size 761KB
+2026-09-09T02:10:04.292Z INFO media Thumbnail job af81e8e08a finished in 1248ms
+2026-09-09T02:10:06.844Z INFO gateway PUT /api/media 201 229ms
+2026-09-09T02:10:08.979Z INFO media Thumbnail job 8e89dfde5a finished in 1558ms
+2026-09-09T02:10:10.598Z INFO gateway PUT /api/media 200 390ms
+2026-09-09T02:10:11.584Z WARN media Queue depth 1683 above 500
+2026-09-09T02:10:11.853Z INFO media Thumbnail job 8dabc49df9 finished in 1915ms
+2026-09-09T02:10:13.175Z INFO media Thumbnail job e47f02f996 finished in 1158ms
+2026-09-09T02:10:15.552Z INFO upload Stored object 85a7ce69499b size 2341KB
+2026-09-09T02:10:16.461Z INFO media Thumbnail job ecafdac9ab finished in 1446ms
+2026-09-09T02:10:17.958Z WARN media Queue depth 2929 above 500
+2026-09-09T02:10:19.148Z INFO media Thumbnail job ba993ceaca finished in 1601ms
+2026-09-09T02:10:20.401Z INFO gateway PUT /api/media 200 778ms
+2026-09-09T02:10:21.987Z INFO gateway PUT /api/media 200 309ms
+2026-09-09T02:10:22.586Z WARN media Queue depth 1701 above 500
+2026-09-09T02:10:22.989Z INFO gateway PUT /api/media 201 662ms
+2026-09-09T02:10:25.322Z INFO gateway PUT /api/media 201 507ms
+2026-09-09T02:10:26.490Z INFO media Thumbnail job cf99bd6a8b finished in 155ms
+2026-09-09T02:10:29.028Z INFO upload Stored object e15b4bf14c72 size 8151KB
+2026-09-09T02:10:30.612Z INFO upload Stored object 703512bcd0f9 size 8505KB
+2026-09-09T02:10:31.883Z INFO media Thumbnail job 4e70a5a5c0 finished in 1724ms
+2026-09-09T02:10:32.648Z INFO media Thumbnail job 15b514b869 finished in 265ms
+2026-09-09T02:10:33.603Z ERROR upload Multipart upload b93228a6-a388-421c-b204-2fd6fa2fcecb aborted after 9 parts
+2026-09-09T02:10:35.015Z INFO gateway PUT /api/media 201 131ms
+2026-09-09T02:10:36.741Z INFO upload Stored object 08738bc6b3c8 size 2663KB
+2026-09-09T02:10:38.553Z INFO gateway PUT /api/media 200 503ms
+2026-09-09T02:10:39.651Z INFO upload Stored object d29517acc02c size 8906KB
+2026-09-09T02:10:40.847Z INFO gateway PUT /api/media 200 867ms
+2026-09-09T02:10:41.178Z INFO media Thumbnail job ccf5563554 finished in 420ms
+2026-09-09T02:10:41.517Z INFO gateway PUT /api/media 201 332ms
+2026-09-09T02:10:44.038Z INFO gateway PUT /api/media 200 764ms
+2026-09-09T02:10:46.543Z WARN media Queue depth 1282 above 1000
+2026-09-09T02:10:46.903Z INFO gateway PUT /api/media 201 719ms
+2026-09-09T02:10:48.137Z INFO gateway PUT /api/media 201 1251ms
+2026-09-09T02:10:48.735Z INFO gateway PUT /api/media 201 718ms
+2026-09-09T02:10:49.691Z INFO gateway PUT /api/media 200 1475ms
+2026-09-09T02:10:50.917Z INFO media Thumbnail job f53483f46a finished in 1802ms
+2026-09-09T02:10:53.169Z INFO gateway PUT /api/media 200 1348ms
+2026-09-09T02:10:55.671Z INFO upload Stored object af6e78637179 size 1961KB
+2026-09-09T02:10:58.235Z INFO upload Stored object 52b611b607fe size 3664KB
+2026-09-09T02:10:59.840Z INFO media Thumbnail job ffeebd9851 finished in 372ms
+2026-09-09T02:11:02.276Z WARN media Queue depth 2601 above 1000
+2026-09-09T02:11:02.930Z INFO media Thumbnail job e96e870c83 finished in 424ms
+2026-09-09T02:11:03.760Z INFO media Thumbnail job 47220e9123 finished in 1624ms
+2026-09-09T02:11:06.276Z INFO media Thumbnail job 93babc49fd finished in 1969ms
+2026-09-09T02:11:07.179Z INFO gateway PUT /api/media 200 1259ms
+2026-09-09T02:11:08.582Z INFO gateway PUT /api/media 200 232ms
+2026-09-09T02:11:09.465Z INFO media Thumbnail job dd37819ff4 finished in 1650ms
+2026-09-09T02:11:11.225Z ERROR upload Multipart upload 57e79f76-afce-4fcd-9209-cd3b17982ac7 aborted after 6 parts
+2026-09-09T02:11:12.425Z INFO upload Stored object 0bbe44e97bff size 7917KB
+2026-09-09T02:11:12.656Z ERROR upload Multipart upload 68b6543b-828e-4ecd-b609-d05f58629e86 aborted after 5 parts
+2026-09-09T02:11:14.718Z INFO upload Stored object 63fbe187dbf1 size 3569KB
+2026-09-09T02:11:15.151Z INFO media Thumbnail job 667c0c65de finished in 1708ms
+2026-09-09T02:11:15.923Z INFO gateway PUT /api/media 201 1334ms
+2026-09-09T02:11:17.632Z INFO upload Stored object ecd6d730e931 size 2910KB
+2026-09-09T02:11:19.313Z INFO gateway PUT /api/media 200 266ms
+2026-09-09T02:11:21.078Z INFO upload Stored object fa44680912c2 size 5442KB
+2026-09-09T02:11:23.312Z INFO gateway PUT /api/media 201 565ms
+2026-09-09T02:11:24.956Z INFO media Thumbnail job d0074c6856 finished in 1721ms
+2026-09-09T02:11:26.436Z INFO gateway PUT /api/media 201 752ms
+2026-09-09T02:11:26.780Z ERROR upload Multipart upload 62812415-2e28-46b2-9250-5edd783d8a4b aborted after 3 parts
+2026-09-09T02:11:27.728Z INFO gateway PUT /api/media 200 350ms
+2026-09-09T02:11:30.151Z INFO media Thumbnail job daa90ef1b2 finished in 317ms
+2026-09-09T02:11:30.398Z INFO gateway PUT /api/media 200 651ms
+2026-09-09T02:11:32.258Z WARN media Queue depth 2312 above 500
+2026-09-09T02:11:34.792Z INFO upload Stored object e099a04d5f09 size 2413KB
+2026-09-09T02:11:36.372Z INFO media Thumbnail job c08088e08b finished in 1837ms
+2026-09-09T02:11:36.782Z INFO media Thumbnail job 845e99f523 finished in 608ms
+2026-09-09T02:11:39.115Z INFO gateway PUT /api/media 201 827ms
+2026-09-09T02:11:40.005Z INFO gateway PUT /api/media 200 1058ms
+2026-09-09T02:11:41.635Z INFO media Thumbnail job 906a281b7f finished in 1480ms
+2026-09-09T02:11:43.659Z INFO upload Stored object b373da16a237 size 1057KB
+2026-09-09T02:11:45.972Z INFO media Thumbnail job a0cb4c1392 finished in 965ms
+2026-09-09T02:11:47.390Z INFO gateway PUT /api/media 201 733ms
+2026-09-09T02:11:48.936Z INFO media Thumbnail job 1340f1b887 finished in 708ms
+2026-09-09T02:11:49.586Z INFO media Thumbnail job 952dc54558 finished in 1875ms
+2026-09-09T02:11:51.895Z INFO upload Stored object 629f1f801eee size 4204KB
+2026-09-09T02:11:53.690Z INFO media Thumbnail job 2b4a0a1bf5 finished in 2000ms
+2026-09-09T02:11:56.012Z INFO media Thumbnail job 5c7b3d9776 finished in 1297ms
+2026-09-09T02:11:56.367Z INFO upload Stored object 4e25d3d53e1a size 3957KB
+2026-09-09T02:11:58.210Z INFO upload Stored object 148d1d6843c9 size 6869KB
+2026-09-09T02:11:59.351Z INFO gateway PUT /api/media 200 1386ms
+2026-09-09T02:12:00.756Z INFO media Thumbnail job 89b4307ce8 finished in 805ms
+2026-09-09T02:12:01.901Z ERROR upload Multipart upload 9af12151-fc2b-4250-b31f-5ca92be1853f aborted after 4 parts
+2026-09-09T02:12:03.480Z INFO media Thumbnail job 318b9d67a3 finished in 1215ms
+2026-09-09T02:12:04.751Z INFO gateway PUT /api/media 201 269ms
+2026-09-09T02:12:06.343Z INFO upload Stored object 1e25b0b92829 size 2262KB
+2026-09-09T02:12:07.902Z INFO gateway PUT /api/media 201 1128ms
+2026-09-09T02:12:10.109Z WARN media Queue depth 1605 above 1000
+2026-09-09T02:12:10.716Z INFO gateway PUT /api/media 201 866ms
+2026-09-09T02:12:12.371Z INFO gateway PUT /api/media 200 286ms
+2026-09-09T02:12:14.741Z INFO upload Stored object c75cfefefbe9 size 2893KB
+2026-09-09T02:12:16.433Z INFO upload Stored object 8a472564d662 size 2158KB
+2026-09-09T02:12:18.034Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:12:19.942Z INFO media Thumbnail job 30d42232de finished in 575ms
+2026-09-09T02:12:20.931Z INFO media Thumbnail job a2b28e46e1 finished in 706ms
+2026-09-09T02:12:22.200Z INFO upload Stored object 4b7d279c2066 size 4852KB
+2026-09-09T02:12:23.635Z INFO upload Stored object 48db47e66f8e size 4565KB
+2026-09-09T02:12:24.156Z INFO media Thumbnail job 5f0680b8c4 finished in 1510ms
+2026-09-09T02:12:24.998Z INFO gateway PUT /api/media 200 397ms
+2026-09-09T02:12:26.071Z INFO gateway PUT /api/media 200 587ms
+2026-09-09T02:12:26.475Z INFO upload Stored object a0e6973e536d size 7613KB
+2026-09-09T02:12:28.583Z INFO upload Stored object 5b0dbdaaf429 size 4567KB
+2026-09-09T02:12:29.142Z INFO media Thumbnail job 38c5d84a33 finished in 1193ms
+2026-09-09T02:12:30.796Z INFO gateway PUT /api/media 201 903ms
+2026-09-09T02:12:31.794Z INFO media Thumbnail job 24ad3dbcfc finished in 1980ms
+2026-09-09T02:12:32.920Z INFO gateway PUT /api/media 200 415ms
+2026-09-09T02:12:33.212Z WARN media Queue depth 1874 above 1000
+2026-09-09T02:12:34.512Z INFO gateway PUT /api/media 201 1154ms
+2026-09-09T02:12:35.014Z INFO upload Stored object c96f2a3dd09b size 8576KB
+2026-09-09T02:12:37.038Z INFO media Thumbnail job e013af4767 finished in 352ms
+2026-09-09T02:12:37.700Z WARN media Queue depth 2354 above 1000
+2026-09-09T02:12:38.296Z INFO upload Stored object c8e6fc125cd5 size 962KB
+2026-09-09T02:12:39.463Z ERROR upload Multipart upload 372ee2d4-98b6-4025-9a3f-6cf59610c3b7 aborted after 9 parts
+2026-09-09T02:12:40.681Z ERROR upload Multipart upload 8150011a-c5c7-4e1f-91e1-cbe22a55befc aborted after 4 parts
+2026-09-09T02:12:40.938Z INFO media Thumbnail job af4f3c093c finished in 341ms
+2026-09-09T02:12:41.387Z INFO media Thumbnail job ecbb302f54 finished in 1736ms
+2026-09-09T02:12:42.136Z INFO gateway PUT /api/media 200 174ms
+2026-09-09T02:12:44.173Z ERROR media Transcode worker 8 crashed with exit code 137
+2026-09-09T02:12:44.966Z INFO gateway PUT /api/media 200 782ms
+2026-09-09T02:12:45.711Z INFO gateway PUT /api/media 201 1089ms
+2026-09-09T02:12:47.545Z INFO gateway PUT /api/media 201 273ms
+2026-09-09T02:12:47.728Z INFO gateway PUT /api/media 201 640ms
+2026-09-09T02:12:50.115Z INFO media Thumbnail job 2b47bd3922 finished in 1451ms
+2026-09-09T02:12:51.690Z INFO upload Stored object f9f70288a7d6 size 5069KB
+2026-09-09T02:12:53.239Z INFO upload Stored object 43d53e03fad6 size 3123KB
+2026-09-09T02:12:54.900Z INFO upload Stored object 38ef9416e6df size 4596KB
+2026-09-09T02:12:55.245Z ERROR media Transcode worker 4 crashed with exit code 137
+2026-09-09T02:12:56.823Z INFO upload Stored object c899949704b0 size 8923KB
+2026-09-09T02:12:59.408Z INFO upload Stored object f0b8b8233e76 size 3073KB
+2026-09-09T02:13:01.605Z INFO media Thumbnail job 57a57d538d finished in 405ms
+2026-09-09T02:13:04.162Z INFO media Thumbnail job 758acff8cb finished in 1230ms
+2026-09-09T02:13:06.521Z INFO gateway PUT /api/media 201 724ms
+2026-09-09T02:13:08.149Z INFO media Thumbnail job 24febb7f0c finished in 1117ms
+2026-09-09T02:13:08.925Z INFO media Thumbnail job cbd6de36ab finished in 1848ms
+2026-09-09T02:13:09.412Z WARN media Queue depth 1172 above 500
+2026-09-09T02:13:09.959Z INFO upload Stored object fa68149c5ab2 size 140KB
+2026-09-09T02:13:12.379Z INFO upload Stored object 88a133e99531 size 2634KB
+2026-09-09T02:13:12.799Z INFO media Thumbnail job b4a62c28ae finished in 1324ms
+2026-09-09T02:13:13.221Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:13:13.627Z INFO media Thumbnail job d56b21d5bc finished in 812ms
+2026-09-09T02:13:15.996Z INFO media Thumbnail job fa4771893a finished in 1578ms
+2026-09-09T02:13:16.395Z INFO gateway PUT /api/media 201 1315ms
+2026-09-09T02:13:16.561Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:13:18.267Z INFO media Thumbnail job ad904cec86 finished in 1976ms
+2026-09-09T02:13:20.777Z ERROR media Thumbnail job 8c64895a75 failed: source object missing
+2026-09-09T02:13:22.001Z INFO upload Stored object 424e5f3c879c size 6927KB
+2026-09-09T02:13:23.682Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:13:25.025Z INFO gateway PUT /api/media 200 1437ms
+2026-09-09T02:13:26.765Z INFO media Thumbnail job 1d0b517410 finished in 1899ms
+2026-09-09T02:13:27.056Z INFO media Thumbnail job f58fec0818 finished in 226ms
+2026-09-09T02:13:28.110Z ERROR media Transcode worker 2 crashed with exit code 137
+2026-09-09T02:13:29.362Z ERROR media Transcode worker 4 crashed with exit code 137
+2026-09-09T02:13:31.698Z ERROR media Thumbnail job c38cf6b4aa failed: source object missing
+2026-09-09T02:13:34.271Z INFO media Thumbnail job 61fbda32d5 finished in 888ms
+2026-09-09T02:13:35.822Z INFO upload Stored object 3588f77d46e1 size 6639KB
+2026-09-09T02:13:36.436Z ERROR upload Multipart upload f81fc456-c75c-4309-85d0-4995caf0f161 aborted after 4 parts
+2026-09-09T02:13:37.874Z INFO upload Stored object db5a1141d184 size 7025KB
+2026-09-09T02:13:39.149Z ERROR media Thumbnail job 182658afb1 failed: source object missing
+2026-09-09T02:13:41.720Z ERROR media Thumbnail job d10898482a failed: source object missing
+2026-09-09T02:13:43.666Z INFO upload Stored object 8a91477102a2 size 4118KB
+2026-09-09T02:13:45.972Z ERROR media Thumbnail job af9f9bddcb failed: source object missing
+2026-09-09T02:13:48.171Z ERROR media Thumbnail job 845d7166ba failed: source object missing
+2026-09-09T02:13:48.357Z INFO upload Stored object 693de72519a0 size 8284KB
+2026-09-09T02:13:50.049Z INFO gateway PUT /api/media 201 82ms
+2026-09-09T02:13:50.827Z ERROR media Transcode worker 1 crashed with exit code 137
+2026-09-09T02:13:51.137Z INFO gateway PUT /api/media 200 1360ms
+2026-09-09T02:13:53.049Z INFO gateway PUT /api/media 200 399ms
+2026-09-09T02:13:54.276Z ERROR media Transcode worker 5 crashed with exit code 137
+2026-09-09T02:13:56.301Z WARN media Queue depth 1282 above 1000
+2026-09-09T02:13:57.165Z ERROR media Transcode worker 3 crashed with exit code 137
+2026-09-09T02:13:59.047Z ERROR media Thumbnail job a149dfb2e2 failed: source object missing
+2026-09-09T02:14:00.735Z INFO upload Stored object 583ec83b4ee9 size 4095KB
+2026-09-09T02:14:03.133Z INFO media Thumbnail job 3b2ed4119d finished in 1577ms
+2026-09-09T02:14:05.646Z INFO upload Stored object 37461fa266de size 822KB
+2026-09-09T02:14:07.691Z INFO upload Stored object 562517acf350 size 7011KB
+2026-09-09T02:14:08.012Z ERROR media Thumbnail job c5174225d0 failed: source object missing
+2026-09-09T02:14:08.788Z INFO upload Stored object 963211d3f469 size 1061KB
+2026-09-09T02:14:10.592Z WARN media Queue depth 727 above 500
+2026-09-09T02:14:11.678Z INFO upload Stored object cab744aacc0f size 1583KB
+2026-09-09T02:14:13.706Z ERROR upload Multipart upload 15006b62-177a-4e92-8817-68a003b7e84c aborted after 8 parts
+2026-09-09T02:14:15.363Z ERROR media Transcode worker 7 crashed with exit code 137
+2026-09-09T02:14:15.608Z INFO gateway PUT /api/media 201 530ms
+2026-09-09T02:14:16.069Z INFO upload Stored object 1ea7b009e338 size 4357KB
+2026-09-09T02:14:17.949Z INFO upload Stored object a47db80c2bc2 size 8649KB
+2026-09-09T02:14:19.296Z INFO upload Stored object 7eddf9887dba size 3783KB
+2026-09-09T02:14:19.488Z INFO upload Stored object 081ae398cd7d size 2159KB
+2026-09-09T02:14:21.844Z INFO gateway PUT /api/media 200 565ms
+2026-09-09T02:14:24.202Z INFO upload Stored object e234045a4cd6 size 7994KB
+2026-09-09T02:14:26.393Z INFO gateway PUT /api/media 201 1461ms
+2026-09-09T02:14:27.261Z ERROR media Transcode worker 5 crashed with exit code 137
+2026-09-09T02:14:27.706Z ERROR media Transcode worker 3 crashed with exit code 137
+2026-09-09T02:14:28.063Z WARN media Queue depth 1292 above 1000
+2026-09-09T02:14:28.889Z INFO gateway PUT /api/media 200 625ms
+2026-09-09T02:14:30.463Z ERROR media Transcode worker 4 crashed with exit code 137
+2026-09-09T02:14:32.800Z ERROR media Transcode worker 3 crashed with exit code 137
+2026-09-09T02:14:33.448Z INFO gateway PUT /api/media 200 741ms
+2026-09-09T02:14:36.023Z INFO gateway PUT /api/media 200 1495ms
+2026-09-09T02:14:37.810Z ERROR media Thumbnail job 862aa31523 failed: source object missing
+2026-09-09T02:14:39.601Z INFO gateway PUT /api/media 201 986ms
+2026-09-09T02:14:41.587Z INFO gateway PUT /api/media 201 646ms
+2026-09-09T02:14:42.461Z INFO gateway PUT /api/media 201 1425ms
+2026-09-09T02:14:43.208Z INFO gateway PUT /api/media 201 1036ms
+2026-09-09T02:14:44.972Z ERROR media Thumbnail job 320ba2a97a failed: source object missing
+2026-09-09T02:14:45.233Z ERROR media Thumbnail job e4d7f02fe8 failed: source object missing
+2026-09-09T02:14:47.434Z WARN media Queue depth 2453 above 500
+2026-09-09T02:14:49.161Z INFO media Thumbnail job 4bab4838fc finished in 828ms
+2026-09-09T02:14:49.374Z ERROR media Thumbnail job f18616b681 failed: source object missing
+2026-09-09T02:14:51.665Z WARN media Queue depth 1315 above 500
+2026-09-09T02:14:54.056Z INFO upload Stored object 3aef5995a777 size 7819KB
+2026-09-09T02:14:55.420Z INFO gateway PUT /api/media 200 112ms
+2026-09-09T02:14:57.291Z ERROR upload Multipart upload 6e1755f0-c8b2-4298-b329-86c1272e8f6b aborted after 4 parts
+2026-09-09T02:14:59.748Z WARN media Queue depth 1697 above 1000
+2026-09-09T02:15:00.978Z INFO upload Stored object 04bd52750cc5 size 5241KB
+2026-09-09T02:15:03.268Z INFO upload Stored object 58a1042030d0 size 5818KB
+2026-09-09T02:15:03.486Z WARN media Queue depth 280 above 1000
+2026-09-09T02:15:04.327Z WARN media Queue depth 2804 above 1000
+2026-09-09T02:15:06.007Z INFO gateway PUT /api/media 201 145ms
+2026-09-09T02:15:07.116Z INFO gateway PUT /api/media 200 571ms
+2026-09-09T02:15:08.335Z INFO gateway PUT /api/media 200 1028ms
+2026-09-09T02:15:09.411Z ERROR media Thumbnail job b383f34399 failed: source object missing
+2026-09-09T02:15:10.358Z ERROR media Thumbnail job e3874fb183 failed: source object missing
+2026-09-09T02:15:12.015Z INFO gateway PUT /api/media 201 590ms
+2026-09-09T02:15:13.870Z INFO upload Stored object 94fe41ddcbf3 size 2573KB
+2026-09-09T02:15:16.378Z ERROR upload Multipart upload c2f0611b-370a-4b76-98c1-cf4662b0bc24 aborted after 7 parts
+2026-09-09T02:15:17.619Z INFO media Thumbnail job 22dd1a218e finished in 207ms
+2026-09-09T02:15:19.569Z ERROR media Transcode worker 4 crashed with exit code 137
+2026-09-09T02:15:21.146Z WARN media Queue depth 2087 above 500
+2026-09-09T02:15:23.336Z ERROR media Thumbnail job 36669a76ad failed: source object missing
+2026-09-09T02:15:23.558Z INFO media Thumbnail job 76e1faaa3d finished in 1685ms
+2026-09-09T02:15:24.084Z ERROR media Thumbnail job ec2b2afead failed: source object missing
+2026-09-09T02:15:25.592Z ERROR media Thumbnail job 3169b85757 failed: source object missing
+2026-09-09T02:15:27.455Z INFO gateway PUT /api/media 200 1032ms
+2026-09-09T02:15:29.090Z INFO gateway PUT /api/media 200 840ms
+2026-09-09T02:15:31.037Z ERROR media Transcode worker 4 crashed with exit code 137
+2026-09-09T02:15:33.233Z INFO gateway PUT /api/media 201 880ms
+2026-09-09T02:15:35.154Z INFO media Thumbnail job af5a3b4794 finished in 1892ms
+2026-09-09T02:15:37.699Z INFO gateway PUT /api/media 201 1465ms
+2026-09-09T02:15:38.158Z INFO media Thumbnail job 4aa6115b1d finished in 1000ms
+2026-09-09T02:15:40.291Z INFO upload Stored object 678f59e985ed size 2310KB
+2026-09-09T02:15:41.108Z INFO gateway PUT /api/media 200 121ms
+2026-09-09T02:15:42.882Z INFO media Thumbnail job c485c68fa1 finished in 1875ms
+2026-09-09T02:15:44.612Z WARN media Queue depth 362 above 500
+2026-09-09T02:15:46.840Z INFO upload Stored object 3b87d5cb1720 size 5830KB
+2026-09-09T02:15:48.902Z INFO gateway PUT /api/media 201 1311ms
+2026-09-09T02:15:49.631Z INFO upload Stored object 06aaf624c589 size 3971KB
+2026-09-09T02:15:51.730Z ERROR upload Multipart upload d2baecf3-219c-4b90-9b0d-84249ff9e858 aborted after 2 parts
+2026-09-09T02:15:54.131Z INFO gateway PUT /api/media 201 437ms
+2026-09-09T02:15:55.595Z INFO upload Stored object 34a7e38962d4 size 2094KB
+2026-09-09T02:15:57.953Z INFO media Thumbnail job 6dcf10d652 finished in 905ms
+2026-09-09T02:15:58.460Z INFO gateway PUT /api/media 201 1488ms
+2026-09-09T02:16:00.632Z INFO upload Stored object 04a059043e37 size 6250KB
+2026-09-09T02:16:02.396Z INFO gateway PUT /api/media 201 249ms
+2026-09-09T02:16:03.724Z INFO upload Stored object 364d976ef79c size 3580KB
+2026-09-09T02:16:05.604Z INFO upload Stored object 0fcc88368dc2 size 253KB
+2026-09-09T02:16:06.168Z INFO media Thumbnail job 658ea1321d finished in 146ms
+2026-09-09T02:16:08.273Z INFO upload Stored object 16767c77a1bb size 7903KB
+2026-09-09T02:16:10.135Z ERROR media Thumbnail job b11d824a73 failed: source object missing
+2026-09-09T02:16:10.936Z ERROR upload Multipart upload 81b86c49-54a6-4ec9-95b1-689edd00fc5f aborted after 8 parts
+2026-09-09T02:16:12.360Z ERROR media Transcode worker 3 crashed with exit code 137
+2026-09-09T02:16:13.163Z INFO upload Stored object 7772e9cdd0b4 size 2274KB
+2026-09-09T02:16:13.865Z INFO media Thumbnail job 43a444c836 finished in 1353ms
+2026-09-09T02:16:15.542Z ERROR media Thumbnail job ad59087b29 failed: source object missing
+2026-09-09T02:16:16.544Z WARN media Queue depth 1596 above 1000
+2026-09-09T02:16:17.718Z INFO gateway PUT /api/media 201 1135ms
+2026-09-09T02:16:19.760Z INFO media Thumbnail job e09981a4f3 finished in 1510ms
+2026-09-09T02:16:22.157Z ERROR upload Multipart upload ecd423cc-6caa-46ae-bc0f-fafacce3807d aborted after 9 parts
+2026-09-09T02:16:24.259Z WARN media Queue depth 775 above 500
+2026-09-09T02:16:26.245Z INFO media Thumbnail job 2ba9443309 finished in 1379ms
+2026-09-09T02:16:26.761Z ERROR media Thumbnail job d2a53e72d8 failed: source object missing
+2026-09-09T02:16:27.001Z ERROR media Thumbnail job e010001fd8 failed: source object missing
+2026-09-09T02:16:27.493Z INFO media Thumbnail job b1fd1dcdb1 finished in 418ms
+2026-09-09T02:16:29.710Z ERROR media Thumbnail job e6f79db24d failed: source object missing
+2026-09-09T02:16:32.274Z INFO upload Stored object a7e88ffbd7d7 size 6329KB
+2026-09-09T02:16:34.571Z INFO gateway PUT /api/media 200 908ms
+2026-09-09T02:16:34.778Z ERROR media Thumbnail job 016cedc5d2 failed: source object missing
+2026-09-09T02:16:36.667Z ERROR media Transcode worker 1 crashed with exit code 137
+2026-09-09T02:16:39.159Z INFO gateway PUT /api/media 200 952ms
+2026-09-09T02:16:41.683Z INFO media Thumbnail job de367e6225 finished in 784ms
+2026-09-09T02:16:43.256Z INFO media Thumbnail job d9ca555bab finished in 698ms
+2026-09-09T02:16:43.929Z INFO upload Stored object 08bb8684f417 size 3799KB
+2026-09-09T02:16:45.883Z INFO media Thumbnail job 6cd5297326 finished in 1522ms
+2026-09-09T02:16:48.278Z INFO media Thumbnail job cfd96473a9 finished in 1579ms
+2026-09-09T02:16:49.864Z INFO media Thumbnail job e61956ad8d finished in 1604ms
+2026-09-09T02:16:50.656Z ERROR media Thumbnail job 96431e6129 failed: source object missing
+2026-09-09T02:16:52.629Z ERROR media Thumbnail job d450972b36 failed: source object missing
+2026-09-09T02:16:52.941Z INFO gateway PUT /api/media 200 287ms
+2026-09-09T02:16:54.021Z INFO upload Stored object 8239eecd9b92 size 6730KB
+2026-09-09T02:16:54.283Z INFO media Thumbnail job a02911469b finished in 1169ms
+2026-09-09T02:16:55.472Z WARN media Queue depth 1467 above 500
+2026-09-09T02:16:58.041Z ERROR media Thumbnail job b4d1f5fa95 failed: source object missing
+2026-09-09T02:16:59.587Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:17:00.968Z INFO gateway PUT /api/media 201 755ms
+2026-09-09T02:17:01.568Z INFO upload Stored object c95458a1188a size 6227KB
+2026-09-09T02:17:02.652Z INFO media Thumbnail job 44a0e5df99 finished in 1097ms
+2026-09-09T02:17:05.042Z INFO upload Stored object 540cac94da16 size 176KB
+2026-09-09T02:17:07.476Z INFO media Thumbnail job 49db24f777 finished in 1008ms
+2026-09-09T02:17:08.409Z INFO upload Stored object b4546b32a25a size 2397KB
+2026-09-09T02:17:09.869Z ERROR media Thumbnail job 84bdf0adce failed: source object missing
+2026-09-09T02:17:10.725Z INFO gateway PUT /api/media 200 1319ms
+2026-09-09T02:17:12.256Z INFO media Thumbnail job b3d3d339d1 finished in 1127ms
+2026-09-09T02:17:14.634Z INFO gateway PUT /api/media 201 425ms
+2026-09-09T02:17:16.307Z INFO media Thumbnail job 298cb337d5 finished in 194ms
+2026-09-09T02:17:17.274Z ERROR upload Multipart upload d043ddec-2ecd-49cb-8027-b386d10306c1 aborted after 6 parts
+2026-09-09T02:17:19.654Z WARN media Queue depth 892 above 1000
+2026-09-09T02:17:20.693Z ERROR media Thumbnail job 595bc25119 failed: source object missing
+2026-09-09T02:17:23.021Z INFO gateway PUT /api/media 201 1037ms
+2026-09-09T02:17:23.401Z ERROR upload Multipart upload 0991e49f-a625-4e86-998a-7f569da5a90b aborted after 3 parts
+2026-09-09T02:17:23.790Z WARN media Queue depth 206 above 1000
+2026-09-09T02:17:25.691Z ERROR media Thumbnail job d0d3a0d208 failed: source object missing
+2026-09-09T02:17:27.850Z INFO upload Stored object 8e720684a227 size 7976KB
+2026-09-09T02:17:29.645Z INFO media Thumbnail job 2b2284ebe3 finished in 1118ms
+2026-09-09T02:17:29.802Z INFO media Thumbnail job 73e22a08f8 finished in 1400ms
+2026-09-09T02:17:30.571Z INFO upload Stored object 811695ca7f56 size 1233KB
+2026-09-09T02:17:32.467Z ERROR media Thumbnail job 2bdfaf117d failed: source object missing
+2026-09-09T02:17:33.016Z ERROR media Thumbnail job 0926fd6bf4 failed: source object missing
+2026-09-09T02:17:33.433Z ERROR media Thumbnail job 0e2d71cade failed: source object missing
+2026-09-09T02:17:35.123Z INFO upload Stored object aef4d4d4b2d8 size 8370KB
+2026-09-09T02:17:36.151Z INFO gateway PUT /api/media 201 748ms
+2026-09-09T02:17:37.807Z INFO media Thumbnail job 8dfeb4c241 finished in 1222ms
+2026-09-09T02:17:38.153Z INFO media Thumbnail job f1728cb960 finished in 1990ms
+2026-09-09T02:17:39.124Z ERROR media Thumbnail job fbe1ea4a60 failed: source object missing
+2026-09-09T02:17:40.807Z INFO media Thumbnail job 207c2f9557 finished in 797ms
+2026-09-09T02:17:42.725Z INFO gateway PUT /api/media 200 1484ms
+2026-09-09T02:17:45.309Z ERROR upload Multipart upload a0e0e47f-1c29-4f4c-bfbe-5df567d97ed9 aborted after 6 parts
+2026-09-09T02:17:47.319Z INFO media Thumbnail job d53bc250c9 finished in 507ms
+2026-09-09T02:17:47.739Z WARN media Queue depth 202 above 1000
+2026-09-09T02:17:49.315Z ERROR media Transcode worker 1 crashed with exit code 137
+2026-09-09T02:17:50.712Z ERROR media Transcode worker 2 crashed with exit code 137
+2026-09-09T02:17:51.935Z ERROR upload Multipart upload 375fedd3-0d0c-42de-8072-6de6437074b0 aborted after 6 parts
+2026-09-09T02:17:53.481Z WARN media Queue depth 2779 above 1000
+2026-09-09T02:17:54.419Z INFO upload Stored object 5810f7eb624d size 7570KB
+2026-09-09T02:17:56.352Z INFO upload Stored object 946acb976f81 size 7829KB
+2026-09-09T02:17:57.549Z WARN media Queue depth 2188 above 500
+2026-09-09T02:17:59.596Z INFO upload Stored object 01a84a4b8437 size 5673KB
+2026-09-09T02:18:00.842Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:18:02.634Z ERROR upload Multipart upload 166433d7-296f-40fe-8237-02cbd7f7bec9 aborted after 6 parts
+2026-09-09T02:18:03.296Z ERROR media Transcode worker 8 crashed with exit code 137
+2026-09-09T02:18:04.732Z INFO gateway PUT /api/media 200 580ms
+2026-09-09T02:18:06.825Z INFO media Thumbnail job 1e7e994b16 finished in 1375ms
+2026-09-09T02:18:07.572Z ERROR media Thumbnail job beae6b84c4 failed: source object missing
+2026-09-09T02:18:08.376Z INFO gateway PUT /api/media 201 755ms
+2026-09-09T02:18:10.545Z INFO media Thumbnail job 4eb7912b44 finished in 971ms
+2026-09-09T02:18:12.206Z INFO upload Stored object 70002a791589 size 3447KB
+2026-09-09T02:18:13.933Z INFO gateway PUT /api/media 201 203ms
+2026-09-09T02:18:15.925Z ERROR media Thumbnail job 1475ce0e21 failed: source object missing
+2026-09-09T02:18:16.314Z INFO upload Stored object 121386ed685c size 2484KB
+2026-09-09T02:18:17.746Z INFO media Thumbnail job 6e25c570b4 finished in 1509ms
+2026-09-09T02:18:18.581Z INFO media Thumbnail job 60634d74e5 finished in 858ms
+2026-09-09T02:18:20.904Z INFO upload Stored object af129d1792b8 size 2128KB
+2026-09-09T02:18:22.138Z INFO upload Stored object 02f2e1bde12c size 1175KB
+2026-09-09T02:18:22.904Z INFO gateway PUT /api/media 201 200ms
+2026-09-09T02:18:23.319Z ERROR upload Multipart upload 4b794ab7-6015-4b93-a49d-d1b06971e9e2 aborted after 3 parts
+2026-09-09T02:18:25.250Z INFO media Thumbnail job beae5a6a01 finished in 1763ms
+2026-09-09T02:18:27.314Z WARN media Queue depth 680 above 1000
+2026-09-09T02:18:27.578Z WARN media Queue depth 206 above 500
+2026-09-09T02:18:28.295Z INFO gateway PUT /api/media 200 725ms
+2026-09-09T02:18:30.446Z INFO upload Stored object 37a5847f9911 size 5862KB
+2026-09-09T02:18:31.503Z INFO upload Stored object 085c76281279 size 1742KB
+2026-09-09T02:18:32.247Z INFO media Thumbnail job 599f291a2b finished in 835ms
+2026-09-09T02:18:33.622Z INFO upload Stored object 532ea1a13ec4 size 421KB
+2026-09-09T02:18:34.819Z ERROR media Transcode worker 1 crashed with exit code 137
+2026-09-09T02:18:35.859Z INFO media Thumbnail job 4aebb3a6a3 finished in 900ms
+2026-09-09T02:18:37.824Z INFO media Thumbnail job 4e9a4a761d finished in 1907ms
+2026-09-09T02:18:38.956Z ERROR media Thumbnail job f10e5ceda5 failed: source object missing
+2026-09-09T02:18:39.412Z INFO gateway PUT /api/media 200 468ms
+2026-09-09T02:18:39.835Z INFO media Thumbnail job 7baacbf5af finished in 149ms
+2026-09-09T02:18:40.482Z INFO media Thumbnail job 8b028de06e finished in 182ms
+2026-09-09T02:18:40.857Z INFO gateway PUT /api/media 201 113ms
+2026-09-09T02:18:42.750Z ERROR media Transcode worker 2 crashed with exit code 137
+2026-09-09T02:18:45.118Z ERROR upload Multipart upload 68d34309-8a84-46c2-8477-5b08b620c5ec aborted after 8 parts
+2026-09-09T02:18:47.357Z INFO gateway PUT /api/media 201 1387ms
+2026-09-09T02:18:49.912Z INFO media Thumbnail job caf84ca15d finished in 1195ms
+2026-09-09T02:18:50.862Z ERROR media Thumbnail job 7f3f8876af failed: source object missing
+2026-09-09T02:18:51.982Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:18:52.822Z INFO gateway PUT /api/media 200 754ms
+2026-09-09T02:18:54.174Z INFO gateway PUT /api/media 201 355ms
+2026-09-09T02:18:54.545Z INFO gateway PUT /api/media 201 440ms
+2026-09-09T02:18:55.912Z INFO upload Stored object 611bec3287b3 size 3014KB
+2026-09-09T02:18:56.819Z INFO upload Stored object 016fe24094c2 size 4163KB
+2026-09-09T02:18:57.019Z INFO media Thumbnail job 2e7ec6fa3a finished in 1484ms
+2026-09-09T02:18:57.979Z ERROR media Thumbnail job 634d4ad0b0 failed: source object missing
+2026-09-09T02:18:59.096Z INFO gateway PUT /api/media 200 466ms
+2026-09-09T02:19:00.131Z INFO media Thumbnail job 1ef9bac8ac finished in 1800ms
+2026-09-09T02:19:01.508Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:19:02.650Z ERROR upload Multipart upload f2b7f173-65c0-46b7-b286-49d96b3b0403 aborted after 9 parts
+2026-09-09T02:19:03.403Z INFO upload Stored object df8321abb82b size 8513KB
+2026-09-09T02:19:04.374Z ERROR media Transcode worker 2 crashed with exit code 137
+2026-09-09T02:19:04.727Z INFO media Thumbnail job dab4bb80c0 finished in 154ms
+2026-09-09T02:19:06.556Z INFO gateway PUT /api/media 200 109ms
+2026-09-09T02:19:07.581Z ERROR media Thumbnail job 1d832ba429 failed: source object missing
+2026-09-09T02:19:09.874Z ERROR upload Multipart upload f033eabc-4de6-4f8b-ac41-d7bdf9b3b7d0 aborted after 5 parts
+2026-09-09T02:19:11.360Z INFO gateway PUT /api/media 201 1265ms
+2026-09-09T02:19:12.098Z ERROR upload Multipart upload 8d325de9-59d3-42ef-9171-fa60586f8ab2 aborted after 2 parts
+2026-09-09T02:19:12.457Z WARN media Queue depth 1613 above 1000
+2026-09-09T02:19:13.008Z INFO gateway PUT /api/media 201 688ms
+2026-09-09T02:19:13.782Z INFO upload Stored object 009aae0f3a32 size 4073KB
+2026-09-09T02:19:15.024Z INFO gateway PUT /api/media 201 596ms
+2026-09-09T02:19:15.258Z ERROR media Thumbnail job c7a2956410 failed: source object missing
+2026-09-09T02:19:16.176Z ERROR media Transcode worker 6 crashed with exit code 137
+2026-09-09T02:19:17.396Z INFO upload Stored object 5dd7e8a4333b size 779KB
+2026-09-09T02:19:19.326Z ERROR media Transcode worker 4 crashed with exit code 137
+2026-09-09T02:19:20.349Z INFO media Thumbnail job cc33d14fee finished in 624ms
+2026-09-09T02:19:22.101Z INFO upload Stored object 9942c1ab4c60 size 7293KB
+2026-09-09T02:19:22.951Z INFO media Thumbnail job ecbec4ea24 finished in 1775ms
+2026-09-09T02:19:24.471Z INFO gateway PUT /api/media 201 791ms
+2026-09-09T02:19:24.861Z WARN media Queue depth 1279 above 1000
+2026-09-09T02:19:25.447Z ERROR upload Multipart upload e3a74ad9-e8a9-475c-8d5e-2ba8af4a2fd5 aborted after 3 parts
+2026-09-09T02:19:27.584Z INFO gateway PUT /api/media 201 998ms
+2026-09-09T02:19:29.662Z INFO gateway PUT /api/media 200 1348ms
+2026-09-09T02:19:30.970Z INFO gateway PUT /api/media 201 1352ms
+2026-09-09T02:19:31.264Z WARN media Queue depth 2421 above 1000
+2026-09-09T02:19:33.502Z INFO gateway PUT /api/media 200 703ms
+2026-09-09T02:19:35.753Z ERROR media Thumbnail job 0c14e62fe3 failed: source object missing
+2026-09-09T02:19:37.532Z INFO upload Stored object 7bee7c166b20 size 7443KB
+2026-09-09T02:19:38.664Z INFO media Thumbnail job 0de9a79b53 finished in 768ms
+2026-09-09T02:19:39.048Z INFO upload Stored object dd60ce069ba5 size 903KB
+2026-09-09T02:19:40.181Z INFO upload Stored object 1990d4efdd13 size 1023KB
+2026-09-09T02:19:41.055Z INFO upload Stored object e003ce2435c1 size 2546KB
+2026-09-09T02:19:43.454Z INFO upload Stored object d93233634e45 size 2707KB
+2026-09-09T02:19:43.723Z INFO gateway PUT /api/media 200 1296ms
+2026-09-09T02:19:43.907Z ERROR media Thumbnail job 8eb25eacc6 failed: source object missing
+2026-09-09T02:19:44.245Z INFO upload Stored object 868a169aab6b size 4492KB
+2026-09-09T02:19:46.105Z INFO upload Stored object 4e10c4a0d581 size 8011KB
+2026-09-09T02:19:47.895Z INFO gateway PUT /api/media 201 1250ms
+2026-09-09T02:19:48.470Z INFO media Thumbnail job 711827dc3a finished in 1596ms
+2026-09-09T02:19:49.477Z INFO media Thumbnail job 019d58e7c4 finished in 1962ms
+2026-09-09T02:19:51.012Z INFO gateway PUT /api/media 201 691ms
+2026-09-09T02:19:52.471Z INFO gateway PUT /api/media 201 240ms
+2026-09-09T02:19:53.039Z INFO upload Stored object 67ac2906c0ee size 3124KB
+2026-09-09T02:19:54.272Z INFO upload Stored object 308a5bd2404c size 1069KB
+2026-09-09T02:19:55.205Z INFO gateway PUT /api/media 200 498ms
+2026-09-09T02:19:56.184Z INFO media Thumbnail job ba2e8b003e finished in 918ms
+2026-09-09T02:19:57.950Z WARN media Queue depth 2514 above 1000
+2026-09-09T02:19:59.763Z INFO media Thumbnail job bfcd1d29a1 finished in 704ms
+2026-09-09T02:20:00.074Z INFO media Thumbnail job 762b45b393 finished in 871ms
+2026-09-09T02:20:01.954Z WARN media Queue depth 436 above 500
+2026-09-09T02:20:04.115Z INFO upload Stored object 0d7d023fb270 size 312KB
+2026-09-09T02:20:04.525Z INFO upload Stored object 179315857fff size 2355KB
+2026-09-09T02:20:06.775Z INFO gateway PUT /api/media 200 1269ms
+2026-09-09T02:20:07.476Z INFO gateway PUT /api/media 200 589ms
+2026-09-09T02:20:09.635Z INFO upload Stored object 382242727afa size 1775KB
+2026-09-09T02:20:12.035Z INFO gateway PUT /api/media 201 253ms
+2026-09-09T02:20:13.852Z ERROR upload Multipart upload bf506733-ceea-4102-bc7e-597b0f397271 aborted after 3 parts
+2026-09-09T02:20:14.364Z ERROR media Thumbnail job 13a111bfba failed: source object missing
+2026-09-09T02:20:16.283Z WARN media Queue depth 203 above 500
+2026-09-09T02:20:16.455Z INFO gateway PUT /api/media 200 318ms
+2026-09-09T02:20:16.944Z INFO gateway PUT /api/media 201 828ms
+2026-09-09T02:20:19.343Z INFO upload Stored object e4deef4d9484 size 1606KB
+2026-09-09T02:20:19.915Z INFO upload Stored object 4924ebaec700 size 4992KB
+2026-09-09T02:20:21.479Z INFO media Thumbnail job 1e48eababc finished in 1982ms
+2026-09-09T02:20:23.330Z INFO gateway PUT /api/media 200 1178ms
+2026-09-09T02:20:25.479Z ERROR media Thumbnail job d38cd0a488 failed: source object missing
+2026-09-09T02:20:26.388Z ERROR media Transcode worker 5 crashed with exit code 137
+2026-09-09T02:20:27.975Z INFO upload Stored object f3b059504250 size 4869KB
+2026-09-09T02:20:28.861Z INFO gateway PUT /api/media 201 1044ms
+2026-09-09T02:20:30.414Z INFO upload Stored object 25fed58565e2 size 2062KB
+2026-09-09T02:20:32.542Z INFO upload Stored object 7c42f805491c size 7547KB
+2026-09-09T02:20:34.495Z INFO gateway PUT /api/media 201 563ms
+2026-09-09T02:20:36.728Z ERROR media Thumbnail job b6408a7f88 failed: source object missing
+2026-09-09T02:20:38.068Z ERROR media Thumbnail job 5c055b14bc failed: source object missing
+2026-09-09T02:20:38.839Z ERROR media Transcode worker 4 crashed with exit code 137
+2026-09-09T02:20:40.198Z INFO media Thumbnail job 07251a30c2 finished in 344ms
+2026-09-09T02:20:41.132Z INFO upload Stored object 2d7451963551 size 7486KB
+2026-09-09T02:20:42.522Z INFO gateway PUT /api/media 200 758ms
+2026-09-09T02:20:42.706Z ERROR upload Multipart upload 043d9bd6-4084-4102-a82c-8fbe68f2727d aborted after 8 parts
+2026-09-09T02:20:44.625Z INFO media Thumbnail job 4b1d5e5e40 finished in 1672ms
+2026-09-09T02:20:45.552Z ERROR media Transcode worker 7 crashed with exit code 137
+2026-09-09T02:20:47.638Z WARN media Queue depth 1092 above 500
+2026-09-09T02:20:49.877Z INFO media Thumbnail job 80939d50fa finished in 621ms
+2026-09-09T02:20:51.029Z INFO media Thumbnail job 8eb5f1b82c finished in 1343ms
+2026-09-09T02:20:53.187Z INFO gateway PUT /api/media 200 197ms
+2026-09-09T02:20:55.044Z ERROR media Thumbnail job 1b1b738218 failed: source object missing
+2026-09-09T02:20:56.912Z ERROR media Transcode worker 5 crashed with exit code 137
+2026-09-09T02:20:57.574Z INFO upload Stored object 9b38ab675c85 size 1042KB
+2026-09-09T02:20:58.958Z INFO gateway PUT /api/media 201 1493ms
+2026-09-09T02:21:01.521Z ERROR media Transcode worker 7 crashed with exit code 137
+2026-09-09T02:21:03.626Z ERROR media Transcode worker 4 crashed with exit code 137
+2026-09-09T02:21:05.843Z WARN media Queue depth 2251 above 1000
+2026-09-09T02:21:07.448Z ERROR media Transcode worker 2 crashed with exit code 137
+2026-09-09T02:21:08.862Z INFO gateway PUT /api/media 201 1249ms
+2026-09-09T02:21:10.169Z INFO gateway PUT /api/media 201 933ms
+2026-09-09T02:21:11.446Z INFO gateway PUT /api/media 200 206ms
+2026-09-09T02:21:13.281Z INFO gateway PUT /api/media 201 1333ms
+2026-09-09T02:21:14.487Z INFO media Thumbnail job 314adf4ee4 finished in 855ms
+2026-09-09T02:21:16.567Z INFO media Thumbnail job d49e083d20 finished in 711ms
+2026-09-09T02:21:17.277Z WARN media Queue depth 662 above 500
+2026-09-09T02:21:19.479Z ERROR media Transcode worker 4 crashed with exit code 137
+2026-09-09T02:21:22.015Z INFO media Thumbnail job e2aab465a5 finished in 1301ms
+2026-09-09T02:21:22.547Z INFO upload Stored object bf19eafeadae size 4902KB
+2026-09-09T02:21:24.863Z INFO media Thumbnail job 8096ad89d2 finished in 2000ms
+2026-09-09T02:21:26.017Z INFO gateway PUT /api/media 201 210ms
+2026-09-09T02:21:27.483Z INFO gateway PUT /api/media 201 270ms
+2026-09-09T02:21:30.012Z INFO gateway PUT /api/media 200 1289ms
+2026-09-09T02:21:31.423Z WARN media Queue depth 729 above 500
+2026-09-09T02:21:32.425Z ERROR media Thumbnail job bc11a9c752 failed: source object missing
+2026-09-09T02:21:33.887Z INFO upload Stored object bd157cafe16b size 4563KB
+2026-09-09T02:21:34.870Z INFO gateway PUT /api/media 200 474ms
+2026-09-09T02:21:36.857Z INFO media Thumbnail job 1279a70e39 finished in 638ms
+2026-09-09T02:21:38.809Z INFO upload Stored object 1c4abf042447 size 1963KB
+2026-09-09T02:21:40.139Z ERROR media Transcode worker 1 crashed with exit code 137
+2026-09-09T02:21:42.077Z INFO gateway PUT /api/media 200 813ms
+2026-09-09T02:21:42.621Z INFO media Thumbnail job 248e074922 finished in 445ms
+2026-09-09T02:21:44.991Z INFO media Thumbnail job 3eabad9b34 finished in 355ms
+2026-09-09T02:21:45.716Z INFO media Thumbnail job a54d38fa72 finished in 1298ms
+2026-09-09T02:21:47.756Z INFO upload Stored object 1d6249679685 size 8632KB

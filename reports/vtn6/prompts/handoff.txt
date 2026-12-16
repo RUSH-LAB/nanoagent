@@ -1,0 +1,23 @@
+Read README.md, announcement/final-project.md and announcement/handoff.md, then follow the "Instructions for the coding agent" in handoff.md.
+
+My GitHub ID is vxanonymous, and my team's NetIDs are vtn6 (I work alone). My submitted tasks are triage-heavy-hitters, triage-log-templates, triage-blast-radius, triage-similar-incidents and triage-root-cause. All five were kept and each passes ./run.sh check.
+
+My idea is an MCP tool for Codex that profiles CSV and log files with streaming sketches (Misra-Gries top values and HyperLogLog distinct counts per column), so the agent reads a compact summary instead of printing whole files. Confirm or revise it after Task 0, based on where Codex actually spends tokens on my tasks.
+
+My model-call budget is $<amount>.
+
+Course staff's Codex baseline (outputs/ from codex-outputs.zip, already unzipped here) shows my tasks at 3.6 to 5.6 average tool calls with 5/5 correct each: blast-radius 5.6, log-templates 5.2, similar-incidents 5.0, root-cause 4.4, heavy-hitters 3.6. Difficulty is fine, but the new use cases 006 to 010 must add real traps, using only rules already in each skill, so the tasks separate harnesses. Keep heavy-hitters' new cases at least as much work as the existing ones. Ideas per task:
+- Heavy hitters: an endpoint with many 4xx (429s) as a decoy hotspot; rare 5xx codes like 501 or 599; an endpoint whose traffic share is exactly at the line; a person who gives a 5% or 15% line instead of 10%.
+- Log templates: an odd line count so the midpoint rounding matters; a WARN template that grows more than any ERROR template as a decoy; a tie between two ERROR templates broken by text order; quoted strings and IP:port values that contain digits.
+- Blast radius: two endpoints tied for widest so both must be reported; users hit on several endpoints so the total is not the sum; a scraper IP sending most requests, which tempts counting IPs; a 599 status.
+- Similar incidents: the same notes filed twice so both ids must be listed; a long ticket that contains the new notes plus much more, which should lose to a close match; a same-service ticket with shared words but different phrasing as a decoy; hyphenated words that split.
+- Root cause: a tie in "took down" broken by first alert then name; services with several alerts where the first counts; a dependency path through a non-alerting service; an earliest-alerting service that is not the root.
+
+Each new case needs a natural, hand-written prompt (no file names or ids a person wouldn't type), realistic data files, and a verifier that computes the answer from the case's own files. Write the data files with a seeded script so they are reproducible, but don't commit the script inside the task unless write-task allows it.
+
+Rules for working with me:
+- Stop and show me your plan before each sweep, each task change and each push, and wait for my go.
+- Show me every new prompt and its expected answer before piloting.
+- Never push anywhere but my fork (origin), and never open a pull request without my go.
+- Never use em dashes in anything you write, and never add yourself as a co-author or contributor in commits or pull requests.
+- The deadline is December 15, 11:59 p.m. CT (December 16, 12:59 p.m. my time in Vietnam).

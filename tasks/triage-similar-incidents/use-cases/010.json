@@ -1,0 +1,7 @@
+{
+  "prompt": "search-indexer-2 just paged and the alert literally only says \"Disk full\". Can you check the attached incident history for the past incident it matches, and tell me how it was fixed?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "incident-history.jsonl": "use-cases/files/010/incident-history.jsonl"
+  }
+}

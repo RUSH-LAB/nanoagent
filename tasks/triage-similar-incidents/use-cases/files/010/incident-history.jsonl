@@ -1,0 +1,13 @@
+{"id": "INC-6501", "service": "search-indexer", "summary": "search-indexer-2 disk full after log rotation broke and /var/log grew to 100 percent; indexing paused for an hour.", "resolution": "Fixed the logrotate config, cleared old logs."}
+{"id": "INC-6504", "service": "build-agents", "summary": "Build agents ran out of disk from cached Docker layers, builds failing with no space left on device.", "resolution": "Added a nightly docker system prune."}
+{"id": "INC-6508", "service": "search-indexer", "summary": "Disk pressure", "resolution": "Auto-resolved after 12 minutes."}
+{"id": "INC-6511", "service": "metrics", "summary": "Prometheus disk full: retention was set to 90 days on a 200 GB volume.", "resolution": "Lowered retention to 30 days, moved long term data to Thanos."}
+{"id": "INC-6515", "service": "search-indexer", "summary": "High CPU", "resolution": "Merge storm after the bulk import, settled on its own."}
+{"id": "INC-6519", "service": "search-indexer", "summary": "Disk full.", "resolution": "The translog on search-indexer-2 stopped flushing after a stuck shard recovery and filled the data disk. Cancelled the recovery, flushed the translog, disk back to 41 percent."}
+{"id": "INC-6522", "service": "postgres", "summary": "orders-db data volume at 95 percent, disk nearly full from a bloated audit table.", "resolution": "Vacuumed the table, scheduled pg_repack."}
+{"id": "INC-6526", "service": "search-indexer", "summary": "OOMKilled", "resolution": "Raised the memory limit to 8 GB."}
+{"id": "INC-6530", "service": "logging", "summary": "Fluentd buffer filled the node disk when the log backend was down for 2 hours.", "resolution": "Capped the buffer at 2 GB."}
+{"id": "INC-6533", "service": "search-indexer", "summary": "Disk full on search-indexer-1 because snapshots were written to the local disk instead of S3.", "resolution": "Pointed the repository at S3, deleted local snapshots."}
+{"id": "INC-6537", "service": "kafka", "summary": "Disk usage alert on broker 2, partitions for the clickstream topic never expired.", "resolution": "Fixed the topic's retention.ms."}
+{"id": "INC-6540", "service": "search-indexer", "summary": "Node not ready", "resolution": "Kubelet restart."}
+{"id": "INC-6544", "service": "postgres", "summary": "Replica disk full from WAL files kept for a dropped replication slot.", "resolution": "Dropped the slot."}

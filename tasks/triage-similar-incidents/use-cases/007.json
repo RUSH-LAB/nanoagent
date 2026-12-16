@@ -1,0 +1,7 @@
+{
+  "prompt": "orders-consumer is lagging again, the alert notes say \"orders-consumer lag on the payments topic passed 500k messages. Consumers keep rebalancing every few minutes because max.poll.interval.ms is exceeded while processing large batches.\" Can you find which past incident this is in the attached history, so I can see what we did last time?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "incident-history.jsonl": "use-cases/files/007/incident-history.jsonl"
+  }
+}

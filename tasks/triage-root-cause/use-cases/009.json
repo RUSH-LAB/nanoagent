@@ -1,0 +1,8 @@
+{
+  "prompt": "The synthetic check on the homepage paged first, then a bunch of other stuff followed. Alerts and the dependency export are attached. What actually broke, how many alerting services did it take down, and is there anything unrelated in there?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "dependencies.csv": "use-cases/files/009/dependencies.csv",
+    "alerts.csv": "use-cases/files/009/alerts.csv"
+  }
+}

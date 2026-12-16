@@ -1,0 +1,9 @@
+{\small\ttfamily\raggedright
+\noindent Go, with these changes:\par
+\noindent 1. Similar-incidents 010: make sure the two-word notes match exactly one or two past tickets, so the answer is not a tie of every incident at 0. Keep the prompt natural, e.g. the alert just says "Disk full".\par
+\noindent 2. Heavy-hitters 008: confirm the solver compares the share with integers (count*100 \textgreater{}= line*total), not float division.\par
+\noindent 3. Blast-radius: the traffic-\textless{}seed\textgreater{}-\textless{}rows\textgreater{}.csv rule should only apply to the source path under use-cases/files. The workspace file name the agent sees must look real, like the existing cases. Tell me if the solver forces otherwise.\par
+\noindent 4. Keep the data generator in \textasciitilde{}/student-benchmark-datagen/ with a README listing each case's seed.\par
+\noindent Budget: \$30 total. Ask me before spending past \$20.\par
+\noindent Idea: I agree the sketch tool does not fit. Plan on an exact data-query MCP tool for Codex (one call returns columns, row count, exact value counts and distinct counts per column, with an optional filter), aimed at fewer round trips. Confirm it with Task 0 data before building.\par
+}

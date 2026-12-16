@@ -1,0 +1,7 @@
+{
+  "prompt": "Checkout was broken on and off on the 28th and the exec summary wants a customer number. Access log from 8am to 10pm UTC attached. How many unique users got a 5xx from anything, and which endpoint's 5xx reached the most users, with its count?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "edge_access_nov28.csv": "use-cases/files/007/traffic/traffic-217-16000.csv"
+  }
+}

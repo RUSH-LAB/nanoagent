@@ -1,0 +1,800 @@
+2026-08-27T21:40:13.276Z INFO indexer Indexed 95 documents into products-v4
+2026-08-27T21:40:15.492Z INFO indexer Indexed 137 documents into products-v3
+2026-08-27T21:40:17.067Z INFO indexer Indexed 195 documents into products-v3
+2026-08-27T21:40:19.351Z INFO indexer Indexed 137 documents into products-v3
+2026-08-27T21:40:19.946Z INFO search Served query for user 502375 with 31 hits
+2026-08-27T21:40:20.904Z INFO gateway GET /api/search 200 159ms
+2026-08-27T21:40:21.232Z ERROR gateway Upstream 10.30.7.82:9200 timed out
+2026-08-27T21:40:21.600Z INFO search Served query for user 737161 with 40 hits
+2026-08-27T21:40:23.338Z ERROR search Shard 1 query timed out after 2000ms
+2026-08-27T21:40:24.397Z INFO search Served query for user 751221 with 25 hits
+2026-08-27T21:40:25.350Z WARN search Query cache hit ratio 42% below target
+2026-08-27T21:40:26.249Z INFO indexer Indexed 339 documents into products-v3
+2026-08-27T21:40:26.569Z ERROR gateway Upstream 10.30.6.242:9200 timed out
+2026-08-27T21:40:28.840Z INFO indexer Indexed 130 documents into products-v4
+2026-08-27T21:40:30.461Z INFO gateway GET /api/search 200 183ms
+2026-08-27T21:40:31.622Z INFO indexer Indexed 421 documents into products-v3
+2026-08-27T21:40:31.940Z INFO search Served query for user 689659 with 48 hits
+2026-08-27T21:40:32.246Z INFO indexer Indexed 391 documents into products-v4
+2026-08-27T21:40:32.878Z INFO indexer Indexed 249 documents into products-v4
+2026-08-27T21:40:35.281Z INFO indexer Indexed 484 documents into products-v4
+2026-08-27T21:40:37.151Z WARN search Query cache hit ratio 31% below target
+2026-08-27T21:40:39.687Z INFO search Served query for user 361366 with 27 hits
+2026-08-27T21:40:41.431Z INFO indexer Indexed 387 documents into products-v4
+2026-08-27T21:40:43.411Z INFO search Served query for user 628040 with 28 hits
+2026-08-27T21:40:44.293Z INFO indexer Indexed 61 documents into products-v3
+2026-08-27T21:40:46.447Z INFO gateway GET /api/search 204 270ms
+2026-08-27T21:40:48.427Z INFO search Served query for user 900656 with 39 hits
+2026-08-27T21:40:50.454Z INFO indexer Indexed 478 documents into products-v3
+2026-08-27T21:40:52.542Z ERROR search Shard 6 query timed out after 2000ms
+2026-08-27T21:40:52.966Z INFO search Served query for user 234695 with 22 hits
+2026-08-27T21:40:54.879Z INFO gateway GET /api/search 200 123ms
+2026-08-27T21:40:56.839Z INFO indexer Indexed 308 documents into products-v3
+2026-08-27T21:40:57.155Z INFO gateway GET /api/search 200 114ms
+2026-08-27T21:40:58.590Z INFO gateway GET /api/search 200 85ms
+2026-08-27T21:41:00.804Z INFO search Served query for user 496217 with 41 hits
+2026-08-27T21:41:01.511Z INFO indexer Indexed 63 documents into products-v3
+2026-08-27T21:41:02.109Z INFO search Served query for user 303116 with 8 hits
+2026-08-27T21:41:04.273Z INFO indexer Indexed 197 documents into products-v3
+2026-08-27T21:41:05.328Z INFO search Served query for user 168698 with 22 hits
+2026-08-27T21:41:06.511Z ERROR search Shard 2 query timed out after 5000ms
+2026-08-27T21:41:07.787Z INFO search Served query for user 955246 with 29 hits
+2026-08-27T21:41:08.525Z INFO search Served query for user 366507 with 32 hits
+2026-08-27T21:41:10.641Z INFO gateway GET /api/search 200 299ms
+2026-08-27T21:41:12.863Z INFO indexer Indexed 171 documents into products-v4
+2026-08-27T21:41:14.537Z INFO gateway GET /api/search 200 233ms
+2026-08-27T21:41:15.432Z ERROR search Shard 6 query timed out after 2000ms
+2026-08-27T21:41:16.721Z INFO indexer Indexed 397 documents into products-v4
+2026-08-27T21:41:18.414Z INFO search Served query for user 276938 with 50 hits
+2026-08-27T21:41:19.646Z ERROR search Shard 1 query timed out after 2000ms
+2026-08-27T21:41:21.269Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:41:23.693Z INFO search Served query for user 646782 with 37 hits
+2026-08-27T21:41:24.271Z INFO gateway GET /api/search 200 578ms
+2026-08-27T21:41:26.035Z INFO search Served query for user 873768 with 23 hits
+2026-08-27T21:41:27.269Z INFO indexer Indexed 242 documents into products-v4
+2026-08-27T21:41:29.783Z ERROR gateway Upstream 10.30.2.94:9200 timed out
+2026-08-27T21:41:31.288Z INFO search Served query for user 901782 with 5 hits
+2026-08-27T21:41:33.249Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:41:34.122Z INFO indexer Indexed 365 documents into products-v3
+2026-08-27T21:41:35.485Z INFO search Served query for user 959648 with 33 hits
+2026-08-27T21:41:36.673Z INFO search Served query for user 425134 with 40 hits
+2026-08-27T21:41:39.222Z INFO indexer Indexed 389 documents into products-v4
+2026-08-27T21:41:39.379Z INFO search Served query for user 883411 with 2 hits
+2026-08-27T21:41:40.436Z INFO indexer Indexed 126 documents into products-v4
+2026-08-27T21:41:42.356Z INFO gateway GET /api/search 204 554ms
+2026-08-27T21:41:43.997Z INFO gateway GET /api/search 200 165ms
+2026-08-27T21:41:46.147Z INFO search Served query for user 338299 with 39 hits
+2026-08-27T21:41:46.483Z INFO gateway GET /api/search 200 85ms
+2026-08-27T21:41:46.643Z INFO indexer Indexed 340 documents into products-v4
+2026-08-27T21:41:48.037Z WARN search Query cache hit ratio 18% below target
+2026-08-27T21:41:50.329Z INFO gateway GET /api/search 200 576ms
+2026-08-27T21:41:51.397Z INFO gateway GET /api/search 204 338ms
+2026-08-27T21:41:53.959Z INFO search Served query for user 240222 with 13 hits
+2026-08-27T21:41:55.609Z INFO indexer Indexed 369 documents into products-v4
+2026-08-27T21:41:56.408Z INFO search Served query for user 241294 with 0 hits
+2026-08-27T21:41:57.555Z INFO search Served query for user 841838 with 9 hits
+2026-08-27T21:41:59.551Z INFO indexer Indexed 99 documents into products-v3
+2026-08-27T21:42:00.293Z INFO indexer Indexed 496 documents into products-v4
+2026-08-27T21:42:02.089Z INFO indexer Indexed 465 documents into products-v4
+2026-08-27T21:42:02.286Z INFO search Served query for user 158857 with 41 hits
+2026-08-27T21:42:04.739Z INFO search Served query for user 467350 with 38 hits
+2026-08-27T21:42:07.258Z INFO gateway GET /api/search 204 560ms
+2026-08-27T21:42:09.426Z INFO indexer Indexed 177 documents into products-v3
+2026-08-27T21:42:09.577Z INFO gateway GET /api/search 200 93ms
+2026-08-27T21:42:11.904Z INFO indexer Indexed 62 documents into products-v4
+2026-08-27T21:42:12.814Z INFO indexer Indexed 171 documents into products-v3
+2026-08-27T21:42:13.203Z INFO search Served query for user 916706 with 6 hits
+2026-08-27T21:42:13.403Z INFO search Served query for user 742399 with 35 hits
+2026-08-27T21:42:14.360Z INFO search Served query for user 249177 with 26 hits
+2026-08-27T21:42:15.327Z INFO gateway GET /api/search 204 208ms
+2026-08-27T21:42:17.560Z INFO search Served query for user 424411 with 4 hits
+2026-08-27T21:42:18.939Z INFO gateway GET /api/search 200 519ms
+2026-08-27T21:42:21.294Z INFO search Served query for user 106657 with 24 hits
+2026-08-27T21:42:23.232Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:42:23.711Z INFO indexer Indexed 429 documents into products-v4
+2026-08-27T21:42:24.579Z INFO gateway GET /api/search 200 137ms
+2026-08-27T21:42:25.799Z INFO indexer Indexed 168 documents into products-v3
+2026-08-27T21:42:26.453Z INFO gateway GET /api/search 200 299ms
+2026-08-27T21:42:26.818Z INFO gateway GET /api/search 200 597ms
+2026-08-27T21:42:28.754Z INFO search Served query for user 819043 with 50 hits
+2026-08-27T21:42:31.047Z INFO indexer Indexed 185 documents into products-v4
+2026-08-27T21:42:32.085Z INFO gateway GET /api/search 200 549ms
+2026-08-27T21:42:32.297Z ERROR search Shard 2 query timed out after 5000ms
+2026-08-27T21:42:33.414Z INFO indexer Indexed 480 documents into products-v3
+2026-08-27T21:42:34.216Z INFO indexer Indexed 432 documents into products-v4
+2026-08-27T21:42:35.152Z INFO gateway GET /api/search 204 366ms
+2026-08-27T21:42:36.281Z WARN search Query cache hit ratio 36% below target
+2026-08-27T21:42:38.627Z INFO search Served query for user 592299 with 30 hits
+2026-08-27T21:42:40.950Z INFO gateway GET /api/search 200 57ms
+2026-08-27T21:42:42.890Z INFO indexer Indexed 421 documents into products-v3
+2026-08-27T21:42:45.376Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:42:46.394Z INFO indexer Indexed 250 documents into products-v3
+2026-08-27T21:42:48.859Z INFO indexer Indexed 137 documents into products-v3
+2026-08-27T21:42:49.143Z WARN search Query cache hit ratio 13% below target
+2026-08-27T21:42:49.751Z INFO search Served query for user 211860 with 39 hits
+2026-08-27T21:42:50.563Z INFO gateway GET /api/search 200 175ms
+2026-08-27T21:42:50.830Z INFO gateway GET /api/search 200 72ms
+2026-08-27T21:42:51.546Z INFO indexer Indexed 404 documents into products-v3
+2026-08-27T21:42:51.973Z INFO gateway GET /api/search 200 97ms
+2026-08-27T21:42:54.541Z INFO indexer Indexed 440 documents into products-v4
+2026-08-27T21:42:55.507Z INFO search Served query for user 957275 with 34 hits
+2026-08-27T21:42:55.927Z INFO search Served query for user 892484 with 45 hits
+2026-08-27T21:42:57.649Z INFO gateway GET /api/search 200 282ms
+2026-08-27T21:42:58.641Z INFO gateway GET /api/search 200 144ms
+2026-08-27T21:42:58.929Z INFO gateway GET /api/search 200 119ms
+2026-08-27T21:43:00.256Z ERROR search Shard 7 query timed out after 2000ms
+2026-08-27T21:43:00.949Z INFO gateway GET /api/search 200 239ms
+2026-08-27T21:43:02.305Z INFO gateway GET /api/search 200 374ms
+2026-08-27T21:43:04.190Z INFO gateway GET /api/search 200 51ms
+2026-08-27T21:43:05.777Z INFO search Served query for user 369171 with 18 hits
+2026-08-27T21:43:06.125Z INFO indexer Indexed 416 documents into products-v4
+2026-08-27T21:43:07.589Z INFO search Served query for user 906603 with 38 hits
+2026-08-27T21:43:09.802Z INFO gateway GET /api/search 204 324ms
+2026-08-27T21:43:10.078Z INFO indexer Indexed 453 documents into products-v4
+2026-08-27T21:43:10.355Z INFO gateway GET /api/search 204 561ms
+2026-08-27T21:43:10.907Z INFO indexer Indexed 227 documents into products-v4
+2026-08-27T21:43:11.254Z INFO search Served query for user 664008 with 36 hits
+2026-08-27T21:43:12.291Z INFO indexer Indexed 415 documents into products-v3
+2026-08-27T21:43:14.794Z WARN search Query cache hit ratio 30% below target
+2026-08-27T21:43:15.641Z INFO search Served query for user 557239 with 0 hits
+2026-08-27T21:43:17.935Z INFO gateway GET /api/search 200 325ms
+2026-08-27T21:43:18.306Z INFO gateway GET /api/search 200 386ms
+2026-08-27T21:43:20.466Z INFO search Served query for user 200337 with 31 hits
+2026-08-27T21:43:21.371Z INFO gateway GET /api/search 204 385ms
+2026-08-27T21:43:23.631Z INFO indexer Indexed 183 documents into products-v3
+2026-08-27T21:43:24.943Z WARN search Query cache hit ratio 25% below target
+2026-08-27T21:43:26.041Z INFO gateway GET /api/search 204 199ms
+2026-08-27T21:43:26.641Z INFO indexer Indexed 375 documents into products-v3
+2026-08-27T21:43:28.799Z ERROR gateway Upstream 10.30.8.203:9200 timed out
+2026-08-27T21:43:29.377Z INFO gateway GET /api/search 200 394ms
+2026-08-27T21:43:29.916Z INFO gateway GET /api/search 204 434ms
+2026-08-27T21:43:30.418Z INFO indexer Indexed 266 documents into products-v3
+2026-08-27T21:43:32.091Z INFO indexer Indexed 155 documents into products-v4
+2026-08-27T21:43:33.319Z INFO search Served query for user 548854 with 34 hits
+2026-08-27T21:43:35.521Z INFO gateway GET /api/search 200 418ms
+2026-08-27T21:43:36.627Z INFO gateway GET /api/search 204 159ms
+2026-08-27T21:43:38.954Z INFO gateway GET /api/search 200 386ms
+2026-08-27T21:43:41.486Z INFO gateway GET /api/search 200 564ms
+2026-08-27T21:43:42.272Z INFO indexer Indexed 494 documents into products-v4
+2026-08-27T21:43:44.690Z INFO gateway GET /api/search 200 203ms
+2026-08-27T21:43:46.737Z INFO gateway GET /api/search 204 293ms
+2026-08-27T21:43:49.259Z INFO gateway GET /api/search 200 159ms
+2026-08-27T21:43:50.777Z INFO indexer Indexed 286 documents into products-v3
+2026-08-27T21:43:53.006Z INFO gateway GET /api/search 200 303ms
+2026-08-27T21:43:54.390Z INFO gateway GET /api/search 200 189ms
+2026-08-27T21:43:55.554Z INFO search Served query for user 858288 with 20 hits
+2026-08-27T21:43:57.842Z INFO indexer Indexed 228 documents into products-v3
+2026-08-27T21:43:58.959Z WARN search Query cache hit ratio 32% below target
+2026-08-27T21:43:59.884Z INFO search Served query for user 371254 with 46 hits
+2026-08-27T21:44:00.450Z INFO indexer Indexed 134 documents into products-v3
+2026-08-27T21:44:01.400Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:44:02.168Z INFO indexer Indexed 125 documents into products-v4
+2026-08-27T21:44:03.536Z INFO search Served query for user 556049 with 17 hits
+2026-08-27T21:44:04.489Z INFO gateway GET /api/search 200 139ms
+2026-08-27T21:44:05.789Z INFO gateway GET /api/search 200 427ms
+2026-08-27T21:44:07.839Z INFO gateway GET /api/search 200 42ms
+2026-08-27T21:44:09.623Z INFO gateway GET /api/search 204 257ms
+2026-08-27T21:44:11.822Z INFO search Served query for user 763096 with 18 hits
+2026-08-27T21:44:13.869Z INFO indexer Indexed 61 documents into products-v3
+2026-08-27T21:44:15.072Z INFO indexer Indexed 359 documents into products-v4
+2026-08-27T21:44:15.244Z INFO indexer Indexed 429 documents into products-v3
+2026-08-27T21:44:17.155Z INFO gateway GET /api/search 204 264ms
+2026-08-27T21:44:19.696Z INFO search Served query for user 993852 with 14 hits
+2026-08-27T21:44:20.589Z INFO gateway GET /api/search 200 494ms
+2026-08-27T21:44:22.510Z INFO search Served query for user 428219 with 16 hits
+2026-08-27T21:44:23.060Z ERROR search Shard 6 query timed out after 2000ms
+2026-08-27T21:44:24.848Z INFO indexer Indexed 415 documents into products-v3
+2026-08-27T21:44:26.022Z INFO gateway GET /api/search 204 524ms
+2026-08-27T21:44:28.036Z INFO gateway GET /api/search 200 449ms
+2026-08-27T21:44:30.308Z INFO gateway GET /api/search 200 365ms
+2026-08-27T21:44:30.501Z INFO search Served query for user 507590 with 31 hits
+2026-08-27T21:44:31.086Z INFO search Served query for user 139998 with 16 hits
+2026-08-27T21:44:33.461Z INFO indexer Indexed 161 documents into products-v3
+2026-08-27T21:44:34.429Z INFO search Served query for user 644441 with 22 hits
+2026-08-27T21:44:34.993Z INFO indexer Indexed 483 documents into products-v4
+2026-08-27T21:44:37.359Z WARN search Query cache hit ratio 25% below target
+2026-08-27T21:44:39.457Z INFO gateway GET /api/search 200 408ms
+2026-08-27T21:44:41.743Z INFO gateway GET /api/search 200 450ms
+2026-08-27T21:44:43.764Z INFO gateway GET /api/search 200 218ms
+2026-08-27T21:44:45.521Z INFO search Served query for user 638750 with 48 hits
+2026-08-27T21:44:46.172Z INFO gateway GET /api/search 200 87ms
+2026-08-27T21:44:47.356Z INFO search Served query for user 387684 with 24 hits
+2026-08-27T21:44:49.143Z INFO search Served query for user 164491 with 0 hits
+2026-08-27T21:44:49.600Z INFO indexer Indexed 264 documents into products-v4
+2026-08-27T21:44:51.192Z INFO indexer Indexed 347 documents into products-v4
+2026-08-27T21:44:51.789Z INFO gateway GET /api/search 200 340ms
+2026-08-27T21:44:53.579Z INFO gateway GET /api/search 200 431ms
+2026-08-27T21:44:55.621Z INFO search Served query for user 322311 with 10 hits
+2026-08-27T21:44:56.300Z INFO indexer Indexed 447 documents into products-v3
+2026-08-27T21:44:57.241Z INFO gateway GET /api/search 204 261ms
+2026-08-27T21:44:57.990Z INFO gateway GET /api/search 200 453ms
+2026-08-27T21:45:00.057Z INFO indexer Indexed 200 documents into products-v3
+2026-08-27T21:45:02.129Z INFO indexer Indexed 231 documents into products-v3
+2026-08-27T21:45:03.374Z INFO gateway GET /api/search 204 289ms
+2026-08-27T21:45:05.269Z WARN search Query cache hit ratio 23% below target
+2026-08-27T21:45:07.391Z INFO search Served query for user 102825 with 46 hits
+2026-08-27T21:45:08.692Z ERROR gateway Upstream 10.30.5.64:9200 timed out
+2026-08-27T21:45:10.078Z ERROR search Shard 5 query timed out after 5000ms
+2026-08-27T21:45:12.214Z INFO indexer Indexed 269 documents into products-v3
+2026-08-27T21:45:13.848Z INFO gateway GET /api/search 200 340ms
+2026-08-27T21:45:15.575Z INFO search Served query for user 159834 with 5 hits
+2026-08-27T21:45:18.037Z WARN search Query cache hit ratio 32% below target
+2026-08-27T21:45:18.762Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:45:21.297Z INFO gateway GET /api/search 200 41ms
+2026-08-27T21:45:22.306Z INFO indexer Indexed 86 documents into products-v4
+2026-08-27T21:45:23.480Z INFO gateway GET /api/search 200 176ms
+2026-08-27T21:45:24.586Z INFO indexer Indexed 145 documents into products-v4
+2026-08-27T21:45:26.155Z INFO indexer Indexed 451 documents into products-v3
+2026-08-27T21:45:27.159Z INFO gateway GET /api/search 204 577ms
+2026-08-27T21:45:27.996Z INFO search Served query for user 739121 with 44 hits
+2026-08-27T21:45:28.516Z INFO indexer Indexed 392 documents into products-v4
+2026-08-27T21:45:29.474Z INFO indexer Indexed 303 documents into products-v3
+2026-08-27T21:45:31.798Z INFO indexer Indexed 90 documents into products-v4
+2026-08-27T21:45:32.427Z ERROR search Shard 8 query timed out after 2000ms
+2026-08-27T21:45:33.660Z INFO indexer Indexed 264 documents into products-v3
+2026-08-27T21:45:34.380Z INFO search Served query for user 596229 with 31 hits
+2026-08-27T21:45:36.812Z INFO indexer Indexed 79 documents into products-v4
+2026-08-27T21:45:38.875Z INFO gateway GET /api/search 200 533ms
+2026-08-27T21:45:40.034Z INFO search Served query for user 622375 with 10 hits
+2026-08-27T21:45:42.393Z INFO gateway GET /api/search 200 194ms
+2026-08-27T21:45:43.856Z INFO search Served query for user 590692 with 44 hits
+2026-08-27T21:45:46.310Z INFO indexer Indexed 304 documents into products-v4
+2026-08-27T21:45:48.367Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:45:50.261Z INFO search Served query for user 539161 with 43 hits
+2026-08-27T21:45:50.719Z INFO indexer Indexed 142 documents into products-v4
+2026-08-27T21:45:50.985Z ERROR search Shard 0 query timed out after 2000ms
+2026-08-27T21:45:52.488Z INFO gateway GET /api/search 200 552ms
+2026-08-27T21:45:54.621Z INFO search Served query for user 608219 with 48 hits
+2026-08-27T21:45:55.362Z INFO gateway GET /api/search 200 248ms
+2026-08-27T21:45:57.214Z INFO gateway GET /api/search 200 376ms
+2026-08-27T21:45:57.750Z INFO gateway GET /api/search 200 379ms
+2026-08-27T21:45:59.843Z INFO search Served query for user 916341 with 33 hits
+2026-08-27T21:46:02.262Z INFO indexer Indexed 444 documents into products-v3
+2026-08-27T21:46:03.575Z ERROR search Shard 6 query timed out after 5000ms
+2026-08-27T21:46:05.455Z INFO gateway GET /api/search 200 597ms
+2026-08-27T21:46:05.820Z INFO search Served query for user 966883 with 18 hits
+2026-08-27T21:46:07.169Z INFO indexer Indexed 231 documents into products-v4
+2026-08-27T21:46:08.972Z INFO indexer Indexed 220 documents into products-v4
+2026-08-27T21:46:11.196Z INFO gateway GET /api/search 200 238ms
+2026-08-27T21:46:13.362Z INFO gateway GET /api/search 200 368ms
+2026-08-27T21:46:14.299Z INFO search Served query for user 432497 with 45 hits
+2026-08-27T21:46:15.674Z INFO search Served query for user 233767 with 37 hits
+2026-08-27T21:46:16.182Z INFO search Served query for user 922309 with 2 hits
+2026-08-27T21:46:17.965Z INFO gateway GET /api/search 204 588ms
+2026-08-27T21:46:20.466Z ERROR search Shard 0 query timed out after 5000ms
+2026-08-27T21:46:21.846Z INFO search Served query for user 213771 with 0 hits
+2026-08-27T21:46:22.186Z INFO gateway GET /api/search 200 516ms
+2026-08-27T21:46:22.582Z ERROR gateway Upstream 10.30.8.234:9200 timed out
+2026-08-27T21:46:24.958Z INFO search Served query for user 741455 with 24 hits
+2026-08-27T21:46:25.710Z INFO gateway GET /api/search 200 247ms
+2026-08-27T21:46:26.021Z INFO gateway GET /api/search 204 208ms
+2026-08-27T21:46:26.586Z INFO indexer Indexed 389 documents into products-v3
+2026-08-27T21:46:26.887Z INFO gateway GET /api/search 204 133ms
+2026-08-27T21:46:27.091Z INFO indexer Indexed 238 documents into products-v3
+2026-08-27T21:46:28.508Z INFO gateway GET /api/search 200 339ms
+2026-08-27T21:46:29.414Z INFO indexer Indexed 265 documents into products-v3
+2026-08-27T21:46:30.868Z INFO search Served query for user 121382 with 27 hits
+2026-08-27T21:46:33.337Z INFO search Served query for user 772939 with 37 hits
+2026-08-27T21:46:33.710Z INFO search Served query for user 621944 with 36 hits
+2026-08-27T21:46:35.998Z INFO gateway GET /api/search 200 151ms
+2026-08-27T21:46:37.872Z INFO search Served query for user 703268 with 44 hits
+2026-08-27T21:46:39.679Z INFO indexer Indexed 278 documents into products-v3
+2026-08-27T21:46:39.886Z INFO search Served query for user 812992 with 24 hits
+2026-08-27T21:46:42.468Z INFO search Served query for user 720726 with 42 hits
+2026-08-27T21:46:43.254Z INFO search Served query for user 598543 with 49 hits
+2026-08-27T21:46:45.093Z INFO search Served query for user 675464 with 6 hits
+2026-08-27T21:46:45.582Z INFO indexer Indexed 379 documents into products-v4
+2026-08-27T21:46:46.601Z INFO indexer Indexed 127 documents into products-v3
+2026-08-27T21:46:48.499Z INFO gateway GET /api/search 200 39ms
+2026-08-27T21:46:49.147Z INFO gateway GET /api/search 200 253ms
+2026-08-27T21:46:49.794Z INFO gateway GET /api/search 200 513ms
+2026-08-27T21:46:50.016Z INFO search Served query for user 388825 with 46 hits
+2026-08-27T21:46:52.496Z INFO gateway GET /api/search 200 491ms
+2026-08-27T21:46:53.413Z INFO search Served query for user 152574 with 23 hits
+2026-08-27T21:46:54.156Z INFO search Served query for user 865168 with 48 hits
+2026-08-27T21:46:54.651Z INFO search Served query for user 407383 with 40 hits
+2026-08-27T21:46:57.084Z INFO search Served query for user 843686 with 31 hits
+2026-08-27T21:46:59.120Z INFO indexer Indexed 392 documents into products-v4
+2026-08-27T21:46:59.485Z INFO search Served query for user 852049 with 2 hits
+2026-08-27T21:46:59.681Z INFO search Served query for user 163492 with 0 hits
+2026-08-27T21:47:00.157Z INFO gateway GET /api/search 204 348ms
+2026-08-27T21:47:01.586Z INFO search Served query for user 864875 with 38 hits
+2026-08-27T21:47:02.415Z INFO indexer Indexed 490 documents into products-v4
+2026-08-27T21:47:02.809Z INFO search Served query for user 431643 with 23 hits
+2026-08-27T21:47:05.314Z INFO gateway GET /api/search 204 511ms
+2026-08-27T21:47:06.145Z INFO indexer Indexed 124 documents into products-v3
+2026-08-27T21:47:07.782Z INFO search Served query for user 776214 with 10 hits
+2026-08-27T21:47:09.643Z INFO gateway GET /api/search 204 424ms
+2026-08-27T21:47:11.647Z INFO search Served query for user 385192 with 50 hits
+2026-08-27T21:47:14.118Z INFO gateway GET /api/search 200 329ms
+2026-08-27T21:47:15.414Z INFO search Served query for user 163583 with 39 hits
+2026-08-27T21:47:16.924Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:47:17.692Z INFO indexer Indexed 357 documents into products-v4
+2026-08-27T21:47:20.236Z INFO indexer Indexed 269 documents into products-v3
+2026-08-27T21:47:21.928Z INFO search Served query for user 506172 with 43 hits
+2026-08-27T21:47:23.618Z INFO gateway GET /api/search 200 492ms
+2026-08-27T21:47:24.928Z INFO search Served query for user 822001 with 0 hits
+2026-08-27T21:47:26.394Z INFO gateway GET /api/search 200 304ms
+2026-08-27T21:47:28.274Z INFO indexer Indexed 130 documents into products-v3
+2026-08-27T21:47:29.605Z INFO indexer Indexed 476 documents into products-v3
+2026-08-27T21:47:32.097Z INFO gateway GET /api/search 200 310ms
+2026-08-27T21:47:34.490Z INFO gateway GET /api/search 204 385ms
+2026-08-27T21:47:36.829Z INFO search Served query for user 189195 with 34 hits
+2026-08-27T21:47:39.246Z INFO search Served query for user 608310 with 24 hits
+2026-08-27T21:47:40.216Z INFO search Served query for user 925953 with 48 hits
+2026-08-27T21:47:41.324Z INFO search Served query for user 424503 with 38 hits
+2026-08-27T21:47:41.709Z INFO search Served query for user 810580 with 25 hits
+2026-08-27T21:47:43.764Z INFO gateway GET /api/search 200 290ms
+2026-08-27T21:47:46.315Z INFO gateway GET /api/search 200 424ms
+2026-08-27T21:47:48.348Z INFO gateway GET /api/search 200 579ms
+2026-08-27T21:47:49.952Z INFO gateway GET /api/search 200 268ms
+2026-08-27T21:47:51.732Z INFO indexer Indexed 346 documents into products-v4
+2026-08-27T21:47:54.019Z INFO search Served query for user 436585 with 30 hits
+2026-08-27T21:47:56.242Z INFO gateway GET /api/search 200 223ms
+2026-08-27T21:47:57.263Z INFO indexer Indexed 148 documents into products-v3
+2026-08-27T21:47:58.153Z INFO search Served query for user 945010 with 44 hits
+2026-08-27T21:47:59.490Z INFO gateway GET /api/search 200 397ms
+2026-08-27T21:48:01.288Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:48:02.446Z INFO indexer Indexed 72 documents into products-v4
+2026-08-27T21:48:04.128Z INFO indexer Indexed 493 documents into products-v3
+2026-08-27T21:48:05.800Z INFO indexer Indexed 373 documents into products-v4
+2026-08-27T21:48:06.284Z INFO indexer Indexed 129 documents into products-v4
+2026-08-27T21:48:08.880Z INFO gateway GET /api/search 200 383ms
+2026-08-27T21:48:10.179Z ERROR search Shard 8 query timed out after 2000ms
+2026-08-27T21:48:10.714Z INFO indexer Indexed 67 documents into products-v3
+2026-08-27T21:48:13.180Z INFO gateway GET /api/search 204 248ms
+2026-08-27T21:48:14.401Z INFO indexer Indexed 448 documents into products-v4
+2026-08-27T21:48:16.295Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:48:18.275Z INFO search Served query for user 904518 with 37 hits
+2026-08-27T21:48:18.961Z INFO indexer Indexed 180 documents into products-v3
+2026-08-27T21:48:20.498Z INFO gateway GET /api/search 200 215ms
+2026-08-27T21:48:22.197Z INFO search Served query for user 187720 with 1 hits
+2026-08-27T21:48:22.555Z INFO search Served query for user 136501 with 35 hits
+2026-08-27T21:48:24.219Z INFO gateway GET /api/search 204 528ms
+2026-08-27T21:48:24.631Z INFO gateway GET /api/search 204 152ms
+2026-08-27T21:48:25.149Z INFO indexer Indexed 181 documents into products-v4
+2026-08-27T21:48:27.611Z INFO gateway GET /api/search 200 121ms
+2026-08-27T21:48:29.835Z INFO gateway GET /api/search 204 217ms
+2026-08-27T21:48:31.821Z INFO search Served query for user 990969 with 10 hits
+2026-08-27T21:48:33.490Z INFO indexer Indexed 170 documents into products-v3
+2026-08-27T21:48:34.345Z INFO search Served query for user 140508 with 16 hits
+2026-08-27T21:48:35.936Z INFO indexer Indexed 80 documents into products-v3
+2026-08-27T21:48:36.278Z INFO indexer Indexed 182 documents into products-v4
+2026-08-27T21:48:36.656Z INFO indexer Indexed 101 documents into products-v3
+2026-08-27T21:48:38.107Z WARN search Query cache hit ratio 12% below target
+2026-08-27T21:48:39.071Z INFO gateway GET /api/search 200 481ms
+2026-08-27T21:48:39.652Z INFO gateway GET /api/search 204 361ms
+2026-08-27T21:48:41.324Z INFO search Served query for user 369495 with 24 hits
+2026-08-27T21:48:41.982Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:48:44.103Z INFO search Served query for user 498087 with 10 hits
+2026-08-27T21:48:46.060Z INFO gateway GET /api/search 200 176ms
+2026-08-27T21:48:46.261Z INFO search Served query for user 590626 with 45 hits
+2026-08-27T21:48:47.210Z INFO indexer Indexed 459 documents into products-v3
+2026-08-27T21:48:48.002Z INFO search Served query for user 973292 with 14 hits
+2026-08-27T21:48:48.470Z INFO indexer Indexed 366 documents into products-v4
+2026-08-27T21:48:49.192Z INFO gateway GET /api/search 204 129ms
+2026-08-27T21:48:50.919Z INFO gateway GET /api/search 200 106ms
+2026-08-27T21:48:52.921Z INFO indexer Indexed 223 documents into products-v4
+2026-08-27T21:48:54.028Z INFO indexer Indexed 294 documents into products-v3
+2026-08-27T21:48:55.677Z INFO search Served query for user 249702 with 21 hits
+2026-08-27T21:48:56.734Z INFO gateway GET /api/search 200 214ms
+2026-08-27T21:48:58.732Z INFO gateway GET /api/search 200 479ms
+2026-08-27T21:48:59.493Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:49:01.356Z INFO gateway GET /api/search 204 282ms
+2026-08-27T21:49:02.143Z INFO indexer Indexed 63 documents into products-v4
+2026-08-27T21:49:04.631Z INFO search Served query for user 980345 with 18 hits
+2026-08-27T21:49:06.151Z INFO gateway GET /api/search 200 296ms
+2026-08-27T21:49:08.312Z INFO indexer Indexed 105 documents into products-v4
+2026-08-27T21:49:10.330Z INFO gateway GET /api/search 204 146ms
+2026-08-27T21:49:11.108Z INFO search Served query for user 638399 with 3 hits
+2026-08-27T21:49:12.122Z INFO gateway GET /api/search 204 323ms
+2026-08-27T21:49:12.760Z INFO indexer Indexed 181 documents into products-v3
+2026-08-27T21:49:14.402Z INFO gateway GET /api/search 204 297ms
+2026-08-27T21:49:15.529Z INFO search Served query for user 349716 with 6 hits
+2026-08-27T21:49:17.277Z WARN search Query cache hit ratio 30% below target
+2026-08-27T21:49:19.129Z INFO indexer Indexed 133 documents into products-v3
+2026-08-27T21:49:20.481Z INFO gateway GET /api/search 200 46ms
+2026-08-27T21:49:22.441Z INFO search Served query for user 946225 with 32 hits
+2026-08-27T21:49:23.987Z INFO indexer Indexed 311 documents into products-v3
+2026-08-27T21:49:25.951Z INFO search Served query for user 102016 with 50 hits
+2026-08-27T21:49:28.257Z INFO indexer Indexed 196 documents into products-v3
+2026-08-27T21:49:29.881Z ERROR search Shard 6 query timed out after 2000ms
+2026-08-27T21:49:31.706Z ERROR search Shard 3 query timed out after 5000ms
+2026-08-27T21:49:34.196Z INFO indexer Indexed 142 documents into products-v3
+2026-08-27T21:49:35.083Z WARN search Query cache hit ratio 45% below target
+2026-08-27T21:49:36.176Z ERROR search Shard 11 query timed out after 2000ms
+2026-08-27T21:49:37.131Z WARN search Query cache hit ratio 17% below target
+2026-08-27T21:49:37.639Z INFO search Served query for user 738116 with 46 hits
+2026-08-27T21:49:39.818Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:49:40.686Z INFO search Served query for user 316040 with 8 hits
+2026-08-27T21:49:41.623Z ERROR search Shard 9 query timed out after 5000ms
+2026-08-27T21:49:42.601Z INFO gateway GET /api/search 200 97ms
+2026-08-27T21:49:44.879Z INFO indexer Indexed 258 documents into products-v3
+2026-08-27T21:49:47.152Z INFO search Served query for user 950025 with 22 hits
+2026-08-27T21:49:48.675Z WARN search Query cache hit ratio 30% below target
+2026-08-27T21:49:50.844Z INFO indexer Indexed 96 documents into products-v3
+2026-08-27T21:49:52.671Z INFO search Served query for user 900043 with 30 hits
+2026-08-27T21:49:53.366Z WARN search Query cache hit ratio 29% below target
+2026-08-27T21:49:54.533Z INFO search Served query for user 295089 with 36 hits
+2026-08-27T21:49:56.186Z INFO gateway GET /api/search 200 197ms
+2026-08-27T21:49:57.856Z WARN search Query cache hit ratio 48% below target
+2026-08-27T21:50:00.442Z INFO search Served query for user 999754 with 0 hits
+2026-08-27T21:50:02.050Z INFO indexer Indexed 316 documents into products-v4
+2026-08-27T21:50:04.312Z WARN search Query cache hit ratio 16% below target
+2026-08-27T21:50:04.956Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:50:06.108Z WARN search Query cache hit ratio 32% below target
+2026-08-27T21:50:07.820Z INFO gateway GET /api/search 200 328ms
+2026-08-27T21:50:08.411Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:50:10.389Z ERROR search Shard 8 query timed out after 2000ms
+2026-08-27T21:50:12.711Z ERROR search Shard 8 query timed out after 2000ms
+2026-08-27T21:50:12.945Z WARN search Query cache hit ratio 27% below target
+2026-08-27T21:50:13.457Z INFO search Served query for user 334565 with 39 hits
+2026-08-27T21:50:14.354Z WARN search Query cache hit ratio 22% below target
+2026-08-27T21:50:14.924Z ERROR search Shard 4 query timed out after 5000ms
+2026-08-27T21:50:17.348Z WARN search Query cache hit ratio 13% below target
+2026-08-27T21:50:17.577Z WARN search Query cache hit ratio 18% below target
+2026-08-27T21:50:18.526Z INFO search Served query for user 374118 with 1 hits
+2026-08-27T21:50:21.037Z WARN search Query cache hit ratio 41% below target
+2026-08-27T21:50:23.328Z INFO search Served query for user 349946 with 44 hits
+2026-08-27T21:50:25.297Z INFO search Served query for user 207861 with 22 hits
+2026-08-27T21:50:25.831Z ERROR search Shard 11 query timed out after 2000ms
+2026-08-27T21:50:26.166Z ERROR gateway Upstream 10.30.4.33:9200 timed out
+2026-08-27T21:50:28.220Z WARN search Query cache hit ratio 43% below target
+2026-08-27T21:50:30.769Z WARN search Query cache hit ratio 44% below target
+2026-08-27T21:50:32.064Z INFO indexer Indexed 106 documents into products-v3
+2026-08-27T21:50:32.711Z WARN search Query cache hit ratio 37% below target
+2026-08-27T21:50:33.421Z WARN search Query cache hit ratio 46% below target
+2026-08-27T21:50:35.995Z INFO gateway GET /api/search 200 262ms
+2026-08-27T21:50:36.748Z ERROR search Shard 10 query timed out after 5000ms
+2026-08-27T21:50:38.522Z WARN search Query cache hit ratio 22% below target
+2026-08-27T21:50:38.747Z INFO indexer Indexed 375 documents into products-v4
+2026-08-27T21:50:40.619Z ERROR search Shard 9 query timed out after 2000ms
+2026-08-27T21:50:42.389Z INFO search Served query for user 154490 with 49 hits
+2026-08-27T21:50:44.026Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:50:45.817Z ERROR search Shard 3 query timed out after 5000ms
+2026-08-27T21:50:47.751Z WARN search Query cache hit ratio 48% below target
+2026-08-27T21:50:49.214Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:50:51.662Z ERROR search Shard 0 query timed out after 5000ms
+2026-08-27T21:50:53.931Z INFO indexer Indexed 125 documents into products-v4
+2026-08-27T21:50:55.102Z ERROR search Shard 6 query timed out after 2000ms
+2026-08-27T21:50:56.744Z INFO search Served query for user 214321 with 33 hits
+2026-08-27T21:50:57.661Z WARN search Query cache hit ratio 16% below target
+2026-08-27T21:50:59.139Z INFO gateway GET /api/search 204 235ms
+2026-08-27T21:51:01.356Z WARN search Query cache hit ratio 13% below target
+2026-08-27T21:51:02.429Z WARN search Query cache hit ratio 20% below target
+2026-08-27T21:51:04.302Z ERROR gateway Upstream 10.30.6.200:9200 timed out
+2026-08-27T21:51:06.310Z INFO search Served query for user 763970 with 2 hits
+2026-08-27T21:51:06.624Z ERROR search Shard 0 query timed out after 5000ms
+2026-08-27T21:51:07.893Z INFO gateway GET /api/search 200 132ms
+2026-08-27T21:51:09.069Z ERROR search Shard 1 query timed out after 2000ms
+2026-08-27T21:51:10.995Z INFO search Served query for user 348147 with 2 hits
+2026-08-27T21:51:12.322Z ERROR search Shard 1 query timed out after 5000ms
+2026-08-27T21:51:13.895Z ERROR search Shard 10 query timed out after 2000ms
+2026-08-27T21:51:14.538Z INFO search Served query for user 163270 with 38 hits
+2026-08-27T21:51:16.792Z ERROR search Shard 4 query timed out after 2000ms
+2026-08-27T21:51:18.852Z INFO indexer Indexed 352 documents into products-v3
+2026-08-27T21:51:20.804Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:51:23.049Z ERROR search Shard 2 query timed out after 5000ms
+2026-08-27T21:51:24.864Z INFO search Served query for user 705390 with 18 hits
+2026-08-27T21:51:26.136Z INFO indexer Indexed 174 documents into products-v3
+2026-08-27T21:51:28.523Z INFO gateway GET /api/search 200 495ms
+2026-08-27T21:51:31.008Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:51:32.741Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:51:35.137Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:51:37.174Z INFO indexer Indexed 330 documents into products-v4
+2026-08-27T21:51:39.281Z ERROR search Shard 7 query timed out after 5000ms
+2026-08-27T21:51:39.557Z ERROR gateway Upstream 10.30.3.87:9200 timed out
+2026-08-27T21:51:40.614Z ERROR search Shard 3 query timed out after 5000ms
+2026-08-27T21:51:43.162Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:51:43.360Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:51:44.174Z ERROR search Shard 3 query timed out after 5000ms
+2026-08-27T21:51:46.604Z INFO gateway GET /api/search 200 533ms
+2026-08-27T21:51:47.859Z INFO search Served query for user 398655 with 13 hits
+2026-08-27T21:51:49.219Z INFO gateway GET /api/search 200 52ms
+2026-08-27T21:51:50.018Z INFO search Served query for user 677900 with 4 hits
+2026-08-27T21:51:51.593Z INFO gateway GET /api/search 204 93ms
+2026-08-27T21:51:53.860Z INFO gateway GET /api/search 204 480ms
+2026-08-27T21:51:55.460Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:51:57.743Z WARN search Query cache hit ratio 26% below target
+2026-08-27T21:51:58.525Z WARN search Query cache hit ratio 38% below target
+2026-08-27T21:52:00.055Z INFO search Served query for user 800703 with 22 hits
+2026-08-27T21:52:00.779Z INFO gateway GET /api/search 200 313ms
+2026-08-27T21:52:03.049Z INFO search Served query for user 199668 with 47 hits
+2026-08-27T21:52:05.145Z ERROR search Shard 4 query timed out after 2000ms
+2026-08-27T21:52:06.986Z WARN search Query cache hit ratio 18% below target
+2026-08-27T21:52:07.153Z INFO search Served query for user 530354 with 49 hits
+2026-08-27T21:52:09.555Z INFO search Served query for user 714292 with 7 hits
+2026-08-27T21:52:11.744Z INFO search Served query for user 516802 with 36 hits
+2026-08-27T21:52:12.506Z INFO search Served query for user 538210 with 50 hits
+2026-08-27T21:52:13.800Z ERROR search Shard 9 query timed out after 2000ms
+2026-08-27T21:52:15.504Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:52:17.529Z ERROR search Shard 4 query timed out after 5000ms
+2026-08-27T21:52:18.878Z ERROR search Shard 5 query timed out after 5000ms
+2026-08-27T21:52:21.182Z INFO gateway GET /api/search 204 359ms
+2026-08-27T21:52:21.359Z INFO gateway GET /api/search 204 419ms
+2026-08-27T21:52:23.327Z INFO gateway GET /api/search 200 218ms
+2026-08-27T21:52:25.676Z INFO search Served query for user 418801 with 9 hits
+2026-08-27T21:52:27.610Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:52:30.142Z WARN search Query cache hit ratio 26% below target
+2026-08-27T21:52:30.652Z ERROR search Shard 5 query timed out after 5000ms
+2026-08-27T21:52:31.795Z WARN search Query cache hit ratio 32% below target
+2026-08-27T21:52:32.781Z WARN search Query cache hit ratio 39% below target
+2026-08-27T21:52:32.974Z INFO search Served query for user 126817 with 3 hits
+2026-08-27T21:52:34.174Z INFO search Served query for user 692376 with 31 hits
+2026-08-27T21:52:35.552Z WARN search Query cache hit ratio 46% below target
+2026-08-27T21:52:36.981Z INFO indexer Indexed 325 documents into products-v4
+2026-08-27T21:52:39.250Z ERROR search Shard 8 query timed out after 5000ms
+2026-08-27T21:52:40.995Z INFO gateway GET /api/search 204 396ms
+2026-08-27T21:52:41.311Z INFO indexer Indexed 354 documents into products-v4
+2026-08-27T21:52:43.316Z ERROR search Shard 0 query timed out after 2000ms
+2026-08-27T21:52:45.617Z WARN search Query cache hit ratio 26% below target
+2026-08-27T21:52:46.172Z INFO indexer Indexed 259 documents into products-v4
+2026-08-27T21:52:48.373Z ERROR search Shard 6 query timed out after 2000ms
+2026-08-27T21:52:49.293Z ERROR search Shard 6 query timed out after 5000ms
+2026-08-27T21:52:51.088Z WARN search Query cache hit ratio 40% below target
+2026-08-27T21:52:53.644Z INFO gateway GET /api/search 200 572ms
+2026-08-27T21:52:54.171Z ERROR search Shard 2 query timed out after 5000ms
+2026-08-27T21:52:55.623Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:52:56.080Z INFO search Served query for user 966154 with 19 hits
+2026-08-27T21:52:58.329Z ERROR search Shard 2 query timed out after 2000ms
+2026-08-27T21:52:59.686Z INFO indexer Indexed 403 documents into products-v4
+2026-08-27T21:53:01.920Z WARN search Query cache hit ratio 38% below target
+2026-08-27T21:53:02.710Z INFO search Served query for user 649513 with 18 hits
+2026-08-27T21:53:04.955Z WARN search Query cache hit ratio 25% below target
+2026-08-27T21:53:07.173Z INFO search Served query for user 297245 with 26 hits
+2026-08-27T21:53:08.070Z WARN search Query cache hit ratio 15% below target
+2026-08-27T21:53:10.534Z INFO gateway GET /api/search 200 391ms
+2026-08-27T21:53:13.018Z INFO search Served query for user 761985 with 40 hits
+2026-08-27T21:53:13.341Z INFO indexer Indexed 404 documents into products-v4
+2026-08-27T21:53:13.534Z ERROR search Shard 0 query timed out after 5000ms
+2026-08-27T21:53:15.948Z ERROR search Shard 0 query timed out after 5000ms
+2026-08-27T21:53:17.726Z ERROR search Shard 1 query timed out after 2000ms
+2026-08-27T21:53:17.996Z ERROR search Shard 3 query timed out after 2000ms
+2026-08-27T21:53:20.185Z INFO search Served query for user 906319 with 35 hits
+2026-08-27T21:53:22.657Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:53:24.983Z WARN search Query cache hit ratio 44% below target
+2026-08-27T21:53:25.721Z INFO gateway GET /api/search 200 450ms
+2026-08-27T21:53:26.368Z INFO gateway GET /api/search 200 190ms
+2026-08-27T21:53:28.641Z WARN search Query cache hit ratio 44% below target
+2026-08-27T21:53:29.227Z INFO gateway GET /api/search 200 132ms
+2026-08-27T21:53:29.688Z INFO search Served query for user 278819 with 33 hits
+2026-08-27T21:53:31.846Z INFO indexer Indexed 471 documents into products-v4
+2026-08-27T21:53:33.759Z INFO search Served query for user 945781 with 3 hits
+2026-08-27T21:53:33.960Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:53:34.699Z ERROR search Shard 11 query timed out after 2000ms
+2026-08-27T21:53:36.298Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:53:37.141Z WARN search Query cache hit ratio 14% below target
+2026-08-27T21:53:38.383Z WARN search Query cache hit ratio 18% below target
+2026-08-27T21:53:40.917Z INFO search Served query for user 166083 with 22 hits
+2026-08-27T21:53:41.852Z WARN search Query cache hit ratio 40% below target
+2026-08-27T21:53:43.581Z INFO gateway GET /api/search 200 85ms
+2026-08-27T21:53:44.632Z WARN search Query cache hit ratio 37% below target
+2026-08-27T21:53:47.168Z WARN search Query cache hit ratio 14% below target
+2026-08-27T21:53:49.118Z INFO search Served query for user 157235 with 39 hits
+2026-08-27T21:53:50.244Z WARN search Query cache hit ratio 27% below target
+2026-08-27T21:53:51.306Z INFO indexer Indexed 72 documents into products-v3
+2026-08-27T21:53:53.860Z INFO search Served query for user 996234 with 11 hits
+2026-08-27T21:53:55.299Z INFO indexer Indexed 53 documents into products-v4
+2026-08-27T21:53:56.692Z INFO indexer Indexed 264 documents into products-v4
+2026-08-27T21:53:58.871Z INFO indexer Indexed 84 documents into products-v3
+2026-08-27T21:54:00.617Z INFO search Served query for user 807694 with 45 hits
+2026-08-27T21:54:03.162Z INFO indexer Indexed 163 documents into products-v4
+2026-08-27T21:54:04.578Z WARN search Query cache hit ratio 37% below target
+2026-08-27T21:54:06.712Z WARN search Query cache hit ratio 13% below target
+2026-08-27T21:54:07.858Z INFO gateway GET /api/search 200 207ms
+2026-08-27T21:54:08.704Z ERROR search Shard 5 query timed out after 5000ms
+2026-08-27T21:54:09.618Z ERROR search Shard 0 query timed out after 5000ms
+2026-08-27T21:54:11.390Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:54:12.010Z INFO search Served query for user 451288 with 34 hits
+2026-08-27T21:54:13.739Z WARN search Query cache hit ratio 33% below target
+2026-08-27T21:54:15.540Z WARN search Query cache hit ratio 16% below target
+2026-08-27T21:54:16.194Z WARN search Query cache hit ratio 39% below target
+2026-08-27T21:54:17.782Z ERROR search Shard 8 query timed out after 2000ms
+2026-08-27T21:54:19.518Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:54:21.580Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:54:23.140Z WARN search Query cache hit ratio 27% below target
+2026-08-27T21:54:25.074Z INFO gateway GET /api/search 200 315ms
+2026-08-27T21:54:25.327Z INFO indexer Indexed 224 documents into products-v3
+2026-08-27T21:54:26.467Z WARN search Query cache hit ratio 20% below target
+2026-08-27T21:54:26.996Z WARN search Query cache hit ratio 24% below target
+2026-08-27T21:54:28.250Z WARN search Query cache hit ratio 46% below target
+2026-08-27T21:54:28.923Z INFO gateway GET /api/search 204 508ms
+2026-08-27T21:54:30.056Z INFO gateway GET /api/search 200 406ms
+2026-08-27T21:54:31.651Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:54:33.460Z INFO search Served query for user 495201 with 40 hits
+2026-08-27T21:54:35.988Z ERROR gateway Upstream 10.30.3.78:9200 timed out
+2026-08-27T21:54:38.087Z INFO indexer Indexed 308 documents into products-v3
+2026-08-27T21:54:39.167Z WARN search Query cache hit ratio 40% below target
+2026-08-27T21:54:39.853Z INFO gateway GET /api/search 200 480ms
+2026-08-27T21:54:42.409Z INFO gateway GET /api/search 200 577ms
+2026-08-27T21:54:43.567Z INFO search Served query for user 523782 with 38 hits
+2026-08-27T21:54:45.806Z WARN search Query cache hit ratio 25% below target
+2026-08-27T21:54:46.470Z WARN search Query cache hit ratio 19% below target
+2026-08-27T21:54:48.721Z WARN search Query cache hit ratio 17% below target
+2026-08-27T21:54:51.093Z WARN search Query cache hit ratio 29% below target
+2026-08-27T21:54:52.819Z INFO gateway GET /api/search 200 178ms
+2026-08-27T21:54:54.241Z INFO search Served query for user 115729 with 24 hits
+2026-08-27T21:54:54.743Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:54:55.841Z WARN search Query cache hit ratio 32% below target
+2026-08-27T21:54:56.762Z INFO search Served query for user 794942 with 6 hits
+2026-08-27T21:54:57.190Z INFO gateway GET /api/search 200 542ms
+2026-08-27T21:54:58.556Z WARN search Query cache hit ratio 24% below target
+2026-08-27T21:54:58.975Z INFO search Served query for user 853631 with 19 hits
+2026-08-27T21:54:59.485Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:55:00.816Z WARN search Query cache hit ratio 20% below target
+2026-08-27T21:55:02.600Z WARN search Query cache hit ratio 30% below target
+2026-08-27T21:55:04.207Z WARN search Query cache hit ratio 37% below target
+2026-08-27T21:55:06.259Z INFO search Served query for user 912643 with 40 hits
+2026-08-27T21:55:06.950Z INFO gateway GET /api/search 200 210ms
+2026-08-27T21:55:07.221Z INFO search Served query for user 484388 with 43 hits
+2026-08-27T21:55:08.810Z INFO search Served query for user 532611 with 1 hits
+2026-08-27T21:55:10.854Z ERROR search Shard 3 query timed out after 5000ms
+2026-08-27T21:55:12.446Z ERROR search Shard 10 query timed out after 2000ms
+2026-08-27T21:55:13.340Z INFO search Served query for user 405635 with 7 hits
+2026-08-27T21:55:14.599Z WARN search Query cache hit ratio 26% below target
+2026-08-27T21:55:14.914Z INFO indexer Indexed 257 documents into products-v3
+2026-08-27T21:55:15.727Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:55:16.688Z INFO gateway GET /api/search 200 189ms
+2026-08-27T21:55:18.397Z INFO search Served query for user 874188 with 2 hits
+2026-08-27T21:55:20.809Z INFO indexer Indexed 209 documents into products-v3
+2026-08-27T21:55:23.271Z INFO indexer Indexed 479 documents into products-v3
+2026-08-27T21:55:25.756Z WARN search Query cache hit ratio 43% below target
+2026-08-27T21:55:28.039Z INFO indexer Indexed 180 documents into products-v4
+2026-08-27T21:55:30.545Z WARN search Query cache hit ratio 34% below target
+2026-08-27T21:55:30.698Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:55:32.020Z ERROR search Shard 0 query timed out after 2000ms
+2026-08-27T21:55:33.171Z WARN search Query cache hit ratio 19% below target
+2026-08-27T21:55:33.473Z INFO gateway GET /api/search 200 245ms
+2026-08-27T21:55:35.038Z INFO indexer Indexed 433 documents into products-v3
+2026-08-27T21:55:36.896Z WARN search Query cache hit ratio 37% below target
+2026-08-27T21:55:37.950Z WARN search Query cache hit ratio 29% below target
+2026-08-27T21:55:40.259Z INFO gateway GET /api/search 200 387ms
+2026-08-27T21:55:42.145Z WARN search Query cache hit ratio 40% below target
+2026-08-27T21:55:43.688Z INFO search Served query for user 825216 with 32 hits
+2026-08-27T21:55:45.692Z INFO search Served query for user 633366 with 3 hits
+2026-08-27T21:55:46.685Z INFO search Served query for user 549157 with 43 hits
+2026-08-27T21:55:48.931Z WARN search Query cache hit ratio 20% below target
+2026-08-27T21:55:51.086Z ERROR gateway Upstream 10.30.3.13:9200 timed out
+2026-08-27T21:55:53.526Z ERROR search Shard 4 query timed out after 2000ms
+2026-08-27T21:55:55.914Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:55:57.030Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:55:58.202Z INFO search Served query for user 162267 with 10 hits
+2026-08-27T21:55:59.817Z INFO indexer Indexed 227 documents into products-v4
+2026-08-27T21:56:00.346Z INFO search Served query for user 311194 with 40 hits
+2026-08-27T21:56:01.768Z INFO search Served query for user 243854 with 8 hits
+2026-08-27T21:56:03.910Z WARN search Query cache hit ratio 42% below target
+2026-08-27T21:56:05.034Z ERROR search Shard 11 query timed out after 2000ms
+2026-08-27T21:56:05.208Z WARN search Query cache hit ratio 44% below target
+2026-08-27T21:56:07.180Z WARN search Query cache hit ratio 20% below target
+2026-08-27T21:56:08.769Z INFO search Served query for user 831958 with 19 hits
+2026-08-27T21:56:09.465Z ERROR search Shard 11 query timed out after 2000ms
+2026-08-27T21:56:12.021Z ERROR gateway Upstream 10.30.9.63:9200 timed out
+2026-08-27T21:56:13.537Z INFO gateway GET /api/search 200 591ms
+2026-08-27T21:56:15.426Z WARN search Query cache hit ratio 22% below target
+2026-08-27T21:56:16.210Z WARN search Query cache hit ratio 41% below target
+2026-08-27T21:56:18.023Z WARN search Query cache hit ratio 25% below target
+2026-08-27T21:56:18.641Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:56:18.841Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:56:20.984Z WARN search Query cache hit ratio 25% below target
+2026-08-27T21:56:21.311Z WARN search Query cache hit ratio 15% below target
+2026-08-27T21:56:22.611Z WARN search Query cache hit ratio 31% below target
+2026-08-27T21:56:23.568Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:56:24.983Z WARN search Query cache hit ratio 40% below target
+2026-08-27T21:56:25.595Z INFO gateway GET /api/search 200 362ms
+2026-08-27T21:56:27.568Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:56:30.049Z INFO gateway GET /api/search 200 326ms
+2026-08-27T21:56:30.887Z INFO search Served query for user 684614 with 4 hits
+2026-08-27T21:56:31.223Z WARN search Query cache hit ratio 12% below target
+2026-08-27T21:56:33.292Z INFO search Served query for user 886899 with 31 hits
+2026-08-27T21:56:33.785Z INFO gateway GET /api/search 200 300ms
+2026-08-27T21:56:34.380Z ERROR search Shard 10 query timed out after 5000ms
+2026-08-27T21:56:36.308Z ERROR search Shard 7 query timed out after 2000ms
+2026-08-27T21:56:38.682Z ERROR search Shard 5 query timed out after 2000ms
+2026-08-27T21:56:40.303Z INFO gateway GET /api/search 200 322ms
+2026-08-27T21:56:41.482Z ERROR search Shard 10 query timed out after 2000ms
+2026-08-27T21:56:41.952Z INFO indexer Indexed 120 documents into products-v3
+2026-08-27T21:56:42.205Z INFO search Served query for user 912057 with 25 hits
+2026-08-27T21:56:42.949Z WARN search Query cache hit ratio 30% below target
+2026-08-27T21:56:44.605Z INFO gateway GET /api/search 200 568ms
+2026-08-27T21:56:45.445Z WARN search Query cache hit ratio 18% below target
+2026-08-27T21:56:46.866Z WARN search Query cache hit ratio 32% below target
+2026-08-27T21:56:48.569Z INFO search Served query for user 293507 with 41 hits
+2026-08-27T21:56:50.178Z ERROR search Shard 5 query timed out after 2000ms
+2026-08-27T21:56:51.837Z WARN search Query cache hit ratio 20% below target
+2026-08-27T21:56:54.244Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:56:55.432Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:56:55.818Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:56:56.407Z INFO indexer Indexed 340 documents into products-v4
+2026-08-27T21:56:56.764Z ERROR search Shard 3 query timed out after 5000ms
+2026-08-27T21:56:58.646Z WARN search Query cache hit ratio 43% below target
+2026-08-27T21:56:59.441Z INFO search Served query for user 414124 with 38 hits
+2026-08-27T21:57:01.971Z INFO indexer Indexed 370 documents into products-v3
+2026-08-27T21:57:02.702Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:57:03.522Z INFO indexer Indexed 120 documents into products-v4
+2026-08-27T21:57:05.316Z ERROR search Shard 1 query timed out after 2000ms
+2026-08-27T21:57:07.266Z ERROR search Shard 7 query timed out after 2000ms
+2026-08-27T21:57:08.310Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:57:08.471Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:57:10.715Z INFO search Served query for user 546110 with 9 hits
+2026-08-27T21:57:12.025Z WARN search Query cache hit ratio 16% below target
+2026-08-27T21:57:12.401Z INFO search Served query for user 639620 with 45 hits
+2026-08-27T21:57:14.276Z WARN search Query cache hit ratio 33% below target
+2026-08-27T21:57:14.682Z ERROR search Shard 7 query timed out after 2000ms
+2026-08-27T21:57:15.554Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:57:17.255Z WARN search Query cache hit ratio 30% below target
+2026-08-27T21:57:17.422Z ERROR search Shard 7 query timed out after 5000ms
+2026-08-27T21:57:19.896Z INFO gateway GET /api/search 200 510ms
+2026-08-27T21:57:20.394Z ERROR search Shard 8 query timed out after 5000ms
+2026-08-27T21:57:22.660Z INFO gateway GET /api/search 204 468ms
+2026-08-27T21:57:25.000Z INFO gateway GET /api/search 200 440ms
+2026-08-27T21:57:25.483Z ERROR search Shard 0 query timed out after 5000ms
+2026-08-27T21:57:26.849Z ERROR search Shard 9 query timed out after 5000ms
+2026-08-27T21:57:28.508Z ERROR search Shard 7 query timed out after 2000ms
+2026-08-27T21:57:29.883Z INFO search Served query for user 460090 with 33 hits
+2026-08-27T21:57:30.147Z ERROR search Shard 3 query timed out after 2000ms
+2026-08-27T21:57:32.129Z INFO search Served query for user 824942 with 5 hits
+2026-08-27T21:57:32.880Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:57:35.302Z INFO gateway GET /api/search 204 398ms
+2026-08-27T21:57:37.622Z INFO indexer Indexed 173 documents into products-v4
+2026-08-27T21:57:39.395Z INFO indexer Indexed 183 documents into products-v3
+2026-08-27T21:57:40.475Z ERROR search Shard 2 query timed out after 2000ms
+2026-08-27T21:57:42.870Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:57:43.926Z WARN search Query cache hit ratio 28% below target
+2026-08-27T21:57:44.464Z INFO gateway GET /api/search 200 573ms
+2026-08-27T21:57:45.644Z INFO indexer Indexed 413 documents into products-v4
+2026-08-27T21:57:46.723Z ERROR search Shard 8 query timed out after 5000ms
+2026-08-27T21:57:47.800Z WARN search Query cache hit ratio 46% below target
+2026-08-27T21:57:50.295Z WARN search Query cache hit ratio 19% below target
+2026-08-27T21:57:52.547Z WARN search Query cache hit ratio 48% below target
+2026-08-27T21:57:53.025Z ERROR gateway Upstream 10.30.6.175:9200 timed out
+2026-08-27T21:57:53.475Z INFO gateway GET /api/search 204 167ms
+2026-08-27T21:57:55.685Z INFO search Served query for user 677306 with 32 hits
+2026-08-27T21:57:56.304Z ERROR search Shard 10 query timed out after 2000ms
+2026-08-27T21:57:58.338Z INFO gateway GET /api/search 204 587ms
+2026-08-27T21:57:59.189Z INFO gateway GET /api/search 200 516ms
+2026-08-27T21:57:59.720Z ERROR search Shard 2 query timed out after 5000ms
+2026-08-27T21:58:00.105Z INFO search Served query for user 523998 with 15 hits
+2026-08-27T21:58:00.448Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:58:00.768Z INFO indexer Indexed 57 documents into products-v3
+2026-08-27T21:58:02.800Z ERROR search Shard 4 query timed out after 2000ms
+2026-08-27T21:58:03.505Z WARN search Query cache hit ratio 39% below target
+2026-08-27T21:58:04.014Z INFO gateway GET /api/search 200 147ms
+2026-08-27T21:58:05.616Z WARN search Query cache hit ratio 22% below target
+2026-08-27T21:58:07.269Z INFO indexer Indexed 431 documents into products-v4
+2026-08-27T21:58:07.466Z WARN search Query cache hit ratio 28% below target
+2026-08-27T21:58:08.118Z INFO indexer Indexed 172 documents into products-v4
+2026-08-27T21:58:10.369Z INFO gateway GET /api/search 200 530ms
+2026-08-27T21:58:10.697Z INFO search Served query for user 956209 with 38 hits
+2026-08-27T21:58:12.294Z INFO gateway GET /api/search 200 394ms
+2026-08-27T21:58:14.692Z INFO indexer Indexed 217 documents into products-v3
+2026-08-27T21:58:14.981Z INFO search Served query for user 808017 with 15 hits
+2026-08-27T21:58:16.173Z WARN search Query cache hit ratio 34% below target
+2026-08-27T21:58:17.114Z WARN search Query cache hit ratio 40% below target
+2026-08-27T21:58:17.351Z ERROR search Shard 9 query timed out after 5000ms
+2026-08-27T21:58:17.966Z WARN search Query cache hit ratio 13% below target
+2026-08-27T21:58:20.115Z INFO search Served query for user 215780 with 4 hits
+2026-08-27T21:58:21.323Z ERROR gateway Upstream 10.30.2.40:9200 timed out
+2026-08-27T21:58:23.743Z INFO gateway GET /api/search 200 419ms
+2026-08-27T21:58:24.483Z INFO search Served query for user 716893 with 16 hits
+2026-08-27T21:58:26.838Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:58:28.806Z WARN search Query cache hit ratio 12% below target
+2026-08-27T21:58:29.057Z WARN search Query cache hit ratio 33% below target
+2026-08-27T21:58:29.825Z INFO indexer Indexed 299 documents into products-v4
+2026-08-27T21:58:30.104Z INFO indexer Indexed 459 documents into products-v3
+2026-08-27T21:58:30.559Z INFO gateway GET /api/search 200 431ms
+2026-08-27T21:58:32.657Z INFO search Served query for user 265972 with 44 hits
+2026-08-27T21:58:34.644Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:58:35.732Z WARN search Query cache hit ratio 45% below target
+2026-08-27T21:58:36.192Z WARN search Query cache hit ratio 35% below target
+2026-08-27T21:58:37.690Z WARN search Query cache hit ratio 45% below target
+2026-08-27T21:58:38.726Z ERROR search Shard 4 query timed out after 2000ms
+2026-08-27T21:58:41.289Z ERROR indexer Bulk index rejected: queue capacity 200 reached
+2026-08-27T21:58:42.304Z ERROR gateway Upstream 10.30.2.211:9200 timed out
+2026-08-27T21:58:43.932Z INFO indexer Indexed 422 documents into products-v4
+2026-08-27T21:58:45.439Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:58:47.177Z ERROR indexer Bulk index rejected: queue capacity 500 reached
+2026-08-27T21:58:48.614Z ERROR search Shard 0 query timed out after 5000ms
+2026-08-27T21:58:51.136Z ERROR search Shard 7 query timed out after 5000ms
+2026-08-27T21:58:52.214Z WARN search Query cache hit ratio 13% below target
+2026-08-27T21:58:53.382Z ERROR search Shard 7 query timed out after 2000ms
+2026-08-27T21:58:54.129Z INFO search Served query for user 862276 with 42 hits

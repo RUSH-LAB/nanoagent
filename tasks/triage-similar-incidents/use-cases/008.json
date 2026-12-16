@@ -1,0 +1,7 @@
+{
+  "prompt": "New incident on payments-api, the responder wrote: \"Apple Pay payments failing with a merchant validation error since 10:12. The merchant identity certificate expired overnight and the payment sheet closes right after opening.\" The history export is attached. Which old incident is closest?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "incident-history.jsonl": "use-cases/files/008/incident-history.jsonl"
+  }
+}

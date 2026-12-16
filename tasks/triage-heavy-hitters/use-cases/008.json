@@ -1,0 +1,7 @@
+{
+  "prompt": "Pulling numbers together for the payments incident review. Attached is the access log from 4pm to 9pm UTC on the day it happened. Which endpoint served the most 5xx, how many did it serve, how many 5xx were there overall, and was it a high-traffic endpoint by our usual definition of at least 10 percent of requests?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "access_log.csv": "use-cases/files/008/access_log.csv"
+  }
+}
