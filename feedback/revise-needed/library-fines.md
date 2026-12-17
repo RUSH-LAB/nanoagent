@@ -1,6 +1,6 @@
 # [ ] library-fines
 
-**Decision (suggested by AI): done. A patron checking a fines notice against their own account export and the library's fines page is an everyday need; the skill fixes the rules a model would guess (due date moved to the next open day, renewal counted from the renewal day, all-or-nothing grace, caps, lost-then-returned), and code computes every answer from each case's own files**
+**Decision: Revise. A real need and a skill that fixes the rules a model would guess, but the libraries are invented (Oakridge, Cedar Falls, Maple Grove, ...) and all ten fines pages are one template with the same sentences and the same 2026 holiday list. Rebuild each case on a real public library's actual loans-and-fines page (its real loan periods, fines, caps, grace, fees, hours and holiday closures, copied as the patron would save it), varied in wording as real pages are, with the verifier reading each page's real values; prefer libraries that still charge overdue fines.**
 
 Author: Chloe Park (chloep23)
 Reviewer 1: Zeyu
