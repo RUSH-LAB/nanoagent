@@ -1,6 +1,6 @@
 # [ ] tc82-dialect-corpus-filter
 
-**Decision (suggested by AI): done. Natural researcher prompts over the person's own lexicon and capture files; the skill states every rule the verifier applies, and the verifier recomputes each answer from the case's files.**
+**Decision: Drop. A step in one dialect researcher's capture pipeline (filtering captured posts by a lexicon) on invented posts; not an everyday request.**
 
 Author: tr-c (tc82), PR #91
 Reviewer 1: Zeyu

@@ -1,6 +1,6 @@
 # [ ] tc82-habitual-be-tabulator
 
-**Decision (suggested by AI): mergeable. A custom marker-sheet matching spec (slot patterns, `not_after`, overlap merging, quotes and notes removed, interviewers left out) whose answer is computed by code from each case's own files; the transcripts are invented and short**
+**Decision: Drop. A linguistics-research tally of dialect markers per speaker over invented, short transcripts; not an everyday request.**
 
 Author: tr-c (tc82), PR #91
 Reviewer 1: Zeyu

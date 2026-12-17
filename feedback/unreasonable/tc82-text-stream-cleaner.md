@@ -1,6 +1,6 @@
 # [ ] tc82-text-stream-cleaner
 
-**Decision (suggested by AI): technical. A dialect researcher running their configured cleaning pipeline over captured social media shards by hand is a real job, and the verifier computes every cleaned line and count from the case's own files, but the job is executing a config-driven NLP preprocessing pipeline, a programmer's task rather than an everyday need**
+**Decision: Drop. Running a researcher's crashed, config-driven NLP cleaning script by hand over invented post shards is programming work, not an everyday request.**
 
 Author: tr-c (tc82); name not given in the PR
 Reviewer 1: Zeyu

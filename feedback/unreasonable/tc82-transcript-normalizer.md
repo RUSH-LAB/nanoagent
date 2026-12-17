@@ -1,6 +1,6 @@
 # [ ] tc82-transcript-normalizer
 
-**Decision (suggested by AI): done. A real research chore (merging a study's Zoom, WhatsApp, Discord and field transcripts into one UTC timeline under roster IDs), in the real export formats, with rules the obvious merge gets wrong (daylight saving, truncated seconds, platform-specific aliases, duplicates across exports), and every answer computed by code from the case's own files**
+**Decision: Drop. Part of the same dialect-research pipeline as tc82's other tasks: merging a study's invented chat and transcript exports under roster IDs; not an everyday request.**
 
 Author: tr-c (tc82; name not given in the PR), PR #91
 Reviewer 1: Zeyu
