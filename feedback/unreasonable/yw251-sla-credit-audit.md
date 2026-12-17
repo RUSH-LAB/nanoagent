@@ -1,6 +1,6 @@
 # [ ] yw251-sla-credit-audit
 
-**Decision (suggested by AI): done. Checking a cloud vendor's monthly SLA credits against the contract and an incident export is a real finance/ops job; the skill states every rule the cases test (exclusions, clipping to the month, merging overlaps, strict tier thresholds, half-up rounding), and code computes each answer from the case's own files. Weak points are prompts that name the trap and made-up contract/export formats**
+**Decision: Drop. Recomputing a cloud vendor's SLA credits from a contract file and an incident log is dull ops arithmetic (filter, clip, merge intervals, look up a tier) that vendors compute themselves when a claim is filed, here on an invented contract and incidents; not an everyday request.**
 
 Author: yw251 (submitted by Rixin Liu (RixinLiu) in PR #78)
 Reviewer 1: Zeyu
