@@ -1,6 +1,6 @@
 # [ ] library-shelf-reading-audit
 
-**Decision (suggested by AI): done. The rules are all in the skill, every case's answer is computed by code from its own CSVs, and the ten cases each test a different rule; the data is small and several prompts name the case's one exception.**
+**Decision: Drop. Comparing a shelf scan with the catalog list is a list-difference exercise that library systems' inventory tools already do, on invented books and barcodes with 5-9 rows per case; not a real request a person brings to an assistant.**
 
 Author: Wyatt Bellinger (wb20)
 Reviewer 1: Zeyu
