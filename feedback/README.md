@@ -18,7 +18,6 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 - [done](done/): kept and released
 - [duplicates](duplicates/README.md): same skill as another task; only the first in alphabetical order is kept, and every author gets credit
 - [mergeable](mergeable/README.md): same job as a kept task with only a different organization's rules or data, to be merged into it later
-- [new](new/): new tasks from student PRs, not reviewed yet
 - [not-merged](not-merged/): tasks from student PRs that were not merged; the task is not in tasks/
 - [revise-needed](revise-needed/): kept, but being revised before release
 - [technical](technical/README.md): real and valuable but too technical for the released set: not dropped and not released
