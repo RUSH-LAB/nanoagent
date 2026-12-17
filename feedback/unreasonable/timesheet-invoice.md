@@ -1,6 +1,6 @@
 # [ ] timesheet-invoice
 
-**Decision (suggested by AI): done. A real freelancer job on real-format Toggl Track CSV exports; every billing rule is in the skill and each case's answer is computed by code from its own files.**
+**Decision: Drop. Too easy and confusing as a request: once the skill spells out the rules (billable only, no-charge tag, 6-minute round-up per entry, project rates), invoicing from a Toggl export is filtering and arithmetic, and Toggl's own billable-amount report already does most of it.**
 
 Author: Runhua Liu (XcutingUnicorn235, rl218)
 Reviewer 1: Zeyu
