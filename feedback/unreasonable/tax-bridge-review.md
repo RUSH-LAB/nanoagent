@@ -1,6 +1,6 @@
 # [ ] tax-bridge-review
 
-**Decision (suggested by AI): revise-needed. The data are real 10-K tax reconciliations, but the prompts are terse quiz questions with no context, the skill is a generic template shared word for word with four sibling tasks and says nothing about tax bridges, and most cases are one subtraction (010's answer is printed in the table).**
+**Decision: Drop. An arithmetic drill over a real 10-K table: the skill is the same generic text in all four sibling tasks (eps-dilution-review, lease-liability-reconciliation, revenue-consolidation-review, tax-bridge-review) and states no rule of its own, so following it changes no answer, and each case is one or two operations on cells the prompt names, with files reused across cases.**
 
 Author: ce52 (PR #87 by ce52-rice; the PR title also names hw105)
 Reviewer 1: Zeyu

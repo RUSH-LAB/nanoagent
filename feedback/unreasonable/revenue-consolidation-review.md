@@ -1,6 +1,6 @@
 # [ ] revenue-consolidation-review
 
-**Decision (suggested by AI): revise-needed. Real 10-K tables and code-computed answers, but the skill is a generic boilerplate (word for word the one in eps-dilution-review, lease-liability-reconciliation and tax-bridge-review) with nothing on segment eliminations, and four of ten cases are answered by copying one labeled cell**
+**Decision: Drop. An arithmetic drill over a real 10-K table: the skill is the same generic text in all four sibling tasks (eps-dilution-review, lease-liability-reconciliation, revenue-consolidation-review, tax-bridge-review) and states no rule of its own, so following it changes no answer, and each case is one or two operations on cells the prompt names, with files reused across cases.**
 
 Author: ce52 (ce52-rice), PR #87
 Reviewer 1: Zeyu

@@ -1,6 +1,6 @@
 # [ ] lease-liability-reconciliation
 
-**Decision (suggested by AI): revise-needed. The data are real 10-K lease tables and the answers are computed by code, but the ten cases reuse only three files, each is a one- or two-cell lookup, several prompts read like exam items with answer-form hints, and the skill states no rule a model would otherwise miss.**
+**Decision: Drop. An arithmetic drill over a real 10-K table: the skill is the same generic text in all four sibling tasks (eps-dilution-review, lease-liability-reconciliation, revenue-consolidation-review, tax-bridge-review) and states no rule of its own, so following it changes no answer, and each case is one or two operations on cells the prompt names, with files reused across cases.**
 
 Author: Charlie Esparza (ce52-rice)
 Reviewer 1: Zeyu
