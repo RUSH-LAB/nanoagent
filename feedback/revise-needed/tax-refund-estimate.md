@@ -1,6 +1,6 @@
 # [ ] tax-refund-estimate
 
-**Decision (suggested by AI): revise-needed. The skill leaves out the earned income tax credit without telling such filers it doesn't cover them, so cases 002, 003 and 008 expect a refund roughly $1,600, $400 and $375 below what those people would really get back.**
+**Decision: Revise. The need is real and valuable ("will I get a refund?"), but the cases are invented figures typed into the prompt; a real person would hand over their actual tax documents and expect the agent to find every income item there. Rebuild each case on real-form documents (W-2, 1099-INT, 1099-DIV, 1099-B, 1098, in the IRS forms' actual layout) that the agent reads, and fix the earned income tax credit: cases 002, 003 and 008 expect refunds about $1,600, $420 and $375 below the real ones, so either add the credit to the skill and the computation or put its filers out of scope and replace those cases.**
 
 Author: vedant-80 (vjb5)
 Reviewer 1: Zeyu
