@@ -1,6 +1,6 @@
 # [ ] dormant-source-report
 
-**Decision (suggested by AI): revise-needed. A real data-team question with a sound skill and a verifier that recomputes the answer and replays the API record, but all ten cases share one byte-identical catalog and usage log, and 006-010 add only period and team filters on it (008 and 009 are team slices of 001's and 003's quarter)**
+**Decision: Drop. Too technical and not a real request: paging a made-up rate-limited usage API with cursors, superseded ids and a probe user is a data-platform engineering exercise, not something a person asks an assistant; and all ten cases reuse one invented catalog and usage log.**
 
 Author: am555 (tonylexfi) and fs72 (Federico-Shih)
 Reviewer 1: Zeyu
