@@ -1,6 +1,6 @@
 # [ ] rsu-next-vest
 
-**Decision (suggested by AI): done. A real personal-finance question with realistic portal exports and award notices, a general skill that states every rule, and a code-computed verifier; ten cases that each test a different rule.**
+**Decision: Revise. A real everyday question with real vesting rules and ten distinct cases, but the equity exports are invented: a generic CSV under different file names, not any real portal's format. Rebuild each case's files in the actual export format of a real equity portal (for example Schwab Equity Award Center, E*Trade/Morgan Stanley at Work, Fidelity NetBenefits, Shareworks, Carta), varied across cases as people use different brokers, with the verifier reading those real columns.**
 
 Author: hosung-k1m (hk63)
 Reviewer 1: Zeyu
