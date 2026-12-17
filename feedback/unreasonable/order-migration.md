@@ -1,6 +1,6 @@
 # [ ] order-migration
 
-**Decision (suggested by AI): technical. Migrating a legacy SQLite order export into a new schema, or naming the first record that blocks it, is real data-engineering work but a developer's job, not an everyday need; the verifier recomputes the answer and the expected rows from each case's own database, so it is decidable**
+**Decision: Drop. A developer's data-migration job (validate a legacy SQLite export, build a v2 database with foreign keys and no WAL sidecars): software engineering that requires writing and running code against a database, on invented orders; not an everyday request, and the benchmark has no code-writing tasks.**
 
 Author: Jacob Lieb (jwlieb, jwl10)
 Reviewer 1: Zeyu
