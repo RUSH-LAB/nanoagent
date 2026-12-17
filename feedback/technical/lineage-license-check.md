@@ -1,6 +1,6 @@
 # [ ] lineage-license-check
 
-**Decision (suggested by AI): done. Ten different organisations' lineage files with a decoy dataset, a superseded source, an uncatalogued or unlicensed source or a team-specific table rule in each case; the answer is computed from the case's own files by one shared walker, and every rule it applies is in the skill**
+**Decision: Technical. Real sources and licenses and a sound code-computed verifier, but walking a data team's lineage manifest against its license-compatibility table is data-governance engineering work, not an everyday task a person brings to an assistant.**
 
 Author: Federico Shih (fs72), team of am555
 Reviewer 1: Zeyu
