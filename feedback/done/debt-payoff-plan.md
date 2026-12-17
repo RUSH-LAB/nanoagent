@@ -1,6 +1,6 @@
 # [ ] debt-payoff-plan
 
-**Decision (suggested by AI): Done. A natural personal-finance question over the person's own debt list, a skill that fixes the ranking, rounding and limits a model would otherwise guess, and a verifier that replays the skill's month loop from each case's CSV**
+**Decision: Done. A natural personal-finance question over the person's own debt list, a skill that fixes the ranking, rounding and limits a model would otherwise guess, and a verifier that replays the skill's month loop from each case's CSV. Case 007 (one car loan, no ranking or roll-over: the same job as mortgage-payoff) was replaced with a multi-debt case.**
 
 Author: vedant-80 (vjb5)
 Reviewer 1: Zeyu
