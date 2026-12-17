@@ -1,6 +1,6 @@
 # [ ] transit-fare-check
 
-**Decision (suggested by AI): done. Checking what a transit card should have charged, from the app's trip export and the network's fares page, is an everyday need; every rule is in the skill and the verifier computes each day's charge from the case's own files**
+**Decision: Revise. A real everyday need (checking what a transit card should have charged, with peak fares, transfers, refunds and daily and weekly caps) and ten distinct cases, but the three networks (Harbour Bay, Kestrel Ridge, Valemont Metro) and their fares pages and trip exports are invented. Rebuild every case on real networks: their real published fares pages (for example Sydney Opal, New York OMNY, London Oyster, Auckland HOP, Bay Area Clipper) and their apps' actual trip-history export formats, with the verifier reading them.**
 
 Author: Zheshao Sun (Easy-Bob)
 Reviewer 1: Zeyu
