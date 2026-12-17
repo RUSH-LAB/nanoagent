@@ -1,6 +1,6 @@
 # [ ] yw251-cron-window-audit
 
-**Decision (suggested by AI): revise-needed. A real ops chore (which scheduled job runs fall in a maintenance freeze) with a code-computed verifier, but the prompts name the trap each case tests (002 even states the touching-endpoint rule), the job IDs label the answer (exact-before, spill-into, late-safe), and the inputs are 2-8 jobs that can be checked by hand**
+**Decision: Drop. Expanding cron schedules over an audit window and checking runs against maintenance blackouts is a DevOps engineer's job whose difficulty is implementing a cron parser, on invented jobs and blackouts; not an everyday request.**
 
 Author: yw251, with RixinLiu (rl165), PR #78
 Reviewer 1: Zeyu
