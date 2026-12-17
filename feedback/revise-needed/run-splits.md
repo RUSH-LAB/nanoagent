@@ -1,6 +1,6 @@
 # [ ] run-splits
 
-**Decision (suggested by AI): revise-needed. Natural prompts, a clear skill and a code-computed verifier, but the GPX tracks are generated, not real or realistic runs: the Chicago Marathon runs mostly over Lake Michigan and the parkrun is far outside Brockwell Park at 120-150 m elevation**
+**Decision: Revise. The situation is real (a watch dies mid-run, files to merge, splits wanted), but the GPS tracks are generated, not real runs (the Chicago Marathon runs over Lake Michigan; the parkrun is far from its park). Rebuild every case on real data: real GPX exports from a real app or watch (Garmin, Strava, Coros, Apple Watch through an exporter) of real routes, in each app's actual GPX form, with the verifier reading them.**
 
 Author: Runhua Liu (XcutingUnicorn235, rl218)
 Reviewer 1: Zeyu
