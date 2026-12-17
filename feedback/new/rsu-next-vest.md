@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. A real personal-finance question with realistic portal exports and award notices, a general skill that states every rule, and a code-computed verifier; ten cases that each test a different rule.**
 
 Author: hosung-k1m (hk63)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: calculation, personal finance (equity compensation)
 

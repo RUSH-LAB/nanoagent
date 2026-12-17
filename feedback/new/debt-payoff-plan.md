@@ -3,8 +3,8 @@
 **Decision (suggested by AI): Done. A natural personal-finance question over the person's own debt list, a skill that fixes the ranking, rounding and limits a model would otherwise guess, and a verifier that replays the skill's month loop from each case's CSV**
 
 Author: vedant-80 (vjb5)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: simulation, personal debts
 

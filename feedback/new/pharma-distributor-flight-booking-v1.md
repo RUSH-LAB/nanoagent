@@ -3,8 +3,8 @@
 **Decision (suggested by AI): mergeable. It is the same job as alaska-aam60-flight-policy (book a work flight from the fare search under an employer's travel rules, or refuse it), here under McKesson's 2006 handbook. Staff already marked the earlier pharma-distributor-flight-booking as mergeable into alaska-aam60-flight-policy and removed it as a look-alike (05c8aa8e6). This version brings it back with a shorter rule set and does not address that decision. The author gets credit**
 
 Author: Swaha Roy (swaharoy)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: RAG, flight booking, workplace travel rules
 

@@ -3,8 +3,8 @@
 **Decision (suggested by AI): mergeable. A real job on a real kind of file (a team site's .ics schedule), with code-computed answers from each case's own calendar and traps the skill states (UTC starts dated in the calendar's zone, cancelled and moved games, non-game entries, cuts at the stretch's ends, tied runs); 008 is weak and five prompts read like the skill's output list.**
 
 Author: Haotian Xia (haotianxia)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: calendar parsing, sports schedule analysis
 

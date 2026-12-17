@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. The cases are natural and differ in substance, every rule the verifier checks is stated in the skill, and EXPECTED is computed by code from each case's own bundle; the data is small and invented, which keeps the work light.**
 
 Author: Jacob Lieb (jwlieb, jwl10)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: data recovery, help-desk ticket queue
 

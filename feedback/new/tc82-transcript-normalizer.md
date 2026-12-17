@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. A real research chore (merging a study's Zoom, WhatsApp, Discord and field transcripts into one UTC timeline under roster IDs), in the real export formats, with rules the obvious merge gets wrong (daylight saving, truncated seconds, platform-specific aliases, duplicates across exports), and every answer computed by code from the case's own files**
 
 Author: tr-c (tc82; name not given in the PR), PR #91
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: parsing, data cleaning, time zones
 

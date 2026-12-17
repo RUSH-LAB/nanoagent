@@ -72,8 +72,8 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [chess-best-move](duplicates/chess-best-move.md) | duplicates | N/A (andrewhamara) | Zeyu, Anshu | [ ] |  |
 | [chess-forced-mate](visual-game/chess-forced-mate.md) | visual-game | JC Cheng (chengostalgic) | Zeyu, Anshu | [ ] | #71 ✗ |
 | [chord-chart-transpose](done/chord-chart-transpose.md) | done | Jack Dzialo (jackdzi) | Zeyu, Anshu | [ ] | #99 ✓ |
-| [ci-repair](new/ci-repair.md) | new |  |  | [ ] | #67 ✓ |
-| [cinema-seat-map](new/cinema-seat-map.md) | new |  |  | [ ] | #64 ✓ |
+| [ci-repair](new/ci-repair.md) | new |  | Zeyu, Anshu | [ ] | #67 ✓ |
+| [cinema-seat-map](new/cinema-seat-map.md) | new |  | Zeyu, Anshu | [ ] | #64 ✓ |
 | [cipher-crack](duplicates/cipher-crack.md) | duplicates | Yifei Wang (a-little-hoof) | Zeyu, Anshu | [ ] | #78 ✗ |
 | [citation-field-mismatch](not-merged/citation-field-mismatch.md) | not-merged |  |  | [ ] | #111 ✗ |
 | [citations-not-on-pubmed](done/citations-not-on-pubmed.md) | done | Andrew Wen (aw153-rice) | Zeyu, Anshu | [ ] | #111 ✗ |
@@ -99,8 +99,8 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [database-crash-recovery](not-merged/database-crash-recovery.md) | not-merged |  |  | [ ] | #71 ✗ |
 | [dead-end-escape-route](unreasonable/dead-end-escape-route.md) | unreasonable | Chia-Chun Chang (cccjoshua) | Zeyu, Anshu | [ ] | #75 ✗, #76 ✗ |
 | [deadlock-doctor](unreasonable/deadlock-doctor.md) | unreasonable | JC Cheng (chengostalgic) | Zeyu, Anshu | [ ] | #71 ✗ |
-| [debt-maturity-schedule](new/debt-maturity-schedule.md) | new |  |  | [ ] | #87 ✓ |
-| [debt-payoff-plan](new/debt-payoff-plan.md) | new |  |  | [ ] | #92 ✓, #93 ✓ |
+| [debt-maturity-schedule](new/debt-maturity-schedule.md) | new |  | Zeyu, Anshu | [ ] | #87 ✓ |
+| [debt-payoff-plan](new/debt-payoff-plan.md) | new |  | Zeyu, Anshu | [ ] | #92 ✓, #93 ✓ |
 | [defra-flight-policy](mergeable/defra-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [degree-audit-checker](done/degree-audit-checker.md) | done | Jack Dzialo (jackdzi) | Zeyu, Anshu | [ ] | #99 ✓ |
 | [dep-upgrade](unreasonable/dep-upgrade.md) | unreasonable | N/A (sahiljoshi515) | Zeyu, Anshu | [ ] |  |
@@ -112,12 +112,12 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [dndi-flight-policy](mergeable/dndi-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [dns-zone-resolution-simulator](unreasonable/dns-zone-resolution-simulator.md) | unreasonable | Raghav Bollam (raghavbollam) | Zeyu, Anshu | [ ] | #98 ✗ |
 | [dollar-general-flight-policy](mergeable/dollar-general-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
-| [dormant-source-report](new/dormant-source-report.md) | new |  |  | [ ] | #83 ✓, #97 ✓ |
+| [dormant-source-report](new/dormant-source-report.md) | new |  | Zeyu, Anshu | [ ] | #83 ✓, #97 ✓ |
 | [duplicate-bridge-scorer](unreasonable/duplicate-bridge-scorer.md) | unreasonable | Fanjiang Ye (Dylan1229) | Zeyu, Anshu | [ ] |  |
 | [duplicate-question-triage](unreasonable/duplicate-question-triage.md) | unreasonable | Runhua Liu (XcutingUnicorn235) | Zeyu, Anshu | [ ] |  |
 | [energy-corporate-flight-booking](mergeable/energy-corporate-flight-booking.md) | mergeable | Swaha Roy (swaharoy) | Zeyu, Anshu | [ ] | #51 ✓ |
 | [enisa-flight-policy](mergeable/enisa-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
-| [eps-dilution-review](new/eps-dilution-review.md) | new |  |  | [ ] | #87 ✓ |
+| [eps-dilution-review](new/eps-dilution-review.md) | new |  | Zeyu, Anshu | [ ] | #87 ✓ |
 | [etf-finder](unreasonable/etf-finder.md) | unreasonable | N/A (vedant-80) | Zeyu, Anshu | [ ] |  |
 | [eu-rail-flight-policy](mergeable/eu-rail-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [event-order-planner](done/event-order-planner.md) | done | ZhouxiangFang | Zeyu, Anshu | [ ] | #111 ✗ |
@@ -147,7 +147,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [grade-calculator](done/grade-calculator.md) | done | Chloe (chloep23) | Zeyu, Anshu | [ ] | #58 ✓ |
 | [grocery-basket-optimizer](done/grocery-basket-optimizer.md) | done | Wyatt Bellinger (WyattBellinger) | Zeyu, Anshu | [ ] | #100 ✓ |
 | [group-stage-standings](done/group-stage-standings.md) | done | Fanjiang Ye (Dylan1229) | Zeyu, Anshu | [ ] |  |
-| [harness-run-comparison](new/harness-run-comparison.md) | new |  |  | [ ] | #48 ✓ |
+| [harness-run-comparison](new/harness-run-comparison.md) | new |  | Zeyu, Anshu | [ ] | #48 ✓ |
 | [hidden-unicode-scan](done/hidden-unicode-scan.md) | done | Rixin Liu (RixinLiu) | Zeyu, Anshu | [ ] | #78 ✓ |
 | [hillrom-flight-policy](mergeable/hillrom-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [holiday-deadline](done/holiday-deadline.md) | done | Zheshao Sun (Easy-Bob) | Zeyu, Anshu | [ ] | #53 ✓ |
@@ -168,12 +168,12 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [kw118-hamming-recover](unreasonable/kw118-hamming-recover.md) | unreasonable | Kaijian Wang (AlbedoWang) | Zeyu, Anshu | [ ] |  |
 | [kw118-ipv4-header](unreasonable/kw118-ipv4-header.md) | unreasonable | Kaijian Wang (AlbedoWang) | Zeyu, Anshu | [ ] |  |
 | [kw118-page-translate](unreasonable/kw118-page-translate.md) | unreasonable | Kaijian Wang (AlbedoWang) | Zeyu, Anshu | [ ] |  |
-| [lease-liability-reconciliation](new/lease-liability-reconciliation.md) | new |  |  | [ ] | #87 ✓ |
+| [lease-liability-reconciliation](new/lease-liability-reconciliation.md) | new |  | Zeyu, Anshu | [ ] | #87 ✓ |
 | [ledger-reconcile](unreasonable/ledger-reconcile.md) | unreasonable | Runhua Liu (XcutingUnicorn235) | Zeyu, Anshu | [ ] |  |
-| [library-fines](new/library-fines.md) | new |  |  | [ ] | #58 ✓ |
-| [library-shelf-reading-audit](new/library-shelf-reading-audit.md) | new |  |  | [ ] | #100 ✓ |
-| [lineage-license-check](new/lineage-license-check.md) | new |  |  | [ ] | #83 ✓, #97 ✓ |
-| [listening-recap](new/listening-recap.md) | new |  |  | [ ] | #60 ✓ |
+| [library-fines](new/library-fines.md) | new |  | Zeyu, Anshu | [ ] | #58 ✓ |
+| [library-shelf-reading-audit](new/library-shelf-reading-audit.md) | new |  | Zeyu, Anshu | [ ] | #100 ✓ |
+| [lineage-license-check](new/lineage-license-check.md) | new |  | Zeyu, Anshu | [ ] | #83 ✓, #97 ✓ |
+| [listening-recap](new/listening-recap.md) | new |  | Zeyu, Anshu | [ ] | #60 ✓ |
 | [llm-trace-auditor](unreasonable/llm-trace-auditor.md) | unreasonable | Aneesha Nayak (aneesha2500) | Zeyu, Anshu | [ ] | #48 ✓ |
 | [log-failure-detection](unreasonable/log-failure-detection.md) | unreasonable | James Vescovo (JamesVescovo24) | Zeyu, Anshu | [ ] | #85 ✓ |
 | [log-triage](unreasonable/log-triage.md) | unreasonable | Yifei Wang (a-little-hoof) | Zeyu, Anshu | [ ] |  |
@@ -185,7 +185,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [lsh-minhash-signer](mergeable/lsh-minhash-signer.md) | mergeable | Omar Dajani (omar-dajani) | Zeyu, Anshu | [ ] | #52 ✓ |
 | [lsh-similar-pairs](unreasonable/lsh-similar-pairs.md) | unreasonable | Yuri (ishity) | Zeyu, Anshu | [ ] |  |
 | [lsu-pm13-flight-policy](mergeable/lsu-pm13-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
-| [marketing-flight-booking](new/marketing-flight-booking.md) | new |  |  | [ ] | #51 ✓ |
+| [marketing-flight-booking](new/marketing-flight-booking.md) | new |  | Zeyu, Anshu | [ ] | #51 ✓ |
 | [mate-in-n](duplicates/mate-in-n.md) | duplicates | N/A (TheMissingPower) | Zeyu, Anshu | [ ] |  |
 | [mbpp-concept-tagger](revise-needed/mbpp-concept-tagger.md) | revise-needed | Aneesha Nayak (aneesha2500) | Zeyu, Anshu | [ ] | #48 ✓ |
 | [mbpp-verified-solver](unreasonable/mbpp-verified-solver.md) | unreasonable | Aneesha Nayak (aneesha2500) | Zeyu, Anshu | [ ] |  |
@@ -215,7 +215,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [ontario-travel-flight-policy](mergeable/ontario-travel-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [open-ended-rubric-grading](unreasonable/open-ended-rubric-grading.md) | unreasonable | N/A (fancasey) | Zeyu, Anshu | [ ] |  |
 | [opml-flight-policy](mergeable/opml-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
-| [order-migration](new/order-migration.md) | new |  |  | [ ] | #67 ✓ |
+| [order-migration](new/order-migration.md) | new |  | Zeyu, Anshu | [ ] | #67 ✓ |
 | [order-record-repair](unreasonable/order-record-repair.md) | unreasonable | Howard Lin (howardlinn) | Zeyu, Anshu | [ ] | #75 ✓, #76 ✓ |
 | [oscar-film-finder](revise-needed/oscar-film-finder.md) | revise-needed | ZhouxiangFang | Zeyu, Anshu | [ ] | #111 ✗ |
 | [paraphrase-check](unreasonable/paraphrase-check.md) | unreasonable | Runhua Liu (XcutingUnicorn235) | Zeyu, Anshu | [ ] |  |
@@ -227,7 +227,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [pc-payment-ledger](mergeable/pc-payment-ledger.md) | mergeable | Zihe Liu (ZiheLiu0424) | Zeyu, Anshu | [ ] |  |
 | [pc-recheck-planner](unreasonable/pc-recheck-planner.md) | unreasonable | Zihe Liu (ZiheLiu0424) | Zeyu, Anshu | [ ] |  |
 | [pharma-distributor-flight-booking](mergeable/pharma-distributor-flight-booking.md) | mergeable | Swaha Roy (swaharoy) | Zeyu, Anshu | [ ] |  |
-| [pharma-distributor-flight-booking-v1](new/pharma-distributor-flight-booking-v1.md) | new |  |  | [ ] | #51 ✓ |
+| [pharma-distributor-flight-booking-v1](new/pharma-distributor-flight-booking-v1.md) | new |  | Zeyu, Anshu | [ ] | #51 ✓ |
 | [photo-editor](unreasonable/photo-editor.md) | unreasonable | Itamar Bar-Yossef (itamarbaryossef) | Zeyu, Anshu | [ ] | #64 ✓ |
 | [pogo-calculate-verifier](done/pogo-calculate-verifier.md) | done | Hosung Kim (hosung-k1m) | Zeyu, Anshu | [ ] | #73 ✓ |
 | [poisoned-listing](unreasonable/poisoned-listing.md) | unreasonable | Federico Shih (Federico-Shih) | Zeyu, Anshu | [ ] | #83 ✓, #97 ✓ |
@@ -262,11 +262,11 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [restatement-aware-growth-calculator](revise-needed/restatement-aware-growth-calculator.md) | revise-needed | Thomas Wu (Thomas-Wu-01) | Zeyu, Anshu | [ ] | #87 ✓ |
 | [retirement-planner](done/retirement-planner.md) | done | vedant-80 | Zeyu, Anshu | [ ] | #92 ✓, #93 ✓ |
 | [retrieval-metrics-auditor](mergeable/retrieval-metrics-auditor.md) | mergeable | Aneesha Nayak (aneesha2500) | Zeyu, Anshu | [ ] | #48 ✓ |
-| [revenue-consolidation-review](new/revenue-consolidation-review.md) | new |  |  | [ ] | #87 ✓ |
+| [revenue-consolidation-review](new/revenue-consolidation-review.md) | new |  | Zeyu, Anshu | [ ] | #87 ✓ |
 | [rrule-expander](unreasonable/rrule-expander.md) | unreasonable | SAMMYBOOOOM | Zeyu, Anshu | [ ] | #49 ✗, #50 ✗ |
-| [rsu-next-vest](new/rsu-next-vest.md) | new |  |  | [ ] | #73 ✓ |
+| [rsu-next-vest](new/rsu-next-vest.md) | new |  | Zeyu, Anshu | [ ] | #73 ✓ |
 | [rumor-traceback](not-merged/rumor-traceback.md) | not-merged |  |  | [ ] | #108 ✗ |
-| [run-splits](new/run-splits.md) | new |  |  | [ ] | #60 ✓ |
+| [run-splits](new/run-splits.md) | new |  | Zeyu, Anshu | [ ] | #60 ✓ |
 | [schedule-change-reconciler](revise-needed/schedule-change-reconciler.md) | revise-needed | Wyatt Bellinger (WyattBellinger) | Zeyu, Anshu | [ ] | #100 ✓ |
 | [schema-call-check](unreasonable/schema-call-check.md) | unreasonable | Sara Wan (23saraw) | Zeyu, Anshu | [ ] | #56 ✓ |
 | [schema-mapper](technical/schema-mapper.md) | technical | Runhua Liu (XcutingUnicorn235) | Zeyu, Anshu | [ ] | #60 ✓ |
@@ -275,7 +275,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [semver-lock-solver](unreasonable/semver-lock-solver.md) | unreasonable | N/A (pattenmlane) | Zeyu, Anshu | [ ] |  |
 | [sfc-travel-preapproval](mergeable/sfc-travel-preapproval.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [shape-scene-qa](visual-game/shape-scene-qa.md) | visual-game | andrewhamara | Zeyu, Anshu | [ ] | #64 ✓ |
-| [shipment-export-audit](new/shipment-export-audit.md) | new |  |  | [ ] | #67 ✓ |
+| [shipment-export-audit](new/shipment-export-audit.md) | new |  | Zeyu, Anshu | [ ] | #67 ✓ |
 | [shipping-company-flight-booking](mergeable/shipping-company-flight-booking.md) | mergeable | Swaha Roy (swaharoy) | Zeyu, Anshu | [ ] | #51 ✓ |
 | [shortest-path-grid](unreasonable/shortest-path-grid.md) | unreasonable | Letian Li (TheMissingPower) | Zeyu, Anshu | [ ] | #68 ✗, #71 ✗ |
 | [simhash-state-dedup](unreasonable/simhash-state-dedup.md) | unreasonable | Chia-Chun Chang (cccjoshua) | Zeyu, Anshu | [ ] | #75 ✓, #76 ✓ |
@@ -284,7 +284,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [sportsbrief-changes](unreasonable/sportsbrief-changes.md) | unreasonable | Haotian Xia (haotianxia) | Zeyu, Anshu | [ ] |  |
 | [sportsbrief-dedup](mergeable/sportsbrief-dedup.md) | mergeable | Haotian Xia (haotianxia) | Zeyu, Anshu | [ ] | #105 ✓ |
 | [sportsbrief-factcheck](mergeable/sportsbrief-factcheck.md) | mergeable | Haotian Xia (haotianxia) | Zeyu, Anshu | [ ] | #105 ✓ |
-| [sportsbrief-schedule](new/sportsbrief-schedule.md) | new |  |  | [ ] | #105 ✓ |
+| [sportsbrief-schedule](new/sportsbrief-schedule.md) | new |  | Zeyu, Anshu | [ ] | #105 ✓ |
 | [sportsbrief-standings](mergeable/sportsbrief-standings.md) | mergeable | Haotian Xia (haotianxia) | Zeyu, Anshu | [ ] | #105 ✓ |
 | [spreadsheet-recalc](unreasonable/spreadsheet-recalc.md) | unreasonable | Fanjiang Ye (Dylan1229) | Zeyu, Anshu | [ ] |  |
 | [sql-query-repair](unreasonable/sql-query-repair.md) | unreasonable | James Vescovo (JamesVescovo24) | Zeyu, Anshu | [ ] | #85 ✓ |
@@ -293,7 +293,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [stat-pick](unreasonable/stat-pick.md) | unreasonable | Yifei Wang (a-little-hoof) | Zeyu, Anshu | [ ] |  |
 | [stoich-yield](unreasonable/stoich-yield.md) | unreasonable | Fanjiang Ye (Dylan1229) | Zeyu, Anshu | [ ] |  |
 | [stuck-at-fault-locator](unreasonable/stuck-at-fault-locator.md) | unreasonable | pattenmlane | Zeyu, Anshu | [ ] |  |
-| [supplier-invoice-match](new/supplier-invoice-match.md) | new |  |  | [ ] | #67 ✓ |
+| [supplier-invoice-match](new/supplier-invoice-match.md) | new |  | Zeyu, Anshu | [ ] | #67 ✓ |
 | [survivor-alliance](unreasonable/survivor-alliance.md) | unreasonable | JC Cheng (chengostalgic) | Zeyu, Anshu | [ ] |  |
 | [svg-chart-qa](unreasonable/svg-chart-qa.md) | unreasonable | Itamar Bar-Yossef (itamarbaryossef) | Zeyu, Anshu | [ ] | #64 ✓ |
 | [sz-dependency-timeline](mergeable/sz-dependency-timeline.md) | mergeable | Shitian Zhao (zhaoshitian) | Zeyu, Anshu | [ ] | #105 ✓ |
@@ -302,23 +302,23 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [sz-free-slot-grid](mergeable/sz-free-slot-grid.md) | mergeable | Shitian Zhao (zhaoshitian) | Zeyu, Anshu | [ ] | #105 ✓ |
 | [sz-reference-reconcile](mergeable/sz-reference-reconcile.md) | mergeable | Shitian Zhao (zhaoshitian) | Zeyu, Anshu | [ ] | #105 ✓ |
 | [tamucc-flight-policy](mergeable/tamucc-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] | #55 ✓ |
-| [tax-bridge-review](new/tax-bridge-review.md) | new |  |  | [ ] | #87 ✓ |
-| [tax-refund-estimate](new/tax-refund-estimate.md) | new |  |  | [ ] | #92 ✓, #93 ✓ |
-| [tc82-cms-error-auditor](new/tc82-cms-error-auditor.md) | new |  |  | [ ] | #91 ✓ |
-| [tc82-dialect-corpus-filter](new/tc82-dialect-corpus-filter.md) | new |  |  | [ ] | #91 ✓ |
-| [tc82-habitual-be-tabulator](new/tc82-habitual-be-tabulator.md) | new |  |  | [ ] | #91 ✓ |
-| [tc82-text-stream-cleaner](new/tc82-text-stream-cleaner.md) | new |  |  | [ ] | #91 ✓ |
-| [tc82-transcript-normalizer](new/tc82-transcript-normalizer.md) | new |  |  | [ ] | #91 ✓ |
+| [tax-bridge-review](new/tax-bridge-review.md) | new |  | Zeyu, Anshu | [ ] | #87 ✓ |
+| [tax-refund-estimate](new/tax-refund-estimate.md) | new |  | Zeyu, Anshu | [ ] | #92 ✓, #93 ✓ |
+| [tc82-cms-error-auditor](new/tc82-cms-error-auditor.md) | new |  | Zeyu, Anshu | [ ] | #91 ✓ |
+| [tc82-dialect-corpus-filter](new/tc82-dialect-corpus-filter.md) | new |  | Zeyu, Anshu | [ ] | #91 ✓ |
+| [tc82-habitual-be-tabulator](new/tc82-habitual-be-tabulator.md) | new |  | Zeyu, Anshu | [ ] | #91 ✓ |
+| [tc82-text-stream-cleaner](new/tc82-text-stream-cleaner.md) | new |  | Zeyu, Anshu | [ ] | #91 ✓ |
+| [tc82-transcript-normalizer](new/tc82-transcript-normalizer.md) | new |  | Zeyu, Anshu | [ ] | #91 ✓ |
 | [telecommunications-flight-booking](unreasonable/telecommunications-flight-booking.md) | unreasonable | Swaha Roy (swaharoy) | Zeyu, Anshu | [ ] |  |
-| [telecommunications-flight-booking-v1](new/telecommunications-flight-booking-v1.md) | new |  |  | [ ] | #51 ✓ |
+| [telecommunications-flight-booking-v1](new/telecommunications-flight-booking-v1.md) | new |  | Zeyu, Anshu | [ ] | #51 ✓ |
 | [tetris-verifier](visual-game/tetris-verifier.md) | visual-game | Hosung Kim (hosung-k1m) | Zeyu, Anshu | [ ] | #73 ✓ |
 | [tfidf-keyword-extract](unreasonable/tfidf-keyword-extract.md) | unreasonable | Yuri (ishity) | Zeyu, Anshu | [ ] | #70 ✗, #84 ✗ |
 | [thornton-tomasetti-flight-policy](mergeable/thornton-tomasetti-flight-policy.md) | mergeable | Tejas Saboo (tejassaboo) | Zeyu, Anshu | [ ] |  |
 | [thrift-markdown](revise-needed/thrift-markdown.md) | revise-needed | Chloe (chloep23) | Zeyu, Anshu | [ ] | #58 ✓ |
 | [tic-tac-toe-best-move](visual-game/tic-tac-toe-best-move.md) | visual-game | andrewhamara | Zeyu, Anshu | [ ] | #64 ✓ |
-| [ticket-recovery](new/ticket-recovery.md) | new |  |  | [ ] | #67 ✓ |
-| [timeclock-overtime-pay](new/timeclock-overtime-pay.md) | new |  |  | [ ] | #102 ✓ |
-| [timesheet-invoice](new/timesheet-invoice.md) | new |  |  | [ ] | #60 ✓ |
+| [ticket-recovery](new/ticket-recovery.md) | new |  | Zeyu, Anshu | [ ] | #67 ✓ |
+| [timeclock-overtime-pay](new/timeclock-overtime-pay.md) | new |  | Zeyu, Anshu | [ ] | #102 ✓ |
+| [timesheet-invoice](new/timesheet-invoice.md) | new |  | Zeyu, Anshu | [ ] | #60 ✓ |
 | [tm-quiz](not-merged/tm-quiz.md) | not-merged |  |  | [ ] | #82 ✗ |
 | [tonylexfi-budget-portfolio](done/tonylexfi-budget-portfolio.md) | done | tonylexfi | Zeyu, Anshu | [ ] | #83 ✓, #77 ✓ |
 | [tonylexfi-drift-plan](mergeable/tonylexfi-drift-plan.md) | mergeable | tonylexfi | Zeyu, Anshu | [ ] | #83 ✓, #77 ✓ |
@@ -331,7 +331,7 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [trace-router-packet](not-merged/trace-router-packet.md) | not-merged |  |  | [ ] | #71 ✗ |
 | [traffic-light-schedule-evaluator](unreasonable/traffic-light-schedule-evaluator.md) | unreasonable | Raghav Bollam (raghavbollam) | Zeyu, Anshu | [ ] | #98 ✓ |
 | [transcribe-exams](revise-needed/transcribe-exams.md) | revise-needed | fancasey | Zeyu, Anshu | [ ] |  |
-| [transit-fare-check](new/transit-fare-check.md) | new |  |  | [ ] | #53 ✓ |
+| [transit-fare-check](new/transit-fare-check.md) | new |  | Zeyu, Anshu | [ ] | #53 ✓ |
 | [travel-planning](mergeable/travel-planning.md) | mergeable | raha2079 | Zeyu, Anshu | [ ] |  |
 | [triage-blast-radius](unreasonable/triage-blast-radius.md) | unreasonable | Vinh Nguyen (vxanonymous) | Zeyu, Anshu | [ ] | #90 ✗, #107 ✗ |
 | [triage-heavy-hitters](unreasonable/triage-heavy-hitters.md) | unreasonable | Vinh Nguyen (vxanonymous) | Zeyu, Anshu | [ ] | #90 ✗, #107 ✗ |
@@ -360,9 +360,9 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 | [word-guess](visual-game/word-guess.md) | visual-game | Sara Wan (23saraw) | Zeyu, Anshu | [ ] | #56 ✓ |
 | [word-ladder](visual-game/word-ladder.md) | visual-game | Letian Li (TheMissingPower) | Zeyu, Anshu | [ ] | #68 ✗, #71 ✗ |
 | [word-search-coordinate-solver](visual-game/word-search-coordinate-solver.md) | visual-game | Raghav Bollam (raghavbollam) | Zeyu, Anshu | [ ] | #98 ✓ |
-| [yw251-cron-window-audit](new/yw251-cron-window-audit.md) | new |  |  | [ ] | #78 ✓ |
-| [yw251-rate-limit-replay](new/yw251-rate-limit-replay.md) | new |  |  | [ ] | #78 ✓ |
-| [yw251-sla-credit-audit](new/yw251-sla-credit-audit.md) | new |  |  | [ ] | #78 ✓ |
+| [yw251-cron-window-audit](new/yw251-cron-window-audit.md) | new |  | Zeyu, Anshu | [ ] | #78 ✓ |
+| [yw251-rate-limit-replay](new/yw251-rate-limit-replay.md) | new |  | Zeyu, Anshu | [ ] | #78 ✓ |
+| [yw251-sla-credit-audit](new/yw251-sla-credit-audit.md) | new |  | Zeyu, Anshu | [ ] | #78 ✓ |
 | [zl166-balanced-batch-planner](done/zl166-balanced-batch-planner.md) | done | Ziwen Liu (ZiwenLiu2002) | Zeyu, Anshu | [ ] |  |
 | [zl166-ipv4-subnet-allocator](unreasonable/zl166-ipv4-subnet-allocator.md) | unreasonable | Ziwen Liu (ZiwenLiu2002) | Zeyu, Anshu | [ ] |  |
 | [zl166-league-tiebreak-auditor](mergeable/zl166-league-tiebreak-auditor.md) | mergeable | Ziwen Liu (ZiwenLiu2002) | Zeyu, Anshu | [ ] |  |

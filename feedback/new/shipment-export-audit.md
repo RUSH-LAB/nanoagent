@@ -3,8 +3,8 @@
 **Decision (suggested by AI): revise-needed. The rules are clear, the verifier computes every row from the case files, and the 10 cases test different rules. But each case is a 1-3 shipment batch with 1-3 trace events whose event names match the skill's vocabulary word for word. That makes the answer easy to spot by eye: the PR's Codex pilot got 10/10.**
 
 Author: Jacob Lieb (jwlieb, jwl10)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: data reconciliation, logistics tracking incident
 

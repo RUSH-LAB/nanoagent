@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. Checking what a transit card should have charged, from the app's trip export and the network's fares page, is an everyday need; every rule is in the skill and the verifier computes each day's charge from the case's own files**
 
 Author: Zheshao Sun (Easy-Bob)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: calculation, public transit fares
 

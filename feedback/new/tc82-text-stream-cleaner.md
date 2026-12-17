@@ -3,8 +3,8 @@
 **Decision (suggested by AI): technical. A dialect researcher running their configured cleaning pipeline over captured social media shards by hand is a real job, and the verifier computes every cleaned line and count from the case's own files, but the job is executing a config-driven NLP preprocessing pipeline, a programmer's task rather than an everyday need**
 
 Author: tr-c (tc82); name not given in the PR
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: text processing, corpus preprocessing
 

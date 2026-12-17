@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. Checking a cloud vendor's monthly SLA credits against the contract and an incident export is a real finance/ops job; the skill states every rule the cases test (exclusions, clipping to the month, merging overlaps, strict tier thresholds, half-up rounding), and code computes each answer from the case's own files. Weak points are prompts that name the trap and made-up contract/export formats**
 
 Author: yw251 (submitted by Rixin Liu (RixinLiu) in PR #78)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: calculation, cloud SLA credits
 

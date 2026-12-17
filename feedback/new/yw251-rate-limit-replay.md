@@ -3,8 +3,8 @@
 **Decision (suggested by AI): revise-needed. The verifier is computed by code from each case's files, but most prompts name the rule their case tests (README.md:40 forbids restating a rule the skill decides), 009's prompt gives the answer away, and no case is changed by float arithmetic although the skill and 004's prompt make exact arithmetic the point**
 
 Author: yw251 (submitted by RixinLiu in PR #78)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: log replay, API rate limiting
 

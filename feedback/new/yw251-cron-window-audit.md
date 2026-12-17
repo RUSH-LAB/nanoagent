@@ -3,8 +3,8 @@
 **Decision (suggested by AI): revise-needed. A real ops chore (which scheduled job runs fall in a maintenance freeze) with a code-computed verifier, but the prompts name the trap each case tests (002 even states the touching-endpoint rule), the job IDs label the answer (exact-before, spill-into, late-safe), and the inputs are 2-8 jobs that can be checked by hand**
 
 Author: yw251, with RixinLiu (rl165), PR #78
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: scheduling, cron expansion and interval overlap
 

@@ -3,8 +3,8 @@
 **Decision (suggested by AI): mergeable. A custom marker-sheet matching spec (slot patterns, `not_after`, overlap merging, quotes and notes removed, interviewers left out) whose answer is computed by code from each case's own files; the transcripts are invented and short**
 
 Author: tr-c (tc82), PR #91
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: counting, text analysis of conversation transcripts (sociolinguistics)
 

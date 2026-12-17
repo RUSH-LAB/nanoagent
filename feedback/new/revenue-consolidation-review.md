@@ -3,8 +3,8 @@
 **Decision (suggested by AI): revise-needed. Real 10-K tables and code-computed answers, but the skill is a generic boilerplate (word for word the one in eps-dilution-review, lease-liability-reconciliation and tax-bridge-review) with nothing on segment eliminations, and four of ten cases are answered by copying one labeled cell**
 
 Author: ce52 (ce52-rice), PR #87
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: data extraction and arithmetic, financial reporting
 

@@ -3,8 +3,8 @@
 **Decision (suggested by AI): revise-needed. Rules, verifier and real exports are sound, but four of the ten cases reuse another case's exports byte for byte (007 is 010's reference half, 001 is 010's trial 1, 008's ours is 002's trial 2, 009 is 004's trial 2), and SKILL.md's example answer gives case 010's passed, input, output and time for two harnesses.**
 
 Author: aneesha2500 (an127), PR #48
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: data analysis, agent benchmark evaluation
 

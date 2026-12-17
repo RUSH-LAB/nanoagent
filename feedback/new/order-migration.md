@@ -3,8 +3,8 @@
 **Decision (suggested by AI): technical. Migrating a legacy SQLite order export into a new schema, or naming the first record that blocks it, is real data-engineering work but a developer's job, not an everyday need; the verifier recomputes the answer and the expected rows from each case's own database, so it is decidable**
 
 Author: Jacob Lieb (jwlieb, jwl10)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: data migration, database validation
 

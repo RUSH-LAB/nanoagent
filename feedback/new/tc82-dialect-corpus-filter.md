@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. Natural researcher prompts over the person's own lexicon and capture files; the skill states every rule the verifier applies, and the verifier recomputes each answer from the case's files.**
 
 Author: tr-c (tc82), PR #91
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: text filtering, corpus linguistics
 

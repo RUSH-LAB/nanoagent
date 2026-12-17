@@ -3,8 +3,8 @@
 **Decision (suggested by AI): technical. Checking a Count-Min Sketch's reported counts against exact counts from the raw captures is a real job for a researcher running a streaming pipeline, but it is data-engineering quality control, not an everyday need, and the cases are a few dozen posts where no one would build a sketch**
 
 Author: tr-c (tc82; name not given in the PR)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: validation, streaming data structures
 

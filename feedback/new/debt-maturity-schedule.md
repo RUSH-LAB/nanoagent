@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. Ten short analyst questions over real 10-K maturity tables, each answer computed by code from the case's own CSV; the skill states the conventions the cases test (which obligation, no subtotal double count, signed changes, `not disclosed`).**
 
 Author: ce52 (ce52-rice)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: data extraction and calculation, corporate debt maturities
 

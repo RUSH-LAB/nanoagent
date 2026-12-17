@@ -3,8 +3,8 @@
 **Decision (suggested by AI): technical. Repairing a GitHub Actions workflow from a contribution guide and a failed run log is real work, but it is a developer's job, not an everyday need; the verifier parses the edited YAML against the case's own guide and runs nothing, so it is decidable**
 
 Author: Jacob Lieb (jwlieb, jwl10)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: configuration repair, developer tooling
 

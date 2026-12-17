@@ -3,8 +3,8 @@
 **Decision (suggested by AI): revise-needed. The data are real 10-K lease tables and the answers are computed by code, but the ten cases reuse only three files, each is a one- or two-cell lookup, several prompts read like exam items with answer-form hints, and the skill states no rule a model would otherwise miss.**
 
 Author: Charlie Esparza (ce52-rice)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: calculation, lease accounting
 

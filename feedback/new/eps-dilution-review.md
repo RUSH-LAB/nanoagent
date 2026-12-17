@@ -3,8 +3,8 @@
 **Decision (suggested by AI): revise-needed. The data are real 10-K EPS tables, and the answers are computed by code from them, but the skill is the same generic text as three other tasks from this PR (tax-bridge-review, lease-liability-reconciliation, revenue-consolidation-review) and states no EPS rule, so no case tests following the skill: each one is a one- or two-step calculation the prompt spells out. Give the skill real EPS rules (for example antidilutive awards and loss years, the two-class split, share scales in thousands) and cases whose obvious answer skips one, and give the four cases that reuse 001-004's files their own filings**
 
 Author: Charlie Esparza (ce52-rice)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: calculation, earnings per share from company filings
 

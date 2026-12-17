@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. Ten different organisations' lineage files with a decoy dataset, a superseded source, an uncatalogued or unlicensed source or a team-specific table rule in each case; the answer is computed from the case's own files by one shared walker, and every rule it applies is in the skill**
 
 Author: Federico Shih (fs72), team of am555
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: rule application, data licensing
 

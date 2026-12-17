@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. A patron checking a fines notice against their own account export and the library's fines page is an everyday need; the skill fixes the rules a model would guess (due date moved to the next open day, renewal counted from the renewal day, all-or-nothing grace, caps, lost-then-returned), and code computes every answer from each case's own files**
 
 Author: Chloe Park (chloep23)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: calculation, library fines
 

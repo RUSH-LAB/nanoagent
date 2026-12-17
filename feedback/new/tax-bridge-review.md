@@ -3,8 +3,8 @@
 **Decision (suggested by AI): revise-needed. The data are real 10-K tax reconciliations, but the prompts are terse quiz questions with no context, the skill is a generic template shared word for word with four sibling tasks and says nothing about tax bridges, and most cases are one subtraction (010's answer is printed in the table).**
 
 Author: ce52 (PR #87 by ce52-rice; the PR title also names hw105)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: calculation, financial reporting (income tax rate reconciliation)
 

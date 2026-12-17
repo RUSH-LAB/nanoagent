@@ -3,8 +3,8 @@
 **Decision (suggested by AI): revise-needed. The skill, data and verifier are sound and computed by code, but cases 006-010 repeat the setups of 001-005 (same periods, same kind of trap) and none of them tests the private-session or same-song-different-id rules, which only one case each exercises.**
 
 Author: Runhua Liu (XcutingUnicorn235, rl218)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: data analysis, personal music statistics
 

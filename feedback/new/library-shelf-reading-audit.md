@@ -3,8 +3,8 @@
 **Decision (suggested by AI): done. The rules are all in the skill, every case's answer is computed by code from its own CSVs, and the ten cases each test a different rule; the data is small and several prompts name the case's one exception.**
 
 Author: Wyatt Bellinger (wb20)
-Reviewer 1: AI (2026-12-16)
-Reviewer 2: AI (2026-12-16)
+Reviewer 1: Zeyu
+Reviewer 2: Anshu
 
 Type: data reconciliation, library inventory
 
