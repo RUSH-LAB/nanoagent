@@ -1,6 +1,6 @@
 # [ ] debt-maturity-schedule
 
-**Decision (suggested by AI): done. Ten short analyst questions over real 10-K maturity tables, each answer computed by code from the case's own CSV; the skill states the conventions the cases test (which obligation, no subtotal double count, signed changes, `not disclosed`).**
+**Decision: Revise. Real 10-K tables and ten distinct questions, but two fixes before release: verifiers/debt_analysis.py:57-59 hardcodes `not disclosed` for Microsoft instead of computing it from the case's file (README: EXPECTED is never pasted), and the skill states almost no rules beyond the answer format (pick the named obligation, no subtotal double count, signs, a dash is zero), so it adds little a model would not do anyway; state the conventions the cases test. Also consider replacing 010, which repeats 005's shape.**
 
 Author: ce52 (ce52-rice)
 Reviewer 1: Zeyu
