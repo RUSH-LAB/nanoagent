@@ -1,6 +1,6 @@
 # [ ] harness-run-comparison
 
-**Decision (suggested by AI): revise-needed. Rules, verifier and real exports are sound, but four of the ten cases reuse another case's exports byte for byte (007 is 010's reference half, 001 is 010's trial 1, 008's ours is 002's trial 2, 009 is 004's trial 2), and SKILL.md's example answer gives case 010's passed, input, output and time for two harnesses.**
+**Decision: Drop. Summarizing our own benchmark's run exports (passes, tokens, time per harness) is a job for this project's own tooling, not a real request a person brings to an assistant; and four of its ten cases reuse another case's exports byte for byte, with SKILL.md's example giving case 010's answer.**
 
 Author: aneesha2500 (an127), PR #48
 Reviewer 1: Zeyu
