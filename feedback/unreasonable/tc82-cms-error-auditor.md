@@ -1,6 +1,6 @@
 # [ ] tc82-cms-error-auditor
 
-**Decision (suggested by AI): technical. Checking a Count-Min Sketch's reported counts against exact counts from the raw captures is a real job for a researcher running a streaming pipeline, but it is data-engineering quality control, not an everyday need, and the cases are a few dozen posts where no one would build a sketch**
+**Decision: Drop. Auditing a Count-Min Sketch (re-implementing its tokenizer to recount tokens exactly and test the never-under and epsilon-times-N bounds) is data-engineering work only the person who built the sketch would do, on invented posts and config; not an everyday request.**
 
 Author: tr-c (tc82; name not given in the PR)
 Reviewer 1: Zeyu
