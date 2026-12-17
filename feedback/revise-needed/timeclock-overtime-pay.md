@@ -1,6 +1,6 @@
 # [ ] timeclock-overtime-pay
 
-**Decision (suggested by AI): done. A real small-business payroll chore (hours and gross pay from a time-clock export), with rules the obvious calculation skips (7-minute rounding, the meal break only over 6 hours, overnight shifts on their start date, weekly not pooled overtime, missing punches unpaid), and every answer computed by code from the case's own CSV**
+**Decision: Revise. A real small-business payroll chore with real US rules (7-minute rounding, weekly overtime not pooled, meal break over 6 hours, overnight shifts, missing punches) and ten distinct cases, but the exports are invented: a generic CSV under different file names, not any real time-clock app's format. Rebuild each case's export in the actual format of a real time-clock app (for example Homebase, When I Work, Square, Toast, Deputy, ADP), varied across cases, with the verifier reading those real columns.**
 
 Author: pahchangarg (pp63), Pahchan Garg, PR #102
 Reviewer 1: Zeyu
