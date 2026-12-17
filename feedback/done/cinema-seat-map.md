@@ -1,6 +1,6 @@
 # [ ] cinema-seat-map
 
-**Decision (suggested by AI): done. An everyday request (which seats to book from the app's seat map), with house rules the obvious pick skips (no stranded single seat, no wheelchair space, two-thirds-back row, left on ties), and every answer computed by code from the case's own screenshot**
+**Decision: Done. An everyday request (which seats to book from the app's seat map), with house rules the obvious pick skips (no stranded single seat, no wheelchair space, two-thirds-back row, left on ties), and every answer computed by code from the case's own screenshot**
 
 Author: andrewhamara (ah315), with itamarbaryossef (ib38), PR #64
 Reviewer 1: Zeyu
