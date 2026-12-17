@@ -1,7 +1,7 @@
 {
-  "prompt": "Just the car loan left! Balance and rate are in the file. If I pay $700 a month instead of the regular $489, when is it paid off and how much interest do I pay?",
+  "prompt": "My grace period ends next month so I made a sheet of everything I owe, it's in here. I'm putting $500 a month toward it all. I want to do the snowball where you clear the smallest balance first, I know it's not the cheapest but I need to see things disappear. When is each one paid off and how much interest am I looking at?",
   "verifier": "verifiers/verifier_007.py",
   "files": {
-    "car.csv": "use-cases/files/007/car.csv"
+    "my loans.csv": "use-cases/files/007/my loans.csv"
   }
 }
