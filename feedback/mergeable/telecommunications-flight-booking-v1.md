@@ -1,6 +1,6 @@
 # [ ] telecommunications-flight-booking-v1
 
-**Decision (suggested by AI): mergeable. It is the same job as alaska-aam60-flight-policy (book a work flight from the fare search under an organization's travel rules, or refuse it), here under AT&T's vendor expense policy, with the same skill form, answer format and solver layout as the other flight-policy tasks staff marked mergeable into it. It brings back telecommunications-flight-booking, which staff dropped as not made fair; this version fixes that (every input the solver reads is in the prompt or the fare search). The author gets credit**
+**Decision: Mergeable into alaska-aam60-flight-policy, which is kept. It is the same job as alaska-aam60-flight-policy (book a work flight from the fare search under an organization's travel rules, or refuse it), here under AT&T's vendor expense policy, with the same skill form, answer format and solver layout as the other flight-policy tasks staff marked mergeable into it. It brings back telecommunications-flight-booking, which staff dropped as not made fair; this version fixes that (every input the solver reads is in the prompt or the fare search). The author gets credit**
 
 Author: Swaha Roy (swaharoy)
 Reviewer 1: Zeyu

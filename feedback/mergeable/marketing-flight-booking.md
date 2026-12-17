@@ -1,6 +1,6 @@
 # [ ] marketing-flight-booking
 
-**Decision (suggested by AI): mergeable into alaska-aam60-flight-policy, which is kept. Same job (book or refuse a work flight from the fare search under an employer's travel handbook), here Interpublic Group's policy, with the same skill layout, answer format and verifier layout as alaska's; it can be merged into one task with several policies later. The author gets credit**
+**Decision: Mergeable into alaska-aam60-flight-policy, which is kept. Same job (book or refuse a work flight from the fare search under an employer's travel handbook), here Interpublic Group's policy, with the same skill layout, answer format and verifier layout as alaska's; it can be merged into one task with several policies later. The author gets credit**
 
 Author: Swaha Roy (swaharoy)
 Reviewer 1: Zeyu

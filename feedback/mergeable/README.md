@@ -6,7 +6,7 @@ Tasks that do the same job as a kept task, with only a different organization's 
 
 ### Into kept tasks ([done/](../done/)): released, merged later
 
-#### Merge into alaska-aam60-flight-policy, 44 tasks
+#### Merge into alaska-aam60-flight-policy, 47 tasks
 
 - anixter-flight-policy, by Tejas Saboo (tejassaboo)
 - blackbaud-flight-policy, by Tejas Saboo (tejassaboo)
@@ -29,6 +29,7 @@ Tasks that do the same job as a kept task, with only a different organization's 
 - ipa-flight-policy, by Tejas Saboo (tejassaboo)
 - iucn-flight-policy, by Tejas Saboo (tejassaboo)
 - lsu-pm13-flight-policy, by Tejas Saboo (tejassaboo)
+- marketing-flight-booking, by Swaha Roy (swaharoy)
 - miami-flight-policy, by Tejas Saboo (tejassaboo)
 - mississippi-flight-policy, by Tejas Saboo (tejassaboo)
 - nebraska-flight-policy, by Tejas Saboo (tejassaboo)
@@ -38,10 +39,12 @@ Tasks that do the same job as a kept task, with only a different organization's 
 - ontario-travel-flight-policy, by Tejas Saboo (tejassaboo)
 - opml-flight-policy, by Tejas Saboo (tejassaboo)
 - pharma-distributor-flight-booking, by Swaha Roy (swaharoy)
+- pharma-distributor-flight-booking-v1, by Swaha Roy (swaharoy)
 - sfc-travel-preapproval, by Tejas Saboo (tejassaboo)
 - shipping-company-flight-booking, by Swaha Roy (swaharoy)
 - standex-flight-policy, by Tejas Saboo (tejassaboo)
 - tamucc-flight-policy, by Tejas Saboo (tejassaboo)
+- telecommunications-flight-booking-v1, by Swaha Roy (swaharoy)
 - thornton-tomasetti-flight-policy, by Tejas Saboo (tejassaboo)
 - uc-g28-expense-audit, by Tejas Saboo (tejassaboo)
 - uc-g28-flight-policy, by Tejas Saboo (tejassaboo)
