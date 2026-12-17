@@ -1,6 +1,6 @@
 # [ ] tc82-habitual-be-tabulator
 
-**Decision: Drop. A linguistics-research tally of dialect markers per speaker over invented, short transcripts; not an everyday request.**
+**Decision: Revise. A real need (collecting social media posts and conversation transcripts and sorting, cleaning and counting the dialect in them), but the captures, apps and transcripts are invented. Merge with tc82's other kept tasks (tc82-dialect-corpus-filter, tc82-habitual-be-tabulator, tc82-text-stream-cleaner, tc82-transcript-normalizer) into one task with several kinds of request, and rebuild every case on real data: real public posts in a real platform's actual export or API format, and real chat and transcript exports (Zoom, WhatsApp, Discord) in their actual formats.**
 
 Author: tr-c (tc82), PR #91
 Reviewer 1: Zeyu
