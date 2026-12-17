@@ -1,6 +1,6 @@
 # [ ] shipment-export-audit
 
-**Decision (suggested by AI): revise-needed. The rules are clear, the verifier computes every row from the case files, and the 10 cases test different rules. But each case is a 1-3 shipment batch with 1-3 trace events whose event names match the skill's vocabulary word for word. That makes the answer easy to spot by eye: the PR's Codex pilot got 10/10.**
+**Decision: Drop. Explaining a shipment-tracking export incident from a software adapter's event log is an on-call engineer's debugging job, not an everyday request; the company and data are invented, with 1-3 shipments per case and log events named as the skill names them.**
 
 Author: Jacob Lieb (jwlieb, jwl10)
 Reviewer 1: Zeyu
