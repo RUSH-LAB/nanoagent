@@ -1,6 +1,6 @@
 # [ ] ticket-recovery
 
-**Decision (suggested by AI): done. The cases are natural and differ in substance, every rule the verifier checks is stated in the skill, and EXPECTED is computed by code from each case's own bundle; the data is small and invented, which keeps the work light.**
+**Decision: Drop. Point-in-time recovery of a ticket database (verify snapshot checksums, replay an overlapping transaction journal, block on missing or conflicting commits) is a database administrator's job done in code, on invented backups and journals; not an everyday request.**
 
 Author: Jacob Lieb (jwlieb, jwl10)
 Reviewer 1: Zeyu
