@@ -1,6 +1,6 @@
 # [ ] sportsbrief-schedule
 
-**Decision (suggested by AI): mergeable. A real job on a real kind of file (a team site's .ics schedule), with code-computed answers from each case's own calendar and traps the skill states (UTC starts dated in the calendar's zone, cancelled and moved games, non-game entries, cuts at the stretch's ends, tied runs); 008 is weak and five prompts read like the skill's output list.**
+**Decision: Revise. The situation is real (a fan or fantasy player reads their team's downloadable .ics schedule for back-to-backs, road trips and homestands), but the teams and calendars are invented (Harbor Lynx, Bayou Herons, Ridge Wolves, ...). Rebuild every case on real teams' real published schedule calendars (for example an NBA or NHL team's .ics from its site), in their actual form, with the verifier reading them; also replace the weak 008 and write prompts that do not list the skill's outputs.**
 
 Author: Haotian Xia (haotianxia)
 Reviewer 1: Zeyu
