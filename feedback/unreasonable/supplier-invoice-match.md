@@ -1,6 +1,6 @@
 # [ ] supplier-invoice-match
 
-**Decision (suggested by AI): revise-needed. A three-way match of supplier invoices against POs, receipts and earlier AP approvals is real accounts-payable work, every rule is stated in the skill and the verifier computes the answer from the case's own CSVs; but case 010 is an empty batch whose answer is the header alone, so no mistake can change it, and 001 approves everything**
+**Decision: Drop. A three-way match of invoices against POs, receipts and AP approvals is a back-office process accounting systems (SAP, NetSuite, Coupa, QuickBooks) run automatically, here on invented exports with no real system or supplier; it overlaps invoice-reconciliation, which is kept, and two of its cases (001 approves all, 010 is an empty batch) test nothing.**
 
 Author: Jacob Lieb (jwlieb, jwl10)
 Reviewer 1: Zeyu
