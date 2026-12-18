@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, I'm Colm Ashworth-Reyes's agent. Before I raise anything with Tolland House I'd like an independent check of his 2025 royalties on The Ferryman's Ledger. I have his author portal open here. The hardcover had a rough start to the year with heavy returns after Christmas, and there were book club and export deals later on. What should he have been paid for 2025, what did Tolland actually pay him for it, and what's the gap either way?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/003/.portal/account.bin"
+  }
+}

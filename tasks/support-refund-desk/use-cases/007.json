@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm covering for Marcus on the support desk while he's out, and he left me the refund requests in the inbox. Who's getting a refund, and for how much?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".support/desk.bin": "use-cases/files/007/.support/desk.bin"
+  }
+}

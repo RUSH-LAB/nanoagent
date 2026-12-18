@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, I work on the royalties desk at the agency that represents Dolores Arriaga-Kent. We're reviewing her account with Penhallow Press for The Cartographer of Lost Rivers ahead of her next contract negotiation, and I need the 2025 numbers properly checked, not just added up. Her Penhallow author portal is open in this workspace. What should Penhallow have paid her for 2025, what did they pay, and what's the difference either way?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/009/.portal/account.bin"
+  }
+}

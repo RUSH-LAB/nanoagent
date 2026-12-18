@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm writing a guide to the library mystery game for a retro games forum and want to include the optimal route, the one that takes the fewest commands. The game is installed here. Can you complete it and give me that route?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/010/.adventure/save.bin"
+  }
+}

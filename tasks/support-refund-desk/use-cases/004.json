@@ -1,0 +1,7 @@
+{
+  "prompt": "Before our weekly review I need the refund decisions for everything that came into the support inbox as a refund request. For each customer, either the amount we refund or that we don't and why. I'll paste it straight into the review notes.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".support/desk.bin": "use-cases/files/004/.support/desk.bin"
+  }
+}

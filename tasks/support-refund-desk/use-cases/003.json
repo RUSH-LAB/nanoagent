@@ -1,0 +1,7 @@
+{
+  "prompt": "Weekend admin time for the shop. A few refund requests have piled up in our support inbox over the last couple of weeks, and one customer is already threatening a chargeback, so I'd like them all settled before the week starts. Who gets money back, and how much?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".support/desk.bin": "use-cases/files/003/.support/desk.bin"
+  }
+}

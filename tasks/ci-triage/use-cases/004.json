@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from Nadia: \"Hey, can someone look at circulation CI? It's been red for days. I re-ran a couple of builds and some of it went away but not all of it.\" I'm on call this week so it's mine now. Which tests are really broken, since when and caused by what, and which ones are just flaky?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/004/.ci/ci.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I've been playing this sailing ship adventure on and off for a week. I saved my game standing on the quarterdeck with the lamp and a key, and then got completely stuck and gave up. Could you load my save, finish it, and tell me what to type to get to the end?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/005/.adventure/save.bin"
+  }
+}

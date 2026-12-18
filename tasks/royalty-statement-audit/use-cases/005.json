@@ -1,0 +1,7 @@
+{
+  "prompt": "did Ostrander & Vail pay me right for 2025 on Winter Light on Kettle Lake? the portal's open",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/005/.portal/account.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm off for two weeks starting tomorrow and I don't want to leave the refund queue to the new folks. Can you go through every refund request in the support inbox and give me the decision for each customer, the refund amount or no refund and the reason? Some of these threads have gotten long, sorry.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".support/desk.bin": "use-cases/files/010/.support/desk.bin"
+  }
+}

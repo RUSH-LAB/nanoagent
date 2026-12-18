@@ -1,0 +1,7 @@
+{
+  "prompt": "CI on main has been red most of the week and I've been heads down on the tax migration, so I haven't looked. Can you go through the recent builds and tell me what's actually broken, since when and what did it, and what's just flaky?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/001/.ci/ci.bin"
+  }
+}

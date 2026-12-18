@@ -1,0 +1,7 @@
+{
+  "prompt": "Hey, could you take the refund requests in our support inbox off my plate? For each customer, tell me whether we're refunding them and how much, and I'll write the replies myself after lunch.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".support/desk.bin": "use-cases/files/006/.support/desk.bin"
+  }
+}

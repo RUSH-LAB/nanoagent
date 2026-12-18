@@ -1,0 +1,7 @@
+{
+  "prompt": "Greywater finally started paying me royalties on What the River Kept in 2025, after years of earning back my advance, and I'd love to know the payments were right. Would you check the 2025 statements in my portal against my contract and tell me what I should have received, what I got, and any difference?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/008/.portal/account.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "My son and I have been stuck on the farm adventure for a week now, there's a troll on a bridge we just can't get past. He reckons there's a really quick way through the whole thing. Could you finish it and write down the quickest way, so we can see who's right?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/008/.adventure/save.bin"
+  }
+}

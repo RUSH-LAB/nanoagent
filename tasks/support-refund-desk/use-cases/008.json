@@ -1,0 +1,7 @@
+{
+  "prompt": "Got a few refund requests sitting in the support inbox and a couple of them look messy. Who gets money back and how much?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".support/desk.bin": "use-cases/files/008/.support/desk.bin"
+  }
+}

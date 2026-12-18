@@ -1,0 +1,7 @@
+{
+  "prompt": "From our team channel, Elena: \"fieldlogger CI has been red since Tuesday on both Linux and Windows, I re-ran one of them and nothing changed.\" I'm the one who has to sort it out before we push the new configurator to the stations. Can you work out which tests are really broken, from which run, on which platform and why, plus anything that's only flaky?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/009/.ci/ci.bin"
+  }
+}

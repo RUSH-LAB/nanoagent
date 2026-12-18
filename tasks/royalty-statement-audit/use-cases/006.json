@@ -1,0 +1,7 @@
+{
+  "prompt": "2025 was the strangest year of my writing life. The Weight of Small Hours got picked by a big online book club in the spring, right when Calder & Wynne brought out the paperback, and the hardcover sold more in three months than it had in the whole year before. Then the bookstores sent a pile of hardcovers back over the summer. My payments did go up, but a friend who's published with Calder & Wynne for years says their statements are often wrong and I should have them checked. My author portal is open on here. Could you work out what I should have been paid for 2025, what they actually paid me, and whether I'm owed anything?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/006/.portal/account.bin"
+  }
+}

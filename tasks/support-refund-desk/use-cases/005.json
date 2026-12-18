@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you work out the refunds for the requests sitting in our support inbox? I need to know who gets money back and how much each, and the total we'll be paying out, because I have to move money into the payments account to cover it.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".support/desk.bin": "use-cases/files/005/.support/desk.bin"
+  }
+}

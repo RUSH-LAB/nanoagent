@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! Priya said before I put in the blender order I should ask you to run the usual screen on the ones we're looking at. I'm new so I'm honestly not sure what that involves, but she said you'd know. Which one should we go with?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/002/.reviews/catalog.bin"
+  }
+}

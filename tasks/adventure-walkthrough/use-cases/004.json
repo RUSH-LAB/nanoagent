@@ -1,0 +1,7 @@
+{
+  "prompt": "Shortest solution to the wizard's tower game on my desktop, please.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/004/.adventure/save.bin"
+  }
+}

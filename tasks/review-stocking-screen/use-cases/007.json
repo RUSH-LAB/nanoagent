@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm comparing three desk lamps for the home office range and only one of them is getting listed. Can you score them on our review screen and tell me which one to list? Please include each lamp's numbers so I can share them with the team.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/007/.reviews/catalog.bin"
+  }
+}

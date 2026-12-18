@@ -1,0 +1,7 @@
+{
+  "prompt": "Writing up speedrun notes for the museum game I've got open here, the one where you're locked in after closing time. I need the absolute fastest way out, fewest moves possible. Can you beat it and give me the route?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/003/.adventure/save.bin"
+  }
+}

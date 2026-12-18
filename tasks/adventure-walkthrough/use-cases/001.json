@@ -1,0 +1,7 @@
+{
+  "prompt": "My daughter has been stuck on her lighthouse adventure game for two days and finally went to bed in a sulk. It's still open on the laptop. Could you play it through to the end for her, and then write down the steps so she can do it herself tomorrow?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/001/.adventure/save.bin"
+  }
+}

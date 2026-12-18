@@ -1,0 +1,7 @@
+{
+  "prompt": "I keep getting stuck in the castle game, it's open on the laptop. Could you get to the end and write out what to type, step by step?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/009/.adventure/save.bin"
+  }
+}

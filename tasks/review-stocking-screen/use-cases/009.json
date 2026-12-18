@@ -1,0 +1,7 @@
+{
+  "prompt": "My aunt's shop wants to add a rice cooker. She trusts the review screen more than what the sales reps tell her, so could you run the candidates through it and let me know which one she should stock?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/009/.reviews/catalog.bin"
+  }
+}

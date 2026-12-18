@@ -1,0 +1,7 @@
+{
+  "prompt": "There's a space station game open on my laptop. Beat it and give me the shortest possible list of commands, I want to know how fast it can be done.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/007/.adventure/save.bin"
+  }
+}

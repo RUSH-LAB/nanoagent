@@ -1,0 +1,7 @@
+{
+  "prompt": "hey, the tenant portal build has been red since sometime late last week. a few of us merged stuff before the weekend so I have no idea whose it is. what's actually broken, starting from which build, and what broke it? and is any of it just flaky?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/006/.ci/ci.bin"
+  }
+}

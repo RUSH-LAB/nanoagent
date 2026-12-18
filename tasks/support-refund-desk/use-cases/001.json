@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi! It's my first shift on the support desk at Lumen Kitchen, and Priya said I could start with the refund requests in the inbox. Can you go through them and tell me who gets refunded and how much? I really don't want to promise anyone money they aren't owed.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".support/desk.bin": "use-cases/files/001/.support/desk.bin"
+  }
+}
