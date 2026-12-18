@@ -1,0 +1,99 @@
+\paragraph{support-refund-desk.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 36,160 & 49,510 & 3,500 & 30/30 & 14.8 \\
+deepseek-v4.1-flash-1017 & pi-alt & 31,863 & 42,465 & 3,404 & 30/30 & 14.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{adventure-walkthrough.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 406,750 & 433,106 & 14,366 & 28/30 & 71.1 \\
+deepseek-v4.1-flash-1017 & pi-alt & 348,877 & 366,043 & 14,852 & 27/30 & 67.9 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, case 010: the answer: the walkthrough takes 35 commands; the quickest takes 34; deepseek-v4.1-flash-1017, pi, case 010: the answer: the walkthrough takes 35 commands; the quickest takes 34; deepseek-v4.1-flash-1017, pi-alt, case 004: the answer: the walkthrough takes 27 commands; the quickest takes 25; deepseek-v4.1-flash-1017, pi-alt, case 010: the answer: the walkthrough takes 35 commands; the quickest takes 34; deepseek-v4.1-flash-1017, pi-alt, case 010: the answer: the walkthrough takes 35 commands; the quickest takes 34.
+
+\paragraph{royalty-statement-audit.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 47,514 & 59,485 & 12,115 & 30/30 & 46.9 \\
+deepseek-v4.1-flash-1017 & pi-alt & 52,540 & 63,904 & 12,145 & 30/30 & 46.9 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{review-stocking-screen.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 216,163 & 236,675 & 12,701 & 33/35 & 53.7 \\
+deepseek-v4.1-flash-1017 & pi-alt & 207,872 & 225,472 & 13,319 & 34/35 & 53.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, case 010: the answer's line 'P-45110: counted 27, rating 4.19, defect 3.7\%' should be 'P-45110: counted 26, rating 4.17, defect 3.8\%'; deepseek-v4.1-flash-1017, pi, case 010: the answer's line 'P-45110: counted 27, rating 4.19, defect 3.7\%' should be 'P-45110: counted 26, rating 4.17, defect 3.8\%'; deepseek-v4.1-flash-1017, pi-alt, case 010: the answer's line 'P-45110: counted 27, rating 4.19, defect 3.7\%' should be 'P-45110: counted 26, rating 4.17, defect 3.8\%'.
+
+\paragraph{ci-triage.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 356,023 & 386,986 & 9,807 & 25/30 & 61.6 \\
+deepseek-v4.1-flash-1017 & pi-alt & 270,490 & 293,029 & 9,618 & 27/30 & 53.7 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, case 007: wrong or extra line 'broken | tests/test\_stock.py::test\_stock\_count\_import\_from\_scanner | since run 2299 | on all | cause: commit eee984d'; deepseek-v4.1-flash-1017, pi, case 007: wrong or extra line 'broken | tests/test\_stock.py::test\_stock\_count\_import\_from\_scanner | since run 2299 | on all | cause: commit eee984d'; deepseek-v4.1-flash-1017, pi, case 009: wrong or extra line 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on windows | cause: commit d049c6d'; missing 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on all | cause: commit d049c6d'; deepseek-v4.1-flash-1017, pi, case 009: wrong or extra line 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on windows | cause: commit d049c6d'; missing 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on all | cause: commit d049c6d'; deepseek-v4.1-flash-1017, pi, case 009: wrong or extra line 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on windows | cause: commit d049c6d'; missing 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on all | cause: commit d049c6d'; deepseek-v4.1-flash-1017, pi-alt, case 007: wrong or extra line 'broken | tests/test\_stock.py::test\_stock\_count\_import\_from\_scanner | since run 2299 | on all | cause: commit eee984d'; deepseek-v4.1-flash-1017, pi-alt, case 009: wrong or extra line 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on windows | cause: commit d049c6d'; missing 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on all | cause: commit d049c6d'; deepseek-v4.1-flash-1017, pi-alt, case 009: wrong or extra line 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on windows | cause: commit d049c6d'; missing 'broken | tests/test\_serial\_ports.py::test\_com\_ports\_sorted\_naturally | since run 1524 | on all | cause: commit d049c6d'.
+
+\paragraph{unit-inspections.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 85,841 & 105,472 & 5,781 & 29/30 & 27.1 \\
+deepseek-v4.1-flash-1017 & pi-alt & 69,773 & 80,386 & 6,643 & 30/30 & 30.1 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi, case 008: unit D2: the answer says 'D2 | new problems: Living and kitchen / Integrated dishwasher'; expected D2 | new problems: Balcony / Glass balustrade.
+
+\paragraph{stock-discrepancies.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 280,060 & 305,710 & 14,554 & 30/30 & 68.1 \\
+deepseek-v4.1-flash-1017 & pi-alt & 260,877 & 284,873 & 14,149 & 29/30 & 68.0 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: deepseek-v4.1-flash-1017, pi-alt, case 005: RunnerError: the context cleaner failed: Error: the decoder rebuilt \#13 differently from its cleaned text, at line 212: expected "  TLT-01 [-1, -1, -1]", got "  TLT-01 -1]"
+    at P1n (file:///home/mkreidieh/student-benchmark-notice/benchmark/pi-dedup-runner/dist/index.js:1467:652)
+    at L1n (file:///home/mkreidieh/student-benchmark-notice/benchmark/pi-dedup-runner/dist/index.js:1467:804)
+    at BAe.result (file:///home/mkreidieh/student-benchmark-notice/benchmark/pi-dedup-runner/dist/index.js:1477:115)
+    at BAe.take (file:///home/mkreidieh/student-benchmark-notice/benchmark/pi-dedup-runner/dist/index.js:1476:221)
+    at Object.transform [as transformContext] (file:///home/mkreidieh/student-benchmark-notice/benchmark/pi-dedup-runner/dist/index.js:1475:1367)
+    at iDn (file:///home/mkreidieh/student-benchmark-notice/benchmark/pi-dedup-runner/dist/index.js:25:3554)
+    at ynt (file:///home/mkreidieh/student-benchmark-notice/benchmark/pi-dedup-runner/dist/index.js:25:1892)
+    at process.processTicksAndRejections (node:internal/process/task\_queues:104:5)
+    at async gnt (file:///home/mkreidieh/student-benchmark-notice/benchmark/pi-dedup-runner/dist/index.js:25:692)
+    at async file:///home/mkreidieh/student-benchmark-notice/benchmark/pi-dedup-runner/dist/index.js:25:13984.
+
+\paragraph{tessaly-upgrade-plan.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 580,489 & 636,514 & 18,759 & 30/30 & 74.3 \\
+deepseek-v4.1-flash-1017 & pi-alt & 621,461 & 661,845 & 22,366 & 30/30 & 88.8 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{cancelled-subscriptions.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 138,778 & 165,011 & 7,299 & 30/30 & 29.6 \\
+deepseek-v4.1-flash-1017 & pi-alt & 164,420 & 191,422 & 7,587 & 30/30 & 30.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.
+
+\paragraph{fixture-clashes.}
+\begin{center}\small
+\begin{tabular}{llrrrcr}\toprule
+Model & Harness & Cached & Input (incl.\ cached) & Output & Right & Latency (s) \\\midrule
+deepseek-v4.1-flash-1017 & pi & 226,359 & 246,138 & 15,740 & 30/30 & 61.8 \\
+deepseek-v4.1-flash-1017 & pi-alt & 236,484 & 255,218 & 16,038 & 30/30 & 62.3 \\
+\bottomrule\end{tabular}\end{center}
+\noindent Failures: none.

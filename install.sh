@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The only setup step, for the benchmark's side, all from lockfiles: its Python environment (uv.lock), the npm
-# harnesses (benchmark/harnesses-npm), pi's runner and the run viewer's page. Each task's own Python environment is fetched before a run of it starts.
+# harnesses (benchmark/harnesses-npm), pi's runner, pi-alt's (its fork with a context cleaner) and the run viewer's page. Each task's own Python environment is fetched before a run of it starts.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -27,4 +27,5 @@ fi
 uv sync
 (cd benchmark/harnesses-npm && npm ci)
 (cd benchmark/pi-runner && npm ci && npm run build)
+(cd benchmark/pi-dedup-runner && npm ci && npm run build)
 (cd benchmark/viewer && npm ci && npm run build)

@@ -1,0 +1,480 @@
+% The final report. Copy this folder to reports/<NetID>/, fill in report.yaml, then from the repo's top:
+%   uv run --with matplotlib reports/<NetID>/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   cd reports/<NetID> && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+
+\documentclass[11pt]{article}
+
+% \documentclass[11pt]{article}
+% \usepackage[margin=1in]{geometry}
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{hyperref}
+\input{numbers.tex}
+\input{results.tex}
+
+\title{Reducing Agent Input Token Usage Through Repetition Filtration}
+\author{NetIDs: mk232, mt180}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+% The reference harnesses on your tasks (5 per team member) on two or more models, with the sweep commands; what succeeds, what fails and why.
+Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{} runs cost \$\TotalCost{} in all.
+
+We ran the reference harness \texttt{pi} and our harness \texttt{pi-alt} on every task, at least 3 runs of each of the
+10 cases, on \texttt{deepseek-v4.1-flash-1017}, with
+\verb|./run.sh sweep 'tasks=[...]' 'harnesses=[pi,pi-alt]' repeats=3|.
+Other reference harnesses and models were not run on the final task versions, for lack of time and budget.
+
+\input{task0.tex}
+
+\section*{1. Task Selection}
+% 1--2 paragraphs: your tasks (5 per team member), what each involves, and why they test your hypothesis
+
+The hypothesis is about repetition that reaches an agent's context because of how real tools and documents work. Each task therefore gives the agent a simulated tool modeled on a real system, so the data passes through the model's context. Repetition exists naturally in many documents and tasks analyzed by agents. This can vary from email chains repeating previous messages in the discussion, to games repeating untouched parts of the game's state, to jobs involving repetitive documents, such as analyzing driver's license applications at the DMV.
+
+\begin{table}[H]
+\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Task & The job (answer) \\
+\midrule
+\texttt{ci-triage} & From a week of CI runs and raw job logs, which tests are broken (since when, on which job,
+caused by which commit or dependency change) and which are flaky. The agent is given a tool to list CI runs and
+read their raw job logs, modeled on GitHub Actions. \\
+\texttt{stock-discrepancies} & From daily stock counts, sales, deliveries, returns, transfers and a staff logbook,
+each unexplained loss and when it happened. The agent is given a tool modeled on a shop's back-office system.
+Every morning's stock count lists every product.\\
+\texttt{cancelled-subscriptions} & From bank transactions and saved cancellation emails, each subscription that
+charged after it should have stopped, and the amount to claim back. The agent is given a tool to fetch bank
+transactions, modeled on Plaid's transactions API. \\
+\texttt{fixture-clashes} & From an amateur football league's fixture lists, referees and grounds, every pitch and
+referee clash in the latest list, and which republished version caused it. \\
+\texttt{support-refund-desk} & A store's support inbox, order system and help-centre policies: for each refund
+thread, the agent must determine the refund due or the reason for none. The agent is given a tool to read emails. The tool was based on the real gmail api, and attempts to mimic its behavior.\\
+\texttt{adventure-walkthrough} & Play a text adventure whose every response is the full game state (JSON) to its
+ending; give a walkthrough, the quickest in half the cases. Revisiting rooms reprints their whole state.\\
+\texttt{royalty-statement-audit} & From a publisher's author portal, recompute a year of royalties (tiers,
+deep-discount lines, capped reserve, unearned advance) and what is still owed. Every statement reprints the same
+tables, year-to-date columns and a long notes-and-glossary page. \\
+\texttt{review-stocking-screen} & Screen a retailer's reviews by the store's rules (verified, incentivised,
+syndicated, spam) and pick the product to stock. Spam is the same review posted under many ids. Spam comments must be filtered out of the analysis and ignored.\\
+\texttt{unit-inspections} & From an apartment building's inspection reports (JSON), each unit's new problems since
+the current tenant moved in. Every report uses a common inspection report checklist. \\
+\texttt{tessaly-upgrade-plan} & From a software vendor's release notes and a company's server inventory and support
+cases, each server's earliest fixing build and the known issues it will have there. To ensure realism, the information present in the release notes was modelled on Windows update
+articles. \\
+% Task & The job (answer) & Where the repetition comes from \\
+% \midrule
+% \texttt{ci-triage} & From a week of CI runs and raw job logs, which tests are broken (since when, on which job,
+% caused by which commit or dependency change) and which are flaky. & The agent is given a tool to list CI runs and
+% read their raw job logs, modeled on GitHub Actions. Every log repeats the same runner, set-up and install steps; in
+% half the cases each log line starts with its own timestamp, as GitHub Actions' raw logs do. \\
+% \texttt{stock-discrepancies} & From daily stock counts, sales, deliveries, returns, transfers and a staff logbook,
+% each unexplained loss and when it happened. & The agent is given a tool modelled on a shop's back-office system.
+% Every morning's stock count lists every product, and most quantities are unchanged from the day before. \\
+% \texttt{cancelled-subscriptions} & From bank transactions and saved cancellation emails, each subscription that
+% charged after it should have stopped, and the amount to claim back. & The agent is given a tool to fetch bank
+% transactions, modelled on Plaid's transactions API. Every page of results repeats the account details, and every
+% charge repeats its merchant's full details; a card charge appears once as pending and again as posted. \\
+% \texttt{fixture-clashes} & From an amateur football league's fixture lists, referees and grounds, every pitch and
+% referee clash in the latest list, and which republished version caused it. & The league republishes its whole
+% fixture list after every postponement or reassignment, so each version repeats the previous one with a few lines
+% changed. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The tasks are useful for testing the hypothesis because they differ on the kinds of tasks they are (varying from simple office work to computational tasks to playing games). In many real-world tasks, repetition comes as a natural part of how we process and store data. These tasks are designed to see how effective the harness is in many of these situations. Furthermore, we also try to vary the way the model has to use the repeated information. In some cases, the agent needs only the few lines that differ (a failing checklist item, a changed count, the
+customer's newest message). In others the repeated text is evidence the agent must compare or reproduce (statement figures checked
+line by line, release-note blocks compared across builds). Ideally, the harness should save tokens in both.
+\texttt{tessaly-upgrade-plan}, but asks a question for which the repeated blocks are evidence: which known issues affect
+each server now, as last stated. In \texttt{tessaly-upgrade-plan}, the repetition exists in background information.
+
+
+\section*{2. Task Validation}
+% How each verifier computes the answer with code and why it catches every corner case; the prompts of verifiers you wrote or changed.
+
+\textbf{How the verifiers work.} Each task has one solver shared by its 10 cases. It reads the case's original
+starting data from \texttt{tasks/<task>/use-cases/files/NNN/}, never the run's workspace, applies the skill's rules
+with code, and computes the expected \texttt{<answer>} block. No model is called, nothing is typed in by hand, and
+nothing depends on the clock or on randomness. The check reads only the last \texttt{<answer>} block of the final
+reply, ignores spacing and capitals, and names the first wrong, missing or extra line, with the expected and given
+values.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{support-refund-desk.} For each refund thread, the solver takes the customer's own words, dropping quoted
+history (\texttt{On \dots{} wrote:}, \texttt{-----Original Message-----}, Outlook header blocks and \texttt{>}
+lines). It finds the last order number written, looks up the order, and judges every item against its category's
+window (counted to the customer's first message, last day included), restocking fee and final-sale rule. A damaged
+delivery overrides all three and refunds shipping. Each customer's line is compared to the cent.
+\item \textbf{adventure-walkthrough.} The verifier has its own copy of the game engine. It replays the agent's
+walkthrough from the starting save and checks, from the game's own record, that the agent itself reached the
+ending. For the ``quickest way'' cases, it compares the walkthrough's length with a breadth-first search over (room,
+items held, flags).
+\item \textbf{royalty-statement-audit.} The solver recomputes every period's royalties from the contract's schedule:
+hardcover tiers on life-to-date net copies, split when a period crosses a tier; deep-discount lines; the reserve
+capped and released as the contract says; and the balance against an unearned advance. It compares the three amounts
+(should have been paid, paid, owed) to the cent.
+\item \textbf{review-stocking-screen.} The solver collects every review across variants, retailers and pages, merges
+duplicates and syndicated copies, and removes spam (every copy), unverified, incentivised and wrong-model-year
+reviews. The verifier uses the number rating provided by each review. It then recomputes each product's count, smoothed rating and defect rate, and the stocking decision.
+\item \textbf{ci-triage.} From the runs, commits, changed files, installed package versions and each job's test
+results, the solver classifies every test that ever failed as flaky (failed and passed on the same commit) or
+broken. For a broken test it finds the run where the final failing streak began, the job, and the cause: a dependency
+version change if that run's commit touched no source or test file, and the commit otherwise.
+\item \textbf{unit-inspections.} Ignoring draft and void reports, the solver finds each unit's move-in baseline for
+the current tenancy and its latest final report after it. It reports items failing now that were not failing at move-in,
+matched by room and item. 
+\item \textbf{stock-discrepancies.} The solver splits time into periods between consecutive counts, by the time of day
+of each transaction. For each period it computes the expected quantity: sales (with bundles expanded), deliveries in
+units, resaleable returns, transfers when dispatched and received, and logbook write-offs. Every shortfall against the
+count is reported with its period.
+\item \textbf{tessaly-upgrade-plan.} From the releases, each issue's statements per branch, fix listings, failed-fix
+statements and mitigations, the solver finds each bug's first effective fixing build and each server's target build.
+It then lists the known issues that apply to that server at the target, as last stated. Builds are compared as number
+tuples, so 6.2.10 comes after 6.2.9.
+\end{itemize}
+In \texttt{stock-discrepancies}, \texttt{ci-triage} and \texttt{tessaly-upgrade-plan}, the prose the agent reads (the
+staff logbook, log text, release notes) is written from structured facts stored with the case: a write-off's product
+and quantity, a test's result on a job, an issue's conditions and fix. The solver reads those facts rather than
+re-parsing the rendered text. For the logbook, written in different staff members' own words, this is the case the
+course's rules allow: where code can't read the input reliably, the verifier may hold the facts it states. The CI
+logs and release notes are regular enough that a parser could read them, so the stored facts there are a convenience,
+not a necessity. In every task the stored facts are single statements the agent can also read, never answers: every
+answer is computed from them by the rules.
+
+\textbf{Why they can be trusted.} Three things. First, every rule in each skill is exercised by at least one case,
+and each case was designed so that its answer is unique by the rules. For example, no value sits exactly on a
+threshold, no test fails in a pattern that is neither broken nor flaky, there are no unexplained gains in stock, and
+every item has exactly one baseline. Second, each verifier passed the benchmark's \texttt{./run.sh check} on cases
+001--005, which builds a right run and requires it to pass, then changes one value and requires it to fail. Beyond
+that, each task was tested with deliberately wrong answers for every trap in its cases, for example the security
+release given instead of the preview that first shipped a fix, a quoted order number used instead of the customer's
+own, a spam copy kept, or a damaged return put back into stock. Each had to fail with a reason naming the line. For
+\texttt{review-stocking-screen}, every single-digit change to every answer line (420 variants) was rejected. Third,
+for every case the solver printed its reasoning (which records it used and how each figure was reached), and these
+traces were read against the case's design. Cases 006--010, which \texttt{./run.sh check} does not accept, were checked
+by reading against the course checklist, by constructed right and wrong runs, and by a pilot of all 10 cases.
+\item \textbf{cancelled-subscriptions.} The solver reads the bank data and parses each saved confirmation email
+(\texttt{.eml}) with Python's \texttt{email} package and that merchant's fixed template, since automated
+confirmations are machine-generated. Each charge is counted once (a pending charge that later posted counts as the
+posted one), charges are matched to a merchant by its cleaned merchant name rather than the bank's raw descriptor, and
+a charge counts if it was authorised after the subscription's stated end date. The claim per merchant (charges after
+cancellation, plus any promised refund, minus refunds received) is compared to the cent.
+\item \texttt{fixture-clashes.} The solver reads every published version of the fixture list, the referees, the
+grounds and the table of driving times. On the latest version, each match occupies its pitch and its referee for its
+division's duration. The solver finds every pitch clash, every referee who can't reach a later match in time, and
+every conflict of interest, then works back through the versions to find the version from which each clash has
+existed ever since.
+
+\textbf{How problems were found and fixed.} Pilot failures were inspected one by one, to tell a model's mistake from a
+task's. This found real task faults, all fixed before the final runs:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item the game's search never filled an item from one lying on the floor, so its minimum on one case was one command
+too long;
+\item two royalty lines could fairly be read either way (a discount of exactly 50\%, and an 86\%-off ebook promotion);
+both were changed, and the skill now says a line is deep-discount by the discount the statement shows.
+\end{itemize}
+
+\textbf{How they were built, and the prompts.} Each task began as a written specification: the job; the simulated
+tool and its exact output; the rules; the verifier; what each case turns on; and the checks to report.
+Claude Code built it with the benchmark's \texttt{/write-task} skill, then reported the solver's traces, the
+wrong-answer tests and a pilot on \texttt{pi} and \texttt{codex}, which were reviewed before the task was used. The
+prompts are in Appendix~A.
+
+\section*{3. Your Idea and Hypothesis}
+% 1--2 paragraphs: the idea, a concrete hypothesis, and the mechanism behind the expected improvement.
+
+\textbf{Idea.} An agent's context fills with text it has already seen: an email thread quoted again when reading a reply, a game room printed again on every visit, similar information found on multiple websites when researching a common topic, among many others. A harness re-sends the whole
+conversation on every model call, so this repeated text is paid for when it first arrives and again on every later
+call. Our harness, \texttt{pi-alt}, rewrites each tool result once, when it arrives, before the model sees it:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item a block of lines that already appeared earlier in the context is replaced by a reference to where it appeared,
+for example \texttt{[identical to \#4 lines 1-212 (bash: adventure.py look)]};
+\item a block that nearly repeats an earlier one is replaced by a reference plus its exact differences;
+\item a line repeated many times in a row is written once, with its count.
+\end{itemize}
+Repeats are found without a model: a rolling hash over windows of lines for exact repeats, and MinHash with
+locality-sensitive hashing over word shingles, confirmed by exact Jaccard similarity, for near-repeats (section 6). A
+\texttt{recall} tool returns any original in full. Note that we replace the repeated text with shorter placeholders to allow the model to understand that the text was truncated, and if needed to allow the model to either re-calculate or to regenerate it. We argue that even if the model regenerates a portion of the truncated input, the overall number of uncached input tokens should decrease in most tasks. One future direction we would be interested in studying is the use of embedding models to capture the semantic meaning of a text, to capture semantic similarity. However, this was outside the scope of the course and so we decided to rely on simpler algorithms discussed in class.
+
+\textbf{Hypothesis.} On tasks where context may contain duplicate entries, repeated information, or follow defined formats, \texttt{pi-alt} (our custom harness) lowers the new
+tokens entering the context per run (uncached input), compared with the same harness without the rewrite, without
+lowering the share of runs right (model accuracy).
+
+\textbf{Mechanism.} A shortened tool result is cheaper twice: once as new input when it arrives, and again on every
+later call, since it stays in the context. Earlier messages are never edited, only each new result as it arrives, so
+the provider's prefix cache, which bills repeated prefixes at a discount, keeps working.
+
+\textbf{When the saving should reach total cost.} The rewrite saves tokens only if the model accepts a reference
+instead of re-reading the text. If the repeated text is \emph{background}, such as a quoted email it has already
+read, the model needs only the parts that differ and has no reason to look again. If it is \emph{evidence} the model
+must compare or reproduce, such as a release-note block that may have changed by one line, the model may call
+\texttt{recall} or re-read with other commands. Each extra call re-sends the whole context, which can cost more than
+the rewrite saved. However, the total cost of running a model depends on the specific pricing strategy, which varies widely between different models. In general, we find that cached input is far less costly than uncached input tokens, and as such, we argue that we can accept an increase in cached input tokens, given that there is an equivalent decrease in uncached input tokens. The exact ratio needed depends heavily on the specific model being used. As such, we will focus our review on the number of tokens being used.
+
+
+\section*{4. Dataset Design and Variation}
+% Why your tasks suffice, how they vary, and how the evaluation measures your idea and not something else.
+
+\textbf{Why it is sufficient.} The hypothesis concerns one mechanism, repeated text entering the context, so the
+dataset must contain it in its realistic forms and vary everything else. The 100 cases over 10 tasks do that:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Input form:} prose emails and help articles, JSON game states and inspection reports, financial
+statements, review cards, raw CI logs, plain-text count sheets and logbooks, and release notes. We introduce a variety of inputs, which the model can interact with in many ways.
+\item \textbf{Tool and Input Realism:} A task's tool prints what the real system it models would print. Wherever possible, we attempted to base the tools and data available to the model on their real-world counterparts. For example, when the model attempts to view an email, the response format and information given is based on the Gmail API, and release notes shown to a model are based on Windows release notes, etc... Where this was not possible, or a real-world counterpart was not available to us, we attempted to design a tool or input that we believe would realistically be used in an office that would otherwise be handling this task. For example, in the adventure game task, we attempt to recreate every potential option a real user may have, even if they would not be directly beneficial to the model, such as a help button which only explains what tools (controls) are available to the model, similar to what might be available in a real game.
+(section 1).
+\item \textbf{Reasoning and answer:} We attempted to introduce a lot of variety in the type of reasoning needed to solve each problem, making each task unique in its own way. We introduce rule-based decisions, exploration and planning, multi-step arithmetic,
+time-window logic and version ordering; the answers are amounts per customer, a route, three totals, a product,
+classified tests, item lists, losses per period, and builds and issues per server.
+\end{itemize}
+Within each task, the 10 cases turn on different rules. A result that holds across this spread is unlikely to come
+from one task's quirks.
+
+\textbf{Measuring the idea, not something else.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Same tasks for both harnesses.} \texttt{pi} and \texttt{pi-alt} run the same final task versions, same
+cases, same model and settings.
+\item \textbf{A neutral name.} A harness's name appears in the workspace path the model can see. An early name
+containing ``dedup'' was found to make the model paranoid about hidden information, so the modified harness runs as \texttt{pi-alt}.
+\item \textbf{No effect where there's nothing to remove.} Replayed offline over 300 recorded Codex runs of the
+benchmark's other tasks, the rewrite removed under 1\% of tool-result tokens, with no decoding failure. Its effect
+comes from repetition, not from anything peculiar to these tasks.
+\end{itemize}
+
+\section*{5. Baseline and Fair Comparisons}
+% The baseline (with links), its numbers, and the same model, cases and settings for both.
+
+% The baseline (with links), its numbers, and the same model, cases and settings for both.
+\textbf{Baseline.} The benchmark's reference harness \texttt{pi} (pi 1.8.0, as pinned in
+\url{https://github.com/RUSH-LAB/nanoagent}, branch \texttt{student-benchmark}). \texttt{pi-alt} is a copy of pi's
+runner with the same pinned pi and one addition, the rewrite of section 6. So the only difference between the two is
+the modification itself.
+
+\textbf{Same conditions.} Both harnesses run:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item on the same model and version, \texttt{deepseek/deepseek-v4.1-flash-1017}, through the same provider settings
+in \texttt{benchmark/config.yaml};
+\item on the same task versions (identical task code hashes), with the same 10 cases per task and the course's
+prompts, expected answers and verifiers unmodified;
+\item with the same system prompt, skill installation, sandbox and timeout;
+\item 3 times per case.
+\end{itemize}
+The sweep commands are in section 0.
+
+\textbf{Numbers.} Over all ten tasks the baseline got \PiDeepseekVFourOneFlashOneZeroOneSevenRight{} of
+\PiDeepseekVFourOneFlashOneZeroOneSevenRuns{} runs right, and \texttt{pi-alt}
+\PiAltDeepseekVFourOneFlashOneZeroOneSevenRight{} of \PiAltDeepseekVFourOneFlashOneZeroOneSevenRuns{}.
+Each task's baseline numbers are in section 0: runs right, cached, input and output tokens, and latency. Each change
+against the baseline is in section 8.
+
+
+\section*{6. Harness Modifications}
+% Exactly what you changed in the harness and where it fits.
+
+% Exactly what you changed in the harness and where it fits.
+\textbf{Where the change sits.} We added a new runner, \texttt{benchmark/pi-dedup-runner/}. It is a copy of pi's runner
+with pi 1.8.0 pinned and unmodified, plus a cleaner in \texttt{src/dedup/}. The cleaner is attached through pi's
+\texttt{transformContext} hook, which pi calls with the conversation before every model call. The harness
+\texttt{pi-alt} selects this runner and the cleaner's settings in \texttt{benchmark/config.yaml}, so the settings are
+per-harness options and \texttt{pi} itself is unchanged. The cleaner rewrites each tool result once, against
+everything before it in the context, and memoises the result. Earlier messages therefore never change between calls,
+which keeps the provider's prefix cache valid.
+
+\textbf{What the cleaner does to a tool result.}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \textbf{Exact repeats.} A rolling hash over windows of lines finds runs of lines that already appeared earlier
+in the context: in an earlier tool result, or earlier in the same one. A run is replaced only if it is at least 3
+lines and 60 tokens long, and only in results of at least 100 tokens. With the \texttt{local} setting used here, a
+repeat inside the same tool result must be at least 150 tokens, so short fragments a reader takes in at a glance are
+left alone. The reference names the earlier result and its lines:
+\texttt{[identical to \#4 lines 1-212 (bash: adventure.py look)]}.
+\item \textbf{Near-repeats.} MinHash signatures over word shingles, with locality-sensitive hashing, propose earlier
+blocks that resemble the new one, and exact Jaccard similarity confirms them. A line diff, then a word diff inside
+changed lines, lists every difference, for example \texttt{"moves": [-51-][+53+]}.
+\item \textbf{Repeated lines.} A line repeated many times in a row is written once, with its count.
+\end{enumerate}
+A \texttt{recall} tool returns the original of any shortened result. A one-sentence note in the system prompt says
+that references stand for exact copies of text still visible earlier in the conversation. A decoder rebuilds every
+shortened result from its references and fails the run if the rebuilt text doesn't match.
+
+\textbf{What we did not change.} The model, the agent loop, pi's tools, the task files, prompts and verifiers.
+
+\textbf{Known limitations of this version.} We report them because they bear on how the results should be read.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Diff markers are not escaped.} A line whose own text looks like the diff's \texttt{[-...-]} or
+\texttt{[+...+]} markers can't be rebuilt exactly. The decoder catches this and stops the run. It happened once in
+our runs (section 0).
+\item \textbf{Unique call ids assumed.} Tool results are keyed by the model's tool-call id. A model that reuses ids
+breaks this. DeepSeek, used here, does not reuse them.
+\end{itemize}
+
+
+\section*{7. Evaluation Metrics}
+% Your 2--3 primary metrics, why, and how stable they are across repeats.
+
+All of Task 0's measurements are reported (section 0). The three primary metrics are:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \textbf{Runs right (Accuracy)}, from the course's verifiers. The rewrite must not cost accuracy.
+\item \textbf{Uncached input tokens per run.} This is the new text entering the context, which the rewrite acts on
+directly. It is the hypothesis's own measure.
+\item \textbf{Cost per run}, at the provider's prices with its cache discount. It shows whether the saving survives
+the model's reaction to it: extra calls, \texttt{recall} calls and re-reading.
+\end{enumerate}
+Alongside them we report total input (including cached tokens), tool calls, \texttt{recall} calls, and the share of
+tool-result text the cleaner removed.
+
+\textbf{Stability.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Three runs per case} on each harness.
+\item \textbf{Per-case comparisons,} not only totals. For each task we report how many of its 10 cases favour
+\texttt{pi-alt} (means of the 3 runs) and a sign-test p-value, so one long run can't carry a result.
+\item \textbf{Medians beside means.}
+\end{itemize}
+
+\textbf{Other sources of variation.} Runs of the same harness vary by themselves. During development, an A/A check
+(the cleaner switched off, against \texttt{pi}) showed input tokens differing greatly between
+identical setups. This comes naturally from the probabilistic nature of the models. We therefore read
+per-case differences on the tasks with caution, and rely on the direction across cases. Provider-side caching varies
+too, which is why uncached and total input are reported separately. Model, settings, cases and task versions are held
+fixed (section 5).
+
+\section*{8. Experimental Results}
+% 1--2 paragraphs per task: your method against the baseline on the same model.
+
+All comparisons are on \texttt{deepseek-v4.1-flash-1017}, on the same cases, with 30 runs per harness per task.
+
+\IfFileExists{main_plot.pdf}{\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{main_plot.pdf}
+\caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+\end{figure}}{}
+
+\textbf{Summary.} Changes of \texttt{pi-alt} against \texttt{pi}, means per run. The last column is the number of
+cases (of 10) whose mean uncached input was lower with \texttt{pi-alt}.
+
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccrrrc@{}}
+\toprule
+Task & Right (pi) & Right (pi-alt) & Uncached input & Total input & Cost & Cases favouring pi-alt\\
+\midrule
+support-refund-desk & \SupportRightPi & \SupportRightAlt & \SupportUncached & \SupportTotalInput & \SupportCost & \SupportCasesBetter\\
+royalty-statement-audit & \RoyaltyRightPi & \RoyaltyRightAlt & \RoyaltyUncached & \RoyaltyTotalInput & \RoyaltyCost & \RoyaltyCasesBetter\\
+review-stocking-screen & \ReviewsRightPi & \ReviewsRightAlt & \ReviewsUncached & \ReviewsTotalInput & \ReviewsCost & \ReviewsCasesBetter\\
+ci-triage & \CIRightPi & \CIRightAlt & \CIUncached & \CITotalInput & \CICost & \CICasesBetter\\
+unit-inspections & \InspectRightPi & \InspectRightAlt & \InspectUncached & \InspectTotalInput & \InspectCost & \InspectCasesBetter\\
+stock-discrepancies & \StockRightPi & \StockRightAlt & \StockUncached & \StockTotalInput & \StockCost & \StockCasesBetter\\
+tessaly-upgrade-plan & \UpgradeRightPi & \UpgradeRightAlt & \UpgradeUncached & \UpgradeTotalInput & \UpgradeCost & \UpgradeCasesBetter\\
+adventure-walkthrough & \AdventureRightPi & \AdventureRightAlt & \AdventureUncached & \AdventureTotalInput & \AdventureCost & \AdventureCasesBetter\\
+cancelled-subscriptions & \SubsRightPi & \SubsRightAlt & \SubsUncached & \SubsTotalInput & \SubsCost & \SubsCasesBetter\\
+fixture-clashes & \FixturesRightPi & \FixturesRightAlt & \FixturesUncached & \FixturesTotalInput & \FixturesCost & \FixturesCasesBetter\\
+\midrule
+All ten tasks (300 runs each) & \AllRightPi & \AllRightAlt & \PooledUncached & \PooledTotalInput & \PooledCost & \CasesUncached\\
+\bottomrule
+\end{tabular}}
+
+Over the 70 cases, mean uncached input was lower with \texttt{pi-alt} in \CasesUncached{} (sign test \CasesUncachedP)
+and mean cost in \CasesCost{} (\CasesCostP).
+
+\textbf{support-refund-desk.} Both harnesses were right on all 30 runs. \texttt{pi-alt} removed 21\% of the tool
+output it received, mostly quoted email history and help articles fetched for several customers. Uncached input fell
+by 21\%, lower on 9 of 10 cases (sign test $p=0.02$; median $-11\%$). Total input fell by 14\% and cost by 11\%, with
+cost lower on 7 of 10 cases. The model made no \texttt{recall} calls and only 6 re-reads in 30 runs.
+
+\textbf{royalty-statement-audit.} Both harnesses were right on all 30 runs, and \texttt{pi-alt} removed 25.5\% of
+the tool output. But uncached input fell only 5\% (4 of 10 cases), total input rose 7\% and cost was unchanged
+($-1\%$). The model made 7 \texttt{recall} calls and 17 re-reads after exact references, and slightly more tool
+calls (+7\%). Each extra call re-sends the context, which cancelled the saving. Every statement is evidence here: the
+audit checks figures line by line, and the model went back to see the reprinted tables rather than trust the
+references.
+
+\textbf{review-stocking-screen.} \texttt{pi-alt} was right on 29 of 30 runs against 28 for \texttt{pi}; both missed
+case 010 in the same way. Uncached input fell 12\% (6 of 10 cases), total input 2\%, and cost rose 2\%. The repeated
+text is mixed. Every page's rating summary is background. The spam copies are evidence: they must be recognised and
+counted out, and the model re-read 15 times after exact references.
+
+\textbf{ci-triage.} \texttt{pi-alt} was right on 27 of 30 runs against 25; the misses are the same cases on both.
+Uncached input fell 27\%, total input 24\% and cost 14\%, with both uncached input and cost lower on 8 of 10 cases
+(sign test $p=0.11$ each; median total input $-9\%$). The saving is the runner, set-up and install steps that every
+log repeats. Timestamps matter:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{without timestamps:} \texttt{pi-alt} removed 10.7\% of tool output, uncached input fell 31\% and cost
+20\%;
+\item \textbf{with a timestamp on every line:} no two set-up lines match exactly, so it removed 7.2\%, uncached input
+fell 22\% and cost only 6\%.
+\end{itemize}
+
+\textbf{unit-inspections.} The largest saving. \texttt{pi-alt} removed 29\% of tool output, uncached input fell
+46\%, lower on 9 of 10 cases ($p=0.02$; median $-53\%$), total input fell 24\%, and cost fell 13\% (8 of 10 cases).
+Accuracy was 30/30 against 29/30. The repeated text is almost entirely the building's checklist of passing items,
+and the model made no recall calls. Output rose 15\%.
+
+\textbf{stock-discrepancies.} \texttt{pi} was right on 30 runs and \texttt{pi-alt} on 29: its one miss is the
+harness failure described in section 0. \texttt{pi-alt} removed 10.8\% of the tool output. Uncached input fell 6\%
+(6 of 10 cases), total input 7\%, and cost 4\%, with cost lower on 8 of 10 cases. The daily count sheets repeat
+mostly unchanged products, but the cleaner removed comparatively little of them. Unchanged products are likely
+interrupted by changed ones too often to form the long runs of lines it replaces. So the saving is small but in the
+right direction.
+
+\textbf{tessaly-upgrade-plan.} Both harnesses were right on all 30 runs. \texttt{pi-alt} removed 48\% of the tool
+output, the most of any task, and uncached input fell 28\%, lower on all 10 cases ($p=0.002$). But the model made
+33\% more tool calls and 1.1 \texttt{recall} calls per run, so total input rose 4\% and cost was unchanged. The new
+text entering the context fell sharply. Extra calls, each re-sending the whole context, used up the saving.
+
+\textbf{adventure-walkthrough.} \texttt{pi-alt} removed 26.2\% of the tool output, mostly rooms reprinted on
+revisits. Uncached input fell 35\%, lower on all 10 cases (sign test $p=0.002$), total input fell 15\%, and cost fell
+9\% (lower on 7 of 10 cases). The model made the same number of tool calls, and 18 \texttt{recall} calls in 30 runs.
+\texttt{pi} was right on 28 runs and \texttt{pi-alt} on 27. Every walkthrough reached the good ending; the misses are
+``quickest way'' cases where the walkthrough was one or two commands too long (case 010 twice on each harness, and
+case 004 once on \texttt{pi-alt}).
+
+\textbf{cancelled-subscriptions.} Both harnesses were right on all 30 runs, and \texttt{pi-alt} removed only 0.4\% of
+the tool output. In almost every run, the agent saved the bank data's JSON pages to files and computed with scripts,
+so almost no repeated text reached the context. Uncached input (+3\%) and cost (+4\%) were unchanged within noise: 6
+of 10 cases favoured \texttt{pi-alt} on each ($p=0.75$). Total input rose 16\% from a few long runs; the median fell
+6\%. This task shows that the method does nothing, and costs little, when the agent keeps the data out of its context.
+
+\textbf{fixture-clashes.} Both harnesses were right on all 30 runs. \texttt{pi-alt} removed 14.1\% of the tool output:
+the near-identical republished fixture lists, in the two-thirds of runs that printed them. Uncached input fell 5\%,
+but only 3 of 10 cases favoured \texttt{pi-alt}, and the model made 10\% more tool calls, so total input rose 4\% and
+cost was unchanged. Comparing versions to find which one caused each clash makes this repetition evidence, and the
+result resembles royalty's.
+
+
+% \begin{figure}[ht]
+%   \centering
+%   \includegraphics[width=\linewidth]{main_plot.pdf}
+%   \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+% \end{figure}
+
+% 1 paragraph: what the experiments show and why the evidence supports it.
+
+\section*{9. Conclusion}
+The experiments support the hypothesis. On ten tasks whose tool output repeats naturally, replacing repeated text
+with references to where it first appeared lowered the new tokens entering the context by about 20\% over 300 runs
+per harness. Uncached input was lower on 71 of 100 cases (sign test $p<0.001$) and lower on average on nine of the ten
+tasks, with no loss of accuracy: \texttt{pi-alt} got \PiAltDeepseekVFourOneFlashOneZeroOneSevenRight{} of
+\PiAltDeepseekVFourOneFlashOneZeroOneSevenRuns{} runs right, against \PiDeepseekVFourOneFlashOneZeroOneSevenRight{}
+of \PiDeepseekVFourOneFlashOneZeroOneSevenRuns{} for \texttt{pi}. The only task without a saving,
+\texttt{cancelled-subscriptions}, is the one where agents kept the data in files, so almost nothing repeated in their
+context. The saving reached cost where the repeated text is background and the model took the references at their
+word: support emails ($-11\%$), the text adventure ($-9\%$), CI logs ($-14\%$), inspection reports ($-13\%$) and stock
+counts ($-4\%$); over all runs cost fell by about 4\%, lower on 61 of 100 cases ($p=0.04$). Where the repeated text
+was evidence the model wanted to see again (royalty statements, review spam, fixture versions compared to find a
+change), or where it made many more tool calls (release notes), it re-read or recalled the text, and cost came out
+about even. The evidence therefore supports a
+narrower claim than ``always cheaper'': the method reliably cuts what enters the context, and turns that into lower
+cost when the repeated text is background.
+
+\end{document}

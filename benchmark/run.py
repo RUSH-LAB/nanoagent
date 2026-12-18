@@ -89,14 +89,22 @@ TOKENS = ("prompt_tokens", "completion_tokens", "cached_tokens", "cache_write_to
 
 
 class Harness(Enum):
-    """The harnesses with a runner of their own in harnesses.py (pi's in pi-runner/): the provided five and any
-    added (README.md, "Adding or improving a harness"). A run's harness is one of them or a variant of one (:func:`variant`)."""
+    """The harnesses with a runner of their own in harnesses.py (pi's in pi-runner/, pi-alt's in pi-dedup-runner/): the
+    provided five and any added (README.md, "Adding or improving a harness"). A run's harness is one of them or a variant
+    of one (:func:`variant`)."""
 
     CLAUDE = "claude"
     CODEX = "codex"
     HERMES = "hermes"
     PI = "pi"
     DSH = "dsh"
+    # pi with a context cleaner rewriting each new tool result before the model sees it (README.md, "A run"), under
+    # a name that tells the model nothing: a run's workspace path, which the model sees, holds the harness's name.
+    PI_ALT = "pi-alt"
+
+
+# The harnesses a pi runner runs, each with its runner's folder in benchmark/.
+PI_RUNNERS = {Harness.PI.value: "pi-runner", Harness.PI_ALT.value: "pi-dedup-runner"}
 
 
 def variant(harness: str) -> dict[str, Any] | None:
@@ -165,10 +173,17 @@ class HarnessOptions(Config):
 
     sandbox: str | None = None
     tools: str | None = None
+    # pi-alt's context cleaner (pi-dedup-runner/src/dedup/): its mode (repeats), its note on references in the system
+    # prompt (dedup_note), and its local rule (dedup_same_output: local): any reference into the same tool output
+    # replaces at least dedup_same_output_min_tokens.
+    dedup: str | None = None
+    dedup_note: bool | None = None
+    dedup_same_output: str | None = None
+    dedup_same_output_min_tokens: int | None = None
     # The folder of the harness's home it reads skills from, where the run installs the case's skill.
     skills: str = MISSING
 
-    def given(self) -> dict[str, str]:
+    def given(self) -> dict[str, str | bool | int]:
         return {name: value for name, value in vars(self).items() if value is not None}
 
 
@@ -323,14 +338,17 @@ def run_prefix(plugin: str, task_code_hash: str, benchmark_version: str, case: s
 def harness_version(harness: str) -> str:
     """The release of the harness a run uses, known before it starts: the npm release benchmark/harnesses-npm
     installs (claude, codex, dsh), the hermes-agent release pyproject.toml pins, and the PI release benchmark/pi-runner
-    bundles. A run's runner reports the same release (record checks it). A variant's is its base's and the code hash
+    bundles; pi-alt's is the PI release benchmark/pi-dedup-runner bundles and the code hash of its src/,
+    <release>+<8 hex>. A run's runner reports the same release (record checks it). A variant's is its base's and the code hash
     of harnesses/<harness>/ (plugins.code_hash), <release>+<8 hex>, so a changed variant starts its runs afresh."""
     if variant(harness) is not None:
         return f"{harness_version(base(harness))}+{plugins.code_hash(HARNESSES / harness)}"
     if harness == "hermes":
         return importlib.metadata.version("hermes-agent")
-    if harness == "pi":
-        return json.loads((HERE / "pi-runner/node_modules/@earendil-works/pi-coding-agent/package.json").read_text(encoding="utf-8"))["version"]
+    if harness in PI_RUNNERS:
+        folder = HERE / PI_RUNNERS[harness]
+        release = json.loads((folder / "node_modules/@earendil-works/pi-coding-agent/package.json").read_text(encoding="utf-8"))["version"]
+        return release if harness == "pi" else f"{release}+{plugins.code_hash(folder / 'src')}"
     return npm_version(harness)
 
 
@@ -415,7 +433,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     if servers := mcp_servers(harness):
         options["mcp_servers"] = json.dumps(servers)
     (raw / runner_name).mkdir()
-    command = ["node", str(HERE / "pi-runner/dist/index.js")] if runner_name == "pi" else [sys.executable, "-P", "-c", RUNNER, str(HERE / "profiler.py"), str(HERE / "harnesses.py"), runner_name]
+    command = ["node", str(HERE / PI_RUNNERS[runner_name] / "dist/index.js")] if runner_name in PI_RUNNERS else [sys.executable, "-P", "-c", RUNNER, str(HERE / "profiler.py"), str(HERE / "harnesses.py"), runner_name]
     timeline: list[dict[str, Any]] = []
     started = wall = used = None
     result: RunnerResult | None = None

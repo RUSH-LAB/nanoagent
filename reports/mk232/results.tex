@@ -1,0 +1,119 @@
+% Generated from final-runs-everything.csv (pi and pi-alt, deepseek-v4.1-flash-1017, 3 runs x 10 cases per task).
+% Regenerate rather than edit by hand. Changes are pi-alt against pi, means per run.
+\providecommand{\tbd}{\textbf{TBD}}
+\newcommand{\SupportRightPi}{30/30}
+\newcommand{\SupportRightAlt}{30/30}
+\newcommand{\SupportUncached}{$-21\%$}
+\newcommand{\SupportTotalInput}{$-14\%$}
+\newcommand{\SupportCost}{$-11\%$}
+\newcommand{\SupportCasesBetter}{9 of 10}
+\newcommand{\SupportCostCases}{7 of 10}
+\newcommand{\SupportRemoved}{21.0\%}
+\newcommand{\SupportRecalls}{0}
+\newcommand{\SupportToolCalls}{$-10\%$}
+\newcommand{\AdventureRightPi}{28/30}
+\newcommand{\AdventureRightAlt}{27/30}
+\newcommand{\AdventureUncached}{$-35\%$}
+\newcommand{\AdventureTotalInput}{$-15\%$}
+\newcommand{\AdventureCost}{$-9\%$}
+\newcommand{\AdventureCasesBetter}{10 of 10}
+\newcommand{\AdventureCostCases}{7 of 10}
+\newcommand{\AdventureRemoved}{26.2\%}
+\newcommand{\AdventureRecalls}{18}
+\newcommand{\AdventureToolCalls}{$\pm0\%$}
+\newcommand{\RoyaltyRightPi}{30/30}
+\newcommand{\RoyaltyRightAlt}{30/30}
+\newcommand{\RoyaltyUncached}{$-5\%$}
+\newcommand{\RoyaltyTotalInput}{$+7\%$}
+\newcommand{\RoyaltyCost}{$-1\%$}
+\newcommand{\RoyaltyCasesBetter}{4 of 10}
+\newcommand{\RoyaltyCostCases}{5 of 10}
+\newcommand{\RoyaltyRemoved}{25.5\%}
+\newcommand{\RoyaltyRecalls}{7}
+\newcommand{\RoyaltyToolCalls}{$+7\%$}
+\newcommand{\ReviewsRightPi}{28/30}
+\newcommand{\ReviewsRightAlt}{29/30}
+\newcommand{\ReviewsUncached}{$-12\%$}
+\newcommand{\ReviewsTotalInput}{$-2\%$}
+\newcommand{\ReviewsCost}{$+2\%$}
+\newcommand{\ReviewsCasesBetter}{6 of 10}
+\newcommand{\ReviewsCostCases}{4 of 10}
+\newcommand{\ReviewsRemoved}{18.4\%}
+\newcommand{\ReviewsRecalls}{4}
+\newcommand{\ReviewsToolCalls}{$+6\%$}
+\newcommand{\CIRightPi}{25/30}
+\newcommand{\CIRightAlt}{27/30}
+\newcommand{\CIUncached}{$-27\%$}
+\newcommand{\CITotalInput}{$-24\%$}
+\newcommand{\CICost}{$-14\%$}
+\newcommand{\CICasesBetter}{8 of 10}
+\newcommand{\CICostCases}{8 of 10}
+\newcommand{\CIRemoved}{9.3\%}
+\newcommand{\CIRecalls}{0}
+\newcommand{\CIToolCalls}{$-4\%$}
+\newcommand{\InspectRightPi}{29/30}
+\newcommand{\InspectRightAlt}{30/30}
+\newcommand{\InspectUncached}{$-46\%$}
+\newcommand{\InspectTotalInput}{$-24\%$}
+\newcommand{\InspectCost}{$-13\%$}
+\newcommand{\InspectCasesBetter}{9 of 10}
+\newcommand{\InspectCostCases}{8 of 10}
+\newcommand{\InspectRemoved}{29.2\%}
+\newcommand{\InspectRecalls}{0}
+\newcommand{\InspectToolCalls}{$+8\%$}
+\newcommand{\StockRightPi}{30/30}
+\newcommand{\StockRightAlt}{29/30}
+\newcommand{\StockUncached}{$-6\%$}
+\newcommand{\StockTotalInput}{$-7\%$}
+\newcommand{\StockCost}{$-4\%$}
+\newcommand{\StockCasesBetter}{6 of 10}
+\newcommand{\StockCostCases}{8 of 10}
+\newcommand{\StockRemoved}{10.8\%}
+\newcommand{\StockRecalls}{3}
+\newcommand{\StockToolCalls}{$-1\%$}
+\newcommand{\UpgradeRightPi}{30/30}
+\newcommand{\UpgradeRightAlt}{30/30}
+\newcommand{\UpgradeUncached}{$-28\%$}
+\newcommand{\UpgradeTotalInput}{$+4\%$}
+\newcommand{\UpgradeCost}{$\pm0\%$}
+\newcommand{\UpgradeCasesBetter}{10 of 10}
+\newcommand{\UpgradeCostCases}{5 of 10}
+\newcommand{\UpgradeRemoved}{48.1\%}
+\newcommand{\UpgradeRecalls}{34}
+\newcommand{\UpgradeToolCalls}{$+33\%$}
+\newcommand{\SubsRightPi}{30/30}
+\newcommand{\SubsRightAlt}{30/30}
+\newcommand{\SubsUncached}{$+3\%$}
+\newcommand{\SubsTotalInput}{$+16\%$}
+\newcommand{\SubsCost}{$+4\%$}
+\newcommand{\SubsCasesBetter}{6 of 10}
+\newcommand{\SubsCostCases}{6 of 10}
+\newcommand{\SubsRemoved}{0.4\%}
+\newcommand{\SubsRecalls}{0}
+\newcommand{\SubsToolCalls}{$+2\%$}
+\newcommand{\FixturesRightPi}{30/30}
+\newcommand{\FixturesRightAlt}{30/30}
+\newcommand{\FixturesUncached}{$-5\%$}
+\newcommand{\FixturesTotalInput}{$+4\%$}
+\newcommand{\FixturesCost}{$\pm0\%$}
+\newcommand{\FixturesCasesBetter}{3 of 10}
+\newcommand{\FixturesCostCases}{3 of 10}
+\newcommand{\FixturesRemoved}{14.1\%}
+\newcommand{\FixturesRecalls}{6}
+\newcommand{\FixturesToolCalls}{$+10\%$}
+% Pooled over all ten tasks (300 runs per harness; sign tests over the 100 cases' means), and run totals.
+\providecommand{\AllRightPi}{290/300}
+\providecommand{\AllRightAlt}{292/300}
+\providecommand{\PooledUncached}{$-20.0\%$}
+\providecommand{\PooledTotalInput}{$-5.8\%$}
+\providecommand{\PooledCost}{$-3.8\%$}
+\providecommand{\PooledOutput}{$+5.1\%$}
+\providecommand{\PooledToolCalls}{$+6.1\%$}
+\providecommand{\CasesUncached}{71 of 100}
+\providecommand{\CasesUncachedP}{$p<0.001$}
+\providecommand{\CasesCost}{61 of 100}
+\providecommand{\CasesCostP}{$p=0.04$}
+\providecommand{\CasesTotal}{62 of 100}
+\providecommand{\CasesTotalP}{$p=0.02$}
+\providecommand{\TotalRuns}{600}
+\providecommand{\TotalCost}{13.35}

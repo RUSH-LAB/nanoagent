@@ -62,4 +62,7 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   hermes: {skills: .hermes/skills}
   # benchmark/pi-runner/, built by install.sh; with PI's coding tools.
   pi: {tools: coding, skills: .pi/agent/skills}
+  # benchmark/pi-dedup-runner/, pi's runner with a context cleaner (its src/dedup/), built by install.sh: pi's options,
+  # the cleaner's repeats mode, its note on references, and the local rule at 150 tokens.
+  pi-alt: {tools: coding, skills: .pi/agent/skills, dedup: repeats, dedup_note: true, dedup_same_output: local, dedup_same_output_min_tokens: 150}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}
