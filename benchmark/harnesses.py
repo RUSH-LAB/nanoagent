@@ -1,5 +1,5 @@
 """The coding harnesses: how the benchmark runs one, and the runners of claude, codex, hermes and dsh
-(pi's is pi-runner/, in JavaScript).
+(pi's is pi-runner/, in JavaScript, and pi-alt's its fork with a context cleaner, pi-dedup-runner/).
 
 A runner is a process speaking one JSONL protocol: it reads one request line, ``{"protocol":
 "taskbench.runner.v1", "request": {"input", "workspace", ...}, "options": {...}}``, prints progress
@@ -265,7 +265,8 @@ def coding_environment(workspace: Path, private: Path, *, credentials: dict[str,
     # The runners and their runtimes: of benchmark/, only the files and folders they read (run.RUNNER).
     readable = {
         *reads, Path(sys.base_prefix), Path(sys.prefix), Path(sys._base_executable).parent.parent,
-        HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json", NPM,
+        HERE / "harnesses.py", HERE / "profiler.py", HERE / "pi-runner/dist", HERE / "pi-runner/node_modules", HERE / "pi-runner/package.json",
+        HERE / "pi-dedup-runner/dist", HERE / "pi-dedup-runner/node_modules", HERE / "pi-dedup-runner/package.json", NPM,
     }
     search = [*([] if venv is None else [venv / "bin"]), bin_folder, Path(sys.executable).parent, Path(sys.base_prefix) / "bin"]
     if venv is not None:

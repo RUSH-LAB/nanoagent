@@ -1,0 +1,57 @@
+% The final report. Copy this folder to reports/<NetID>/, fill in report.yaml, then from the repo's top:
+%   uv run --with matplotlib reports/<NetID>/make_numbers.py    (writes numbers.tex, task0.tex, main_plot.pdf)
+%   cd reports/<NetID> && latexmk -pdf report.tex               (writes report.pdf)
+% Every number in the text is a macro from numbers.tex: never type one by hand.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{numbers.tex}
+
+\title{Your title: the idea in a few words}
+\author{NetIDs: netid1, netid2, netid3}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{0. Explore and Evaluate the Benchmark (Task 0)}
+% The reference harnesses on your tasks (5 per team member) on two or more models, with the sweep commands; what succeeds, what fails and why.
+Each table has one row per model and harness: the mean over its runs of cached, input and output tokens and latency, and the runs right. Below it, every failed run with the verifier's reason or the harness's error. These \TotalRuns{} runs cost \$\TotalCost{} in all.
+
+\input{task0.tex}
+
+\section*{1. Task Selection}
+% 1--2 paragraphs: your tasks (5 per team member), what each involves, and why they test your hypothesis.
+
+\section*{2. Task Validation}
+% How each verifier computes the answer with code and why it catches every corner case; the prompts of verifiers you wrote or changed.
+
+\section*{3. Your Idea and Hypothesis}
+% 1--2 paragraphs: the idea, a concrete hypothesis, and the mechanism behind the expected improvement.
+
+\section*{4. Dataset Design and Variation}
+% Why your tasks suffice, how they vary, and how the evaluation measures your idea and not something else.
+
+\section*{5. Baseline and Fair Comparisons}
+% The baseline (with links), its numbers, and the same model, cases and settings for both.
+
+\section*{6. Harness Modifications}
+% Exactly what you changed in the harness and where it fits.
+
+\section*{7. Evaluation Metrics}
+% Your 2--3 primary metrics, why, and how stable they are across repeats.
+
+\section*{8. Experimental Results}
+% 1--2 paragraphs per task: your method against the baseline on the same model.
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{main_plot.pdf}
+  \caption{Runs right and mean input tokens per run, by task and harness (\texttt{make\_numbers.py}).}
+\end{figure}
+
+\section*{9. Conclusion}
+% 1 paragraph: what the experiments show and why the evidence supports it.
+
+\end{document}
