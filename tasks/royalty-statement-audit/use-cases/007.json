@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm the executor of my late father's estate. He was Bernard Achebe-Lowell, the historian, and his last book, Salt Roads, is published by Larkspur & Quill. For the estate accounts I need to know whether his 2025 royalties were paid correctly. The publisher gave me access to his author portal and it's open on this computer. They also sent some kind of corrected statement in the fall, which I don't really understand. Could you tell me what should have been paid for 2025, what was paid, and the difference?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/007/.portal/account.bin"
+  }
+}

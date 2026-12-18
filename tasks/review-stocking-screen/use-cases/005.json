@@ -1,0 +1,7 @@
+{
+  "prompt": "We're deciding between two pairs of wireless earbuds for the counter display by the till. The Sonelle ones are apparently selling like crazy at other shops, but I want to go by our review screen like we always do. Which one should we carry?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/005/.reviews/catalog.bin"
+  }
+}

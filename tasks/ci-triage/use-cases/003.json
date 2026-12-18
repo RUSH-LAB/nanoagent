@@ -1,0 +1,7 @@
+{
+  "prompt": "The shipments pipeline build keeps failing and nobody has touched the parquet writer in weeks, so I'm a bit lost. Could you dig through CI and tell me which tests are genuinely broken, from which build, and what broke them? Flag anything that's only flaky too.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/003/.ci/ci.bin"
+  }
+}

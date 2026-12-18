@@ -1,0 +1,7 @@
+{
+  "prompt": "My first novel, The Orchard at Low Tide, came out with Harrow & Finch in the fall of 2024, and I've been getting a royalty payment every quarter since. People keep telling me it's selling really well, especially over the holidays, but the 2025 payments look low to me and I honestly can't follow their statements. Their author portal is set up on this laptop. Could you go through 2025 and tell me whether they paid me what they should have?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/001/.portal/account.bin"
+  }
+}

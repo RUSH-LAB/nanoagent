@@ -1,0 +1,7 @@
+{
+  "prompt": "From Dana this morning: \"Before we commit to a stand mixer for the spring catalogue, can someone check whether any of the three we sampled actually gets through the review screen? If none of them do, we'll skip mixers this time.\" Could you take this one?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/008/.reviews/catalog.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from my agent, can you take care of it? \"Jo, before we sit down with Haverford in March I'd like to be sure your 2025 royalties on A Season of Iron and Lace were right. Could you get me what they should have paid you for 2025, what they actually paid, and the difference?\" The Haverford author portal is open on my laptop.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/010/.portal/account.bin"
+  }
+}

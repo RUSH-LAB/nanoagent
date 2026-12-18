@@ -1,0 +1,7 @@
+{
+  "prompt": "Our astronomy club has a little observatory adventure game on the clubhouse computer, and at the next meeting we're racing to see who can finish it in the fewest moves. Could you finish it and tell me the fewest-moves solution, so I've got something to check everyone's attempts against?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/006/.adventure/save.bin"
+  }
+}

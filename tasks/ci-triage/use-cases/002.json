@@ -1,0 +1,7 @@
+{
+  "prompt": "Ugh, our CI has been failing since early last week and I just got back from leave. We build on Linux and on Windows (the Windows build is for the front-desk sync agent). Somebody re-ran a couple of builds hoping they'd go green, which obviously didn't help. Before I start reverting things, could you look through the runs and sort out which failures are real, when each started and what caused it, versus the ones that are just flaky?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/002/.ci/ci.bin"
+  }
+}

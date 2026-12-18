@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm on my phone at the trade show so I can't dig through the inbox myself. Could you check the refund requests waiting in our support inbox and tell me who we refund and how much? I'll approve them from here.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".support/desk.bin": "use-cases/files/009/.support/desk.bin"
+  }
+}

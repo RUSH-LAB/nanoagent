@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one before Friday's release. Our back office builds on both Linux and Windows (the Windows side is for the till bridge in the cafés), and main has been failing most of the week. Can you go through the CI history and tell me which tests are genuinely broken, since which build, on which platform and what caused each one, and which are just flaky? I only want to spend time fixing what's real.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/007/.ci/ci.bin"
+  }
+}

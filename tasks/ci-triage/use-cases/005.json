@@ -1,0 +1,7 @@
+{
+  "prompt": "Main has been failing on both the Linux and Windows builds for over a week. I need a short write-up for standup tomorrow: which tests are actually broken, when they started failing and what caused it, and which failures are flaky noise we can ignore for now.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/005/.ci/ci.bin"
+  }
+}

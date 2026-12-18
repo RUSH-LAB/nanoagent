@@ -1,0 +1,7 @@
+{
+  "prompt": "Volunteer shifts CI is red again and I've already re-run the last build twice. Which tests are broken, since when and what broke them, and which ones are just flaky?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/010/.ci/ci.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I handle the money in our house and I'm trying to make sense of my wife Ruth's cookbook royalties. Her book is Cast Iron Sundays, with Meadowlark Press. She finally earned out her advance in 2025 and we got one payment in November, and then nothing came in February, and nobody at Meadowlark has answered her email. Her author account on their site is logged in on this computer. Can you go through her 2025 statements and tell us what she should have been paid for the year, what actually came in, and the difference?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/002/.portal/account.bin"
+  }
+}

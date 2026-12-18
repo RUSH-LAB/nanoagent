@@ -1,0 +1,7 @@
+{
+  "prompt": "I do the buying for a little kitchen shop and we've only got one shelf slot open for an air fryer this season. There are three on the shortlist in the review tool. Could you put them through our review screen and tell me which one gets the slot?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/001/.reviews/catalog.bin"
+  }
+}

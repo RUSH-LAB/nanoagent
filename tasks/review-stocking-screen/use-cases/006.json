@@ -1,0 +1,7 @@
+{
+  "prompt": "Hal wants one space heater on the end cap for the winter and asked me to run his three picks through the review screen before he orders. Which one makes the cut?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/006/.reviews/catalog.bin"
+  }
+}

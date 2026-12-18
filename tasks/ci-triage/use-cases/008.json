@@ -1,0 +1,7 @@
+{
+  "prompt": "Is anything actually broken on main? The newsroom build has been going red on and off since Thursday and the desk keeps asking me whether it's safe to deploy. People have been hitting re-run a lot and I honestly can't tell anymore what's real, so before I tell them anything I'd like a proper answer: what's really broken and what's just flaky noise.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".ci/ci.bin": "use-cases/files/008/.ci/ci.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I've got the supplier on the phone at 3 and I still haven't picked a kettle. Can you run the three we're looking at through the review screen and tell me which one to order? Give me the numbers for each too, in case they push back.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/003/.reviews/catalog.bin"
+  }
+}

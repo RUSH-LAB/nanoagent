@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm doing a lesson on old text adventures with my Year 8s next week and I've set them up with a little mining game, the one where you start at the top of an abandoned pit. Trouble is I've never actually finished it myself. It's installed on this computer. Could you play it to the end and give me the list of commands that gets you out, so I can put it on a handout for anyone who gets hopelessly lost?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".adventure/save.bin": "use-cases/files/002/.adventure/save.bin"
+  }
+}

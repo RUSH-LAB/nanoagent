@@ -1,0 +1,7 @@
+{
+  "prompt": "Coffee grinders are the last category I need to settle before the holiday order goes in. There are four candidates. Same review screen as always please, and tell me which one we stock.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/010/.reviews/catalog.bin"
+  }
+}

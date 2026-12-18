@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm preparing Owen Treadwell's 2025 tax return and need to reconcile his royalty income from Bramblecote Books for his hiking guide, Ridgelines, before I book it. His author portal is open in this folder. From the statements and his contract, please work out what Bramblecote should have paid him for 2025, what they actually paid him for those quarters, and any difference.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".portal/account.bin": "use-cases/files/004/.portal/account.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Run the robot vacuums through the review screen and tell me which one to stock.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".reviews/catalog.bin": "use-cases/files/004/.reviews/catalog.bin"
+  }
+}
