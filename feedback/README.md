@@ -24,6 +24,8 @@ The staff review of the student tasks: one file per task, `<verdict>/<task>.md`,
 - [unreasonable](unreasonable/): dropped
 - [visual-game](visual-game/README.md): games, puzzles and picture tasks, kept apart from the other drops; their decisions are unchanged
 
+[not-accepted-prs.md](not-accepted-prs.md) lists the pull requests that were not accepted, with the reason for each.
+
 | Task | Verdict | Author | Reviewers | Reviewed | PR updates |
 |---|---|---|---|---|---|
 | [access-control-policy-evaluator](done/access-control-policy-evaluator.md) | done | Wyatt Bellinger (WyattBellinger) | Zeyu, Anshu | [ ] | #100 ✓ |
