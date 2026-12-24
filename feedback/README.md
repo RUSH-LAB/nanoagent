@@ -18,6 +18,8 @@ The reviews with any other verdict (duplicates, not-merged, technical, unreasona
 
 [pull-requests.md](pull-requests.md) lists the students' pull requests, each with its outcome.
 
+[student-adjustments.md](student-adjustments.md) lists the harness adjustments students made, each with its measured effect.
+
 | Task | Verdict | Author | Reviewers | Reviewed | PR updates |
 |---|---|---|---|---|---|
 | [access-control-policy-evaluator](done/access-control-policy-evaluator.md) | done | Wyatt Bellinger (WyattBellinger) | Zeyu, Anshu | [ ] | #100 ✓ |
