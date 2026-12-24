@@ -20,6 +20,8 @@ The reviews with any other verdict (duplicates, not-merged, technical, unreasona
 
 [student-adjustments.md](student-adjustments.md) lists the harness adjustments students made, each with its measured effect.
 
+[revise-needed-plan.md](revise-needed-plan.md) and [mergeable-plan.md](mergeable-plan.md) are proposed plans, one row per task: what is left to revise, and what would merge where.
+
 | Task | Verdict | Author | Reviewers | Reviewed | PR updates |
 |---|---|---|---|---|---|
 | [access-control-policy-evaluator](done/access-control-policy-evaluator.md) | done | Wyatt Bellinger (WyattBellinger) | Zeyu, Anshu | [ ] | #100 ✓ |
