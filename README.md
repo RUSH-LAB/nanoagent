@@ -18,7 +18,7 @@ A run builds its task's Python environment offline, from the packages in `.cache
 
 `./run.sh review` (`benchmark/review.py`, `benchmark/review.yaml`) writes, with no model call, an index of the tasks, searchable, with chips for dates that move with the run and a live service, and a page per task with its skill's description and `## Output format` and each case's prompt, attachments and EXPECTED behind a click, in light and dark. A case is shown as a run started now gets it, a relative one rendered for today, and its EXPECTED is computed as a run computes it, by its verifier in its task's env/. It prints the site's path, and fails if a verifier cannot compute EXPECTED or a link points at nothing.
 
-Course staff's next announcement to students is in `announcement/`: `final-project.md`, the benchmark update and the final project, and `handoff.md`, how to hand the final project to a coding agent.
+Course staff's next announcement to students is in `appendix/announcement/`: `final-project.md`, the benchmark update and the final project, and `handoff.md`, how to hand the final project to a coding agent. The students' harnesses (variants) and final reports are kept as a record in `appendix/student/harnesses/<name>/` and `appendix/student/reports/<NetID>/`; the benchmark does not run those harnesses.
 
 ## A task
 
@@ -121,7 +121,7 @@ The benchmark runs every harness in a Linux sandbox (bubblewrap), so on Windows 
    curl -LsSf https://astral.sh/uv/0.13.10/install.sh | sh
    ```
 
-5. **Get the benchmark, install it and add your key** in Ubuntu, with the commands of Step 1 of `announcement/final-project.md`. They clone your fork into Linux's home (`~/student-benchmark`); keep it there, not in `/mnt/c`, which is slow and breaks the sandbox's paths. If `install.sh` says AppArmor refuses the sandbox its namespaces (Ubuntu 23.10 and later), run the `sysctl` command it prints and run it again.
+5. **Get the benchmark, install it and add your key** in Ubuntu, with the commands of Step 1 of `appendix/announcement/final-project.md`. They clone your fork into Linux's home (`~/student-benchmark`); keep it there, not in `/mnt/c`, which is slow and breaks the sandbox's paths. If `install.sh` says AppArmor refuses the sandbox its namespaces (Ubuntu 23.10 and later), run the `sysctl` command it prints and run it again.
 6. **Check it works:** `./run.sh check task=<any task in tasks/>` must end with "passes every check".
 
 From then on, run every `./run.sh` command in Ubuntu, from `~/student-benchmark`. `./run.sh view` prints a URL your Windows browser opens directly (WSL2 forwards localhost). You can open the folder from Windows as `\\wsl$\Ubuntu\home\<user>\student-benchmark`, or with VS Code's WSL extension, but run the benchmark and any coding agent inside Ubuntu.

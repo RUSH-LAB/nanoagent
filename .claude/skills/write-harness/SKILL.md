@@ -109,7 +109,7 @@ The benchmark's version stays as it is: your harness has its own name and versio
 
 ## 5. The pull request
 
-Push a branch of your fork of the benchmark repository and open the pull request from it against `student-benchmark` (`announcement/final-project.md`, Step 5), separate from any task fixes. It holds:
+Push a branch of your fork of the benchmark repository and open the pull request from it against `student-benchmark` (`appendix/announcement/final-project.md`, Step 5), separate from any task fixes. It holds:
 
 - **Path B**: the folder `harnesses/<name>/`, and nothing in `benchmark/`.
 - **Path A**: the pin (`package.json` and its lock, or `pyproject.toml` and `uv.lock`), the runner and its registration, and README.md's mention of it.

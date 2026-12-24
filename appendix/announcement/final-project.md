@@ -19,7 +19,7 @@ unzip -q codex-outputs.zip
 
 The fastest way: let a coding agent do it end to end and you verify very carefully
 
-`announcement/handoff.md` shows how to have a coding agent such as Claude Code complete the final project for you: find and fix your tasks, run the experiments, build your idea and write the report. **A human must verify everything before you submit.** That page ends with the checklist for it.
+`appendix/announcement/handoff.md` shows how to have a coding agent such as Claude Code complete the final project for you: find and fix your tasks, run the experiments, build your idea and write the report. **A human must verify everything before you submit.** That page ends with the checklist for it.
 
 Step 1. Get the current benchmark
 
@@ -149,7 +149,7 @@ Push your branch to your fork (`git push -u origin <branch>`), and open a pull r
 
 Please submit your final report through Canvas as a PDF, following the format below. Only the report PDF should be submitted through Canvas.
 
-A LaTeX template for it is in `announcement/report-template/`. Copy that folder to `reports/<NetID>/`, with the NetID of one team member, and list your tasks, models and harnesses in its `report.yaml`. Then, from the top of the repo, run `uv run --with matplotlib reports/<NetID>/make_numbers.py`. It reads your runs in `outputs/` and writes the main figure, the Task 0 tables and `numbers.tex`, a macro for every number, so that every number in the report comes from the runs. matplotlib is used for this command only and is not added to the benchmark's environment. To make the PDF, install TeX (on macOS, MacTeX or `brew install --cask mactex-no-gui`; on Ubuntu or WSL2, `sudo apt install texlive-latex-extra latexmk`) and run `latexmk -pdf report.tex` in that folder, or upload the folder to Overleaf. The folder goes in your harness's pull request (Step 5).
+A LaTeX template for it is in `appendix/announcement/report-template/`. Copy that folder to `reports/<NetID>/`, with the NetID of one team member, and list your tasks, models and harnesses in its `report.yaml`. Then, from the top of the repo, run `uv run --with matplotlib reports/<NetID>/make_numbers.py`. It reads your runs in `outputs/` and writes the main figure, the Task 0 tables and `numbers.tex`, a macro for every number, so that every number in the report comes from the runs. matplotlib is used for this command only and is not added to the benchmark's environment. To make the PDF, install TeX (on macOS, MacTeX or `brew install --cask mactex-no-gui`; on Ubuntu or WSL2, `sudo apt install texlive-latex-extra latexmk`) and run `latexmk -pdf report.tex` in that folder, or upload the folder to Overleaf. The folder goes in your harness's pull request (Step 5).
 
 You must also check in your code through a pull request, as in Step 5 above. If that process does not work, you may send a separate ZIP file containing your code, Makefile, instructions for running the code, and a script that generates the main plot in your report.
 
