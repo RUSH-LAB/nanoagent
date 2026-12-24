@@ -49,7 +49,7 @@ We have already turned your original submissions in GitHub into tasks, each in `
 
 If your submission was kept, it is in `tasks/` under the same name. It may look different from what you sent: a file may have become part of the message, or a case may have been redone so that a common mistake changes its answer. Read the whole task to make sure it still does what you meant. Running `./run.sh review` builds a small website, `outputs/review/index.html`, where you can browse every task's prompts and expected answers, with no model calls.
 
-If your submission was dropped, it is listed below by reason. Drops are final. The full reason for each is in `submissions/invalid.json`.
+If your submission was dropped, it is listed below by reason. Drops are final. The full reason for each is in `appendix/stale/submissions/invalid.json`.
 
 - No code computes the answer: `gitignore-decision-explainer`, `json-repairer`, `log-triage`, `mcq-grading`, `open-ended-rubric-grading`, `paraphrase-check`, `product-match`, `stat-pick`, `tool-index-selector`
 - Not a real request: `bloom-memory-auditor`, `bpe-tokenize`, `browsing-retry-auditor`, `caption-writer`, `catalog-every-source`, `crossword-grid-numbering`, `duplicate-bridge-scorer`, `gap-backtest`, `semver-lock-solver`, `sportsbrief-changes`
@@ -63,7 +63,7 @@ If your submission was dropped, it is listed below by reason. Drops are final. T
 
 If your task was dropped, write a new one in its place (Step 3).
 
-If your submission was a duplicate, it is listed below under the task it was merged into. A duplicate is a task with the same job and rules as one already in the benchmark, only with another organization's names or numbers. It is not a failure: it counts toward your 5 tasks, and the task it counts as is the kept task its reason names in `submissions/duplicates.json`.
+If your submission was a duplicate, it is listed below under the task it was merged into. A duplicate is a task with the same job and rules as one already in the benchmark, only with another organization's names or numbers. It is not a failure: it counts toward your 5 tasks, and the task it counts as is the kept task its reason names in `appendix/stale/submissions/duplicates.json`.
 
 - Merged into `av-mystery-cipher`: `cipher-crack`
 - Merged into `ce52-subtitle-timeline-repairer`: `ce52-subtitle-gap-planner`

@@ -10,6 +10,8 @@
 
 **Keep the layout.** The benchmark's Python is the few files in `benchmark/`, with `benchmark/pi-runner/`. No packages, `src/`, tests or example steps, and no Python at the root. A report's script lives beside its report and runs with `uv run`: the paper's, the report template's (`announcement/report-template/`) and each student's copy of it (`reports/<NetID>/`).
 
+**Leave `appendix/stale/` alone.** It holds the old submissions and the tasks no longer worked on. Never read, search or edit it unless the user asks or a skill names a file in it.
+
 ## Paper
 
 Our paper is `research/paper/`, in ICML 2026 style, and has three sections: the background in `sections/1_background.tex`, the benchmark design in `sections/2_method.tex` and the experimental results in `sections/3_results.tex`, followed by an appendix in `sections/4_appendix.tex`. `paper.tex` holds the preamble and inputs all four, the appendix after the bibliography. Every number it states is a macro in `research/paper/tables/numbers.tex`, and every table is a file beside it, which `uv run research/paper/make_tables.py` generates from `submissions/`, `cases/`, `tasks/`, `benchmark/` and the current runs in `outputs/`; never type a count by hand. Build from `research/paper/` with `latexmk -pdf paper.tex`, check the log for errors and undefined references, then `latexmk -c`, which keeps `paper.pdf`: the built `paper.pdf` is committed with every paper change. Todo notes use `\todo` from todonotes and must be removed before submission.

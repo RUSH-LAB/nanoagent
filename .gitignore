@@ -246,3 +246,5 @@ tasks/*/*/skill/**/__pycache__/
 # A task's Python environment (tasks/<category>/<task>/env/pyproject.toml and uv.lock) is tracked.
 !tasks/*/*/env/
 
+# What is no longer worked on is tracked whole, whatever the patterns above.
+!appendix/stale/**

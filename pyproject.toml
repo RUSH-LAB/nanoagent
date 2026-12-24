@@ -22,8 +22,8 @@ required-version = "==0.13.10"
 
 [tool.ruff]
 line-length = 200
-# The plugins are the students' own code; .claude/ holds other worktrees.
-extend-exclude = ["submissions", ".claude"]
+# appendix/stale/ is no longer worked on; .claude/ holds other worktrees.
+extend-exclude = ["appendix/stale", ".claude"]
 
 [tool.ruff.lint]
 # Pinned, not inherited, so "clean" does not change with ruff's releases: likely bugs, not style.

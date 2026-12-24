@@ -32,7 +32,7 @@ A run gives the agent the skill, installed whole, and one use case's prompt, in 
 
 ## 1a. When a job is not a task
 
-Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of bending it, and record it in `submissions/invalid.json` under its name, as `"<task>": {"valid": false, "category": "<one of the categories below, word for word>", "reason": "<what in this job puts it there>"}`. These are the only reasons:
+Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of bending it, and record it in `appendix/stale/submissions/invalid.json` under its name, as `"<task>": {"valid": false, "category": "<one of the categories below, word for word>", "reason": "<what in this job puts it there>"}`. These are the only reasons:
 
 | Category | What it means | Examples |
 |---|---|---|
@@ -48,7 +48,7 @@ Some jobs cannot be a fair, natural, checkable task. Drop such a job instead of 
 
 These are final for the job as submitted.
 
-A job that only repeats one already in the benchmark, the same job and decision structure with another organization's names or numbers, is a duplicate, not a drop: it measures nothing new, but its author gets credit. Of look-alikes, keep the one whose cases exercise a rule no kept task does, and record each other in `submissions/duplicates.json` under its name, as `"<task>": {"kept": "<the kept task>", "reason": "<the kept tasks that cover each rule>"}`, for example standex-flight-policy and vumc-flight-policy.
+A job that only repeats one already in the benchmark, the same job and decision structure with another organization's names or numbers, is a duplicate, not a drop: it measures nothing new, but its author gets credit. Of look-alikes, keep the one whose cases exercise a rule no kept task does, and record each other in `appendix/stale/submissions/duplicates.json` under its name, as `"<task>": {"kept": "<the kept task>", "reason": "<the kept tasks that cover each rule>"}`, for example standex-flight-policy and vumc-flight-policy.
 
 ## 2. The skill
 
@@ -64,7 +64,7 @@ A job that only repeats one already in the benchmark, the same job and decision 
 
 ## 3. The environment
 
-`env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools, the job or the verifiers need, often none. Run `uv lock` in `env/` to write `uv.lock`. A native tool no wheel ships (a chess engine, say) is a uv path package in `env/`, listed in `[tool.uv.sources]` with `path`, that builds it from its source, pinned by its hash, when the packages are fetched, with the host's C++ compiler, and installs it into the environment, failing if the build is not the pinned one: `tasks/visual-game/chess-forced-mate/env/stockfish/` builds Stockfish 11 this way.
+`env/` is the Python environment every run gets, self-contained and preinstalled before the agent starts, so the agent never spends effort setting it up. `.python-version` names the exact Python (e.g. `3.13.17`). `pyproject.toml` lists in `dependencies` exactly the packages the skill's tools, the job or the verifiers need, often none. Run `uv lock` in `env/` to write `uv.lock`. A native tool no wheel ships (a chess engine, say) is a uv path package in `env/`, listed in `[tool.uv.sources]` with `path`, that builds it from its source, pinned by its hash, when the packages are fetched, with the host's C++ compiler, and installs it into the environment, failing if the build is not the pinned one: `appendix/stale/tasks/visual-game/chess-forced-mate/env/stockfish/` builds Stockfish 11 this way.
 
 ## 4. The use cases
 
@@ -157,7 +157,7 @@ Task
 - [ ] (code) Written to `tasks/new/<task>/` in the layout of section 1.
 - [ ] (code) `env/` holds `.python-version` (one exact Python), `pyproject.toml` and a current `uv.lock`.
 - [ ] `env/` lists every package the skill's tools, the job or the verifiers need.
-- [ ] The job is none of section 1a's drops or duplicates; a dropped job is recorded in `submissions/invalid.json` instead, a duplicate in `submissions/duplicates.json`.
+- [ ] The job is none of section 1a's drops or duplicates; a dropped job is recorded in `appendix/stale/submissions/invalid.json` instead, a duplicate in `appendix/stale/submissions/duplicates.json`.
 
 Skill
 - [ ] (code) Its frontmatter holds its folder's name and a one-line description of 30 to 200 characters, and it never mentions `answer.json`.
