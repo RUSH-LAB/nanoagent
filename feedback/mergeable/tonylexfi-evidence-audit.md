@@ -1,6 +1,6 @@
 # [ ] tonylexfi-evidence-audit
 
-**Decision: Mergeable into pc-evidence-audit, which is kept in [technical/pc-evidence-audit.md](../technical/pc-evidence-audit.md). Same job (check that each quoted piece of evidence really appears on the page it cites), here a draft article's footnotes checked against saved copies of the linked pages; as written the pages come as a developer tool's capture log (status codes, redirect links) and the check is exact string matching. The author gets credit**
+**Decision: Mergeable into pc-evidence-audit, which is kept in [technical/pc-evidence-audit.md](../../appendix/stale/feedback/technical/pc-evidence-audit.md). Same job (check that each quoted piece of evidence really appears on the page it cites), here a draft article's footnotes checked against saved copies of the linked pages; as written the pages come as a developer tool's capture log (status codes, redirect links) and the check is exact string matching. The author gets credit**
 
 Author: tonylexfi
 Reviewer 1: Zeyu

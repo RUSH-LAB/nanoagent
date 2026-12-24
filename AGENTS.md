@@ -10,7 +10,7 @@
 
 **Keep the layout.** The benchmark's Python is the few files in `benchmark/`, with `benchmark/pi-runner/`. No packages, `src/`, tests or example steps, and no Python at the root. A report's script lives beside its report and runs with `uv run`: the paper's, the report template's (`appendix/announcement/report-template/`) and each student's copy of it (`appendix/student/reports/<NetID>/`).
 
-**Leave `appendix/stale/` alone.** It holds the old submissions and the tasks no longer worked on. Never read, search or edit it unless the user asks or a skill names a file in it.
+**Leave `appendix/stale/` alone.** It holds the old submissions and the tasks no longer worked on, and their reviews. Never read, search or edit it unless the user asks or a skill names a file in it.
 
 ## Paper
 

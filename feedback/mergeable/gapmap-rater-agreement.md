@@ -1,6 +1,6 @@
 # [ ] gapmap-rater-agreement
 
-**Decision: Mergeable into gapmap-concept-normalize, which is kept as the base of the merge (in [technical/gapmap-concept-normalize.md](../technical/gapmap-concept-normalize.md): valuable but too technical for the release). Another step of the same job, a literature review (evidence gap map), by the same author: measuring how much the review team's raters agree on the gaps (Fleiss' kappa, a standard statistic); all the GapMap steps can be merged later into one literature-review helper skill. The author gets credit**
+**Decision: Mergeable into gapmap-concept-normalize, which is kept as the base of the merge (in [technical/gapmap-concept-normalize.md](../../appendix/stale/feedback/technical/gapmap-concept-normalize.md): valuable but too technical for the release). Another step of the same job, a literature review (evidence gap map), by the same author: measuring how much the review team's raters agree on the gaps (Fleiss' kappa, a standard statistic); all the GapMap steps can be merged later into one literature-review helper skill. The author gets credit**
 
 Author: Yin Min Thant (rachelyin17)
 Reviewer 1: Zeyu

@@ -5,7 +5,7 @@ description: Fill the "Deterministic verifier judged by LLMs" part of one task's
 
 # Review a task's verifier
 
-The argument is a task's review file `feedback/<verdict>/<task>.md`, given by its `@feedback/<verdict>/<task>.md` path or by `<verdict> <task>`. The file starts at `# [ ] <task>`. Its task is `tasks/<verdict>/<task>/`. If the verdict is technical, unreasonable or visual-game, its task is in `appendix/stale/tasks/`, no longer worked on and out of `./run.sh check`'s reach: stop, say so, and change nothing.
+The argument is a task's review file `feedback/<verdict>/<task>.md`, given by its `@feedback/<verdict>/<task>.md` path or by `<verdict> <task>`. The file starts at `# [ ] <task>`. Its task is `tasks/<verdict>/<task>/`. If the verdict is not done, mergeable or revise-needed, its review is in `appendix/stale/feedback/`, no longer worked on: stop, say so, and change nothing.
 
 This skill helps a human reviewer. It does not judge whether a run is right; that is still the job of the deterministic verifier.
 

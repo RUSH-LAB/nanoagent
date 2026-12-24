@@ -1,6 +1,6 @@
 # [ ] tonylexfi-drift-plan
 
-**Decision: Mergeable into schema-mapper, which is kept in [technical/schema-mapper.md](../technical/schema-mapper.md). Same job (fitting an incoming data file into an existing table): schema-mapper matches the columns, this one plans what to do when they have changed (keep, add, widen the type or hold back), with BigQuery schemas; developer-only data-pipeline work. The author gets credit**
+**Decision: Mergeable into schema-mapper, which is kept in [technical/schema-mapper.md](../../appendix/stale/feedback/technical/schema-mapper.md). Same job (fitting an incoming data file into an existing table): schema-mapper matches the columns, this one plans what to do when they have changed (keep, add, widen the type or hold back), with BigQuery schemas; developer-only data-pipeline work. The author gets credit**
 
 Author: tonylexfi
 Reviewer 1: Zeyu
@@ -79,7 +79,7 @@ _Written by AI on 2026-12-16 against the task after the PRs; not yet checked by 
 | Difficulty | TBA | Medium-easy: each case is a profile of a short file and fixed rules; the traps are exact-name matching, character-order sorting and needles in 009. The PR reports Codex 9/10 right |
 
 - Open points from the staff review:
-  - Mergeable into schema-mapper: still open; schema-mapper is now in [technical/schema-mapper.md](../technical/schema-mapper.md) and this task is unchanged in kind.
+  - Mergeable into schema-mapper: still open; schema-mapper is now in [technical/schema-mapper.md](../../appendix/stale/feedback/technical/schema-mapper.md) and this task is unchanged in kind.
   - Corner cases (a nested object or a REPEATED mode raises an error in drift.schema_file, drift.py:85, and drift.kind_of, drift.py:104): still unstated in the skill; no new case has one, so no case fails.
   - Difficulty and Reason: still TBA.
 - New problems: none that make an answer wrong. Every expected answer for 001-010 was recomputed with drift.py; `./run.sh check task=tonylexfi-drift-plan` reports only the expected "exactly 001.json ... 005.json" problem.

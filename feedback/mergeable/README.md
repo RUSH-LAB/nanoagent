@@ -1,6 +1,6 @@
 # Mergeable
 
-Tasks that do the same job as a kept task, with only a different organization's rules or data. Only one task of each group is kept for now; the others are listed here so they can be merged into it later (for example as one task with several policies). Every author gets credit. The groups below say which tasks merge into which kept task, split by where that task is: released ([done/](../done/)), too technical to release ([technical/](../technical/)) or being revised ([revise-needed/](../revise-needed/)); each task has its own file in this folder.
+Tasks that do the same job as a kept task, with only a different organization's rules or data. Only one task of each group is kept for now; the others are listed here so they can be merged into it later (for example as one task with several policies). Every author gets credit. The groups below say which tasks merge into which kept task, split by where that task is: released ([done/](../done/)), too technical to release ([technical/](../../appendix/stale/feedback/technical/)) or being revised ([revise-needed/](../revise-needed/)); each task has its own file in this folder.
 
 ## Groups
 
@@ -88,7 +88,7 @@ Tasks that do the same job as a kept task, with only a different organization's 
 - sportsbrief-dedup, by Haotian Xia (haotianxia)
 - sportsbrief-factcheck, by Haotian Xia (haotianxia)
 
-### Into technical tasks ([technical/](../technical/)): valuable but too technical, not released
+### Into technical tasks ([technical/](../../appendix/stale/feedback/technical/)): valuable but too technical, not released
 
 #### Merge into gapmap-concept-normalize, 3 tasks
 

@@ -1,6 +1,6 @@
 # [ ] retrieval-metrics-auditor
 
-**Decision: Mergeable into lsh-ast-canonicalizer, which is kept in [technical/lsh-ast-canonicalizer.md](../technical/lsh-ast-canonicalizer.md). Same project as the other LSH tasks (a code search over MBPP problems): this step scores the search system's test runs with standard measures (recall, precision, MRR, hit rate, response times); on its own it is textbook ML-engineer work, so it joins the group, valuable but too technical. The author gets credit**
+**Decision: Mergeable into lsh-ast-canonicalizer, which is kept in [technical/lsh-ast-canonicalizer.md](../../appendix/stale/feedback/technical/lsh-ast-canonicalizer.md). Same project as the other LSH tasks (a code search over MBPP problems): this step scores the search system's test runs with standard measures (recall, precision, MRR, hit rate, response times); on its own it is textbook ML-engineer work, so it joins the group, valuable but too technical. The author gets credit**
 
 Author: Aneesha Nayak (aneesha2500)
 Reviewer 1: Zeyu
