@@ -11,9 +11,8 @@ calendar tools want ``useUAT`` true, all but calendar_v4_freebusy_list. calendar
 
 What Lark does follows its API pages (open.larksuite.com/document/server-docs/..., read on 2026-12-25):
 
-  * a text message is {"text"}, with <at user_id="ou_...">Name</at> to mention someone, or user_id="all", at most 150 KB; a post is
-    {"en_us" or "zh_cn": {"title", "content": [[{"tag"}]]}}, at most 30 KB (im-v1/message/create, message-content-description/create_json); it
-    comes back without the language, a mention as @_user_1 with who that is in ``mentions`` (message-content-description/message_content);
+  * a message is {"text"}, with <at user_id="ou_...">Name</at> to mention someone, or user_id="all", at most 150 KB (im-v1/message/create,
+    message-content-description/create_json); a mention comes back as @_user_1, with who that is in ``mentions`` (message-content-description/message_content);
   * messages are listed oldest first, 20 to a page and at most 50 (im-v1/message/list); a uuid sends once (im-v1/message/create);
   * writing to a person opens the bot's private chat with them; the lists of groups leave these out (group/chat/list);
   * a new group belongs to the bot unless ``owner_id`` is given; a public one needs a name of two characters (group/chat/create);
@@ -21,7 +20,9 @@ What Lark does follows its API pages (open.larksuite.com/document/server-docs/..
   * someone outside a group sees its name only (group/chat/get), not its members, and adds none (group/chat-member/get and create);
   * whoever may write on a calendar makes events there and invites (calendar-v4/calendar-event/create); on the calendar of someone invited, an event may be changed
     with can_modify_event, invitees be added with that or can_invite_others, and be seen unless it is none, the default
-    (calendar-event/patch, calendar-event-attendee/create and list); only the organizer deletes the event and takes invitees off it;
+    (calendar-event/patch, calendar-event-attendee/create and list); visibility, free_busy_status and reminders are each person's own: anyone invited may change them,
+    and a change is for oneself only, while those an event is made with hold for all it invites, but for the reminders
+    (calendar-event/patch and create); only the organizer deletes the event and takes invitees off it;
   * a time has a ``date`` (a whole day) or a ``timestamp`` in seconds, whose time zone is Asia/Shanghai unless given (calendar-event/create);
   * an event gets a Lark video meeting with its first invitee, unless ``vchat`` says otherwise (calendar-event/create);
   * calendar_v4_calendarEvent_list takes a page_size of 50 to 1000, and gives a range from ``start_time`` to ``end_time`` once, without pages (calendar-event/list);
@@ -36,8 +37,9 @@ What none of these settles, and the choice made here:
   * busy are the events a person organizes or is invited to and has not declined, each with its own times, also where they overlap;
   * who organizes an event is its first attendee, unless a shared calendar does;
   * anyone can be mentioned; a private chat is with one person, the bot being no member;
+  * a blank text and an empty list or object count as left out, so they erase nothing;
   * refused, though Lark may answer it as done: inviting or adding someone who is there already, a change that changes nothing, a uuid used before;
-  * refused by name: repeating events, rooms, groups as invitees, attachments, colours, threads, messages of other types and sync tokens;
+  * refused by name: repeating events, rooms, groups as invitees, attachments, colours, threads, sync tokens, and messages other than texts, such as posts and cards;
   * left out of answers: avatars, tenant_key, app_link, create_time of events, departments, and each person's status.
 
 The data file, whose ids are numbers from 1 on, no two of a kind the same; the agent sees long ids, as Lark's, made of them:
@@ -48,13 +50,13 @@ The data file, whose ids are numbers from 1 on, no two of a kind the same; the a
   * ``chats``, the groups, oldest first: {id, name, members, messages}, ``members`` people's ids, maybe ``description``, ``owner``, a member (else the bot
     is), and ``public``: true. ``direct``, the bot's private chats: {id, person, messages}, their ids not a group's;
   * a message: {id, at, from, text}, ``at`` the company's time, as 2026-12-21T09:14:05, ``from`` a person's id or "app", in order; maybe ``reply_to``, an earlier message of
-    the chat. A mention in ``text`` is <at user_id="3"></at>, with a person's id or all. ``post`` instead of ``text`` is {title, content}, as Lark's but
-    for {"tag": "at", "user": 3};
+    the chat. A mention in ``text`` is <at user_id="3"></at>, with a person's id or all;
   * ``calendars``, the shared ones the person sees beside their own: {id, name, role}, ``role`` owner, writer or reader, maybe ``description``;
   * ``events``, also those of others, whose times are then busy: {id, summary, start, end, invitees}, with ``organizer``, a person's id, or ``calendar``, a shared one's.
     ``start`` and ``end`` are 2026-12-28T09:00, or 2026-12-28 for whole days, the last included. ``invitees``: {person or email, reply},
     ``reply`` needs_action, accept, tentative or decline, maybe ``optional``: true. Maybe ``timezone`` (else the company's), ``description``, ``location`` {name, address},
-    ``visibility``, ``attendee_ability``, ``free_busy_status``, ``reminders`` (minutes before), and ``meeting``: vc, no_meeting or a link.
+    ``attendee_ability``, ``free_busy_status``, busy or free for everyone, ``my_free_busy_status`` where the person signed in changed it for themselves, ``visibility``
+    and ``reminders`` (minutes before), both as that person has them, and ``meeting``: vc, no_meeting or a link.
 
 What calls add or change has the same form, with ``uuid`` or ``idempotency_key`` when the call gave one.
 """
@@ -72,8 +74,6 @@ ZONES = available_timezones()
 LATEST = 16725225600  # the last second an event may have
 DAY = timedelta(days=1)
 KINDS = ("open_id", "union_id", "user_id")
-LANGUAGES = ("zh_cn", "en_us")
-STYLES = ["bold", "underline", "lineThrough", "italic"]
 AT = re.compile(r'<at user_id="([^"<>]*)">[^<>]*</at>')
 EMAIL = r"[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+"
 REPLIES = ["needs_action", "accept", "tentative", "decline"]
@@ -96,19 +96,15 @@ def many(items: dict) -> dict:
     return {"type": "array", "items": items}
 
 
-STYLE = many({"enum": STYLES})
-NODES = {
-    "text": shape({"tag": TEXT, "text": TEXT}, style=STYLE), "a": shape({"tag": TEXT, "text": TEXT, "href": TEXT | {"pattern": r"^(https?://|mailto:)\S+$"}}, style=STYLE),
-    "at": shape({"tag": TEXT, "user": {"type": ["integer", "string"]}}, style=STYLE), "hr": shape({"tag": TEXT}),
-}
-POST = shape({"title": TEXT, "content": many(many({"type": "object"}))})
 MESSAGES = many(shape(
-    {"id": NUMBER, "at": TEXT | {"pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$"}, "from": {"type": ["integer", "string"]}},
-    text=FILLED, post=POST, reply_to=NUMBER, uuid=TEXT,
+    {"id": NUMBER, "at": TEXT | {"pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$"}, "from": {"type": ["integer", "string"]}, "text": FILLED},
+    reply_to=NUMBER, uuid=TEXT,
 ))
 TIME = TEXT | {"pattern": r"^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}(:[0-9]{2})?([+\-][0-9]{2}:[0-9]{2})?)?$"}
 # What an event may have as Lark's API gives and takes it, and the values of an event without it.
 CHOICES = {"visibility": ["default", "public", "private"], "attendee_ability": ["none", "can_see_others", "can_invite_others", "can_modify_event"], "free_busy_status": ["busy", "free"]}
+# What each person has of their own on an event.
+OWN = {"visibility", "free_busy_status", "reminders"}
 DATA = shape({
     "timezone": TEXT, "me": NUMBER, "app": FILLED,
     "people": many(shape(
@@ -122,7 +118,7 @@ DATA = shape({
         {"id": NUMBER, "summary": TEXT | {"maxLength": 1000}, "start": TIME, "end": TIME, "invitees": many(shape({"reply": {"enum": REPLIES}}, person=NUMBER, email=TEXT | {"pattern": f"^{EMAIL}$"}, optional=YES))},
         organizer=NUMBER, calendar=NUMBER, timezone=TEXT, description=TEXT | {"maxLength": 40960},
         location={"type": "object", "properties": {"name": FILLED | {"maxLength": 512}, "address": FILLED | {"maxLength": 255}}, "additionalProperties": False},
-        reminders=many({"type": "integer", "minimum": -20160, "maximum": 20160}), meeting=TEXT | {"pattern": r"^(vc|no_meeting|https?://\S{1,1990})$"}, idempotency_key=TEXT,
+        reminders=many({"type": "integer", "minimum": -20160, "maximum": 20160}), meeting=TEXT | {"pattern": r"^(vc|no_meeting|https?://\S{1,1990})$"}, idempotency_key=TEXT, my_free_busy_status={"enum": CHOICES["free_busy_status"]},
         **{key: {"enum": values} for key, values in CHOICES.items()},
     )),
 })
@@ -167,6 +163,16 @@ def event_id(event: dict) -> str:
 def attendee_id(event: dict, invitee: dict) -> str:
     kind = "user" if "person" in invitee else "third_party"
     return f"{kind}_{int(digest(event['id'], invitee.get('person'), invitee.get('email'))[:15], 16)}"
+
+
+def filled(value: object) -> object:
+    """What a call gives without its blank texts and empty lists and objects, which count as left out."""
+    if isinstance(value, list):
+        return [filled(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    kept = {key: filled(item) for key, item in value.items()}
+    return {key: item for key, item in kept.items() if item not in ([], {}) and not (isinstance(item, str) and not item.strip())}
 
 
 def only(given: dict, where: str, error: tuple[int, str], *known: str, **harmless: object) -> None:
@@ -273,17 +279,8 @@ class Lark(App):
             need(last <= at <= self.now and message["id"] > before[-1], f"{where} is not in order of id and time in its chat, or is after the start of the run's date")
             need(message["from"] in writers, f"{where}: from is a person's id, in a private chat its person's, or app")
             need("reply_to" not in message or message["reply_to"] in before, f"{where}: reply_to must be an earlier message of the chat")
-            need(("text" in message) != ("post" in message), f"{where} needs a text or a post")
-            if "text" in message:
-                named = AT.findall(message["text"])
-                need("<at " not in AT.sub("", message["text"]), f"{where}: a mention is written <at user_id=\"3\"></at>")
-            else:
-                nodes = [node for paragraph in message["post"]["content"] for node in paragraph]
-                for node in nodes:
-                    need(isinstance(tag := node.get("tag"), str) and tag in NODES, f"{where}: a post's tags are {', '.join(NODES)}")
-                    need(not (wrong := problem(NODES[tag], node, f"{where}: {tag}", {})), wrong)
-                need(nodes, f"{where}: an empty post")
-                named = [str(node["user"]) for node in nodes if node["tag"] == "at"]
+            named = AT.findall(message["text"])
+            need("<at " not in AT.sub("", message["text"]), f"{where}: a mention is written <at user_id=\"3\"></at>")
             need(set(named) <= {"all", *map(str, self.people)}, f"{where} mentions who is not one of the people, or all")
             last = at
             before.append(message["id"])
@@ -294,6 +291,8 @@ class Lark(App):
         need("calendar" not in event or event["calendar"] in self.calendars, f"{where}: calendar must be the id of one of the calendars")
         need(event.get("timezone", "UTC") in ZONES, f"{where}: no such IANA time zone")
         need(len(event["start"]) > 10 or len(event["end"]) == 10, f"{where}: start and end are both dates, or both have an hour")
+        need(event.get("my_free_busy_status") != event.get("free_busy_status", "busy"), f"{where}: my_free_busy_status is only for another value than free_busy_status")
+        need(event.get("visibility") != "private" or self.invitation(event) or self.calendars.get(event.get("calendar"), {}).get("role") != "reader", f"{where} is private on a calendar the person may only read, so its details are hidden from them: leave it out")
         need(event.get("location") != {}, f"{where}: location needs a name or an address")
         try:
             start, end = self.span(event)
@@ -431,8 +430,8 @@ class Lark(App):
         return said({"name": chat["name"]})
 
     def im_v1_chat_create(self, data: dict | None = None, params: dict | None = None) -> str:
-        data, params = data or {}, params or {}
-        only(data, "data", BAD_CHAT, "name", "description", "owner_id", "user_id_list", "chat_type", chat_mode="group", group_message_type="chat", membership_approval="no_approval_required", bot_id_list=[])
+        data, params = filled(data or {}), filled(params or {})
+        only(data, "data", BAD_CHAT, "name", "description", "owner_id", "user_id_list", "chat_type", chat_mode="group", group_message_type="chat", membership_approval="no_approval_required")
         only(params, "params", BAD_CHAT, "user_id_type", "uuid", set_bot_manager=False)
         kind, name, public = params.get("user_id_type", "open_id"), data.get("name", ""), data.get("chat_type", "private")
         if public not in ("private", "public"):
@@ -463,7 +462,7 @@ class Lark(App):
     def im_v1_chatMembers_get(self, path: dict, params: dict | None = None, useUAT: bool = False) -> str:
         params, chat = params or {}, self.chat(path["chat_id"])
         if not self.inside(chat, useUAT):
-            raise refuse(OUTSIDE, "The person signed in is not in this chat; the bot is: leave useUAT out")
+            raise refuse(OUTSIDE, "The person signed in is not in this chat")
         kind, members = params.get("member_id_type", "open_id"), self.members(chat)
         page, more = paged(members, int, ["members", chat["id"]], params, BAD_CHAT, 20, 100)
         return said({"items": [{"member_id_type": kind, "member_id": person_id(number, kind), "name": self.people[number]["name"]} for number in page]} | more | {"member_total": len(members)})
@@ -473,9 +472,9 @@ class Lark(App):
         if params.get("succeed_type", 0) not in (0, 2):
             raise refuse(BAD_CHAT, "params.succeed_type 1 is not supported here: leave it out, and nobody is added unless everyone can be")
         if "person" in chat:
-            raise refuse((232090, "Unsupported chat type."), "A private chat takes nobody else: make a group with im_v1_chat_create")
+            raise refuse((232090, "Unsupported chat type."), "A private chat takes nobody else")
         if not self.inside(chat, useUAT):
-            raise refuse(OUTSIDE, "The person signed in is not in this group; the bot is: leave useUAT out")
+            raise refuse(OUTSIDE, "The person signed in is not in this group")
         if not wanted or (kind := params.get("member_id_type", "open_id")) not in KINDS:
             raise refuse((232027, "There are no valid members in the ID list specified in your request."), "Give the people in data.id_list; bots cannot be added here")
         numbers = [self.person(value, kind, (232043, "Your request contains unavailable ids.")) for value in dict.fromkeys(wanted)]
@@ -487,44 +486,21 @@ class Lark(App):
     # ------------------------------------------------------------------------------------------------
     # Messages.
 
-    def content(self, kind: str, content: str) -> dict:
+    def content(self, kind: str, content: str) -> str:
         """What a message says, as the data has it, from what a call gives."""
-        example = {"text": '{"text": "Hello"}', "post": '{"en_us": {"title": "News", "content": [[{"tag": "text", "text": "Hello"}]]}}'}
-        if kind not in example:
-            raise refuse(BAD_MESSAGE, "msg_type must be text or post: the others are not supported here")
-        if len(content.encode("utf-8", "surrogatepass")) > (150 if kind == "text" else 30) * 1024:
-            raise refuse((230025, "The length of the message content reaches its limit."), "A text has at most 150 KB, a post 30 KB")
+        if kind != "text":
+            raise refuse(BAD_MESSAGE, "msg_type must be text: posts, cards and the others are not supported here")
+        if len(content.encode("utf-8", "surrogatepass")) > 150 * 1024:
+            raise refuse((230025, "The length of the message content reaches its limit."), "A text has at most 150 KB")
         try:
             given = json.loads(content)
         except (ValueError, RecursionError):
             given = None
-        wrong = refuse(BAD_MESSAGE, f"content of a {kind} must be a JSON text like {example[kind]}")
-        if not isinstance(given, dict) or len(given) != 1:
-            raise wrong
-        [(key, value)] = given.items()
-        if kind == "text":
-            if key != "text" or not isinstance(value, str) or not value.strip():
-                raise wrong
-            if "<at " in AT.sub("", value):
-                raise refuse(BAD_MESSAGE, 'A mention is written <at user_id="ou_...">Name</at>, or <at user_id="all"></at>')
-            return {"text": AT.sub(lambda found: f'<at user_id="{self.mentioned(found[1])}"></at>', value)}
-        if key not in LANGUAGES or problem(shape({"content": POST["properties"]["content"]}, title=TEXT), value, "post", {}):
-            raise wrong
-        paragraphs = []
-        for paragraph in value["content"]:
-            paragraphs.append([])
-            for node in paragraph:
-                if not isinstance(tag := node.get("tag"), str) or tag not in NODES:
-                    raise refuse(BAD_MESSAGE, f"The tag of an element of a post must be one of {', '.join(NODES)}: others are not supported here")
-                if tag == "at":
-                    who = node.get("user_id")
-                    node = {key: value for key, value in node.items() if key not in ("user_id", "user_name")} | ({"user": self.mentioned(who)} if isinstance(who, str) else {})
-                if fault := problem(NODES[tag], node, tag, {}):
-                    raise refuse(BAD_MESSAGE, f"In the post, {fault.replace("'user'", "'user_id'")}")
-                paragraphs[-1].append(node)
-        if not any(node["tag"] != "text" or node["text"].strip() for paragraph in paragraphs for node in paragraph):
-            raise refuse(BAD_MESSAGE, "The post says nothing: give it text")
-        return {"post": {"title": value.get("title", ""), "content": paragraphs}}
+        if not isinstance(given, dict) or set(given) != {"text"} or not isinstance(given["text"], str) or not given["text"].strip():
+            raise refuse(BAD_MESSAGE, 'content must be a JSON text like {"text": "Hello"}')
+        if "<at " in AT.sub("", given["text"]):
+            raise refuse(BAD_MESSAGE, 'A mention is written <at user_id="ou_...">Name</at>, or <at user_id="all"></at>')
+        return AT.sub(lambda found: f'<at user_id="{self.mentioned(found[1])}"></at>', given["text"])
 
     def mentioned(self, value: str) -> int | str:
         return "all" if value == "all" else next((self.known[kind, value] for kind in KINDS if (kind, value) in self.known), None) or self.person(value, "open_id", BAD_MESSAGE)
@@ -538,15 +514,7 @@ class Lark(App):
             mentions.append({"key": f"@_user_{len(mentions) + 1}", "id": person_id(int(who)), "id_type": "open_id", "name": self.people[int(who)]["name"]})
             return mentions[-1]["key"]
 
-        def node(one: dict) -> dict:
-            if one["tag"] != "at":
-                return one
-            return {"tag": "at", "user_id": mark(str(one["user"])), "user_name": self.people[one["user"]]["name"] if one["user"] != "all" else "", "style": one.get("style", [])}
-
-        if "text" in message:
-            content = {"text": AT.sub(lambda found: mark(found[1]), message["text"])}
-        else:
-            content = {"title": message["post"]["title"], "content": [[node(one) for one in paragraph] for paragraph in message["post"]["content"]]}
+        content = {"text": AT.sub(lambda found: mark(found[1]), message["text"])}
         shown = {"message_id": message_id(message["id"])}
         if parent := message.get("reply_to"):
             answers, root = {one["id"]: one.get("reply_to") for one in chat["messages"]}, parent
@@ -556,13 +524,13 @@ class Lark(App):
         at = str(int(datetime.fromisoformat(message["at"]).replace(tzinfo=self.zone).timestamp()) * 1000)
         bot = message["from"] == "app"
         sender = {"id": "cli_" + digest("app")[:16], "id_type": "app_id", "sender_type": "app"} if bot else {"id": person_id(message["from"]), "id_type": "open_id", "sender_type": "user"}
-        shown |= {"msg_type": "text" if "text" in message else "post", "create_time": at, "update_time": at, "deleted": False, "updated": False, "chat_id": chat_id(chat), "sender": sender}
+        shown |= {"msg_type": "text", "create_time": at, "update_time": at, "deleted": False, "updated": False, "chat_id": chat_id(chat), "sender": sender}
         return shown | {"body": {"content": said(content)}} | ({"mentions": mentions} if mentions else {})
 
     def send(self, chat: dict, data: dict, extra: dict) -> str:
-        said_there = self.content(data["msg_type"], data["content"])
+        text = self.content(data["msg_type"], data["content"])
         key = self.once(data, "uuid", [message for other in self.chats.values() for message in other["messages"]], BAD_MESSAGE, "a message was sent")
-        message = {"id": self.base + self.new_number(), "at": self.today.isoformat() + "T00:00:00", "from": "app"} | said_there | extra | key
+        message = {"id": self.base + self.new_number(), "at": self.today.isoformat() + "T00:00:00", "from": "app", "text": text} | extra | key
         chat["messages"].append(message)
         return said(self.shown_message(chat, message))
 
@@ -657,7 +625,7 @@ class Lark(App):
         first, last = (at.timestamp() for at in bounds)
         spans = sorted(
             self.span(event) for event in self.state["events"]
-            if self.attends(event, person) and (data.get("only_busy", True) is False or event.get("free_busy_status", "busy") == "busy")
+            if self.attends(event, person) and (data.get("only_busy", True) is False or self.status(event, person) == "busy")
         )
         return said({"freebusy_list": [{key: datetime.fromtimestamp(at, bounds[0].tzinfo).isoformat() for key, at in zip(("start_time", "end_time"), span)} for span in spans if span[0] < last and span[1] > first]})
 
@@ -666,6 +634,11 @@ class Lark(App):
 
     def attends(self, event: dict, person: int) -> bool:
         return event.get("organizer") == person or any(invitee.get("person") == person and invitee["reply"] != "decline" for invitee in event["invitees"])
+
+    def status(self, event: dict, person: int) -> str:
+        """Whether the event keeps someone busy: as it was made, unless the person signed in changed it for themselves."""
+        made = event.get("free_busy_status", "busy")
+        return event.get("my_free_busy_status", made) if person == self.state["me"] else made
 
     def invitation(self, event: dict) -> dict | None:
         """The person signed in as an invitee of the event."""
@@ -700,14 +673,17 @@ class Lark(App):
             shown["vchat"] = {"vc_type": "vc", "meeting_url": f"https://vc.feishu.cn/j/{10**8 + int(digest('meeting', event['id'])[:12], 16) % (9 * 10**8)}"}
         elif meeting:
             shown["vchat"] = {"vc_type": "no_meeting"} if meeting == "no_meeting" else {"vc_type": "third_party", "meeting_url": meeting}
-        shown |= {key: event.get(key, values[0]) for key, values in CHOICES.items()}
+        shown |= {key: event.get(key, values[0]) for key, values in CHOICES.items()} | {"free_busy_status": self.status(event, self.state["me"])}
         shown |= {"location": event["location"]} if "location" in event else {}
         status = "tentative" if invited and invited["reply"] in ("needs_action", "tentative") else "confirmed"
         return shown | {"reminders": [{"minutes": minutes} for minutes in event.get("reminders", [])], "recurrence": "", "status": status, "is_exception": False, "event_organizer": organizer}
 
     def fields(self, data: dict) -> dict:
         """What a call says of an event, as the data has it."""
-        only(data, "data", BAD_CALENDAR, "summary", "description", "need_notification", "start_time", "end_time", "vchat", *CHOICES, "location", "reminders", color=-1, recurrence="", schemas=[], attachments=[])
+        data = filled(data)
+        if data.get("color") in (0, -1):  # The calendar's.
+            del data["color"]
+        only(data, "data", BAD_CALENDAR, "summary", "description", "need_notification", "start_time", "end_time", "vchat", *CHOICES, "location", "reminders")
         found = {key: data[key] for key in ("summary", "description", *CHOICES) if key in data}
         for key, most in (("summary", 1000), ("description", 40960)):
             if len(data.get(key, "")) > most:
@@ -724,7 +700,7 @@ class Lark(App):
             found["meeting"] = link or kind
         if location := data.get("location"):
             only(location, "data.location", BAD_CALENDAR, "name", "address")
-            if any(not value.strip() or len(value) > (512 if key == "name" else 255) for key, value in location.items()):
+            if any(len(value) > (512 if key == "name" else 255) for key, value in location.items()):
                 raise refuse(BAD_CALENDAR, "location.name has 1 to 512 characters, location.address 1 to 255")
             found["location"] = location
         if "reminders" in data:
@@ -748,8 +724,8 @@ class Lark(App):
         return said((more | {"page_token": ""} if ranged else more) | {"items": [self.shown_event(event, params) for event in page]})
 
     def calendar_v4_calendarEvent_search(self, data: dict, path: dict, params: dict | None = None, useUAT: bool = False) -> str:
-        params, number, query, wanted = params or {}, self.calendar(path, useUAT), data["query"], data.get("filter", {})
-        only(wanted, "data.filter", BAD_CALENDAR, "start_time", "end_time", "user_ids", room_ids=[], chat_ids=[])
+        params, number, query, wanted = params or {}, self.calendar(path, useUAT), data["query"], filled(data.get("filter", {}))
+        only(wanted, "data.filter", BAD_CALENDAR, "start_time", "end_time", "user_ids")
         if len(query) > 200:
             raise refuse(BAD_CALENDAR, "query has at most 200 characters")
         first, last, days = 0, LATEST, None
@@ -798,15 +774,16 @@ class Lark(App):
 
     def calendar_v4_calendarEvent_patch(self, path: dict, data: dict | None = None, params: dict | None = None, useUAT: bool = False) -> str:
         (event, organizes), found = self.event(path, useUAT, write=True), self.fields(data or {})
-        if not organizes and event.get("attendee_ability") != "can_modify_event":
-            raise refuse(NO_RIGHT, "Only its organizer can change this event")
-        if not all(found.get(key, "-").strip() for key in ("summary", "description")):
-            raise refuse(BAD_CALENDAR, "An empty summary or description changes nothing: leave it out")
-        if not found or all(event.get(key, CHOICES.get(key, [None])[0]) == value for key, value in found.items()):
+        if not organizes and event.get("attendee_ability") != "can_modify_event" and not set(found) <= OWN:
+            raise refuse(NO_RIGHT, f"Someone invited to this event can change only {', '.join(sorted(OWN))}, which are their own")
+        # A change to whether it keeps one busy is for oneself only.
+        changed = {key: value for key, value in event.items() if key != "timezone" or "start" not in found} | {"my_" + key if key == "free_busy_status" else key: value for key, value in found.items()}
+        if changed.get("my_free_busy_status") == event.get("free_busy_status", "busy"):
+            del changed["my_free_busy_status"]
+        if self.shown_event(changed, {}) == self.shown_event(event, {}):
             raise refuse(BAD_CALENDAR, "Nothing would change: give in data what is to be another value")
-        if "start" in found:
-            event.pop("timezone", None)
-        event.update(found)
+        event.clear()
+        event.update(changed)
         return said({"event": self.shown_event(event, params or {})})
 
     def calendar_v4_calendarEvent_delete(self, path: dict, params: dict | None = None, useUAT: bool = False) -> str:
@@ -814,7 +791,7 @@ class Lark(App):
         if (params or {}).get("need_notification", "true") not in ("true", "false"):
             raise refuse(BAD_CALENDAR, "need_notification must be true or false")
         if not organizes:
-            raise refuse(NO_RIGHT, "Only its organizer can delete this event: decline it with calendar_v4_calendarEvent_reply")
+            raise refuse(NO_RIGHT, "Only its organizer can delete this event")
         self.state["events"].remove(event)
         return said({})
 
@@ -853,7 +830,7 @@ class Lark(App):
 
     def named(self, given: dict, kind: str) -> dict:
         """Whom an element of ``attendees`` or ``delete_ids`` means."""
-        kinds = {"user": "user_id", "third_party": "third_party_email"}
+        given, kinds = filled(given), {"user": "user_id", "third_party": "third_party_email"}
         if given.get("type") not in kinds:
             raise refuse(BAD_CALENDAR, "The type of an invitee must be user, with a user_id, or third_party, with a third_party_email: groups and rooms are not supported here, so give people one by one and write the room in location")
         only(given, "invitee", BAD_CALENDAR, "type", "is_optional", kinds[given["type"]])
