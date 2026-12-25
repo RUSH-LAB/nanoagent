@@ -3,7 +3,7 @@
   "name": "CourtListener",
   "version": "4.2.6"
  },
- "instructions": "CourtListener MCP server: access to the CourtListener legal research API.\n\n# Data\n`search` covers RECAP (federal dockets, filings, parties and attorneys from\nPACER, plus Supreme Court dockets and filings), opinions (case law), judges\nand oral arguments. For more detail on an object (dockets, clusters,\nopinions, parties, courts, judges' financial disclosures and more), check\nits endpoint's schema with `get_endpoint_schema`, then fetch it with\n`call_endpoint` or `get_endpoint_item`.\n\n# Search\nFor opinions, keyword search (the default) suits known phrases, names and\ncitations; semantic search (`semantic=true`, `type=o`) matches meaning. For\nopen-ended research, start with one plain-language semantic query, then\nnarrow with keywords.\n\n# Request only the fields you need\nResponses can be very large. `search` and `get_endpoint_item` take `fields`\nas a top-level argument; `call_endpoint` takes it inside `query`, like every\nother endpoint parameter, e.g.\n`{\"endpoint_id\": \"dockets\", \"query\": {\"court\": \"scotus\", \"fields\": [\"id\", \"case_name\"]}}`.\n\nField names differ: search returns camelCase (`caseName`, `dateFiled`,\n`citation`), the API snake_case (`case_name`, `date_filed`, `citations`).\nCheck an endpoint's schema rather than copying names from search results.\nCase metadata (`case_name`, `date_filed`, `citations`, `judges`) is on\n`clusters`; an opinion holds one opinion's text and author, and links to its\ncluster by `cluster_id`.\n\n# Reading documents\nRead opinion, RECAP and Supreme Court document text with `read_document` and\n`search_document`, not by requesting text fields from the endpoints. When\nfetching those records with `call_endpoint` or `get_endpoint_item`, leave out\nthe text fields (`html_with_citations`, `plain_text`, `html` and the like);\nthey can be enormous.\n\nOpinion ids and cluster ids are separate id-spaces: a search result's\n`cluster_id` is not an opinion id. Pass its `opinion_id`, or pass\n`cluster_id` and let the tool resolve it. A decision may have several\nopinions (majority, concurrences, dissents), listed main first in\n`cluster_opinions`. Check that list before treating a case as fully read:\na concurrence may qualify the holding, while a dissent contests it.\n\nDon't fetch PDFs directly: CourtListener's storage URLs aren't fetchable.\n\n# Links\nDocket and opinion URLs need a segment after the id or they 404. Without a\ncase-name slug, repeat the resource name:\nhttps://www.courtlistener.com/docket/{docket_id}/docket/\nhttps://www.courtlistener.com/opinion/{cluster_id}/opinion/\nOpinion URLs take the cluster id, not an opinion id.\n",
+ "instructions": "CourtListener MCP server: access to the CourtListener legal research API.\n\n# Data\n`search` covers RECAP (federal dockets, filings, parties and attorneys from\nPACER, plus Supreme Court dockets and filings), opinions (case law), judges\nand oral arguments. For more detail on an object (dockets, clusters,\nopinions, parties, courts and more), check\nits endpoint's schema with `get_endpoint_schema`, then fetch it with\n`call_endpoint` or `get_endpoint_item`.\n\nA docket's filings: for a fuller list, call `call_endpoint` on `docket-entries` with the docket ID\nin the `docket` filter.\n\n# Search\nFor opinions, keyword search (the default) suits known phrases, names and\ncitations; semantic search (`semantic=true`, `type=o`) matches meaning. For\nopen-ended research, start with one plain-language semantic query, then\nnarrow with keywords.\n\n# Request only the fields you need\nResponses can be very large. `search` and `get_endpoint_item` take `fields`\nas a top-level argument; `call_endpoint` takes it inside `query`, like every\nother endpoint parameter, e.g.\n`{\"endpoint_id\": \"dockets\", \"query\": {\"court\": \"scotus\", \"fields\": [\"id\", \"case_name\"]}}`.\n\nField names differ: search returns camelCase (`caseName`, `dateFiled`,\n`citation`), the API snake_case (`case_name`, `date_filed`, `citations`).\nCheck an endpoint's schema rather than copying names from search results.\nCase metadata (`case_name`, `date_filed`, `citations`, `judges`) is on\n`clusters`; an opinion holds one opinion's text and author, and links to its\ncluster by `cluster_id`.\n\n# Reading documents\nRead opinion, RECAP and Supreme Court document text with `read_document` and\n`search_document`, not by requesting text fields from the endpoints. When\nfetching those records with `call_endpoint` or `get_endpoint_item`, leave out\nthe text fields (`html_with_citations`, `plain_text`, `html` and the like);\nthey can be enormous.\n\nOpinion ids and cluster ids are separate id-spaces: a search result's\n`cluster_id` is not an opinion id. Pass its `opinion_id`, or pass\n`cluster_id` and let the tool resolve it. A decision may have several\nopinions (majority, concurrences, dissents), listed main first in\n`cluster_opinions`. Check that list before treating a case as fully read:\na concurrence may qualify the holding, while a dissent contests it.\n\nDon't fetch PDFs directly: CourtListener's storage URLs aren't fetchable.\n\n# Links\nDocket and opinion URLs need a segment after the id or they 404. Without a\ncase-name slug, repeat the resource name:\nhttps://www.courtlistener.com/docket/{docket_id}/docket/\nhttps://www.courtlistener.com/opinion/{cluster_id}/opinion/\nOpinion URLs take the cluster id, not an opinion id.\n",
  "tools": [
   {
    "name": "analyze_citations",
@@ -45,27 +45,18 @@
       "type": "string",
       "enum": [
        "aba-ratings",
-       "agreements",
        "audio",
        "clusters",
        "courts",
-       "debts",
-       "disclosure-positions",
        "docket-entries",
        "dockets",
        "educations",
-       "financial-disclosures",
-       "gifts",
-       "investments",
-       "non-investment-incomes",
        "opinions",
        "opinions-cited",
        "people",
        "political-affiliations",
        "positions",
-       "recap-documents",
-       "reimbursements",
-       "spouse-incomes"
+       "recap-documents"
       ],
       "description": "The endpoint to call. Search is not an endpoint here; use the `search` tool."
      },
@@ -133,27 +124,18 @@
       "type": "string",
       "enum": [
        "aba-ratings",
-       "agreements",
        "audio",
        "clusters",
        "courts",
-       "debts",
-       "disclosure-positions",
        "docket-entries",
        "dockets",
        "educations",
-       "financial-disclosures",
-       "gifts",
-       "investments",
-       "non-investment-incomes",
        "opinions",
        "opinions-cited",
        "people",
        "political-affiliations",
        "positions",
-       "recap-documents",
-       "reimbursements",
-       "spouse-incomes"
+       "recap-documents"
       ],
       "description": "The endpoint to get an item from. Search is not an endpoint here; use the `search` tool."
      },
@@ -210,27 +192,18 @@
       "type": "string",
       "enum": [
        "aba-ratings",
-       "agreements",
        "audio",
        "clusters",
        "courts",
-       "debts",
-       "disclosure-positions",
        "docket-entries",
        "dockets",
        "educations",
-       "financial-disclosures",
-       "gifts",
-       "investments",
-       "non-investment-incomes",
        "opinions",
        "opinions-cited",
        "people",
        "political-affiliations",
        "positions",
-       "recap-documents",
-       "reimbursements",
-       "spouse-incomes"
+       "recap-documents"
       ],
       "description": "The endpoint to get the schema for. Search is not an endpoint here; use the `search` tool."
      }
