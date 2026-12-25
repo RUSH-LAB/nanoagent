@@ -335,7 +335,9 @@ class GoogleMaps(App):
             return f"ZERO_RESULTS: no place of this map is called {said!r}. The nearest to it: {label(fits[0])}"
         if fits:
             return f"{said!r} fits several places; say one by its name and address: {'; '.join(map(label, fits[:5]))}"
-        close = [label(self.places[place_id]) for place_id in sorted(scores, key=scores.get, reverse=True) if scores[place_id]][:3]
+        # One whose whole name was said comes first, however many words of its address were not.
+        whole_name = {place_id for place_id, place in self.places.items() if any(terms(name) and all(apps.has(term, plain(said)) for term in terms(name)) for name in named(place))}
+        close = [label(self.places[place_id]) for place_id in sorted(scores, key=lambda place_id: (place_id in whole_name, scores[place_id]), reverse=True) if scores[place_id]][:3]
         return f"ZERO_RESULTS: no place of this map fits all of {said!r}. " + (f"The nearest to it: {'; '.join(close)}" if close else "Try maps_search_places with fewer words")
 
     def by_name(self, said: str, place: dict) -> bool:
