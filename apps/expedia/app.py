@@ -13,7 +13,8 @@ cancellation terms). Read on 2026-12-25, under https://developers.expediagroup.c
     refundable, partially_refundable and non_refundable are what they say of now; the time is the property's own;
   * setup/launch-requirements/lodging-launch-reqs: fees collected at the property are no part of the total, and shown apart; a
     pay-later stay is charged by the property, which gets the card given when booking;
-  * lodging/shopping/about-shopping-api: at most 8 rooms at a time.
+  * lodging/shopping/about-shopping-api: at most 8 rooms at a time;
+  * https://opensource.expediagroup.com/rapid-java-sdk/ (GetAvailabilityOperationParams): at least one adult in each room.
 
 www.expedia.com refuses automated readers, so its rules for coupons were read only as a search engine quoted its terms pages: a
 coupon comes off the price before taxes and fees, some are only for stays paid when booking, and one that was used is not given back
@@ -28,6 +29,8 @@ Where nothing is documented, the choice made here is this:
   * a booking needs a card: the one given, or else the account's default one, as in DTap. Of a new one only the last 4 digits are kept;
   * a penalty in nights is their price after the coupon with its share of the taxes; cancelling ends with the check-in day at the property;
   * is_fully_refundable is whether cancelling costs nothing now, or, without dates, at first; star_rating is exact; amenities are found by their words; a nightly price is the average night, before taxes and fees;
+  * list_destinations finds what has every word of the search but FILLER, itself or with one of its properties; a state of the US also
+    by its code. When none has, partial_matches are those with the most of them, said to be maybe another place;
   * member prices are in the data's prices already; OneKeyCash is shown, and cannot be spent;
   * California's 24 hours of free cancellation (on the page on cancellation) are not applied: give a room there its own terms.
 
@@ -40,6 +43,7 @@ from ``from`` until before ``to``: a night's price and how many such rooms are l
 of penalties in order, [] when always free: {percent, nights or amount_usd, and days_before check-in and time (23:59), or
 neither when it holds from the booking on}; [{"percent": 100}] is non-refundable.
 
+  * No two destinations have the same city, region and country. A promo code's ``uses_count`` covers the bookings that used it.
   * A booking has BOOKING's fields: ``nights_usd`` is each night's price for all rooms before the coupon, the terms are its own, and
     ``without_account`` is true when it is somebody else's. Its subtotal is the nights less ``promo_discount_usd``, its total that and ``taxes_usd``.
   * A cancelled one has ``cancelled_on`` and ``penalty_usd``. One booked on the run's date must have the price the app gives it.
@@ -50,11 +54,22 @@ import zoneinfo
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
-from apps import App, ToolError, hits, problem, terms, words
+from apps import App, ToolError, has, hits, problem, terms, words
 
 TIERS, KINDS = ("Blue", "Silver", "Gold", "Platinum"), ("hotel", "resort", "rental", "apartment")
+STATES = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
+    "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+    "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi",
+    "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island",
+    "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington",
+    "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+}
+FILLER = {"a", "at", "for", "hotel", "hotels", "in", "near", "of", "rental", "rentals", "resort", "resorts", "room", "rooms", "stay", "stays", "the", "to"}
 MOST_ROOMS, MOST_GUESTS, MOST_NIGHTS = 8, 16, 30
 ID, TEXT, FLAG = {"type": "string", "pattern": r"^[\w.-]{1,60}$"}, {"type": "string", "pattern": r"[^\s]"}, {"type": "boolean"}
+EMAIL = {"type": "string", "pattern": r"^[^\s@]+@[^\s@]+\.[^\s@]+$"}
 DAY, CLOCK = {"type": "string", "pattern": r"^(19|20)[0-9]{2}-[0-9]{2}-[0-9]{2}$"}, {"type": "string", "pattern": r"^([01][0-9]|2[0-3]):[0-5][0-9]$"}
 MONEY, PERCENT = {"type": "number", "minimum": 0, "maximum": 10**9}, {"type": "number", "minimum": 0, "maximum": 100}
 
@@ -78,14 +93,14 @@ PROPERTY = {"id": ID, "destination_id": ID, "name": TEXT, "property_type": {"typ
 GUESTS = {"adults": whole(1, MOST_GUESTS), "children": whole(0, MOST_GUESTS), "rooms_count": whole(1, MOST_ROOMS)}
 BOOKING = {
     **{"id": ID, "confirmation_code": {"type": "string", "pattern": "^[A-Z0-9]{6,12}$"}, "property_id": ID, "room_id": ID, "check_in": DAY, "check_out": DAY, **GUESTS},
-    **{"guest_first_name": TEXT, "guest_last_name": TEXT, "contact_email": TEXT, "booked_on": DAY, "nights_usd": {"type": "array", "items": MONEY}, "taxes_usd": MONEY, "due_at_property_usd": MONEY},
+    **{"guest_first_name": TEXT, "guest_last_name": TEXT, "contact_email": EMAIL, "booked_on": DAY, "nights_usd": {"type": "array", "items": MONEY}, "taxes_usd": MONEY, "due_at_property_usd": MONEY},
     **{"is_pay_later": FLAG, "cancellation": PENALTIES},
 }
 CARD = {"id": whole(1), "cardholder_name": TEXT, "card_brand": TEXT, "card_last4": {"type": "string", "pattern": "^[0-9]{4}$"}, "exp_month": whole(1, 12), "exp_year": whole(2000, 2099)}
 STAY = {"check_in": DAY, "check_out": DAY}
 DATA = shape(
     {
-        "user": shape({"first_name": TEXT, "last_name": TEXT, "email": TEXT, "zone": TEXT, "tier": {"type": "string", "enum": list(TIERS)}}, {"phone": TEXT, "one_key_id": TEXT, "one_key_cash_usd": MONEY}),
+        "user": shape({"first_name": TEXT, "last_name": TEXT, "email": EMAIL, "zone": TEXT, "tier": {"type": "string", "enum": list(TIERS)}}, {"phone": TEXT, "one_key_id": TEXT, "one_key_cash_usd": MONEY}),
         "destinations": rows({"id": ID, "city": TEXT, "country": TEXT}, {"region": TEXT, "other_names": {"type": "array", "items": TEXT}}),
         "properties": rows(
             PROPERTY | {"rooms": rows(ROOM, {"beds": TEXT, "is_breakfast_included": FLAG, "is_pay_later": FLAG})},
@@ -170,13 +185,17 @@ class Expedia(App):
         ):
             if len(things) != len(known):
                 raise ValueError(f"{what}: two have the same id or code")
+        if len({self.label(place).casefold() for place in state["destinations"]}) != len(self.places):
+            raise ValueError("destinations: two have the same city, region and country")
         for place in state["properties"]:
             self.check_property(place)
         for promo in self.promos.values():
-            used = sum(booking.get("promo_code") == promo["code"] and booking["booked_on"] == self.today.isoformat() for booking in self.bookings)
+            used = sum(booking.get("promo_code") == promo["code"] for booking in self.bookings)
             if not cents(promo["discount_value"]) or promo["discount_type"] == "percent" and promo["discount_value"] > 100 or not used <= promo["uses_count"] <= promo.get("max_uses", 10**9):
                 raise ValueError(f"promo_codes: {promo['code']} has an impossible discount or uses_count")
             cents(promo.get("min_subtotal_usd", 0)), [date.fromisoformat(promo[key]) for key in ("valid_from", "valid_to") if key in promo]
+            if promo.get("valid_from", "") > promo.get("valid_to", "9"):
+                raise ValueError(f"promo_codes: {promo['code']} ends before it begins")
         cents(state["user"].get("one_key_cash_usd", 0))
         for booking in self.bookings:
             self.check_booking(booking)
@@ -188,6 +207,8 @@ class Expedia(App):
                 raise ValueError("left_off or recent_searches: a property or a destination is not in the data")
             if ("check_in" in kept) != ("check_out" in kept) or "check_in" in kept and not nights(kept["check_in"], kept["check_out"]):
                 raise ValueError("left_off or recent_searches: check_in and check_out need each other, in order")
+            if kept["adults"] < kept["rooms_count"]:
+                raise ValueError("left_off or recent_searches: each room needs an adult")
 
     def check_property(self, place: dict) -> None:
         name = f"properties: {place['name']}"
@@ -225,11 +246,13 @@ class Expedia(App):
         stay, booked = nights(booking["check_in"], booking["check_out"]), date.fromisoformat(booking["booked_on"])
         if not 1 <= len(stay) <= MOST_NIGHTS or booked > min(self.today, date.fromisoformat(booking["check_in"]) + timedelta(days=1)):
             raise ValueError(f"{name}: its dates are impossible")
-        if booking["adults"] + booking["children"] > room["sleeps"] * booking["rooms_count"]:
-            raise ValueError(f"{name}: more guests than its rooms sleep")
+        if booking["adults"] < booking["rooms_count"] or booking["adults"] + booking["children"] > room["sleeps"] * booking["rooms_count"]:
+            raise ValueError(f"{name}: a room without an adult, or more guests than its rooms sleep")
         if len(booking["nights_usd"]) != len(stay) or not all(map(cents, booking["nights_usd"])):
             raise ValueError(f"{name}: nights_usd is the price of each night, above 0")
         cost = self.cost(booking)
+        if booking.get("promo_code") not in (None, *self.promos):
+            raise ValueError(f"{name}: its promo_code is not in promo_codes")
         if cost["subtotal"] < 0 or ("promo_code" in booking) != (cost["promo_discount"] > 0) or ("card_last4" in booking) != ("cardholder_name" in booking):
             raise ValueError(f"{name}: its coupon and discount, or its card and holder, do not agree")
         if ("cancelled_on" in booking) != ("penalty_usd" in booking):
@@ -362,6 +385,8 @@ class Expedia(App):
         for name, value in given.items():
             if not GUESTS[name]["minimum"] <= value <= GUESTS[name]["maximum"]:
                 raise refuse(400, f"invalid_{name}", f"{name} must be from {GUESTS[name]['minimum']} to {GUESTS[name]['maximum']}")
+        if adults < rooms_count:
+            raise refuse(400, "invalid_adults", f"each room needs at least one adult: {adults} adult(s) cannot take {rooms_count} rooms")
         return given
 
     def place(self, destination_id: str) -> dict:
@@ -416,18 +441,26 @@ class Expedia(App):
         return {"user": {key: self.state["user"].get(key) for key in ("first_name", "last_name", "email", "phone", "one_key_id", "tier", "one_key_cash_usd", "zone")}}
 
     def list_destinations(self, search: str | None = None) -> dict:
-        found = []
+        scored = []
         for place in self.state["destinations"]:
-            names, own = (self.label(place), *place.get("other_names", [])), [other for other in self.state["properties"] if other["destination_id"] == place["id"]]
-            count = hits(search or "", *names)
-            best = {other["id"]: hits(search or "", *names, other["name"], other.get("neighborhood", "")) for other in own}
-            top = max([count, *best.values()])
+            text = re.sub(rf"({re.escape(place['city'])}) city\b", r"\1", search or "", flags=re.IGNORECASE)
+            asked = [term for term in terms(text) if term.strip(".,").casefold() not in FILLER] or terms(text)
+            count = lambda *names: sum(has(term, *names) for term in asked)  # noqa: E731
+            region = place.get("region", "") if words(place["country"]) in (["united", "states"], ["usa"], ["us"]) else ""
+            names = (self.label(place), *place.get("other_names", []), STATES.get(region, ""), *(code for code, state in STATES.items() if state == region))
+            own = [other for other in self.state["properties"] if other["destination_id"] == place["id"]]
+            scores = {other["id"]: count(*names, other["name"], other.get("neighborhood", "")) for other in own}
+            alone, top = count(*names), max([count(*names), *scores.values()])
             shown = {"id": place["id"], "city": place["city"], "region": place.get("region"), "country": place["country"], "display_label": self.label(place), "property_count": len(own)}
-            if top > count:
-                shown["matching_properties"] = [{key: other.get(key) for key in ("id", "name", "neighborhood")} for other in own if best[other["id"]] == top]
-            if top or not search:
-                found.append(((-top, -count, words(place["city"]) != words(search or "")), shown))
-        return {"destinations": [shown for _, shown in sorted(found, key=lambda pair: pair[0])]}
+            if top > alone:
+                shown["matching_properties"] = [{key: other.get(key) for key in ("id", "name", "neighborhood")} for other in own if scores[other["id"]] == top]
+            scored.append((top == len(asked), top, (-alone, words(place["city"]) != words(text)), shown))
+        found = [shown for every, _, _, shown in sorted(scored, key=lambda score: score[2]) if every]
+        if found or not scored:
+            return {"destinations": found}
+        most = max(top for _, top, _, _ in scored)
+        near = [shown for _, top, _, shown in sorted(scored, key=lambda score: score[2]) if top == most > 0]
+        return {"destinations": [], "note": f"No destination matches {search!r}." + (" partial_matches have only some of its words, and may be another place." if near else ""), "partial_matches": near}
 
     def get_destination(self, destination_id: str) -> dict:
         place = self.place(destination_id)
@@ -459,13 +492,16 @@ class Expedia(App):
         for word in asked:
             if not any(self.fits(word, amenity) for amenity in known):
                 raise refuse(400, "unknown_amenity", f"no property here lists {word.strip()!r}; listed are: {', '.join(sorted(known)) or 'none'}")
-        results, full = [], 0
+        results, small, full = [], 0, 0
         for place in places:
             if property_type and place["property_type"] != property_type or star_rating and place.get("star_rating") != star_rating or place.get("review_score", 0) < (min_rating or 0):
                 continue
             if not all(any(self.fits(word, amenity) for amenity in place.get("amenities", [])) for word in asked):
                 continue
             offers = []
+            if all(room["sleeps"] * rooms < adults for room in place["rooms"]):
+                small += 1
+                continue
             able = [room for room in place["rooms"] if (not self.unfit(place, room, stay, guests) if stay else room["sleeps"] * rooms >= adults and self.lowest(room) is not None)]
             full += not able
             for room in able:
@@ -479,7 +515,7 @@ class Expedia(App):
                 results.append(self.summary(place, offers) | {"rooms": offers})
         results.sort(key=lambda result: (-(result["review_score"] or 0), result["name"]))
         note = f"Prices are for {adults} adult(s) in {rooms} room(s); children are not counted here. total_price_usd is charged by Expedia, or by the property for a pay-later room; due_at_property_usd comes on top, at the property."
-        return {"destination_id": destination_id, "check_in": check_in, "check_out": check_out, "nights": len(stay) or None, "note": note, "count": len(results), "without_a_free_room": full, "results": results}
+        return {"destination_id": destination_id, "check_in": check_in, "check_out": check_out, "nights": len(stay) or None, "note": note, "count": len(results), "left_out_rooms_too_small": small, "left_out_no_room_free": full, "results": results}
 
     def fits(self, word: str, amenity: str) -> bool:
         return hits(word, amenity) == len(terms(word))
@@ -500,14 +536,29 @@ class Expedia(App):
         kept = {key: place.get(key) for key in ("description", "check_in_from", "check_out_until", "zone", "taxes_percent")}
         return self.summary(place, rooms) | kept | {"property_fees_due_at_property": place.get("property_fees", []), "rooms": rooms, "reviews": place.get("reviews", [])}
 
+    def unusable(self, promo: dict) -> str:
+        """Why a promo code cannot be used today, or nothing."""
+        today = self.today.isoformat()
+        if not promo["active"]:
+            return "is not active"
+        if today < promo.get("valid_from", today):
+            return f"is valid only from {promo['valid_from']}"
+        if today > promo.get("valid_to", today):
+            return f"expired: its last day was {promo['valid_to']}"
+        return "is used up" if promo["uses_count"] >= promo.get("max_uses", 10**9) else ""
+
     def usable(self, code: str, subtotal: int, stay: int, later: bool) -> dict:
-        promo, today = self.promos.get(code.upper()), self.today.isoformat()
-        if promo is None:
+        if (promo := self.promos.get(code.upper())) is None:
             raise refuse(400, "invalid_promo_code", "there is no such promo code")
-        if not promo["active"] or not promo.get("valid_from", today) <= today <= promo.get("valid_to", today) or promo["uses_count"] >= promo.get("max_uses", 10**9):
-            raise refuse(400, "invalid_promo_code", f"{promo['code']} is not active, not valid on {today}, or used up")
-        if stay < promo.get("min_nights", 1) or subtotal < cents(promo.get("min_subtotal_usd", 0)) or later and promo.get("prepay_only"):
-            raise refuse(400, "promo_not_eligible", f"{promo['code']} needs at least {promo.get('min_nights', 1)} night(s) and ${promo.get('min_subtotal_usd', 0):.2f} before taxes" + (", and a room that is charged when booking" if promo.get("prepay_only") else ""))
+        if wrong := self.unusable(promo):
+            raise refuse(400, "invalid_promo_code", f"{promo['code']} {wrong}")
+        for failed, wrong in (
+            (stay < promo.get("min_nights", 1), f"needs a stay of at least {promo.get('min_nights')} nights"),
+            (subtotal < cents(promo.get("min_subtotal_usd", 0)), f"needs at least ${promo.get('min_subtotal_usd', 0):.2f} before taxes and fees; this stay is ${subtotal / 100:.2f}"),
+            (later and promo.get("prepay_only"), "is only for rooms charged when booking, and the property charges this one (pay later)"),
+        ):
+            if failed:
+                raise refuse(400, "promo_not_eligible", f"{promo['code']} {wrong}")
         return promo
 
     def card(self, payment_method_id: int | None, number: str | None, cvv: str | None, month: int | None, year: int | None, holder: str | None) -> dict:
@@ -565,7 +616,7 @@ class Expedia(App):
         for name, text in contact.items():
             if text and (not text.isprintable() or len(text) > 200):
                 raise refuse(400, f"invalid_{name}", f"{name} must be a short text on one line")
-        if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", contact["contact_email"]) or contact_phone and not re.fullmatch(r"\+?[0-9 ().-]{5,25}", contact_phone):
+        if not re.fullmatch(EMAIL["pattern"], contact["contact_email"]) or contact_phone and not re.fullmatch(r"\+?[0-9 ().-]{5,25}", contact_phone):
             raise refuse(400, "invalid_contact", "contact_email must be an email address, and contact_phone a phone number")
         subtotal, later = sum(map(cents, self.quote(place, room, stay, guests)["nights_usd"])), room.get("is_pay_later", False)
         promo = self.usable(promo_code, subtotal, len(stay), later) if promo_code else None
@@ -621,7 +672,8 @@ class Expedia(App):
     def get_promo(self, code: str) -> dict:
         if (promo := self.promos.get(code.strip().upper())) is None:
             raise refuse(404, "promo_not_found", "there is no such promo code")
-        return promo
+        wrong = self.unusable(promo)
+        return promo | {"usable_today": not wrong} | ({"reason": f"{promo['code']} {wrong}"} if wrong else {})
 
     def get_left_off(self) -> dict:
         cards = []
