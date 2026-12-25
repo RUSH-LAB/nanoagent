@@ -1717,7 +1717,6 @@
        "showAs": {
         "type": "string",
         "enum": [
-         "unknown",
          "free",
          "tentative",
          "busy",
@@ -1880,6 +1879,10 @@
              "noEnd",
              "numbered"
             ]
+           },
+           "recurrenceTimeZone": {
+            "type": "string",
+            "description": "Time zone for the startDate and endDate properties. Optional. If not specified, the time zone of the event is used."
            }
           },
           "additionalProperties": false
@@ -1983,7 +1986,6 @@
        "showAs": {
         "type": "string",
         "enum": [
-         "unknown",
          "free",
          "tentative",
          "busy",
@@ -2146,6 +2148,10 @@
              "noEnd",
              "numbered"
             ]
+           },
+           "recurrenceTimeZone": {
+            "type": "string",
+            "description": "Time zone for the startDate and endDate properties. Optional. If not specified, the time zone of the event is used."
            }
           },
           "additionalProperties": false

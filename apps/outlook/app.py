@@ -15,7 +15,7 @@ The rules are Graph's, read on 2026-12-25 under https://learn.microsoft.com/en-u
     is both; dates are UTC; the newest first;
   * api/resources/event, recurrencepattern, recurrencerange, user-list-events, user-list-calendarview, user-post-events, event-*: a list has
     series, a view their occurrences; times are in UTC unless ``timezone`` says; invitations, updates and cancellations are sent by themselves;
-    only the organizer cancels; a new time cannot be proposed when the organizer does not allow it; others' answers show only to the organizer;
+    only the organizer cancels; an occurrence stays between the days of its neighbours; a new time cannot be proposed when the organizer does not allow it; others' answers show only to the organizer;
   * api/calendar-getschedule: 0 free or working elsewhere, 1 tentative, 2 busy, 3 out of office.
 
 What those pages leave open, and the choice made here:
@@ -23,7 +23,7 @@ What those pages leave open, and the choice made here:
   * now is midnight at the start of the run's date in the mailbox's zone. Nothing arrives and nobody answers during a run;
   * a blank text and an empty list count as left out, but for an update that gives one empty list and nothing else, which empties it. Beside
     another change, a blank for what holds something is refused;
-  * a list is newest first, a calendar view by start; users and folders are all given. In filter: and, or, not, the comparisons, contains,
+  * mails are newest first, events by start; users and folders are all given. In filter: and, or, not, the comparisons, contains,
     startswith, endswith and categories/any(c:c eq 'x'), on the properties of FILTERS, whatever the case of a text;
   * a search of plain words, without operators, keeps the mails with most of them. A property's value may be the beginning of a word. AND binds
     before OR. size, kind, a date in words and more than 1,000 characters are refused, and so is search with filter, orderby or skip;
@@ -31,10 +31,13 @@ What those pages leave open, and the choice made here:
     ``Message`` says, when it says; reply-all leaves the person out;
   * a mail moved becomes <id>.1, .2 and so on; a folder's id is its well-known name. No subfolders. Only a draft can be in Drafts;
   * an event that starts on a day its pattern does not have starts on the first it has; a 31st is a shorter month's last day. Changing when a
-    series is drops the changes to its occurrences, and with any meeting its attendees' answers. An occurrence is <id>.<its date>;
+    series is drops the changes to its occurrences, and with any meeting its attendees' answers; changing only how long it goes on keeps both.
+    A start or end given as it was, in another zone, is no change. A series ends in the zone it starts in. Attendees added to a series or
+    removed from it are so in its changed occurrences too. An occurrence is <id>.<its date>;
   * an attendee may change only showAs, reminder, importance, sensitivity and categories, on their own calendar. An unanswered invitation shows
     as tentative; a declined or cancelled one stays, as free;
-  * a colleague's schedule is their ``busy`` and the person's own meetings with them, by their answer. An attachment's content is
+  * a colleague's schedule is their ``busy`` and the person's own meetings with them, by their answer, tentative when it
+    is not known; what is private has no subject. An attachment's content is
     given only where the data has it. A filter on the start of events compares in UTC. A view spans 5 years, a schedule 62 days at most.
 
 The data file: ``user`` {name, address, timeZone, and maybe jobTitle, department, officeLocation, mobilePhone, workingHours {daysOfWeek,
@@ -58,6 +61,7 @@ from calendar import monthrange
 from collections.abc import Callable, Iterator
 from datetime import UTC, date, datetime, time, timedelta
 from html.parser import HTMLParser
+from itertools import pairwise
 from urllib.parse import parse_qs, urlencode
 
 from apps import App, ToolError, has, hits, problem, terms
@@ -351,6 +355,7 @@ def repeated(given: dict, starts: date) -> dict:
     pattern, span = dict(given.get("pattern", {})), dict(given.get("range", {}))
     span.setdefault("startDate", starts.isoformat())
     for part, name in ((pattern, "recurrence.pattern"), (span, "recurrence.range")):
+        part |= {key: int(value) for key, value in part.items() if isinstance(value, float) and value.is_integer()}
         if part.get("type") not in PARTS:
             raise ValueError(f"{name}.type is required: one of {', '.join(kind for kind in PARTS if (kind in ('endDate', 'noEnd', 'numbered')) == name.endswith('range'))}")
         part_of = PARTS[part["type"]]
@@ -693,17 +698,37 @@ class Outlook(App):
                 raise ValueError(f"event {event['id']}: its recurrence must be {json.dumps(repeated(event['recurrence'], starts))}")
             if next(dates(event["recurrence"], starts), None) != starts:
                 raise ValueError(f"event {event['id']} starts on {starts}, a day its recurrence does not have")
+            if event["start"]["timeZone"] != event["end"]["timeZone"]:
+                raise ValueError(f"event {event['id']}: a series starts and ends in the same time zone")
             changes = event.get("changes", {})
-            if odd := set(changes) - {day.isoformat() for day in dates(event["recurrence"], max(map(date.fromisoformat, changes), default=starts))}:
-                raise ValueError(f"event {event['id']} has no occurrence on {sorted(odd)[0]}")
             for day, change in changes.items():
                 if change is not None:
                     if wrong := problem(shape({}, **DIFFERENT), change, f"event {event['id']}, {day}", {}):
                         raise ValueError(wrong)
-                    self.check_times(event | change if "start" in change else {**event, "end": event["start"], "allDay": False})
+                    self.check_times(self.occurrence(event, date.fromisoformat(day).isoformat()))
                     guests += [address(guest["address"]) for guest in change.get("attendees", [])]
                     self.check_guests(event | change)
+            self.check_order(event, changes)
         self.check_guests(event)
+
+    def check_order(self, event: dict, changes: dict) -> None:
+        """A ValueError when a change is of no occurrence, or an occurrence is moved to the day of its neighbour or past it."""
+        place = zone(event["start"]["timeZone"])
+
+        def held(day: str) -> date | None:
+            if not (found := self.occurrence(event, day)):
+                return None
+            return clock(found["start"]).date() if found.get("allDay") else utc(found["start"]).astimezone(place).date()
+
+        moved = {day: held(day) for day in changes}
+        days = [day.isoformat() for day in dates(event["recurrence"], max([*map(date.fromisoformat, changes), *filter(None, moved.values())], default=date.min))]
+        if odd := set(changes) - set(days):
+            raise ValueError(f"event {event['id']} has no occurrence on {sorted(odd)[0]}")
+        kept = [(day, on) for day in days if (on := moved.get(day, date.fromisoformat(day)))]
+        for (one, on), (other, after) in pairwise(kept):
+            if on >= after:
+                why = "one cannot be moved to the day of the one before or after it, or past it"
+                raise ValueError(f"Modified occurrence is crossing or overlapping adjacent occurrence: {one} would be on {on} and {other} on {after}; {why}")
 
     def check_guests(self, event: dict) -> None:
         guests = {address(guest["address"]): guest for guest in event.get("attendees", [])}
@@ -1136,8 +1161,11 @@ class Outlook(App):
             "categories": event.get("categories", []), "isReminderOn": event.get("reminder") is not None, "reminderMinutesBeforeStart": event.get("reminder") or 0,
             "isCancelled": event.get("cancelled", False),
             "isOnlineMeeting": link is not None, "onlineMeeting": {"joinUrl": link} if link else None, "allowNewTimeProposals": not event.get("noProposals", False),
-            "webLink": f"https://outlook.office365.com/calendar/item/{event['id']}", "type": kind, "seriesMasterId": series["id"] if day else None, "recurrence": event.get("recurrence"),
+            "webLink": f"https://outlook.office365.com/calendar/item/{event['id']}", "type": kind, "seriesMasterId": series["id"] if day else None, "recurrence": None,
         }
+        if "recurrence" in event:
+            span = event["recurrence"]["range"] | {"recurrenceTimeZone": event["start"]["timeZone"]}
+            shown["recurrence"] = event["recurrence"] | {"range": span}
         if day:
             shown["originalStart"] = stamp(utc(self.occurrence({key: value for key, value in series.items() if key != "changes"}, day)["start"]))
         return shown
@@ -1183,6 +1211,12 @@ class Outlook(App):
         made |= {key: given_time(given[key], key) for key in ("start", "end") if key in given}
         if "isAllDay" in given:
             made["allDay"] = given["isAllDay"]
+        for key in ("start", "end"):  # A time given as it was, in whatever zone, is no change.
+            if key in made and key in event:
+                if made.get("allDay", event.get("allDay")) and event.get("allDay"):
+                    made[key]["timeZone"] = event[key]["timeZone"]
+                elif not event.get("allDay") and utc(made[key]) == utc(event[key]):
+                    made[key] = event[key]
         if "body" in given:
             if "content" not in given["body"]:
                 raise ValueError("body needs its content, and a blank one counts as left out")
@@ -1207,8 +1241,15 @@ class Outlook(App):
             raise ValueError("Once a meeting is online, isOnlineMeeting cannot be changed again")
         if "allowNewTimeProposals" in given:
             made["noProposals"] = not given["allowNewTimeProposals"]
+        merged = event | made
+        if "recurrence" in merged | given and merged["end"]["timeZone"] != merged["start"]["timeZone"]:
+            place = merged["start"]["timeZone"]
+            made["end"] = {"dateTime": utc(merged["end"]).astimezone(zone(place)).replace(tzinfo=None).isoformat(), "timeZone": place}
+            merged |= made
         if "recurrence" in given:
-            merged = event | made
+            place = given["recurrence"].get("range", {}).pop("recurrenceTimeZone", merged["start"]["timeZone"])
+            if zone(place) != zone(merged["start"]["timeZone"]):
+                raise ValueError(f"recurrenceTimeZone {place} must be the zone of the event's start, {merged['start']['timeZone']}")
             made["recurrence"] = repeated(given["recurrence"], clock(merged["start"]).date())
             first = next(dates(made["recurrence"], clock(merged["start"]).date() + 366 * 5 * DAY), None)
             if first is None:
@@ -1238,6 +1279,11 @@ class Outlook(App):
         self.events[event["id"]] = event
         return self.seen(event)
 
+    def retimed(self, event: dict, made: dict) -> bool:
+        """Whether a change is of when an event is, and not only of how long its series goes on."""
+        pattern = "recurrence" in made and made["recurrence"]["pattern"] != event.get("recurrence", {}).get("pattern")
+        return bool({"start", "end", "allDay"} & set(made)) or pattern
+
     def change(self, event: dict, made: dict | None) -> dict | None:
         """Changes an event, a series or an occurrence, or with None deletes it; gives it as it is then."""
         series = self.events[event["id"].partition(".")[0]]
@@ -1248,9 +1294,22 @@ class Outlook(App):
         if made is None:
             self.state["events"].remove(series)
             return None
-        if {"start", "end", "recurrence", "allDay"} & set(made):
-            series.pop("changes", None)
+        changes = series.pop("changes", {})
+        if self.retimed(series, made):
+            changes = {}
+        if "attendees" in made:
+            old, new = ({address(guest["address"]): guest for guest in guests} for guests in (series.get("attendees", []), made["attendees"]))
+            for change in changes.values():
+                if change and "attendees" in change:
+                    kept = [guest for guest in change["attendees"] if address(guest["address"]) in new or address(guest["address"]) not in old]
+                    there = {address(guest["address"]) for guest in kept}
+                    change["attendees"] = kept + [guest for who, guest in new.items() if who not in old and who not in there]
         series |= made
+        if "recurrence" in made and changes:
+            days = {day.isoformat() for day in dates(series["recurrence"], date.fromisoformat(max(changes)))}
+            changes = {day: change for day, change in changes.items() if day in days}
+        if changes:
+            series["changes"] = changes
         for key in [key for key, value in series.items() if value is None]:
             del series[key]
         return series
@@ -1267,7 +1326,7 @@ class Outlook(App):
                 raise ValueError(f"An occurrence has no recurrence of its own: that of the series is changed with its id, {eventId.partition('.')[0]}")
             if "recurrence" in event and "start" in made and "recurrence" not in given and clock(made["start"]).date() != clock(event["start"]).date():
                 raise ValueError("To move a series to another day, give its recurrence too, with the new startDate")
-            if {"start", "end", "allDay", "recurrence"} & set(made) and "attendees" in event | made:
+            if self.retimed(event, made) and "attendees" in event | made:
                 made["attendees"] = [{key: value for key, value in guest.items() if key != "response"} for guest in (event | made)["attendees"]]
             event = self.change(event, made)
             self.check_event(self.events[event["id"].partition(".")[0]])
@@ -1357,9 +1416,10 @@ class Outlook(App):
             items.append((utc(busy["start"]), utc(busy["end"]), busy.get("status", "busy"), busy.get("subject"), busy.get("location"), busy.get("private", False)))
         for event in meetings:
             answer = {address(guest["address"]): guest.get("response", "none") for guest in event.get("attendees", [])} | {address(event.get("organizer", self.me)): "organizer"}
-            if event.get("cancelled") or answer.get(who, "declined") == "declined" or who != self.me and "organizer" in event and answer[who] != "organizer":
+            if event.get("cancelled") or answer.get(who, "declined") == "declined":
                 continue
-            status = self.shown_as(event) if who == self.me else "busy" if answer[who] == "organizer" else {"accepted": "busy"}.get(answer[who], "tentative")
+            shown_as = {"organizer": "busy", "accepted": self.shown_as(event)}.get(answer[who], "tentative")
+            status = self.shown_as(event) if who == self.me else shown_as
             items.append((*self.span(event), status, event["subject"], event.get("location"), event.get("sensitivity") == "private"))
         items = sorted((item for item in items if item[0] < ends and item[1] > begins), key=lambda item: item[:2])
         view, at = "", begins
@@ -1367,7 +1427,7 @@ class Outlook(App):
             view += str(max((SLOT[item[2]] for item in items if item[0] < min(at + step, ends) and item[1] > at), default=0))
             at += step
         shown = [
-            {"isPrivate": private, "status": status, **({"subject": subject} if subject else {}), **({"location": location} if location else {}),
+            {"isPrivate": private, "status": status, **({} if private or not subject else {"subject": subject}), **({} if private or not location else {"location": location}),
              **{key: {"dateTime": f"{when.astimezone(zone(place)):%Y-%m-%dT%H:%M:%S}.0000000", "timeZone": place} for key, when in (("start", start), ("end", end))}}
             for start, end, status, subject, location, private in items
         ]
