@@ -166,7 +166,7 @@
     },
     {
       "name": "get_trip_extras",
-      "description": "Show what can be added to the trip being booked and its price: checked bags, Preferred seats, and a better fare or cabin on the same flights.",
+      "description": "Show what can be added to the trip being booked and its price: checked bags and Preferred seats.",
       "inputSchema": {
         "type": "object",
         "properties": {}

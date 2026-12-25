@@ -22,7 +22,8 @@ What Delta does follows its own pages (delta.com/us/en/), read on 2026-12-25:
     at most 10; onboard/onboard-experience/delta-first: Delta First has 2 free;
   * baggage/checked-baggage/medallion-baggage-allowance: within the US and Canada, 1 free bag for Silver, 2 for Gold, 3 for
     Platinum and Diamond, and 3 for each in First, Premium Select and Delta One; elsewhere one more than without status. The
-    first is free with a SkyMiles Gold, Platinum or Reserve American Express card. Both hold for all on the member's booking;
+    first is free with a SkyMiles Gold, Platinum or Reserve American Express card, and the second too within the US and Canada
+    for Silver with one. Both hold for all on the member's booking;
   * check-in-security/overview and /check-in-time-requirements: online check-in opens 24 hours before departure; on domestic
     flights check-in closes 30 minutes before it, and one is at the gate 15 minutes before it;
   * booking-information/online-booking/overview: Basic fares get their seats after check-in;
@@ -37,15 +38,19 @@ Where these pages settle nothing, the choice made here is this:
     trip is refused. A child is under 18, by the day of departure;
   * a trip begins in the US or Canada. A return comes back from where the outbound went to. A flight is sold until it departs;
   * a refundable trip has only refundable fares; else a Classic or Basic fare in it rules it all. The charge for Basic is taken
-    once from each traveler's ticket. After the first two days fees for seats and bags are not given back. For Basic fares in
-    other cabins than Main and Comfort no charge was found: the data has none;
+    once from each traveler's ticket. After the first two days fees for seats and bags are not given back. The Basic fares of
+    other cabins than Main and Comfort, which have charges of their own (baggage/overview), are not sold here;
   * a delay that breaks a connection counts as a cancelled flight; how long a connection must be is not judged;
   * a trip that has begun can be cancelled only when Delta cancelled or greatly delayed a flight still ahead: that direction is
     then refunded, nothing is given for the other (flown_usd);
   * change_flight puts each flight of the chosen trip in place of the booked one on the same route, before that departs or is
     checked in. Bags go along, and seats too when only the fare changes; fees for other old seats are not given back. In the
-    first two days, or when Delta disrupted the flight, Basic is changed without a charge. An eCredit from it expires a year
-    after the purchase;
+    first two days, or when Delta disrupted the flight, Basic is changed without a charge. After Delta disrupted a flight,
+    another of the same day costs no more than the old one, in the same cabin and no better a fare. (Delta's page only says that
+    it will first try to rebook at no additional cost.) Bags that were free stay free in a lower cabin. An eCredit from a change
+    expires a year after the purchase, and every flight of a ticket departs within that year;
+  * a trip whose travelers are not in the profile cannot be bought, but a booking for as many can be changed to it: its seats are
+    then in the order of the booking's travelers;
   * select_seats picks from the seat map opened last. Preferred seats cost what the map says; those of a booking cannot be
     changed. Checking in gives a free seat to those without. ``seats_left`` counts what is sold in a fare, not free seats;
   * bags in Premium Select and Delta One: 2 free without status, as in First. Fees of flights that leave the US are the case's;
@@ -87,7 +92,8 @@ from typing import Any
 from apps import App, ToolError, hits, problem, terms, words
 
 CABINS = {"main": "Delta Main", "comfort": "Delta Comfort", "premium_select": "Delta Premium Select", "first": "Delta First", "one": "Delta One"}
-FARES = {f"{cabin}_{kind}": (cabin, kind) for cabin in CABINS for kind in ("basic", "classic", "extra") if kind != "basic" or cabin in ("main", "comfort")}
+KINDS = ("basic", "classic", "extra")
+FARES = {f"{cabin}_{kind}": (cabin, kind) for cabin in CABINS for kind in KINDS if kind != "basic" or cabin in ("main", "comfort")}
 ASKED = {
     **{"coach": ("main",), "main cabin": ("main",), "comfort+": ("comfort",), "premium economy": ("premium_select",), "premium select": ("premium_select",)},
     **{"first class": ("first",), "delta one": ("one",), "business": ("first", "one")},
@@ -315,14 +321,16 @@ class Delta(App):
         flights = [self.flights[segment["flight_id"]] for segment in segments]
         if found := self.no_trip(flights) or self.no_party(people, flights[0]["legs"][0]["departs"]):
             raise ValueError(f"{name} is impossible: {found}")
+        # A change may have brought the bags from another flight.
+        dearest = max(cents(amount) for flight in self.flights.values() for amount in flight.get("bag_fees_usd", BAGS))
         for segment, flight in zip(segments, flights, strict=True):
             cents(segment["price_usd"])
             bags = segment.get("bags", [0] * len(people))
-            if len(bags) != len(people) or cents(segment.get("bag_fees_usd", 0)) and not any(bags):
-                raise ValueError(f"{name} needs bags for each traveler, and has fees only for bags")
+            if len(bags) != len(people) or cents(segment.get("bag_fees_usd", 0)) > sum(bags) * dearest:
+                raise ValueError(f"{name} needs bags for each traveler, and fees no higher than the dearest bag's for each")
             rows = segment.get("seats", [[None] * len(people)] * len(flight["legs"]))
-            if len(rows) != len(flight["legs"]) or any(len(row) != len(people) for row in rows) or cents(segment.get("seat_fees_usd", 0)) and not any(map(any, rows)):
-                raise ValueError(f"{name} needs seats for each leg and traveler, null for none, and has fees only for seats")
+            if len(rows) != len(flight["legs"]) or any(len(row) != len(people) for row in rows):
+                raise ValueError(f"{name} needs seats for each leg and traveler, null for none")
             if FARES[segment["fare"]][1] == "basic" and any(map(any, rows)) and not segment.get("checked_in"):
                 raise ValueError(f"{name} has seats with a Basic fare before it is checked in")
             for leg, row in zip(flight["legs"], rows, strict=True):
@@ -333,6 +341,8 @@ class Delta(App):
                     raise ValueError(f"{name} has someone under {ALONE} in an exit row")
                 if holds:
                     self.occupied[self.key(leg)] |= set(chosen)
+            if cents(segment.get("seat_fees_usd", 0)) > self.seat_fees(segment):
+                raise ValueError(f"{name} has seat fees that its seats do not cost")
 
     def check_booking(self, booking: dict[str, Any]) -> None:
         name, segments = f"booking {booking['confirmation_number']}", booking["segments"]
@@ -344,8 +354,9 @@ class Delta(App):
             raise ValueError(f"{name} does not begin in the {HOME} or {CANADA}")
         first, booked = self.flights[segments[0]["flight_id"]], self.local(booking["booked_at"], self.state["zone"])
         bought = date.fromisoformat(booking["booked_at"][:10])
-        if not booked <= self.now or not booked < self.leaves(first["legs"][0]) or date.fromisoformat(first["legs"][0]["departs"][:10]) >= a_year_after(bought):
-            raise ValueError(f"{name} was not booked by now, before its departure and within a year of it")
+        last = self.flights[segments[-1]["flight_id"]]["legs"][0]["departs"]
+        if not booked <= self.now or not booked < self.leaves(first["legs"][0]) or date.fromisoformat(last[:10]) >= a_year_after(bought):
+            raise ValueError(f"{name} was not booked by now, before its departure and within a year of its last flight")
         for segment in segments:
             leaves = self.at(self.flights[segment["flight_id"]]["legs"][0], "departs")
             if segment.get("checked_in") and self.now < leaves - timedelta(hours=24):
@@ -370,9 +381,9 @@ class Delta(App):
 
     def check_trip(self, trip: dict[str, Any]) -> None:
         try:
-            people = self.party(trip["adults"], trip["children"], self.flights[trip["segments"][0]["flight_id"]]["legs"][0]["departs"])
-        except (ToolError, LookupError) as error:
-            raise ValueError(f"the trip is impossible: {error}") from error
+            people = self.travelers(trip)
+        except LookupError as error:
+            raise ValueError(f"the trip is for a flight that is not in the data: {error}") from error
         self.check_segments(trip["segments"], people, "the trip", holds=False)
         for segment in trip["segments"]:
             flight = self.flights[segment["flight_id"]]
@@ -381,8 +392,6 @@ class Delta(App):
             if (segment.get("seat_fees_usd", 0), segment.get("bag_fees_usd", 0)) != (usd(self.seat_fees(segment)), usd(self.bag_fees(segment, people, segment.get("bags", [])))):
                 raise ValueError("the trip's fees are not those of its seats and bags")
         viewed = trip.get("seat_map", ["outbound", 0])
-        if any(set(filter(None, row)) & self.occupied[self.key(leg)] for segment in trip["segments"] for leg, row in zip(self.flights[segment["flight_id"]]["legs"], segment.get("seats", []), strict=False)):
-            raise ValueError("the trip has a seat that is taken")
         if viewed not in [[segment["leg"], number] for segment in trip["segments"] for number in range(len(self.flights[segment["flight_id"]]["legs"]))]:
             raise ValueError("the trip's seat_map is not of one of its legs")
 
@@ -457,7 +466,7 @@ class Delta(App):
         plain = FARES[fare][0] in ("main", "comfort")
         free = 0 if plain else 2
         if {self.airports[flight["legs"][at][end]]["country"] for at, end in ((0, "origin"), (-1, "destination"))} <= {HOME, CANADA}:
-            free = max(free, 1 if card else 0, (TIERS[tier] if plain else 3) if tier else 0)
+            free = max(free, 1 if card else 0, (max(TIERS[tier], 2 if card else 0) if plain else 3) if tier else 0)
         else:
             free = max(free, next((at for at, fee in enumerate(fees) if fee), len(fees)))
             free = max(free + bool(tier), 1 if card else 0)
@@ -533,16 +542,21 @@ class Delta(App):
             news[old["leg"]] = {**new, "leg": old["leg"], **{key: old[key] for key in ("bags", "bag_fees_usd") if key in old}}
             if "seats" in new:
                 # In the trip they are in the order of the profile.
-                order = [next((at for at, other in enumerate(chosen) if same_person(person, other)), None) for person in people]
+                named = any(same_person(chosen[0], person) for person in (self.state["user"], *self.state["user"].get("companions", [])))
+                order = [next((at for at, other in enumerate(chosen) if same_person(person, other)), None) for person in people] if named else list(range(len(people)))
                 if None in order:
                     raise refuse(f"seats were chosen for {', '.join(map(full_name, chosen))}, who are not all on this booking; choose the flight again, without seats")
                 news[old["leg"]]["seats"] = [[row[at] for at in order] for row in new["seats"]]
-            elif old["flight_id"] == new["flight_id"] and FARES[old["fare"]][0] == FARES[new["fare"]][0] and FARES[new["fare"]][1] != "basic":
+                for leg, row in zip(self.flights[new["flight_id"]]["legs"], news[old["leg"]]["seats"], strict=True):
+                    self.check_exit(leg, row, people)
+            if self.disrupted(self.flights[old["flight_id"]]) and len({self.flights[segment["flight_id"]]["legs"][0]["departs"][:10] for segment in (old, new)}) == 1 and FARES[old["fare"]][0] == FARES[new["fare"]][0] and KINDS.index(FARES[new["fare"]][1]) <= KINDS.index(FARES[old["fare"]][1]):
+                news[old["leg"]]["price_usd"] = min(old["price_usd"], new["price_usd"])
+            if "seats" not in new and old["flight_id"] == new["flight_id"] and FARES[old["fare"]][0] == FARES[new["fare"]][0] and FARES[new["fare"]][1] != "basic":
                 news[old["leg"]] |= {key: old[key] for key in ("seats", "seat_fees_usd") if key in old}
         flights = [self.flights[news.get(segment["leg"], segment)["flight_id"]] for segment in booking["segments"]]
         if found := self.no_trip(flights) or self.no_trip(flights, selling=True) or self.no_party(people, flights[0]["legs"][0]["departs"]):
             raise refuse(found)
-        if date.fromisoformat(flights[0]["legs"][0]["departs"][:10]) >= a_year_after(date.fromisoformat(booking["booked_at"][:10])):
+        if date.fromisoformat(flights[-1]["legs"][0]["departs"][:10]) >= a_year_after(date.fromisoformat(booking["booked_at"][:10])):
             raise refuse("a ticket is valid for a year from its purchase, and this flight departs after that")
         self.on_sale(trip, len(people))
         olds = [segment for segment in booking["segments"] if segment["leg"] in news]
@@ -584,8 +598,17 @@ class Delta(App):
                 raise refuse(f"the profile has {len(known)} saved companions {kind} ({', '.join(map(full_name, known)) or 'nobody'}), and the trip is for {asked}; travelers come from the profile, and no tool here adds one or chooses among them")
         return [{key: person[key] for key in PERSON["properties"]} for person in (old if adults > 1 else old[:1]) + (young if children else [])]
 
-    def travelers(self, trip: dict[str, Any]) -> list[dict[str, Any]]:
-        return self.party(trip["adults"], trip["children"], self.flights[trip["segments"][0]["flight_id"]]["legs"][0]["departs"])
+    def travelers(self, trip: dict[str, Any], buying: bool = False) -> list[dict[str, Any]]:
+        """The travelers of the chosen trip; when the profile does not have them, which is an error only for ``buying``, persons
+        without a name, for a change of a booking."""
+        departs = self.flights[trip["segments"][0]["flight_id"]]["legs"][0]["departs"]
+        try:
+            return self.party(trip["adults"], trip["children"], departs)
+        except ToolError:
+            if buying:
+                raise
+        born = ["1980-01-01"] * trip["adults"] + [f"{int(departs[:4]) - ALONE - 1}-01-01"] * trip["children"]
+        return [{"first_name": "Traveler", "last_name": str(number), "date_of_birth": day} for number, day in enumerate(born, 1)]
 
     def chosen(self) -> dict[str, Any]:
         if "trip" in self.state:
@@ -700,6 +723,11 @@ class Delta(App):
             shown["ifCancelledNow"] = {"possible": True, **self.ended_view(ended), "reason": reason}
         except ToolError as error:
             shown["ifCancelledNow"] = {"possible": False, "reason": json.loads(str(error))["error"]}
+        try:
+            at, costs = self.next_bag(booking)
+            shown["ifBagAdded"] = {"possible": True, "for": full_name(people[at]), "flights": list(costs), "toPayUsd": usd(sum(costs.values()))}
+        except ToolError as error:
+            shown["ifBagAdded"] = {"possible": False, "reason": json.loads(str(error))["error"]}
         if "trip" in self.state:
             try:
                 shown["ifChangedToChosenTrip"] = {"possible": True, **self.changed(booking)[1]}
@@ -776,14 +804,17 @@ class Delta(App):
         flights, (adults, children) = [offer[0] for offer in offers], offers[0][2:]
         if found := self.no_trip(flights) or self.no_trip(flights, selling=True):
             raise refuse(found)
-        departs = flights[0]["legs"][0]["departs"]
-        if date.fromisoformat(departs[:10]) >= a_year_after(self.today):
+        if date.fromisoformat(flights[-1]["legs"][0]["departs"][:10]) >= a_year_after(self.today):
             raise refuse("a ticket is valid for a year, and this flight departs after that")
-        self.party(adults, children, departs)
         trip = {"adults": adults, "children": children, "segments": [{"leg": leg, "flight_id": flight["id"], "fare": fare["fare"], "price_usd": fare["price_usd"]} for leg, (flight, fare, *_) in zip(("outbound", "return"), offers, strict=False)]}
         self.on_sale(trip, adults + children)
         self.state["trip"] = trip
-        return {"success": True, "message": "Chosen, not yet bought", "trip": self.trip_view(trip), "nextStep": "get_seat_map and select_seats, add_bags, or checkout"}
+        try:
+            self.travelers(trip, buying=True)
+            following = "get_seat_map and select_seats, add_bags, or checkout"
+        except ToolError as error:
+            following = f"change_flight of a booking for {adults} adults and {children} children. It cannot be bought: {json.loads(str(error))['error']}"
+        return {"success": True, "message": "Chosen, not yet bought", "trip": self.trip_view(trip), "nextStep": following}
 
     def get_seat_map(self, flightNumber: str | None = None, flightId: str | None = None) -> dict[str, Any]:  # noqa: N803
         trip = self.state.get("trip")
@@ -843,7 +874,7 @@ class Delta(App):
             if seat not in known or known[seat]["cabin"] != cabin:
                 raise refuse(f"{leg['flight_number']} has no seat {seat!r} in {CABINS[cabin]}")
             if seat in self.occupied[self.key(leg)] or picked.count(seat) > 1:
-                raise refuse(f"{seat} on {leg['flight_number']} is taken, or given twice")
+                raise refuse(f"{seat} on {leg['flight_number']} is taken, or given twice. A booking changed to another fare in the same cabin of its flight keeps its seats: leave select_seats out for that")
         self.check_exit(leg, picked, people)
         segment.setdefault("seats", [[None] * len(people) for _ in legs])[place[1]] = picked
         segment["seat_fees_usd"] = usd(self.seat_fees(segment))
@@ -851,7 +882,7 @@ class Delta(App):
 
     def add_bags(self, bags: float, passengers: float = 1) -> dict[str, Any]:
         trip = self.chosen()
-        people = self.travelers(trip)
+        people = self.travelers(trip, buying=True)
         each, among = whole(bags, "bags", 0, 4), whole(passengers, "passengers", 1, len(people))
         for segment in trip["segments"]:
             segment["bags"] = [each] * among + segment.get("bags", [0] * len(people))[among:]
@@ -861,9 +892,9 @@ class Delta(App):
 
     def get_trip_extras(self) -> dict[str, Any]:
         trip = self.chosen()
-        people, extras = self.travelers(trip), []
+        people, extras = self.travelers(trip, buying=True), []
         for segment in trip["segments"]:
-            flight, now = self.flights[segment["flight_id"]], cents(segment["price_usd"])
+            flight = self.flights[segment["flight_id"]]
             preferred = {
                 leg["flight_number"]: sorted({seat["priceUsd"] for number, seat in self.seats(leg).items() if seat["preferred"] and seat["cabin"] == FARES[segment["fare"]][0] and number not in self.occupied[self.key(leg)]})
                 for leg in flight["legs"] if FARES[segment["fare"]][1] != "basic"
@@ -871,16 +902,12 @@ class Delta(App):
             extras.append({
                 **{"leg": segment["leg"], "flightNumber": self.flight_view(flight)["flightNumber"], "fare": self.fare_name(segment["fare"]), "checkedBags": self.bags_view(flight, segment["fare"], people)},
                 "preferredSeatsUsd": {number: prices for number, prices in preferred.items() if prices},
-                "betterFares": [
-                    self.fare_view(flight, fare, trip["adults"], trip["children"]) | {"morePerTravelerUsd": usd(cents(fare["price_usd"]) - now)}
-                    for fare in sorted(flight["fares"], key=lambda fare: fare["price_usd"]) if cents(fare["price_usd"]) > now and fare["seats_left"] >= len(people)
-                ],
             })
-        return {"success": True, "extras": extras, "note": "add_bags adds bags, select_seats a Preferred seat, and select_flight with another flightId a better fare"}
+        return {"success": True, "extras": extras, "note": "add_bags adds bags, select_seats a Preferred seat; search_flights shows the other fares, and select_flight chooses one"}
 
     def checkout(self, confirm: bool = False) -> dict[str, Any]:
         trip = self.chosen()
-        people, flights = self.travelers(trip), [self.flights[segment["flight_id"]] for segment in trip["segments"]]
+        people, flights = self.travelers(trip, buying=True), [self.flights[segment["flight_id"]] for segment in trip["segments"]]
         self.check_start(flights)
         fares = self.on_sale(trip, len(people))
         if not confirm:
@@ -904,7 +931,7 @@ class Delta(App):
         return legs[0]["origin"], legs[-1]["destination"]
 
     def on_sale(self, trip: dict[str, Any], people: int) -> list[dict[str, Any]]:
-        """The fares of a trip, each still to be had for so many."""
+        """The fares of a trip, each still to be had for so many, as are its seats."""
         fares = []
         for segment in trip["segments"]:
             flight = self.flights[segment["flight_id"]]
@@ -913,6 +940,9 @@ class Delta(App):
                 raise refuse(f"{self.flight_view(flight)['flightNumber']} has departed, is cancelled, or has a connection that a delay breaks")
             if fares[-1]["seats_left"] < people:
                 raise refuse(f"{fares[-1]['seats_left']} seats are left in {self.fare_name(segment['fare'])}, for {people} travelers")
+            for leg, row in zip(flight["legs"], segment.get("seats", []), strict=False):
+                if gone := set(filter(None, row)) & self.occupied[self.key(leg)]:
+                    raise refuse(f"{', '.join(sorted(gone))} on {leg['flight_number']} has been taken since it was chosen; choose others with select_seats")
         return fares
 
     def get_booking(self, confirmationNumber: str) -> dict[str, Any]:  # noqa: N803
@@ -1026,19 +1056,27 @@ class Delta(App):
         del self.state["trip"]
         return f"Changed. ${cost['toPayUsd']:.2f} charged to the card on file" + (f", and an eCredit of ${cost['eCreditUsd']:.2f} that expires on {cost['eCreditExpiresOn']}" if credit else "")
 
-    def add_bag(self, booking: dict[str, Any]) -> str:
+    def next_bag(self, booking: dict[str, Any]) -> tuple[int, dict[str, int]]:
+        """Which traveler one more checked bag costs least, and what it costs on each leg of the trip still to be flown."""
         people = booking["travelers"]
         segments = [segment for segment in booking["segments"] if self.sold(self.flights[segment["flight_id"]])]
         if not segments:
             raise refuse("no flight of the booking is still to depart as planned")
-        bags = [segment.setdefault("bags", [0] * len(people)) for segment in segments]
-        prices = [self.bag_prices(self.flights[segment["flight_id"]], segment["fare"], people) for segment in segments]
-        costs = {at: [price[has[at]] for price, has in zip(prices, bags, strict=True)] for at in range(len(people)) if all(has[at] < MOST_BAGS for has in bags)}
+        costs = {}
+        for at in range(len(people)):
+            has = {segment["leg"]: segment.get("bags", [0] * len(people))[at] for segment in segments}
+            if max(has.values()) < MOST_BAGS:
+                costs[at] = {segment["leg"]: self.bag_prices(self.flights[segment["flight_id"]], segment["fare"], people)[has[segment["leg"]]] for segment in segments}
         if not costs:
             raise refuse(f"each traveler has {MOST_BAGS} checked bags, the most there can be")
-        at = min(costs, key=lambda at: sum(costs[at]))
-        for segment, has, price in zip(segments, bags, costs[at], strict=True):
-            has[at] += 1
-            segment["bag_fees_usd"] = usd(cents(segment.get("bag_fees_usd", 0)) + price)
-        booking["total_usd"] = usd(cents(booking["total_usd"]) + sum(costs[at]))
-        return f"One more checked bag for {full_name(people[at])} on {len(segments)} flights of the trip; ${usd(sum(costs[at])):.2f} charged to the card on file"
+        at = min(costs, key=lambda at: sum(costs[at].values()))
+        return at, costs[at]
+
+    def add_bag(self, booking: dict[str, Any]) -> str:
+        people, (at, costs) = booking["travelers"], self.next_bag(booking)
+        for segment in booking["segments"]:
+            if segment["leg"] in costs:
+                segment.setdefault("bags", [0] * len(people))[at] += 1
+                segment["bag_fees_usd"] = usd(cents(segment.get("bag_fees_usd", 0)) + costs[segment["leg"]])
+        booking["total_usd"] = usd(cents(booking["total_usd"]) + sum(costs.values()))
+        return f"One more checked bag for {full_name(people[at])} on the {' and the '.join(costs)}; ${usd(sum(costs.values())):.2f} charged to the card on file"
