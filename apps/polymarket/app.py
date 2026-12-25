@@ -17,7 +17,8 @@ What Polymarket does follows its documentation, docs.polymarket.com, read on 202
     FAK what it can. A price is a multiple of the market's tick, shares have 2 decimals, rounded down, and an order has a least
     number of shares. What is left below 0.01 shares is dropped (trading/place-orders);
   * an order fills at the resting orders' prices, the best first. Only what is not reserved by open orders can be used, and
-    only what is not filled can be cancelled (concepts/order-lifecycle);
+    only what is not filled can be cancelled. Matching stops at one's own resting order: what was filled stays, and the rest of
+    the new order is cancelled (concepts/order-lifecycle);
   * a taker pays shares x rate x price x (1 - price), to 5 decimals, on top of a buy and off a sale; a resting order pays
     nothing (trading/fees, trading/place-orders). The rate is the market's.
 
@@ -36,7 +37,9 @@ Where nothing is documented, or the app differs from the server, the choice made
   * the cash balance includes what open orders reserve, so they are not added to the total again, as the server does;
   * positions worth less than min_value are counted, and closed ones, shown with include_closed, are those sold out;
   * get_order_history shows orders of every status; the server's only finds open ones;
-  * an order that would meet one's own resting order is refused, where the exchange fills what comes before it;
+  * at the price of one's own resting order the others' shares are filled first, and a new order that fills nothing before it
+    is an error;
+  * profit on a resolved position still held stays unrealized, since no tool redeems it; get_pnl_summary counts these apart;
   * nobody else trades during a run: a resting order stays, volumes stay, and a market's liquidity is the value of its book;
   * the least size, which the documentation gives once in shares and once in USD, is in shares;
   * times are UTC, a date alone is its whole day, and errors are the server's {"success": false, "error"}, in our words.
@@ -161,6 +164,8 @@ class Polymarket(App):
                     order = known.get(row["order_id"])
                     if order is None or any(order[key] != row[key] for key in ("market", "outcome", "side")):
                         raise ToolError(f"trade {row['id']}: its order_id is no order, or one of another market, outcome or side")
+                    if row["timestamp"] < order["created_at"] or (row["price"] > order["price"] if row["side"] == "BUY" else row["price"] < order["price"]):
+                        raise ToolError(f"trade {row['id']}: it is before its order, or at a worse price than the order's")
                     matched[row["order_id"]] += dec(row["size"])
             for order in orders:
                 self.check_order(order, matched[order["id"]])
@@ -215,6 +220,8 @@ class Polymarket(App):
             raise ToolError(f"order {order['id']}: its status does not agree with its sizes, its type or its market")
         if ("expiration" in order) != (order["order_type"] == "GTD") or live and order.get("expiration", math.inf) <= self.now.timestamp():
             raise ToolError(f"order {order['id']}: a GTD order, and only one, has an expiration, and a live one's is after now")
+        if order["order_type"] == "FOK" and matched and not full or order["status"] == "EXPIRED" and order.get("expiration", math.inf) > self.now.timestamp():
+            raise ToolError(f"order {order['id']}: a FOK order fills whole or not at all, and only a GTD order whose expiration is past is EXPIRED")
         if live and dec(order["price"]) % dec(self.markets[order["market"]]["orderPriceMinTickSize"]):
             raise ToolError(f"order {order['id']}: its price is off the market's tick")
 
@@ -335,16 +342,16 @@ class Polymarket(App):
             raise fail("filters: active and closed are 'true' or 'false'")
         if not terms(query):
             raise fail("query must have a word to search for")
-        found, closed, others = [], filters.get("closed") == "true", 0
+        found, closed = [], filters.get("closed") == "true"
         for market in self.markets.values() if filters.get("active") != "false" else []:
             title = (market["question"], self.event_of[market["conditionId"]]["title"], market["slug"], *market["tags"], *market["outcomes"])
             named, anywhere = hits(query, *title), hits(query, *title, market["description"])
             if (named or anywhere == len(terms(query))) and ("tag" not in filters or hits(filters["tag"], *market["tags"])):
-                others += market["closed"] != closed
-                found += [((-named, -anywhere, -market["volume24hr"]), market)] if market["closed"] == closed else []
-        if others and not found:
-            raise fail(f"No {'closed' if closed else 'open'} market matches {query!r}; {others} {'open' if closed else 'closed'} ones do (filters: closed {'false' if closed else 'true'})")
-        return answer([self.shown(market) for _, market in sorted(found, key=lambda pair: pair[0])[:count(limit)]])
+                found.append(((-named, -anywhere, market["closed"] != closed, -market["volume24hr"]), market))
+        found.sort(key=lambda pair: pair[0])
+        if found and (first := found[0][1])["closed"] != closed:
+            raise fail(f"The best match for {query!r} is {'an open' if closed else 'a closed'} market, {first['question']!r}. filters with closed={'false' if closed else 'true'} finds it")
+        return answer([self.shown(market) for _, market in found if market["closed"] == closed][:count(limit)])
 
     def get_trending_markets(self, timeframe: str, limit: int) -> str:
         current = [market for market in self.open_markets() if moment(market["endDate"], "endDate") > self.now]
@@ -361,7 +368,7 @@ class Polymarket(App):
         if (name := event_slug or event_id) is None:
             raise fail("Either event_slug or event_id must be provided")
         for event in self.state["events"]:
-            if name in (event["slug"], event["id"]):
+            if name.strip().casefold() in (event["slug"].casefold(), event["id"].casefold()):
                 return answer([self.shown(market) for market in event["markets"]])
         raise fail(f"Event {name!r} not found. A market's events field has its event's id and slug")
 
@@ -416,8 +423,6 @@ class Polymarket(App):
             "market_id": condition, "token_id": market["clobTokenIds"][market["outcomes"].index(outcome)], "outcome": outcome, "side": side,
             "price": out(price), "size_shares": out(shares), "size_usd": out(usd), "order_type": kind,
         }
-        if market["closed"]:
-            raise fail("The market is closed: it accepts no orders")
         if price % tick or not 0 < price < 1:
             raise fail(f"Price {out(price)} breaks the market's minimum tick size rule: it must be a multiple of {tick}, above 0 and below 1")
         if shares < dec(market["orderMinSize"]):
@@ -427,21 +432,24 @@ class Polymarket(App):
         if kind != "GTD" and expiration:
             raise fail("Only a GTD order has an expiration")
         buys, limit = self.as_first(market, outcome, side, price)
-        own = [order for order in self.live() if order["market"] == condition and (theirs := self.as_first(market, order["outcome"], order["side"], dec(order["price"])))[0] != buys and (theirs[1] <= limit if buys else theirs[1] >= limit)]
-        if own:
-            raise fail(f"The order would meet your own open order {own[0]['id']}, to {own[0]['side']} {own[0]['outcome']} at {own[0]['price']}")
+        sign = 1 if buys else -1
+        own = [(sign * theirs[1], order) for order in self.live() if order["market"] == condition and (theirs := self.as_first(market, order["outcome"], order["side"], dec(order["price"])))[0] != buys and sign * theirs[1] <= sign * limit]
+        nearest, met = min(own, key=lambda pair: pair[0], default=(sign * limit, None))
         fills, left = [], shares
         for level, size in self.book(market, 0, others=True)[1 if buys else 0]:
-            if left and (level <= limit if buys else level >= limit):
+            if left and sign * level <= nearest:
                 fills.append((level, min(left, size)))
                 left -= fills[-1][1]
+        stopped = f"It reached your own open order {met['id']}, to {met['side']} {met['outcome']} at {met['price']}, where matching stops" if met and left else ""
+        if stopped and not fills:
+            raise fail(f"The order was cancelled with nothing filled. {stopped}")
         if kind == "FOK" and left:
-            raise fail(f"The order could not be fully filled, and FOK orders are fully filled or killed: at {out(price)} or better there are {out(shares - left)} of the {out(shares)} shares")
+            raise fail(f"The order could not be fully filled, and FOK orders are fully filled or killed: at {out(price)} or better there are {out(shares - left)} of the {out(shares)} shares" + (f". {stopped}" if stopped else ""))
         if kind == "FAK" and not fills:
             raise fail(f"No orders found to match with the FAK order at {out(price)} or better")
         trades = [(level if outcome == market["outcomes"][0] else 1 - level, size) for level, size in fills]
         fees = [round(size * dec(market["feeRate"]) * paid * (1 - paid), 5) for paid, size in trades]
-        rests = left if kind in ("GTC", "GTD") else Decimal()
+        rests = left if kind in ("GTC", "GTD") and not stopped else Decimal()
         value = sum((paid * size for paid, size in trades), Decimal())
         if side == "BUY" and (needs := value + sum(fees) + rests * price) > (has := self.free_cash()):
             raise fail(f"Not enough balance: the order needs ${needs:.2f} with fees, and ${has:.2f} is free (${self.state['cash']:.2f} less what open orders reserve)")
@@ -465,15 +473,21 @@ class Polymarket(App):
             market["lastTradePrice"] = out(fills[-1][0])
             self.state["cash"] = out(dec(self.state["cash"]) + (-value if side == "BUY" else value) - sum(fees))
         filled = {"shares": out(shares - left), "average_price": out(value / (shares - left)) if fills else None, "value_usd": out(value), "fee_usd": out(sum(fees, Decimal()))}
-        return {"success": True, "order_id": order["id"], "status": "matched" if fills else "live", "details": details | {"timestamp": order["created_at"]}, "filled": filled, "resting_shares": out(rests)}
+        return {"success": True, "order_id": order["id"], "status": "matched" if fills else "live", "details": details | {"timestamp": order["created_at"]}, "filled": filled, "resting_shares": out(rests)} | ({"cancelled_shares": out(left), "message": f"The rest of the order was cancelled. {stopped}"} if stopped else {})
 
     def usd_order(self, market: dict, outcome: str, side: str, price: Decimal, size: float, kind: str, expiration: int | None, confirm: bool) -> dict:
         shares = (dec(size) / price).quantize(Decimal("0.01"), ROUND_FLOOR)
         return self.place(market, outcome, side, price, shares, kind, expiration, confirm)
 
     def create_limit_order(self, market_id: str, side: str, price: float, size: float, order_type: str, confirm: bool, expiration: int | None = None, outcome: str | None = None) -> str:
-        market = self.market(market_id)
+        market = self.tradable(market_id)
         return answer(self.usd_order(market, self.outcome(market, outcome), side, dec(price), size, order_type, expiration, confirm))
+
+    def tradable(self, name: str) -> dict:
+        market = self.market(name)
+        if market["closed"]:
+            raise fail(f"This market is resolved and accepts no orders: {self.result(market)}. No tool here redeems its shares")
+        return market
 
     def best(self, market: dict, outcome: str, side: str) -> Decimal:
         levels = self.book(market, market["outcomes"].index(outcome))[1 if side == "BUY" else 0]
@@ -482,14 +496,14 @@ class Polymarket(App):
         return levels[0][0]
 
     def create_market_order(self, market_id: str, side: str, size: float, confirm: bool, outcome: str | None = None) -> str:
-        market = self.market(market_id)
+        market = self.tradable(market_id)
         label = self.outcome(market, outcome)
         best = self.best(market, label, side)
         result = self.usd_order(market, label, side, best, size, "FOK", None, confirm)
         return answer(result | {"execution_type": "market_order"} | ({"executed_price": out(best)} if result["success"] else {}))
 
     def rebalance_position(self, market_id: str, max_slippage: float, confirm: bool, target_size: float = 0, outcome: str | None = None) -> str:
-        market = self.market(market_id)
+        market = self.tradable(market_id)
         condition = market["conditionId"]
         held = {name: self.positions[condition, name]["shares"] for name in market["outcomes"] if self.positions.get((condition, name), {}).get("shares")}
         if outcome is None and held and "yes" not in {name.casefold() for name in held}:
@@ -532,8 +546,8 @@ class Polymarket(App):
     def get_order_history(self, limit: int, market_id: str | None = None, start_date: str | None = None, end_date: str | None = None) -> str:
         found = self.between(self.orders_of(market_id), "created_at", start_date, end_date)
         shown = found[:count(limit)]
-        statuses = [order["status"] for order in shown]
-        volume = sum((dec(order["size_matched"]) * dec(order["price"]) for order in shown), Decimal())
+        statuses, ids = [order["status"] for order in shown], {order["id"] for order in shown}
+        volume = sum((dec(trade["size"]) * dec(trade["price"]) for trade in self.state["trades"] if trade.get("order_id") in ids), Decimal())
         return answer({"success": True, "total_orders": len(shown), "not_shown": len(found) - len(shown), "filled": statuses.count("MATCHED"), "cancelled": statuses.count("CANCELED"), "total_volume_usd": out(volume), "orders": [self.named(order) for order in shown]})
 
     def between(self, items: list[dict], field: str, start: str | None, end: str | None) -> list[dict]:
@@ -580,7 +594,7 @@ class Polymarket(App):
         return found
 
     def result(self, market: dict) -> str:
-        return f"{market['winner']} won" if market["winner"] else "neither outcome won, each share pays $0.50"
+        return f"{market['winner']} won, its shares pay $1 each and the others nothing" if market["winner"] else "neither outcome won, each share pays $0.50"
 
     def get_all_positions(self, include_closed: bool, min_value: float, sort_by: str) -> str:
         every = self.open_positions()
@@ -639,11 +653,13 @@ class Polymarket(App):
         rows = sorted(self.open_positions(), key=lambda row: row["pnl"])
         realized, unrealized = sum(sales, Decimal()), sum((row["pnl"] for row in rows), Decimal())
         fees = sum((dec(trade["fee"]) for trade in self.state["trades"] if trade["timestamp"] >= since), Decimal())
+        resolved = [row["pnl"] for row in rows if row["market"]["closed"]]
         wins, losses = sum(gain > 0 for gain in sales), sum(gain < 0 for gain in sales)
         lines = [
             f"P&L Summary ({timeframe})", RULE, "", "PROFIT & LOSS", "-" * 80, f"Realized P&L: ${realized:+.2f}", f"Unrealized P&L: ${unrealized:+.2f}" + ("" if timeframe == "all" else " (of all open positions, since they were bought)"),
             f"Total P&L: ${realized + unrealized:+.2f}", f"Fees Paid: ${fees:.2f} (not taken off above)", "", "TRADING STATISTICS", "-" * 80, f"Sales: {len(sales)}", f"Winning: {wins}", f"Losing: {losses}",
-            f"Win Rate: {wins / len(sales) * 100 if sales else 0:.1f}%", "",
+            f"Win Rate of Sales: {wins / len(sales) * 100 if sales else 0:.1f}%",
+            f"Resolved positions still held: {len(resolved)}, {sum(gain > 0 for gain in resolved)} at a gain and {sum(gain < 0 for gain in resolved)} at a loss, ${sum(resolved, Decimal()):+.2f} in all, within Unrealized P&L", "",
         ]
         for title, row in (("BEST PERFORMER", rows[-1]), ("WORST PERFORMER", rows[0])) if rows else ():
             lines += [title, "-" * 80, row["market"]["question"], f"Outcome: {row['outcome']}", f"P&L: ${row['pnl']:+.2f}", ""]
