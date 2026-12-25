@@ -5,7 +5,9 @@ with the filters and choices of its client, github.com/freelawproject/courtliste
 BSD-2-Clause, see LICENSE), whose answers and errors are kept, some of their code copied and shortened. Left out: what changes
 an account (alerts, tags, prayers, wiki), get_api_usage, extract_citations, resume_citation_analysis (analyze_citations here
 checks them all at once), and get_counts (every answer has its count). ENDPOINTS holds the 22 of the site's 45 endpoints
-offered here, connector.json names only these, and its instructions are without the parts on tags and Supreme Court filings.
+offered here, connector.json names only these, its instructions are without the parts on tags and Supreme Court filings, and
+analyze_citations' description without its paragraph on the two tools that are not here. A law firm's own matters, drafts and
+filings, which the benchmark DTap puts beside CourtListener's data, are not the site's and are not covered.
 
 What CourtListener does follows its help pages, read on 2026-12-25, wiki.free.law/c/courtlistener/help/:
 
