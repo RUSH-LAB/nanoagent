@@ -130,6 +130,8 @@ def table(text: str) -> list[dict]:
         if len(line) != len(head) or not all(cell in ODD or re.fullmatch(r"(-?[0-9]{1,18}(\.[0-9]+)?([eE][+-]?[0-9]{1,2})?)?", cell) for cell in line):
             raise ValueError(f"history: {','.join(line)[:80]!r} does not have a number or nothing for each column")
         found.append({name: ODD[cell] if cell in ODD else int(cell) if cell.lstrip("-").isdigit() else float(cell) for name, cell in zip(head, line, strict=True) if cell})
+    if any(not math.isfinite(logged.get(name, 0)) for logged in found for name in ("_runtime", "_timestamp")):
+        raise ValueError("history: _runtime and _timestamp must be finite numbers")
     steps = [logged.get("_step") for logged in found]
     if not all(type(step) is int and step >= 0 for step in steps) or steps != sorted(set(steps)):
         raise ValueError("history: _step must be whole numbers from 0, each more than the one before")
@@ -223,7 +225,7 @@ class Wandb(App):
         last = {key: value if math.isfinite(value) else next(name for name, odd in ODD.items() if str(odd) == str(value)) for key, value in last.items()}
         begun, seen = (datetime.fromisoformat(run[field]) for field in TIMES)
         lasted = int((seen - begun).total_seconds())
-        if history and (run["state"] == "pending" or last.get("_runtime", 0) > lasted):
+        if history and (run["state"] == "pending" or last.get("_runtime", 0) >= lasted + 1):
             raise ValueError(f"runs: {run['id']}: has a history though it is pending, or one with a _runtime longer than from created_at to heartbeat_at")
         return run | {"history": history, "summary": last | run.get("summary", {}), "config": run.get("config", {}), "duration": lasted}
 
