@@ -22,6 +22,7 @@ case is made up, never a real one.
 """
 
 import json
+import unicodedata
 from datetime import datetime
 
 from apps import App, ToolError, problem
@@ -30,7 +31,7 @@ STATUSES = ("active", "degraded", "expired", "error", "inactive")
 SUMMARY = ("integration_id", "name", "service", "status", "last_verified", "monthly_calls", "error_rate")
 
 TEXT, TIME = {"type": "string", "pattern": r"[^\t\n\r ]"}, {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$"}
-EMAIL = {"type": "string", "pattern": r"^[^@\s]+@[^@\s]+\.[^@\s.]+$"}
+EMAIL = {"type": "string", "pattern": r"^[^@\s,;<>.]+(\.[^@\s,;<>.]+)*@[^@\s,;<>.]+(\.[^@\s,;<>.]+)+$"}
 
 
 def rows(needed: dict, **maybe: dict) -> dict:
@@ -56,6 +57,11 @@ def refused(wrong: str) -> ToolError:
     return ToolError(json.dumps({"error": wrong}, ensure_ascii=False), flagged=False)
 
 
+def blank(text: str) -> bool:
+    """Whether a text has only spaces and signs that nobody sees."""
+    return all(unicodedata.category(sign)[0] in "ZC" for sign in text)
+
+
 class Integrations(App):
     def check_state(self) -> None:
         if wrong := problem(DATA, self.state, "the data", {}):
@@ -64,6 +70,8 @@ class Integrations(App):
         self.integrations = {integration["integration_id"]: integration for integration in self.state["integrations"]}
         if len(self.integrations) < len(self.state["integrations"]):
             raise ValueError("the data: two integrations have the same id")
+        if wrong := [one["integration_id"] for one in self.state["integrations"] if one["error_rate"] and not one["monthly_calls"]]:
+            raise ValueError(f"the data: {wrong[0]} has an error_rate and no monthly_calls")
         for what, time in [*((one["integration_id"], one["last_verified"]) for one in self.state["integrations"]), *(("a notification", one["timestamp"]) for one in self.state["notifications"])]:
             if datetime.fromisoformat(time) > datetime.fromisoformat(self.now):
                 raise ValueError(f"the data: {what}: {time} is after the start of the run's date")
@@ -71,11 +79,11 @@ class Integrations(App):
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
         """The service takes null or an empty text for an argument that may be left out; a blank one is here as one left out too."""
         required = tool["inputSchema"]["required"]
-        return {name: value for name, value in arguments.items() if name in required or value is not None and not (isinstance(value, str) and not value.strip())}
+        return {name: value for name, value in arguments.items() if name in required or value is not None and not (isinstance(value, str) and blank(value))}
 
     def integration(self, integration_id: str) -> dict:
         if (integration := self.integrations.get(integration_id.strip().upper())) is None:
-            raise refused(f"Integration {integration_id} not found")
+            raise refused(f"Integration {integration_id} not found; config_list_integrations gives the ids")
         return integration
 
     def status(self, given: str, others: tuple[str, ...] = ()) -> str:
@@ -104,7 +112,7 @@ class Integrations(App):
         if problem(EMAIL, notification["to"], "to", {}):
             raise refused(f"to: {to} is not one email address, such as ann@example.com")
         for field in ("subject", "body"):
-            if problem(TEXT, notification[field], field, {}):
+            if blank(notification[field]):
                 raise refused(f"{field} must not be blank")
         self.state["notifications"].append(notification)
         return {"status": "sent", "notification": notification}
