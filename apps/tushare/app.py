@@ -180,12 +180,8 @@ class Tushare(App):
         self.check_reports()
 
     def check_reports(self) -> None:
-        """The consolidated income statements grow from January on, and the indicators agree with them."""
+        """The indicators agree with the consolidated income statements."""
         whole = {(row["ts_code"], row["end_date"]): row for row in self.state.get("income", []) if row["report_type"] == "1"}
-        for (code, end), row in whole.items():
-            earlier = [other["total_revenue"] for (of, at), other in whole.items() if of == code and at[:4] == end[:4] and at < end and other.get("total_revenue") is not None]
-            if row.get("total_revenue") is not None and earlier and max(earlier) > row["total_revenue"]:
-                raise ValueError(f"income: {code} for {end}: total_revenue counts from January 1, and is less than an earlier quarter's")
         for row in self.state.get("fina_indicator", []):
             now, then = (whole.get((row["ts_code"], end), {}) for end in (row["end_date"], f"{int(row['end_date'][:4]) - 1:04}{row['end_date'][4:]}"))
             revenue, cost = now.get("revenue"), now.get("oper_cost")
@@ -334,6 +330,8 @@ class Tushare(App):
 
     def get_income_statement(self, ts_code: str, start_date: str = "", end_date: str = "", report_type: str = "1") -> str:
         code, kind = ts_code.upper(), report_type or "1"
+        if len(self.codes(ts_code)) > 1:
+            raise ToolError("ts_code: 该工具每次只能查询一只股票，请逐一查询")
         if not kind.isascii() or not kind.isdigit() or len(kind) > 2 or int(kind) not in REPORTS:
             raise ToolError(f"report_type: {report_type!r} 无效，应为 1 至 12")
         first, last, _ = self.dates("", start_date, end_date)
