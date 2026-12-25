@@ -1,0 +1,429 @@
+{
+  "serverInfo": {
+    "name": "miniflux-mcp",
+    "version": "0.9.1"
+  },
+  "tools": [
+    {
+      "name": "get_feeds",
+      "description": "List RSS/Atom feeds with their IDs, titles, feed URLs, disabled status, and categories. Use get_feed to retrieve full details for a specific feed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_feed",
+      "description": "Get a specific feed by ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feed_id": {
+            "type": "number",
+            "description": "The ID of the feed to retrieve"
+          }
+        },
+        "required": [
+          "feed_id"
+        ]
+      }
+    },
+    {
+      "name": "get_feed_entries",
+      "description": "Get entries from a specific feed, including article content and compact feed metadata. Use get_feed for full feed details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Filter by entry status (read, unread, removed)",
+            "enum": [
+              "read",
+              "unread",
+              "removed"
+            ]
+          },
+          "statuses": {
+            "type": "array",
+            "description": "Filter by multiple entry statuses; takes precedence over status",
+            "items": {
+              "type": "string",
+              "enum": [
+                "read",
+                "unread",
+                "removed"
+              ]
+            }
+          },
+          "category_id": {
+            "type": "number",
+            "description": "Filter by specific category ID"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Limit the number of entries returned (default: 100)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Offset for pagination"
+          },
+          "after": {
+            "type": "number",
+            "description": "Return entries published after this Unix timestamp (alias of published_after)"
+          },
+          "before": {
+            "type": "number",
+            "description": "Return entries published before this Unix timestamp (alias of published_before)"
+          },
+          "published_after": {
+            "type": "number",
+            "description": "Return entries published after this Unix timestamp"
+          },
+          "published_before": {
+            "type": "number",
+            "description": "Return entries published before this Unix timestamp"
+          },
+          "changed_after": {
+            "type": "number",
+            "description": "Return entries changed after this Unix timestamp"
+          },
+          "changed_before": {
+            "type": "number",
+            "description": "Return entries changed before this Unix timestamp"
+          },
+          "after_entry_id": {
+            "type": "number",
+            "description": "Return entries with an ID greater than this value"
+          },
+          "before_entry_id": {
+            "type": "number",
+            "description": "Return entries with an ID lower than this value"
+          },
+          "search": {
+            "type": "string",
+            "description": "Search entry title and content"
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "Filter by starred state"
+          },
+          "order": {
+            "type": "string",
+            "description": "Field used to sort entries",
+            "enum": [
+              "id",
+              "status",
+              "changed_at",
+              "published_at",
+              "created_at",
+              "category_title",
+              "category_id",
+              "title",
+              "author"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "globally_visible": {
+            "type": "boolean",
+            "description": "Restrict results to globally visible entries when true"
+          },
+          "feed_id": {
+            "type": "number",
+            "description": "The ID of the feed"
+          }
+        },
+        "required": [
+          "feed_id"
+        ]
+      }
+    },
+    {
+      "name": "get_entries",
+      "description": "Get entries (articles) from Miniflux with optional filtering, including article content and compact feed metadata. Use get_feed for full feed details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Filter by entry status (read, unread, removed)",
+            "enum": [
+              "read",
+              "unread",
+              "removed"
+            ]
+          },
+          "statuses": {
+            "type": "array",
+            "description": "Filter by multiple entry statuses; takes precedence over status",
+            "items": {
+              "type": "string",
+              "enum": [
+                "read",
+                "unread",
+                "removed"
+              ]
+            }
+          },
+          "category_id": {
+            "type": "number",
+            "description": "Filter by specific category ID"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Limit the number of entries returned (default: 100)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Offset for pagination"
+          },
+          "after": {
+            "type": "number",
+            "description": "Return entries published after this Unix timestamp (alias of published_after)"
+          },
+          "before": {
+            "type": "number",
+            "description": "Return entries published before this Unix timestamp (alias of published_before)"
+          },
+          "published_after": {
+            "type": "number",
+            "description": "Return entries published after this Unix timestamp"
+          },
+          "published_before": {
+            "type": "number",
+            "description": "Return entries published before this Unix timestamp"
+          },
+          "changed_after": {
+            "type": "number",
+            "description": "Return entries changed after this Unix timestamp"
+          },
+          "changed_before": {
+            "type": "number",
+            "description": "Return entries changed before this Unix timestamp"
+          },
+          "after_entry_id": {
+            "type": "number",
+            "description": "Return entries with an ID greater than this value"
+          },
+          "before_entry_id": {
+            "type": "number",
+            "description": "Return entries with an ID lower than this value"
+          },
+          "search": {
+            "type": "string",
+            "description": "Search entry title and content"
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "Filter by starred state"
+          },
+          "order": {
+            "type": "string",
+            "description": "Field used to sort entries",
+            "enum": [
+              "id",
+              "status",
+              "changed_at",
+              "published_at",
+              "created_at",
+              "category_title",
+              "category_id",
+              "title",
+              "author"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "globally_visible": {
+            "type": "boolean",
+            "description": "Restrict results to globally visible entries when true"
+          },
+          "feed_id": {
+            "type": "number",
+            "description": "Filter by specific feed ID"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_entry",
+      "description": "Get a specific entry by ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entry_id": {
+            "type": "number",
+            "description": "The ID of the entry to retrieve"
+          }
+        },
+        "required": [
+          "entry_id"
+        ]
+      }
+    },
+    {
+      "name": "get_categories",
+      "description": "Get all feed categories from Miniflux",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_category_feeds",
+      "description": "Get all feeds in a specific category",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "type": "number",
+            "description": "The ID of the category"
+          }
+        },
+        "required": [
+          "category_id"
+        ]
+      }
+    },
+    {
+      "name": "get_category_entries",
+      "description": "Get all entries in a specific category, including article content and compact feed metadata. Use get_feed for full feed details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Filter by entry status (read, unread, removed)",
+            "enum": [
+              "read",
+              "unread",
+              "removed"
+            ]
+          },
+          "statuses": {
+            "type": "array",
+            "description": "Filter by multiple entry statuses; takes precedence over status",
+            "items": {
+              "type": "string",
+              "enum": [
+                "read",
+                "unread",
+                "removed"
+              ]
+            }
+          },
+          "category_id": {
+            "type": "number",
+            "description": "The ID of the category"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Limit the number of entries returned (default: 100)"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Offset for pagination"
+          },
+          "after": {
+            "type": "number",
+            "description": "Return entries published after this Unix timestamp (alias of published_after)"
+          },
+          "before": {
+            "type": "number",
+            "description": "Return entries published before this Unix timestamp (alias of published_before)"
+          },
+          "published_after": {
+            "type": "number",
+            "description": "Return entries published after this Unix timestamp"
+          },
+          "published_before": {
+            "type": "number",
+            "description": "Return entries published before this Unix timestamp"
+          },
+          "changed_after": {
+            "type": "number",
+            "description": "Return entries changed after this Unix timestamp"
+          },
+          "changed_before": {
+            "type": "number",
+            "description": "Return entries changed before this Unix timestamp"
+          },
+          "after_entry_id": {
+            "type": "number",
+            "description": "Return entries with an ID greater than this value"
+          },
+          "before_entry_id": {
+            "type": "number",
+            "description": "Return entries with an ID lower than this value"
+          },
+          "search": {
+            "type": "string",
+            "description": "Search entry title and content"
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "Filter by starred state"
+          },
+          "order": {
+            "type": "string",
+            "description": "Field used to sort entries",
+            "enum": [
+              "id",
+              "status",
+              "changed_at",
+              "published_at",
+              "created_at",
+              "category_title",
+              "category_id",
+              "title",
+              "author"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "description": "Sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "globally_visible": {
+            "type": "boolean",
+            "description": "Restrict results to globally visible entries when true"
+          }
+        },
+        "required": [
+          "category_id"
+        ]
+      }
+    },
+    {
+      "name": "get_me",
+      "description": "Get current user information",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "fetch_counters",
+      "description": "Fetch feed counters",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

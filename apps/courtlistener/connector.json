@@ -1,0 +1,984 @@
+{
+ "serverInfo": {
+  "name": "CourtListener",
+  "version": "4.2.6"
+ },
+ "instructions": "CourtListener MCP server: access to the CourtListener legal research API.\n\n# Data\n`search` covers RECAP (federal dockets, filings, parties and attorneys from\nPACER, plus Supreme Court dockets and filings), opinions (case law), judges\nand oral arguments. For more detail on an object (dockets, clusters,\nopinions, parties, courts and more), check\nits endpoint's schema with `get_endpoint_schema`, then fetch it with\n`call_endpoint` or `get_endpoint_item`.\n\nA docket's filings: for a fuller list, call `call_endpoint` on `docket-entries` with the docket ID\nin the `docket` filter.\n\n# Search\nFor opinions, keyword search (the default) suits known phrases, names and\ncitations; semantic search (`semantic=true`, `type=o`) matches meaning. For\nopen-ended research, start with one plain-language semantic query, then\nnarrow with keywords.\n\n# Request only the fields you need\nResponses can be very large. `search` and `get_endpoint_item` take `fields`\nas a top-level argument; `call_endpoint` takes it inside `query`, like every\nother endpoint parameter, e.g.\n`{\"endpoint_id\": \"dockets\", \"query\": {\"court\": \"scotus\", \"fields\": [\"id\", \"case_name\"]}}`.\n\nField names differ: search returns camelCase (`caseName`, `dateFiled`,\n`citation`), the API snake_case (`case_name`, `date_filed`, `citations`).\nCheck an endpoint's schema rather than copying names from search results.\nCase metadata (`case_name`, `date_filed`, `citations`, `judges`) is on\n`clusters`; an opinion holds one opinion's text and author, and links to its\ncluster by `cluster_id`.\n\n# Reading documents\nRead opinion, RECAP and Supreme Court document text with `read_document` and\n`search_document`, not by requesting text fields from the endpoints. When\nfetching those records with `call_endpoint` or `get_endpoint_item`, leave out\nthe text fields (`html_with_citations`, `plain_text`, `html` and the like);\nthey can be enormous.\n\nOpinion ids and cluster ids are separate id-spaces: a search result's\n`cluster_id` is not an opinion id. Pass its `opinion_id`, or pass\n`cluster_id` and let the tool resolve it. A decision may have several\nopinions (majority, concurrences, dissents), listed main first in\n`cluster_opinions`. Check that list before treating a case as fully read:\na concurrence may qualify the holding, while a dissent contests it.\n\nDon't fetch PDFs directly: CourtListener's storage URLs aren't fetchable.\n\n# Links\nDocket and opinion URLs need a segment after the id or they 404. Without a\ncase-name slug, repeat the resource name:\nhttps://www.courtlistener.com/docket/{docket_id}/docket/\nhttps://www.courtlistener.com/opinion/{cluster_id}/opinion/\nOpinion URLs take the cluster id, not an opinion id.\n",
+ "tools": [
+  {
+   "name": "analyze_citations",
+   "description": "Verify the legal citations in a text or opinion against\nCourtListener.\n\nFinds every citation and checks each case citation against\nCourtListener's case law. It shows the text's case name next to\nCourtListener's when they differ. Each citation is checked on its\nown; a case cited in several reporters has one entry per citation.\nReturns JSON whose notes explain the statuses and fields present. In ``counts``, ``case_citations`` are the distinct\n``volume reporter page`` citations (a slip opinion cited without a\npage counts once per case name) and ``clusters`` the distinct\nCourtListener cases they matched.\n\nTo check a single citation, pass it as text, e.g. ``Brown v. Board\nof Education, 347 U.S. 483 (1954)``.\n\nProvide exactly one of text, opinion_id or cluster_id.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Legal text to analyze. Citations will be extracted locally and verified against CourtListener. Up to 1,000,000 characters."
+     },
+     "opinion_id": {
+      "type": "integer",
+      "description": "ID of an opinion (the `opinion_id` in search results) whose citations to analyze."
+     },
+     "cluster_id": {
+      "type": "integer",
+      "description": "ID of an opinion cluster (the `cluster_id` in search results).  Analyzes the case's main opinion; ids for any concurrences or dissents are named in the output so they can be analyzed separately."
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Analyze Citations",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "call_endpoint",
+   "description": "Call CourtListener API endpoint.\n\nUse this for additional API endpoints which do not have a\ndedicated MCP tool. These endpoints are distinct from the\nsearch endpoint and often include more detailed metadata.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint_id": {
+      "type": "string",
+      "enum": [
+       "aba-ratings",
+       "audio",
+       "clusters",
+       "courts",
+       "docket-entries",
+       "dockets",
+       "educations",
+       "opinions",
+       "opinions-cited",
+       "people",
+       "political-affiliations",
+       "positions",
+       "recap-documents"
+      ],
+      "description": "The endpoint to call. Search is not an endpoint here; use the `search` tool."
+     },
+     "query": {
+      "type": "object",
+      "description": "Should match the endpoint schema returned by the `get_endpoint_schema` tool. Every endpoint parameter goes in here, including `fields` — unlike the `search` tool, this tool takes no top-level `fields` argument. Do not put `page_size` or `num_results` in here; to control how many results come back, use the top-level `num_results` argument.",
+      "additionalProperties": true
+     },
+     "num_results": {
+      "type": "integer",
+      "description": "Number of results to return (1-100). Defaults to 20.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+     }
+    },
+    "required": [
+     "endpoint_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Call API Endpoint",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_choices",
+   "description": "List every valid value for a field whose choices are too long to\ninclude in its schema.\n\nOnly the fields named in `field_name` need this; every other choice\nfield lists its values in the schema where it appears.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "field_name": {
+      "type": "string",
+      "enum": [
+       "court",
+       "dob_state"
+      ],
+      "description": "The field to list choices for: `court` (search), `dob_state` (people, search)."
+     }
+    },
+    "required": [
+     "field_name"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Get Field Choices",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_endpoint_item",
+   "description": "Get an item by ID from a CourtListener API endpoint.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint_id": {
+      "type": "string",
+      "enum": [
+       "aba-ratings",
+       "audio",
+       "clusters",
+       "courts",
+       "docket-entries",
+       "dockets",
+       "educations",
+       "opinions",
+       "opinions-cited",
+       "people",
+       "political-affiliations",
+       "positions",
+       "recap-documents"
+      ],
+      "description": "The endpoint to get an item from. Search is not an endpoint here; use the `search` tool."
+     },
+     "item_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "description": "The ID of the item to get."
+     },
+     "fields": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Filter which fields are returned. Use the field names from the endpoint's own schema (see the `get_endpoint_schema` tool), not the field names returned by the `search` tool."
+     }
+    },
+    "required": [
+     "endpoint_id",
+     "item_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Get Item by ID",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_endpoint_schema",
+   "description": "Get the schema for a CourtListener API endpoint.\n\nUse this for additional API endpoints which do not have a\ndedicated MCP tool. These endpoints are distinct from the\nsearch endpoint and often include more detailed metadata.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "endpoint_id": {
+      "type": "string",
+      "enum": [
+       "aba-ratings",
+       "audio",
+       "clusters",
+       "courts",
+       "docket-entries",
+       "dockets",
+       "educations",
+       "opinions",
+       "opinions-cited",
+       "people",
+       "political-affiliations",
+       "positions",
+       "recap-documents"
+      ],
+      "description": "The endpoint to get the schema for. Search is not an endpoint here; use the `search` tool."
+     }
+    },
+    "required": [
+     "endpoint_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Get Endpoint Schema",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_more_results",
+   "description": "Get more results from a previous query.\n\nUse this tool to continue paginating through results returned by the\n`search` or `call_endpoint` tools.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query_id": {
+      "type": "string",
+      "description": "The query ID (short UUID) from a previous search or call_endpoint result."
+     },
+     "num_results": {
+      "type": "integer",
+      "description": "Number of results to return (1-100). Defaults to 20.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+     }
+    },
+    "required": [
+     "query_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Get More Results",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "read_document",
+   "description": "Read the full text of a court opinion, RECAP document or Supreme\nCourt document.\n\nFetches the document text and either returns it in full or as one or\nmore paginated chunks.  For opinions, uses the ``html_with_citations``\nfield (the most complete text representation), falling back to the\nopinion's other text fields when it is empty.  For RECAP and Supreme\nCourt documents, uses ``plain_text``.  The response's ``text_source``\nnames the field the text came from.\n\n**Usage patterns**\n\n- *Full read*: omit ``chunk_index`` to receive the entire document\n  along with its ``total_chars``.\n- *Single chunk*: pass an integer ``chunk_index`` (0-based) to\n  receive one window of ``chunk_size`` characters.  The response\n  includes ``total_chunks`` so you can jump directly to any part of\n  the document (e.g. set ``chunk_index`` to ``total_chunks - 1`` to\n  read the conclusion).\n- *Multiple chunks*: pass a list of chunk indexes to retrieve several\n  non-contiguous windows in a single call (up to\n  10).  Useful when you already know the chunk\n  size from a previous call and want the next N pages at once.\n\nInput should include exactly one of opinion_id, recap_document_id,\nscotus_document_id, or cluster_id.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "opinion_id": {
+      "type": "integer",
+      "description": "ID of the opinion to read."
+     },
+     "recap_document_id": {
+      "type": "integer",
+      "description": "ID of the RECAP document to read."
+     },
+     "scotus_document_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string",
+        "pattern": "^(scotus_)?\\d+$"
+       }
+      ],
+      "description": "ID of the Supreme Court document to read: the `id` of a `scotus-documents` record, or the `uid` of a search result (e.g. `scotus_1255630`)."
+     },
+     "cluster_id": {
+      "type": "integer",
+      "description": "ID of an opinion cluster (the `cluster_id` in search results).  Reads the case's main opinion; every opinion in the cluster (with type and author) is listed in `cluster_opinions`, so concurrences and dissents can be read by `opinion_id`."
+     },
+     "chunk_index": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "minItems": 1,
+        "maxItems": 10
+       }
+      ],
+      "description": "0-based index (or list of indexes) of the chunk(s) to return.  Omit to receive the full document text."
+     },
+     "chunk_size": {
+      "type": "integer",
+      "description": "Characters per chunk (default 8000). Only relevant when chunk_index is supplied.",
+      "minimum": 100,
+      "default": 8000
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Read Document",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "search",
+   "description": "Search for case law, dockets, judges, and oral arguments.\n\n`absolute_url` is a relative path; prefix it with\n`https://www.courtlistener.com`. Pass IDs, not URLs, to other tools.\n\nRECAP results include Supreme Court documents, whose `id` is null: use\ntheir `uid` instead.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "fields": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Filter which fields are returned. Use the field names as they appear in search results (e.g. `caseName`, `dateFiled`), which differ from the API field names used by `call_endpoint` and `get_endpoint_item`."
+     },
+     "num_results": {
+      "type": "integer",
+      "description": "Number of results to return (1-100). Defaults to 20.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+     },
+     "include_parties": {
+      "type": "boolean",
+      "default": false,
+      "description": "Include the attorney, firm and party lists (and their ids) on docket and RECAP results. They can be very large."
+     },
+     "type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Search type. Defaults to `o` (Opinion).\n\nValid choices:\n\n[{\"display_name\":\"Opinion\",\"value\":\"o\"},{\"display_name\":\"Recap\",\"value\":\"r\"},{\"display_name\":\"Document\",\"value\":\"rd\"},{\"display_name\":\"Docket\",\"value\":\"d\"},{\"display_name\":\"Judge\",\"value\":\"p\"},{\"display_name\":\"Oral Argument\",\"value\":\"oa\"}]",
+      "default": "o"
+     },
+     "court": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Court ID or space-separated list of IDs. State intermediate appellate courts use a single statewide ID (`texapp`, `fladistctapp`, `lactapp`, `calctapp`); never append district numbers.\n\nValid when type in: ['p', 'o', 'oa', 'd', 'rd', 'r']\n\nThis field has 483 valid choices. Examples: scotus (Supreme Court of the United States), ca1 (Court of Appeals for the First Circuit), ca2 (Court of Appeals for the Second Circuit), ca3 (Court of Appeals for the Third Circuit), ca4 (Court of Appeals for the Fourth Circuit), ...\n\nUse the `get_choices` tool with field_name=\"court\" to see all choices."
+     },
+     "q": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Search query. Keyword search uses Lucene syntax: quoted phrases, AND/OR/NOT, and field prefixes, e.g. `\"due process\" AND NOT habeas` or `caseName:miranda`. With `semantic=true`, write a natural-language question instead.\n\nValid when type in: ['p', 'o', 'oa', 'd', 'rd', 'r']"
+     },
+     "semantic": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Run `q` as an embedding-based search instead of keywords; better for conceptual questions.\n\nValid when type in: ['o']"
+     },
+     "available_only": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "case_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o', 'oa', 'd', 'rd', 'r']"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "docket_number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o', 'oa', 'd', 'rd', 'r']"
+     },
+     "nature_of_suit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "cause": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "filed_before": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o', 'd', 'rd', 'r']"
+     },
+     "filed_after": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o', 'd', 'rd', 'r']"
+     },
+     "entry_date_filed_before": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "entry_date_filed_after": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "document_number": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "attachment_number": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "assigned_to": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "referred_to": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "party_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "atty_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['d', 'rd', 'r']"
+     },
+     "judge": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o', 'oa']"
+     },
+     "citation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "neutral_cite": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "stat_Published": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "stat_Unpublished": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "stat_Errata": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "stat_Separate": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "stat_In-chambers": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "stat_Relating-to": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "stat_Unknown": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "cited_gt": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "cited_lt": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['o']"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p']"
+     },
+     "born_before": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p']"
+     },
+     "born_after": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p']"
+     },
+     "dob_city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p']"
+     },
+     "dob_state": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p']\n\nThis field has 59 valid choices. Examples: AL (Alabama), AK (Alaska), AS (American Samoa), AZ (Arizona), AR (Arkansas), ...\n\nUse the `get_choices` tool with field_name=\"dob_state\" to see all choices."
+     },
+     "school": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p']"
+     },
+     "appointer": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p']"
+     },
+     "selection_method": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p']\n\nValid choices:\n\n[{\"display_name\":\"Partisan Election\",\"value\":\"e_part\"},{\"display_name\":\"Non-Partisan Election\",\"value\":\"appoine_non_parttment\"},{\"display_name\":\"Appointment (President)\",\"value\":\"a_pres\"},{\"display_name\":\"Appointment (Governor)\",\"value\":\"a_gov\"},{\"display_name\":\"Appointment (Legislature)\",\"value\":\"a_legis\"},{\"display_name\":\"Appointment (Judge)\",\"value\":\"a_judge\"},{\"display_name\":\"Transferred (Court Restructuring)\",\"value\":\"ct_trans\"}]"
+     },
+     "political_affiliation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p']\n\nValid choices:\n\n[{\"display_name\":\"Democratic\",\"value\":\"d\"},{\"display_name\":\"Republican\",\"value\":\"r\"},{\"display_name\":\"Independent\",\"value\":\"i\"},{\"display_name\":\"Green\",\"value\":\"g\"},{\"display_name\":\"Libertarian\",\"value\":\"l\"},{\"display_name\":\"Federalist\",\"value\":\"f\"},{\"display_name\":\"Whig\",\"value\":\"w\"},{\"display_name\":\"Jeffersonian Republican\",\"value\":\"j\"},{\"display_name\":\"National Union\",\"value\":\"u\"},{\"display_name\":\"Reform Party\",\"value\":\"z\"}]"
+     },
+     "argued_before": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['oa']"
+     },
+     "argued_after": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['oa']"
+     },
+     "order_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Valid when type in: ['p', 'o', 'oa', 'd', 'rd', 'r']\n\nValid choices:\n\n[{\"display_name\":\"Relevance\",\"value\":\"score desc\"},{\"display_name\":\"Newest Cases First\",\"value\":\"dateFiled desc\"},{\"display_name\":\"Oldest Cases First\",\"value\":\"dateFiled asc\"},{\"display_name\":\"Most Cited First\",\"value\":\"citeCount desc\"},{\"display_name\":\"Least Cited First\",\"value\":\"citeCount asc\"},{\"display_name\":\"Newest Documents First\",\"value\":\"entry_date_filed desc\"},{\"display_name\":\"Oldest Documents First\",\"value\":\"entry_date_filed asc\"},{\"display_name\":\"Last Name\",\"value\":\"name_reverse asc\"},{\"display_name\":\"Most Recently Born\",\"value\":\"dob desc,name_reverse asc\"},{\"display_name\":\"Least Recently Born\",\"value\":\"dob asc,name_reverse asc\"},{\"display_name\":\"Most Recently Deceased\",\"value\":\"dod desc,name_reverse asc\"},{\"display_name\":\"Newest First\",\"value\":\"dateArgued desc\"},{\"display_name\":\"Oldest First\",\"value\":\"dateArgued asc\"}]"
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Search",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "search_document",
+   "description": "Search for snippets within one or more court opinions, RECAP\ndocuments or Supreme Court documents.\n\nPerforms a case-insensitive literal search (similar to grep) and\nreturns up to 20 matching excerpts per document with surrounding\ncontext.  Use this to locate specific language—a party name, a\nstatutory citation, a key phrase—without reading whole documents.\n\nPass a list of IDs (up to 10) to search several\ndocuments in a single call.  Results are returned as a list; errors\non individual documents are included as an ``error`` field so one\nunavailable document does not abort the rest.\n\nWhen ``match_count`` exceeds ``shown``, the first 20\nmatches are returned.  Use ``read_document`` with ``chunk_index`` to\nread the area around a match's ``position`` if you need more context.\nEach result's ``text_source`` names the text field that was searched.\n\nInput should include exactly one of opinion_id, recap_document_id,\nscotus_document_id, or cluster_id.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "opinion_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 1,
+        "maxItems": 10
+       }
+      ],
+      "description": "ID or list of IDs of opinions to search (up to 10)."
+     },
+     "recap_document_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 1,
+        "maxItems": 10
+       }
+      ],
+      "description": "ID or list of IDs of RECAP documents to search (up to 10)."
+     },
+     "scotus_document_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string",
+        "pattern": "^(scotus_)?\\d+$"
+       },
+       {
+        "type": "array",
+        "items": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "string",
+           "pattern": "^(scotus_)?\\d+$"
+          }
+         ]
+        },
+        "minItems": 1,
+        "maxItems": 10
+       }
+      ],
+      "description": "ID or list of IDs of Supreme Court documents to search (up to 10): the `id` of a `scotus-documents` record, or the `uid` of a search result (e.g. `scotus_1255630`)."
+     },
+     "cluster_id": {
+      "type": "integer",
+      "description": "ID of an opinion cluster (the `cluster_id` in search results).  Searches the case's main opinion; every opinion in the cluster (with type and author) is listed in `cluster_opinions`, so concurrences and dissents can be searched by `opinion_id`."
+     },
+     "query": {
+      "type": "string",
+      "description": "Literal phrase to search for (case-insensitive). Up to 20 matches are returned per document."
+     },
+     "snippet_size": {
+      "type": "integer",
+      "description": "Characters of context to show on each side of a match (default 300).",
+      "minimum": 50,
+      "default": 300
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Search Document",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  }
+ ]
+}
