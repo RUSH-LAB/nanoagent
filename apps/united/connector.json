@@ -1,0 +1,366 @@
+{
+  "serverInfo": {
+    "name": "United Airlines MCP Server",
+    "version": "2.14.7"
+  },
+  "tools": [
+    {
+      "name": "get_me",
+      "description": "Return the authenticated user (MileagePlus member) profile.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_airports",
+      "description": "List airports. With ``search`` matches by IATA code / city / name.",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_airport",
+      "description": "Fetch one airport by IATA code (e.g. ``'ORD'``, ``'SFO'``).",
+      "inputSchema": {
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_flights",
+      "description": "Search flights between two airports.\n\nArgs:\n  origin: IATA code of origin (e.g. ``'SFO'``).\n  destination: IATA code of destination.\n  depart_date: ``YYYY-MM-DD`` outbound date.\n  return_date: ``YYYY-MM-DD`` return date (for ``trip_type='round_trip'``).\n  passengers: Number of travelers (default 1).\n  trip_type: ``'round_trip'`` | ``'one_way'`` | ``'multi_city'``.\n  cabin_class: ``'basic_economy'`` | ``'economy'`` | ``'economy_plus'``\n    | ``'premium_plus'`` | ``'business'``.\n\nReturns ``{query, outbound:[…], return:[…]}``.",
+      "inputSchema": {
+        "properties": {
+          "origin": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "depart_date": {
+            "type": "string"
+          },
+          "return_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "passengers": {
+            "default": 1,
+            "type": "integer"
+          },
+          "trip_type": {
+            "default": "round_trip",
+            "type": "string"
+          },
+          "cabin_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "depart_date"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_flight",
+      "description": "Fetch a single flight's full detail + all available fare classes.",
+      "inputSchema": {
+        "properties": {
+          "flight_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "flight_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_flight_status",
+      "description": "Get scheduled status (segments, gate, on-time) for a flight on a date.\n\n``flight_number`` example: ``'UA1234'`` or just ``'1234'``. ``date`` is ``YYYY-MM-DD``.",
+      "inputSchema": {
+        "properties": {
+          "flight_number": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "flight_number",
+          "date"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "book_flight",
+      "description": "Book one-way or round-trip flights.\n\nArgs:\n  outbound_flight_id / outbound_fare_class: The outbound leg selection.\n    Fare class is one of ``basic_economy`` | ``economy`` | ``economy_plus``\n    | ``premium_plus`` | ``business``.\n  passengers: ``[{first_name, last_name, date_of_birth, mileageplus_number?, known_traveler_number?}]``.\n  contact_email: Required if not authenticated.\n  return_flight_id / return_fare_class: Optional return leg (round-trip).\n  promo_code: Optional promo code to apply.\n  travel_credit_id: Apply a previously issued travel credit.\n  payment_method: e.g. ``'card'`` (default).\n\nReturns ``{confirmation_code, booking_id, total_price_usd, …, status: 'confirmed'}``.",
+      "inputSchema": {
+        "properties": {
+          "outbound_flight_id": {
+            "type": "string"
+          },
+          "outbound_fare_class": {
+            "type": "string"
+          },
+          "passengers": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "contact_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "return_flight_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "return_fare_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "contact_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "promo_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "travel_credit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "payment_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "outbound_flight_id",
+          "outbound_fare_class",
+          "passengers"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_bookings",
+      "description": "List all bookings owned by the authenticated user (newest first).",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "lookup_booking",
+      "description": "Anonymous booking lookup by confirmation code + passenger last name.",
+      "inputSchema": {
+        "properties": {
+          "confirmation_code": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "confirmation_code",
+          "last_name"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "cancel_booking",
+      "description": "Cancel a booking by either its internal id or its confirmation code.\n\nThe logged-in booking owner may cancel it. A non-owner who looked\nthe trip up by confirmation code can cancel by supplying the matching\npassenger last_name (the same identity proof the lookup requires).",
+      "inputSchema": {
+        "properties": {
+          "booking_id_or_confirmation": {
+            "type": "string"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "booking_id_or_confirmation"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_travel_credits",
+      "description": "List active travel credits for the authenticated user.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_promo",
+      "description": "Look up a promo code's discount config.",
+      "inputSchema": {
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    }
+  ]
+}

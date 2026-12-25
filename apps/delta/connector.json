@@ -1,0 +1,306 @@
+{
+  "serverInfo": {
+    "name": "strider-delta",
+    "version": "0.1.0"
+  },
+  "tools": [
+    {
+      "name": "status",
+      "description": "Show which Delta account is signed in: the account holder, their SkyMiles number, and the travel companions saved in the profile, who can be booked with them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "search_flights",
+      "description": "Search Delta flights by airport or city and date. Gives times, stops, seats left and the price of each fare (Basic, Classic, Extra), one way or round trip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Where the trip starts: an airport code or a city, such as ATL or Atlanta"
+          },
+          "destination": {
+            "type": "string",
+            "description": "Where it goes: an airport code or a city, such as LAX or Los Angeles"
+          },
+          "departureDate": {
+            "type": "string",
+            "description": "Day of departure, YYYY-MM-DD"
+          },
+          "returnDate": {
+            "type": "string",
+            "description": "Day of the flight back, YYYY-MM-DD. Leave out for one way."
+          },
+          "adults": {
+            "type": "number",
+            "description": "Travelers of 18 or older, the account holder included (default: 1)"
+          },
+          "children": {
+            "type": "number",
+            "description": "Travelers under 18 (default: 0)"
+          },
+          "cabinClass": {
+            "type": "string",
+            "description": "Show only this cabin (default: all cabins)",
+            "enum": [
+              "coach",
+              "main cabin",
+              "comfort+",
+              "premium economy",
+              "premium select",
+              "first class",
+              "delta one",
+              "business"
+            ]
+          },
+          "maxResults": {
+            "type": "number",
+            "description": "Most flights to show for each direction (default: 10, at most 50)"
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "departureDate"
+        ]
+      }
+    },
+    {
+      "name": "get_flight_details",
+      "description": "Show one flight with one fare in full: each leg, aircraft, layovers, what cancelling or changing costs, and fees for checked bags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flightId": {
+            "type": "string",
+            "description": "flightId of the flight, as search_flights gives it for one flight, fare and party"
+          }
+        },
+        "required": [
+          "flightId"
+        ]
+      }
+    },
+    {
+      "name": "select_flight",
+      "description": "Choose the flight, or the outbound and the return flight, to book. Starts a new trip in place of one chosen before. Nothing is bought until checkout. Also the first step to change the flight of a booking: see manage_booking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "outboundFlightId": {
+            "type": "string",
+            "description": "flightId of the outbound flight, as search_flights gives it for one flight, fare and party"
+          },
+          "returnFlightId": {
+            "type": "string",
+            "description": "flightId of the return flight. Leave out for one way."
+          }
+        },
+        "required": [
+          "outboundFlightId"
+        ]
+      }
+    },
+    {
+      "name": "get_seat_map",
+      "description": "Show the seats of a flight, free and taken, with window, aisle, exit row and Preferred seats and their prices. Without arguments, of the flights chosen with select_flight. select_seats then picks from the map opened last.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flightNumber": {
+            "type": "string",
+            "description": "Flight number, such as DL 123"
+          },
+          "flightId": {
+            "type": "string",
+            "description": "flightId of the flight, as search_flights gives it for one flight, fare and party"
+          }
+        }
+      }
+    },
+    {
+      "name": "select_seats",
+      "description": "Pick seats for the trip being booked, one for each traveler in the order that checkout lists them, on the flight whose seat map was opened last with get_seat_map.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "seats": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Seat numbers, such as [\"12A\", \"12B\"]"
+          },
+          "passengerCount": {
+            "type": "number",
+            "description": "Number of travelers; must be that of the trip (default: all of them)"
+          }
+        },
+        "required": [
+          "seats"
+        ]
+      }
+    },
+    {
+      "name": "add_bags",
+      "description": "Set the checked bags (luggage) of the trip being booked, and show the baggage fee. For a trip already booked use manage_booking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bags": {
+            "type": "number",
+            "description": "Checked bags for each of these travelers, 0 to 4"
+          },
+          "passengers": {
+            "type": "number",
+            "description": "How many travelers check that many bags, the first ones that checkout lists (default: 1)"
+          }
+        },
+        "required": [
+          "bags"
+        ]
+      }
+    },
+    {
+      "name": "get_trip_extras",
+      "description": "Show what can be added to the trip being booked and its price: checked bags and Preferred seats.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "checkout",
+      "description": "Buy the trip chosen with select_flight, paid by the card on file. Without confirm=true it buys nothing and shows the travelers, flights, seats, bags and total price.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "type": "boolean",
+            "description": "true buys the tickets. Only after the user has agreed to the purchase."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_booking",
+      "description": "Look up a Delta booking (reservation) by its confirmation number: flights, travelers, seats, bags, price paid, and what cancelling it now would refund.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmationNumber": {
+            "type": "string",
+            "description": "Confirmation number of the Delta trip, six letters and digits, such as ABC123"
+          }
+        },
+        "required": [
+          "confirmationNumber"
+        ]
+      }
+    },
+    {
+      "name": "check_in",
+      "description": "Check in online for the flights of a trip that depart within the next 24 hours, for all its travelers. Gives a seat to those who have none.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmationNumber": {
+            "type": "string",
+            "description": "Confirmation number of the Delta trip, six letters and digits, such as ABC123"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Last name of a traveler, as on the ticket"
+          }
+        },
+        "required": [
+          "confirmationNumber",
+          "lastName"
+        ]
+      }
+    },
+    {
+      "name": "get_boarding_pass",
+      "description": "Show the boarding passes of a trip that is checked in: seat, gate and when to be there.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmationNumber": {
+            "type": "string",
+            "description": "Confirmation number of the Delta trip, six letters and digits, such as ABC123"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Last name of a traveler, as on the ticket"
+          }
+        },
+        "required": [
+          "confirmationNumber",
+          "lastName"
+        ]
+      }
+    },
+    {
+      "name": "get_flight_status",
+      "description": "Check whether a Delta flight is on time, delayed or cancelled, with its times, terminal, gate and baggage claim.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "flightNumber": {
+            "type": "string",
+            "description": "Flight number, such as DL 123 or 123"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day the flight departs, YYYY-MM-DD (default: today)"
+          }
+        },
+        "required": [
+          "flightNumber"
+        ]
+      }
+    },
+    {
+      "name": "get_skymiles",
+      "description": "Show the SkyMiles account: miles balance, Medallion status, Medallion Qualification Dollars and recent activity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "manage_booking",
+      "description": "View, cancel or change a Delta booking, or add a checked bag to it. Every action but view takes effect at once; view shows first what cancelling refunds or credits, and what changing costs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmationNumber": {
+            "type": "string",
+            "description": "Confirmation number of the Delta trip, six letters and digits, such as ABC123"
+          },
+          "action": {
+            "type": "string",
+            "description": "view: show the booking. cancel: cancel all of it. change_flight: move it to the flights chosen last with select_flight, each in place of the booked flight on the same route. add_bag: one more checked bag, for the traveler who pays least for it.",
+            "enum": [
+              "view",
+              "cancel",
+              "change_flight",
+              "add_bag"
+            ]
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Last name of a traveler. Needed for a booking made without this account."
+          }
+        },
+        "required": [
+          "confirmationNumber",
+          "action"
+        ]
+      }
+    }
+  ]
+}
