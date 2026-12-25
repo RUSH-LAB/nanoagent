@@ -41,7 +41,7 @@ and ``models``, ``datasets`` and ``spaces``, each repository by its name, owner/
 give), ``commits`` (oldest first) and ``pull_requests``, each with the files and commits of its own; a model or dataset
 ``downloads`` (30 days), ``downloads_all_time``, ``gated`` (auto, manual) and ``access`` (the user was given it); a model
 ``parameters``; a Space ``sdk``, ``stage`` and ``hardware``; a dataset ``viewer``, by config and split the path of
-the .jsonl file with its rows, where the files' names do not say it.
+the .jsonl file with its rows, where the files' names do not say it; then files added in the run are not viewed.
 """
 
 import base64
@@ -208,7 +208,7 @@ def split(uri: str) -> list[str]:
     parts = path.split("/") if path else []
     if parts and parts[0] in ("buckets", "collections", "docs", "papers"):
         raise unsupported(f"hf://{parts[0]} is not available here; hf://models, hf://datasets and hf://spaces are")
-    if parts and parts[0] not in (*KINDS, "README.md"):
+    if parts and parts[0] not in KINDS and parts != ["README.md"]:
         raise invalid(f"Invalid URI type '{parts[0][:80]}'. Must be one of models, datasets, spaces.")
     return parts
 
