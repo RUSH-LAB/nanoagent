@@ -16,12 +16,16 @@ The rules from others, read 2026-12-25:
 
 The choices made here:
 
-  * a number may be written with spaces, dots, hyphens and brackets. In a country with the code 1 it has 10 digits after it, elsewhere a leading 0
-    is dropped, and a (0) after the country code. 3 to 6 digits are a short number, as banks text from, and are left as they are. No two contacts have the same number;
-  * a search of contacts finds any word of a name, email, address or relationship, by apps.py's rules, or 4 or more digits of a number, those
-    with most words first, else by name. One of messages looks in the text and the contact's name, and keeps those with more than half as many
-    words as the best, by time;
-  * a relationship asked for is found with all its words: friend finds best friend too, and an answer shows what each contact is;
+  * a number may be written with spaces, dots, hyphens, slashes and brackets, and 00 for + (or 011 where the code is 1). A 0 right after the
+    country code is dropped, but in the countries that keep it, as Italy. In a country with the code 1 the number has 10 digits, the first
+    2 to 9. Elsewhere one that has neither + nor 0 before it, and begins with the user's country code or is a contact's with + before it,
+    can be read two ways and is refused. 3 to 6 digits are a short number, as banks text from, and are left as they are. Where a
+    country code ends and which countries keep the 0 is from general knowledge, and no other prefix than 0 is known (Russia's 8, Hungary's
+    06). No two contacts have the same number;
+  * a search of contacts finds any word of a name, email, address or relationship by its beginning, or a number or 4 or more digits of one;
+    those with most words first, then most in the name, then whole words, then by name. One of messages looks in the text and the
+    contact's name, and keeps those with more than half as many words as the best, by time;
+  * a relationship asked for is found with all its words: friend finds best friend too, but those who are just that come first;
   * a message goes to one number, contact or not, and to anyone but the user. It is sent at once and cannot be taken back; nobody answers;
   * an alarm rings on ``date`` once or on ``days``. Without either, a new one rings the next time the clock shows its time. One that is switched on or
     moved, and whose date has passed, does too. At the very start of the run's date 00:00 has passed;
@@ -33,16 +37,19 @@ full, as +17135550100. A message's ``phone_number`` is the other person's; ``tex
 2026-02-10T09:15:00, and now is midnight at the start of the run's date. An alarm that is on has no date in the past.
 """
 
+import contextlib
 import re
 import unicodedata
 from datetime import date, datetime, time, timedelta
 from typing import Any
 
-from apps import App, ToolError, has, hits, problem, terms
+from apps import App, ToolError, has, hits, problem, terms, words
 
 DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 STRING, FILLED, COUNT = {"type": "string"}, {"type": "string", "pattern": r"\S"}, {"type": "integer", "minimum": 1}
 NUMBER = STRING | {"pattern": "^([+][1-9][0-9]{6,14}|[0-9]{3,6})$"}
+# Where a country code ends; and those whose numbers keep a 0 after it.
+COUNTRY, KEEPS_0 = re.compile("1|7|2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]|[2-9][0-9]{2}"), ("39", "225", "241", "242", "378")
 TIME, DATE = STRING | {"pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$"}, STRING | {"pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"}
 
 
@@ -82,17 +89,25 @@ class Phone(App):
         for name in SHAPES:
             if len({item["id"] for item in self.state.get(name, [])}) != len(self.state.get(name, [])):
                 raise ValueError(f"{name}: an id is there twice")
-        if not self.user["phone_number"].startswith(f"+{self.user['country_code']}"):
+        if self.user["phone_number"][0] != "+" or COUNTRY.match(self.user["phone_number"], 1)[0] != self.user["country_code"]:
             raise ValueError("user: phone_number must begin with + and country_code")
         self.contacts = {contact["phone_number"]: contact for contact in self.state.get("contacts", [])}
         if len(self.contacts) != len(self.state.get("contacts", [])):
             raise ValueError("contacts: two have the same phone_number")
+        own = {"name": self.user["name"], "phone_number": self.user["phone_number"]}
+        for kept in (own, *({field: value for field, value in contact.items() if field != "id"} for contact in self.contacts.values())):
+            try:
+                same = self.details(kept) == kept
+            except ToolError as wrong:
+                raise ValueError(f"{kept['name']!r}: {wrong}") from None
+            if not same or kept is not own and kept["phone_number"] == own["phone_number"]:
+                raise ValueError(f"{kept['name']!r}: must be written as the phone keeps it, each relationship once, and no contact has the user's own number")
         for message in self.state.get("messages", []):
             if datetime.fromisoformat(message["time"]) > self.now or message["phone_number"] == self.user["phone_number"]:
                 raise ValueError(f"messages: {message['id']}: is after the start of the run's date, or with the user's own number")
         for alarm in self.state.get("alarms", []):
-            if ("days" in alarm) == ("date" in alarm) or len(set(alarm.get("days", []))) != len(alarm.get("days", [])):
-                raise ValueError(f"alarms: {alarm['id']}: has either days, each once, or a date")
+            if ("days" in alarm) == ("date" in alarm) or alarm.get("days", []) != [day for day in DAYS if day in alarm.get("days", [])]:
+                raise ValueError(f"alarms: {alarm['id']}: has either days, each once and from Monday on, or a date")
             if "date" in alarm and self.moment(alarm) <= self.now and alarm["enabled"]:
                 raise ValueError(f"alarms: {alarm['id']}: is on, but its date and time have passed")
 
@@ -101,14 +116,23 @@ class Phone(App):
 
     def number(self, written: str) -> str:
         """A phone number in full."""
-        digits, code = re.sub(r"[\s().\u2010-\u2013-]", "", re.sub(r"(?<=[0-9])\s*\(0\)", "", written)), self.user["country_code"]
+        digits, code = re.sub(r"[\s().\u2010-\u2013/-]", "", written), self.user["country_code"]
         if not re.fullmatch("[+]?[0-9]+", digits):
             raise ToolError(f"{written!r} is not a phone number: write it as {self.user['phone_number']}. search_contacts finds a person's number")
-        if not digits.startswith("+") and len(digits) > 6:
-            national = digits[1:] if code == "1" and len(digits) == 11 and digits[0] == "1" else digits if code == "1" else digits.removeprefix("0")
-            digits = f"+{code}{national}"
-        if digits.startswith("+1") and len(digits) != 12 or not re.fullmatch(NUMBER["pattern"][1:-1], digits):
-            raise ToolError(f"{written!r} does not have the right number of digits for a phone number: write it with + and the country code, as {self.user['phone_number']}")
+        if len(digits) > 6 and digits[0] != "+":
+            abroad = "011" if code == "1" and digits.startswith("011") else "00"
+            if digits.startswith(abroad):
+                digits = "+" + digits.removeprefix(abroad)
+            elif code == "1":
+                digits = "+1" + (digits[1:] if len(digits) == 11 and digits[0] == "1" else digits)
+            elif digits.startswith(code) or "+" + digits in self.contacts:
+                raise ToolError(f"{written!r} can be read two ways: write it with + if it begins with a country code, else with + and {code} before it")
+            else:
+                digits = f"+{code}{digits}"
+        if (land := COUNTRY.match(digits, 1)) and digits[0] == "+" and land[0] not in KEEPS_0 and digits[land.end():].startswith("0"):
+            digits = digits[:land.end()] + digits[land.end() + 1:]
+        if digits.startswith("+1") and not re.fullmatch("[+]1[2-9][0-9]{9}", digits) or not re.fullmatch(NUMBER["pattern"][1:-1], digits):
+            raise ToolError(f"{written!r} does not have the right digits for a phone number: write it with + and the country code, as {self.user['phone_number']}")
         return digits
 
     def find(self, name: str, key: int, tool: str) -> dict:
@@ -132,13 +156,19 @@ class Phone(App):
         contacts = self.state.get("contacts", [])
         if relationship:
             contacts = [contact for contact in contacts if any(all(has(word, kind) for word in terms(relationship)) for kind in contact.get("relationships", []))]
-        digits = re.sub(r"\D", "", query, flags=re.ASCII) if re.fullmatch(r"[\s().+0-9\u2010-\u2013-]+", query) else ""
+        full, digits = None, ""
+        if re.fullmatch(r"[\s().+0-9\u2010-\u2013/-]*[0-9][\s().+0-9\u2010-\u2013/-]*", query, re.ASCII):
+            digits = re.sub("[^0-9]", "", query).lstrip("0")
+            with contextlib.suppress(ToolError):
+                full = self.number(query)
         found = []
         for contact in contacts:
-            score = hits(query, contact["name"], contact.get("email", ""), contact.get("address", ""), *contact.get("relationships", []))
-            if not query or score or len(digits) > 3 and digits.removeprefix("0") in contact["phone_number"]:
-                found.append((-score, contact["name"].casefold(), contact["id"], contact))
-        answer = self.page("contacts", [contact for *_, contact in sorted(found, key=lambda each: each[:3])], page_index, page_limit)
+            name, kinds = contact["name"], contact.get("relationships", [])
+            score, named = hits(query, name, contact.get("email", ""), contact.get("address", ""), *kinds, start=True), hits(query, name, start=True)
+            if not query or score or contact["phone_number"] == full or len(digits) > 3 and digits in contact["phone_number"]:
+                other = words(relationship) not in map(words, kinds)
+                found.append((other, -score, -named, -hits(query, name), name.casefold(), contact["id"], contact))
+        answer = self.page("contacts", [contact for *_, contact in sorted(found, key=lambda each: each[:-1])], page_index, page_limit)
         known = sorted({kind for contact in self.state.get("contacts", []) for kind in contact.get("relationships", [])})
         return answer | ({"relationships_in_use": known} if relationship and not contacts else {})
 
@@ -158,6 +188,8 @@ class Phone(App):
         return kept
 
     def free(self, number: str, own: int | None = None) -> None:
+        if number == self.user["phone_number"]:
+            raise ToolError(f"{number} is the user's own number")
         other = self.contacts.get(number)
         if other and other["id"] != own:
             raise ToolError(f"{number} is already in the contacts: {other['name']}, id {other['id']}")
