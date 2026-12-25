@@ -18,11 +18,14 @@ Answers, errors and rules are those of its code and README, read on 2026-12-25:
 Where they do not settle it, the choice made here is this:
 
   * more than 10 tags or @users are refused, where the server drops the rest silently; so is an empty title or text. Whether a file to
-    upload exists cannot be seen from here: only an absolute path, or for a picture a link, is taken;
-  * search finds a note by any word of its title, text, tags or author, by apps.py's rules, Chinese by every two characters. 综合 puts
-    those with most of the words first, then the most liked, saved and commented; any other order keeps only those with the most words.
+    upload exists cannot be seen from here: only an absolute path, or for a picture a link, is taken, and none that ends as another
+    kind of file. Tags and @users count for the length of the text, each with its sign and a space;
+  * search finds a note by any word of its title, text, tags or author, by apps.py's rules, Chinese by every two characters. Simplified
+    and traditional characters are not taken for each other: a case uses one script. 综合 puts those with most of the words first,
+    then the most liked, saved and commented; any other order keeps those with at least half as many of the words as the best.
     半年内 is 183 days. A search and the home feed give at most 20 notes, the home feed the newest of others;
-  * the comments with most likes come first; a comment shows one of its replies, the oldest, unless all are asked for. Counts are in full, not as 1.2万;
+  * the comments with most likes come first; a comment shows one of its replies, the oldest, unless all are asked for. Counts are in
+    full, not as 1.2万. When comment_count is more than the comments in the data, message says how many cannot be loaded;
   * a user's page opens with the token of the user or of any note. A scheduled note is shown nowhere before its time, a private one only on
     one's own page. The kinds and some titles of notifications are our own, and so are the hints added to errors.
 
@@ -44,6 +47,7 @@ import re
 import unicodedata
 from collections import Counter
 from datetime import UTC, datetime, time, timedelta, timezone
+from pathlib import PurePosixPath
 
 from apps import App, ToolError, hits, problem, terms
 
@@ -58,6 +62,10 @@ TABS = {"mentions": ("comment", "reply", "mention"), "likes": ("like", "favorite
 KINDS = {
     "comment": ("comment/item", "评论了你的笔记"), "reply": ("comment/comment", "回复了你的评论"), "mention": ("mention/comment", "在评论中@了你"),
     "like": ("liked/item", "赞了你的笔记"), "favorite": ("faved/item", "收藏了你的笔记"), "follow": ("follow/you", "关注了你"),
+}
+ENDINGS = {
+    "image": ("jpg", "jpeg", "png", "webp", "gif", "heic", "bmp", "svg"), "video": ("mp4", "mov", "avi", "mkv", "webm", "flv", "m4v"),
+    "other": ("pdf", "txt", "md", "doc", "docx", "xls", "xlsx", "csv", "ppt", "pptx", "zip", "html", "json", "mp3", "wav", "m4a"),
 }
 PAGES = {"note": "笔记", "fav": "收藏", "liked": "点赞"}
 
@@ -105,6 +113,12 @@ def length(title: str) -> int:
     """How long Xiaohongshu counts a title."""
     units = title.encode("utf-16-le")
     return (sum(2 if int.from_bytes(units[at:at + 2], "little") > 127 else 1 for at in range(0, len(units), 2)) + 1) // 2
+
+
+def may_be(kind: str, path: str) -> bool:
+    """Whether the path does not end as another kind of file's."""
+    ending = PurePosixPath(re.sub("[?#].*", "", path, flags=re.DOTALL)).suffix[1:].lower()
+    return all(ending not in endings for other, endings in ENDINGS.items() if other != kind)
 
 
 def token(key: str) -> str:
@@ -155,14 +169,17 @@ class Xiaohongshu(App):
         for note in self.notes.values():
             self.check_note(note)
         for name in ("comments", "likes", "favorites"):
-            if waiting := {item["note"] for item in self.state.get(name, []) if "schedule_at" in self.notes[item["note"]]}:
-                raise ValueError(f"{name}: these notes are not published yet: {sorted(waiting)}")
+            if hidden := [f"{item['user']} on {item['note']}" for item in self.state.get(name, []) if not self.sees(self.notes[item["note"]], item["user"])]:
+                raise ValueError(f"{name}: these users cannot see these notes, by their visibility or schedule_at: {', '.join(hidden)}")
         for comment in self.comments.values():
             above = self.comments.get(comment["reply_to"]) if "reply_to" in comment else None
             if self.over("comments", comment["time"]) < datetime.fromisoformat((above or self.notes[comment["note"]])["time"]) or "reply_to" in comment and (above is None or above is comment or above["note"] != comment["note"]):
                 raise ValueError(f"comments: {comment['id']} is older than what it answers, or replies to no comment of its note")
         for comment in self.comments.values():
             self.root(comment)
+        about = [(notice["type"], notice["user"], notice.get("comment", notice.get("note"))) for notice in self.state.get("notifications", [])]
+        if len(set(about)) != len(about):
+            raise ValueError("notifications: two are about the same")
         for notice in self.state.get("notifications", []):
             self.check_notice(notice)
         self.derive()
@@ -184,8 +201,12 @@ class Xiaohongshu(App):
             raise ValueError(f"notes: {note['id']} needs images or a video")
         if not set(note.get("at_users", [])) <= set(self.users):
             raise ValueError(f"notes: {note['id']}: at_users: one is not in users")
-        if "schedule_at" in note and not (note["author"] == self.me and self.now + timedelta(hours=1) <= datetime.fromisoformat(note["schedule_at"]) <= self.now + timedelta(14)):
-            raise ValueError(f"notes: {note['id']}: schedule_at: only the account's own notes wait, for 1 hour to 14 days")
+        if length(note["title"]) > TITLE or len(note["desc"]) > TEXT:
+            raise ValueError(f"notes: {note['id']}: its title is longer than {TITLE} or its desc than {TEXT}")
+        if "schedule_at" in note and not (note["author"] == self.me and self.now < datetime.fromisoformat(note["schedule_at"]) <= self.now + timedelta(14)):
+            raise ValueError(f"notes: {note['id']}: schedule_at: only the account's own notes wait, for at most 14 days")
+        if "schedule_at" in note and any(note.get(field) for field in (*NOTE_COUNTS, "shared_count")):
+            raise ValueError(f"notes: {note['id']}: a note that is not published yet has no counts")
 
     def check_notice(self, notice: dict) -> None:
         kind, user = notice["type"], notice["user"]
@@ -203,6 +224,8 @@ class Xiaohongshu(App):
         elif kind == "follow":
             there = (user, self.me) in self.follows
         else:
+            if notice["note"] in self.notes and notice["time"] < self.notes[notice["note"]]["time"]:
+                raise ValueError(f"notifications: {notice['id']} is older than its note")
             there = {"user": user, "note": notice["note"]} in self.state.get(f"{kind}s", []) and self.notes[notice["note"]]["author"] == self.me
         if not there or user == self.me:
             raise ValueError(f"notifications: {notice['id']}: the data has no such {kind} by {user}")
@@ -244,10 +267,10 @@ class Xiaohongshu(App):
             comment = self.comments[comment["reply_to"]]
         return comment
 
-    def sees(self, note: dict) -> bool:
-        """Whether the account can open the note."""
-        author, shown_to = note["author"], note.get("visibility", PUBLIC)
-        return "schedule_at" not in note and (author == self.me or shown_to == PUBLIC or shown_to == FRIENDS and {(self.me, author), (author, self.me)} <= self.follows)
+    def sees(self, note: dict, user: str | None = None) -> bool:
+        """Whether the account, or another user, can open the note."""
+        user, author, shown_to = user or self.me, note["author"], note.get("visibility", PUBLIC)
+        return "schedule_at" not in note and (author == user or shown_to == PUBLIC or shown_to == FRIENDS and {(user, author), (author, user)} <= self.follows)
 
     def listed(self) -> list[dict]:
         """The notes a search or the home feed may show, from new to old."""
@@ -304,8 +327,9 @@ class Xiaohongshu(App):
     def text(self, note: dict) -> str:
         """The note's text with the people and topics named after it."""
         people = [f"@{self.users[user]['nickname']}" for user in note.get("at_users", [])]
+        people = [name for name in people if not re.search(rf"{re.escape(name)}(?!\w)", note["desc"])]
         topics = [f"#{tag}[话题]#" for tag in note.get("tags", []) if not re.search(rf"[#＃]{re.escape(tag)}(?!\w)", note["desc"])]
-        return " ".join([note["desc"], *(one for one in people if one not in note["desc"]), *topics])
+        return " ".join([note["desc"], *people, *topics])
 
     def show_comment(self, comment: dict, replies: list[dict], more: bool, limit: int) -> dict:
         shown = replies if more and len(replies) <= limit else replies[:1]
@@ -353,7 +377,8 @@ class Xiaohongshu(App):
         if wanted["sort_by"] == "综合":
             found.sort(key=lambda pair: (pair[0], sum(self.count(pair[1], field) for field in NOTE_COUNTS)), reverse=True)
         else:
-            found = [pair for pair in found if pair[0] == max(score for score, _ in found)]
+            best = max((score for score, _ in found), default=0)
+            found = [pair for pair in found if 2 * pair[0] >= best]
             if wanted["sort_by"] != "最新":
                 found.sort(key=lambda pair: self.count(pair[1], {"最多点赞": "liked_count", "最多评论": "comment_count", "最多收藏": "collected_count"}[wanted["sort_by"]]), reverse=True)
         feeds = self.cards([note for _, note in found[:FEEDS]])
@@ -369,13 +394,15 @@ class Xiaohongshu(App):
         tops = sorted((self.comments[key] for key in under), key=lambda comment: (-self.count(comment, "like_count"), comment["time"], comment["id"]))
         most = (limit if limit > 0 else 20) if load_all_comments else FIRST
         shown = [self.show_comment(comment, under[comment["id"]], load_all_comments and click_more_replies, reply_limit if reply_limit > 0 else 10) for comment in tops[:most]]
+        others = self.count(note, "comment_count") - self.held["comment_count"][feed_id]
+        unseen = {"message": f"另有 {others} 条评论无法加载"} if others else {}
         detail = {
             "noteId": feed_id, "xsecToken": xsec_token, "title": note["title"], "desc": self.text(note), "type": "video" if "video" in note else "normal", "time": milliseconds(note["time"]), "ipLocation": note.get("ip_location", ""),
             "user": self.show_user(note["author"]), "interactInfo": self.interactions(note), "imageList": [{"width": 0, "height": 0, "urlDefault": image, "urlPre": image} for image in note.get("images", [])],
         }
         if "video" in note:
             detail["video"] = self.video(note)["video"] | {"media": {"stream": {"h264": [{"masterUrl": note["video"]["url"]}]}}}
-        return written({"feed_id": feed_id, "data": {"note": detail, "comments": {"list": shown, "cursor": "", "hasMore": len(tops) > most}}})
+        return written({"feed_id": feed_id, "data": {"note": detail, "comments": {"list": shown, "cursor": "", "hasMore": len(tops) > most, **unseen}}})
 
     def user_profile(self, user_id: str, xsec_token: str, tab: str = "") -> str:
         tab = chosen(tab, PAGES, "获取用户主页失败: 未知的主页 tab")
@@ -391,8 +418,8 @@ class Xiaohongshu(App):
     # Publishing.
 
     def publish_content(self, title: str, content: str, images: list[str], at_users: list[str] | None = None, **options) -> str:
-        if wrong := [image for image in images if not re.match(r"https?://[^\s/]|/[^/\s]", image)]:
-            raise ToolError(f"发布失败: 图片必须是 HTTP/HTTPS 链接或本地绝对路径: {', '.join(wrong)}")
+        if wrong := [image for image in images if not re.match(r"https?://[^\s/]|/[^/\s]", image) or not may_be("image", image)]:
+            raise ToolError(f"发布失败: 图片必须是 HTTP/HTTPS 图片链接或本地图片的绝对路径: {', '.join(wrong)}")
         people, plain = [], []
         for named in at_users or []:
             name, _, key = (part.strip() for part in named.removeprefix("@").partition("|"))
@@ -409,11 +436,12 @@ class Xiaohongshu(App):
                 plain.append(f"@{name}")
         if len(people) + len(plain) > MOST:
             raise ToolError(f"发布失败: 最多@{MOST}个用户")
-        self.publish(title, " ".join([content, *plain]), {"images": images, **({"at_users": list(dict.fromkeys(people))} if people else {})}, **options)
+        people = list(dict.fromkeys(people))
+        self.publish(title, " ".join([content, *plain]), {"images": images, **({"at_users": people} if people else {})}, **options)
         return f"内容发布成功: &{{Title:{title} Content:{content} Images:{len(images)} AtUsers:[{' '.join(at_users or [])}] Status:发布完成}}"
 
     def publish_with_video(self, title: str, content: str, video: str, **options) -> str:
-        if not re.match(r"/[^/\s]", video):
+        if not re.match(r"/[^/\s]", video) or not may_be("video", video):
             raise ToolError("发布失败: 缺少本地视频文件路径，请提供本地视频的绝对路径" if not video else f"发布失败: 视频文件不存在或不可访问: {video}，请提供本地视频的绝对路径")
         self.publish(title, content, {"video": {"url": video}}, **options)
         return f"视频发布成功: &{{Title:{title} Content:{content} Video:{video} Status:发布完成}}"
@@ -424,14 +452,15 @@ class Xiaohongshu(App):
             raise ToolError("发布失败: 标题和正文不能为空")
         if length(title) > TITLE:
             raise ToolError(f"发布失败: 标题长度超过限制: 当前 {length(title)}，最多 {TITLE}")
-        if len(desc) > TEXT:
-            raise ToolError(f"发布失败: 正文长度超过限制: 当前输入长度为{len(desc)}，最大长度为{TEXT}")
-        topics = list(dict.fromkeys(tag.strip().strip("#＃").strip() for tag in tags or []))
+        topics = list(dict.fromkeys(tag.strip().strip("#＃").strip() for tag in tags or [] if not blank(tag)))
         if len(topics) > MOST or any(blank(tag) or re.search(r"[\s#＃]", tag) for tag in topics):
             raise ToolError(f"发布失败: 标签最多{MOST}个，且每个标签不能为空或包含空格和#")
+        typed = len(desc) + sum(len(word) + 2 for word in [*topics, *(self.users[user]["nickname"] for user in media.get("at_users", []))])
+        if typed > TEXT:
+            raise ToolError(f"发布失败: 正文长度超过限制: 当前输入长度为{typed}（含@和话题标签），最大长度为{TEXT}")
         if visibility not in ("", PUBLIC, PRIVATE, FRIENDS):
             raise ToolError(f"发布失败: 不支持的可见范围: {visibility}，支持: {PUBLIC}、{PRIVATE}、{FRIENDS}")
-        if products:
+        if any(not blank(product) for product in products or []):
             raise ToolError("发布失败: 未找到添加商品按钮，账号可能未开通商品功能。请不要填写 products")
         note = {"id": self.new_id(self.notes), "author": self.me, "title": title, "desc": desc, "time": self.stamp(), **media, **({"tags": topics} if topics else {})}
         if schedule_at:
@@ -465,7 +494,7 @@ class Xiaohongshu(App):
         if not comment_id and not user_id:
             raise ToolError("缺少 comment_id 或 user_id")
         note = self.open(feed_id, xsec_token)
-        found = [comment for comment in self.comments.values() if comment["note"] == feed_id and comment_id in ("", comment["id"]) and user_id in ("", comment["user"])]
+        found = [comment for comment in self.comments.values() if comment["note"] == feed_id and (comment["id"] == comment_id if comment_id else comment["user"] == user_id)]
         if not found:
             raise ToolError(f"回复评论失败: 未找到评论 (commentID: {comment_id}, userID: {user_id})。请使用 get_feed_detail 返回的评论 id")
         if len(found) > 1:
@@ -498,23 +527,29 @@ class Xiaohongshu(App):
 
     def list_notifications(self, tab: str = "", limit: int = 0) -> str:
         tab, items = chosen(tab, TABS, "获取通知列表失败: 未知的通知分区"), []
+        most = limit if limit > 0 else 20
         for notice in self.state.get("notifications", []):
             if notice["type"] not in TABS[tab]:
                 continue
             notice.pop("unread", None)
             comment, (kind, title) = self.comments.get(notice.get("comment")), KINDS[notice["type"]]
             note = self.notes.get(comment["note"] if comment else notice.get("note"))
+            hidden = note is not None and not self.sees(note)
             item = {"id": notice["id"], "type": kind, "title": title, "time": milliseconds(comment["time"] if comment else notice["time"]), "from": {"user_id": notice["user"], "nickname": self.users[notice["user"]]["nickname"], "xsec_token": token(notice["user"])}}
             item |= {"comment_id": comment["id"], "comment_text": comment["text"]} if comment else {}
             item["liked"] = bool(comment) and comment["id"] in self.state.get("liked_comments", [])
-            items.append(item | ({"feed_id": note["id"], "feed_xsec_token": token(note["id"]), "feed_title": note["title"]} if note else {}))
-        items.sort(key=lambda item: (item["time"], item["id"]), reverse=True)
-        return written({"tab": tab, "filtered": 0, "items": items[:limit if limit > 0 else 20]})
+            items.append((hidden, item | ({"feed_id": note["id"], "feed_xsec_token": token(note["id"]), "feed_title": note["title"]} if note else {})))
+        items.sort(key=lambda pair: (pair[1]["time"], pair[1]["id"]), reverse=True)
+        end = next((at + 1 for at in range(len(items)) if sum(not hidden for hidden, _ in items[:at + 1]) == most), len(items))
+        shown = [item for hidden, item in items[:end] if not hidden]
+        return written({"tab": tab, "filtered": end - len(shown), "items": shown})
 
     def noticed(self, comment_id: str, what: str) -> dict:
         """The comment, when a notification is about it."""
         if comment_id not in {notice.get("comment") for notice in self.state.get("notifications", [])} - {None}:
             raise ToolError(f"{what}失败: 未找到评论 {comment_id}，它可能不在「评论和@」里或已被清理。请使用 list_notifications 返回的 comment_id")
+        if not self.sees(self.notes[self.comments[comment_id]["note"]]):
+            raise ToolError(f"{what}失败: 该评论已删除或不可见，不能{what}: {comment_id}")
         return self.comments[comment_id]
 
     def reply_notification(self, comment_id: str, content: str) -> str:
