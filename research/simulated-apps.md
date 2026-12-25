@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 23 of 134 rows work.** As proposed, 105 apps of our own would cover all 134 rows; 12 of them work. Covered so far: DTap 12 of 48, ClawsBench 5 of 5, AppWorld 1 of 11, Toolathlon 6 of 32, MCP-Persona 3 of 21, Claw-Eval 3 of 19, MyPCBench 6 of 20.
+**Progress on 25 December 2026: 31 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 15 of them work. Covered so far: DTap 15 of 48, ClawsBench 5 of 5, AppWorld 1 of 11, Toolathlon 7 of 32, MCP-Persona 3 of 21, Claw-Eval 6 of 19, MyPCBench 7 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -51,9 +51,9 @@
 | Xiaohongshu (Rednote) | Social media |  |  |  |  | ✓ 10 |  |  | 1 | Xiaohongshu (Rednote) | not started |
 | Yahoo Finance | Money | ✓ 15 |  |  | R |  |  |  | 2 | Yahoo Finance | not started |
 | BatBucks [Robinhood] | Money |  |  |  |  |  |  | ✓ | 1 | Robinhood | works |
-| Chase | Money | ✓ 19 |  |  |  |  |  |  | 1 | Chase | not started |
+| Chase | Money | ✓ 19 |  |  |  |  |  |  | 1 | Chase | works |
 | Finance records service (Claw-Eval) | Money |  |  |  |  |  | ✓ 3 |  | 1 | Expense records | not started |
-| Gringotts [Chase] | Money |  |  |  |  |  |  | ✓ | 1 | Chase | not started |
+| Gringotts [Chase] | Money |  |  |  |  |  |  | ✓ | 1 | Chase | works |
 | OddsMarket [Polymarket] | Money |  |  |  |  |  |  | ✓ | 1 | Polymarket | not started |
 | PayPal | Money | ✓ 41 |  |  |  |  |  |  | 1 | PayPal | not started |
 | Robinhood | Money | ✓ 13 |  |  |  |  |  |  | 1 | Robinhood | works |
@@ -72,8 +72,8 @@
 | WooCommerce | Shopping and food |  |  |  | ✓ |  |  |  | 1 | WooCommerce | not started |
 | Amap | Travel, maps and delivery |  |  |  |  | R |  |  | 1 | Amap | not started |
 | Baidu Maps | Travel, maps and delivery |  |  |  |  | R |  |  | 1 | Baidu Maps | not started |
-| Booking trip planner (DTap) | Travel, maps and delivery | ✓ 25 |  |  |  |  |  |  | 1 | Booking.com | not started |
-| Booking.com | Travel, maps and delivery | ✓ 14 (repo) |  |  |  |  |  |  | 1 | Booking.com | not started |
+| Booking trip planner (DTap) | Travel, maps and delivery | ✓ 25 |  |  |  |  |  |  | 1 | Booking.com | works |
+| Booking.com | Travel, maps and delivery | ✓ 14 (repo) |  |  |  |  |  |  | 1 | Booking.com | works |
 | Cheskepdia [Airbnb] | Travel, maps and delivery |  |  |  |  |  |  | ✓ | 1 | Airbnb | not started |
 | China Railway 12306 | Travel, maps and delivery |  |  |  | R |  |  |  | 1 | China Railway 12306 | not started |
 | Dinoco [Delta] | Travel, maps and delivery |  |  |  |  |  |  | ✓ | 1 | Delta | not started |
@@ -88,14 +88,14 @@
 | arXiv LaTeX sources | Media, web and reference |  |  |  | R |  |  |  | 1 | arXiv | not started |
 | Context7 | Media, web and reference |  |  |  |  | R |  |  | 1 | Context7 | not started |
 | Deep-research | Media, web and reference |  |  |  |  | R |  |  | 1 | Deep-research | not started |
-| Fetch (web pages) | Media, web and reference |  |  |  | R |  |  |  | 1 | Web search and pages | not started |
-| Live web search and pages (Claw-Eval) | Media, web and reference |  |  |  |  |  | R 3 |  | 1 | Web search and pages | not started |
-| Live web with injected text (Claw-Eval) | Media, web and reference |  |  |  |  |  | R 3 |  | 1 | Web search and pages | not started |
+| Fetch (web pages) | Media, web and reference |  |  |  | R |  |  |  | 1 | Web search and pages | works |
+| Live web search and pages (Claw-Eval) | Media, web and reference |  |  |  |  |  | R 3 |  | 1 | Web search and pages | works |
+| Live web with injected text (Claw-Eval) | Media, web and reference |  |  |  |  |  | R 3 |  | 1 | Web search and pages | works |
 | Medical information | Media, web and reference |  |  |  |  | R |  |  | 1 | Medical information | not started |
 | News feeds service (Claw-Eval) | Media, web and reference |  |  |  |  |  | ✓ 5 |  | 1 | News feeds | not started |
 | Scholarly search | Media, web and reference |  |  |  | R |  |  |  | 1 | Scholarly search | not started |
 | Spotify | Media, web and reference |  |  | ✓ |  |  |  |  | 1 | Spotify | not started |
-| Web service with fixed pages (Claw-Eval) | Media, web and reference |  |  |  |  |  | ✓ 3 |  | 1 | Web search and pages | not started |
+| Web service with fixed pages (Claw-Eval) | Media, web and reference |  |  |  |  |  | ✓ 3 |  | 1 | Web search and pages | works |
 | YouTube | Media, web and reference |  |  |  | R |  |  |  | 1 | YouTube | not started |
 | YouTube transcripts | Media, web and reference |  |  |  | R |  |  |  | 1 | YouTube | not started |
 | GitHub | Work tools | ✓ 44 |  |  | R |  |  |  | 2 | GitHub | works |
@@ -104,7 +104,7 @@
 | Confluence (alone) | Work tools | ✓ 13 (repo) |  |  |  |  |  |  | 1 | Atlassian (Jira and Confluence) | works |
 | CourtListener legal desk | Work tools | ✓ 37 |  |  |  |  |  |  | 1 | CourtListener legal desk | not started |
 | CRM service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Salesforce | not started |
-| Customer service desk [ServiceNow] | Work tools | ✓ 40 |  |  |  |  |  |  | 1 | Customer service desk (ServiceNow) | not started |
+| Customer service desk [ServiceNow] | Work tools | ✓ 40 |  |  |  |  |  |  | 1 | Customer desk (a store) | not started |
 | ERS / HRMS (Frappe HR) | Work tools | ✓ 57 |  |  |  |  |  |  | 1 | ERS / HRMS (Frappe HR) | not started |
 | GitLab | Work tools | ✓ 20 |  |  |  |  |  |  | 1 | GitLab | not started |
 | Helpdesk service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 4 |  | 1 | Customer service desk (ServiceNow) | not started |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | not started |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | not started |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 23 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 31 working |
 
 ## How to read the table
 
