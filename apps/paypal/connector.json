@@ -1687,25 +1687,6 @@
         "additionalProperties": false,
         "$schema": "http://json-schema.org/draft-07/schema#"
       }
-    },
-    {
-      "name": "get_refund",
-      "description": "\nRetrieve detailed information about a PayPal payment refund.\nIf you have an order ID instead of a refund ID, first use the get order tool to obtain the refund ID from the order details. \nThis function returns comprehensive details about a refund, including its current status (completed, pending, cancelled), refunded amount, and processing information.\nWhen multiple refunds exist for an order or capture, request clarification on which specific refund to retrieve. \nResponse details include:\n- Refund status and ID\n- Refunded amount and currency\n- Reason for refund (if provided)\n- Source transaction details\n",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "refund_id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9_-]{15,32}$",
-            "description": "The ID of the refund to get details for."
-          }
-        },
-        "required": [
-          "refund_id"
-        ],
-        "additionalProperties": false,
-        "$schema": "http://json-schema.org/draft-07/schema#"
-      }
     }
   ]
 }

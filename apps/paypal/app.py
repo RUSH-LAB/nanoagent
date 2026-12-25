@@ -1,30 +1,28 @@
 """A small seller's PayPal account, through the tools of PayPal's own agent toolkit.
 
-The tools (connector.json, 25 of its 48) are those of the MCP server in https://github.com/paypal/agent-toolkit at a3aa9639,
+The tools (connector.json, 24 of its 48) are those of the MCP server in https://github.com/paypal/agent-toolkit at a3aa9639,
 typescript/ 1.11.0 (Apache-2.0, see LICENSE): names, descriptions and arguments copied from src/shared, the arguments in the
 JSON Schema its MCP SDK makes of them. Changed there: start_date and end_date of list_transactions declare no default, for
-it is the moment the tools are listed. What the tools return is what PayPal's API answers, as the toolkit passes it on: ""
-where that has no body, and a failure as an ordinary result, {"ok": false, "status", "code", "message"}; the message is not
-cut at 200 characters as there, and may end with what to do instead. Of the API's links only those to follow are given.
-Left out: recurring series (so a search finds none), reminders by schedule, conditional rules, QR codes, the next invoice
-number, updating an invoice, recording a refund, creating products, plans and subscriptions, updating them, and insights.
+it is the moment the tools are listed. A tool returns what PayPal's API answers, as the toolkit passes it on: "" where that
+has no body, and a failure as an ordinary result, {"ok": false, "status", "code", "message"}, whose message is not cut at 200
+characters as there, and may add the right form. Of the API's links only those to follow are given. Left out: recurring series
+(so a search finds none), scheduled reminders, conditional rules, QR codes, the next invoice number, updating an invoice,
+refunds recorded by hand or shown alone, products, making or updating plans and subscriptions, and insights.
 
 What PayPal does follows its own API descriptions, https://github.com/paypal/paypal-rest-api-specifications at 1d6f9b9e
 (Apache-2.0), openapi/, and its pages, read on 2026-12-25:
 
-  * invoicing_v2: sending a draft whose date is in the future schedules it, any other is sent at once, and sending again has
-    no effect; one with send_to_recipient false is shared by its link. PayPal replaces the subject and note of a notification
-    by its own. At most 2 reminders a day, for a SENT, UNPAID or PARTIALLY_PAID invoice. Only a sent invoice without payments
-    can be cancelled, only a draft or scheduled one deleted, and then its number is free again. A payment recorded cannot
-    exceed the amount due, and is all of it when no amount is given. Tax is on the price after discount. The invoicer's email
-    must be the account's. The next number adds one to the last. The lengths and ranges of the fields;
+  * invoicing_v2: a draft with a future date is scheduled when sent, any other sent at once, and sending again has no effect;
+    one with send_to_recipient false is shared by its link. PayPal puts its own subject and note in a notification. At most 2
+    reminders a day, for a SENT, UNPAID or PARTIALLY_PAID invoice. Only a sent invoice without payments can be cancelled, only
+    a draft or scheduled one deleted, and then its number is free again. A payment recorded is at most the amount due, and all
+    of it when no amount is given. Tax is on the price after discount. The invoicer's email is the account's;
   * checkout_orders_v2 and developer.paypal.com/api/rest/reference/orders/v2/errors: an order made with a return URL, as the
     toolkit always does, needs the payer's action, and is captured once, after the payer has approved it. The tax of an order
     must be that of one unit, rounded, times the quantity;
-  * payments_payment_v2 and developer.paypal.com/checkout/refund-payment: a refund is in the payment's currency, at most what
-    is not yet refunded, which it is when no amount is given, within 180 days of the payment, and cannot be cancelled. While
-    a dispute is open, no partial refund. paypal.com/us/cshelp/article/how-do-i-issue-a-refund-help101: a refund costs no
-    fee, and the fees of the payment are not returned;
+  * payments_payment_v2 and developer.paypal.com/checkout/refund-payment: a refund is in the payment's currency, of what is not
+    yet refunded or less, within 180 days of the payment, and never in part while a dispute is open.
+    paypal.com/us/cshelp/article/how-do-i-issue-a-refund-help101: it costs no fee, and the payment's fees are not returned;
   * customer_disputes_v1: accepting a claim closes the dispute in the customer's favor and refunds the disputed amount;
   * reporting_transactions_v1: at most 31 days at once, the last 3 years; S successful, P pending, D denied, V fully refunded.
     developer.paypal.com/docs/transaction-search/transaction-event-codes: T0006 is a checkout payment, T0007 one of an
@@ -35,29 +33,27 @@ What PayPal does follows its own API descriptions, https://github.com/paypal/pay
 
 Where PayPal documents nothing, or its descriptions disagree, the choice made here is this:
 
-  * every time is in UTC, and "now" is midnight at the start of the run's date;
-  * an invoice paid by what the seller records is PAID, as the tool and the API's call say, not MARKED_AS_PAID; one sent by
-    its link, or to a recipient without an email address, is SHARED; UNPAID never occurs, an unpaid invoice being SENT, and a
-    search for only such statuses is refused with those there are. It has one recipient, though the tool speaks of several,
-    a total above zero, and no due date when made here, since the tool takes none. A number may not be used twice; the first
-    is 0001. Each line is rounded to the cent, half up. PAY_BY_BANK is not offered;
-  * recording a PAYPAL payment ties the invoice to a payment received, which has to be of the same amount and not
-    refunded, even in part; refunding it later makes the invoice REFUNDED or PARTIALLY_REFUNDED, and nothing becomes due
-    again. A payment may be dated before its invoice, as a deposit is;
-  * searching an invoice by names, email, number or reference finds a part, whatever its case, accents and punctuation; dates
-    and amounts include both ends, and a range with one end is refused, where the toolkit drops it in silence;
-    a payment's time is the start of its day. Invoices, plans and disputes are listed newest first, transactions oldest
-    first. Disputes are listed however old, and their pages work, which PayPal's API numbers not;
+  * times are in UTC, and "now" is midnight at the start of the run's date;
+  * an optional argument left empty, at any depth, is one not given, where the toolkit does so for some;
+  * an invoice paid by what the seller records is PAID, not MARKED_AS_PAID; one sent by its link, or without an email address to
+    send it to, is SHARED; an unpaid one is SENT, never UNPAID, and a search for only such statuses is refused. It has one
+    recipient, though the tool speaks of several, a total above zero, a number of its own, one more than the last or 0001, and
+    no due date when made here. Each line is rounded to the cent, half up. Tips, themes and paying by bank are refused, and the
+    lengths of texts and the form of phone numbers not checked beyond the tool's schema;
+  * a PAYPAL payment recorded is one received, of the same amount and not refunded, even in part. Refunding it later makes the
+    invoice REFUNDED or PARTIALLY_REFUNDED, and nothing becomes due again, but what was still due on a PARTIALLY_REFUNDED one
+    can be recorded, which leaves it so. A payment may be dated before its invoice, as a deposit is;
+  * searching an invoice by names, email, number or reference finds a part, whatever its case, accents and punctuation; ranges
+    include both ends, one with a single end is refused, where the toolkit drops it in silence, and those of the times of
+    payment and creation are refused. Lists are newest first, transactions oldest first, and disputes of any age have pages;
   * an order's itemTotal must be its cost times quantity, with or without tax, and its notes are refused, for the toolkit
     drops them. Capturing takes the fee the data gives;
   * any payment received can be refunded by its transaction ID, whatever the balance, which no tool shows. A refund of all that
     is left closes an open dispute in the customer's favor. A claim can be accepted while the dispute is OPEN or waits for the
-    seller, there is no dispute fee, and the amounts held for disputes are not shown;
-  * a range over 31 days is refused, where the toolkit moves its start in silence, and one end alone asks for the 31 days beside
-    it. A search by ID ignores the status, whose default would hide a refunded payment;
-  * a second shipment with the same number, an order that is not the transaction's, and carriers not in CARRIERS are refused;
-  * an empty note_to_payer or new_tracking_number is one not given;
-  * a cancelled subscription has no next billing; its cycles are not shown.
+    seller; the toolkit's pattern for its note takes no spaces, so cases never ask for a worded one. There is no dispute fee;
+  * a range of transactions over 31 days is refused, where the toolkit moves its start in silence, and one end alone asks for
+    the 31 days beside it. A search by ID ignores the status, whose default would hide a refunded payment, and a month is 31 days;
+  * a second shipment with the same number, an order that is not the transaction's, and carriers not in CARRIERS are refused.
 
 The data file. Money is a whole number of the currency's smallest unit (cents, yen), below zero only in transactions; times are
 as 2026-02-02T10:14:09Z, none after now; percentages and invoice quantities are texts ("8.25"). ``user`` {name, email,
@@ -108,6 +104,7 @@ DISPUTE_STATES = {
     "OPEN": "OPEN_INQUIRIES", "WAITING_FOR_SELLER_RESPONSE": "REQUIRED_ACTION", "WAITING_FOR_BUYER_RESPONSE": "REQUIRED_OTHER_PARTY_ACTION", "UNDER_REVIEW": "UNDER_PAYPAL_REVIEW",
     "RESOLVED": "RESOLVED",
 }
+ACCEPTABLE = ("OPEN", "WAITING_FOR_SELLER_RESPONSE")  # the statuses of a dispute whose claim the seller can accept
 REASONS = [
     *("MERCHANDISE_OR_SERVICE_NOT_RECEIVED", "MERCHANDISE_OR_SERVICE_NOT_AS_DESCRIBED", "UNAUTHORISED", "CREDIT_NOT_PROCESSED", "DUPLICATE_TRANSACTION", "INCORRECT_AMOUNT"),
     *("PAYMENT_BY_OTHER_MEANS", "CANCELED_RECURRING_BILLING", "PROBLEM_WITH_REMITTANCE", "OTHER"),
@@ -116,11 +113,6 @@ METHODS = ["BANK_TRANSFER", "CASH", "CHECK", "CREDIT_CARD", "DEBIT_CARD", "PAYPA
 MOST = 10**12  # of any amount, in its smallest units
 UNIT_MOST = 1_000_000  # of an invoice item's price and quantity
 REFUND_DAYS, RANGE_DAYS, REMINDERS_A_DAY = 180, 31, 2
-# The most characters of a field of an invoice, whichever party it is about.
-LENGTHS = {
-    **dict.fromkeys(("given_name", "surname"), 140), **dict.fromkeys(("business_name", "address_line_1", "address_line_2", "admin_area_1"), 300), "admin_area_2": 120, "postal_code": 60,
-    "email_address": 254, "tax_id": 100, "tax_note": 40, "description": 1000, "quantity": 14, "invoice_number": 25, "reference": 120, "note": 4000, "additional_info": 40, "name": 200,
-}
 UNPROCESSABLE = "The requested action could not be performed, semantically incorrect, or failed business validation."
 SAID = {400: "Request is not well-formed, syntactically incorrect, or violates schema.", 404: "The specified resource does not exist.", 422: UNPROCESSABLE}
 EMAIL = r"[\w.!#$%&'*+/=?^`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"
@@ -172,7 +164,7 @@ LISTS = {
          "currency_code": CURRENCY, "invoice_date": DAY, "primary_recipients": TOOLS["create_invoice"]["primary_recipients"] | {"minItems": 1, "maxItems": 1},
          "items": INVOICE_ITEMS | {"minItems": 1, "maxItems": 100}, "create_time": TIME},
         {"due_date": DAY, "reference": TEXT, "note": TEXT, "invoicer": shape({}, {key: PARTY[key] for key in ("business_name", "name", "address", "email_address")} | {"tax_id": TEXT}),
-         "shipping_cost": CENTS, "allow_tip": FLAG, "theme_color": TEXT, "allow_partial_payment": FLAG, "minimum_partial_payment": PAID, "sent_time": TIME, "cancel_time": TIME,
+         "shipping_cost": CENTS, "allow_partial_payment": FLAG, "minimum_partial_payment": PAID, "sent_time": TIME, "cancel_time": TIME,
          "payments": rows({"payment_id": FILLED, "method": one(*METHODS), "date": DAY, "amount": PAID}, {"note": TEXT, "shipping_info": TOOLS["record_payment_for_invoice"]["shipping_info"]}),
          "notices": rows({"type": one("SEND", "REMIND", "CANCEL"), "time": TIME, "send_to_recipient": FLAG},
                          {"subject": TEXT, "note": TEXT, "additional_recipients": {"type": "array", "items": TEXT}})},
@@ -266,11 +258,9 @@ def asked_day(text: str, what: str) -> str:
 
 
 def moment(text: str) -> datetime | None:
-    """A time with its zone, or None; second 60 is the next minute's first."""
-    found = re.fullmatch(r"([0-9]{4}-[0-9]{2}-[0-9]{2})[Tt]([0-9]{2}:[0-9]{2}):([0-9]{2})(?:\.[0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})", text)
+    """A time with its seconds and zone, or None."""
     try:
-        leap = found is not None and found[3] == "60"
-        return found and (datetime.fromisoformat(f"{found[1]}T{found[2]}:{'59' if leap else found[3]}{found[4].upper()}") + timedelta(seconds=leap)).astimezone(UTC)
+        return datetime.fromisoformat(text.upper()).astimezone(UTC) if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9:]{8}(\.[0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})", text) else None
     except (ValueError, OverflowError):
         return None
 
@@ -311,24 +301,31 @@ def kept(**given: Any) -> dict:
     return {key: item for key, item in given.items() if item is not None}
 
 
-def unblanked(item: Any, *keys: str) -> Any:
-    """``item`` without those of ``keys`` that are empty, which the toolkit reads as not given."""
-    return {key: inner for key, inner in item.items() if key not in keys or inner not in ("", [])} if isinstance(item, dict) else item
+def blank(item: Any) -> bool:
+    """Whether an argument says nothing: also an amount without its value, and what holds only such."""
+    if isinstance(item, dict):
+        return blank(item["value"]) if "value" in item else all(map(blank, item.values()))
+    return item is None or isinstance(item, str) and not item.strip() or isinstance(item, list) and all(map(blank, item))
+
+
+def unblanked(item: Any, schema: dict) -> Any:
+    """``item`` without what is blank and optional by ``schema``, at any depth."""
+    if isinstance(item, list):
+        return [unblanked(inner, schema.get("items", {})) for inner in item]
+    if not isinstance(item, dict):
+        return item
+    schema = next((option for option in schema.get("anyOf", []) if "properties" in option), schema)
+    known = schema.get("properties", {})
+    return {key: unblanked(inner, known.get(key, {})) for key, inner in item.items() if key not in known or key in schema.get("required", []) or not blank(inner)}
 
 
 def wrong_field(item: Any) -> str | None:
     """What is wrong with a text of an invoice's parties or items."""
     for key, inner in fields(item):
-        if isinstance(inner, str) and len(inner) > LENGTHS.get(key, len(inner)):
-            return f"{key} length should be at most {LENGTHS[key]} characters"
         if key == "email_address" and not re.fullmatch(EMAIL, inner):
             return f"email_address: {inner!r} is not an email address"
         if key == "address" and "country_code" not in inner:
             return "address: country_code is required"
-        if key == "national_number" and not re.fullmatch("[0-9]{1,14}", inner):
-            return "national_number must be 1 to 14 digits"
-        if key == "phones" and not all(re.fullmatch("[0-9]{1,3}", phone["country_code"]) for phone in inner):
-            return "phones: country_code must be the calling code, 1 to 3 digits"
     return None
 
 
@@ -347,7 +344,7 @@ def wrong_invoice(invoice: dict) -> str | None:
     if wrong := wrong_field(invoice):
         return wrong
     for item in invoice["items"]:
-        if not re.fullmatch(r"-?[0-9]+(?:\.[0-9]{1,5})?", item["quantity"]) or abs(Fraction(item["quantity"])) > UNIT_MOST:
+        if len(item["quantity"]) > 14 or not re.fullmatch(r"-?[0-9]+(?:\.[0-9]{1,5})?", item["quantity"]) or abs(Fraction(item["quantity"])) > UNIT_MOST:
             return f"quantity must be a number from -{UNIT_MOST} to {UNIT_MOST} with at most five decimal places"
         if abs(item["unit_amount"]) > UNIT_MOST * (1 if invoice["currency_code"] in WHOLE else 100):
             return f"unit_amount must be from -{UNIT_MOST} to {UNIT_MOST}"
@@ -607,9 +604,8 @@ class PayPal(App):
             shown["items"] = [item | {"unit_amount": money(item["unit_amount"], currency)}
                               | ({"discount": {"amount": money(item["discount"]["amount"], currency)}} if "amount" in item.get("discount", {}) else {}) for item in invoice["items"]]
             minimum = {"minimum_amount_due": money(invoice["minimum_partial_payment"], currency)} if "minimum_partial_payment" in invoice else {}
-            theme = {"theme": {"primary_color": invoice["theme_color"]}} if "theme_color" in invoice else {}
-            shown["configuration"] = {"tax_calculated_after_discount": True, "tax_inclusive": False, "allow_tip": invoice.get("allow_tip", False),
-                "partial_payment": {"allow_partial_payment": invoice.get("allow_partial_payment", False)} | minimum} | theme
+            shown["configuration"] = {"tax_calculated_after_discount": True, "tax_inclusive": False, "allow_tip": False,
+                "partial_payment": {"allow_partial_payment": invoice.get("allow_partial_payment", False)} | minimum}
             amount["breakdown"] = {"item_total": money(sums["items"], currency), "discount": {"item_discount": money(sums["discount"], currency)}, "tax_total": money(sums["tax"], currency),
                 "shipping": {"amount": money(sums["shipping"], currency)}}
         shown |= {"amount": amount, "due_amount": money(self.due(invoice), currency)}
@@ -627,24 +623,21 @@ class PayPal(App):
         numbers = [invoice["invoice_number"] for invoice in self.newest("invoices")]
         found = re.fullmatch(r"(.*?)([0-9]+)([^0-9]*)", numbers[0], re.DOTALL) if numbers else None
         before, last, after = found.groups() if found else (f"{numbers[0][:20]}-" if numbers else "", "0000", "")
-        made = next(text for step in count(1) if (text := f"{before}{int(last) + step:0{len(last)}d}{after}") not in numbers)
-        if len(made) > LENGTHS["invoice_number"]:
-            raise fail(400, "the last invoice number cannot be counted on; give an invoice_number")
-        return made
+        return next(text for step in count(1) if (text := f"{before}{int(last) + step:0{len(last)}d}{after}") not in numbers)
 
     def create_invoice(self, currency_code: str, primary_recipients: list, items: list, invoice_number: str | None = None, invoice_date: str | None = None, shipping_cost: str | None = None,
-                       enable_pay_by_bank: bool = False, pay_by_bank_exclusive_above_threshold: bool = False, minimum_partial_payment_amount: str | None = None, **given) -> dict:
+                       minimum_partial_payment_amount: str | None = None, **given) -> dict:
         if currency_code not in CURRENCIES:
             raise fail(400, f"Currency code is not supported. PayPal takes {', '.join(CURRENCIES)}")
-        if enable_pay_by_bank or pay_by_bank_exclusive_above_threshold:
-            raise fail(422, "PAY_BY_BANK is not available for this account. Leave out enable_pay_by_bank and pay_by_bank_exclusive_above_threshold")
+        if refused := [key for key in ("theme_color", "allow_tip", "enable_pay_by_bank", "pay_by_bank_exclusive_above_threshold") if given.get(key)]:
+            raise fail(422, f"not available for this account's invoices: {', '.join(refused)}. Leave them out")
         if len(primary_recipients) != 1 or not any(primary_recipients[0].get("billing_info", {}).get(key) for key in ("business_name", "name", "email_address")):
-            raise fail(400, "give exactly one recipient, with billing_info that has a name, a business_name or an email_address. For several recipients, create an invoice for each")
+            raise fail(400, "give exactly one recipient, with billing_info that has a name, a business_name or an email_address")
         if not 1 <= len(items) <= 100 or not all(item["name"].strip() for item in items):
             raise fail(400, "an invoice has 1 to 100 items, each with a name")
-        number = invoice_number if (invoice_number or "").strip() else self.next_number()
-        if number in {invoice["invoice_number"] for invoice in self.state.get("invoices", [])}:
-            raise fail(422, f"Invoice number {number} already exists. Give another, or leave it out for the next free one")
+        number = invoice_number or self.next_number()
+        if len(number) > 25 or number in {invoice["invoice_number"] for invoice in self.state.get("invoices", [])}:
+            raise fail(422, f"Invoice number {number} already exists, or has more than 25 characters")
         address = {"address_line_1": "address_line_1", "address_line_2": "address_line_2", "city": "admin_area_2", "state": "admin_area_1", "postal_code": "postal_code",
             "country_code": "country_code"}
         about = {key.removeprefix("invoicer_"): text for key, text in given.items() if key.startswith("invoicer_")}
@@ -657,23 +650,19 @@ class PayPal(App):
             line = item | {"unit_amount": in_units(item["unit_amount"], currency_code, "unit_amount")}
             if "item_date" in item:
                 asked_day(item["item_date"], "item_date")
-            if "discount" in item and not item["discount"]:
-                del line["discount"]
-            elif "amount" in item.get("discount", {}):
+            if "amount" in item.get("discount", {}):
                 line["discount"] = item["discount"] | {"amount": self.not_below_zero(item["discount"]["amount"], currency_code, "discount")}
             lines.append(line)
-        priced = {"currency_code": currency_code}
-        minimum = in_units(priced | {"value": minimum_partial_payment_amount}, currency_code, "minimum_partial_payment_amount") if minimum_partial_payment_amount is not None else None
-        if minimum is not None and minimum < 1:
+        shipping, minimum = (text and self.not_below_zero({"currency_code": currency_code, "value": text}, currency_code, what)
+                             for text, what in ((shipping_cost, "shipping_cost"), (minimum_partial_payment_amount, "minimum_partial_payment_amount")))
+        if minimum == 0:
             raise fail(400, "minimum_partial_payment_amount must be more than zero")
         invoice = {
-            "id": self.new_id("invoices", "INV2-{}-{}-{}-{}", 16), "invoice_number": number, "status": "DRAFT", "currency_code": currency_code,
-            "invoice_date": asked_day(invoice_date or self.today.isoformat(), "invoice_date"),
-            "primary_recipients": primary_recipients, "items": lines, "create_time": self.now,
+            "id": self.new_id("invoices", "INV2-{}-{}-{}-{}", 16), "invoice_number": number, "status": "DRAFT", "currency_code": currency_code, "primary_recipients": primary_recipients,
+            "items": lines, "invoice_date": asked_day(invoice_date or self.today.isoformat(), "invoice_date"), "create_time": self.now,
         }
-        invoice |= {key: given[key] for key in ("reference", "note", "allow_tip", "theme_color", "allow_partial_payment") if key in given}
-        invoice |= kept(invoicer=invoicer or None, minimum_partial_payment=minimum, shipping_cost=None if shipping_cost is None else self.not_below_zero(priced | {"value": shipping_cost},
-            currency_code, "shipping_cost"))
+        invoice |= {key: given[key] for key in ("reference", "note", "allow_partial_payment") if key in given}
+        invoice |= kept(invoicer=invoicer or None, minimum_partial_payment=minimum, shipping_cost=shipping)
         if "email_address" in invoicer:
             invoicer["email_address"] = self.state["user"]["email"]
         if wrong := wrong_invoice(invoice):
@@ -697,43 +686,17 @@ class PayPal(App):
         return self.show_invoice(self.invoice(invoice_id), True)
 
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
-        """What the toolkit's own schemas do first: drop what a client blanked instead of leaving out, and take a plain date
-        for a time."""
-        def land(party: Any) -> Any:
-            return party | {"address": unblanked(party["address"], "country_code")} if isinstance(party, dict) and "address" in party else party
-
-        if tool["name"] in ("create_refund", "update_shipment_tracking"):
-            return unblanked(arguments, "note_to_payer", "new_tracking_number")  # ours, not the toolkit's
-        if tool["name"] == "record_payment_for_invoice":
-            arguments = unblanked(arguments, "payment_id", "payment_date", "payment_date_time")
-            return arguments | {"shipping_info": land(arguments["shipping_info"])} if "shipping_info" in arguments else arguments
-        if tool["name"] == "create_invoice" and isinstance(people := arguments.get("primary_recipients"), list):
-            return arguments | {"primary_recipients": [person | {key: land(person[key]) for key in ("billing_info", "shipping_info") if key in person}
-                                                         if isinstance(person, dict) else person for person in people]}
-        if tool["name"] == "search_invoicing" and isinstance(filters := arguments.get("invoice_filters"), dict):
-            filters = {key: item for key, item in filters.items() if item != [] and not (isinstance(item, str) and not item.strip())}
-            for key, ends in (("total_amount_range", ("lower_amount", "upper_amount")),
-                              *((name, ("start", "end")) for name in ("invoice_date_range", "due_date_range", "payment_date_range", "creation_date_range"))):
-                if isinstance(limits := filters.get(key), dict):
-                    values = [limits.get(end) if ends[0] == "start" else (limits.get(end) or {}).get("value") if isinstance(limits.get(end) or {}, dict) else limits[end] for end in ends]
-                    if not any(values):
-                        del filters[key]
-                    elif key in ("payment_date_range", "creation_date_range"):
-                        filters[key] = limits | {end: f"{text}T{clock}Z" for end, text, clock in zip(ends, values, ("00:00:00", "23:59:59"), strict=True) if isinstance(text, str)
-                            and re.fullmatch(DAY["pattern"], text)}
-            return arguments | {"invoice_filters": filters}
-        return arguments
+        given = unblanked(arguments, tool["inputSchema"])
+        filters = given.get("invoice_filters")
+        if isinstance(filters, dict) and (refused := [key for key in ("payment_date_range", "creation_date_range") if key in filters]):
+            raise fail(422, f"not available for this account: {', '.join(refused)}. invoice_date_range is for the date on the invoice, and get_invoice shows the dates of its payments")
+        return given
 
     def search_invoicing(self, resource_type: str, page: int, page_size: int, total_required: bool, invoice_filters: dict | None = None, recurring_series_filters: dict | None = None) -> dict:
-        def empty(item: Any) -> bool:
-            return item in (None, []) or isinstance(item, str) and not item.strip() or isinstance(item, dict) and all(map(empty, item.values()))
-
+        if recurring_series_filters if resource_type == "invoice" else invoice_filters:
+            raise stopped("invoice_filters go with resource_type 'invoice' only, and recurring_series_filters with 'recurring_series' only")
         if resource_type == "recurring_series":
-            if not empty(invoice_filters):
-                raise stopped("invoice_filters cannot be set when resource_type is 'recurring_series' -- use recurring_series_filters instead.")
             return {"total_items": 0, "total_pages": 0, "items": []}
-        if not empty(recurring_series_filters):
-            raise stopped("recurring_series_filters cannot be set when resource_type is 'invoice' -- use invoice_filters instead.")
         asked = invoice_filters or {}
         if "currency_code" in asked and asked["currency_code"] not in CURRENCIES:
             raise fail(400, f"Currency code is not supported. PayPal takes {', '.join(CURRENCIES)}")
@@ -741,13 +704,12 @@ class PayPal(App):
         if "status" in asked and not set(asked["status"]) & set(used):
             raise fail(422, f"no invoice of this account ever has the status {' or '.join(asked['status'])}. They have {', '.join(used)}; the unpaid ones are SENT, SHARED or PARTIALLY_PAID")
         days = {key: tuple(asked_day(asked[key][end], f"{key}.{end}") for end in ("start", "end")) for key in ("invoice_date_range", "due_date_range") if key in asked}
-        times = {key: tuple(asked_moment(asked[key][end], f"{key}.{end}") for end in ("start", "end")) for key in ("payment_date_range", "creation_date_range") if key in asked}
         amounts = asked.get("total_amount_range")
         currency = amounts and amounts["lower_amount"]["currency_code"]
         if amounts and currency not in CURRENCIES:
             raise fail(400, "total_amount_range: Currency code is not supported")
         total = amounts and tuple(in_units(amounts[end], currency, f"total_amount_range.{end}") for end in ("lower_amount", "upper_amount"))
-        for key, (first, last) in (days | times | ({"total_amount_range": total} if total else {})).items():
+        for key, (first, last) in (days | ({"total_amount_range": total} if total else {})).items():
             if first > last:
                 raise fail(400, f"{key}: its start is after its end")
 
@@ -755,17 +717,14 @@ class PayPal(App):
             person = invoice["primary_recipients"][0].get("billing_info", {})
             texts = {
                 "recipient_email": person.get("email_address", ""), "recipient_first_name": person.get("name", {}).get("given_name", ""),
-                "recipient_last_name": person.get("name", {}).get("surname", ""),
-                "recipient_business_name": person.get("business_name", ""), "invoice_number": invoice["invoice_number"], "reference": invoice.get("reference", ""),
+                "recipient_last_name": person.get("name", {}).get("surname", ""), "recipient_business_name": person.get("business_name", ""),
+                "invoice_number": invoice["invoice_number"], "reference": invoice.get("reference", ""),
             }
-            when = {
-                "invoice_date_range": [invoice["invoice_date"]], "due_date_range": [invoice["due_date"]] if "due_date" in invoice else [], "creation_date_range": [moment(invoice["create_time"])],
-                "payment_date_range": [moment(f"{payment['date']}T00:00:00Z") for payment in invoice.get("payments", [])],
-            }
+            when = {"invoice_date_range": invoice["invoice_date"], "due_date_range": invoice.get("due_date", "")}
             return (
                 all(matches(asked.get(key), text) for key, text in texts.items()) and invoice["status"] in asked.get("status", [invoice["status"]])
                 and asked.get("currency_code", invoice["currency_code"]) == invoice["currency_code"]
-                and all(any(first <= time <= last for time in when[key]) for key, (first, last) in (days | times).items())
+                and all(first <= when[key] <= last for key, (first, last) in days.items())
                 and (not total or invoice["currency_code"] == currency and total[0] <= totals(invoice)["total"] <= total[1])
             )
 
@@ -773,16 +732,14 @@ class PayPal(App):
 
     def notice(self, invoice: dict, kind: str, send_to_recipient: bool, additional_recipients: list[str] | None, **texts: str | None) -> None:
         """The email about an invoice."""
-        if len(additional_recipients or []) > 100 or any(not re.fullmatch(EMAIL, address) or len(address) > 254 for address in additional_recipients or []):
+        if len(additional_recipients or []) > 100 or any(not re.fullmatch(EMAIL, address) for address in additional_recipients or []):
             raise fail(400, "additional_recipients must be at most 100 email addresses")
-        if any(len(text or "") > 4000 for text in texts.values()):
-            raise fail(400, "a subject or note has at most 4000 characters")
         invoice.setdefault("notices", []).append({"type": kind, "time": self.now, "send_to_recipient": send_to_recipient} | kept(additional_recipients=additional_recipients, **texts))
 
     def send_invoice(self, invoice_id: str, note: str | None = None, send_to_recipient: bool = True, additional_recipients: list[str] | None = None) -> dict:
         invoice = self.invoice(invoice_id)
         if invoice["status"] == "CANCELLED":
-            raise fail(422, "a cancelled invoice cannot be sent. Create a new one")
+            raise fail(422, "a cancelled invoice cannot be sent")
         if invoice["status"] == "DRAFT":
             self.notice(invoice, "SEND", send_to_recipient, additional_recipients, note=note)
             if invoice["invoice_date"] > self.today.isoformat():
@@ -799,14 +756,14 @@ class PayPal(App):
         if invoice["status"] not in ("SENT", "PARTIALLY_PAID"):
             raise fail(422, f"You cannot remind an invoice which is in {invoice['status']} status. Only UNPAID, SENT and PARTIALLY_PAID invoices can be reminded.")
         if sum(notice["type"] == "REMIND" and notice["time"] >= self.today.isoformat() for notice in invoice.get("notices", [])) >= REMINDERS_A_DAY:
-            raise fail(422, f"only {REMINDERS_A_DAY} reminders can be sent in a day. Send the next one tomorrow")
+            raise fail(422, f"only {REMINDERS_A_DAY} reminders can be sent in a day, and as many were sent today")
         self.notice(invoice, "REMIND", True, additional_recipients, subject=subject, note=note)
         return '""'
 
     def cancel_sent_invoice(self, invoice_id: str, note: str | None = None, send_to_recipient: bool = True, additional_recipients: list[str] | None = None) -> dict:
         invoice = self.invoice(invoice_id)
         refused = {
-            "DRAFT": "Draft invoice cannot be canceled. Use delete_invoice", "SCHEDULED": "Cannot cancel a scheduled invoice. Use delete_invoice", "CANCELLED": "Invoice is already cancelled.",
+            "DRAFT": "Draft invoice cannot be canceled.", "SCHEDULED": "Cannot cancel a scheduled invoice.", "CANCELLED": "Invoice is already cancelled.",
             **dict.fromkeys(("PAID", "PARTIALLY_PAID"), "Cannot cancel a paid or partially paid invoice."),
             **dict.fromkeys(("REFUNDED", "PARTIALLY_REFUNDED"), "Cannot cancel a refunded or partially refunded invoice."),
         }
@@ -819,7 +776,7 @@ class PayPal(App):
     def delete_invoice(self, invoice_id: str) -> dict:
         invoice = self.invoice(invoice_id)
         if invoice["status"] not in ("DRAFT", "SCHEDULED"):
-            raise fail(422, f"only a draft or scheduled invoice can be deleted, and this one is {invoice['status']}. Use cancel_sent_invoice for one that was sent")
+            raise fail(422, f"only a draft or scheduled invoice can be deleted, and this one is {invoice['status']}")
         self.state["invoices"].remove(invoice)
         return {"success": True, "invoice_id": invoice_id}
 
@@ -827,8 +784,8 @@ class PayPal(App):
             note: str | None = None, amount: dict | None = None, shipping_info: dict | None = None) -> dict:
         invoice = self.invoice(invoice_id)
         currency, due = invoice["currency_code"], self.due(invoice)
-        if invoice["status"] not in ("SENT", "SHARED", "PARTIALLY_PAID"):
-            raise fail(422, f"Current invoice state does not support payment processing: it is {invoice['status']}" + (". Send it first" if invoice["status"] in ("DRAFT", "SCHEDULED") else ""))
+        if invoice["status"] not in ("SENT", "SHARED", "PARTIALLY_PAID") and not (invoice["status"] == "PARTIALLY_REFUNDED" and due):
+            raise fail(422, f"Current invoice state does not support payment processing: it is {invoice['status']}, with {value(due, currency)} {currency} due")
         if payment_date and payment_date_time:
             raise fail(400, "give payment_date or payment_date_time, not both")
         given = asked_day(payment_date, "payment_date") if payment_date else asked_moment(payment_date_time, "payment_date_time").date().isoformat() if payment_date_time else None
@@ -949,7 +906,7 @@ class PayPal(App):
         if order["status"] == "COMPLETED":
             raise fail(422, "Order already captured. If 'intent=CAPTURE' only one capture per order is allowed.")
         if order["status"] != "APPROVED":
-            raise fail(422, f"Payer has not yet approved the Order for payment. Please redirect the payer to the link of the order, https://www.paypal.com/checkoutnow?token={id}")
+            raise fail(422, f"Payer has not yet approved the Order for payment. The payer does so at the link of the order, https://www.paypal.com/checkoutnow?token={id}")
         payment = {"id": self.new_id("transactions", "8TXN", 13), "time": self.now, "event_code": "T0006", "amount": order_totals(order)["total"], "currency_code": order["currency_code"],
             "status": "S", "reference_id": id, "reference_type": "ODR"}
         payment |= {"fee": fee} if (fee := order.pop("fee")) else {}
@@ -989,18 +946,12 @@ class PayPal(App):
         if units > left:
             raise fail(422, f"The refund amount must be less than or equal to the capture amount that has not yet been refunded, {value(left, payment['currency_code'])} {payment['currency_code']}.")
         if units < left and (dispute := self.dispute_on(payment)):
-            raise fail(422, f"Partial refunds cannot be offered at this time because there is an open case on this transaction, {dispute['id']}. Refund all that is left, or accept the claim")
-        if note_to_payer is not None and not 1 <= len(note_to_payer) <= 255:
-            raise fail(400, "note_to_payer has 1 to 255 characters")
+            raise fail(422, f"Partial refunds cannot be offered at this time because there is an open case on this transaction, {dispute['id']}")
+        if len(note_to_payer or "") > 255:
+            raise fail(400, "note_to_payer has at most 255 characters")
         if invoice_id in self.tables["invoices"] and self.tied.get(capture_id, {}).get("id") != invoice_id:
             raise fail(422, f"{invoice_id} is not the invoice of this payment. Leave out invoice_id")
         return self.show_refund(self.refund(payment, units, **kept(invoice_id=invoice_id, note=note_to_payer)))
-
-    def get_refund(self, refund_id: str) -> dict:
-        refund = self.tables["transactions"].get(refund_id)
-        if refund is None or refund["event_code"] != "T1107" or refund["amount"] > 0:
-            raise fail(404, f"there is no refund {refund_id}. The order gives those of its payment, and list_transactions those of a period, with the code T1107")
-        return self.show_refund(refund)
 
     # Disputes.
 
@@ -1008,8 +959,8 @@ class PayPal(App):
         currency = self.tables["transactions"][dispute["transaction_id"]]["currency_code"]
         return {
             "dispute_id": dispute["id"], "create_time": dispute["create_time"], "update_time": dispute["update_time"], "reason": dispute["reason"], "status": dispute["status"],
-            "dispute_state": DISPUTE_STATES[dispute["status"]],
-            "dispute_amount": money(dispute["amount"], currency), "dispute_life_cycle_stage": dispute["life_cycle_stage"], "dispute_channel": dispute.get("channel", "INTERNAL"),
+            "dispute_state": DISPUTE_STATES[dispute["status"]], "dispute_amount": money(dispute["amount"], currency),
+            "dispute_life_cycle_stage": dispute["life_cycle_stage"], "dispute_channel": dispute.get("channel", "INTERNAL"),
             **kept(buyer_response_due_date=dispute.get("buyer_response_due"), seller_response_due_date=dispute.get("seller_response_due")),
         }
 
@@ -1036,16 +987,13 @@ class PayPal(App):
         if "outcome" in dispute:
             back = {"amount_refunded": money(-self.tables["transactions"][dispute["refund_id"]]["amount"], currency)} if "refund_id" in dispute else {}
             shown["dispute_outcome"] = {"outcome_code": dispute["outcome"]} | back
-        elif self.can_accept(dispute):
+        elif dispute["status"] in ACCEPTABLE:
             shown |= {"allowed_response_options": {"accept_claim": {"accept_claim_types": ["REFUND"]}}}
         return shown
 
-    def can_accept(self, dispute: dict) -> bool:
-        return dispute["status"] in ("OPEN", "WAITING_FOR_SELLER_RESPONSE")
-
     def accept_dispute_claim(self, dispute_id: str, note: str) -> dict:
         dispute = self.dispute(dispute_id)
-        if not self.can_accept(dispute):
+        if dispute["status"] not in ACCEPTABLE:
             raise fail(422, f"the claim cannot be accepted: the dispute's status is {dispute['status']}")
         dispute["accept_note"] = note
         self.resolve(dispute, self.refund(self.tables["transactions"][dispute["transaction_id"]], dispute["amount"]))
@@ -1075,7 +1023,7 @@ class PayPal(App):
             raise fail(400, f"carrier is required with a tracking number, as one of PayPal's codes: {', '.join(CARRIERS)}")
         parcel = {"transaction_id": transaction_id} | self.parcel_fields(tracking_number, status, carrier)
         if any(other["tracking_number"] == parcel["tracking_number"] for other in self.parcels(transaction_id)):
-            raise fail(422, "this transaction has this tracking number already. Use update_shipment_tracking to change it")
+            raise fail(422, "this transaction has this tracking number already")
         self.add("shipments", parcel)
         link = {"href": f"https://api-m.paypal.com/v1/shipping/trackers/{transaction_id}-{parcel['tracking_number']}", "rel": "self", "method": "GET"}
         return {"tracker_identifiers": [{"transaction_id": transaction_id, "tracking_number": parcel["tracking_number"], "links": [link]}], "errors": []}
@@ -1094,8 +1042,8 @@ class PayPal(App):
     def update_shipment_tracking(self, transaction_id: str, tracking_number: str, status: str, new_tracking_number: str | None = None, carrier: str | None = None) -> str:
         parcels = {parcel["tracking_number"]: parcel for parcel in self.parcels(transaction_id)}
         if (parcel := parcels.get(tracking_number.strip())) is None:
-            raise fail(404, f"the transaction {transaction_id} has no shipment {tracking_number}. get_shipment_tracking lists its shipments, create_shipment_tracking adds one")
-        given = self.parcel_fields(tracking_number if new_tracking_number is None else new_tracking_number, status, carrier)
+            raise fail(404, f"the transaction {transaction_id} has no shipment {tracking_number}. get_shipment_tracking lists its shipments")
+        given = self.parcel_fields(new_tracking_number or tracking_number, status, carrier)
         if parcels.get(given["tracking_number"], parcel) is not parcel:
             raise fail(422, f"this transaction has another shipment {given['tracking_number']}")
         parcel |= given
@@ -1117,16 +1065,14 @@ class PayPal(App):
     def status(self, row: dict) -> str:
         return "V" if self.refunds.get(row["id"]) and not self.left(row) else row["status"]
 
-    def list_transactions(self, transaction_id: str | None, transaction_status: str, search_months: float, page_size: float, page: float, start_date: str | None = None,
-            end_date: str | None = None) -> dict:
+    def list_transactions(self, transaction_id: str | None, transaction_status: str, search_months: float, page_size: float, page: float,
+                          start_date: str | None = None, end_date: str | None = None) -> dict:
         now = moment(self.now)
         if transaction_id:
             if not 1 <= search_months <= 36 or search_months != int(search_months):
                 raise fail(400, "search_months must be a whole number from 1 to 36: PayPal lists the previous three years")
-            row, since = self.tables["transactions"].get(transaction_id), now - timedelta(RANGE_DAYS)
-            month = since.year * 12 + since.month - int(search_months)  # one month more is the last 31 days
-            day = next(real_day(f"{month // 12:04d}-{month % 12 + 1:02d}-{since.day - less:02d}") for less in range(4) if real_day(f"{month // 12:04d}-{month % 12 + 1:02d}-{since.day - less:02d}"))
-            if row and row["time"] >= day.isoformat():
+            row = self.tables["transactions"].get(transaction_id)
+            if row and moment(row["time"]) >= now - timedelta(RANGE_DAYS * int(search_months)):
                 return {"found": True, "transaction_details": [self.show_transaction(row)], "total_items": 1}
             return {"found": False, "transaction_details": [], "total_items": 0,
                 "message": f"The transaction ID {transaction_id} was not found in the last {int(search_months)} months. "
@@ -1162,7 +1108,7 @@ class PayPal(App):
         return {key: plan[key] for key in ("id", "product_id", "name", "status", "description", "create_time") if key in plan}
 
     def list_subscription_plans(self, product_id: str | None = None, page: float = 1, page_size: float = 10, total_required: bool = True) -> dict:
-        plans = [plan for plan in self.newest("plans") if product_id in (None, "", plan["product_id"])]
+        plans = [plan for plan in self.newest("plans") if product_id in (None, plan["product_id"])]
         shown, links = self.page(plans, page, page_size, "/v1/billing/plans")
         return {"plans": [self.plan_summary(plan) for plan in shown]} | (self.counted(plans, page_size) if total_required else {}) | links
 
@@ -1183,10 +1129,9 @@ class PayPal(App):
             billing["last_payment"] = {"amount": money(last["amount"], last["currency_code"]), "time": last["time"]}
         return {
             "id": subscription_id, "plan_id": row["plan_id"], "status": row["status"], **kept(status_change_note=row.get("status_change_note")), "status_update_time": row["status_time"],
-            "start_time": row["start_time"],
-            "quantity": str(row.get("quantity", 1)), "subscriber": {"email_address": person["email_address"], "name": {key: person[key] for key in ("given_name", "surname") if key in person}},
-            "billing_info": billing,
-            "create_time": row["create_time"], "update_time": row["status_time"], **({"plan": self.show_plan(plan)} if get_additional_details else {}),
+            "start_time": row["start_time"], "quantity": str(row.get("quantity", 1)),
+            "subscriber": {"email_address": person["email_address"], "name": {key: person[key] for key in ("given_name", "surname") if key in person}},
+            "billing_info": billing, "create_time": row["create_time"], "update_time": row["status_time"], **({"plan": self.show_plan(plan)} if get_additional_details else {}),
         }
 
     def cancel_subscription(self, subscription_id: str, payload: dict) -> str:
