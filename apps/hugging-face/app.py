@@ -12,6 +12,8 @@ huggingface.co/docs/hub, read on 2026-12-25:
   * a pull request is a branch of the repository itself, refs/pr/N, with no fork (repositories-pull-requests-discussions);
   * the tags come from the card, the part of README.md between two lines ---: license, language, task, library, datasets and
     base_model, and arxiv:ID for a paper it links to (model-cards, datasets-cards);
+  * a dataset's splits come from the names of its files and folders: train, test, validation and words for them; with none, all is train
+    (datasets-file-names-and-splits). The sdk of a Space comes from its card (spaces-config-reference);
   * the files of a gated repository are for those who were given access (models-gated).
 
 What is not here is cut from the copied descriptions and arguments, which are otherwise word for word: papers, buckets, collections,
@@ -27,7 +29,7 @@ Where they document nothing, or the connector would mislead, the choice made her
   * the card of a gated repository can be read by all, as its page shows it;
   * the card is read line by line: texts and lists of texts at its first level, and nothing nested. A base_model is a finetune
     unless base_model_relation says otherwise, an adapter with the library peft, and a merge when there are several;
-  * a dataset's columns have the types its rows show, and there is no Parquet export. Private datasets are shown too;
+  * a dataset's columns have the types its rows show, and there is no Parquet export. Only .jsonl files are viewed. Private datasets are too;
   * a new repository is public and empty (the Hub adds a .gitattributes, and a README.md to a Space); a Space without an sdk is static;
   * writing what a file holds already makes no commit; a commit can be named as --parent-commit, but not read;
   * a file that is no text is kept as its size and SHA-256.
@@ -38,8 +40,8 @@ and ``models``, ``datasets`` and ``spaces``, each repository by its name, owner/
 2026-02-02T10:14:09Z), and maybe ``private``, ``likes``, ``trending`` (a score), ``tags`` (those the card does not
 give), ``commits`` (oldest first) and ``pull_requests``, each with the files and commits of its own; a model or dataset
 ``downloads`` (30 days), ``downloads_all_time``, ``gated`` (auto, manual) and ``access`` (the user was given it); a model
-``parameters``; a Space ``sdk``, ``stage`` and ``hardware``; a dataset ``viewer``, by config and split the rows, or the path of the
-.jsonl file that has them.
+``parameters``; a Space ``sdk``, ``stage`` and ``hardware``; a dataset ``viewer``, by config and split the path of
+the .jsonl file with its rows, where the files' names do not say it.
 """
 
 import base64
@@ -77,16 +79,24 @@ REPO = {"private": YES, "likes": COUNT, "trending": COUNT, "tags": listed(TEXT),
         "pull_requests": listed(record({"number": {"type": "integer", "minimum": 1}, "title": TEXT, "author": TEXT, "created": TIME, "files": FILES}, description=TEXT, commits=COMMITS))}
 COUNTED = {"downloads": COUNT, "downloads_all_time": COUNT, "gated": {"enum": ["auto", "manual"]}, "access": YES}
 MADE = {"files": FILES, "created": TIME, "modified": TIME}
+STAGE = {"enum": "NO_APP_FILE CONFIG_ERROR BUILDING BUILD_ERROR APP_STARTING RUNNING RUNNING_BUILDING RUNNING_APP_STARTING RUNTIME_ERROR SLEEPING PAUSED".split()}
 SDK = {"enum": ["streamlit", "gradio", "docker", "static"]}
 DATA = record({
     "user": TEXT, "orgs": by_name({"enum": ["read", "write", "admin"]}),
     "models": by_name(record(MADE, **REPO, **COUNTED, parameters=COUNT)),
-    "datasets": by_name(record(MADE, **REPO, **COUNTED, viewer=by_name(by_name({"anyOf": [TEXT, listed({"type": "object"})]})))),
-    "spaces": by_name(record(MADE | {"sdk": SDK}, **REPO, stage=TEXT, hardware=TEXT)),
+    "datasets": by_name(record(MADE, **REPO, **COUNTED, viewer=by_name(by_name(TEXT)))),
+    "spaces": by_name(record(MADE | {"sdk": SDK}, **REPO, stage=STAGE, hardware=TEXT)),
 })
 KINDS = {"models": "model", "datasets": "dataset", "spaces": "space"}
 # The tags the card gives, which the data's own tags may not contradict.
 CARD_TAGS = ("license:", "language:", "task_categories:", "arxiv:", "base_model:", "dataset:")
+# How a tag of each kind looks, for a search that found nothing.
+TAGGED = {
+    "models": "a model's task and language are bare, as automatic-speech-recognition, text-classification or es, and others license:mit, dataset:OWNER/NAME or base_model:OWNER/NAME",
+    "datasets": "a dataset's are task_categories:text-classification, language:es, license:mit or size_categories:1K<n<10K",
+    "spaces": "a Space's are license:mit, its sdk, as gradio, and what its card lists",
+}
+SPLITS = {"train": {"train", "training"}, "validation": {"validation", "valid", "val", "dev"}, "test": {"test", "testing", "eval", "evaluation"}}
 SORTS = {"trending": "trending", "trendingScore": "trending", "downloads": "downloads", "likes": "likes", "createdAt": "created", "lastModified": "modified"}
 TYPES = {"file", "dir", "repo"}
 ALIASES = {"f": "file", "d": "dir", "model": "repo", "dataset": "repo", "space": "repo"}
@@ -119,6 +129,8 @@ HELP = """# Hugging Face virtual filesystem
 Limits: `ls` and `find` give 1,000 entries unless `--limit` says otherwise, at most 10,000; `search` 100, at most 1,000; `cat` 20,000 bytes, at most 80,000: go on with `--offset`.
 
 `--tag` (repeatable, all must match) takes a model's `base_model:OWNER/NAME`, `base_model:finetune:OWNER/NAME`, `text-generation`, `license:mit`, `en`, `dataset:OWNER/NAME`, `arxiv:ID`; a dataset's `task_categories:...`, `language:en`, `license:mit`, `size_categories:...`.
+
+`--glob` and `--path` match the whole path (`**/*.py`), `find --name` a file's name (`*.py`).
 
 Papers, buckets, collections, documentation and pictures are not available here.
 """
@@ -235,7 +247,7 @@ def card(files: dict) -> dict:
         if quoted := re.match(r"\"([^\"]*)\"|'([^']*)'", text):
             return quoted[1] if quoted[1] is not None else quoted[2]
         text = re.split(r"(?:\s|\A)#", text, maxsplit=1)[0].strip()
-        return "" if text in ("null", "~") or text[:1] in ("|", ">", "{") else text
+        return "" if text in ("null", "~") or text[:1] in ("|", ">", "{", "[") else text
 
     for line in lines[1:ends[1]]:
         if top := re.match(r"([\w-]+):(?:\s+(.*))?\Z", line):
@@ -245,6 +257,25 @@ def card(files: dict) -> dict:
         elif (item := re.match(r"\s*-\s+(.*)\Z", line)) and name and not re.match(r"[\w-]+:\s", item[1]) and (value := plain(item[1])):
             found[name] = [*(found[name] if isinstance(found[name], list) else []), value]
     return found
+
+
+def bad_title(title: str) -> bool:
+    """Whether a repository cannot have this name."""
+    return len(title) > 96 or bool(re.search(r"\A[-.]|[-.]\Z|--|\.\.|\.git\Z", title))
+
+
+def viewed(repo: dict) -> dict[tuple[str, str], list[str]]:
+    """The files of each config and split of a dataset: those the data names, or else the .jsonl files by the split their path
+    has a word for, or, when none has, all as train."""
+    if given := {(config, split): [path] for config, splits in repo.get("viewer", {}).items() for split, path in splits.items()}:
+        return dict(sorted(given.items()))
+    found: dict[tuple[str, str], list[str]] = {}
+    paths = sorted(path for path in repo["files"] if path.endswith(".jsonl"))
+    for path in paths:
+        words = re.split(r"[\W\d_]+", path.lower())
+        if split := next((split for split, names in SPLITS.items() if names & set(words)), None):
+            found.setdefault(("default", split), []).append(path)
+    return dict(sorted(found.items())) or ({("default", "train"): paths} if paths else {})
 
 
 def many(value: str | list) -> list[str]:
@@ -317,8 +348,12 @@ class HuggingFace(App):
                 self.check_repo(kind, name, repo)
 
     def check_repo(self, kind: str, name: str, repo: dict) -> None:
-        if not re.fullmatch(r"[\w.-]+/[\w.-]+", name, re.ASCII):
-            raise ValueError(f"{kind}: {name!r} is not owner/name")
+        if not re.fullmatch(r"[\w.-]+/[\w.-]+", name, re.ASCII) or bad_title(name.split("/")[1]):
+            raise ValueError(f"{kind}: {name!r} is not owner/name, or not a name the Hub takes")
+        if any(not config or not split or not path.endswith(".jsonl") or path not in repo["files"] for config, splits in repo.get("viewer", {}).items() for split, path in splits.items()):
+            raise ValueError(f"{name}: viewer needs names and a .jsonl file of the dataset for each split")
+        if kind == "spaces" and (sdk := card(repo["files"]).get("sdk")) in SDK["enum"] and sdk != repo["sdk"]:
+            raise ValueError(f"{name}: the sdk is {repo['sdk']}, and its card says {sdk}")
         if repo.get("private") and name.split("/")[0].lower() not in self.roles:
             raise ValueError(f"{name}: a private repository of somebody else is not seen by the user, and does not belong in the data")
         if "access" in repo and "gated" not in repo or repo.get("downloads_all_time", 10**30) < repo.get("downloads", 0):
@@ -333,6 +368,8 @@ class HuggingFace(App):
             for path in tree["files"]:
                 self.check_path(path, tree["files"], ValueError)
             made = [commit["at"] for commit in tree.get("commits", [])]
+            if len({commit["oid"] for commit in tree.get("commits", [])}) != len(made) or made and (made[0] < repo["created"] or tree is repo and made[-1] > repo["modified"]):
+                raise ValueError(f"{name}: two commits have one oid, or one is not between created and modified")
             if made != sorted(made) or any(time > self.now for time in (*made, tree.get("created", self.now))):
                 raise ValueError(f"{name}: the commits must follow one another, and nothing is after the start of the run's date")
             times += [self.now, *made]
@@ -562,8 +599,8 @@ class HuggingFace(App):
             fitting = self.found(query, {name: self.said(kind, name) for name in names}, "sort" in given)
             names = [name for name in names if name in set(fitting)] if "sort" in given else fitting
         result = self.entries("search", uri, [self.described(kind, name) for name in names], given, 100, "Rerun with a larger --limit, up to 1000, or a narrower QUERY.")
-        if query and not names:
-            result["warnings"] = [f"No repository matched{' both QUERY and --tag' if wanted else ''}. QUERY is looked for in repository names and titles, not in cards; retry with other words or with --tag alone."]
+        if not names and (query or wanted):
+            result["warnings"] = [f"No repository matched{' both QUERY and --tag' if query and wanted else ''}. QUERY is looked for in repository names and titles, not in cards; for a task, language or license use --tag alone. A tag must match exactly: {TAGGED[kind]}."]
         return result
 
     def said(self, kind: str, name: str) -> list[str]:
@@ -677,23 +714,21 @@ class HuggingFace(App):
         return "\n".join(lines)
 
     @staticmethod
-    def rows(repo: dict, config: str, split: str) -> tuple[list[dict], dict] | None:
-        """The rows of a split and the types of its columns; None when the file that has them cannot be read as rows."""
-        rows = repo["viewer"][config][split]
+    def rows(repo: dict, paths: list[str]) -> tuple[list[dict], dict] | None:
+        """The rows in these files and the types of their columns; None when they cannot be read as rows."""
         try:
-            if isinstance(rows, str):
-                rows = [json.loads(line) for line in repo["files"][rows].split("\n") if line.strip()]
+            rows = [json.loads(line) for path in paths for line in repo["files"][path].split("\n") if line.strip()]
             return (rows, feature(rows) if rows else {}) if all(isinstance(row, dict) for row in rows) else None
-        except (KeyError, AttributeError, ValueError, RecursionError):
+        except (AttributeError, ValueError, RecursionError):
             return None
 
-    def splits(self, name: str, repo: dict) -> list[tuple[str, str]] | str:
-        """The configs and splits of a dataset, or why there are none."""
+    def splits(self, name: str, repo: dict) -> dict[tuple[str, str], list[str]] | str:
+        """The configs and splits of a dataset with their files, or why there are none."""
         try:
             self.open("datasets", name, repo)
         except Refused as error:
             return str(error)
-        return sorted((config, split) for config, splits in repo.get("viewer", {}).items() for split in splits) or "The dataset viewer has no rows of this dataset. hf_fs lists and reads its files."
+        return viewed(repo) or "it shows .jsonl files here, and this dataset has none. hf_fs lists and reads its files."
 
     @staticmethod
     def columns(types: dict) -> list[str]:
@@ -704,11 +739,11 @@ class HuggingFace(App):
         if isinstance(splits, str):
             return "\n".join([*lines, f"> Could not fetch splits from Dataset Viewer: {splits}"])
         lines += ["### Configs and Splits", "| Config | Split | Rows | Estimated Rows | Columns | Parquet Size |", "|---|---|---:|---:|---:|---:|"]
-        read = {one: self.rows(repo, *one) for one in splits}
+        read = {one: self.rows(repo, paths) for one, paths in splits.items()}
         for one, found in read.items():
             lines.append(f"| {cell(one[0])} | {cell(one[1])} | {rounded(len(found[0])) if found else '—'} | — | {len(found[1]) if found else '—'} | — |")
         lines += ["", f"Total rows: {rounded(sum(len(found[0]) for found in read.values() if found))}.", "", "### Parquet Exports", "", "> No parquet export files were listed.", "", "### Schema Preview", ""]
-        target = (config, split) if config and split else splits[0]
+        target = (config, split) if config and split else next(iter(splits))
         if not read.get(target):
             return "\n".join([*lines, f"> Could not fetch rows of `{target[0]}/{target[1]}` from Dataset Viewer: there is no such split, or its file is not one JSON object a line"])
         return "\n".join([*lines, f"Using `{target[0]}/{target[1]}`.", "", *self.columns(read[target][1])]).rstrip()
@@ -720,9 +755,9 @@ class HuggingFace(App):
         fitting = [one for one in splits if config in ("", one[0]) and split in ("", one[1])]
         if len(fitting) != 1 or len(splits) > 1 and not (config and split):
             why = f"Config/split `{config}` / `{split}` was not found." if not fitting else "`dataset_preview` requires `config` and `split` because this dataset has multiple choices."
-            return "\n".join([*lines, why, "", "Available options:", *(f"- `{one}` / `{other}`" for one, other in splits[:50])])
+            return "\n".join([*lines, why, "", "Available options:", *(f"- `{one}` / `{other}`" for one, other in list(splits)[:50])])
         [(config, split)] = fitting
-        if not (found := self.rows(repo, config, split)):
+        if not (found := self.rows(repo, splits[config, split])):
             return "\n".join([*lines, f"> Could not fetch rows from Dataset Viewer: the file of `{config}/{split}` is not one JSON object a line. Read it with hf_fs"])
         rows, types = found
         part, shown = rows[offset:offset + limit], list(types)[:30]
@@ -772,7 +807,7 @@ class HuggingFace(App):
         owner, title = name.split("/")
         owner = next(one for one in (self.state["user"], *self.state["orgs"]) if one.lower() == owner.lower())
         name = f"{owner}/{title}"
-        if len(title) > 96 or re.search(r"\A[-.]|[-.]\Z|--|\.\.|\.git\Z", title):
+        if bad_title(title):
             raise ToolError("400 Bad Request: a repository's name has at most 96 characters, does not start or end with - or ., has no -- or .., and does not end with .git")
         if name.lower() in self.names[kind]:
             raise ToolError(f"409 Conflict: You already created this {KINDS[kind]} repo: {self.names[kind][name.lower()]}")
@@ -832,6 +867,10 @@ class HuggingFace(App):
             tree["files"][path] = content
         else:
             del tree["files"][path]
+            if tree is repo and "viewer" in repo:
+                repo["viewer"] = {config: left for config, splits in repo["viewer"].items() if (left := {split: file for split, file in splits.items() if file != path})}
+        if kind == "spaces" and tree is repo and (sdk := card(repo["files"]).get("sdk")) in SDK["enum"]:
+            repo["sdk"] = sdk
         if tree is repo:
             repo["modified"] = self.now
             repo.pop("stage", None)  # a Space is built again, and nothing here says how that ends
