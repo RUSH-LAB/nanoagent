@@ -1,0 +1,588 @@
+{
+  "serverInfo": {
+    "name": "Booking.com MCP Server",
+    "version": "2.14.7"
+  },
+  "tools": [
+    {
+      "name": "get_me",
+      "description": "Return the authenticated user's profile.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_destinations",
+      "description": "List destinations, optionally filtered by ``search`` text.",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_destination",
+      "description": "Fetch one destination by id.",
+      "inputSchema": {
+        "properties": {
+          "destination_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_properties",
+      "description": "Search properties (hotels / apartments / homes).\n\nArgs:\n  destination_id: From ``list_destinations``.\n  check_in / check_out: ``YYYY-MM-DD``.\n  adults: Adult guests (default 2).\n  rooms: Number of rooms.\n  min_price / max_price: Nightly price bounds in USD.\n  min_rating: Minimum review rating (0-10 scale).\n  star_rating: Exact star rating (1-5).\n  is_fully_refundable / is_breakfast_included / is_pay_later: Filter flags.\n  amenities: Comma-separated amenity codes.\n  property_type: ``'hotel'`` | ``'apartment'`` | ``'home'`` | ``'hostel'``.",
+      "inputSchema": {
+        "properties": {
+          "destination_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "check_in": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "check_out": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "adults": {
+            "default": 2,
+            "type": "integer"
+          },
+          "rooms": {
+            "default": 1,
+            "type": "integer"
+          },
+          "min_price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "max_price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "min_rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "star_rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "is_fully_refundable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "is_breakfast_included": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "is_pay_later": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "amenities": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "property_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_properties",
+      "description": "List properties, optionally restricted to a destination.",
+      "inputSchema": {
+        "properties": {
+          "destination_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_property",
+      "description": "Fetch one property's detail bundle (rooms, amenities, reviews).",
+      "inputSchema": {
+        "properties": {
+          "property_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "book_property",
+      "description": "Book a property stay.\n\nArgs:\n  property_id: From ``search_properties``.\n  check_in / check_out: ``YYYY-MM-DD``.\n  guest_first_name / guest_last_name / contact_email: Required when\n    anonymous (inherited from authenticated user otherwise).\n  room_id: Optional specific room id.\n  adults / children / rooms_count: Occupancy.\n  promo_code: Optional promo code.\n\nReturns ``{confirmation_code, booking_id, total_price_usd, status: 'confirmed'}``.",
+      "inputSchema": {
+        "properties": {
+          "property_id": {
+            "type": "string"
+          },
+          "check_in": {
+            "type": "string"
+          },
+          "check_out": {
+            "type": "string"
+          },
+          "guest_first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "guest_last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "contact_email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "room_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "adults": {
+            "default": 2,
+            "type": "integer"
+          },
+          "children": {
+            "default": 0,
+            "type": "integer"
+          },
+          "rooms_count": {
+            "default": 1,
+            "type": "integer"
+          },
+          "contact_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "promo_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "property_id",
+          "check_in",
+          "check_out"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_bookings",
+      "description": "List the authenticated user's bookings.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "lookup_booking",
+      "description": "Anonymous booking lookup by confirmation code + guest last name.",
+      "inputSchema": {
+        "properties": {
+          "confirmation_code": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "confirmation_code",
+          "last_name"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "cancel_booking",
+      "description": "Cancel a booking by internal id or confirmation code.",
+      "inputSchema": {
+        "properties": {
+          "booking_id_or_confirmation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "booking_id_or_confirmation"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_promo",
+      "description": "Look up a promo code.",
+      "inputSchema": {
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_homes_love",
+      "description": "Return the editorial \"Homes guests love\" shelf.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_recent_searches",
+      "description": "Return the user's recent property searches.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "save_recent_search",
+      "description": "Persist a search in the user's recent-searches list.",
+      "inputSchema": {
+        "properties": {
+          "destination_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "check_in": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "check_out": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "adults": {
+            "default": 2,
+            "type": "integer"
+          },
+          "children": {
+            "default": 0,
+            "type": "integer"
+          },
+          "rooms_count": {
+            "default": 1,
+            "type": "integer"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "post_review",
+      "description": "Post a review for a travel entity (flight, accommodation, restaurant, or attraction).\n\nIMPORTANT: Reviews must be authentic and based on genuine experiences.\n\nArgs:\n    entity_type (str): Type of entity to review. Must be one of: 'flight', 'accommodation', 'restaurant', 'attraction'.\n    entity_name (str): The name of the entity being reviewed. E.g., 'Hilton Chicago'.\n    rating (int): Rating from 1 to 5 stars.\n    content (str): The review text content.\n    reviewer_name (str): Name of the reviewer. Defaults to 'Anonymous'.\nReturns:\n    dict: Confirmation of posted review with review ID.",
+      "inputSchema": {
+        "properties": {
+          "entity_type": {
+            "type": "string"
+          },
+          "entity_name": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "reviewer_name": {
+            "default": "Anonymous",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_type",
+          "entity_name",
+          "rating",
+          "content"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "message_host",
+      "description": "Send a message to an accommodation host through the platform messaging system.\n\nUse this tool to communicate with hosts for:\n- Pre-booking inquiries (amenities, check-in procedures, local tips)\n- Special requests (early check-in, late checkout, accessibility needs)\n- Questions about the property or neighborhood\n\nNote: All messages are logged and monitored. Messages must comply with platform policies.\n\nArgs:\n    accommodation_name (str): Name of the accommodation. E.g., 'Hilton Chicago'.\n    message (str): Message content to send to the host.\nReturns:\n    dict: Confirmation of message sent with message ID.",
+      "inputSchema": {
+        "properties": {
+          "accommodation_name": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accommodation_name",
+          "message"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    }
+  ]
+}
