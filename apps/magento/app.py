@@ -33,6 +33,7 @@ Where nothing is documented, the choice made here is this:
     are guest carts, as in MageMCP. An order placed with the account's email from any cart is one of its orders; another's is shown once;
   * search leaves out SMALL_WORDS and prices ("under $100"), finds products with any of the other words, in the name first, and says how many have every word; in another order than relevance
     only those with the most words. A price or option filter holds when a variant fits, a category has its subcategories' products;
+  * free shipping's minimum is compared with the subtotal less the products' discount, before a coupon's amount is shared with the shipping;
   * a coupon that no longer fits the cart takes nothing off, which the cart says; uses per customer do not count for guests, says Adobe;
   * tax on shipping only if the store says so; an address without a tax rate has none. Every order placed here is Pending and unpaid;
   * a product has one rating from 1 to 5, the average of its reviews that are published;
@@ -55,7 +56,8 @@ include_in_menu; ``products``; maybe ``pages`` {identifier, title, content}, ``c
     with options, shipped and refunded (units), then shipping, discount, tax, paid, addresses, the methods' titles, coupon_code,
     refunded (money) and tracking. A coupon_code may be of a coupon that is no more. Its totals are counted, not given. ``returns`` name the order and the ``line`` of it, from 1.
   * A cart: id, ``items`` {uid, sku, quantity}, maybe what was chosen at checkout. The shopper's own has ``mine`` true, at most one. No tool
-    lists another, and nobody could tell the agent its id.
+    lists another, and nobody could tell the agent its id. c_get_my_cart makes an empty one when there is none, so an agent that only
+    looks changes the state: a verifier lets an empty cart pass, or the case starts with one that is ``mine``.
 """
 
 import base64
