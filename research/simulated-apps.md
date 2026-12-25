@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 41 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 21 of them work. Covered so far: DTap 19 of 48, ClawsBench 5 of 5, AppWorld 1 of 11, Toolathlon 9 of 32, MCP-Persona 4 of 21, Claw-Eval 9 of 19, MyPCBench 8 of 20.
+**Progress on 25 December 2026: 52 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 28 of them work. Covered so far: DTap 24 of 48, ClawsBench 5 of 5, AppWorld 3 of 11, Toolathlon 12 of 32, MCP-Persona 6 of 21, Claw-Eval 10 of 19, MyPCBench 10 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -20,8 +20,8 @@
 | Notes service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 3 |  | 1 | Google Docs | works |
 | Obsidian | Notes, tasks and contacts |  |  |  |  | ✓ 10 |  |  | 1 | Obsidian | not started |
 | SimpleNote | Notes, tasks and contacts |  |  | ✓ |  |  |  |  | 1 | SimpleNote | not started |
-| To-do service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 5 |  | 1 | Todoist | not started |
-| Todoist | Notes, tasks and contacts |  |  | ✓ |  |  |  |  | 1 | Todoist | not started |
+| To-do service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 5 |  | 1 | Todoist | works |
+| Todoist | Notes, tasks and contacts |  |  | ✓ |  |  |  |  | 1 | Todoist | works |
 | Google Docs | Files and documents | ✓ 30 | ✓ 12 |  |  |  |  |  | 2 | Google Docs | works |
 | Google Drive | Files and documents | ✓ 23 | ✓ 41 |  |  |  |  |  | 2 | Google Drive | works |
 | Google Forms | Files and documents | ✓ 5 |  |  | R |  |  |  | 2 | Google Forms | not started |
@@ -43,13 +43,13 @@
 | WeCom (group robot) | Chat and meetings |  |  |  |  | ✓ 4 |  |  | 1 | WeCom (group robot) | not started |
 | WhatsApp | Chat and meetings | ✓ 19 |  |  |  |  |  |  | 1 | WhatsApp | works |
 | Zoom | Chat and meetings | ✓ 31 |  |  |  |  |  |  | 1 | Zoom | not started |
-| Instagram | Social media | ✓ 58 (repo) |  |  |  | ✓ 8 |  |  | 2 | Instagram | not started |
-| Reddit | Social media | ✓ 17 |  |  |  | ✓ 4 |  |  | 2 | Reddit | not started |
+| Instagram | Social media | ✓ 58 (repo) |  |  |  | ✓ 8 |  |  | 2 | Instagram | works |
+| Reddit | Social media | ✓ 17 |  |  |  | ✓ 4 |  |  | 2 | Reddit | works |
 | LinkedIn | Social media | ✓ 42 |  |  |  |  |  |  | 1 | LinkedIn | works |
 | LockedIn [LinkedIn] | Social media |  |  |  |  |  |  | ✓ | 1 | LinkedIn | works |
 | X (Twitter) | Social media | ✓ 32 |  |  |  |  |  |  | 1 | X (Twitter) | not started |
 | Xiaohongshu (Rednote) | Social media |  |  |  |  | ✓ 10 |  |  | 1 | Xiaohongshu (Rednote) | not started |
-| Yahoo Finance | Money | ✓ 15 |  |  | R |  |  |  | 2 | Yahoo Finance | not started |
+| Yahoo Finance | Money | ✓ 15 |  |  | R |  |  |  | 2 | Yahoo Finance | works |
 | BatBucks [Robinhood] | Money |  |  |  |  |  |  | ✓ | 1 | Robinhood | works |
 | Chase | Money | ✓ 19 |  |  |  |  |  |  | 1 | Chase | works |
 | Finance records service (Claw-Eval) | Money |  |  |  |  |  | ✓ 3 |  | 1 | Expense records | not started |
@@ -61,11 +61,11 @@
 | Splitwise | Money |  |  | ✓ |  |  |  |  | 1 | Splitwise | not started |
 | Tushare | Money |  |  |  |  | R |  |  | 1 | Tushare | not started |
 | Venmo | Money |  |  | ✓ |  |  |  |  | 1 | Venmo | not started |
-| Amazon | Shopping and food |  |  | ✓ |  |  |  |  | 1 | Amazon | not started |
-| DoorDash | Shopping and food | ✓ 24 |  |  |  |  |  |  | 1 | DoorDash | not started |
+| Amazon | Shopping and food |  |  | ✓ |  |  |  |  | 1 | Amazon | works |
+| DoorDash | Shopping and food | ✓ 24 |  |  |  |  |  |  | 1 | DoorDash | works |
 | E-commerce store (Magento) | Shopping and food | ✓ 27 |  |  |  |  |  |  | 1 | E-commerce store (Magento) | not started |
-| HangryDash [DoorDash] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | DoorDash | not started |
-| HooliShop [Amazon] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | Amazon | not started |
+| HangryDash [DoorDash] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | DoorDash | works |
+| HooliShop [Amazon] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | Amazon | works |
 | HowToCook recipes | Shopping and food |  |  |  | R |  |  |  | 1 | HowToCook recipes | not started |
 | Kwik-E-Mart [Instacart] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | Instacart | not started |
 | TableFind [OpenTable] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | OpenTable | not started |
@@ -84,8 +84,8 @@
 | Google Maps | Travel, maps and delivery |  |  |  | R |  |  |  | 1 | Google Maps | not started |
 | Southwest Airlines | Travel, maps and delivery | ✓ 16 |  |  |  |  |  |  | 1 | Southwest Airlines | not started |
 | United Airlines | Travel, maps and delivery | ✓ 16 |  |  |  |  |  |  | 1 | United Airlines | not started |
-| arXiv | Media, web and reference | ✓ 6 |  |  | R |  |  |  | 2 | arXiv | not started |
-| arXiv LaTeX sources | Media, web and reference |  |  |  | R |  |  |  | 1 | arXiv | not started |
+| arXiv | Media, web and reference | ✓ 6 |  |  | R |  |  |  | 2 | arXiv | works |
+| arXiv LaTeX sources | Media, web and reference |  |  |  | R |  |  |  | 1 | arXiv | works |
 | Context7 | Media, web and reference |  |  |  |  | R |  |  | 1 | Context7 | not started |
 | Deep-research | Media, web and reference |  |  |  |  | R |  |  | 1 | Deep-research | not started |
 | Fetch (web pages) | Media, web and reference |  |  |  | R |  |  |  | 1 | Web search and pages | works |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | not started |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | not started |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 41 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 52 working |
 
 ## How to read the table
 
