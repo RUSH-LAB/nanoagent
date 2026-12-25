@@ -1,0 +1,3632 @@
+{
+  "serverInfo": {
+    "name": "todoist-mcp-server",
+    "title": "Todoist",
+    "version": "26.4.0",
+    "websiteUrl": "https://github.com/todoist/todoist-mcp"
+  },
+  "instructions": "\n## Todoist\n\n**Dates**\n\n- To move a task to a different date or time use **reschedule-tasks**, never **update-tasks**. It also sets duration, for time-blocking. update-tasks replaces the whole due string, so it refuses a dueString on a recurring task unless replaceRecurrence is true.\n- Never send a task's existing projectId, sectionId or parentId back to **update-tasks** — those fields are treated as a move.\n- All dates respect the user's timezone.\n- Todoist apps hide durations of 24 hours or more (\"36h\", \"3d\"): only set one when the user explicitly asks for it.\n\n**Finding things**\n\n- To find a Todoist project collaborator's user ID by name or email, use **find-project-collaborators** with just a searchTerm. It searches your shared projects and includes you. An empty result tells you nothing about people outside those projects.\n- Before assigning work, call **find-project-collaborators** again with the target projectId: an ID only proves they share *some* project with you, and assignment needs that one.\n- Filter tasks by label **name**.\n\n**Comments**\n\n- Comments notify only the people **add-comments** is handed. When a comment mentions someone, name them in `notifyUsers` — writing \"@Ana\" in the text notifies nobody. Omit `notifyUsers` to notify whoever the Todoist apps would, or pass `[\"none\"]` to stay silent.\n\n**Batches**\n\n- Prefer batches and respect each tool's per-call limit.\n- Per-item `failures` from a batch tool don't undo the rest: never retry the whole batch, re-send only the failed items whose reason is fixable.\n",
+  "tools": [
+    {
+      "name": "add-tasks",
+      "description": "Add one or more tasks to a project, section, or parent. Supports assignment to project collaborators.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The task name/title. Should be concise and actionable (e.g., \"Review PR #123\", \"Call dentist\"). For longer content, use the description field instead. Supports Markdown."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Additional details, notes, or context for the task. Use this for longer content rather than putting it in the task name. Supports Markdown."
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "description": "Task priority as a string: \"p1\" (highest), \"p2\" (high), \"p3\" (medium), or \"p4\" (lowest/default). Integers like 1, 2, 3, or 4 are not accepted."
+                },
+                "dueString": {
+                  "type": "string",
+                  "description": "The due date for the task, in natural language. Also use natural language for recurrences; do not prefix it with \"recurring\"."
+                },
+                "deadlineDate": {
+                  "type": "string",
+                  "description": "The deadline date for the task in ISO 8601 format (YYYY-MM-DD, e.g., \"2025-12-31\"). Deadlines are immovable constraints shown with a different indicator than due dates."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "The duration of the task. Use format: \"2h\" (hours), \"90m\" (minutes), \"2h30m\" (combined), \"1.5h\" (decimal hours), or \"3d\" (whole days; days cannot be combined with hours or minutes). Todoist apps only display durations under 24 hours: a longer or day-based duration is stored and reported by this server, but the apps show the task as having no duration."
+                },
+                "labels": {
+                  "type": "array",
+                  "maxItems": 50,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The labels to attach to the task."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "The project ID to add this task to. Project ID should be an ID string, or the text \"inbox\", for inbox tasks."
+                },
+                "sectionId": {
+                  "type": "string",
+                  "description": "The section ID to add this task to."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "The parent task ID (for subtasks)."
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Position of the task among sibling tasks under the same parent/section."
+                },
+                "responsibleUser": {
+                  "type": "string",
+                  "description": "Assign task to this user. Can be \"me\" (assigns to current user), a user ID, name, or email address. User must be a collaborator on the target project."
+                }
+              },
+              "required": [
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The array of tasks to add (max 100)."
+          }
+        },
+        "required": [
+          "tasks"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Task ID."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Task title."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Full task notes."
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "recurring": {
+                  "anyOf": [
+                    {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "description": "False or absent when not recurring, otherwise the recurrence string."
+                },
+                "deadlineDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "description": "p1 is highest, p4 lowest."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "Containing project ID."
+                },
+                "sectionId": {
+                  "type": "string",
+                  "description": "Containing section ID."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Parent task ID."
+                },
+                "dayOrder": {
+                  "type": "number",
+                  "description": "Manual Today order, ascending; absent if unset."
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Label names."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "e.g. \"2h30m\", or \"3d\" for a day-based duration."
+                },
+                "responsibleUid": {
+                  "type": "string",
+                  "description": "Assignee ID."
+                },
+                "assignedByUid": {
+                  "type": "string",
+                  "description": "ID of the user who assigned it."
+                },
+                "isDeleted": {
+                  "type": "boolean",
+                  "description": "True when deleted; absent otherwise."
+                },
+                "checked": {
+                  "type": "boolean",
+                  "description": "Whether the task is completed; absent means not."
+                },
+                "completedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "addedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                }
+              },
+              "required": [
+                "id",
+                "content",
+                "priority",
+                "projectId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The created tasks."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Tasks that could not be created, with the reason for each."
+          },
+          "totalRequested": {
+            "type": "number",
+            "description": "Items submitted."
+          },
+          "successCount": {
+            "type": "number",
+            "description": "Items created."
+          },
+          "failureCount": {
+            "type": "number",
+            "description": "Items that failed."
+          }
+        },
+        "required": [
+          "tasks",
+          "failures",
+          "totalRequested",
+          "successCount",
+          "failureCount"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Add Tasks",
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "complete-tasks",
+      "description": "Complete up to 50 tasks per call by ID. Split larger lists into sequential batches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "The IDs of the tasks to complete."
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "completed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of successfully completed tasks."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Failed task completions with error details."
+          },
+          "totalRequested": {
+            "type": "number",
+            "description": "The total number of tasks requested to complete."
+          },
+          "successCount": {
+            "type": "number",
+            "description": "The number of successfully completed tasks."
+          },
+          "failureCount": {
+            "type": "number",
+            "description": "The number of failed task completions."
+          }
+        },
+        "required": [
+          "completed",
+          "failures",
+          "totalRequested",
+          "successCount",
+          "failureCount"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Complete Tasks",
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "uncomplete-tasks",
+      "description": "Reopen up to 50 completed tasks per call by ID. Split larger lists into sequential batches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "The IDs of the tasks to uncomplete."
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "uncompleted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of successfully uncompleted tasks."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Failed task uncompletion with error details."
+          },
+          "totalRequested": {
+            "type": "number",
+            "description": "The total number of tasks requested to uncomplete."
+          },
+          "successCount": {
+            "type": "number",
+            "description": "The number of successfully uncompleted tasks."
+          },
+          "failureCount": {
+            "type": "number",
+            "description": "The number of failed task uncompletions."
+          }
+        },
+        "required": [
+          "uncompleted",
+          "failures",
+          "totalRequested",
+          "successCount",
+          "failureCount"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Uncomplete Tasks",
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "update-tasks",
+      "description": "Update existing tasks including content, dates, priorities, and assignments. Send only the fields that change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the task to update."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "The new task name/title. Should be concise and actionable (e.g., \"Review PR #123\", \"Call dentist\"). For longer content, use the description field instead. Supports Markdown."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "New additional details, notes, or context for the task. Use this for longer content rather than putting it in the task name. Supports Markdown."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "Move the task to this project ID, or the text \"inbox\" for the inbox. Omit unless the project should change: moving a task to a project also lifts it out of its section and out from under its parent."
+                },
+                "sectionId": {
+                  "type": "string",
+                  "description": "Move the task to this section ID. Omit unless the section should change: moving a task to a section also lifts it out from under its parent."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Make the task a subtask of this task ID. Omit unless the parent should change."
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "The new order of the task within its parent/section."
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "description": "Task priority as a string: \"p1\" (highest), \"p2\" (high), \"p3\" (medium), or \"p4\" (lowest/default). Integers like 1, 2, 3, or 4 are not accepted."
+                },
+                "dueString": {
+                  "type": "string",
+                  "description": "The new due date for the task in natural language (e.g., \"tomorrow at 5pm\"). Use \"remove\" to clear the due date. Replaces any recurrence, so it is refused on a recurring task unless replaceRecurrence is true."
+                },
+                "replaceRecurrence": {
+                  "type": "boolean",
+                  "description": "True only when the user asks to change or drop a recurring task's recurrence rule."
+                },
+                "deadlineDate": {
+                  "type": "string",
+                  "description": "The new deadline date for the task in ISO 8601 format (YYYY-MM-DD, e.g., \"2025-12-31\"). Deadlines are immovable constraints shown with a different indicator than due dates. Use \"remove\" to clear the deadline."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "The duration of the task. Use format: \"2h\" (hours), \"90m\" (minutes), \"2h30m\" (combined), \"1.5h\" (decimal hours), or \"3d\" (whole days; days cannot be combined with hours or minutes). Todoist apps only display durations under 24 hours: a longer or day-based duration is stored and reported by this server, but the apps show the task as having no duration."
+                },
+                "responsibleUser": {
+                  "type": "string",
+                  "description": "Change task assignment. Use \"unassign\" to remove assignment. Can be \"me\" (assigns to current user), a user ID, name, or email. User must be a project collaborator."
+                },
+                "labels": {
+                  "type": "array",
+                  "maxItems": 50,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The new labels for the task. Replaces all existing labels."
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The tasks to update (max 25)."
+          }
+        },
+        "required": [
+          "tasks"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Task ID."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Task title."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Full task notes."
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "recurring": {
+                  "anyOf": [
+                    {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "description": "False or absent when not recurring, otherwise the recurrence string."
+                },
+                "deadlineDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "description": "p1 is highest, p4 lowest."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "Containing project ID."
+                },
+                "sectionId": {
+                  "type": "string",
+                  "description": "Containing section ID."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Parent task ID."
+                },
+                "dayOrder": {
+                  "type": "number",
+                  "description": "Manual Today order, ascending; absent if unset."
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Label names."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "e.g. \"2h30m\", or \"3d\" for a day-based duration."
+                },
+                "responsibleUid": {
+                  "type": "string",
+                  "description": "Assignee ID."
+                },
+                "assignedByUid": {
+                  "type": "string",
+                  "description": "ID of the user who assigned it."
+                },
+                "isDeleted": {
+                  "type": "boolean",
+                  "description": "True when deleted; absent otherwise."
+                },
+                "checked": {
+                  "type": "boolean",
+                  "description": "Whether the task is completed; absent means not."
+                },
+                "completedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "addedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                }
+              },
+              "required": [
+                "id",
+                "content",
+                "priority",
+                "projectId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The updated tasks."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "updatedTaskIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the updated tasks."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Tasks that could not be updated, with the reason for each."
+          },
+          "appliedOperations": {
+            "type": "object",
+            "properties": {
+              "updateCount": {
+                "type": "number",
+                "description": "The number of tasks actually updated."
+              },
+              "skippedCount": {
+                "type": "number",
+                "description": "The number of tasks skipped (no changes)."
+              },
+              "failureCount": {
+                "type": "number",
+                "description": "Tasks that failed."
+              },
+              "redundantMovesSkipped": {
+                "type": "number",
+                "description": "Moves not performed because the task was already in the requested destination. A non-zero count means container fields were sent that did not need to be."
+              }
+            },
+            "required": [
+              "updateCount",
+              "skippedCount",
+              "failureCount",
+              "redundantMovesSkipped"
+            ],
+            "additionalProperties": false,
+            "description": "Summary of operations performed."
+          }
+        },
+        "required": [
+          "tasks",
+          "updatedTaskIds",
+          "failures",
+          "appliedOperations"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Update Tasks",
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "reschedule-tasks",
+      "description": "Reschedule tasks to new dates while preserving recurring schedules. Only the date (and duration, if given) changes, so recurrence patterns stay intact, where replacing the whole due string would wipe them. Use this when moving recurring tasks to a different date or time without altering their repeat pattern. Without a due date, the deadline moves. Send at most 50 tasks per call. Split larger lists into sequential batches and combine the results.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the task to reschedule."
+                },
+                "date": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The new date for the task. Use YYYY-MM-DD for date-only, or YYYY-MM-DDTHH:MM:SS for datetime. If date-only is provided and the task already has a specific time, the existing time is preserved."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "Optional new duration, e.g. for time-blocking: \"15m\", \"1h\", \"2h30m\"."
+                }
+              },
+              "required": [
+                "id",
+                "date"
+              ]
+            },
+            "description": "The tasks to reschedule with their new dates."
+          }
+        },
+        "required": [
+          "tasks"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Task ID."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Task title."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Full task notes."
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "recurring": {
+                  "anyOf": [
+                    {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "description": "False or absent when not recurring, otherwise the recurrence string."
+                },
+                "deadlineDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "description": "p1 is highest, p4 lowest."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "Containing project ID."
+                },
+                "sectionId": {
+                  "type": "string",
+                  "description": "Containing section ID."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Parent task ID."
+                },
+                "dayOrder": {
+                  "type": "number",
+                  "description": "Manual Today order, ascending; absent if unset."
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Label names."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "e.g. \"2h30m\", or \"3d\" for a day-based duration."
+                },
+                "responsibleUid": {
+                  "type": "string",
+                  "description": "Assignee ID."
+                },
+                "assignedByUid": {
+                  "type": "string",
+                  "description": "ID of the user who assigned it."
+                },
+                "isDeleted": {
+                  "type": "boolean",
+                  "description": "True when deleted; absent otherwise."
+                },
+                "checked": {
+                  "type": "boolean",
+                  "description": "Whether the task is completed; absent means not."
+                },
+                "completedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "addedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                }
+              },
+              "required": [
+                "id",
+                "content",
+                "priority",
+                "projectId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The rescheduled tasks."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "rescheduledTaskIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the rescheduled tasks."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Tasks that could not be rescheduled, with reasons."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings and caveats to act on."
+          }
+        },
+        "required": [
+          "tasks",
+          "rescheduledTaskIds",
+          "failures"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Reschedule Tasks",
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "find-tasks",
+      "description": "Find active tasks by text, project/section/parent, responsible user, labels, raw filter, or saved filter (filterIdOrName). Without filters, list a page. Default scope: unassigned + mine; responsibleUserFiltering=\"all\" includes others.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "searchText": {
+            "type": "string",
+            "description": "The text to search for in tasks."
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Find tasks in this project. Project ID should be an ID string, or the text \"inbox\", for inbox tasks. With filter too: an ID goes here, never in the filter."
+          },
+          "sectionId": {
+            "type": "string",
+            "description": "Find tasks in this section."
+          },
+          "parentId": {
+            "type": "string",
+            "description": "Find subtasks of this parent task."
+          },
+          "responsibleUser": {
+            "type": "string",
+            "description": "Find tasks assigned to this user. Can be a user ID, name, or email address. The current user also includes unassigned tasks."
+          },
+          "responsibleUserFiltering": {
+            "type": "string",
+            "enum": [
+              "assigned",
+              "unassignedOrMe",
+              "all"
+            ],
+            "description": "How to filter by responsible user when responsibleUser is not provided. \"assigned\" = only tasks assigned to others; \"unassignedOrMe\" = only unassigned tasks or tasks assigned to me; \"all\" = all tasks regardless of assignment. Default value will be `unassignedOrMe`."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10,
+            "description": "The maximum number of tasks to return."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The cursor to get the next page of tasks (cursor is obtained from the previous call to this tool, with the same parameters)."
+          },
+          "filter": {
+            "type": "string",
+            "description": "A raw Todoist filter query string (e.g. \"today\", \"p1\", \"#Work\", \"(today | overdue) & p1\"). Join conditions with &, | and !. Cannot be used with filterIdOrName."
+          },
+          "filterIdOrName": {
+            "type": "string",
+            "description": "The ID or name of a saved Todoist filter. The filter's query will be fetched and used to find tasks. Add projectId, sectionId or parentId to search inside one. Cannot be used with the `filter` parameter."
+          },
+          "labels": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string"
+            },
+            "description": "The labels to filter the tasks by"
+          },
+          "labelsOperator": {
+            "type": "string",
+            "enum": [
+              "and",
+              "or"
+            ],
+            "description": "The operator to use when filtering by labels. This will dictate whether a task has all labels, or some of them. Default is \"or\"."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Task ID."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Task title."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Full task notes."
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "recurring": {
+                  "anyOf": [
+                    {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "description": "False or absent when not recurring, otherwise the recurrence string."
+                },
+                "deadlineDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "description": "p1 is highest, p4 lowest."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "Containing project ID."
+                },
+                "sectionId": {
+                  "type": "string",
+                  "description": "Containing section ID."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Parent task ID."
+                },
+                "dayOrder": {
+                  "type": "number",
+                  "description": "Manual Today order, ascending; absent if unset."
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Label names."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "e.g. \"2h30m\", or \"3d\" for a day-based duration."
+                },
+                "responsibleUid": {
+                  "type": "string",
+                  "description": "Assignee ID."
+                },
+                "assignedByUid": {
+                  "type": "string",
+                  "description": "ID of the user who assigned it."
+                },
+                "isDeleted": {
+                  "type": "boolean",
+                  "description": "True when deleted; absent otherwise."
+                },
+                "checked": {
+                  "type": "boolean",
+                  "description": "Whether the task is completed; absent means not."
+                },
+                "completedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "addedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                }
+              },
+              "required": [
+                "id",
+                "content",
+                "priority",
+                "projectId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The found tasks."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Cursor for the next page."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Another page is available."
+          },
+          "appliedFilters": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Search filters in older responses."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings and caveats to act on."
+          }
+        },
+        "required": [
+          "tasks",
+          "hasMore"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Find Tasks",
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "find-tasks-by-date",
+      "description": "Get tasks by date range. startDate='today' includes overdue items. Default responsibleUserFiltering='unassignedOrMe' excludes others' tasks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "pattern": "^(\\d{4}-\\d{2}-\\d{2}|today)$",
+            "description": "The start date to get the tasks for. Format: YYYY-MM-DD, or 'today', which by default also includes overdue tasks. Defaults to 'today' when omitted, except with overdueOption='overdue-only'."
+          },
+          "overdueOption": {
+            "type": "string",
+            "enum": [
+              "overdue-only",
+              "include-overdue",
+              "exclude-overdue"
+            ],
+            "description": "How to handle overdue tasks. 'overdue-only' to get only overdue tasks, 'include-overdue' to include overdue tasks along with tasks for the specified date(s), and 'exclude-overdue' to exclude overdue tasks. Default is 'include-overdue'."
+          },
+          "daysCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 1,
+            "description": "The number of days to get the tasks for, starting from the start date. Default is 1 which means only tasks for the start date."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10,
+            "description": "The maximum number of tasks to return. Default is 10."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The cursor to get the next page of tasks (cursor is obtained from the previous call to this tool, with the same parameters)."
+          },
+          "responsibleUser": {
+            "type": "string",
+            "description": "Filter tasks assigned to this user. User ID, name, or email. The current user also includes unassigned tasks."
+          },
+          "responsibleUserFiltering": {
+            "type": "string",
+            "enum": [
+              "assigned",
+              "unassignedOrMe",
+              "all"
+            ],
+            "description": "Filter when responsibleUser is omitted. 'assigned'=assigned to others; 'unassignedOrMe'=unassigned+mine; 'all'=everyone. Default: 'unassignedOrMe'."
+          },
+          "labels": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string"
+            },
+            "description": "The labels to filter the tasks by"
+          },
+          "labelsOperator": {
+            "type": "string",
+            "enum": [
+              "and",
+              "or"
+            ],
+            "description": "The operator to use when filtering by labels. This will dictate whether a task has all labels, or some of them. Default is \"or\"."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Task ID."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Task title."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Full task notes."
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "recurring": {
+                  "anyOf": [
+                    {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "description": "False or absent when not recurring, otherwise the recurrence string."
+                },
+                "deadlineDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "description": "p1 is highest, p4 lowest."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "Containing project ID."
+                },
+                "sectionId": {
+                  "type": "string",
+                  "description": "Containing section ID."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Parent task ID."
+                },
+                "dayOrder": {
+                  "type": "number",
+                  "description": "Manual Today order, ascending; absent if unset."
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Label names."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "e.g. \"2h30m\", or \"3d\" for a day-based duration."
+                },
+                "responsibleUid": {
+                  "type": "string",
+                  "description": "Assignee ID."
+                },
+                "assignedByUid": {
+                  "type": "string",
+                  "description": "ID of the user who assigned it."
+                },
+                "isDeleted": {
+                  "type": "boolean",
+                  "description": "True when deleted; absent otherwise."
+                },
+                "checked": {
+                  "type": "boolean",
+                  "description": "Whether the task is completed; absent means not."
+                },
+                "completedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "addedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                }
+              },
+              "required": [
+                "id",
+                "content",
+                "priority",
+                "projectId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "In the user's Today or Upcoming order."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Cursor for the next page."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Another page is available."
+          },
+          "appliedFilters": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Filters used for this search."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings and caveats to act on."
+          }
+        },
+        "required": [
+          "tasks",
+          "hasMore"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Find Tasks By Date",
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "find-completed-tasks",
+      "description": "Get completed tasks in a date range. Neither getBy mode returns completions of a recurring task that is still active, so it cannot fully answer \"what did I complete/get done\", or any question where recurring work should count: the activity log reports every completion, including each occurrence of a recurring task. since/until are optional and default to a 7-day window when omitted. Includes all collaborators by default. Person-specific queries (summaries, plans, reports) require responsibleUser.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "getBy": {
+            "type": "string",
+            "enum": [
+              "completion",
+              "due"
+            ],
+            "default": "completion",
+            "description": "\"completion\" finds tasks by when they were completed, \"due\" by when they were due. since to until spans at most 92 days for \"completion\" and 42 for \"due\", both included."
+          },
+          "since": {
+            "type": "string",
+            "description": "Optional start: a YYYY-MM-DD date, or an ISO 8601 date-time, in the user's time zone if it has no offset. Defaults to 6 days before until (or today if until is omitted), resulting in a 7-day window."
+          },
+          "until": {
+            "type": "string",
+            "description": "Optional end, included: a YYYY-MM-DD date, or an ISO 8601 date-time, in the user's time zone if it has no offset. At either end, a time of 00:00 or 23:59 means the whole date. Defaults to 6 days after since (or today if since is omitted), resulting in a 7-day window."
+          },
+          "projectId": {
+            "type": "string",
+            "description": "The ID of the project to get the tasks for. Project ID should be an ID string, or the text \"inbox\", for inbox tasks."
+          },
+          "sectionId": {
+            "type": "string",
+            "description": "The ID of the section to get the tasks for."
+          },
+          "parentId": {
+            "type": "string",
+            "description": "The ID of the parent task to get the tasks for."
+          },
+          "responsibleUser": {
+            "type": "string",
+            "description": "Filter completed tasks assigned to this user. User ID, name, or email. For personal queries (summaries, plans, reports), set to the current user's ID to exclude collaborators. Defaults to all collaborators."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 30,
+            "description": "The maximum number of tasks to return."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The cursor to get the next page of tasks (cursor is obtained from the previous call to this tool, with the same parameters)."
+          },
+          "labels": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string"
+            },
+            "description": "The labels to filter the tasks by"
+          },
+          "labelsOperator": {
+            "type": "string",
+            "enum": [
+              "and",
+              "or"
+            ],
+            "description": "The operator to use when filtering by labels. This will dictate whether a task has all labels, or some of them. Default is \"or\"."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Task ID."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Task title."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Full task notes."
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "recurring": {
+                  "anyOf": [
+                    {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "description": "False or absent when not recurring, otherwise the recurrence string."
+                },
+                "deadlineDate": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4"
+                  ],
+                  "description": "p1 is highest, p4 lowest."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "Containing project ID."
+                },
+                "sectionId": {
+                  "type": "string",
+                  "description": "Containing section ID."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Parent task ID."
+                },
+                "dayOrder": {
+                  "type": "number",
+                  "description": "Manual Today order, ascending; absent if unset."
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Label names."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "e.g. \"2h30m\", or \"3d\" for a day-based duration."
+                },
+                "responsibleUid": {
+                  "type": "string",
+                  "description": "Assignee ID."
+                },
+                "assignedByUid": {
+                  "type": "string",
+                  "description": "ID of the user who assigned it."
+                },
+                "isDeleted": {
+                  "type": "boolean",
+                  "description": "True when deleted; absent otherwise."
+                },
+                "checked": {
+                  "type": "boolean",
+                  "description": "Whether the task is completed; absent means not."
+                },
+                "completedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "addedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                }
+              },
+              "required": [
+                "id",
+                "content",
+                "priority",
+                "projectId"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The found completed tasks."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Cursor for the next page."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Another page is available."
+          },
+          "appliedFilters": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Filters used for this search."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings and caveats to act on."
+          }
+        },
+        "required": [
+          "tasks",
+          "hasMore"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Find Completed Tasks",
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "add-projects",
+      "description": "Add one or more new projects.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The name of the project. Required."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "The ID of the parent project. If provided, creates this as a sub-project."
+                },
+                "isFavorite": {
+                  "type": "boolean",
+                  "description": "Whether the project is a favorite. Defaults to false."
+                },
+                "viewStyle": {
+                  "type": "string",
+                  "enum": [
+                    "list",
+                    "board",
+                    "calendar",
+                    "table"
+                  ],
+                  "description": "The project view style. Defaults to \"list\"."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "The description of the project. Supports Markdown."
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "berry_red",
+                    "red",
+                    "orange",
+                    "yellow",
+                    "olive_green",
+                    "lime_green",
+                    "green",
+                    "mint_green",
+                    "teal",
+                    "sky_blue",
+                    "light_blue",
+                    "blue",
+                    "grape",
+                    "violet",
+                    "lavender",
+                    "magenta",
+                    "salmon",
+                    "charcoal",
+                    "grey",
+                    "taupe"
+                  ],
+                  "description": "Color for the entity. Valid colors: berry_red, red, orange, yellow, olive_green, lime_green, green, mint_green, teal, sky_blue, light_blue, blue, grape, violet, lavender, magenta, salmon, charcoal, grey, taupe."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ]
+            },
+            "description": "The array of projects to add (up to 25 per call)."
+          }
+        },
+        "required": [
+          "projects"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Project ID."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Project title."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Empty string when none."
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "berry_red",
+                    "red",
+                    "orange",
+                    "yellow",
+                    "olive_green",
+                    "lime_green",
+                    "green",
+                    "mint_green",
+                    "teal",
+                    "sky_blue",
+                    "light_blue",
+                    "blue",
+                    "grape",
+                    "violet",
+                    "lavender",
+                    "magenta",
+                    "salmon",
+                    "charcoal",
+                    "grey",
+                    "taupe"
+                  ],
+                  "description": "Todoist color key."
+                },
+                "isFavorite": {
+                  "type": "boolean",
+                  "description": "In Favorites."
+                },
+                "isShared": {
+                  "type": "boolean",
+                  "description": "Shared with others."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Parent project ID."
+                },
+                "inboxProject": {
+                  "type": "boolean",
+                  "description": "True for the Inbox."
+                },
+                "viewStyle": {
+                  "type": "string",
+                  "description": "list, board, calendar or table."
+                },
+                "childOrder": {
+                  "type": "number",
+                  "description": "Ordering index among siblings."
+                },
+                "isArchived": {
+                  "type": "boolean",
+                  "description": "In the archive."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "description",
+                "isFavorite",
+                "isShared",
+                "inboxProject",
+                "viewStyle",
+                "childOrder",
+                "isArchived"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The created projects."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Projects that could not be created, with the reason for each."
+          },
+          "totalRequested": {
+            "type": "number",
+            "description": "Items submitted."
+          },
+          "successCount": {
+            "type": "number",
+            "description": "Items created."
+          },
+          "failureCount": {
+            "type": "number",
+            "description": "Items that failed."
+          }
+        },
+        "required": [
+          "projects",
+          "failures",
+          "totalRequested",
+          "successCount",
+          "failureCount"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Add Projects",
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "update-projects",
+      "description": "Update multiple existing projects with new values.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the project to update."
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The new name of the project."
+                },
+                "isFavorite": {
+                  "type": "boolean",
+                  "description": "Whether the project is a favorite."
+                },
+                "viewStyle": {
+                  "type": "string",
+                  "enum": [
+                    "list",
+                    "board",
+                    "calendar",
+                    "table"
+                  ],
+                  "description": "The project view style."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "The description of the project (Markdown). Pass an empty string to clear it."
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "berry_red",
+                    "red",
+                    "orange",
+                    "yellow",
+                    "olive_green",
+                    "lime_green",
+                    "green",
+                    "mint_green",
+                    "teal",
+                    "sky_blue",
+                    "light_blue",
+                    "blue",
+                    "grape",
+                    "violet",
+                    "lavender",
+                    "magenta",
+                    "salmon",
+                    "charcoal",
+                    "grey",
+                    "taupe"
+                  ],
+                  "description": "Color for the entity. Valid colors: berry_red, red, orange, yellow, olive_green, lime_green, green, mint_green, teal, sky_blue, light_blue, blue, grape, violet, lavender, magenta, salmon, charcoal, grey, taupe."
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The projects to update (up to 25 per call)."
+          }
+        },
+        "required": [
+          "projects"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Project ID."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Project title."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Empty string when none."
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "berry_red",
+                    "red",
+                    "orange",
+                    "yellow",
+                    "olive_green",
+                    "lime_green",
+                    "green",
+                    "mint_green",
+                    "teal",
+                    "sky_blue",
+                    "light_blue",
+                    "blue",
+                    "grape",
+                    "violet",
+                    "lavender",
+                    "magenta",
+                    "salmon",
+                    "charcoal",
+                    "grey",
+                    "taupe"
+                  ],
+                  "description": "Todoist color key."
+                },
+                "isFavorite": {
+                  "type": "boolean",
+                  "description": "In Favorites."
+                },
+                "isShared": {
+                  "type": "boolean",
+                  "description": "Shared with others."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Parent project ID."
+                },
+                "inboxProject": {
+                  "type": "boolean",
+                  "description": "True for the Inbox."
+                },
+                "viewStyle": {
+                  "type": "string",
+                  "description": "list, board, calendar or table."
+                },
+                "childOrder": {
+                  "type": "number",
+                  "description": "Ordering index among siblings."
+                },
+                "isArchived": {
+                  "type": "boolean",
+                  "description": "In the archive."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "description",
+                "isFavorite",
+                "isShared",
+                "inboxProject",
+                "viewStyle",
+                "childOrder",
+                "isArchived"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The updated projects."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "updatedProjectIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the updated projects."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Projects that could not be updated, with the reason for each."
+          },
+          "appliedOperations": {
+            "type": "object",
+            "properties": {
+              "updateCount": {
+                "type": "number",
+                "description": "The number of projects actually updated."
+              },
+              "skippedCount": {
+                "type": "number",
+                "description": "The number of projects skipped (no changes)."
+              },
+              "failureCount": {
+                "type": "number",
+                "description": "Projects that failed."
+              }
+            },
+            "required": [
+              "updateCount",
+              "skippedCount",
+              "failureCount"
+            ],
+            "additionalProperties": false,
+            "description": "Summary of operations performed."
+          }
+        },
+        "required": [
+          "projects",
+          "updatedProjectIds",
+          "failures",
+          "appliedOperations"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Update Projects",
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "find-projects",
+      "description": "List or search by name the projects the user has joined. By default only active projects are returned; use archivedStatus ('archived' or 'all') to include archived projects. When searching or when archivedStatus is 'all', all matching projects are returned (pagination is ignored). Otherwise projects are returned with pagination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "searchText": {
+            "type": "string",
+            "description": "Search for a project by name (partial and case insensitive match)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 30,
+            "description": "The maximum number of projects to return."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The cursor to get the next page of projects (cursor is obtained from the previous call to this tool, with the same parameters)."
+          },
+          "archivedStatus": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived",
+              "all"
+            ],
+            "description": "Which projects to return by archive status: 'active' (default, non-archived only), 'archived' (archived only), or 'all' (both active and archived). Each project includes an isArchived field."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Project ID."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Project title."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Empty string when none."
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "berry_red",
+                    "red",
+                    "orange",
+                    "yellow",
+                    "olive_green",
+                    "lime_green",
+                    "green",
+                    "mint_green",
+                    "teal",
+                    "sky_blue",
+                    "light_blue",
+                    "blue",
+                    "grape",
+                    "violet",
+                    "lavender",
+                    "magenta",
+                    "salmon",
+                    "charcoal",
+                    "grey",
+                    "taupe"
+                  ],
+                  "description": "Todoist color key."
+                },
+                "isFavorite": {
+                  "type": "boolean",
+                  "description": "In Favorites."
+                },
+                "isShared": {
+                  "type": "boolean",
+                  "description": "Shared with others."
+                },
+                "parentId": {
+                  "type": "string",
+                  "description": "Parent project ID."
+                },
+                "inboxProject": {
+                  "type": "boolean",
+                  "description": "True for the Inbox."
+                },
+                "viewStyle": {
+                  "type": "string",
+                  "description": "list, board, calendar or table."
+                },
+                "childOrder": {
+                  "type": "number",
+                  "description": "Ordering index among siblings."
+                },
+                "isArchived": {
+                  "type": "boolean",
+                  "description": "In the archive."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "description",
+                "isFavorite",
+                "isShared",
+                "inboxProject",
+                "viewStyle",
+                "childOrder",
+                "isArchived"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The found projects."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Cursor for the next page."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Another page is available."
+          },
+          "appliedFilters": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Search filters in older responses."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings and caveats to act on."
+          }
+        },
+        "required": [
+          "projects",
+          "hasMore"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Find Projects",
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "project-management",
+      "description": "Archive or unarchive a project by its ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "archive",
+              "unarchive"
+            ],
+            "description": "The action to perform on the project."
+          },
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The ID of the project."
+          }
+        },
+        "required": [
+          "action",
+          "projectId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Project ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Project title."
+              },
+              "description": {
+                "type": "string",
+                "description": "Empty string when none."
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "berry_red",
+                  "red",
+                  "orange",
+                  "yellow",
+                  "olive_green",
+                  "lime_green",
+                  "green",
+                  "mint_green",
+                  "teal",
+                  "sky_blue",
+                  "light_blue",
+                  "blue",
+                  "grape",
+                  "violet",
+                  "lavender",
+                  "magenta",
+                  "salmon",
+                  "charcoal",
+                  "grey",
+                  "taupe"
+                ],
+                "description": "Todoist color key."
+              },
+              "isFavorite": {
+                "type": "boolean",
+                "description": "In Favorites."
+              },
+              "isShared": {
+                "type": "boolean",
+                "description": "Shared with others."
+              },
+              "parentId": {
+                "type": "string",
+                "description": "Parent project ID."
+              },
+              "inboxProject": {
+                "type": "boolean",
+                "description": "True for the Inbox."
+              },
+              "viewStyle": {
+                "type": "string",
+                "description": "list, board, calendar or table."
+              },
+              "childOrder": {
+                "type": "number",
+                "description": "Ordering index among siblings."
+              },
+              "isArchived": {
+                "type": "boolean",
+                "description": "In the archive."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "description",
+              "isFavorite",
+              "isShared",
+              "inboxProject",
+              "viewStyle",
+              "childOrder",
+              "isArchived"
+            ],
+            "additionalProperties": false,
+            "description": "The updated project."
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether the action was successful."
+          }
+        },
+        "required": [
+          "project",
+          "success"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Project Management",
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "add-sections",
+      "description": "Add one or more new sections to projects.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The name of the section."
+                },
+                "projectId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The ID of the project to add the section to. Project ID should be an ID string, or the text \"inbox\", for inbox tasks."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "The description of the section. Supports Markdown."
+                }
+              },
+              "required": [
+                "name",
+                "projectId"
+              ]
+            },
+            "description": "The array of sections to add (up to 25 per call)."
+          }
+        },
+        "required": [
+          "sections"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Section ID."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Section heading."
+                },
+                "sectionOrder": {
+                  "type": "number",
+                  "description": "Ordering index within the project."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Supports Markdown."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "Containing project ID."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "sectionOrder"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The created sections."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Sections that could not be created, with the reason for each."
+          },
+          "totalRequested": {
+            "type": "number",
+            "description": "Items submitted."
+          },
+          "successCount": {
+            "type": "number",
+            "description": "Items created."
+          },
+          "failureCount": {
+            "type": "number",
+            "description": "Items that failed."
+          }
+        },
+        "required": [
+          "sections",
+          "failures",
+          "totalRequested",
+          "successCount",
+          "failureCount"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Add Sections",
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "find-sections",
+      "description": "Search for sections by name or other criteria in a project. When searching, uses server-side search to avoid fetching all sections. Archived sections are left out unless archivedStatus is set.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The ID of the project to search sections in. Project ID should be an ID string, or the text \"inbox\", for inbox tasks."
+          },
+          "searchText": {
+            "type": "string",
+            "description": "Search for a section by name (partial and case insensitive match). If omitted, all sections in the project are returned."
+          },
+          "archivedStatus": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived",
+              "all"
+            ],
+            "description": "Default 'active'. 'archived' returns only archived sections, 'all' both."
+          }
+        },
+        "required": [
+          "projectId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Section ID."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Section heading."
+                },
+                "sectionOrder": {
+                  "type": "number",
+                  "description": "Ordering index within the project."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Supports Markdown."
+                },
+                "isArchived": {
+                  "type": "boolean",
+                  "description": "In the archive."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "sectionOrder",
+                "isArchived"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The found sections."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "appliedFilters": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Search filters in older responses."
+          }
+        },
+        "required": [
+          "sections"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Find Sections",
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "add-comments",
+      "description": "Add multiple comments to tasks or projects, optionally notifying collaborators. Each comment must specify either taskId or projectId.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "comments": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "taskId": {
+                  "type": "string",
+                  "description": "The ID of the task to comment on."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "The ID of the project to comment on. Project ID should be an ID string, or the text \"inbox\", for inbox tasks."
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The content of the comment."
+                },
+                "notifyUsers": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 25,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "Who to notify about this comment — a user ID, email, full name, or \"me\" for each person. Set this whenever the comment mentions someone; the text of an @mention notifies nobody on its own. Omit to notify whoever the Todoist apps would (the task's assignee, assigner and creator on a first comment, or the previous comment's participants on a reply). Pass [\"none\"] to notify nobody."
+                }
+              },
+              "required": [
+                "content"
+              ]
+            },
+            "description": "The array of comments to add (up to 25 per call)."
+          }
+        },
+        "required": [
+          "comments"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Comment ID."
+                },
+                "taskId": {
+                  "type": "string",
+                  "description": "For task comments."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "For project comments."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Comment text."
+                },
+                "postedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "postedUid": {
+                  "type": "string",
+                  "description": "Author ID."
+                },
+                "notifiedUserIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Users notified about this comment. Absent when nobody was notified."
+                },
+                "fileAttachment": {
+                  "type": "object",
+                  "properties": {
+                    "resourceType": {
+                      "type": "string",
+                      "description": "file, url, image, etc."
+                    },
+                    "fileName": {
+                      "type": "string",
+                      "description": "Original filename."
+                    },
+                    "fileSize": {
+                      "type": "number",
+                      "description": "Bytes."
+                    },
+                    "fileType": {
+                      "type": "string",
+                      "description": "MIME type."
+                    },
+                    "fileUrl": {
+                      "type": "string",
+                      "description": "Attachment URL."
+                    },
+                    "fileDuration": {
+                      "type": "number",
+                      "description": "Milliseconds, for audio/video."
+                    },
+                    "uploadState": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "completed"
+                      ],
+                      "description": "Upload progress."
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "For link/url resource types."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "For link/url resource types."
+                    },
+                    "image": {
+                      "type": "string",
+                      "description": "For image resource types."
+                    },
+                    "imageWidth": {
+                      "type": "number",
+                      "description": "Pixels."
+                    },
+                    "imageHeight": {
+                      "type": "number",
+                      "description": "Pixels."
+                    }
+                  },
+                  "required": [
+                    "resourceType"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Attached file or link."
+                }
+              },
+              "required": [
+                "id",
+                "content",
+                "postedAt"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The created comments."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "addedCommentIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The IDs of the added comments."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Comments that could not be added, identified by their content, with the reason for each."
+          },
+          "totalRequested": {
+            "type": "number",
+            "description": "Items submitted."
+          },
+          "successCount": {
+            "type": "number",
+            "description": "Items created."
+          },
+          "failureCount": {
+            "type": "number",
+            "description": "Items that failed."
+          }
+        },
+        "required": [
+          "comments",
+          "addedCommentIds",
+          "failures",
+          "totalRequested",
+          "successCount",
+          "failureCount"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Add Comments",
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "find-comments",
+      "description": "Find comments by task, project, or get a specific comment by ID. Exactly one of taskId, projectId, or commentId must be provided.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "description": "Find comments for a specific task."
+          },
+          "projectId": {
+            "type": "string",
+            "description": "Find comments for a specific project. Project ID should be an ID string, or the text \"inbox\", for inbox tasks."
+          },
+          "commentId": {
+            "type": "string",
+            "description": "Get a specific comment by ID."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor for retrieving more results."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Maximum number of comments to return"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Comment ID."
+                },
+                "taskId": {
+                  "type": "string",
+                  "description": "For task comments."
+                },
+                "projectId": {
+                  "type": "string",
+                  "description": "For project comments."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Comment text."
+                },
+                "postedAt": {
+                  "type": "string",
+                  "description": "ISO 8601."
+                },
+                "postedUid": {
+                  "type": "string",
+                  "description": "Author ID."
+                },
+                "notifiedUserIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Users notified about this comment. Absent when nobody was notified."
+                },
+                "fileAttachment": {
+                  "type": "object",
+                  "properties": {
+                    "resourceType": {
+                      "type": "string",
+                      "description": "file, url, image, etc."
+                    },
+                    "fileName": {
+                      "type": "string",
+                      "description": "Original filename."
+                    },
+                    "fileSize": {
+                      "type": "number",
+                      "description": "Bytes."
+                    },
+                    "fileType": {
+                      "type": "string",
+                      "description": "MIME type."
+                    },
+                    "fileUrl": {
+                      "type": "string",
+                      "description": "Attachment URL."
+                    },
+                    "fileDuration": {
+                      "type": "number",
+                      "description": "Milliseconds, for audio/video."
+                    },
+                    "uploadState": {
+                      "type": "string",
+                      "enum": [
+                        "pending",
+                        "completed"
+                      ],
+                      "description": "Upload progress."
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "For link/url resource types."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "For link/url resource types."
+                    },
+                    "image": {
+                      "type": "string",
+                      "description": "For image resource types."
+                    },
+                    "imageWidth": {
+                      "type": "number",
+                      "description": "Pixels."
+                    },
+                    "imageHeight": {
+                      "type": "number",
+                      "description": "Pixels."
+                    }
+                  },
+                  "required": [
+                    "resourceType"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Attached file or link."
+                }
+              },
+              "required": [
+                "id",
+                "content",
+                "postedAt"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The found comments."
+          },
+          "searchType": {
+            "type": "string",
+            "description": "The type of search performed: \"single\" (comment ID), \"task\" (task ID), or \"project\" (project ID)."
+          },
+          "searchId": {
+            "type": "string",
+            "description": "The ID that was searched for (comment, task, or project ID)."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Cursor for the next page."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Another page is available."
+          }
+        },
+        "required": [
+          "comments",
+          "searchType",
+          "searchId",
+          "hasMore"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Find Comments",
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "add-labels",
+      "description": "Add one or more new personal labels.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "The name of the label."
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "berry_red",
+                    "red",
+                    "orange",
+                    "yellow",
+                    "olive_green",
+                    "lime_green",
+                    "green",
+                    "mint_green",
+                    "teal",
+                    "sky_blue",
+                    "light_blue",
+                    "blue",
+                    "grape",
+                    "violet",
+                    "lavender",
+                    "magenta",
+                    "salmon",
+                    "charcoal",
+                    "grey",
+                    "taupe"
+                  ],
+                  "description": "Color for the entity. Valid colors: berry_red, red, orange, yellow, olive_green, lime_green, green, mint_green, teal, sky_blue, light_blue, blue, grape, violet, lavender, magenta, salmon, charcoal, grey, taupe."
+                },
+                "isFavorite": {
+                  "type": "boolean",
+                  "description": "Whether the label is a favorite. Defaults to false."
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The array of labels to add (up to 25 per call)."
+          }
+        },
+        "required": [
+          "labels"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Label ID."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name used on tasks."
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "berry_red",
+                    "red",
+                    "orange",
+                    "yellow",
+                    "olive_green",
+                    "lime_green",
+                    "green",
+                    "mint_green",
+                    "teal",
+                    "sky_blue",
+                    "light_blue",
+                    "blue",
+                    "grape",
+                    "violet",
+                    "lavender",
+                    "magenta",
+                    "salmon",
+                    "charcoal",
+                    "grey",
+                    "taupe"
+                  ],
+                  "description": "Todoist color key."
+                },
+                "order": {
+                  "type": "number",
+                  "description": "Display order."
+                },
+                "isFavorite": {
+                  "type": "boolean",
+                  "description": "In Favorites."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "isFavorite"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The created labels."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "description": "Usually the ID of the item that failed."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Reason for failure."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Error code."
+                }
+              },
+              "required": [
+                "item",
+                "error"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Labels that could not be created, with the reason for each."
+          },
+          "totalRequested": {
+            "type": "number",
+            "description": "Items submitted."
+          },
+          "successCount": {
+            "type": "number",
+            "description": "Items created."
+          },
+          "failureCount": {
+            "type": "number",
+            "description": "Items that failed."
+          }
+        },
+        "required": [
+          "labels",
+          "failures",
+          "totalRequested",
+          "successCount",
+          "failureCount"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Add Labels",
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "find-labels",
+      "description": "List personal labels and shared labels. Personal labels have full metadata (id, name, color, order, isFavorite) and support pagination and name search (partial, case insensitive). Shared labels are labels used on tasks shared with you — they are returned as names only (no IDs or metadata), with the first page. When searching, all matching personal labels are fetched across all pages and returned as a single result set (limit and cursor are ignored). When not searching, personal labels are returned with pagination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "searchText": {
+            "type": "string",
+            "description": "Search for a label by name (partial and case insensitive match). If omitted, labels are listed a page at a time."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 30,
+            "description": "The maximum number of labels to return."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The cursor to get the next page of labels (cursor is obtained from the previous call to this tool, with the same parameters). Ignored when searchText is provided."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Label ID."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name used on tasks."
+                },
+                "color": {
+                  "type": "string",
+                  "enum": [
+                    "berry_red",
+                    "red",
+                    "orange",
+                    "yellow",
+                    "olive_green",
+                    "lime_green",
+                    "green",
+                    "mint_green",
+                    "teal",
+                    "sky_blue",
+                    "light_blue",
+                    "blue",
+                    "grape",
+                    "violet",
+                    "lavender",
+                    "magenta",
+                    "salmon",
+                    "charcoal",
+                    "grey",
+                    "taupe"
+                  ],
+                  "description": "Todoist color key."
+                },
+                "order": {
+                  "type": "number",
+                  "description": "Display order."
+                },
+                "isFavorite": {
+                  "type": "boolean",
+                  "description": "In Favorites."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "isFavorite"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The found personal labels."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Cursor for the next page."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Another page is available."
+          },
+          "sharedLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of all shared labels visible to you, on the first page only. These have no IDs or metadata — use their names directly when filtering tasks."
+          },
+          "appliedFilters": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Search filters in older responses."
+          }
+        },
+        "required": [
+          "labels",
+          "hasMore"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Find Labels",
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "delete-object",
+      "description": "Delete a project, section, task, comment, or label by its ID. Projects can be deleted whether active or archived.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "project",
+              "section",
+              "task",
+              "comment",
+              "label"
+            ],
+            "description": "The type of entity to delete."
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The ID of the entity to delete."
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "deletedEntity": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "project",
+                  "section",
+                  "task",
+                  "comment",
+                  "label",
+                  "filter",
+                  "folder",
+                  "reminder",
+                  "location_reminder",
+                  "template"
+                ],
+                "description": "The type of deleted entity."
+              },
+              "id": {
+                "type": "string",
+                "description": "The ID of the deleted entity."
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "additionalProperties": false,
+            "description": "Information about the deleted entity."
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether the deletion was successful."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings and caveats to act on."
+          }
+        },
+        "required": [
+          "deletedEntity",
+          "success"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Delete Object",
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "user-info",
+      "description": "Get comprehensive user information including user ID, full name, email, timezone with current local time, week start day preferences, current week dates, daily/weekly goal progress, and user plan (Free/Pro/Business).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "user_info",
+            "description": "The type of the response."
+          },
+          "userId": {
+            "type": "string",
+            "description": "The user ID."
+          },
+          "fullName": {
+            "type": "string",
+            "description": "The full name of the user."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The timezone of the user."
+          },
+          "currentLocalTime": {
+            "type": "string",
+            "description": "ISO 8601 with the UTC offset, e.g. \"2026-12-10T11:27:07+05:30\"."
+          },
+          "startDay": {
+            "type": "number",
+            "description": "The start day of the week (1 = Monday, 7 = Sunday)."
+          },
+          "startDayName": {
+            "type": "string",
+            "description": "The name of the start day."
+          },
+          "weekStartDate": {
+            "type": "string",
+            "description": "The start date of the current week (YYYY-MM-DD)."
+          },
+          "weekEndDate": {
+            "type": "string",
+            "description": "The end date of the current week (YYYY-MM-DD)."
+          },
+          "currentWeekNumber": {
+            "type": "number",
+            "description": "The current week number of the year."
+          },
+          "completedToday": {
+            "type": "number",
+            "description": "The number of tasks completed today."
+          },
+          "dailyGoal": {
+            "type": "number",
+            "description": "The daily goal for task completions."
+          },
+          "weeklyGoal": {
+            "type": "number",
+            "description": "The weekly goal for task completions."
+          },
+          "email": {
+            "type": "string",
+            "description": "The email address of the user."
+          },
+          "plan": {
+            "type": "string",
+            "enum": [
+              "Todoist Free",
+              "Todoist Pro",
+              "Todoist Business"
+            ],
+            "description": "The user plan."
+          }
+        },
+        "required": [
+          "type",
+          "userId",
+          "fullName",
+          "timezone",
+          "currentLocalTime",
+          "startDay",
+          "startDayName",
+          "weekStartDate",
+          "weekEndDate",
+          "currentWeekNumber",
+          "completedToday",
+          "dailyGoal",
+          "weeklyGoal",
+          "email",
+          "plan"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: User Info",
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "find-project-collaborators",
+      "description": "Find people who share Todoist projects with the user (collaborators, teammates) by name or email, to get their user ID, for example to assign them a task. When projectId is omitted, searches the collaborators of every shared project the user can access, plus the user themselves; an empty result means the person shares none of those projects, not that they have no Todoist account. When projectId is provided, searches only that project. Partial, case-insensitive match on name and email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional. If provided, searches only collaborators of this project. If omitted, searches the collaborators of every shared project the user can access, plus the user themselves."
+          },
+          "searchTerm": {
+            "type": "string",
+            "description": "Filter Todoist project collaborators by part of a name or email, ignoring case. Omit to list all collaborators in scope."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "collaborators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Todoist user ID."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Display name."
+                },
+                "email": {
+                  "type": "string",
+                  "description": "Absent when the client hides emails."
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The found users."
+          },
+          "projectInfo": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The project ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "The project name."
+              },
+              "isShared": {
+                "type": "boolean",
+                "description": "Whether the project is shared."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "isShared"
+            ],
+            "additionalProperties": false,
+            "description": "Information about the project (only present when projectId was provided)."
+          },
+          "totalCount": {
+            "type": "number",
+            "description": "Legacy count of primary results."
+          },
+          "totalAvailable": {
+            "type": "number",
+            "description": "The total number of available users before the search filter was applied."
+          },
+          "appliedFilters": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Search filters in older responses."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings and caveats to act on."
+          }
+        },
+        "required": [
+          "collaborators"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Todoist: Find Project Collaborators",
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    }
+  ]
+}
