@@ -23,3 +23,7 @@ All config comes from YAML files (`benchmark/*.yaml`), read with slimconfig, wit
 ## Run
 
 Always run commands from the project root. One environment for the benchmark's Python: declare packages in `pyproject.toml`, and `bash install.sh` sets everything up. Run through `./run.sh`, which loads the secrets in `.env`; no code reads `.env` itself. Check with `uv run ruff check .`.
+
+## Storage
+
+When the SSD is short of space (check with `df -h /`), put heavy files that git does not track, such as cloned repositories, downloads, datasets and old run outputs, in `/Volumes/OneTouch/nanoagent/`, the external drive. The checkout, its worktrees, `.venv` and `.env` stay on the SSD. If the drive is not mounted, stop and say so. Never touch anything else on the drive.
