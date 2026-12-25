@@ -23,12 +23,14 @@ Where they do not settle it, the choice made here is this:
   * what would only give a misleading empty answer is refused: a metric or config key no run of the project has, a text where the runs have
     numbers, an unknown state. $contains ignores case. A time is compared by $gt, $gte, $lt and $lte only;
   * in an order, runs with a number come first, then those with a text, then those without a value, in either direction; equals newest first.
-    NaN and Infinity in a summary are texts, as in W&B's JSON;
-  * more rows than samples are thinned evenly for each metric, the rarest first, keeping the first and the last row. Answers of more than 120,000
-    characters are thinned further. target_x with a tolerance finds the nearest row with the axis and any of the keys;
+    NaN and Infinity in a summary are texts, as in W&B's JSON, and neither more nor less than any number;
+  * of more rows than samples, each metric keeps its lowest and highest value in each of equal stretches, the rarest metric first, if samples
+    allows two rows a metric. Answers of more than 120,000 characters are thinned further. target_x with a tolerance finds the nearest row
+    with the axis and any of the keys;
   * compare_runs compares every field that either run has when no keys are given, where the server picks 10 and 20, and rounds a delta to 6
     digits that count. field_pattern is a part of a field's name. report_name finds the reports whose title has all its words, or the id;
-  * a duration is from created_at to heartbeat_at. A project was updated when its newest run or report was;
+  * probe_project_tool gives no recommended next calls. A duration is from created_at to heartbeat_at. A project was updated when its newest
+    run or report was;
   * an empty optional argument counts as left out.
 
 The data file: ``user``, whose account it is; ``teams``, the other entities it belongs to; ``projects``, theirs and public ones of others, each
@@ -163,14 +165,22 @@ def evenly(items: list, most: int) -> list:
     return [items[round(at * (len(items) - 1) / max(most - 1, 1))] for at in range(most)]
 
 
+def extremes(found: list[dict], at: list[int], key: str, most: int) -> set[int]:
+    """At most ``most`` of the rows ``at``: the ones with the lowest and the highest value of each of equal stretches."""
+    if most >= len(at) or most < 2:
+        return set(at[:most])
+    parts = [at[len(at) * part // (most // 2):len(at) * (part + 1) // (most // 2)] for part in range(most // 2)]
+    return {best(part, key=lambda row: found[row][key]) for part in parts for best in (min, max)}
+
+
 def thin(found: list[dict], most: int, keys: list[str]) -> list[dict]:
-    """At most ``most`` rows, shared out so that a metric logged seldom keeps its values."""
+    """At most ``most`` rows, shared out so that each metric keeps its lowest and highest value, and one logged seldom all of them."""
     if len(found) <= most or not keys:
         return evenly(found, most)
     holding = {key: [at for at, logged in enumerate(found) if key in logged] for key in keys}
-    chosen = {0, len(found) - 1} if most > 1 else set()
+    chosen = {0, len(found) - 1} if most >= 2 * len(keys) + 2 else set()
     for left, key in enumerate(sorted(keys, key=lambda key: len(holding[key]))):
-        chosen |= set(evenly([at for at in holding[key] if at not in chosen], (most - len(chosen)) // (len(keys) - left)))
+        chosen |= extremes(found, [at for at in holding[key] if at not in chosen], key, (most - len(chosen)) // (len(keys) - left))
     return [found[at] for at in sorted(chosen)]
 
 
@@ -212,7 +222,10 @@ class Wandb(App):
             last |= logged
         last = {key: value if math.isfinite(value) else next(name for name, odd in ODD.items() if str(odd) == str(value)) for key, value in last.items()}
         begun, seen = (datetime.fromisoformat(run[field]) for field in TIMES)
-        return run | {"history": history, "summary": last | run.get("summary", {}), "config": run.get("config", {}), "duration": int((seen - begun).total_seconds())}
+        lasted = int((seen - begun).total_seconds())
+        if history and (run["state"] == "pending" or last.get("_runtime", 0) > lasted):
+            raise ValueError(f"runs: {run['id']}: has a history though it is pending, or one with a _runtime longer than from created_at to heartbeat_at")
+        return run | {"history": history, "summary": last | run.get("summary", {}), "config": run.get("config", {}), "duration": lasted}
 
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
         return {key: value for key, value in arguments.items() if value not in (None, "", [], {}) or key in tool["inputSchema"].get("required", [])}
@@ -303,16 +316,18 @@ class Wandb(App):
         if name in ("$in", "$nin") and not isinstance(want, list) or name in COMPARES and kind(want) not in ("number", "string") or name == "$contains" and not (isinstance(want, str) and want):
             raise wrong(f"filters: {path}: {name} takes {'a list' if name in ('$in', '$nin') else 'a text' if name == '$contains' else 'a number or a text'}, not {json.dumps(want)}", "filters")
         if of == "state" and name != "$contains":
-            want = [str(item).lower() for item in want] if isinstance(want, list) else str(want).lower()
-            if unknown := set(want if isinstance(want, list) else [want]) - set(STATES):
-                raise wrong(f"filters: there is no state {', '.join(sorted(unknown))}: a run is {', '.join(STATES)}", "filters")
+            want = [item and str(item).lower() for item in want] if isinstance(want, list) else want and str(want).lower()
+            if unknown := [item for item in (want if isinstance(want, list) else [want]) if item not in (None, *STATES)]:
+                raise wrong(f"filters: there is no state {', '.join(map(str, unknown))}: a run is {', '.join(STATES)}", "filters")
         held = [value for run in self.runs[place].values() for value in [read(run)[1]] if value is not None]
-        kinds = {kind(value) for value in held} | {kind(item) for value in held if isinstance(value, list) for item in value}
+        # A summary's NaN is a text that stands for a number.
+        odd = list(ODD) if path.startswith("summary_metrics.") else []
+        kinds = {"number" if value in odd else kind(value) for value in held} | {kind(item) for value in held if isinstance(value, list) for item in value}
         for item in want if name in ("$in", "$nin") else [want]:
-            if held and item is not None and kind(item) not in kinds:
+            if held and item is not None and kind(item) not in kinds and (name in COMPARES or item not in odd):
                 raise wrong(f"filters: {path} is a {' or '.join(sorted(kinds))} in this project's runs, and {json.dumps(item)} is a {kind(item)}", "filters")
         if name in COMPARES:
-            return lambda run: any(kind(value) == kind(want) and COMPARES[name](value, want) for have in [read(run)[1]] for value in (have if isinstance(have, list) else [have]))
+            return lambda run: any(kind(value) == kind(want) and value not in odd and COMPARES[name](value, want) for have in [read(run)[1]] for value in (have if isinstance(have, list) else [have]))
         if name == "$contains":
             return lambda run: any(isinstance(value, str) and want.casefold() in value.casefold() for have in [read(run)[1]] for value in (have if isinstance(have, list) else [have]))
         among = want if name in ("$in", "$nin") else [want]
@@ -516,11 +531,11 @@ class Wandb(App):
                 close = f" The nearest is {near[0][x_axis]}: pass that, or a tolerance." if near else ""
                 raise wrong(f"No logged {x_axis!r} value matched target {target_x}.{close}", "target_x", "target_not_logged")
             found = near
-        most = min(samples, ROWS)
-        shown = thin(found, most, asked)
+        most, metrics = min(samples, ROWS), asked or [name for name in logged if name[0] != "_"]
+        shown = thin(found, most, metrics)
         while len(json.dumps(shown)) > SIZE:
             most = int(len(shown) * 0.85 * SIZE / len(json.dumps(shown)))
-            shown = thin(found, most, asked)
+            shown = thin(found, most, metrics)
         observed, returned = ({key: sum(key in line for line in part) for key in asked} for part in (found, shown))
         missing, whole = [key for key in asked if not observed[key]], len(shown) == len(found)
         return {
