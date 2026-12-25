@@ -250,7 +250,7 @@ def coding_environment(workspace: Path, private: Path, *, time_zone: str, creden
     not, answers that it is missing, whatever is asked of it (read, list, stat, test). Of the folders above
     the ones it reads only each one's own metadata is seen, so a path through it resolves, and only "/" is
     listed: dyld opens it to find the system's shared library cache, and no process starts without it.
-    It can list no process and read no process's arguments, its own included. It connects only to two ports of localhost: ``proxy``'s, its
+    It can list no process and read no process's arguments, its own included, and on macOS it can have the system open nothing (`open`). It connects only to two ports of localhost: ``proxy``'s, its
     model proxy, and ``egress``'s, the HTTPS proxy (plugins.egress) that is its only way to the internet, given as HTTPS_PROXY (Node too, with NODE_USE_ENV_PROXY); plain
     HTTP, never let through, fails to resolve. ``venv``, the task's Python environment, is readable, active
     and first on PATH, so its python and tools are the ones run. This is macOS's profile; Linux's sandbox (:func:`bubblewrap`) keeps the same
@@ -332,6 +332,8 @@ def coding_environment(workspace: Path, private: Path, *, time_zone: str, creden
         # kern.procargs2, which no process-info rule covers) and sysmond, which pgrep asks for every process.
         '(deny sysctl-read (sysctl-name-prefix "kern.proc"))',
         '(deny mach-lookup (global-name "com.apple.sysmond"))',
+        # No program or window opened on the desktop: `open` asks the system to start it, outside this sandbox.
+        "(deny lsopen)",
         "(allow signal (target same-sandbox))",
         # "/" whole, its entries' names (the system's top folders): dyld aborts every process it cannot open it in.
         '(allow file-read* file-test-existence (literal "/") ' + " ".join(f"(subpath {_quoted(path)})" for path in reads) + ")",
