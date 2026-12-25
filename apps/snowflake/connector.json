@@ -6,7 +6,7 @@
   "tools": [
     {
       "name": "run_snowflake_query",
-      "description": "\nRun a SQL query in Snowflake.\nDML and DDL queries are supported.\nTool should only be used if other tools do not suffice.",
+      "description": "\nRun a SQL query in Snowflake.\nDML queries are supported.\nTool should only be used if other tools do not suffice.",
       "inputSchema": {
         "properties": {
           "statement": {

@@ -2,7 +2,8 @@
 
 The tools (connector.json, 4 of 18) are those of github.com/Snowflake-Labs/mcp at 662cb486, version 1.4.2 (Apache-2.0, see LICENSE), in the form its
 locked FastMCP 2.14.7 lists them. Changed here: the object tools take databases, schemas and tables, three of ten kinds, so their descriptions, made
-from the list of kinds, name these; and cortex_search's description does not list the services, which SHOW CORTEX SEARCH SERVICES does.
+from the list of kinds, name these; cortex_search's description does not list the services, which SHOW CORTEX SEARCH SERVICES
+does; and that of run_snowflake_query no longer says that DDL is supported.
 Left out: Cortex Analyst and Cortex Agent, in which a model answers; semantic views; and creating, altering and dropping objects: a table that the agent is to fill is there, empty, from the start.
 
 SQL is benchmark/sql.py's: SELECT, INSERT, UPDATE and DELETE. Beside them run_snowflake_query takes SHOW DATABASES, SCHEMAS, TABLES and CORTEX
