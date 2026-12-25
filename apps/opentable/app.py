@@ -28,8 +28,8 @@ Not documented, and so ours:
   * slots are those of the date asked for only. A table is given back by a cancellation or a change. The table of a reservation of
     the person's own stays among the slots, marked ``held_by_reservation``, so that the number of people can be changed;
   * a search wants a word of ``term`` in the name, cuisine, style, description, dining areas, neighborhood or city, and all words of
-    ``location`` in the neighborhood, city or metro, or, when no place has them there, with the state, with the address, or with both;
-    those with more words come first, then those with them in the name or cuisine, then the nearest to ``latitude`` and ``longitude``, then in the
+    ``location`` in the neighborhood, city or metro, or, when no place has them there, with the state, with the address, or with both,
+    or else its whole neighborhood, city or metro in ``location``; those with more words come first, then those with them in the name or cuisine, then the nearest to ``latitude`` and ``longitude``, then in the
     data's order. The first 25 are shown;
   * a new reservation is CONFIRMED at once, where the connector says Pending; upcoming are the CONFIRMED ones from now on, and past
     all others. An experience is booked at the time of its slot, whose policy holds;
@@ -58,7 +58,7 @@ import re
 from datetime import date, datetime, timedelta
 from typing import Any
 
-from apps import App, ToolError, hits, problem, terms
+from apps import has, hits, problem, terms, App, ToolError
 
 BEFORE, AFTER = timedelta(minutes=1110), timedelta(minutes=325)
 APART = timedelta(hours=2, minutes=30)
@@ -296,6 +296,9 @@ class OpenTable(App):
             states[key] = [row["address"], row["postal_code"], row["state"], STATES.get(row["state"], "")]
         tries = ({key: [*places[key], *states[key][first:last]] for key in places} for first, last in ((0, 0), (2, 4), (0, 2), (0, 4)))
         near = next((found for texts in tries if (found := {key for key, row in texts.items() if hits(where, *row) == len(terms(where))})), set())
+        if not near:
+            named = {key: sum(has(f'"{name}"', location) for name in {name.casefold() for name in row if name}) for key, row in places.items()}
+            near = {key for key, count in named.items() if count and count == max(named.values())}
         found = []
         for restaurant in self.restaurants.values():
             key, name, kinds = restaurant["restaurant_id"], alike(restaurant["name"]), [alike(kind) for kind in (restaurant["cuisine"], *restaurant.get("cuisines", []))]
