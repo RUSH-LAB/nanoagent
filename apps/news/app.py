@@ -20,7 +20,8 @@ What Miniflux does follows its API's reference, github.com/miniflux/v2 at 094737
 
 Where nothing settles it, the choice made here is this:
 
-  * common words of a search (the, of) are passed over;
+  * the reader's database is an English one, so a search passes over PostgreSQL's English common words (the, from, what), of which us
+    is none;
   * a feed and the user are shown without their settings (scraper rules, notifications, theme), and texts are written as they
     are, not with \\u003c for <;
   * ``reading_time`` is the words by 265 a minute, Miniflux's own default, the characters by 500 in Chinese and its like.
@@ -35,13 +36,20 @@ import html
 import json
 import math
 import re
+from collections import Counter
 from datetime import UTC, datetime, time
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from apps import SMALL, App, ToolError, has, hits, problem, terms, words
+from apps import App, ToolError, has, hits, problem, terms, words
 
-ORDERS = ["id", "status", "changed_at", "published_at", "created_at", "category_title", "category_id", "title", "author"]
+# The words PostgreSQL leaves out of an English search: its src/backend/snowball/stopwords/english.stop.
+STOP = set((
+    "i me my myself we our ours ourselves you your yours yourself yourselves he him his himself she her hers herself it its itself they them their theirs themselves what which who whom "
+    "this that these those am is are was were be been being have has had having do does did doing a an the and but if or because as until while of at by for with about against between "
+    "into through during before after above below to from up down in out on off over under again further then once here there when where why how all any both each few more most other "
+    "some such no nor not only own same so than too very s t can will just don should now"
+).split())
 
 
 def record(properties: dict[str, Any], *required: str) -> dict[str, Any]:
@@ -81,7 +89,7 @@ def plain(content: str) -> str:
 
 
 def reading_time(text: str) -> int:
-    letters = [letter for letter in text if letter.isalpha()][:50]
+    letters = [letter for letter in text if letter.isalpha()][:99]
     together = sum(bool(re.match("[\u3040-\u30ff\u3100-\u312f\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]", letter)) for letter in letters) > len(letters) // 2
     return math.ceil(len(text) / 500) if together else math.ceil(len(text.split()) / 265)
 
@@ -121,10 +129,19 @@ class News(App):
                 raise ValueError(f"entries: {entry['id']} is from feed {entry['feed']}, which is not there")
             if max(times.values()) > self.now or times["changed_at"] < times["created_at"]:
                 raise ValueError(f"entries: {entry['id']} has a time after the start of the run's date, or is changed before it was created")
+            if "checked_at" in (feed := self.items["feeds"][entry["feed"]]) and self.moment(feed["checked_at"]) < times["created_at"]:
+                raise ValueError(f"feeds: {feed['id']} is checked before its entry {entry['id']} was created")
             self.texts[entry["id"]] = (entry["title"], plain(entry["content"]))
         files = [file["id"] for entry in self.state["entries"] for file in entry.get("enclosures", [])]
         if len({(entry["feed"], entry["url"]) for entry in self.state["entries"]}) < len(self.state["entries"]) or len(set(files)) < len(files):
             raise ValueError("two entries of one feed have the same url, or two enclosures the same id")
+
+    def normalize_arguments(self, tool: dict[str, Any], arguments: dict[str, Any]) -> dict[str, Any]:
+        """The connector sends no empty text and no null."""
+        for name, value in arguments.items():
+            if isinstance(value, float) and not math.isfinite(value):
+                raise ToolError(f"{name} must be a number, not {value}")
+        return {name: value for name, value in arguments.items() if value not in (None, "")}
 
     def moment(self, text: str) -> datetime:
         return datetime.fromisoformat(text)
@@ -163,17 +180,29 @@ class News(App):
 
     def found(self, search: str, entries: list[dict[str, Any]]) -> dict[int, int]:
         """The entries a search finds, by id, with how well each fits."""
-        either: list[list[tuple[bool, str]]] = [[]]
+        either: list[list[tuple[bool, list[str]]]] = [[]]
         tokens = re.findall(r'-?"[^"]*"|[^\s"]+', re.sub("[\u201c\u201d]", '"', search))
         for token in tokens:
             if token.casefold() == "or":
                 either.append([])
-            elif (term := token.lstrip("-")).casefold() not in SMALL and words(term):
-                either[-1].append((token[0] == "-", term))
+                continue
+            term = token.lstrip("-")
+            said = [word for part in re.split("['\u2019]", term) for word in words(part)]
+            if all(word in STOP for word in said):
+                continue
+            if term[0] == '"':
+                # Its words in this order, whatever their endings; common words around them do not count.
+                while said[0] in STOP:
+                    said = said[1:]
+                while said[-1] in STOP:
+                    said = said[:-1]
+                either[-1].append((token[0] == "-", [" ".join(said)]))
+            else:
+                either[-1].append((token[0] == "-", terms(term)))
         either = [group for group in either if group]
-        asked = " ".join(term for group in either for no, term in group if not no)
+        asked = " ".join(one for group in either for no, term in group if not no for one in term)
         count = {entry["id"]: hits(asked, *self.texts[entry["id"]]) for entry in entries}
-        kept = [id for id in count if any(all(all(has(one, *self.texts[id]) for one in terms(term)) != no for no, term in group) for group in either)]
+        kept = [id for id in count if any(all(all(has(one, *self.texts[id]) for one in term) != no for no, term in group) for group in either)]
         return {id: count[id] + 3 * hits(asked, self.texts[id][0]) for id in kept}
 
     def entries(self, what: str, feed_id: int | None = None, category_id: int | None = None, status: str | None = None, statuses: list[str] | None = None, limit: float | None = None, offset: float = 0, search: str = "",
@@ -234,7 +263,9 @@ class News(App):
 
     def get_category_feeds(self, category_id: float) -> str:
         number = self.one("categories", "category feeds", category_id)["id"]
-        return shown([self.feed(feed) for feed in sorted(self.state["feeds"], key=lambda feed: feed["title"].casefold()) if feed["category"] == number])
+        unread = Counter(entry["feed"] for entry in self.state["entries"] if entry.get("status", "unread") == "unread")
+        feeds = sorted(self.state["feeds"], key=lambda feed: (feed.get("disabled", False), -feed.get("parsing_error_count", 0), -unread[feed["id"]], feed["title"]))
+        return shown([self.feed(feed) for feed in feeds if feed["category"] == number])
 
     def fetch_counters(self) -> str:
         counts: dict[str, dict[str, int]] = {"reads": {}, "unreads": {}}
