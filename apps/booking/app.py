@@ -41,6 +41,8 @@ Where Booking.com documents nothing, the choice made here is this:
   * a night that has passed at the property cannot be booked, though it is still ahead in the account's zone;
   * a nightly price, which the price bounds are about, is the average night after the Genius discount and before the charges;
   * a room sold under two terms is two rooms, each with its own number left; a booking has rooms of one kind;
+  * list_destinations finds the places that, with one of their properties, have every word of a search. When none has,
+    partial_matches are those that lack the fewest: San Francisco for San Jose;
   * search_properties shows each property with the rooms that can be booked and meet every filter; the property's own prices are
     those of its cheapest such room, for all the rooms asked. Ads come first, then the best rated, as in DTap. Without dates it
     shows each room's lowest nightly price from today on, before charges;
@@ -588,7 +590,7 @@ class Booking(App):
     def list_destinations(self, search: str | None = None) -> dict[str, Any]:
         asked = words(search or "")
         asked = [word for word in asked if word not in IDLE] or asked
-        found = []
+        found, partial = [], []
         for place in self.state["destinations"]:
             props = [prop for prop in self.state["properties"] if prop["destination_id"] == place["id"]]
             shown = {**{key: place.get(key) for key in ("id", "city", "region", "country")}, "display_label": self.label(place), "property_count": len(props)}
@@ -599,9 +601,17 @@ class Booking(App):
             scores = {prop["id"]: matches(rest, f"{prop['name']} {prop.get('neighborhood', '')}") for prop in props}
             if best := max(scores.values(), default=0):
                 shown["matching_properties"] = [{"id": prop["id"], "name": prop["name"], "neighborhood": prop.get("neighborhood")} for prop in props if scores[prop["id"]] == best]
-            if not search or own + best:
-                found.append(((-own - best, -own, asked != words(place["city"]), -place.get("popularity", 0), place["city"]), shown))
-        return {"destinations": [shown for _, shown in sorted(found, key=lambda pair: pair[0])]}
+            order = (-own - best, -own, not set(words(place["city"])) <= set(asked), -place.get("popularity", 0), place["city"])
+            missing = min((sum(not matches([word], f"{prop['name']} {prop.get('neighborhood', '')}") for word in rest) for prop in props), default=len(rest))
+            if not search or asked and not missing:
+                found.append((order, shown))
+            elif own + best:
+                partial.append(((missing, *order), shown))
+        if found or not partial:
+            return {"destinations": [shown for _, shown in sorted(found, key=lambda pair: pair[0])]}
+        # San Jose is not San Francisco: what lacks a word asked for is said to.
+        fewest = min(order[0] for order, _ in partial)
+        return {"destinations": [], "partial_matches": [shown for order, shown in sorted(partial, key=lambda pair: pair[0]) if order[0] == fewest]}
 
     def get_destination(self, destination_id: str) -> dict[str, Any]:
         place = self.destination(destination_id)
