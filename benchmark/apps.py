@@ -189,7 +189,8 @@ class App:
     def read_file(self, name: str) -> bytes:
         """What the file ``name`` in the agent's working folder holds. A ToolError when there is none, when it is no
         regular file (a folder, a link, a pipe) and when it has more than LARGEST_FILE bytes. All of it is asked of the
-        file once open, which the agent cannot change for another."""
+        file once open, which the agent cannot change for another. ``name`` may also be its whole path, as new_file returns it."""
+        name = name.removeprefix(f"{self.working[1]}/")
         self.check_file_name(name)
         try:
             found = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=self.working[0])
