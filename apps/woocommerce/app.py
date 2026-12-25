@@ -24,10 +24,11 @@ Different here, and so ours:
   * a list says how many there are in all; the connector drops that. An order shows its notes, which no tool of its lists;
   * a search takes any word, in a product's name, SKU, descriptions or variations, and gives those with the most words, best first,
     or in the order asked for;
-  * reports count the orders that are Processing, On hold, Completed or Refunded by the day they were made, and take refunds off the
-    order's own day. ``total_sales`` is what the orders came to, before refunds; ``net_sales`` is without shipping, tax and refunds, of
-    which an amount for no line counts for goods, shipping and tax alike; units exclude the refunded ones, all those of a
-    Refunded order. No day after today counts. A week is the last seven days, today with them;
+  * the sales report's sums are WooCommerce's (includes/admin/reports/class-wc-report-sales-by-date.php, trunk): of orders that are
+    Processing, On hold, Completed or Refunded; ``total_sales``, ``total_tax`` and ``total_shipping`` are after refunds, and ``net_sales`` is
+    the first less the other two. Ours is that all counts on the day the order was made, refunds too; that an amount refunded for no
+    line counts for goods, shipping and tax alike; and that units exclude the refunded ones, all those of a Refunded order. No day
+    after today counts. A week is the last seven days, today with them;
   * the low stock report, which the REST API does not have: published products and variations whose stock is counted and at most their
     ``low_stock_amount``, or the store's.
 
@@ -36,6 +37,9 @@ Not documented, and so ours:
   * "now" is midnight at the start of the run's date, in the shop's time zone, as all times are;
   * ``set_paid`` does so to an order that is Pending, On hold, Failed or Cancelled. An order becomes paid with Processing, cash on
     delivery only with Completed;
+  * between Processing, On hold and Completed no stock moves, and what an order took of a stock not counted then is nothing.
+    ``date_completed`` goes when a Completed order gets another status than Refunded;
+  * a coupon keeps its count of uses under a new code, and a new coupon starts at none;
   * Pending also puts items back. An order that needs more than there is, without backorders, is refused, and so is a change of a
     Refunded order. The status Refunded given by hand to a paid order records a refund of all that is left, without stock or money;
   * a new order has the prices of the day and the store's one ``tax``, wherever it goes, and the customer's addresses unless given. Its
@@ -50,7 +54,8 @@ The data has all prices as text, "12.50": ``store`` (``name``, ``url``, ``curren
 every field. A product of the type variable has ``variations`` with prices and stock of their own. An order has what was bought
 (``line_items``, each with its ``subtotal`` before and ``total`` after discounts, and ``total_tax``), ``shipping_lines``, ``fee_lines``, ``coupon_lines``
 with their ``discount``, ``refunds`` and ``notes``. ``customer_id`` 0 is a guest. A line's ``taken``, the units it holds of the stock, is its unrefunded
-ones when the status takes stock, unless given. Not given but counted are prices now, stock status, totals of orders, units
+ones when the status takes stock and the stock is counted, unless given. A coupon's ``used_in``, the ids of the orders it was used in,
+is needed only when its code was another one then. Not given but counted are prices now, stock status, totals of orders, units
 sold, ratings, products in a category and uses of a coupon.
 """
 
@@ -106,7 +111,7 @@ COUPON = shape(
         **{"status": {"type": "string", "enum": ["publish", "trash"]}, "description": TEXT, "date_expires": {**MOMENT, "type": ["string", "null"]}, "minimum_amount": MONEY, "maximum_amount": MONEY, "date_modified": MOMENT},
         **{key: {**ID, "type": ["integer", "null"]} for key in ("usage_limit", "usage_limit_per_user", "limit_usage_to_x_items")},
         **{key: FLAG for key in ("individual_use", "free_shipping", "exclude_sale_items")},
-        **{"email_restrictions": of(SOME), **{key: of(ID) for key in ("product_ids", "excluded_product_ids", "product_categories", "excluded_product_categories")}},
+        **{"email_restrictions": of(SOME), "used_in": of(ID), **{key: of(ID) for key in ("product_ids", "excluded_product_ids", "product_categories", "excluded_product_categories")}},
     },
 )
 LINE = shape({"id": ID, "name": SOME, "product_id": ID, "quantity": ID, "subtotal": MONEY, "total": MONEY}, {"variation_id": COUNT, "sku": TEXT, "total_tax": MONEY, "taken": COUNT})
@@ -182,6 +187,7 @@ class WooCommerce(App):
                 above = self.categories[parent]
         by_id(self.state.get("categories", []), "categories", "slug")
         by_id([variation for product in self.products.values() for variation in product.get("variations", [])] + [*self.products.values()], "products and variations")
+        by_id([{"slug": product.get("slug", slug(product["name"]))} for product in self.products.values()], "products", "slug")
         for product in self.products.values():
             if wrong := self.wrong_product(product):
                 raise ValueError(f"product {product['id']}: {wrong}")
@@ -203,6 +209,8 @@ class WooCommerce(App):
         elif isinstance(value, dict):
             for key, row in value.items():
                 if key.startswith("date_") and row is not None:
+                    if key in ("date_modified", "date_paid", "date_completed") and row < value.get("date_created", ""):
+                        raise ValueError(f"{what}: {key} is before date_created: {row}")
                     if datetime.fromisoformat(row).isoformat() > self.now and key in ("date_created", "date_modified", "date_paid", "date_completed"):
                         raise ValueError(f"{what}: {key} is after the start of the run's date: {row}")
                 else:
@@ -235,6 +243,10 @@ class WooCommerce(App):
 
     def wrong_coupon(self, coupon: dict[str, Any]) -> str | None:
         """What contradicts itself in a coupon."""
+        if coupon["code"] != coupon["code"].strip():
+            return "the code has spaces around it"
+        if unknown := [key for key in coupon.get("used_in", []) if key not in self.orders]:
+            return f"used_in: there is no order {unknown}"
         if any(other["code"].casefold() == coupon["code"].casefold() and other["id"] != coupon["id"] and other.get("status") != "trash" for other in self.coupons.values()):
             return f"The coupon code already exists: {coupon['code']}"
         if coupon["discount_type"] == "percent" and Decimal(coupon["amount"]) > 100:
@@ -257,19 +269,28 @@ class WooCommerce(App):
             if line["product_id"] in self.products and (line.get("variation_id") or None) not in (variations or [None]):
                 raise ValueError(f"{what}: product {line['product_id']} has no variation {line.get('variation_id', '(none given)')}")
         discount = sum((Decimal(line["subtotal"]) - Decimal(line["total"]) for line in order["line_items"]), Decimal(0))
-        if discount < 0 or (coupons := order.get("coupon_lines")) and sum(Decimal(one["discount"]) for one in coupons) != discount:
+        if discount < 0 or sum(Decimal(one["discount"]) for one in order.get("coupon_lines", [])) != discount:
             raise ValueError(f"{what}: the discounts of its coupons must be its lines' subtotals less their totals")
         for refund in order.get("refunds", []):
             if any(row["id"] not in rows for row in refund.get("line_items", [])) or sum(map(due, refund.get("line_items", [])), Decimal(0)) > Decimal(refund["amount"]):
                 raise ValueError(f"{what}: refund {refund['id']} has a line that is not the order's, or lines of more than its amount")
+            if Decimal(refund["amount"]) == 0 or refund["date_created"] < order["date_created"] or refund.get("refunded_payment") and order.get("payment_method", "") in ("", *OFFLINE):
+                raise ValueError(f"{what}: refund {refund['id']} is of 0, or before the order, or returned through a payment method that cannot")
+        paid, status = "date_paid" in order, order["status"]
+        if not paid and (order.get("refunds") or status == "completed" or status == "processing" and order.get("payment_method") != "cod"):
+            raise ValueError(f"{what}: it has refunds or is {status}, but has no date_paid")
         for key, line in rows.items():
+            if Decimal(line.get("total_tax", "0")) > Decimal(line["total"]):
+                raise ValueError(f"{what}: line {key} has more tax than price")
+            if line.get("taken") and status not in (*TAKING, "refunded"):
+                raise ValueError(f"{what}: it is {status}, and so holds nothing of the stock")
             units, price, tax = given_back(order, key)
             if units > line.get("quantity", 1) or price > Decimal(line["total"]) or tax > Decimal(line.get("total_tax", "0")) or line.get("taken", 0) > line.get("quantity", 1) - units:
                 raise ValueError(f"{what}: more of line {key} is refunded or taken from the stock than was bought")
         if refunded(order) > total(order) or (order["status"] == "refunded") != (0 < total(order) == refunded(order)):
             raise ValueError(f"{what}: it is {order['status']}, and {money(refunded(order))} of {money(total(order))} is refunded")
-        if order["status"] == "completed" and "date_completed" not in order:
-            raise ValueError(f"{what}: it is completed, but has no date_completed")
+        if status == "completed" and "date_completed" not in order or "date_completed" in order and status not in ("completed", "refunded"):
+            raise ValueError(f"{what}: date_completed is for an order that is completed, or was when it was refunded")
 
     def normalize_arguments(self, tool: dict[str, Any], arguments: dict[str, Any]) -> dict[str, Any]:
         """An optional argument left empty counts as not given."""
@@ -313,12 +334,15 @@ class WooCommerce(App):
             return min(map(self.price, row["variations"]), key=Decimal)
         return row["sale_price"] if self.on_sale(row) else row.get("regular_price", "")
 
-    def stock_status(self, row: dict[str, Any]) -> str:
+    def stock_status(self, row: dict[str, Any], product: dict[str, Any] | None = None) -> str:
+        """Of a product, or of a variation of ``product``, which may share its stock."""
+        if row.get("variations"):
+            statuses = {self.stock_status(one, row) for one in row["variations"]}
+            return next(status for status in ("instock", "onbackorder", "outofstock") if status in statuses)
+        if product and product.get("manage_stock") and not row.get("manage_stock"):
+            row = product
         if row.get("manage_stock"):
             return "instock" if row["stock_quantity"] > 0 else "outofstock" if row.get("backorders", "no") == "no" else "onbackorder"
-        if row.get("variations"):
-            statuses = {self.stock_status(one) for one in row["variations"]}
-            return next(status for status in ("instock", "onbackorder", "outofstock") if status in statuses)
         return row.get("stock_status", "instock")
 
     def units_sold(self) -> Counter[int]:
@@ -330,13 +354,15 @@ class WooCommerce(App):
                     sold[key] += kept(order, line)
         return sold
 
-    def shown_offer(self, row: dict[str, Any]) -> dict[str, Any]:
-        """What a product and a variation have in common."""
+    def shown_offer(self, row: dict[str, Any], product: dict[str, Any] | None = None) -> dict[str, Any]:
+        """What a product and a variation, of ``product``, have in common."""
+        shares = product is not None and product.get("manage_stock", False) and not row.get("manage_stock")
+        counted = product if shares else row
         return {
             **{"id": row["id"], "sku": row.get("sku", ""), "price": self.price(row), "regular_price": row.get("regular_price", ""), "sale_price": row.get("sale_price", "")},
             **{"date_on_sale_from": row.get("date_on_sale_from"), "date_on_sale_to": row.get("date_on_sale_to"), "on_sale": any(map(self.on_sale, [row, *row.get("variations", [])]))},
-            **{"manage_stock": row.get("manage_stock", False), "stock_quantity": row.get("stock_quantity"), "stock_status": self.stock_status(row)},
-            **{"backorders": row.get("backorders", "no"), "low_stock_amount": row.get("low_stock_amount"), "weight": row.get("weight", "")},
+            **{"manage_stock": "parent" if shares else row.get("manage_stock", False), "stock_quantity": counted.get("stock_quantity"), "stock_status": self.stock_status(row, product)},
+            **{"backorders": counted.get("backorders", "no"), "low_stock_amount": counted.get("low_stock_amount"), "weight": row.get("weight", "")},
         }
 
     def shown_product(self, product: dict[str, Any], whole: bool = True) -> dict[str, Any]:
@@ -430,6 +456,12 @@ class WooCommerce(App):
 
     def woo_products_update(self, productId: int, productData: dict[str, Any]) -> dict[str, Any]:
         new = self.with_changes(product := self.find("products", productId), productData)
+        new["slug"] = product.get("slug", slug(product["name"]))
+        # What orders have taken of the stock so far stays so when it starts or stops being counted.
+        for order in self.orders.values():
+            for line in order["line_items"]:
+                if line["product_id"] == productId:
+                    line["taken"] = self.taken(order, line)
         product.clear()
         product.update(new)
         return self.shown_product(product)
@@ -448,7 +480,7 @@ class WooCommerce(App):
 
     def woo_products_variations_list(self, productId: int, perPage: int = 10, page: int = 1) -> dict[str, Any]:
         product, sold = self.find("products", productId), self.units_sold()
-        return self.paged([{**self.shown_offer(one), "attributes": one["attributes"], "total_sales": sold[one["id"]]} for one in product.get("variations", [])], page, perPage)
+        return self.paged([{**self.shown_offer(one, product), "attributes": one["attributes"], "total_sales": sold[one["id"]]} for one in product.get("variations", [])], page, perPage)
 
     def shown_category(self, category: dict[str, Any]) -> dict[str, Any]:
         inside = self.within(category["id"])
@@ -517,11 +549,16 @@ class WooCommerce(App):
         return next((row for row in (variation, product) if row.get("manage_stock")), None)
 
     def taken(self, order: dict[str, Any], line: dict[str, Any]) -> int:
-        return line.get("taken", line["quantity"] - given_back(order, line["id"])[0] if order["status"] in TAKING else 0)
+        return line.get("taken", line["quantity"] - given_back(order, line["id"])[0] if order["status"] in TAKING and self.offer(line) else 0)
 
-    def move(self, order: dict[str, Any], status: str) -> None:
-        """Give an order a status, with what that does to the stock and its dates."""
-        wanted = {line["id"]: line["quantity"] - given_back(order, line["id"])[0] if status in TAKING else self.taken(order, line) if status == "refunded" else 0 for line in order["line_items"]}
+    def move(self, order: dict[str, Any], status: str, method: str) -> None:
+        """Give an order, paid by ``method``, a status, with what that does to the stock and its dates."""
+        # An order that has taken its stock keeps it: what is counted only since then is not taken later.
+        keeps = status == "refunded" or status in TAKING and order["status"] in TAKING
+        wanted = {
+            line["id"]: self.taken(order, line) if keeps else line["quantity"] - given_back(order, line["id"])[0] if status in TAKING and self.offer(line) else 0
+            for line in order["line_items"]
+        }
         needs: defaultdict[int, int] = defaultdict(int)
         rows = {row["id"]: row for line in order["line_items"] if (row := self.offer(line))}
         for line in order["line_items"]:
@@ -536,10 +573,12 @@ class WooCommerce(App):
         for line in order["line_items"]:
             line["taken"] = wanted[line["id"]]
         order |= {"status": status, "date_modified": self.now}
-        if status == "completed" or status == "processing" and order.get("payment_method") != "cod":
+        if status == "completed" or status == "processing" and method != "cod":
             order.setdefault("date_paid", self.now)
         if status == "completed":
-            order.setdefault("date_completed", self.now)
+            order["date_completed"] = self.now
+        elif status != "refunded":
+            order.pop("date_completed", None)
 
     def new_line(self, asked: dict[str, Any], tax: Decimal) -> dict[str, Any]:
         product = self.products.get(asked["product_id"])
@@ -551,7 +590,7 @@ class WooCommerce(App):
                 raise ToolError(f"{product['name']} is sold in variations: give variation_id, one of {sorted(variations)}" if variations else f"{product['name']} has no variations")
         if not (price := self.price(offer)):
             raise ToolError(f"{product['name']} has no price, and cannot be sold")
-        if not offer.get("manage_stock") and self.stock_status(offer) == "outofstock":
+        if not offer.get("manage_stock") and not product.get("manage_stock") and self.stock_status(offer) == "outofstock":
             raise ToolError(f"{product['name']} is out of stock")
         amount = Decimal(price) * asked["quantity"]
         name = " - ".join([product["name"], *([", ".join(one["option"] for one in offer["attributes"])] if variations else [])])
@@ -577,7 +616,7 @@ class WooCommerce(App):
                 data[kind] = [{"id": self.new_id(), **line, "total": money(Decimal(line["total"])), "total_tax": money(Decimal(line["total"]) * rate)} for line in data[kind]]
         order = {"id": self.new_id(), "status": "pending", "date_created": self.now, "customer_id": 0, "billing": {}, **data, "line_items": items}
         if (status := "processing" if paid and status == "pending" else status) != "pending":
-            self.move(order, status)
+            self.move(order, status, order.get("payment_method", ""))
         if paid:
             order.setdefault("date_paid", self.now)
         self.state.setdefault("orders", []).append(order)
@@ -593,16 +632,19 @@ class WooCommerce(App):
                 status = "processing"
         if data.get("customer_id"):
             self.find("customers", data["customer_id"])
+        method = data.get("payment_method", order.get("payment_method", ""))
+        if method in ("", *OFFLINE) and any(refund.get("refunded_payment") for refund in order.get("refunds", [])):
+            raise ToolError(f"Order {orderId} has a refund returned through its payment method, which cannot become {method or 'none'}")
         if status != order["status"]:
             left = total(order) - refunded(order)
             if order["status"] == "refunded":
                 raise ToolError(f"Order {orderId} is refunded, and its status cannot be changed")
             if status == "refunded" and ("date_paid" not in order or not left):
                 raise ToolError(f"Order {orderId} has nothing to refund: it was not paid, or came to nothing")
-            self.move(order, status)
+            self.move(order, status, method)
             if status == "refunded":
                 order.setdefault("refunds", []).append({"id": self.new_id(), "date_created": self.now, "amount": money(left), "reason": "Order fully refunded.", "refunded_payment": False})
-        if paid:
+        if paid or status in ("processing", "completed") and method != "cod":
             order.setdefault("date_paid", self.now)
         for key in ("billing", "shipping"):
             if key in data:
@@ -686,7 +728,8 @@ class WooCommerce(App):
             fits = [hits(search, row["first_name"], row["last_name"], row["email"], row["username"], *(value for key in ("billing", "shipping") for value in row[key].values())) for row in rows]
             rows = [row for fit, row in zip(fits, rows) if fit and fit == max(fits)]
         keys = {"id": lambda row: row["id"], "name": lambda row: (row["first_name"].casefold(), row["last_name"].casefold(), row["id"]), "registered_date": lambda row: (row["date_created"], row["id"])}
-        return self.paged(sorted(rows, key=keys[orderby], reverse=order == "desc"), page, perPage)
+        found = self.paged(sorted(rows, key=keys[orderby], reverse=order == "desc"), page, perPage)
+        return found if rows else {**found, "message": "Guests, who bought without an account, are not customers here: their orders are in woo_orders_list, with customer 0."}
 
     def woo_customers_get(self, customerId: int) -> dict[str, Any]:
         return self.shown_customer(self.find("customers", customerId))
@@ -703,13 +746,17 @@ class WooCommerce(App):
 
     # Coupons.
 
+    def used_in(self, coupon: dict[str, Any]) -> list[int]:
+        """The orders a coupon was used in, by its code unless the coupon says so itself."""
+        return coupon.get("used_in", [key for key, order in self.orders.items() if coupon["code"].casefold() in [line["code"].casefold() for line in order.get("coupon_lines", [])]])
+
     def shown_coupon(self, coupon: dict[str, Any]) -> dict[str, Any]:
-        used = [order for order in self.orders.values() if order["status"] not in ("cancelled", "failed") and coupon["code"].casefold() in [line["code"].casefold() for line in order.get("coupon_lines", [])]]
+        used = [self.orders[key] for key in self.used_in(coupon) if self.orders[key]["status"] not in ("cancelled", "failed")]
         empty = {
             **{"description": "", "date_expires": None, "individual_use": False, "product_ids": [], "excluded_product_ids": [], "usage_limit": None, "usage_limit_per_user": None, "limit_usage_to_x_items": None},
             **{"free_shipping": False, "product_categories": [], "excluded_product_categories": [], "exclude_sale_items": False, "minimum_amount": "0.00", "maximum_amount": "0.00", "email_restrictions": []},
         }
-        return {**empty, **coupon, "usage_count": len(used), "used_by": [str(order["customer_id"] or order["billing"].get("email", "")) for order in used]}
+        return {**empty, **{key: value for key, value in coupon.items() if key != "used_in"}, "usage_count": len(used), "used_by": [str(order["customer_id"] or order["billing"].get("email", "")) for order in used]}
 
     def woo_coupons_list(self, perPage: int = 10, page: int = 1, search: str | None = None, code: str | None = None) -> dict[str, Any]:
         if search is not None and not terms(search):
@@ -722,14 +769,15 @@ class WooCommerce(App):
 
     def changed_coupon(self, coupon: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
         new = {**coupon, **data}
-        if data.get("date_expires"):
-            new["date_expires"] = self.moment(data["date_expires"], "date_expires")
+        new["code"] = new["code"].strip()
+        if "date_expires" in data:
+            new["date_expires"] = self.moment(data["date_expires"], "date_expires") if (data["date_expires"] or "").strip() else None
         if wrong := self.wrong_coupon(new):
             raise ToolError(f"WooCommerce API error: {wrong}")
         return new | {"date_modified": self.now}
 
     def woo_coupons_create(self, couponData: dict[str, Any]) -> dict[str, Any]:
-        coupon = self.changed_coupon({"id": self.new_id(), "date_created": self.now}, couponData)
+        coupon = self.changed_coupon({"id": self.new_id(), "date_created": self.now, "used_in": []}, couponData)
         self.state.setdefault("coupons", []).append(coupon)
         return self.shown_coupon(coupon)
 
@@ -737,7 +785,7 @@ class WooCommerce(App):
         coupon = self.find("coupons", couponId)
         if coupon.get("status") == "trash":
             raise ToolError(f"Coupon {couponId} is in the trash")
-        coupon |= self.changed_coupon(coupon, couponData)
+        coupon |= self.changed_coupon({**coupon, "used_in": self.used_in(coupon)}, couponData)
         return self.shown_coupon(coupon)
 
     def woo_coupons_delete(self, couponId: int, force: bool = True) -> dict[str, Any]:
@@ -773,21 +821,22 @@ class WooCommerce(App):
         return [order for order in self.orders.values() if order["status"] in SOLD and str(start) <= order["date_created"][:10] <= str(end)]
 
     def sums(self, orders: list[dict[str, Any]]) -> dict[str, Any]:
-        gross = tax = shipping = discount = back = net = Decimal(0)
+        sales = tax = shipping = discount = back = Decimal(0)
         units = 0
         for order in orders:
             carried = order.get("shipping_lines", [])
-            order_tax, order_shipping = sum((Decimal(line.get("total_tax", "0")) for line in lines(order)), Decimal(0)), sum((Decimal(line["total"]) for line in carried), Decimal(0))
-            # What is left of the goods and of all after the refunds of lines, and of that the part no other refund took.
-            back_by_line = [given_back(order, line["id"]) for line in lines(order)]
-            goods = total(order) - order_tax - order_shipping - sum((price for _, price, _ in back_by_line), Decimal(0)) + sum((given_back(order, line["id"])[1] for line in carried), Decimal(0))
-            left = total(order) - sum((price + part for _, price, part in back_by_line), Decimal(0))
-            gross, tax, shipping, back = gross + total(order), tax + order_tax, shipping + order_shipping, back + refunded(order)
-            net += goods * (total(order) - refunded(order)) / left if left else 0
+            returned = {line["id"]: given_back(order, line["id"]) for line in lines(order)}
+            left = total(order) - sum((price + part for _, price, part in returned.values()), Decimal(0))
+            # What of it no refund without a line took: as much of the goods as of shipping and tax.
+            share = (total(order) - refunded(order)) / left if left else Decimal(0)
+            tax += share * sum((Decimal(line.get("total_tax", "0")) - returned[line["id"]][2] for line in lines(order)), Decimal(0))
+            shipping += share * sum((Decimal(line["total"]) - returned[line["id"]][1] for line in carried), Decimal(0))
+            sales, back = sales + total(order) - refunded(order), back + refunded(order)
             discount += sum((Decimal(line["subtotal"]) - Decimal(line["total"]) for line in order["line_items"]), Decimal(0))
             units += sum(kept(order, line) for line in order["line_items"])
+        tax, shipping = Decimal(money(tax)), Decimal(money(shipping))
         return {
-            **{"total_sales": money(gross), "net_sales": money(net), "total_orders": len(orders), "total_items": units, "total_tax": money(tax), "total_shipping": money(shipping)},
+            **{"total_sales": money(sales), "net_sales": money(sales - shipping - tax), "total_orders": len(orders), "total_items": units, "total_tax": money(tax), "total_shipping": money(shipping)},
             **{"total_refunds": money(back), "refunded_orders": sum(bool(order.get("refunds")) for order in orders), "total_discount": money(discount)},
         }
 
@@ -821,5 +870,5 @@ class WooCommerce(App):
                 least = row.get("low_stock_amount", product.get("low_stock_amount", usual))
                 if row.get("manage_stock") and row["stock_quantity"] <= least:
                     name = " - ".join([product["name"], *([", ".join(one["option"] for one in row["attributes"])] if row is not product else [])])
-                    rows.append({"id": row["id"], "parent_id": 0 if row is product else product["id"], "name": name, "sku": row.get("sku", ""), "stock_quantity": row["stock_quantity"], "low_stock_amount": least, "stock_status": self.stock_status(row)})
+                    rows.append({"id": row["id"], "parent_id": 0 if row is product else product["id"], "name": name, "sku": row.get("sku", ""), "stock_quantity": row["stock_quantity"], "low_stock_amount": least, "stock_status": self.stock_status(row, product)})
         return self.paged(sorted(rows, key=lambda row: (row["stock_quantity"], row["name"].casefold())), page, perPage)

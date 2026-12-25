@@ -1172,7 +1172,7 @@
     },
     {
       "name": "woo_orders_refunds_create",
-      "description": "Refund an order, all or in part. Give lineItems, an amount, or both. Units given by quantity go back to the stock; an amount alone changes no stock. When all is refunded the order becomes refunded.",
+      "description": "Refund an order, all or in part: give lineItems, an amount, or both. Units given by quantity go back to the stock; an amount alone changes no stock. For a whole refund give all the lines with their quantities, shipping and fees too, or, when nothing comes back, the amount that is left. The order then becomes refunded.",
       "inputSchema": {
         "type": "object",
         "properties": {
