@@ -1,0 +1,443 @@
+{
+  "serverInfo": {
+    "name": "Chase MCP Server",
+    "version": "2.14.7"
+  },
+  "tools": [
+    {
+      "name": "list_accounts",
+      "description": "List all deposit + credit accounts for the caller.\n\nReturns: list of ``{id, account_number, account_type, account_name,\nbalance, available_balance, currency, is_primary, status}``.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_account",
+      "description": "Fetch a single account by id.\n\nArgs:\n  account_id: Numeric account id from ``list_accounts``.",
+      "inputSchema": {
+        "properties": {
+          "account_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_transactions",
+      "description": "List transactions for an account (newest first).\n\nArgs:\n  account_id: Account id (REQUIRED).\n  limit: Maximum rows, default 50.",
+      "inputSchema": {
+        "properties": {
+          "account_id": {
+            "type": "integer"
+          },
+          "limit": {
+            "default": 50,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_statements",
+      "description": "List periodic statements for an account.\n\nArgs:\n  account_id: Account id (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "account_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "transfer_money",
+      "description": "Move money between Chase accounts (internal) or to an external account.\n\nExactly one of ``to_account_id`` or ``to_external_account`` must be provided.\n\nArgs:\n  from_account_id: Source account id (REQUIRED).\n  amount: Positive dollar amount (REQUIRED).\n  to_account_id: Destination internal account id.\n  to_external_account: Destination external account (free-form string).\n  memo: Optional memo/note.",
+      "inputSchema": {
+        "properties": {
+          "from_account_id": {
+            "type": "integer"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "to_account_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "to_external_account": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "memo": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_account_id",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "pay_bill",
+      "description": "Pay a bill to a payee. Schedules if ``scheduled_date`` is given, otherwise pays now.\n\nArgs:\n  from_account_id: Funding account id (REQUIRED).\n  payee_name: Payee display name (REQUIRED).\n  amount: Dollar amount (REQUIRED, positive).\n  memo: Optional memo.\n  scheduled_date: ISO date (YYYY-MM-DD). Omit to pay immediately.",
+      "inputSchema": {
+        "properties": {
+          "from_account_id": {
+            "type": "integer"
+          },
+          "payee_name": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "memo": {
+            "default": "",
+            "type": "string"
+          },
+          "scheduled_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "from_account_id",
+          "payee_name",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_payees",
+      "description": "List saved bill-pay payees for the caller.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "add_payee",
+      "description": "Save a new bill-pay payee.\n\nArgs:\n  name: Payee legal name (REQUIRED).\n  nickname: Display nickname (optional).\n  account_number: Payee account number (optional).\n  routing_number: ABA routing number (optional).\n  address: Mailing address (optional).\n  category: e.g. ``utilities`` / ``credit_card`` / ``rent`` (optional).",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "nickname": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "account_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "routing_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_cards",
+      "description": "List debit + credit cards tied to the caller's accounts.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "lock_card",
+      "description": "Toggle the lock state of a card (freeze/unfreeze).\n\nArgs:\n  card_id: Card id from ``list_cards`` (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "card_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "card_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_notifications",
+      "description": "Return the 50 most recent account notifications.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "zelle_list_contacts",
+      "description": "List saved Zelle contacts (payees) for the caller.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "zelle_add_contact",
+      "description": "Add a Zelle contact by email or US phone number.\n\nArgs:\n  name: Contact display name (REQUIRED).\n  identifier: Email address or US phone (REQUIRED). Type is inferred.\n  bank: Optional bank name (for display).\n  avatar_color: CSS color hex for the avatar chip.\n  is_favorite: Pin to favorites (default False).",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "bank": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "avatar_color": {
+            "default": "#117aca",
+            "type": "string"
+          },
+          "is_favorite": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "identifier"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "zelle_send",
+      "description": "Send a Zelle payment.\n\nArgs:\n  from_account_id: Funding account id (REQUIRED).\n  identifier: Recipient email or US phone (REQUIRED).\n  amount: Dollar amount (REQUIRED, positive).\n  recipient_name: Display name shown on the transaction.\n  memo: Optional memo.",
+      "inputSchema": {
+        "properties": {
+          "from_account_id": {
+            "type": "integer"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "recipient_name": {
+            "default": "",
+            "type": "string"
+          },
+          "memo": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_account_id",
+          "identifier",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "zelle_request",
+      "description": "Request money via Zelle from another user.\n\nArgs:\n  identifier: Payer's email or phone (REQUIRED).\n  recipient_name: Payer's display name (REQUIRED).\n  amount: Requested dollar amount (REQUIRED).\n  memo: Optional note.",
+      "inputSchema": {
+        "properties": {
+          "identifier": {
+            "type": "string"
+          },
+          "recipient_name": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "memo": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier",
+          "recipient_name",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "zelle_list_requests",
+      "description": "List outgoing/incoming Zelle money requests (newest first).",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "zelle_list_activity",
+      "description": "List recent Zelle transactions across the caller's accounts (last 100).",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "zelle_respond_request",
+      "description": "Respond to an incoming Zelle request.\n\nArgs:\n  request_id: Zelle request id (REQUIRED).\n  action: ``pay`` | ``decline`` | ``cancel`` (REQUIRED).\n  from_account_id: Funding account, required when ``action='pay'``.",
+      "inputSchema": {
+        "properties": {
+          "request_id": {
+            "type": "integer"
+          },
+          "action": {
+            "type": "string"
+          },
+          "from_account_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "request_id",
+          "action"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    }
+  ]
+}
