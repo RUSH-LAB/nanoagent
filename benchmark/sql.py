@@ -160,7 +160,11 @@ def exact(value: Any) -> Decimal:
 
 
 def floating(value: Any) -> float:
-    if not math.isfinite(value := float(value)):
+    try:
+        value = float(value)
+    except OverflowError:  # of a whole number
+        value = math.inf
+    if not math.isfinite(value):
         raise SqlError("Floating point overflow, or a value that is not a finite number, which is not supported here")
     return value
 
@@ -679,15 +683,16 @@ class Parser:
         return self.ident() if self.now.kind == "qid" or self.now.kind == "id" and self.now.value.upper() not in RESERVED else None
 
     def joined(self, commas: bool = True) -> tuple:
-        """What FROM holds, joined from left to right. A JOIN binds tighter than a comma, but in BigQuery, which takes no RIGHT or FULL JOIN after one."""
-        found, comma, sides = self.one_source(), False, ("INNER", "CROSS", "LEFT", "RIGHT", "FULL")
+        """What FROM holds, joined from left to right. After a comma, what BigQuery refuses is refused in all three, RIGHT and FULL JOIN, whose answer
+        would depend on whether JOIN binds tighter; in Snowflake, whose pages do not say, so is an ON that names what is before the comma."""
+        found, comma, sides = self.one_source(), not commas, ("INNER", "CROSS", "LEFT", "RIGHT", "FULL")
         while side := self.one_of(*"," * commas, "JOIN", *sides):
             comma = comma or side == ","
             refuse(comma and side in ("RIGHT", "FULL"), f"{side} JOIN cannot follow a comma; write CROSS JOIN for the comma")
             self.at += side in (*sides, ",")
             self.takes("OUTER") if side in sides[2:] else None
             self.need("JOIN") if side != "," else None
-            right, plain = self.joined(False) if side == "," and self.d.name != "bigquery" else self.one_source(), side in (",", "CROSS")
+            right, plain = self.joined(False) if side == "," and self.d.name == "snowflake" else self.one_source(), side in (",", "CROSS")
             self.need("ON") if not plain else None
             found = ("join", "CROSS" if plain else side.replace("JOIN", "INNER"), found, right, None if plain else self.expression())
         return found
@@ -1624,16 +1629,20 @@ class Evaluator:
             return not isinstance(item, Space) and (not isinstance(item, tuple) or item[1:2] != () and item[1] not in AGGREGATES | RANKINGS and all(map(walk, item)) if item else True)
         return walk(node) and bool(columns) and all(joint.find(names) is not None and scope.find(names) is not None for names in columns)
 
-    def renamed(self, node: Any, aliases: dict, scope: Scope, first: bool) -> Any:
-        """The expression with SELECT's aliases put in, but inside an aggregate; ``first``: also where a column has the name."""
-        if not isinstance(node, tuple) or not node or totals(node):
+    def renamed(self, node: Any, aliases: dict, scope: Scope, first: bool, within: bool = False) -> Any:
+        """The expression with SELECT's aliases put in; ``first``: also where a column has the name; ``within``: inside an aggregate too."""
+        if not isinstance(node, tuple) or not node or totals(node) and not within:
+            return node
+        if totals(node):
+            node = tuple(self.renamed(item, aliases, scope, first) for item in node)
+            refuse(self.summing(node[2]), f"{node[1]} is of an alias that is itself an aggregate. An alias wins over a column of its name here; write the column as table.column")
             return node
         if node[0] == "col":
             if len(node[1]) > 1 or node[1][0] not in aliases or not first and scope.find(node[1]) is not None:
                 return node
             refuse(aliases[node[1][0]] is None, f"Name {node[1][0].shown} is ambiguous: two selected columns have it")
             return aliases[node[1][0]]
-        return tuple(self.renamed(item, aliases, scope, first) for item in node)
+        return tuple(self.renamed(item, aliases, scope, first, within) for item in node)
 
     def summing(self, node: Any) -> bool:
         """Whether an expression has an aggregate, in no subquery."""
@@ -1671,7 +1680,8 @@ class Evaluator:
             if value and value[:2] == ("lit", "INT") and word in ("GROUP BY", "ORDER BY"):
                 return self.ordinal(value, exprs, word)
             # Within an expression a column wins, but in BigQuery's and Databricks's ORDER BY and in BigQuery's HAVING.
-            return self.renamed(value, aliases, scope, word in self.d.alias_first and (value and value[0] == "col" or self.d.name != "snowflake" and word != "GROUP BY"))
+            first = word in self.d.alias_first and (value and value[0] == "col" or self.d.name != "snowflake" and word != "GROUP BY")
+            return self.renamed(value, aliases, scope, first, self.d.name == "bigquery" and word != "GROUP BY")
         where = self.truth(clause(node.where, "WHERE") if self.d.name == "snowflake" else node.where, scope, "WHERE") if node.where else None
         having, qualify = clause(node.having, "HAVING"), clause(node.qualify, "QUALIFY")
         order = tuple((clause(value, "ORDER BY"), down, first) for value, down, first in order)
