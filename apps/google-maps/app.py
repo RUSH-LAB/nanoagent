@@ -23,11 +23,16 @@ Where Google documents nothing, or its answer would mislead here, the choice mad
   * no distance or time is ever worked out: a route the data lacks is refused by name, with the modes there are. In a matrix
     that pair is ZERO_RESULTS, and ``error_message``, which the real server does not pass on, says why;
   * an address must fit one place with each of its words, and is refused when it fits none or several, with the nearest
-    ones. Google may answer with a partial match, which the server does not show to be one;
+    ones. Google may answer with a partial match, which the server does not show to be one. A number said before a street must
+    be that street's. A city, a country or a postcode is found only when the data has it as a place, never as a place in it;
   * coordinates stand for the nearest place of the data within 100 m, on which reverse geocoding and elevations rest too;
   * a search finds a place by any of its words, those with the most first, in name, aliases and types, or in the address
-    when no place has them there. "X near Y" looks for X around the place Y. Around a point those in the circle come first,
-    then the nearest; otherwise the order is the data's;
+    too, unless one place fits every word. The types have everyday words beside Google's own (EVERYDAY): a hotel is lodging;
+  * "X near Y" (close to, next to, around) looks for X around the place Y, and "X within 2 km of Y" for no X farther away; a Y
+    that is not one place is refused, and an area is searched for by its words. Around a point those in the circle come
+    first, then the nearest; otherwise the order is the data's. No answer tells how far a place is, so a case must not hang
+    on ``radius``;
+  * ``location``, ``radius`` and ``mode`` given as null, 0 or an empty text are as if left out;
   * from a place to itself it is 0 m; under 0.1 mi distances are in feet, from 100 km or mi without decimals; the US, UK,
     Liberia and Myanmar have miles;
   * "now", midnight, is the place's local time. Hours are the regular ones, without ``periods``.
@@ -37,12 +42,13 @@ The data file: ``places``, and maybe ``routes``. A place has ``place_id``, ``nam
 may have ``aliases``, other names it is found by; ``rating``; ``formatted_phone_number``; ``website``; ``elevation`` in metres;
 ``reviews`` {author_name, rating, text, date}, 5 at most; and ``opening_hours``: for each day from Monday to Sunday a list of texts
 as 09:00-17:30, where 18:00-02:00 ends the next day, 24:00 is midnight, 00:00-24:00 the whole day, and no text is closed. No
-two places are at the same point, and each must be found by its name and address.
+two places are at the same point, each must be found by its name and address, no alias is another place's name, and the address
+names the country, the postcode, the street and the city of its ``address_components``.
 
 A route has ``from`` and ``to`` (place ids), ``mode`` (driving, walking, bicycling, transit), ``distance`` in metres and ``duration`` in
 seconds, as Google gives them; maybe ``summary``, and ``steps`` {instructions, distance, duration}, which add up to it, a transit
-step also ``travel_mode`` (WALKING or TRANSIT) and with waiting times between them. A route is for one way, unless
-``both_ways`` is true: then it has no steps. A case must hold every pair and mode a sensible person would compare.
+step also ``travel_mode`` (WALKING or TRANSIT) and with waiting times between them. A route is for one way; the
+way back is another route, or the same one with ``both_ways`` true, which has no steps, or there is none and ``one_way`` is true. A case must hold every pair and mode a sensible person would compare.
 """
 
 import json
@@ -58,6 +64,7 @@ MODES = ("driving", "walking", "bicycling", "transit")
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 NEAR = 100  # metres
 MOST_FOUND, WIDEST, MOST_ENDS, MOST_PAIRS, MOST_POINTS = 20, 50_000, 25, 100, 512
+FASTEST = {"driving": 60, "walking": 4, "bicycling": 20, "transit": 170}  # metres a second; data beyond it is a mistake
 MILES = {"US", "GB", "LR", "MM"}
 METRES_A_MILE = 1609.344
 # The types of an address's parts, the smallest first, with those Google adds to each.
@@ -66,6 +73,16 @@ PARTS = {
     "locality": ["political"], "postal_town": [], "administrative_area_level_3": ["political"], "administrative_area_level_2": ["political"],
     "administrative_area_level_1": ["political"], "country": ["political"], "postal_code": [],
 }
+STREET = ("subpremise", "premise", "street_number", "route")
+# What people call the places of a type of Google's.
+EVERYDAY = {
+    "lodging": "hotel, motel, inn, hostel, accommodation, place to stay", "cafe": "coffee shop, coffeehouse, café", "coffee_shop": "cafe, coffeehouse", "pharmacy": "drugstore, chemist",
+    "drugstore": "pharmacy, chemist", "supermarket": "grocery store, groceries", "grocery_or_supermarket": "groceries", "grocery_store": "supermarket, groceries",
+    "restaurant": "food, dining, place to eat",    "bar": "pub", "movie_theater": "cinema", "gas_station": "petrol station, fuel", "subway_station": "metro, underground, tube", "train_station": "railway, rail", "gym": "fitness center",
+    "parking": "car park, garage", "store": "shop", "tourist_attraction": "sight, landmark, sightseeing", "university": "college", "laundry": "laundromat", "doctor": "clinic, physician",
+}
+# What stands between what is looked for and the place it should be near.
+AROUND = r"\b(?:near(?:by|\s+to)?|(?:close|next)\s+to|around|within\s+([0-9]{1,6}(?:\.[0-9]{1,6})?)\s*(km|kilomet(?:er|re)s?|mi|miles?|m|met(?:er|re)s?)\s+(?:of|from))\b"
 SHORT = {
     "street": "st", "avenue": "ave", "av": "ave", "boulevard": "blvd", "road": "rd", "drive": "dr", "lane": "ln", "place": "pl", "square": "sq", "court": "ct",
     "highway": "hwy", "parkway": "pkwy", "saint": "st", "mount": "mt", "north": "n", "south": "s", "east": "e", "west": "w", "usa": "us",
@@ -100,7 +117,7 @@ PLACE = shape(
 STEP = shape({"instructions": FILLED, "distance": COUNT, "duration": COUNT}, {"travel_mode": {"type": "string", "enum": ["WALKING", "TRANSIT"]}})
 ROUTE = shape(
     {"from": FILLED, "to": FILLED, "mode": {"type": "string", "enum": list(MODES)}, "distance": COUNT | {"minimum": 1}, "duration": COUNT | {"minimum": 1}},
-    {"summary": {"type": "string"}, "steps": some(STEP, minItems=1), "both_ways": {"type": "boolean"}},
+    {"summary": {"type": "string"}, "steps": some(STEP, minItems=1), "both_ways": {"type": "boolean"}, "one_way": {"type": "boolean"}},
 )
 DATA = shape({"places": some(PLACE)}, {"routes": some(ROUTE)})
 
@@ -162,6 +179,10 @@ def terms(text: str) -> list[str]:
     return [term for term in found if term.casefold() not in apps.SMALL] or found
 
 
+def number(word: str) -> bool:
+    return bool(re.fullmatch(r"\d+[a-z]?", word))
+
+
 def named(place: dict) -> list[str]:
     return [place["name"], *place.get("aliases", [])]
 
@@ -190,6 +211,7 @@ class GoogleMaps(App):
             raise ValueError("places: two have the same place_id")
         if len({(place["location"]["lat"], place["location"]["lng"]) for place in self.places.values()}) != len(self.places):
             raise ValueError("places: two are at the same point")
+        self.regions = {place_id: self.region(place) for place_id, place in self.places.items()}
         for place in self.places.values():
             self.check_place(place)
         self.routes = {}
@@ -199,6 +221,9 @@ class GoogleMaps(App):
                 if (*ends, route["mode"]) in self.routes:
                     raise ValueError(f"routes: two for {route['mode']} from {ends[0]} to {ends[1]}")
                 self.routes[*ends, route["mode"]] = route
+        for (start, goal, mode), route in self.routes.items():
+            if ((goal, start, mode) in self.routes) == route.get("one_way", False):
+                raise ValueError(f"routes: {mode} from {start} to {goal}: the way back must be there too, unless one_way is true: then it must not")
 
     def check_place(self, place: dict) -> None:
         where = f"places {place['place_id']}"
@@ -210,6 +235,20 @@ class GoogleMaps(App):
             # Only the last may end the next day.
             if any(late <= early for early, late in pairwise(times[:-1])) or times and (times[-1] == times[-2] or times[-1] == "00:00"):
                 raise ValueError(f"{where}: opening_hours: {day}: not in order, or one ends at 00:00, which is 24:00: {spans}")
+        for day, after in pairwise((*DAYS, DAYS[0])) if "opening_hours" in place else ():
+            last, first = place["opening_hours"][day][-1:], place["opening_hours"][after][:1]
+            if last and first and last[0][6:] < last[0][:5] and first[0][:5] < last[0][6:]:
+                raise ValueError(f"{where}: opening_hours: {day}'s {last[0]} ends after {after}'s {first[0]} begins")
+        parts, address = place["address_components"], plain(place["formatted_address"])
+        (country, short), cities = parts["country"], [part for part in ("sublocality_level_1", "locality", "postal_town") if part in parts]
+        if not re.fullmatch("[A-Z]{2}", short) or not apps.has(f'"{country}"', address) and not apps.has({"US": "us", "GB": "uk"}.get(short, f'"{country}"'), address):
+            raise ValueError(f"{where}: country must be [name, two capital letters], and formatted_address name it: {parts['country']}")
+        said = {part: any(apps.has(f'"{plain(text)}"', address) for text in ([parts[part]] if isinstance(parts[part], str) else parts[part])) for part in parts}
+        missing = [part for part in ("street_number", "route", "postal_code") if not said.get(part, True)]
+        if missing := missing or (cities if not any(said[city] for city in cities) else []):
+            raise ValueError(f"{where}: formatted_address does not have the {' or '.join(missing)} of address_components")
+        if taken := [alias for alias in place.get("aliases", []) for other in self.places.values() if other is not place and apps.words(alias) == apps.words(other["name"])]:
+            raise ValueError(f"{where}: the alias {taken[0]!r} is another place's name")
         if (found := self.find(f"{place['name']}, {place['formatted_address']}")) is not place:
             raise ValueError(f"{where}: is not found by its name and address: {found if isinstance(found, str) else label(found)}")
 
@@ -219,6 +258,8 @@ class GoogleMaps(App):
             raise ValueError(f"{where}: must be between two of the places")
         if route["distance"] + 2 * NEAR < 0.99 * apart(self.places[route["from"]]["location"], self.places[route["to"]]["location"]):
             raise ValueError(f"{where}: {route['distance']} m is shorter than the straight line")
+        if route["distance"] > FASTEST[route["mode"]] * route["duration"] + NEAR:
+            raise ValueError(f"{where}: {route['distance']} m in {route['duration']} s is too fast")
         if "steps" not in route:
             return
         steps, transit = route["steps"], route["mode"] == "transit"
@@ -234,6 +275,27 @@ class GoogleMaps(App):
         parts = [text for part in place["address_components"].values() for text in ([part] if isinstance(part, str) else part)]
         return [plain(text) for text in (*named(place), place["formatted_address"], *parts)]
 
+    def region(self, place: dict) -> list[str]:
+        """The parts of a place's address that say only what area it is in: its city, its country, its postcode."""
+        areas = [plain(text) for part, said in place["address_components"].items() if part not in STREET for text in ([said] if isinstance(said, str) else said)]
+        rest = [apps.words(piece) for piece in plain(place["formatted_address"]).split(",")[1:]]
+        return areas + [" ".join(piece) for piece in rest if any(all(bool(re.search(r"\d", word)) != digits or apps.has(word, *areas) for word in piece) for digits in (True, False))]
+
+    def numbered(self, said: str, place: dict) -> bool:
+        """Whether each number said before a word stands before it in the place's address too: 5 Main St is not 12 Main St, Unit 5."""
+        texts, region = [apps.words(text) for text in (*map(plain, named(place)), *plain(place["formatted_address"]).split(","))], self.regions[place["place_id"]]
+        for piece in re.split(r",(?!\d)", plain(said)):
+            for (one, count), (_, word) in pairwise(pairwise(["", *apps.words(piece)])):
+                joined = any((one, count) in pairwise(text) for text in texts)
+                if number(count) and not number(word) and word not in apps.SMALL and not joined and not (apps.has(count, *region) and apps.has(word, *region)):
+                    before = [([one for one in text[:text.index(word)] if number(one)] or text) for text in texts if word in text]
+                    if not any(count in numbers for numbers in before):
+                        return False
+        return True
+
+    def is_area(self, said: str) -> bool:
+        return any(all(apps.has(term, *region) for term in terms(said)) for region in self.regions.values())
+
     def nearest(self, at: dict, field: str = "location") -> dict | None:
         """The nearest place to a point that has ``field``, within NEAR."""
         within = [(away, place_id) for place_id, place in self.places.items() if field in place and (away := apart(at, place["location"])) <= NEAR]
@@ -246,14 +308,16 @@ class GoogleMaps(App):
             return "the address is empty"
         exact = [place for place in self.places.values() if whole in [apps.words(plain(text)) for text in (*named(place), place["formatted_address"])]]
         scores = {place_id: sum(apps.has(term, *self.texts(place)) for term in asked) for place_id, place in self.places.items()}
-        fits = exact or [self.places[place_id] for place_id, score in scores.items() if score == len(asked)]
+        fits = exact or [self.places[place_id] for place_id, score in scores.items() if score == len(asked) and self.numbered(said, self.places[place_id])]
         # Of Tokyo Station and Tokyo Station North Exit, "Tokyo Station, Tokyo" is the first: it says all of its name.
         said_whole = [place for place in fits if any(terms(name) and all(apps.has(term, plain(said)) for term in terms(name)) for name in named(place))]
-        fits = said_whole or fits
+        fits = said_whole or [place for place in fits if not all(apps.has(term, *self.regions[place["place_id"]]) for term in asked)] or fits
+        if fits and not said_whole and all(apps.has(term, *self.regions[fits[0]["place_id"]]) for term in asked):
+            return f"ZERO_RESULTS: {said!r} is an area, which this map does not have as a place. Name a place there: {'; '.join(map(label, fits[:5]))}"
         if len(fits) == 1:
             return fits[0]
         if fits:
-            return f"{said!r} fits several places; give the full address, or one as place_id:<id>: {'; '.join(map(label, fits[:5]))}"
+            return f"{said!r} fits several places; say one by its name and address: {'; '.join(map(label, fits[:5]))}"
         close = [label(self.places[place_id]) for place_id in sorted(scores, key=scores.get, reverse=True) if scores[place_id]][:3]
         return f"ZERO_RESULTS: no place of this map fits all of {said!r}. " + (f"The nearest to it: {'; '.join(close)}" if close else "Try maps_search_places with fewer words")
 
@@ -281,6 +345,9 @@ class GoogleMaps(App):
 
     # The tools.
 
+    def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
+        return {name: value for name, value in arguments.items() if name not in ("location", "radius", "mode") or value is not None and value not in ("", 0)}
+
     def maps_geocode(self, address: str) -> str:
         if coordinates(address):
             raise ToolError("Geocoding failed: INVALID_REQUEST. An address is needed; for coordinates use maps_reverse_geocode")
@@ -304,20 +371,34 @@ class GoogleMaps(App):
             raise ToolError("Place search failed: INVALID_REQUEST. location needs a latitude from -90 to 90 and a longitude from -180 to 180")
         if not radius > 0:
             raise ToolError("Place search failed: INVALID_REQUEST. radius must be more than 0 metres")
-        before, *after = re.split(r"\bnear(?:by|\s+to)?\b", query, maxsplit=1, flags=re.IGNORECASE)
-        if after and terms(before) and isinstance(around := self.end(after[0]), dict):
-            query, center = before, around["location"]
-        asked = [term for term in terms(query) if term.casefold() not in ("near", "nearby")]
+        anchor, strict, said = None, False, re.search(AROUND, query, re.IGNORECASE)
+        if said and not any(apps.words(name) == apps.words(query) for place in self.places.values() for name in named(place)):
+            before, after = query[:said.start()].strip(), query[said.end():].strip()
+            here = " ".join(apps.words(after)) in ("", "me", "here", "my location", "this location", "this place")
+            if not terms(before):
+                raise ToolError("Place search failed: INVALID_REQUEST. Say what to look for before what it is near, as in: museum near <place>")
+            if here and center is None and apps.words(after) or here and said[1] and center is None:
+                raise ToolError("Place search failed: INVALID_REQUEST. This server does not know where you are; give a location, or the name of a place")
+            if not here and (said[1] or not self.is_area(after)):
+                if isinstance(anchor := self.end(after), str):
+                    raise ToolError(f"Place search failed: {anchor}")
+                center = anchor["location"]
+            query = before if here or anchor else f"{before} {after}"
+            if said[1]:
+                strict, radius = True, float(said[1]) * (1000 if said[2].lower().startswith("k") else METRES_A_MILE if said[2].lower().startswith("mi") else 1)
+        asked = " ".join(terms(query))
+        words = apps.terms(asked)
         found = []
         for place in self.places.values():
-            kinds = [*map(plain, named(place)), *(kind.replace("_", " ") for kind in place["types"])]
-            if score := sum(apps.has(term, *kinds, *self.texts(place)) for term in asked):
-                away = apart(center, place["location"]) if center else 0
-                found.append((not any(apps.has(term, *kinds) for term in asked), -score, away > min(radius, WIDEST), away, len(found), place))
-        # Those found by their address alone are left out when another is found by its name or type.
-        found = sorted((one for one in found if one[0] == min(found)[0]), key=lambda one: one[:-1])
+            kinds = [*map(plain, named(place)), *(kind.replace("_", " ") for kind in place["types"]), *(word for kind in place["types"] for word in EVERYDAY.get(kind, "").split(", "))]
+            away = apart(center, place["location"]) if center else 0
+            if place is not anchor and not (strict and away > radius) and (score := apps.hits(asked, *kinds, *self.texts(place))):
+                found.append((not apps.hits(asked, *kinds), -score, away > min(radius, WIDEST), away, len(found), place))
+        if any(not by_address and score == -len(words) for by_address, score, *_ in found):
+            found = [one for one in found if not one[0]]
         if not found:
-            raise ToolError(f"Place search failed: ZERO_RESULTS: no place of this map has a word of {query!r} in its name, type or address")
+            raise ToolError(f"Place search failed: ZERO_RESULTS: no place of this map{f' within {rounded(radius):,} m' if strict else ''} has a word of {query!r} in its name, type or address")
+        found.sort(key=lambda one: one[:-1])
         fields = ("name", "formatted_address", "location", "place_id", "rating", "types")
         return pretty({"places": [{field: place[field] for field in fields if field in place} for *_, place in found[:MOST_FOUND]]})
 
