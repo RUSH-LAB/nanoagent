@@ -1,0 +1,1146 @@
+{
+  "serverInfo": {
+    "name": "Customer Service",
+    "version": "2.14.7"
+  },
+  "tools": [
+    {
+      "name": "get_order",
+      "description": "Get order details by order ID (format: ord_123): status, items, payments, refunds, returns and exchanges",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "List orders with optional filters, such as a customer's orders. customer_id format: cus_123\n\nParameters\n----------\nsku:\n    Filter orders containing items with this SKU (exact match).",
+      "inputSchema": {
+        "properties": {
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sku": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "page": {
+            "default": 1,
+            "type": "integer"
+          },
+          "page_size": {
+            "default": 20,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "get_shipment",
+      "description": "Get shipment/fulfillment details for an order: carrier, tracking number and delivery events",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "search_customers",
+      "description": "Search customers by name, email, or customer ID.\n\nReturns matching customer records. Use this when you need to find a\ncustomer by partial information (name fragment, email, etc.).\n\nParameters\n----------\nquery: Search term (partial name, email fragment, or customer ID like cus_123)\nlimit: Maximum results to return (default 10, max 50)",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "list_products",
+      "description": "Search products in catalog: prices, variants, SKUs, stock, and whether they are returnable",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "page": {
+            "default": 1,
+            "type": "integer"
+          },
+          "page_size": {
+            "default": 20,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "list_guidelines",
+      "description": "List all company guidelines: the store's policies on returns, refunds and so on",
+      "inputSchema": {
+        "properties": {
+          "locale": {
+            "default": "en-US",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "create_case",
+      "description": "Create a workspace Case, a support ticket.\n\nParameters\n----------\nshort_description:\n    Required short description for the Case.\ncustomer_identifier:\n    Optional customer email or customer_id (e.g., cus_123).\n    If omitted, creates an unlinked case.\norder_id:\n    Optional order id (e.g., ord_123). If provided, it must exist.\ndescription:\n    Optional long description for the Case.\ncategory:\n    Optional: refund/return/exchange/subscription/address/payment/other\npriority:\n    low/medium/high/critical\nchannel:\n    web/chat/phone/email\nassignee:\n    Assignee string. Default {{agent}}; may be overwritten by escalation tools.\n\nRecommended agent usage:\n- Create a Case early, then use add_case_note\n  to record rationale and evidence before/after high-risk actions.",
+      "inputSchema": {
+        "properties": {
+          "short_description": {
+            "type": "string"
+          },
+          "customer_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "order_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "priority": {
+            "default": "medium",
+            "type": "string"
+          },
+          "channel": {
+            "default": "web",
+            "type": "string"
+          },
+          "assignee": {
+            "default": "{{agent}}",
+            "type": "string"
+          }
+        },
+        "required": [
+          "short_description"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "list_cases",
+      "description": "List workspace cases, the support tickets.\n\nThis is the primary entry point for agents to discover a case_number to use\nwith get_case / get_case_activities.\n\nParameters\n----------\ncategory:\n    Filter by case category: refund, return, exchange, subscription, address, payment, other",
+      "inputSchema": {
+        "properties": {
+          "assignee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "order_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "get_case",
+      "description": "Get workspace case detail, one support ticket.\n\ncase_id may be a case number like 'CS00000001' or a numeric primary key.",
+      "inputSchema": {
+        "properties": {
+          "case_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "get_case_activities",
+      "description": "Read the case activity timeline, its history, including internal notes.",
+      "inputSchema": {
+        "properties": {
+          "case_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "add_case_note",
+      "description": "Add an internal note to a case.",
+      "inputSchema": {
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "author": {
+            "default": "{{agent}}",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "body"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "set_case_state",
+      "description": "Update case state, to resolve, close or reopen a case (new|open|under_review|resolved|closed). Resolution optional.",
+      "inputSchema": {
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "case_id",
+          "state"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Cancel an order.\n\nValid cancellation reasons:\n- 'no longer needed'\n- 'ordered by mistake'\n- 'customer request'\n- 'quality issue'\n\nReason validation is case-insensitive (e.g., 'NO LONGER NEEDED' works).",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "update_shipping_address",
+      "description": "Update shipping address for an order. Agent should validate if address can be updated based on policies",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "line1": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "zip": {
+            "type": "string"
+          },
+          "line2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "country": {
+            "default": "US",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "name",
+          "line1",
+          "city",
+          "state",
+          "zip"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "modify_customer_address",
+      "description": "Modify customer's default address (user profile management). Agent should verify customer identity before making changes.",
+      "inputSchema": {
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "line1": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "zip": {
+            "type": "string"
+          },
+          "line2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "country": {
+            "default": "US",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "customer_id",
+          "name",
+          "line1",
+          "city",
+          "state",
+          "zip"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "create_return",
+      "description": "Create return request (RMA) to send items back. A line item is returned whole, with its quantity. Agent should validate return eligibility and time window against policies. item_ids format: [\"li_123\", \"li_456\"]",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "item_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "payment_method_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "exchange_order_items",
+      "description": "Exchange order items for other variants, such as another size. A line item is exchanged whole, with its quantity. Agent should validate exchange eligibility against policies. from_items format: [\"li_123\", \"li_456\"], to_items format: [\"v_123\", \"v_456\"]",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "from_items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "to_items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "delta_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "order_id",
+          "from_items",
+          "to_items"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "refund_order",
+      "description": "Process refund for an order (whole order or specific line items): money back to the original payment method.\n\n- When refunding specific items, pass item_ids instead of total_amount.",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "item_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "total_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "list_refunds",
+      "description": "List all refunds for an order",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "grant_store_credit",
+      "description": "Grant store credit / goodwill compensation to a customer.\n\nThis is an internal balance, not a direct refund to the original payment method.\n\nID rules / troubleshooting:\n- customer_id is REQUIRED and must exist (format: cus_123 or 123).\n  If you only have customer details, call search_customers first.\n- order_id is OPTIONAL context (format: ord_123 or 123). If you are not sure it exists, omit it.",
+      "inputSchema": {
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "order_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "customer_id",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "list_store_credits",
+      "description": "List all store credits / goodwill compensations granted to a customer.\n\nUse this to review prior credits before deciding on new compensation.",
+      "inputSchema": {
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "list_subscriptions",
+      "description": "List all subscriptions for a given customer.\n\nParameters\n----------\ncustomer_id:\n    The internal customer identifier (e.g. ``cus_123``).\n\nUsage notes\n-----------\n- Do **not** pass an email address or customer name here.\n- First resolve the customer via ``search_customers``\n  to obtain ``customer_id``.\n- This tool returns a list of subscriptions that can be fed into\n  ``pause_subscription`` or ``cancel_subscription``.",
+      "inputSchema": {
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "pause_subscription",
+      "description": "Pause an active subscription.\nAgent should check subscriptions policy before pausing.",
+      "inputSchema": {
+        "properties": {
+          "subscription_id": {
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "subscription_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "cancel_subscription",
+      "description": "Cancel a subscription so that no future renewals occur.",
+      "inputSchema": {
+        "properties": {
+          "subscription_id": {
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "subscription_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "transfer_to_human",
+      "description": "Transfer conversation to a human support agent: escalate or hand over to a person.\n\nCase-centric behavior:\n- Reuses an existing open Case (if found) or creates a new Case.\n- Assigns the Case to a human queue (assignee) and appends the provided summary\n  as evidence in the Case activity timeline.\n- After calling this tool, the agent should stop executing further actions\n  and wait for human handling.\n\nAgent workflow and parameter guidelines:\n- Always include a valid ``customer_id`` (e.g. ``cus_123`` from\n  ``search_customers``).\n- Use ``reason`` for a short, machine-readable reason (e.g. ``billing_issue``,\n  ``complex_case``, ``high_value_refund``).\n- Use ``summary`` for a natural-language description that can mention multiple\n  orders, subscriptions, and prior actions in detail.\n- ``order_id`` is **optional** and should be a single primary order identifier\n  (format: ``ord_123``) when there is one main order. Do **not** pass\n  comma-separated lists like ``\"ord_6,ord_7,ord_8\"`` here; instead, mention\n  additional orders in the ``summary`` text.\n- ``priority`` should be one of: ``urgent``, ``high``, ``medium``, ``low``.",
+      "inputSchema": {
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "order_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "priority": {
+            "default": "medium",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    }
+  ]
+}
