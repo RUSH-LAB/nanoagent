@@ -25,7 +25,7 @@ What none of these settles, and the choice made here:
 
   * now is the start of the run's date in UTC; the connector knows no time zone, so the agent sees UTC only;
   * ``before``, ``after`` and ``around`` take any id, also of no message; ``after`` gives those that follow it at once, and ``around`` half
-    of ``count`` before it and the rest from it on;
+    of ``count`` before it and the rest from it on. A blank one counts as left out, though the connector refuses it;
   * a new text channel's name is put in lower case with - for spaces, as Discord's app shows it, and comes last in its category;
   * an emoji is one or a sequence of the characters of Unicode's emoji blocks; a name such as :tada: is unknown, and so are the
     server's own emojis, which the connector cannot add;
@@ -330,10 +330,7 @@ class Discord(App):
 
     def history(self, chat: dict, count: str | None, before: str | None, after: str | None, around: str | None) -> str:
         limit = number(count, "count", 100, 100)
-        cursors = {key: value for key, value in {"before": before, "after": after, "around": around}.items() if value is not None}
-        for key, value in cursors.items():
-            if blank(value):
-                raise refuse(f"{key} cannot be blank")
+        cursors = {key: value for key, value in {"before": before, "after": after, "around": around}.items() if value is not None and not blank(value)}
         if len(cursors) > 1:
             raise refuse("before, after, and around are mutually exclusive; provide only one")
         if "user" not in chat:
