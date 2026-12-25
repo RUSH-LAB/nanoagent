@@ -11,15 +11,17 @@ What Drive itself does follows Google's documentation, under https://developers.
   * ref-roles: what each role may do; only the owner trashes a My Drive file, a fileOrganizer or organizer a shared drive's;
   * manage-sharing: an item has its parents' permissions besides its own, one a person, whose role is the highest; an
     inherited one is changed or removed only where it was given; who may share; expiration dates;
-  * limited-expansive-access: a folder with inheritedPermissionsDisabled has only its own permissions and the drive's
-    organizers (here others don't see it at all; Drive shows them its name);
+  * limited-expansive-access: a folder with inheritedPermissionsDisabled is opened only by those with a permission of its
+    own and the drive's organizers; whoever has its parent sees that it is there, with the role reader in the view
+    ``metadata``, which the connector prints as any reader, since it does not ask Drive for the view;
+  * manage-shareddrives and the reference of drives: a shared drive's restrictions (RESTRICTIONS);
   * shared-drives-diffs, folder: a shared drive owns its items; an item has one parent;
   * ref-search-terms, search-files: the query language. ``and`` and ``or`` are taken left to right;
   * handle-errors: the errors. Its reasons are used where it lists one.
 
 The data file: ``user``, the account's email; ``root``, the id of its My Drive; ``people`` {email: name}; ``groups``
 {email: [member emails, groups too]}; ``drives``, the shared drives (id, name, createdTime, permissions, maybe hidden and
-restrictions); and ``files``, folders too, each with the fields of the API's file resource in FILE. ``permissions`` holds
+restrictions, {name: true or false}); and ``files``, folders too, each with the fields of the API's file resource in FILE. ``permissions`` holds
 only those given on the item itself, never the inherited ones: {type, role} with emailAddress or domain, maybe
 expirationTime and allowFileDiscovery. A file shared from someone else's My Drive has no ``parents``. ``content`` is the
 text a reader gets: a Doc's text, a Sheet's first sheet as CSV (what Drive exports), a PDF's text; a file with none is
@@ -32,13 +34,17 @@ import hashlib
 import re
 from datetime import UTC, datetime, timedelta
 
-from apps import App, ToolError
+from apps import App, ToolError, problem
 
 GOOGLE = "application/vnd.google-apps."
 FOLDER, SHORTCUT = GOOGLE + "folder", GOOGLE + "shortcut"
 # The Google types whose content exports as text, and the editor their links open.
 EDITORS = {GOOGLE + "document": "document", GOOGLE + "spreadsheet": "spreadsheets", GOOGLE + "presentation": "presentation"}
 RANK = {role: rank for rank, role in enumerate(("reader", "commenter", "writer", "fileOrganizer", "organizer", "owner"))}
+# The restrictions of a shared drive that hold here: people of the account's domain only; the drive's members only; no
+# copy or download for readers and commenters; folders shared by organizers only. adminManagedRestrictions is about changing
+# them, which no tool does. downloadRestriction is not modelled, so it is refused.
+RESTRICTIONS = {"domainUsersOnly", "driveMembersOnly", "copyRequiresWriterPermission", "sharingFoldersRequiresOrganizerPermission", "adminManagedRestrictions"}
 FILE = {
     "id", "name", "mimeType", "parents", "createdTime", "modifiedTime", "permissions", "content", "size", "description", "starred", "trashed", "version",
     "lastModifyingUser", "sharingUser", "sharedWithMeTime", "viewedByMeTime", "writersCanShare", "copyRequiresWriterPermission", "inheritedPermissionsDisabled",
@@ -63,6 +69,7 @@ LITERAL = r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\""
 QUERY = [re.compile(pattern, re.I) for pattern in (
     r"\b\w+\s*(=|!=|[<>]=?)\s*['\"].*?['\"]", r"\b\w+\s*(=|!=|>|<)\s*\d+", r"\bcontains\b", r"\bin\s+parents\b", r"\bhas\s*\{", r"\btrashed\s*!?=\s*(true|false)\b",
     r"\bstarred\s*=\s*(true|false)\b", rf"(?:^|\(|\b(?:and|or|not)\s)\s*(?:{LITERAL})\s+in\s+(?:owners|writers|readers)\s*(?:$|\)|\b(?:and|or)\b)",
+    r"\bname\s*(=|contains)\b", r"\bmimeType\s*(=|!=)\b",
 )]
 # drive_helpers.DRIVE_V2_TO_V3_QUERY_FIELD_MAP
 V2_FIELDS = {"title": "name", "createddate": "createdTime", "modifieddate": "modifiedTime", "lastviewedbymedate": "viewedByMeTime"}
@@ -145,10 +152,25 @@ class Drive(App):
     # ------------------------------------------------------------------------------------------------
     # The data.
 
-    def check(self) -> None:
+    def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
+        """The connector takes null for an argument it can do without, and camelCase for its names (core/portable_schema_middleware.py,
+        core/camel_case_middleware.py), but not two spellings of one."""
+        known, needed = tool["inputSchema"]["properties"], tool["inputSchema"].get("required", [])
+        names = {key: key if key in known else re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", key).lower() for key in arguments}
+        spelled = {key: name if name in known and list(names.values()).count(name) == 1 else key for key, name in names.items()}
+        return {
+            spelled[key]: value for key, value in arguments.items()
+            if not (value is None and spelled[key] in known and spelled[key] not in needed and "default" not in known[spelled[key]])
+        }
+
+    def check_state(self) -> None:
         state = self.state
         if set(state) != {"user", "root", "people", "groups", "drives", "files"}:
             raise ValueError(f"the data must hold exactly user, root, people, groups, drives and files, not {sorted(state)}")
+        texts = {"type": "array", "items": {"type": "string"}}
+        if found := problem({"properties": {"user": {"type": "string"}, "people": {"additionalProperties": {"type": "string"}}, "groups": {"additionalProperties": texts}}}, state, "the data", {}):
+            raise ValueError(found)
+        self.groups = {email.lower(): members for email, members in state["groups"].items()}
         # Every item by its id: the files, and the folders they are in at the top, My Drive's root and each shared
         # drive, whose permissions are its members.
         mine = {"id": state["root"], "name": "My Drive", "mimeType": FOLDER, "permissions": [{"type": "user", "role": "owner", "emailAddress": state["user"]}]}
@@ -159,6 +181,9 @@ class Drive(App):
         for drive in state["drives"]:
             if extra := set(drive) - {"id", "name", "createdTime", "permissions", "hidden", "restrictions"}:
                 raise ValueError(f"shared drive {drive['id']} has unknown fields: {sorted(extra)}")
+            limits = drive.get("restrictions", {})
+            if (extra := set(limits) - RESTRICTIONS) or not all(isinstance(on, bool) for on in limits.values()):
+                raise ValueError(f"shared drive {drive['id']} has restrictions that are not modelled: {sorted(extra) or limits}")
         for file in state["files"]:
             if (extra := set(file) - FILE) or (missing := {"id", "name", "mimeType", "createdTime", "modifiedTime", "permissions"} - set(file)):
                 raise ValueError(f"file {file.get('id')} has unknown fields {sorted(extra)}" if extra else f"file {file.get('id')} has no {sorted(missing)}")
@@ -167,6 +192,8 @@ class Drive(App):
                 raise ValueError(f"file {file['id']} must have at most one parent, a folder of the data: {parents}")
             if file["mimeType"] == SHORTCUT and file["shortcutDetails"]["targetId"] not in self.items:
                 raise ValueError(f"shortcut {file['id']} points at no item of the data")
+            if "inheritedPermissionsDisabled" in file and file["mimeType"] != FOLDER:
+                raise ValueError(f"file {file['id']} is no folder, which alone has limited access")
             if file["mimeType"] in (FOLDER, SHORTCUT) and {"content", "size"} & set(file):
                 raise ValueError(f"file {file['id']} is a folder or a shortcut, which has no content")
             for time in ("createdTime", "modifiedTime", "sharedWithMeTime", "viewedByMeTime"):
@@ -175,6 +202,8 @@ class Drive(App):
             path = self.path(item)
             for permission in item["permissions"]:
                 self.check_permission(item, permission, path[-1]["id"] in self.drives)
+                if self.barred(item, permission):
+                    raise ValueError(f"item {item['id']} gives {permission} against its shared drive's restrictions")
             given = [grantee(permission) for permission in item["permissions"]]
             if len(set(given)) != len(given):
                 raise ValueError(f"item {item['id']} gives someone two permissions")
@@ -189,7 +218,7 @@ class Drive(App):
             raise ValueError(f"item {item['id']} has a {kind} permission with the fields {sorted(permission)}")
         if role not in roles:
             raise ValueError(f"item {item['id']} gives the role {role}; it may give {', '.join(roles)}")
-        if kind in ("user", "group") and (kind == "group") != (permission["emailAddress"] in self.state["groups"]):
+        if kind in ("user", "group") and (kind == "group") != (permission["emailAddress"].lower() in self.groups):
             raise ValueError(f"item {item['id']} names {permission['emailAddress']} a {kind}, which groups contradicts")
         if "expirationTime" in permission:
             instant(permission["expirationTime"])
@@ -223,12 +252,18 @@ class Drive(App):
     def permissions(self, item: dict) -> list[dict]:
         """Everyone's permission on the item as Drive lists it: its own and the inherited ones, one a grantee, with the
         highest role. ``direct`` is the one given here, ``inherited`` the highest role from above, and
-        ``inheritedFrom`` the items it comes from (shown only in a shared drive, as Drive does)."""
+        ``inheritedFrom`` the items it comes from (shown only in a shared drive, as Drive does). On a folder with limited
+        access, the inherited ones but the organizers' are ``view`` metadata: they see the folder and don't open it."""
         found: dict[str, dict] = {}
-        closed, shared = False, self.drive(item)
+        # What limited access leaves of the permissions from above: on the folder itself the view, inside it nothing.
+        limit, shared = None, self.drive(item)
         for place in self.path(item):
             for given in place["permissions"]:
-                if "expirationTime" in given and instant(given["expirationTime"]) <= instant(self.now) or closed and given["role"] != "organizer":
+                if "expirationTime" in given and instant(given["expirationTime"]) <= instant(self.now):
+                    continue
+                if limit and given["role"] != "organizer":
+                    if limit == "metadata":
+                        found.setdefault(grantee(given), {**given, "role": "reader", "view": "metadata", "id": grantee(given), "direct": None, "inherited": None, "inheritedFrom": [place["id"]] if shared else []})
                     continue
                 here = found.setdefault(grantee(given), {**given, "id": grantee(given), "direct": None, "inherited": None, "inheritedFrom": []})
                 if place is item:
@@ -242,8 +277,10 @@ class Drive(App):
                 if here["direct"] is None and here["role"] == "owner" or RANK[role] > RANK[here["role"]]:
                     here["role"] = role
                     here.pop("expirationTime", None)
+                    here.pop("view", None)
                     here.update({key: given[key] for key in ("expirationTime",) if key in given})
-            closed = closed or place.get("inheritedPermissionsDisabled", False)
+            if place.get("inheritedPermissionsDisabled", False):
+                limit = "metadata" if place is item else "nothing"
         return list(found.values())
 
     def reaches(self, permission: dict) -> bool:
@@ -257,21 +294,51 @@ class Drive(App):
         """The email itself, and for a group its members and theirs."""
         if email not in seen:
             seen.add(email)
-            for member in self.state["groups"].get(email, []):
+            for member in self.groups.get(email.lower(), []):
                 self.members(member, seen)
         return {member.lower() for member in seen}
 
     def role(self, item: dict) -> str | None:
-        """The account's highest role on the item; None without access."""
-        return max((permission["role"] for permission in self.permissions(item) if self.reaches(permission)), key=RANK.get, default=None)
+        """The account's highest role on the item; None without access to its content."""
+        return max((given["role"] for given in self.permissions(item) if "view" not in given and self.reaches(given)), key=RANK.get, default=None)
+
+    def sees(self, item: dict) -> bool:
+        """Whether the item is there for the account, opened or not."""
+        return any(self.reaches(given) for given in self.permissions(item))
 
     def may(self, item: dict, role: str) -> bool:
         return RANK.get(self.role(item), -1) >= RANK[role]
 
     def may_share(self, item: dict) -> bool:
         if self.drive(item):
-            return self.may(item, "organizer" if item["id"] in self.drives else "fileOrganizer" if item["mimeType"] == FOLDER else "writer")
+            managed = item["id"] in self.drives or self.restricted(item, "sharingFoldersRequiresOrganizerPermission")
+            return self.may(item, "writer" if item["mimeType"] != FOLDER else "organizer" if managed else "fileOrganizer")
         return self.may(item, "writer" if item.get("writersCanShare", True) else "owner")
+
+    def restricted(self, item: dict, restriction: str) -> bool:
+        """Whether the item's shared drive has the restriction."""
+        return any(drive["id"] == self.drive(item) and drive.get("restrictions", {}).get(restriction, False) for drive in self.state["drives"])
+
+    def barred(self, item: dict, given: dict) -> bool:
+        """Whether the shared drive's restrictions forbid the permission on the item. Its domain is the account's, which
+        could not be in it otherwise; its members are those of its own permissions."""
+        named = given["domain"] if given["type"] == "domain" else given.get("emailAddress", "").rpartition("@")[2]
+        if self.restricted(item, "domainUsersOnly") and named.lower() != self.state["user"].rpartition("@")[2].lower():
+            return True
+        if item["id"] in self.drives or not self.restricted(item, "driveMembersOnly"):
+            return False
+        members = {member for own in self.drives[self.drive(item)]["permissions"] for member in self.members(own["emailAddress"], set())}
+        return given.get("emailAddress", "").lower() not in members
+
+    def bar(self, drive: str) -> None:
+        """Takes from the shared drive's items the permissions its restrictions forbid, after an item or a membership changed."""
+        for file in self.state["files"]:
+            if self.drive(file) == drive:
+                file["permissions"] = [given for given in file["permissions"] if not self.barred(file, given)]
+
+    def locked(self, file: dict) -> bool:
+        """Whether the account may not copy or download the file, by its setting or its shared drive's."""
+        return (file.get("copyRequiresWriterPermission", False) or self.restricted(file, "copyRequiresWriterPermission")) and not self.may(file, "writer")
 
     def visible_permissions(self, item: dict) -> list[dict] | None:
         """drive_helpers.visible_permissions: None when Drive hides them from the account."""
@@ -287,7 +354,7 @@ class Drive(App):
     def get(self, file_id: str) -> dict:
         """files.get"""
         item = self.items.get(self.state["root"] if file_id == "root" else file_id)
-        if item is None or self.role(item) is None:
+        if item is None or not self.sees(item):
             raise HttpError(404, "notFound", f"File not found: {file_id}.", f"files/{file_id}", "fileId")
         return item
 
@@ -373,7 +440,7 @@ class Drive(App):
         if not self.may(folder, "writer"):
             raise HttpError(403, "insufficientParentPermissions", "Insufficient permissions for the specified parent.")
         file = {
-            "id": "1" + base64.urlsafe_b64encode(hashlib.sha256(f"file {self.count()}".encode()).digest()).decode()[:32], "name": name, "mimeType": mime_type, "parents": [folder["id"]],
+            "id": "1" + base64.urlsafe_b64encode(hashlib.sha256(f"file {self.new_number()}".encode()).digest()).decode()[:32], "name": name, "mimeType": mime_type, "parents": [folder["id"]],
             "createdTime": self.now, "modifiedTime": self.now, "lastModifyingUser": self.state["user"],
             "permissions": [] if self.drive(folder) else [{"type": "user", "role": "owner", "emailAddress": self.state["user"]}], **fields,
         }
@@ -400,18 +467,25 @@ class Drive(App):
         new = self.drive(target)
         if file in self.path(target):
             raise HttpError(403, "cannotMoveIntoDescendant", "A folder cannot be moved into itself or a folder inside it.", f"files/{file['id']}")
-        # ref-roles: within a shared drive a fileOrganizer or organizer moves items, out of one only an organizer.
-        self.need(self.may(file, "writer" if old is None else "fileOrganizer" if old == new else "organizer"), file)
+        # ref-roles: within a shared drive a fileOrganizer or organizer moves items, out of one only an organizer, by a role
+        # on a folder the item is in, not on the item.
+        self.need(self.may(self.items[current[0]], "fileOrganizer" if old == new else "organizer") if old else self.may(file, "writer"), file)
         if not self.may(target, "fileOrganizer" if old and old == new else "writer"):
             raise HttpError(403, "insufficientParentPermissions", "Insufficient permissions for the specified parent.", f"files/{file['id']}")
         if new and old != new and file["mimeType"] == FOLDER:
             raise HttpError(403, "teamDrivesFolderMoveInNotSupported", "Moving folders into shared drives is not supported.", f"files/{file['id']}")
         if old and not new:
-            file["permissions"] = [*(given for given in file["permissions"] if given.get("emailAddress") != self.state["user"]), {"type": "user", "role": "owner", "emailAddress": self.state["user"]}]
+            # Whoever moves it owns it, and all that is in it. My Drive has no fileOrganizer: an editor there (undocumented).
+            owner = {"type": "user", "role": "owner", "emailAddress": self.state["user"]}
+            for moved in [inside for inside in self.state["files"] if file in self.path(inside)]:
+                others = [{**given, "role": "writer"} if given["role"] == "fileOrganizer" else given for given in moved["permissions"] if grantee(given) != grantee(owner)]
+                moved["permissions"] = [*others, owner]
         if new and not old:
             # The drive owns it now.
             file["permissions"] = [given for given in file["permissions"] if given["role"] != "owner"]
         file["parents"] = after
+        if new:
+            self.bar(new)
 
     def permission(self, item: dict, permission_id: str) -> dict:
         """permissions.get"""
@@ -448,17 +522,16 @@ class Drive(App):
 
     def grant(self, item: dict, kind: str, role: str, to: str | None, expiration: str | None = None, discovery: bool | None = None) -> dict:
         """permissions.create. For someone with a permission here already, the higher role stays."""
-        self.need(self.may_share(item), item)
-        if item["id"] in self.drives and kind in ("domain", "anyone"):
-            raise HttpError(400, "invalidSharingRequest", 'Bad Request. User message: "ACL change not allowed."', f"files/{item['id']}/permissions")
+        self.need(self.may_share(item) and item["id"] != self.state["root"], item)
         given = {"type": kind, "role": role}
-        if kind == "domain":
-            given["domain"] = to
-        elif kind != "anyone":
-            if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", to):
-                raise HttpError(400, "invalid", "The specified emailAddress is invalid or not applicable for the given permission type.", f"files/{item['id']}/permissions", "permission.emailAddress")
+        if kind != "anyone":
+            field, form = ("domain", r"[^@\s]+\.[^@\s]+") if kind == "domain" else ("emailAddress", r"[^@\s]+@[^@\s]+\.[^@\s]+")
+            if not isinstance(to, str) or not re.fullmatch(form, to):
+                raise HttpError(400, "invalid", f"The specified {field} is invalid or not applicable for the given permission type.", f"files/{item['id']}/permissions", f"permission.{field}")
             # Drive knows whether an address is a group's.
-            given |= {"type": "group" if to in self.state["groups"] else "user", "emailAddress": to}
+            given |= {field: to} if kind == "domain" else {"type": "group" if to.lower() in self.groups else "user", field: to}
+        if item["id"] in self.drives and kind in ("domain", "anyone") or self.barred(item, given):
+            raise HttpError(400, "invalidSharingRequest", 'Bad Request. User message: "ACL change not allowed."', f"files/{item['id']}/permissions")
         given |= {} if expiration is None else {"expirationTime": expiration}
         given |= {"allowFileDiscovery": True} if discovery and kind in ("domain", "anyone") else {}
         self.check_expiration(item, given)
@@ -467,7 +540,7 @@ class Drive(App):
             given["role"] = before["role"]
         return self.set_direct(item, given)
 
-    def update_permission(self, item: dict, permission_id: str, role: str, expiration: str | None = None) -> dict:
+    def update_permission(self, item: dict, permission_id: str, role: str, expiration: str | None = None, discovery: bool | None = None) -> dict:
         """permissions.update"""
         self.need(self.may_share(item), item)
         held = self.permission(item, permission_id)
@@ -476,6 +549,8 @@ class Drive(App):
             self.inherited(item, permission_id)
         fields = {key: value for key, value in (held["direct"] or held).items() if key in ("type", "emailAddress", "domain", "expirationTime", "allowFileDiscovery")}
         given = fields | {"role": role} | ({} if expiration is None else {"expirationTime": expiration})
+        if discovery is False:
+            given.pop("allowFileDiscovery", None)
         self.check_expiration(item, given)
         return self.set_direct(item, given)
 
@@ -486,6 +561,8 @@ class Drive(App):
         if held["direct"] is None:
             self.inherited(item, permission_id)
         item["permissions"].remove(held["direct"])
+        if item["id"] in self.drives:
+            self.bar(item["id"])
         self.bump(item)
 
     def inherited(self, item: dict, permission_id: str) -> None:
@@ -555,7 +632,7 @@ class Drive(App):
         mime = file["mimeType"]
         if mime.startswith(GOOGLE) and mime not in EDITORS:
             raise HttpError(403, "fileNotDownloadable", "Only files with binary content can be downloaded. Use Export with Docs Editors files.", f"files/{file['id']}", "alt")
-        if file.get("copyRequiresWriterPermission") and not self.may(file, "writer"):
+        if self.locked(file):
             raise HttpError(403, "cannotDownloadFile", "This file cannot be downloaded by the user.", f"files/{file['id']}")
         if "content" in file:
             text = file["content"]
@@ -661,6 +738,9 @@ class Drive(App):
             if given:
                 raise Refused("Folders cannot contain file content. Remove 'content', 'base64_content', and 'fileUrl' when creating a folder, or use a different mime_type.")
             return self.new_folder(user_google_email, file_name, folder_id)
+        for name, value in (("content_mime_type", content_mime_type), ("base64_sha256", base64_sha256)):
+            if value is not None and base64_content is None and (content is not None or fileUrl):
+                raise Refused(f"'{name}' can only be used with 'base64_content'.")
         self.no_transfer(fileUrl=fileUrl, base64_content=base64_content)
         if content is None:
             raise Refused("You must provide one of 'content', 'fileUrl', or 'base64_content'.")
@@ -714,7 +794,7 @@ class Drive(App):
     @tool
     def check_drive_file_public_access(self, user_google_email, file_name, drive_id=None):
         escaped = file_name.replace("\\", "\\\\").replace("'", "\\'")
-        files, _ = self.listed(f"name = '{escaped}' and trashed=false", 10, None, drive_id, True, None if drive_id else "allDrives", None)
+        files, _ = self.listed(f"name = '{escaped}' and trashed=false", 10, None, drive_id, True, None if drive_id else "user", None)
         if not files:
             return f"No file found with name '{file_name}'"
         parts = []
@@ -882,7 +962,7 @@ class Drive(App):
         if not at:
             return
         try:
-            valid = re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})", at) and instant(at)
+            valid = isinstance(at, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})", at) and instant(at)
         except ValueError:
             valid = None
         if not valid:
@@ -914,7 +994,7 @@ class Drive(App):
             raise Refused("new_owner_email is required for 'transfer_owner' action")
         file = self.resolve(file_id)
         self.need(self.owner(file) == self.state["user"] and file["id"] != self.state["root"], file)
-        if to in self.state["groups"] or to not in self.state["people"]:
+        if to.lower() in self.groups or to not in self.state["people"]:
             raise HttpError(400, "invalidSharingRequest", 'Bad Request. User message: "ACL change not allowed."', f"files/{file['id']}/permissions")
         previous = self.state["user"]
         if to != previous:
@@ -928,7 +1008,7 @@ class Drive(App):
     @tool
     def copy_drive_file(self, user_google_email, file_id, parent_folder_id, copy_comments, new_name=None):
         file, folder = self.resolve(file_id), self.folder(parent_folder_id)
-        if file["mimeType"] == FOLDER or file.get("copyRequiresWriterPermission") and not self.may(file, "writer"):
+        if file["mimeType"] == FOLDER or self.locked(file):
             raise HttpError(403, "cannotCopyFile", "This file cannot be copied by the user.", f"files/{file['id']}/copy")
         copy = self.create(new_name or f"Copy of {file['name']}", file["mimeType"], folder, **{key: file[key] for key in ("content", "size", "description", "properties") if key in file})
         return "\n".join([
@@ -943,8 +1023,10 @@ class Drive(App):
         if link_sharing not in (None, "off", "reader", "commenter", "writer"):
             raise Refused(f"Invalid link_sharing '{link_sharing}'. Must be one of: commenter, off, reader, writer")
         file, changes = self.resolve(file_id), []
-        self.need(writers_can_share is None or self.may(file, "owner"), file)
-        self.need(copy_requires_writer_permission is None or file["id"] in self.items.keys() - self.drives.keys() - {self.state["root"]} and self.may(file, "writer"), file)
+        # My Drive's root and a shared drive have no such settings.
+        plain = file["id"] != self.state["root"] and file["id"] not in self.drives
+        self.need(writers_can_share is None or plain and self.may(file, "owner"), file)
+        self.need(copy_requires_writer_permission is None or plain and self.may(file, "writer"), file)
         if writers_can_share is not None:
             file["writersCanShare"] = writers_can_share
             changes.append(f"  - Editors sharing: {'allowed' if writers_can_share else 'restricted to owner'}")
@@ -960,7 +1042,7 @@ class Drive(App):
                     self.delete_permission(file, anyone["id"])
                 changes.append(f"  - Link sharing: {'disabled (restricted to specific people)' if anyone else 'already off (no change)'}")
             elif anyone:
-                self.update_permission(file, anyone["id"], link_sharing)
+                self.update_permission(file, anyone["id"], link_sharing, discovery=False)
                 changes.append(f"  - Link sharing: updated to '{link_sharing}'")
             else:
                 self.grant(file, "anyone", link_sharing, None)
@@ -1027,7 +1109,7 @@ class Query:
             return lambda file: folder in self.drive.shown_parents(file)
         email = (self.drive.state["user"] if value == "me" else value).lower()
         least = {"owners": "owner", "writers": "writer", "readers": "reader"}[field]
-        return lambda file: any(given.get("emailAddress", "").lower() == email and RANK[given["role"]] >= RANK[least] for given in self.drive.permissions(file))
+        return lambda file: any("view" not in given and given.get("emailAddress", "").lower() == email and RANK[given["role"]] >= RANK[least] for given in self.drive.permissions(file))
 
     def compared(self, field: str):
         if self.shared_drives and field not in ("name", "createdTime", "hidden"):
@@ -1044,7 +1126,9 @@ class Query:
         if field == "properties":
             self.next("has"), self.next("{"), self.next("key"), self.next("=")
             key = self.text(self.next())
-            self.next("and"), self.next("value"), self.next("=")
+            if self.next("and", "}") == "}":
+                return lambda file: key in file.get("properties", {})
+            self.next("value"), self.next("=")
             value = self.text(self.next())
             self.next("}")
             return lambda file: file.get("properties", {}).get(key) == value
@@ -1092,6 +1176,6 @@ class Query:
     def visibility(self, file: dict) -> str:
         """The widest the file is open."""
         for kind in ("anyone", "domain"):
-            if given := [permission for permission in self.drive.permissions(file) if permission["type"] == kind]:
+            if given := [permission for permission in self.drive.permissions(file) if permission["type"] == kind and "view" not in permission]:
                 return kind + ("CanFind" if given[0].get("allowFileDiscovery") else "WithLink")
         return "limited"
