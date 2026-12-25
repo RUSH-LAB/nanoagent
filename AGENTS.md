@@ -8,7 +8,7 @@
 
 **Every task follows the rule in README.md.**
 
-**Keep the layout.** The benchmark's Python is the few files in `benchmark/`, with `benchmark/pi-runner/`, and one `app.py` a simulated app in `apps/<app>/`, beside its `connector.json` and any licence; what apps share is in `benchmark/apps.py`. No packages, `src/`, tests or example steps, and no Python at the root. A report's script lives beside its report and runs with `uv run`: the paper's, the report template's (`appendix/announcement/report-template/`) and each student's copy of it (`appendix/student-final-submissions/reports/<NetID>/`).
+**Keep the layout.** The benchmark's Python is the few files in `benchmark/`, with `benchmark/pi-runner/`, and one `app.py` a simulated app in `apps/<app>/`, beside its `connector.json` and any licence; what apps share is in `benchmark/apps.py`, and the data warehouses' SQL in `benchmark/sql.py`. No packages, `src/`, tests or example steps, and no Python at the root. A report's script lives beside its report and runs with `uv run`: the paper's, the report template's (`appendix/announcement/report-template/`) and each student's copy of it (`appendix/student-final-submissions/reports/<NetID>/`).
 
 **Leave `appendix/stale/` alone.** It holds the old submissions and the tasks no longer worked on, and their reviews. Never read, search or edit it unless the user asks or a skill names a file in it.
 
