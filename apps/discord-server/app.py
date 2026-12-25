@@ -18,7 +18,7 @@ What Discord does follows its documentation (github.com/discord/discord-api-docs
     its own; a bot grants and takes only roles below its own highest one (topics/permissions);
   * a channel's name has 1 to 100 characters, its topic at most 1024 (resources/channel);
   * an event's name has 1 to 100 characters, its description at most 1000, its location at most 100. One held elsewhere needs
-    a location and an end, one in a voice channel the permission to connect. SCHEDULED may become ACTIVE or CANCELED, ACTIVE only
+    a location and an end, one in a voice channel the permission to connect, also to change it. SCHEDULED may become ACTIVE or CANCELED, ACTIVE only
     COMPLETED, and the last two are final (resources/guild-scheduled-event).
 
 What none of these settles, and the choice made here:
@@ -48,10 +48,13 @@ The data file, whose ids are Discord's (17 to 19 digits, as text; the time in on
   * ``events``: {id, name, start, creator, interested}, ``interested`` members' ids, with a ``channel`` (VOICE) or a ``location`` and an
     ``end``, maybe ``description``, and ``active`` when it has begun, as it must have if ``start`` is past.
 
-Times are UTC, as 2026-12-21T09:14:05. A message is {id, at, from, text}, its ``id`` a number up to a million no other message has, growing
+Times are UTC, as 2026-12-21T09:14:05. A message is {id, at, from, text}, its ``id`` a number up to two million no other message has, growing
 with time in each chat; the agent sees the id Discord would give it, made of both. Its text is as Discord keeps it (<@id> for a person, <@&id> for a
 role, <#id> for a channel). Maybe ``reply_to``, an earlier message's id in the same chat, which is the long id, as a text, once that message is deleted;
 and ``reactions``, {emoji: [ids of members]}. What calls add or change has the same form.
+
+The data cannot say: another permission changed for one channel than writing there; that the bot sees no channel; that a role is an integration's, which Discord lets nobody
+give; or that a thread is private, so leave private ones out.
 """
 
 import json
@@ -67,7 +70,7 @@ LONGEST_TEXT, LONGEST_NAME, LONGEST_TOPIC, LONGEST_DESCRIPTION, LONGEST_PLACE = 
 # The permissions used here, by JDA's names, and their bits.
 PERMISSIONS = {
     "ADMINISTRATOR": 3, "MANAGE_CHANNEL": 4, "MESSAGE_ADD_REACTION": 6, "MESSAGE_SEND": 11, "MESSAGE_MANAGE": 13, "MESSAGE_HISTORY": 16,
-    "VOICE_CONNECT": 20, "MANAGE_ROLES": 28, "MANAGE_EVENTS": 33, "MESSAGE_SEND_IN_THREADS": 38, "CREATE_SCHEDULED_EVENTS": 44,
+    "VIEW_CHANNEL": 10, "VOICE_CONNECT": 20, "MANAGE_ROLES": 28, "MANAGE_EVENTS": 33, "MESSAGE_SEND_IN_THREADS": 38, "CREATE_SCHEDULED_EVENTS": 44,
 }
 NO_COLOR = 0x1FFFFFFF
 # Where channels of a type are listed in their category; one's own category is before them.
@@ -182,6 +185,7 @@ class Discord(App):
             need(made(item["id"]) <= self.now, f"the id {item['id']} is of a time after the start of the run's date")
             need(not blank(item.get("name", "-")) and len(item.get("name", "")) <= LONGEST_NAME, f"{item['id']}: a name has 1 to {LONGEST_NAME} characters")
         need(server["owner"] in self.members and self.members.get(state["bot"], {}).get("bot"), "server.owner and bot are members' ids, and the bot has bot: true")
+        need(server["owner"] != state["bot"], "the bot cannot own the server")
         names = [member["name"].casefold() for member in state["members"]]
         need(len(set(names)) == len(names), "two members have the same name")
         for member in state["members"]:
@@ -189,6 +193,7 @@ class Discord(App):
             need(made(server["id"]) <= moment(member["joined"], where) <= self.now, f"{where} joined before the server was made, or after the start of the run's date")
             need(len(set(member["roles"])) == len(member["roles"]) and set(member["roles"]) <= set(self.roles) - {server["id"]}, f"{where}: roles are ids of roles, each once, without @everyone")
             need(not any(blank(member.get(key, "-")) for key in ("nick", "global_name")), f"{where} has an empty nick or global_name")
+        need(not state["channels"] or self.allowed("VIEW_CHANNEL"), "the bot needs VIEW_CHANNEL in one of its roles to see the channels")
 
         numbers: set[int] = set()
         for channel in state["channels"]:
@@ -617,6 +622,8 @@ class Discord(App):
         if role["id"] not in member["roles"]:
             raise refuse(f"{member['name']} does not have the role {role['name']}. Nothing was changed.")
         member["roles"].remove(role["id"])
+        if not self.allowed("VIEW_CHANNEL"):
+            raise refuse("Without this role the bot would see no channel any more, which is not supported here. Nothing was changed.")
         return said(f"Successfully removed role **{role['name']}** from user **{member['name']}** (ID: {member['id']})")
 
     # ------------------------------------------------------------------------------------------------
@@ -708,6 +715,8 @@ class Discord(App):
         event = self.event(eventId)
         if not (event["creator"] == self.state["bot"] and self.allowed("CREATE_SCHEDULED_EVENTS")):
             self.allow("MANAGE_EVENTS")
+        if "channel" in event:
+            self.allow("VOICE_CONNECT")
         changes = self.details(name, description, location)
         if scheduledStartTime:
             changes["start"] = self.moment(scheduledStartTime)
@@ -725,10 +734,10 @@ class Discord(App):
             raise refuse("Cannot update start time or location of non-scheduled event!", "It has begun.")
         if "location" in changes and "channel" in event:
             if "end" not in event:
-                raise refuse("Missing required parameter: End Time", "This event is in a voice channel and has no end, which one elsewhere needs. Create a new one with a location and an end, and cancel this one.")
+                raise refuse("Missing required parameter: End Time", "This event is in a voice channel and has no end, which one elsewhere needs.")
             dropped = {"channel"}
         if "end" in event and changes.get("start", "") >= event["end"]:
-            raise refuse("Cannot schedule event to end before starting!", f"It ends at {java(event['end'])}, which this tool cannot change. Create a new event, and cancel this one.")
+            raise refuse("Cannot schedule event to end before starting!", f"It ends at {java(event['end'])}, which this tool cannot change.")
         if status in ("3", "4"):
             self.state["events"].remove(event)
         elif all(event.get(key) == value for key, value in changes.items()):
