@@ -69,7 +69,8 @@ NPM = HERE / "harnesses-npm/node_modules"
 NPM_PACKAGES = {"claude": "@anthropic-ai/claude-code", "codex": "@openai/codex", "dsh": "@deepseek-ai/dsh"}
 PROTOCOL = "taskbench.runner.v1"
 STDERR_LIMIT = 64 * 1024
-STREAM_LIMIT = 1024 * 1024
+# The longest line a runner may print: an event with a picture the agent looked at is several MB.
+STREAM_LIMIT = 64 * 1024 * 1024
 OPENROUTER_HOST = "openrouter.ai"
 # The kinds of note a runner reports (see the module header).
 NOTES = {"injected", "error", "retry", "compaction"}
