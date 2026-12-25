@@ -46,6 +46,8 @@ Where Southwest's pages settle nothing, the choice made here is this:
   * a booking of children under 12 alone is refused: no tool books the service they need. Paying is by the card Southwest has on
     file; points are shown and cannot be spent;
   * the calendar's round trip is the cheapest pair of flights, ``nights`` apart, as on the platform;
+  * list_airports finds the airports that have every word of a search. When none has, partial_matches are those that lack the
+    fewest: San Francisco for San Jose;
   * a status is what the data says of the flight, or by the clock Scheduled, Departed or Arrived.
 
 The data file: ``user`` {email, first_name, last_name, rapid_rewards_number}, maybe phone, points_balance and tier; ``zone``,
@@ -86,6 +88,8 @@ MOST = 8  # travelers on a booking
 ALONE = 12  # the age from which one may travel alone
 LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # of a confirmation code
 ID = {"type": "string", "pattern": r"^[\w.-]{1,40}$"}
+# The words of a search that name no place.
+IDLE = {"airport", "airports", "flight", "flights", "from", "in", "near", "the", "to"}
 TEXT = {"type": "string", "pattern": r"[^ \n]", "maxLength": 300}
 EMAIL = {"type": "string", "pattern": r"^[^\s@]+@[^\s@]+\.[^\s@]+$"}
 CODE = {"type": "string", "pattern": "^[A-Z]{3}$"}
@@ -520,11 +524,19 @@ class Southwest(App):
         return {"user": {key: self.state["user"].get(key) for key in ("email", *NAME, "phone", "rapid_rewards_number", "points_balance", "tier")}}
 
     def list_airports(self, search: str | None = None) -> dict[str, Any]:
-        found = sorted(self.state["airports"], key=lambda airport: airport["code"])
-        if search and terms(search):
-            fit = {airport["code"]: hits(search, *(airport[key] for key in ("code", "city", "name", "country")), airport.get("state", ""), *airport.get("other_names", []), start=True) for airport in found}
-            found = sorted((airport for airport in found if fit[airport["code"]]), key=lambda airport: -fit[airport["code"]])
-        return {"airports": [self.place(airport["code"]) for airport in found]}
+        # IN, or an "in" at the end, is Indiana. A word of two letters, such as ME, must be there whole.
+        said = terms(search or "")
+        asked = [term for term in said if not set(words(term)) <= IDLE or term.strip(",.") == "IN" or words(term) == words(said[-1]) == ["in"]]
+        whole = any(len("".join(words(term))) < 3 for term in asked)
+        fit = {
+            code: hits(" ".join(asked), *(airport[key] for key in ("code", "city", "name", "country")), airport.get("state", ""), *airport.get("other_names", []), start=not whole)
+            for code, airport in sorted(self.airports.items())
+        }
+        most = max(fit.values(), default=0)
+        best = [self.place(code) for code, found in fit.items() if found == most]
+        if most == len(asked):
+            return {"airports": best}
+        return {"airports": []} | ({"partial_matches": best} if most else {})
 
     def get_airport(self, code: str) -> dict[str, Any]:
         return self.place(self.airport(code))
