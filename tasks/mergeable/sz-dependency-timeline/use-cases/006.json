@@ -1,6 +1,7 @@
 {
   "prompt": "Can you sanity check the turnover dates for the Riverside clinic fit-out? I've attached the site programme and the controls contractor's export. Controls Checkout is now eight working days. I need the start and finish for Controls Checkout, Fire Signoff and Clinic Handover, plus the whole programme length in working days.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "site-programme.csv": "use-cases/files/006/site-programme.csv",
     "controls-programme.csv": "use-cases/files/006/controls-programme.csv"

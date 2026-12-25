@@ -1,6 +1,7 @@
 {
   "prompt": "Snowed in and finally getting to the Appalachia batch. Could you clean the first two December shards using the config in the folder, save the cleaned files, and tell me how many tokens each one lost? An overall figure too.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pipeline_config.json": "use-cases/files/006/pipeline_config.json",
     "protected_terms.txt": "use-cases/files/006/protected_terms.txt",

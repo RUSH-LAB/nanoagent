@@ -1,6 +1,7 @@
 {
   "prompt": "I'm drawing the overview figure for our survey: a Venn diagram with circles for large language model, question answering and retrieval augmented generation. Our tagged paper list is attached. Which papers land in each of the seven regions?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "papers.csv": "use-cases/files/002/papers.csv"
   }

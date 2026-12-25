@@ -1,6 +1,7 @@
 {
   "prompt": "I'm sending the tidewatch source to a reviewer at NOAA tomorrow. Can you make the checksum manifest for it? The project is in the tidewatch folder.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "tidewatch/.gitignore": "use-cases/files/001/tidewatch/.gitignore",
     "tidewatch/CHANGELOG.md": "use-cases/files/001/tidewatch/CHANGELOG.md",

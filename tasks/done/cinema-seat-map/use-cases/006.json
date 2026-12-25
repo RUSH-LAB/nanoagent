@@ -1,6 +1,7 @@
 {
   "prompt": "Last minute plan, six of us want to catch the Friday night showing. Can you find us seats? Screenshot attached.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "seatmap.png": "use-cases/files/006/seatmap.png"
   }

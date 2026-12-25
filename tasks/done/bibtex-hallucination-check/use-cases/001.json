@@ -1,6 +1,7 @@
 {
   "prompt": "I asked ChatGPT to write the BibTeX for the related-work chapter of my thesis and it's in draft_refs.bib. Our lab keeps a checked library in library.bib, and my advisor wants every citation in the thesis to be exactly as it is there. Before I paste anything in, can you tell me which of the generated entries are real and which ones it made up or got wrong?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "library.bib": "use-cases/files/001/library.bib",
     "draft_refs.bib": "use-cases/files/001/draft_refs.bib"

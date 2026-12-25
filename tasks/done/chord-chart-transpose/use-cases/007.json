@@ -1,6 +1,7 @@
 {
   "prompt": "The pianist who wrote out Night Ferry did it in G flat, and the rest of us keep tripping over all those flats. Can you redo the chart in F sharp? It should sound exactly the same.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "night_ferry.txt": "use-cases/files/007/night_ferry.txt"
   }

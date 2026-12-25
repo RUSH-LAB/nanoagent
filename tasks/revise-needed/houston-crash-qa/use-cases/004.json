@@ -1,6 +1,7 @@
 {
   "prompt": "For my report on the Beltway I need the median hour of day of the BW-8 crashes in the attached study export. The file has the other freeways in it too.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "bw8_study_export.csv": "use-cases/files/004/bw8_study_export.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Union City and Fremont are both shut this weekend for the track replacement work. Can I still get from Castro Valley down to Berryessa on BART? If so, fastest way and minutes please. Feed attached.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/009/google_transit.zip"
   }

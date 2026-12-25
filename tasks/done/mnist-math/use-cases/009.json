@@ -1,6 +1,7 @@
 {
   "prompt": "Our school fair takings are on the cash form, fair_form.png, in pounds, and the line underneath is how many classes we're splitting it between. How many whole pounds does each class get, and how much is left over?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fair_form.png": "use-cases/files/009/fair_form.png"
   }

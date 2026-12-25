@@ -1,6 +1,7 @@
 {
   "prompt": "Here's the Nasdaq-100 data for the week ending Friday, October 16, 2026. Which stocks dropped 5% or more that week, and by how much?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "SODWeightings_20261009_NDX.xlsx": "use-cases/files/001/SODWeightings_20261009_NDX.xlsx",
     "notices.txt": "use-cases/files/001/notices.txt",

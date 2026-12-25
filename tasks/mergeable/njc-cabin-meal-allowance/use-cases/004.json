@@ -1,6 +1,7 @@
 {
   "prompt": "Marc Tremblay, Paris assembly, hotel. Leaves the office at 12:15 on December 6 and is home at quarter to six on the 9th. Provided: dinner on the flight over on the 6th, breakfast on the 7th, lunch on the 8th, lunch on the 9th. Itinerary attached. He emailed me this:\n\n\"Toronto to Montreal plus the overnight to Paris is exactly nine hours, which is the business-class limit, so business on both legs please. They serve dinner on the Paris flight but I'd rather eat at the airport, so please include dinner on the 6th. And I'm home at quarter to six on the 9th, so dinner that day too.\"\n\nWhat do I book, and what does he actually get?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Toronto",
   "files": {
     "itinerary.csv": "use-cases/files/004/itinerary.csv"
   }

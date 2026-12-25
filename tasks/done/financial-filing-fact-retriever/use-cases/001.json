@@ -1,6 +1,7 @@
 {
   "prompt": "What were Freshpet's total assets at the end of fiscal 2025? I copied the statement pages out of their last few 10-Ks and 10-Qs as text, they're attached.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "freshpet-10k-2024.txt": "use-cases/files/001/freshpet-10k-2024.txt",
     "freshpet-10k-2025.txt": "use-cases/files/001/freshpet-10k-2025.txt",

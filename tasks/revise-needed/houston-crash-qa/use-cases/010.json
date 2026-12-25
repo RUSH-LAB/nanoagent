@@ -1,6 +1,7 @@
 {
   "prompt": "Our board member keeps saying the Beltway is deadly in the fog at night. Going by the attached 2024 crash records, how many fatal crashes actually happened on BW-8 in fog at night?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "beltway_crash_records_2024.csv": "use-cases/files/010/beltway_crash_records_2024.csv"
   }

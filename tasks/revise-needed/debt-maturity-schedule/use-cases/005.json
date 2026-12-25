@@ -1,6 +1,7 @@
 {
   "prompt": "Why do consolidated maturities drop so much from 2027 to 2028? Give me the signed change for each business and the consolidated change in millions, using 2028 less 2027. Label them Machinery, Financial products and Consolidated.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "caterpillar-maturities.csv": "use-cases/files/005/caterpillar-maturities.csv"
   }

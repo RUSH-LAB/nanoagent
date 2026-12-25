@@ -1,6 +1,7 @@
 {
   "prompt": "My manager wants to book me economy to Nairobi for the water-monitoring workshop because, as he puts it, the five-hour wait at Heathrow splits the trip into two short flights. That doesn't sound right to me. Could you check what I'm actually entitled to? The flights are attached. I leave home at 6 pm on March 1 and get back home at 6:40 in the morning on March 5. I'm at the conference hotel, which gives us breakfast and dinner on the 2nd and nothing else. And what will my meal and incidental allowances come to?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Toronto",
   "files": {
     "itinerary.csv": "use-cases/files/003/itinerary.csv"
   }

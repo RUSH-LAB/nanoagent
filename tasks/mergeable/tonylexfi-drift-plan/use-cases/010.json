@@ -1,6 +1,7 @@
 {
   "prompt": "We ran a quick customer survey through a new form tool and it gave us the attached export. Our responses table has respondent_id as a required whole number, age and nps as optional whole numbers, comment as optional text, and completed as a required true or false. Before I append the export, what should happen to each field?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "survey_responses_export.jsonl": "use-cases/files/010/survey_responses_export.jsonl"
   }

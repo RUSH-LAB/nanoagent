@@ -1,6 +1,7 @@
 {
   "prompt": "i live in chicago and my google contacts are a mess. can you find the duplicates? export attached",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "google-contacts.csv": "use-cases/files/003/google-contacts.csv"
   }

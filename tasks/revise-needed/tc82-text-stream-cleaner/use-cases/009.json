@@ -1,6 +1,7 @@
 {
   "prompt": "Hi, could you clean the Boston shards with my pipeline config and save the output? I want the token reduction for each shard plus the overall number, listed in the same order the config has them.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pipeline_config.json": "use-cases/files/009/pipeline_config.json",
     "protected_terms.txt": "use-cases/files/009/protected_terms.txt",

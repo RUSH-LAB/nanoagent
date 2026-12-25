@@ -1,6 +1,7 @@
 {
   "prompt": "The attached {{-1m|%B}} exports include some automatic returns. Could you reconcile the bank and cash ledger by reference? I need to see which references really have entries on each side even when they net to zero.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "bank_statement.csv": "use-cases/files/007/bank_statement.csv",

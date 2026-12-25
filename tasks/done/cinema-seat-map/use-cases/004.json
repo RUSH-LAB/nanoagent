@@ -1,6 +1,7 @@
 {
   "prompt": "Me and my mum want to see the Wednesday evening film in the little studio screen. What should I book? The seat map is attached.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "booking.png": "use-cases/files/004/booking.png"
   }

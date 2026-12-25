@@ -1,6 +1,7 @@
 {
   "prompt": "The export includes a watchlist name from another desk. For FY2025 could you screen just Alderwick Mills and Elm Bay Textiles? Both have a leverage cap of 3.25x and a coverage floor of 2.75x.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Credit spreads.csv": "use-cases/files/006/Credit spreads.csv"
   }

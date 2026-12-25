@@ -1,6 +1,7 @@
 {
   "prompt": "Need final letter grades for CHEM 330 in a grades.csv. The syllabus and gradebook files are here.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "gradebook.csv": "use-cases/files/005/gradebook.csv",
     "syllabus.txt": "use-cases/files/005/syllabus.txt"

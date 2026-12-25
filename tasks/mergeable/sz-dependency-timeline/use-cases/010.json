@@ -1,6 +1,7 @@
 {
   "prompt": "The zoo team is trying to coordinate reopening the walk-through aviary. I've put the keeper, grounds and vet planning sheets in the folder. Could you send the start and finish day from kickoff for Safe Release, Path Open and Visitor Reopening, and the duration through the last job? Vet Sample Run is now five days.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "keeper-plan.csv": "use-cases/files/010/keeper-plan.csv",
     "grounds-plan.csv": "use-cases/files/010/grounds-plan.csv",

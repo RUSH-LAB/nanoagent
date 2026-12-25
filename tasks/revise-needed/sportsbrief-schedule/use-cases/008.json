@@ -1,6 +1,7 @@
 {
   "prompt": "Do the Owls have anything the week of Thanksgiving, November 23 through 29, 2026? I'm deciding whether to fly home that week. Their calendar is attached.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "ridgemont-owls.ics": "use-cases/files/008/ridgemont-owls.ics"
   }

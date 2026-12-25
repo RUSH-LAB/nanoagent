@@ -1,6 +1,7 @@
 {
   "prompt": "did anything from the bay area list turn up in this weekend's pulls?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "bay-2026-11-06.txt": "use-cases/files/002/bay-2026-11-06.txt",
     "bay-2026-11-07.txt": "use-cases/files/002/bay-2026-11-07.txt",

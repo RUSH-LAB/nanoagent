@@ -1,6 +1,7 @@
 {
   "prompt": "Ethan Cole (inventory planning manager, support center) emailed:\n\n\"The Denver inventory summit is {{+33d>sat+2d>work|%A %B %o}}. Could I fly out Saturday the {{+33d>sat+2d>work-6d>sat|%o}} instead? I'd spend the weekend at my sister's, so no hotel. If Saturday's no good, just get me there for {{+33d>sat+2d>work|%A}} under the policy. Economy.\"\n\nVictor Lam approved the trip, and Andrea Whitfield, the EVP of Supply Chain who's the officer over Inventory Planning, sent the Travel Administrator her written OK for the personal days. I searched both days, results attached. Which ticket?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"

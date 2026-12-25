@@ -1,6 +1,7 @@
 {
   "prompt": "Would the rebalance clear our mandate for NVDA, AMD, PFE, CVS and GE? The risk team wants a full exception list. Single names stop at 20%, sectors at 35%, cash must be at least 5%.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "proposal.csv": "use-cases/files/010/proposal.csv"
   }

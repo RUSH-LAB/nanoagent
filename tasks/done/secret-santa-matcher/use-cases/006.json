@@ -1,4 +1,5 @@
 {
   "prompt": "Can you do the draw for our uni friends' Secret Santa? Six of us again: Theo, Bri, Omar, Lucy, Dev and Nell. We do it on a video call as a chain, you open yours and then it's the turn of whoever you bought for, so it has to run through all six in one go. Omar and Lucy are together, and so are Dev and Nell, so no partners. And no repeats from last year, when Theo and Bri had each other, Omar had Dev, Dev had Lucy, Lucy had Nell and Nell had Omar.",
-  "verifier": "verifiers/verifier_006.py"
+  "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago"
 }

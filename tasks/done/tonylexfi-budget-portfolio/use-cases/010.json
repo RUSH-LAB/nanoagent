@@ -1,4 +1,5 @@
 {
   "prompt": "quick one for the retail sales forecast. we need footfall, card spend and app usage data, budget is $10k and max 3 vendors. scores from the bake-off: Atlas Footfall 7 (footfall, $4,000), Zephyr Card Spend 9 (card spend and app usage, $6,000), Mosaic Card Data 5 (card spend, $3,500), Quill App Metrics 4 (app usage, $2,500), Beacon Footfall 6 (footfall and app usage, $5,000) and Orbit Spend Panel 7 (card spend, $4,500, but legal hasn't approved them yet). everyone else is approved. what do we buy?",
-  "verifier": "verifiers/verifier_010.py"
+  "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago"
 }

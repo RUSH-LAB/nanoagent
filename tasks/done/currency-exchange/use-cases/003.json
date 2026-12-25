@@ -1,6 +1,7 @@
 {
   "prompt": "Our auditor flagged an old supplier invoice for 2,500 Swiss francs dated 19 April 2019 that we booked in dollars, and she wants it restated at the ECB reference rate for that date. What's the dollar amount?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "www.ecb.europa.eu",
     "data-api.ecb.europa.eu"

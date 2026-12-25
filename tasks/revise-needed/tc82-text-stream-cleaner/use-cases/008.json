@@ -1,6 +1,7 @@
 {
   "prompt": "Got three days of the Baltimore stream to prep. Please clean them like the config says, reposts and all, write out the cleaned shards and send me per-shard and total token reduction. I'm pasting the numbers into my methods section so they need to be exact.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pipeline_config.json": "use-cases/files/008/pipeline_config.json",
     "protected_terms.txt": "use-cases/files/008/protected_terms.txt",

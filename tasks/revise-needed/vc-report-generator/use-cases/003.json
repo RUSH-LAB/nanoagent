@@ -1,6 +1,7 @@
 {
   "prompt": "twitch, as of 2026. competitors in the attached export, score and rec. partner wants it by end of day",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "companies.csv": "use-cases/files/001/companies.csv"
   }

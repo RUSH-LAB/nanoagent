@@ -1,6 +1,7 @@
 {
   "prompt": "Pretty sure I'm done with the CS major, my last upper-level class was AI last fall. Can you double-check me against the requirements before I submit my graduation application? Transcript attached.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "transcript.txt": "use-cases/files/010/transcript.txt",
     "requirements.txt": "use-cases/files/010/requirements.txt"

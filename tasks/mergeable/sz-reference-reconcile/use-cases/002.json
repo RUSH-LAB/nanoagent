@@ -1,6 +1,7 @@
 {
   "prompt": "Could you go through {{-1m|%B}} for me? The Clearline phone bill bounced at some point and I'm not convinced the books caught it. The bank statement and our cash account export are attached. Match them up by reference and tell me what doesn't line up.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "bank_statement.csv": "use-cases/files/002/bank_statement.csv",

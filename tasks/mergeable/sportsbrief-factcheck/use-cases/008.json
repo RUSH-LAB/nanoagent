@@ -1,6 +1,7 @@
 {
   "prompt": "The Jefferson Patriots beat the Central Cougars 58-55 at home on Friday, box score attached. Our stringer hedges every number he writes, and before we print these lines I want to know which ones are true as written:\n\n1. Marcus Bell scored at least 19 points.\n2. Darius Cole poured in 22 or more points.\n3. Tyrese Odom scored 12-plus points.\n4. Tyrese Odom pulled down more than 9 rebounds.\n5. Kofi Mensah grabbed over 10 rebounds.\n6. Eli Navarro topped 7 assists.\n7. Luis Ortega grabbed 8 rebounds.\n8. Sam Whitaker handed out exactly 5 assists.\n9. Dominic Reyes scored at most 8 points.\n10. Ben Arroyo scored no more than 7 points.\n11. Caleb Stroud logged 22 or fewer minutes.\n12. The Central Cougars were held to 55 points or fewer.\n13. Jaylen Price played fewer than 16 minutes.\n14. Andre Tillman scored under 2 points.\n15. The Jefferson Patriots were held under 58 points.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "jefferson_central.csv": "use-cases/files/008/jefferson_central.csv"
   }

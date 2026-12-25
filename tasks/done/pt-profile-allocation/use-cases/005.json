@@ -1,6 +1,7 @@
 {
   "prompt": "On to the international sleeve. Its IPS is tighter on concentration than the domestic one because of currency risk, so no position above 15% and no sector above 25%, and we keep 5% in cash for FX settlement. The screen for it is attached. Which weights give the highest total score?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/005/screen.csv"
   }

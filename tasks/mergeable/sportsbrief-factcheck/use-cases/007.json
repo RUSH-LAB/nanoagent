@@ -1,6 +1,7 @@
 {
   "prompt": "Cranes and Hawks box is attached, straight from the league's stats feed. The desk wants these lines from the game story verified before it goes up:\n\n1. The Canyon Hawks scored 91 points.\n2. The Lakeside Cranes put up 84 points.\n3. The Lakeside Cranes topped 90 points.\n4. The Canyon Hawks were held under 85 points.\n5. The Harbor Lynx scored at least 80 points.\n6. The Canyon Hawks pulled down 40 or more rebounds.\n7. Noor Halvorsen grabbed 14 rebounds.\n8. Dev Anand handed out no more than 6 assists.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "cranes_hawks.json": "use-cases/files/007/cranes_hawks.json"
   }

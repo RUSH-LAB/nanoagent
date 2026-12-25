@@ -1,6 +1,7 @@
 {
   "prompt": "I'm drafting a short position paper on what ACL 2024 left unexplored. I pulled every ACL 2024 paper from OpenAlex with its keywords, file attached. Count a keyword only if at least 12 papers carry it, call two keywords close at an embedding cosine of 0.65 or more, and treat them as a gap when the Jaccard over their papers is 0.02 or less. Which pairs come out?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "openalex-acl-2024.jsonl": "use-cases/files/001/openalex-acl-2024.jsonl"
   }

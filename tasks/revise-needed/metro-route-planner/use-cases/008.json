@@ -1,6 +1,7 @@
 {
   "prompt": "How long is the ride from Antioch to Concord on BART, and which stations does it go through? I've attached their GTFS schedule feed.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/008/google_transit.zip"
   }

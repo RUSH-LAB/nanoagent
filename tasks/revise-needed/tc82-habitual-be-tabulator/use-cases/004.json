@@ -1,6 +1,7 @@
 {
   "prompt": "count up the dialect markers per speaker in these Porch Talk episodes, every marker on my sheet. who's at 5 or more?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "markers.csv": "use-cases/files/004/markers.csv",
     "porch-talk-ep41.txt": "use-cases/files/004/porch-talk-ep41.txt",

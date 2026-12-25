@@ -1,6 +1,7 @@
 {
   "prompt": "Our planning sheet assigns the entire last unsecured borrowing bucket to 2030. What amount does that bucket cover across the parent and subsidiaries, and how much can we specifically assign to 2030 from this filing? Use the table's units and label the answers Combined bucket and Exact 2030.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "gs-maturities.csv": "use-cases/files/008/gs-maturities.csv"
   }

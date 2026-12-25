@@ -1,6 +1,7 @@
 {
   "prompt": "check llm_output.bib against library.bib, real or hallucinated for each entry please",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "library.bib": "use-cases/files/003/library.bib",
     "llm_output.bib": "use-cases/files/003/llm_output.bib"

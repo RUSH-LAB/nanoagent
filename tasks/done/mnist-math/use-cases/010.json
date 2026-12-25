@@ -1,6 +1,7 @@
 {
   "prompt": "Stock take for the shop. Opening stock of the notebooks is written on opening.png and each day's sales are on sales.png. How many should still be on the shelf?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "opening.png": "use-cases/files/010/opening.png",
     "sales.png": "use-cases/files/010/sales.png"

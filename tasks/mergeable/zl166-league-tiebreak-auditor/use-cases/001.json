@@ -1,4 +1,5 @@
 {
   "prompt": "Can you do the table for our Thursday five-a-side? There are six of us in the league: Athletico Lager, Borussia Teeth, Clean Sheets, Dynamo Kev, Inter Ya Nan and Real Sociable. So far Dynamo Kev beat Clean Sheets 2-1, Inter Ya Nan and Clean Sheets drew 1-1, Athletico Lager and Inter Ya Nan drew 1-1, Borussia Teeth beat Clean Sheets 4-1, Dynamo Kev and Inter Ya Nan drew 1-1, Dynamo Kev beat Real Sociable 1-0, Real Sociable beat Athletico Lager 2-1, Inter Ya Nan beat Borussia Teeth 1-0, Real Sociable and Inter Ya Nan drew 2-2, and Athletico Lager beat Borussia Teeth 2-1. Normal 3 for a win, 1 for a draw.",
-  "verifier": "verifiers/verifier_001.py"
+  "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago"
 }

@@ -1,6 +1,7 @@
 {
   "prompt": "Calvin Shaw in Real Estate (Store Support Center) is doing new-site visits around Dallas and needs Philadelphia to DFW on {{+35d>work|%B %o}}, economy. He said he'd like to be wheels up around 8 in the morning so he has the afternoon for the sites. Angela Moss, his senior manager, approved the trip. Fares are attached, which flight should he be on?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"

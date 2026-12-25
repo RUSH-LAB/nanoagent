@@ -1,6 +1,7 @@
 {
   "prompt": "Before I release payment on these three auto claims I need the version and terms in force on each loss date. The exports from the admin system are attached.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "policy_versions.csv": "use-cases/files/005/policy_versions.csv",
     "endorsements.csv": "use-cases/files/005/endorsements.csv",

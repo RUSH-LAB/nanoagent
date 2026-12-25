@@ -1,6 +1,7 @@
 {
   "prompt": "Before we cut the v2.4 release, our CI hook warned about invisible tag code points inside the attached release checklist. Can you list every hidden character with its exact line and column, plus any decoded tag text?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "release_checklist.txt": "use-cases/files/007/release_checklist.txt"
   }

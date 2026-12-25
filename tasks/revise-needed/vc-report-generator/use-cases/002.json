@@ -1,6 +1,7 @@
 {
   "prompt": "We passed on Instacart back in 2014 and the partners want a post-mortem. Going by the YC export I attached, what would our screening rubric have said about it at the time? Its competitors, the risk score and the call, as of 2014.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "companies.csv": "use-cases/files/001/companies.csv"
   }

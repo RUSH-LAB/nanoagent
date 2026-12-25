@@ -3,5 +3,6 @@
   "files": {
     "snap_10k_excerpt.txt": "use-cases/files/002/snap_10k_excerpt.txt"
   },
-  "verifier": "verifiers/verifier_002.py"
+  "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago"
 }

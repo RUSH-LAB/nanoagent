@@ -1,6 +1,7 @@
 {
   "prompt": "Tag these solution files by concept for my intro course, please. They're the .py files in the folder.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "dict_filter.py": "use-cases/files/002/dict_filter.py",
     "drop_empty.py": "use-cases/files/002/drop_empty.py",

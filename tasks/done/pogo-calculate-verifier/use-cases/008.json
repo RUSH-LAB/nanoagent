@@ -1,6 +1,7 @@
 {
   "prompt": "Caught a normal Raichu in the wild yesterday, not the Alolan one. 951 CP, 88 HP, and the appraisal gave it zero stars lol. Which IV spreads are possible?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "raw.githubusercontent.com"
   ]

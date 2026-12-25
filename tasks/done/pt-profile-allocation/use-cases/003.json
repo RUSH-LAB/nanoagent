@@ -1,6 +1,7 @@
 {
   "prompt": "screen's attached. this is my play money account so go aggressive, a single name can be up to 35% and a sector up to 60%, and don't bother keeping any cash. what weights score best?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/003/screen.csv"
   }

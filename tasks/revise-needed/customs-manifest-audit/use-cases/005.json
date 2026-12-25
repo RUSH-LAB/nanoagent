@@ -1,6 +1,7 @@
 {
   "prompt": "We're getting ready for a CBP focused assessment, so I'm reviewing last season's entries one by one. Next up is our January 2025 sporting goods entry, and its lines are attached. Please note any line that shouldn't have been entered the way it was declared, and tell me what the duty on the entry should have been.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "entry-lines.csv": "use-cases/files/005/manifest.csv"
   }

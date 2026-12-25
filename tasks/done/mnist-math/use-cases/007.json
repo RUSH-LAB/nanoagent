@@ -1,6 +1,7 @@
 {
   "prompt": "My daughter keeps track of her pocket money on squared paper. What she had saved is at the top and every time she buys something she writes the amount underneath, all in pence. I've scanned the page, savings.png. How much has she got left? I have a feeling she's spent more than she had.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "savings.png": "use-cases/files/007/savings.png"
   }

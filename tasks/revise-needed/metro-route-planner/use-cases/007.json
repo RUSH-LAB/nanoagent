@@ -1,6 +1,7 @@
 {
   "prompt": "There was a fire at Fremont station this morning and BART says it's closed until further notice. I need to get from Hayward to Milpitas for a 2pm meeting. Is there still a way, and how long will it take? The GTFS zip from BART's site is attached.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/007/google_transit.zip"
   }

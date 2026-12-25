@@ -1,6 +1,7 @@
 {
   "prompt": "Last day at my job is {{+2m>work|%A, %B %o}}, then I start at the new place the week after. Do I still get my next RSU vest before I leave? And what's it worth after the 22% they withhold, stock's at 305.12 today. the export's attached",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "equity_awards.csv": "use-cases/files/009/equity_awards.csv"
   },

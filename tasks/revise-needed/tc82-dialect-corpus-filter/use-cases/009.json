@@ -1,6 +1,7 @@
 {
   "prompt": "For the intensifier paper I need every post in the national capture that uses any of the intensifiers in our lexicon, whatever region they're from. Can you put that list together before group meeting?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lexicon.csv": "use-cases/files/009/lexicon.csv",
     "national-2026-12-12.txt": "use-cases/files/009/national-2026-12-12.txt",

@@ -1,6 +1,7 @@
 {
   "prompt": "Our revised model uses signed scores. Please size the attached list for maximum score. No more than 15% in any stock or 30% in a sector, and leave a 10% cash buffer.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/009/screen.csv"
   }

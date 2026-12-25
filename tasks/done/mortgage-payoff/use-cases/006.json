@@ -1,4 +1,5 @@
 {
   "prompt": "Almost done with my mortgage! $1,180.45 left at 3.75%, and my regular P&I is $1,250. I was going to add $500 extra a month like I've been doing. How many months does it take with and without the extra, and how much interest?",
-  "verifier": "verifiers/verifier_006.py"
+  "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago"
 }

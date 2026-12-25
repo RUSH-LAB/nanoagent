@@ -1,6 +1,7 @@
 {
   "prompt": "I keep our household budget on paper, the year's budget at the top and every bill written underneath as we pay it. Here's this year's page scanned in (budget.png). How much have we got left?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "budget.png": "use-cases/files/002/budget.png"
   }

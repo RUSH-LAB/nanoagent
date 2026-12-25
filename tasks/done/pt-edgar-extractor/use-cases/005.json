@@ -3,5 +3,6 @@
   "files": {
     "ford_10k.txt": "use-cases/files/005/ford_10k.txt"
   },
-  "verifier": "verifiers/verifier_005.py"
+  "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago"
 }

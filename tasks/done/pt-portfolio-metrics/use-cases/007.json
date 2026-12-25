@@ -1,6 +1,7 @@
 {
   "prompt": "My monthly statement export seems to have a correction in the middle. Is it usable for a performance summary? If so please work out the metrics.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "balances.csv": "use-cases/files/007/balances.csv"
   }

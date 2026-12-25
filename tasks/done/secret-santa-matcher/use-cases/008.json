@@ -1,4 +1,5 @@
 {
   "prompt": "This year both sides of the family are coming to ours for Christmas, so we're doing one big Secret Santa for the ten of us. In our house it's me (Ngozi), my husband Chidi and our kids Ada and Emeka. My in-laws, Grandpa Walt and Grandma Bev, live with Chidi's sister Lou. Then there's Ada's boyfriend Sean, and Chidi's cousin Priya with her husband Mark. We do it going round the living room: you give yours to your person, they open it and then give theirs, so it needs to be one chain through everyone. Nobody gets their partner or anyone they live with. From last year, Emeka had Walt, Lou had Chidi, Bev had Ada and I had Lou, so not those again. And Sean has begged not to get Walt, he's terrified of buying for him. Who gets who?",
-  "verifier": "verifiers/verifier_008.py"
+  "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago"
 }

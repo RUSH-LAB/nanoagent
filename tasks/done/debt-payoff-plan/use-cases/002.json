@@ -1,6 +1,7 @@
 {
   "prompt": "My list of what I owe is attached. I want to do the debt snowball, smallest balance first, because I need the quick wins. $700 a month is what I've got for debt. Walk me through when each one will be gone?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "debt snowball.csv": "use-cases/files/002/debt snowball.csv"
   }

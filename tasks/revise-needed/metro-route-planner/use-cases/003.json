@@ -1,6 +1,7 @@
 {
   "prompt": "Glen Park is closed this weekend for track work. I need to get from 16th St Mission to Balboa Park: fastest way, and how many minutes? Attached is the GTFS zip from bart.gov.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/003/google_transit.zip"
   }

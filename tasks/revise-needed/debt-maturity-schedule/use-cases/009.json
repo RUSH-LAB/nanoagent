@@ -1,6 +1,7 @@
 {
   "prompt": "A colleague labeled the 2027 figure as a calendar-year maturity. I need the amount due in Microsoft's fiscal year ending June 30, 2027, and the exact amount due during calendar 2027 if the schedule supports it. Give Fiscal 2027 and Calendar 2027 in millions.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "microsoft-maturities.csv": "use-cases/files/009/microsoft-maturities.csv"
   }

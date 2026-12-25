@@ -1,6 +1,7 @@
 {
   "prompt": "I'll be in Honolulu visiting my son for all of February 2027, and he's on the Islanders volleyball team. From their calendar, attached, how many matches do they play that month, are any on back-to-back nights, and do they go on the road at all?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "islanders_mvb_2027.ics": "use-cases/files/007/islanders_mvb_2027.ics"
   }

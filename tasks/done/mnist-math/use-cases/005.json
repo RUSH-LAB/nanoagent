@@ -1,6 +1,7 @@
 {
   "prompt": "Scanned our stock-count form, it's stock_count.png. What's the total count?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stock_count.png": "use-cases/files/005/stock_count.png"
   }

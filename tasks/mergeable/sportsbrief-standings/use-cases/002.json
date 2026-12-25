@@ -1,6 +1,7 @@
 {
   "prompt": "Need the GCBL standings as they stood after the October 28, 2025 games, for a throwback graphic. The attached schedule has the whole 2025 season.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/002/schedule.csv"
   }

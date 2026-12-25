@@ -1,6 +1,7 @@
 {
   "prompt": "My Overleaf project for the dissertation lost its bibliography file, but the chapters still cite the keys from the department library, library.bib in this folder. Rather than re-export everything I had an AI tool write the entries back out for the keys I cite and saved them as bibliography.bib. It looks right at a glance but I don't trust it. Which of those entries actually match the department library and which did it get wrong?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "library.bib": "use-cases/files/004/library.bib",
     "bibliography.bib": "use-cases/files/004/bibliography.bib"

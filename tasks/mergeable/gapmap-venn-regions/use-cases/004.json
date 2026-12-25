@@ -1,6 +1,7 @@
 {
   "prompt": "reading group sheet attached, we tag papers as we go. venn diagram of large language model, retrieval and reasoning please, which papers go where?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "papers.csv": "use-cases/files/004/papers.csv"
   }

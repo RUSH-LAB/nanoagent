@@ -1,6 +1,7 @@
 {
   "prompt": "Hi! My son ran a lemonade stand every day of the summer holidays and wrote down what he took each day, in pence, one line a day on a sheet of squared paper. I've scanned it, it's lemonade.png. How much did he take altogether?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lemonade.png": "use-cases/files/001/lemonade.png"
   }

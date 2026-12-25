@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding this from my advisor. The recordings she means are transcribed in this folder along with our marker sheet.\n\n\"Hi Jordan, for the Memphis section I'd like counts of negative concord and double modals for each speaker in the fellowship hall groups, broken down by recording as well as overall. Anyone with four or more combined should go on the list for the follow-up questionnaire. Thanks, Dr. Whitfield\"",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "markers.csv": "use-cases/files/003/markers.csv",
     "memphis-fellowship-1.txt": "use-cases/files/003/memphis-fellowship-1.txt",

@@ -1,6 +1,7 @@
 {
   "prompt": "payroll export for this cycle and the payroll table schema are attached. what does each field need before we load it?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "payroll-cycle-24.jsonl": "use-cases/files/008/payroll-cycle-24.jsonl",
     "payroll_schema.json": "use-cases/files/008/payroll_schema.json"

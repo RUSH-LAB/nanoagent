@@ -1,6 +1,7 @@
 {
   "prompt": "The degree audit on the student portal keeps flagging Machine Learning as unmet, but I took Statistical Learning last year and I thought that covered it. Could you go through my transcript against the data science requirements and tell me what I actually have left? I'm trying to apply for May graduation.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "transcript.txt": "use-cases/files/008/transcript.txt",
     "requirements.txt": "use-cases/files/008/requirements.txt"

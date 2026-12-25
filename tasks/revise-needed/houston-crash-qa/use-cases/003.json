@@ -1,6 +1,7 @@
 {
   "prompt": "From the attached crash records, what hour of the day sees the most crashes on weekends? We're deciding when to put the extra patrol units out on Saturdays and Sundays.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "crash_records.csv": "use-cases/files/003/crash_records.csv"
   }

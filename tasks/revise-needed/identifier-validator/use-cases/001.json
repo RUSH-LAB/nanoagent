@@ -1,4 +1,5 @@
 {
   "prompt": "A new contractor emailed me her bank details for payroll, and she wrote the IBAN as DE77-3705-0198-1904-2873-15. Our payroll system keeps refusing it. Is it actually valid?",
-  "verifier": "verifiers/verifier_001.py"
+  "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago"
 }

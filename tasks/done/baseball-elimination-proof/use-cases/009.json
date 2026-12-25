@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding this from our North rep: \"Can someone settle which of our eight teams can still win the division? People keep arguing about it at the field and I'm tired of it.\" Could you work it out for her? I've attached the latest schedule export and the team list.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/009/schedule.csv",
     "teams.csv": "use-cases/files/009/teams.csv"

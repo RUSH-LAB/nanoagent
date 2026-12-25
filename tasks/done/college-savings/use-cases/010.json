@@ -1,4 +1,5 @@
 {
   "prompt": "Forwarding this from my husband: \"We have $21,500 in the 529, the twins' older sister starts college in seven years and three months, $28,500 a year now for four years, and I read college costs climb about 6% a year. Can we cover it with $450 a month?\" Can you check his math?",
-  "verifier": "verifiers/verifier_010.py"
+  "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago"
 }

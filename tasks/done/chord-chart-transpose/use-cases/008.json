@@ -1,6 +1,7 @@
 {
   "prompt": "Could you take Winter Coat down to F minor? Our new singer sits a lot lower than Dana did. The chart is in the folder.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "winter_coat.txt": "use-cases/files/008/winter_coat.txt"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "We have two companies with nearly the same name on this deal. Could you get the year-end 2024 total assets for Lindeveld Logistics NV from the attached accounts?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Logistics - annual accounts.txt": "use-cases/files/010/Logistics - annual accounts.txt",
     "Leasing - annual accounts.txt": "use-cases/files/010/Leasing - annual accounts.txt"

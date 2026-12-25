@@ -1,6 +1,7 @@
 {
   "prompt": "Saturday's Porch Talk session came in three pieces: the Zoom transcript, the WhatsApp group folks were typing in during the call, and our Discord channel. Could you merge all of it into one clean timeline with everybody under their study IDs? The WhatsApp export came off my phone, which is on Atlanta time.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/New_York",
   "files": {
     "Autono Lab - porch-talk [1182734409651273728].csv": "use-cases/files/001/Autono Lab - porch-talk [1182734409651273728].csv",
     "GMT20260314-190512_Recording.transcript.vtt": "use-cases/files/001/GMT20260314-190512_Recording.transcript.vtt",

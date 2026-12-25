@@ -1,6 +1,7 @@
 {
   "prompt": "Priya just wrote: \"Before we upload the soil survey to the data repository we need the file manifest with checksums, same as last time.\" Can you do that for the soil-survey folder?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "soil-survey/README": "use-cases/files/003/soil-survey/README",
     "soil-survey/Summary.csv": "use-cases/files/003/soil-survey/Summary.csv",

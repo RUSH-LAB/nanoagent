@@ -1,6 +1,7 @@
 {
   "prompt": "Dana Whitfield from our Austin office is flying to Mexico City on {{+26d>work|%B %-d}} to run the onsite kickoff for a customer there. I looked it up and the State Department has a travel warning out for Mexico, though it isn't on the prohibited list. Her VP, Greg Olsen, approved the trip in Concur knowing that. Someone on my team says trips like this need the CEO to sign off as well, and nobody has asked him. Do we have to hold off, or can I book her? Economy is fine. Search attached.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"

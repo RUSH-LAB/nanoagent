@@ -1,6 +1,7 @@
 {
   "prompt": "I'm doing my own return in tax software this year and it wants the realized gain or loss for every sale, but my broker never adjusted anything for wash sales. Here's everything I traded in my taxable account in 2026. What should each sale show, how much was disallowed, and what's the total?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "trade_history.csv": "use-cases/files/004/trade_history.csv"
   }

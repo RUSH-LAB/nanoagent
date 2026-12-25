@@ -1,6 +1,7 @@
 {
   "prompt": "Tracking Seattle to Tokyo for a trip next spring with a $780 target. The tracker log runs from December through the end of February and is attached. Which checks should have sent an alert?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "fare_history.csv": "use-cases/files/010/fare_history.csv"
   }

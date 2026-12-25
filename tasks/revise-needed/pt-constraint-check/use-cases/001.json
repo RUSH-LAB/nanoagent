@@ -1,6 +1,7 @@
 {
   "prompt": "Our moderate-risk client's proposed allocation is attached (the CASH row is the cash weight). Their limits: max 25% in any one position, max 45% per sector, at least 5% cash, and they only allow NVDA, AAPL, MSFT, UNH, JNJ, XOM and CVX. Does it comply? List anything it breaks.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "proposal.csv": "use-cases/files/001/proposal.csv"
   }

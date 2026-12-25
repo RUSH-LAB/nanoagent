@@ -1,6 +1,7 @@
 {
   "prompt": "I'm in a fantasy league that counts games played, so I'm mapping out the Lynx for November 2026. How many games do they play that month, when are the back-to-backs, and what are their longest road trip and longest homestand? Their schedule calendar from the team site is attached.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Harbor_Lynx_2026-27.ics": "use-cases/files/001/Harbor_Lynx_2026-27.ics"
   }

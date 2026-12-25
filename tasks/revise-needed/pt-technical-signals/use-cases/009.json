@@ -1,6 +1,7 @@
 {
   "prompt": "For the thinly traded bank in this file, can you fill in my April 30, 2025 sheet? It takes two moving averages (3 and 25 days), a 2-day RSI and the resulting signal.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "CZBC.csv": "use-cases/files/009/CZBC.csv"
   }

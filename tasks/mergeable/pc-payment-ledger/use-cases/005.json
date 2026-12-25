@@ -1,6 +1,7 @@
 {
   "prompt": "My bookkeeper is out this week, so I'm closing {{-1m|%B}} myself and could use help. I need expected versus paid on each claim as of the {{+0m-1d|%o}}. The open claims report and the payment postings are attached, and honestly I'm not sure how the reversals in there should be treated.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "open_claims.csv": "use-cases/files/005/open_claims.csv",

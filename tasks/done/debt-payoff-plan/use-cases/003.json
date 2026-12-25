@@ -1,6 +1,7 @@
 {
   "prompt": "We listed all our cards in the file here. Money's tight, we can only scrape together $450 a month for them. How long until they're paid off?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "what we owe.csv": "use-cases/files/003/what we owe.csv"
   }

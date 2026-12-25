@@ -1,6 +1,7 @@
 {
   "prompt": "Our internationalization notes got flagged by an aggressive regex filter because they mix Russian, Greek, French, Chinese, and emoji. Could you inspect the attached text file properly and let me know if there are any actual hidden or deceptive characters in it?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "bilingual_notes.txt": "use-cases/files/006/bilingual_notes.txt"
   }

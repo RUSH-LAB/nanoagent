@@ -1,6 +1,7 @@
 {
   "prompt": "I thought we had blocked the rotation students from deleting anything in raw data, but Noor just deleted files out of one of the sequencing runs by accident. Here's the permission export from the lab share. Can you lay out what everyone can actually read, upload and delete, folder by folder, so I can see what's going on?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "policy.json": "use-cases/files/008/policy.json"
   }

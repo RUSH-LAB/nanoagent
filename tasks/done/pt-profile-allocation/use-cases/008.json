@@ -1,6 +1,7 @@
 {
   "prompt": "We cut the universe down to banks for this sleeve. What is the highest scoring allocation under our normal 18% per stock and 45% per sector limits? We need at least 8% in cash.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/008/screen.csv"
   }

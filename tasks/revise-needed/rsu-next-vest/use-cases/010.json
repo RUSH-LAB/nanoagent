@@ -1,6 +1,7 @@
 {
   "prompt": "I don't do sell to cover, I just hold everything and pay the tax myself in April. What's my next vest going to be worth at 22.48 a share? Haven't gotten around to accepting my newest grant on the portal yet but everything's in the export I attached.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Grants.csv": "use-cases/files/010/Grants.csv"
   },

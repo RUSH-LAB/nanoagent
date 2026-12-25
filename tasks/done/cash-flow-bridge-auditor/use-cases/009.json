@@ -1,6 +1,7 @@
 {
   "prompt": "Please check the signs on this Opera cash bridge before I roll it forward. FY2022, USD millions. Cash started at 102.876 and finished at 52.414. My rows read operating 56.662, investing 44.450, financing 150.578 and exchange effect 0.996.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Opera_CF_FY2024.csv": "use-cases/files/009/Opera_CF_FY2024.csv"
   }

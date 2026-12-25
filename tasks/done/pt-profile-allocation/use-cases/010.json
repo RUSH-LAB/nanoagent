@@ -1,6 +1,7 @@
 {
   "prompt": "A large withdrawal is coming, so the cash minimum is 63%. Can you optimize the remainder with 16% for any one name and 25% for any sector at most?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/010/screen.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Can you produce the archive manifest for shopfront? Ops compares it against what lands on the server after the deploy.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "shopfront/.env.example": "use-cases/files/005/shopfront/.env.example",
     "shopfront/archive-rules": "use-cases/files/005/shopfront/archive-rules",

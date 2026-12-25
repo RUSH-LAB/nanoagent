@@ -1,6 +1,7 @@
 {
   "prompt": "Can you work out the print layout for our newsletter as a folded booklet? The PDF is attached. The office printer has no booklet mode, so I have to put the pages in the right order myself.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "newsletter.pdf": "use-cases/files/002/newsletter.pdf"
   }

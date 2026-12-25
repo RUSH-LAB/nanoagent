@@ -1,6 +1,7 @@
 {
   "prompt": "I'm writing up the East Oakland youth focus group for the center's newsletter. Can you count how often each kid used habitual be and finna across the four weeks, week by week and in total? Flag anyone at 4 or more so I can ask their parents about quoting them.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "markers.csv": "use-cases/files/008/markers.csv",
     "oak-youth-week1.txt": "use-cases/files/008/oak-youth-week1.txt",

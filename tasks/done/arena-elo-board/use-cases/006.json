@@ -1,6 +1,7 @@
 {
   "prompt": "One of our coding arena shards retried an interrupted vote under the same battle id, and the two shards got concatenated without sorting. Could you compute the leaderboard and tell me which rows were skipped from the attached export?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "coding_arena_votes.csv": "use-cases/files/006/coding_arena_votes.csv"
   }

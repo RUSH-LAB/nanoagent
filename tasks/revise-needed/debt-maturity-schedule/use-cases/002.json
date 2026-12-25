@@ -1,6 +1,7 @@
 {
   "prompt": "I need the 2025 and 2026 debt maturities for the company excluding Ford Credit. How much comes due in each year and across both years together? Please use millions of dollars.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "ford-maturities.csv": "use-cases/files/002/ford-maturities.csv"
   }

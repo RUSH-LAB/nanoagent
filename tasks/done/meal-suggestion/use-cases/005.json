@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding this from my partner, can you help? \"Hey, could you work out my lunch for Saturday? The nutritionist says vegetarian, gluten-free and sesame-free, at least 65 g of protein and 35 g of fibre, and no more than 1100 mg of sodium. Our usual recipe book, the food sheet and the pantry list are in the folder. I don't mind making up to four different things, and up to three servings of any of them. Whatever comes out best, I'll make.\"",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "food-sheet.csv": "use-cases/files/005/food-sheet.csv",
     "pantry.txt": "use-cases/files/005/pantry.txt",

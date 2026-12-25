@@ -1,6 +1,7 @@
 {
   "prompt": "Taking the kids to the Sunday matinee, so four of us altogether. Screenshot of the seats attached. Which ones should I grab?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "IMG_4471.png": "use-cases/files/002/IMG_4471.png"
   }

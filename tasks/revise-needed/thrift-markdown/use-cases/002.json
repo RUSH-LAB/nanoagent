@@ -1,6 +1,7 @@
 {
   "prompt": "Volunteering this morning and the manager left me a note: green tags are half off this week, and check the rail before we open. I've attached the till's list of tagged items. Can you tell me what each one sells for today and which ones have to come off the floor?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "tagged_items.csv": "use-cases/files/002/tagged_items.csv"

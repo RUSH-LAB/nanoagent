@@ -1,6 +1,7 @@
 {
   "prompt": "Can you check the 2025 fiscal year spreads for the ferry group? Two subsidiaries reported losses and one had an interest credit. The facility allows leverage up to 4.25x and requires interest coverage of 1.75x.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Credit spreads.csv": "use-cases/files/009/Credit spreads.csv"
   }

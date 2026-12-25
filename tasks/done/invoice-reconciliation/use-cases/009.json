@@ -1,6 +1,7 @@
 {
   "prompt": "Our bookkeeper discovered several mistakes in the original payment export, including incorrect payment amounts and payments assigned to the wrong invoices. I've attached the original export and a newer corrections file. Could you calculate the updated balance for every invoice?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "invoices.csv": "use-cases/files/009/invoices.csv",
     "payments_corrections.csv": "use-cases/files/009/payments_corrections.csv",

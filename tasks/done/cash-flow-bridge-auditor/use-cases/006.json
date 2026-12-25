@@ -1,6 +1,7 @@
 {
   "prompt": "I’m checking the first year of our DHT history. My FY2021 cash walk in USD millions runs from 68.641 to 60.658 with operating 60.562, investing -86.512, financing 17.967 and FX 0.00. Can you sign off on those numbers against the statement?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "DHT statement of cash flow FY23.csv": "use-cases/files/006/DHT statement of cash flow FY23.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Tom's extension advisory board meeting in Boston starts at 6:30pm on {{+36d>work|%A %B %-d}}, and he's flying out of Denver the same day. Request is approved. Here are the flights, which one?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"

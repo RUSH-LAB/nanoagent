@@ -1,6 +1,7 @@
 {
   "prompt": "How would you weight these names to maximize the score if we can put 22.5% in a name and 37.5% in a sector? Treasury needs 12% left in cash.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/006/screen.csv"
   }

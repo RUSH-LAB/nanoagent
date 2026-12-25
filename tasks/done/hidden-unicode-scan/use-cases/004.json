@@ -1,6 +1,7 @@
 {
   "prompt": "Pretty sure this email is phishing, the brand names look slightly off to me. Can you find every hidden or look-alike character in it?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "email.txt": "use-cases/files/004/email.txt"
   }

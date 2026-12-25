@@ -1,4 +1,5 @@
 {
   "prompt": "We're in New Jersey, which hurts. Married filing jointly for 2025, wages of $236,000 between us, $37,200 federal withheld, $1,500 of bank interest. State income tax was $27,100 and property tax $19,000, mortgage interest $6,200. No kids. Refund or bill?",
-  "verifier": "verifiers/verifier_007.py"
+  "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/New_York"
 }

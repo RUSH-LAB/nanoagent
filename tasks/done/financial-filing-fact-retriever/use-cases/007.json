@@ -1,6 +1,7 @@
 {
   "prompt": "Could you pull Q2 2025 net sales for Sealed Air’s Protective business? I’m updating the packaging slide and the number I copied looks way too big for a single quarter.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "sealed-air-10k-2025.txt": "use-cases/files/007/sealed-air-10k-2025.txt",
     "sealed-air-10q-2025-q1.txt": "use-cases/files/007/sealed-air-10q-2025-q1.txt",

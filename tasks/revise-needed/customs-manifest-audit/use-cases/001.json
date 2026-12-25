@@ -1,6 +1,7 @@
 {
   "prompt": "Hi! Our January container of handbags, luggage and belts from Ningbo and Ho Chi Minh City arrived at Long Beach on January 21, 2025, and the forwarder's manifest is attached. Before we file the entry, could you go through it line by line, tell me about anything that can't go in as declared, and work out the duty we'll owe? Our CFO wants the number before we pay.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "manifest.csv": "use-cases/files/001/manifest.csv"
   }

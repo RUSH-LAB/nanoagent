@@ -1,6 +1,7 @@
 {
   "prompt": "group C results attached. seeded Westbrook Town, Kingsley Park, Abbey Road Rangers, Fenwick Colts in that order. FIFA tiebreakers. who finishes where?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "results.csv": "use-cases/files/004/results.csv"
   }

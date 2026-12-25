@@ -1,6 +1,7 @@
 {
   "prompt": "manifest for the paper folder please, it's going to the journal tonight",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "paper/archive-rules": "use-cases/files/004/paper/archive-rules",
     "paper/figures/fig1-draft.pdf": "use-cases/files/004/paper/figures/fig1-draft.pdf",

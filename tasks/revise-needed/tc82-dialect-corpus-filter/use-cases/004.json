@@ -1,6 +1,7 @@
 {
   "prompt": "Working on the pronoun chapter of my thesis. I need every post in this national stream that uses one of the second person plural pronouns we track for Pittsburgh, Philly or the South. The lexicon and the capture files are all in this folder.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lexicon.csv": "use-cases/files/004/lexicon.csv",
     "national-2026-11-16.txt": "use-cases/files/004/national-2026-11-16.txt",

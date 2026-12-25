@@ -1,4 +1,5 @@
 {
   "prompt": "The ribbon board at Harbor Arena has half its panels out tonight, so I only have room for 6 words. Which of these should go up to get the most importance? The editor's importance is in brackets.\n\n1. (9) Harbor Lynx forward Mara Okafor will miss Friday's game with a bruised right knee.\n2. (7) Foxes clinch top seed, beat Bison 96-90.\n3. (6) Semifinal tickets go on sale Thursday at noon.\n4. (4) Doors open ninety minutes before tipoff on Wednesday.\n5. (2) Kids under twelve get in free this Sunday.",
-  "verifier": "verifiers/verifier_006.py"
+  "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago"
 }

@@ -1,4 +1,5 @@
 {
   "prompt": "Hi! I'm doing a phonology assignment on Korean and I'm going around in circles. It's about l and the flap ɾ: I have to say whether they're contrastive or in complementary distribution, and if they're complementary, say where the conditioned one shows up and fill in the missing sound in some extra words. The data is mul 'water', taɾi 'leg', mal 'horse', saɾam 'person', pal 'foot', iɾɯm 'name', tal 'moon', ɾubi 'ruby', kil 'road', ɾadio 'radio', il 'work', naɾa 'country', sul 'liquor', noɾɛ 'song', kʰal 'knife', mʌɾi 'head', pʰal 'arm', oɾi 'duck', jʌl 'ten', uɾi 'we', pjʌl 'star', haɾu 'one day', hanɯl 'sky', paɾam 'wind', sʌul 'Seoul', kʌɾi 'street', kjʌul 'winter', ilgop 'seven', ibalsa 'barber', ʌlgul 'face', ʌlma 'how much'. The words with a gap are kʌu_ 'mirror', ko_ɛ 'whale', po_i 'barley', tɯ_ 'field', na_gɛ 'wing', _amjʌn 'ramen'. Thanks so much!",
-  "verifier": "verifiers/verifier_001.py"
+  "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago"
 }

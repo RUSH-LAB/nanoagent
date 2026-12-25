@@ -1,6 +1,7 @@
 {
   "prompt": "Southside Voices first-job week is wrapped. I downloaded the Discord channel on Monday and then again on Friday because people kept posting, and Big Mike and a couple others answered in the WhatsApp group instead. Can you merge everything into one corpus file for me? My phone's on Chicago time.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Southside Voices - general [1229410388756107264] (1).csv": "use-cases/files/003/Southside Voices - general [1229410388756107264] (1).csv",
     "Southside Voices - general [1229410388756107264].csv": "use-cases/files/003/Southside Voices - general [1229410388756107264].csv",

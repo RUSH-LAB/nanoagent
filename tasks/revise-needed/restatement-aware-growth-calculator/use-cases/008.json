@@ -1,6 +1,7 @@
 {
   "prompt": "Mistral Royalties had to claw back some licensing fees. What revenue growth, if any, could I put in the FY2024 versus FY2023 column of our March 31, 2025 review?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "filings.csv": "use-cases/files/008/filings.csv"
   }

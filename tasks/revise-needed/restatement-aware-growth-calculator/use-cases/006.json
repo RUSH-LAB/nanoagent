@@ -1,6 +1,7 @@
 {
   "prompt": "I need to reproduce the FY2023 to FY2024 revenue change we would have shown for Kestrel Wharf at close of business on April 30, 2025. There have been several corrections since the earnings release.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "filings.csv": "use-cases/files/006/filings.csv"
   }

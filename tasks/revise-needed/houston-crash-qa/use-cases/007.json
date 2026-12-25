@@ -1,6 +1,7 @@
 {
   "prompt": "Writing up the Beltway fog incidents from this past winter. In the attached crash data, how many people in total were hurt in fog crashes on BW-8 that involved three or more vehicles?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "winter_2024_25_crashes.csv": "use-cases/files/007/winter_2024_25_crashes.csv"
   }

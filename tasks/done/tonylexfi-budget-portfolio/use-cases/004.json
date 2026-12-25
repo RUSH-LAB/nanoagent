@@ -1,6 +1,7 @@
 {
   "prompt": "can you pick next year's data vendors from the tracker export? attached. we need demand, freight and weather, budget's $12,000 and finance only wants 2 contracts",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "data_vendors_export.csv": "use-cases/files/004/data_vendors_export.csv"
   }

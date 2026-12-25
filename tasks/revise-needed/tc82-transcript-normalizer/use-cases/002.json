@@ -1,6 +1,7 @@
 {
   "prompt": "Can you put Thursday's barbershop session into one timeline? Jide typed up both recorders, and there's the Zoom from when Marcus called in on the shop laptop. Study IDs, not initials, please.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "GMT20260409-213650_Recording.transcript.vtt": "use-cases/files/002/GMT20260409-213650_Recording.transcript.vtt",
     "clean-cuts-back-0409.txt": "use-cases/files/002/clean-cuts-back-0409.txt",

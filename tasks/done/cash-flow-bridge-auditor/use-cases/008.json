@@ -1,6 +1,7 @@
 {
   "prompt": "Our Scorpio Tankers model doesn’t roll forward properly. The FY2023 cash walk ends at 376.870. Could you check the FY2023 walk against the accounts? The opening balance is 355.551, operations 865.492, investing 43.611, financing -930.422 and FX 0, all USD millions.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "STNG cash flow 2024.csv": "use-cases/files/008/STNG cash flow 2024.csv"
   }

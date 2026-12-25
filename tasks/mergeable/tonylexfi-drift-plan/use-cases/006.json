@@ -1,6 +1,7 @@
 {
   "prompt": "The greenhouse sensor gateway got a firmware update overnight, and the readings it has sent since then look different. This morning's batch is attached, together with the schema of our readings table from bq. Which fields can we load as they are, and which need attention?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "gateway-readings-0615.jsonl": "use-cases/files/006/gateway-readings-0615.jsonl",
     "readings_schema.json": "use-cases/files/006/readings_schema.json"

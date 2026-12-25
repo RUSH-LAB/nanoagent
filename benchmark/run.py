@@ -75,10 +75,11 @@ HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
 # The harnesses made from a provided one, each harnesses/<name>/harness.yaml (variant).
 HARNESSES = plugins.ROOT / "harnesses"
-# Every run's sandbox folder is ~/.cache/taskbench/<8 random characters>/: a short path whatever the checkout's, so
+# Every run's sandbox folder is ~/.cache/agents/<8 random characters>/, which holds the agent's workspace while it works: no
+# name in it says that this is a benchmark, or which run. A short path whatever the checkout's, so
 # the Unix sockets a harness binds in its temp folder fit macOS's 104 bytes (103 and the closing NUL). The longest
 # is Hermes's execute_code's, tmp/hermes_rpc_<32 hex>.sock (harnesses.hermes_socket_in_temp).
-SANDBOXES = Path.home() / ".cache" / "taskbench"
+SANDBOXES = Path.home() / ".cache" / "agents"
 LONGEST_SOCKET = Path("x" * 8, "tmp", f"hermes_rpc_{'0' * 32}.sock")
 # A Python runner: harnesses.py, run without its folder on sys.path (-P), so it never lists benchmark/, which
 # the sandbox refuses; its one sibling module, profiler.py, is loaded from its file.
@@ -257,7 +258,7 @@ class Result(Output):
 
     run: which run this is: task, case, task_code_hash (plugins.task_code_hash), benchmark_version
     (plugins.benchmark_version), harness, harness_version, model and started_at (local time to the microsecond, YYYYMMDDTHHMMSSffffff), the parts of its folder's name;
-    and date, the host's local date when it started (YYYY-MM-DD): the date its harness and sandbox give the agent,
+    and date, the date in the case's time_zone when it started (YYYY-MM-DD): the date its harness and sandbox give the agent,
     and the one a relative case is rendered for (rundate.py); and platform, the system it ran on (platform.platform(): on WSL2 its
     kernel names it).
     given: what the benchmark gives the agent: the use case's prompt (user_prompt, a relative case's rendered), the skill (name and
@@ -408,15 +409,15 @@ def finished_steps(timeline: list[dict[str, Any]], seconds: float) -> dict[str, 
     }
 
 
-async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], venv: Path, pythons: tuple[Path, ...], connectors: apps.Connectors) -> dict[str, Any]:
-    """The harness given the prompt in its sandbox, its model calls through the proxy and the internet
+async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, workspace: Path, time_zone: str, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], venv: Path, pythons: tuple[Path, ...], connectors: apps.Connectors) -> dict[str, Any]:
+    """The harness given the prompt in its sandbox, in ``workspace`` and on ``time_zone``'s clock, its model calls through the proxy and the internet
     only at the case's ``hosts`` (plugins.egress), with the case's apps (``connectors``), timed: what it did, before it is put in the standard's terms."""
     route, settings = config.openrouter, config.models[Model(model)]
     with (
         Proxy(route.base_url, os.environ[route.api_key_env], model, settings.provider, config.reasoning_effort, settings.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
         plugins.egress(hosts) as egress,
     ):
-        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, proxy.token, f"http://127.0.0.1:{egress}", venv, pythons, connectors)
+        done = await harnessed(config, harness, model, folder.raw.resolve(), workspace, time_zone, prompt, skill, proxy.base_url, proxy.token, f"http://127.0.0.1:{egress}", venv, pythons, connectors)
     # A request OpenRouter refused (or the proxy did), or a bug in an app, fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or connectors.failure or done["error"]
     done["clocks"] = list(proxy.clocks)
@@ -435,10 +436,9 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     return done
 
 
-async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, token: str, egress: str, venv: Path, pythons: tuple[Path, ...], connectors: apps.Connectors) -> dict[str, Any]:
+async def harnessed(config: RunConfig, harness: str, model: str, raw: Path, workspace: Path, time_zone: str, prompt: str, skill: tuple[str, str, Path], base_url: str, token: str, egress: str, venv: Path, pythons: tuple[Path, ...], connectors: apps.Connectors) -> dict[str, Any]:
     """``skill`` is the skill's name, its SKILL.md and its folder, installed whole (subfolders and
     file modes kept); ``venv``, the task's Python environment, active and first on PATH, and ``pythons``, the Python install it runs on, which the harness reads."""
-    workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
     key = config.openrouter.api_key_env
     # A variant runs on its base's runner and options, with its system prompt and MCP servers.
     runner_name = base(harness)
@@ -460,7 +460,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         # The run's sandbox folder, which holds the venv (work_use_case), gets the harness's home, temp and bin.
         # A variant's folder is read too: its MCP servers' files, which the harness starts in the sandbox.
         reads = (*pythons, *([HARNESSES / harness] if runner_name != harness else []))
-        prefix, env = coding_environment(workspace, venv.parent, credentials={key: token}, proxy=base_url, egress=egress, venv=venv, reads=reads, raw=raw)
+        prefix, env = coding_environment(workspace, venv.parent, time_zone=time_zone, credentials={key: token}, proxy=base_url, egress=egress, venv=venv, reads=reads, raw=raw)
         name, _, source = skill
         shutil.copytree(source, Path(env["HOME"]) / given["skills"] / name, copy_function=shutil.copy2)
         own = mcp_servers(harness)
@@ -535,7 +535,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
     result = Result(
         run={
             "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_version": benchmark_version, "harness": config.harness, "harness_version": harness_version(config.harness),
-            "model": config.model.value, "started_at": started, "date": today.isoformat(), "platform": platform.platform(),
+            "model": config.model.value, "started_at": started, "date": today.isoformat(), "time_zone": case.time_zone, "platform": platform.platform(),
         },
         given={"user_prompt": prompt, "skill": {"name": case.skill.parent.name, "text": skill}, "harness": variant(config.harness), **({"apps": {app: str(path) for app, path in case.apps}} if case.apps else {})},
         result={
@@ -672,41 +672,47 @@ def run_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str,
 
 
 def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase, home: Path, folder: RunFolder, started: str) -> Result:
-    workspace = folder.workspace.resolve()
-    # The run's date, fixed once: the host's local date, which the harness and its sandbox give the agent, and the
-    # one a relative case's prompt, files and verifier are rendered for.
-    today = date.today()
+    # The run's date, fixed once: the date in the case's time zone, which the harness and its sandbox give the agent, and
+    # the one a relative case's prompt, files and verifier are rendered for.
+    today = case.today()
     prompt, files = case.inputs(today)
-    # The case's inputs: the files its workspace starts with, each with its stored modification time if any.
-    times_file = plugins.task_folder(case.plugin) / "use-cases" / "files" / f"{case.id}.mtimes.json"
-    times = json.loads(times_file.read_text(encoding="utf-8")) if times_file.is_file() else {}
-    for name, data in files.items():
-        (workspace / name).parent.mkdir(parents=True, exist_ok=True)
-        (workspace / name).write_bytes(data)
-        if name in times:
-            os.utime(workspace / name, (times[name], times[name]))
     # The run's sandbox folder (SANDBOXES), short so a Unix socket's path in its temp folder fits macOS's 104 bytes
-    # (a run folder's path is longer): the task's Python environment, built offline
+    # (a run folder's path is longer): the agent's workspace, the task's Python environment, built offline
     # before the harness starts, off its clock (the harness reads it and the Python install it runs on), and
     # the harness's home, temp and bin (coding_environment). The verifier runs in that environment too, which the
     # harness cannot write: once before the harness starts, so a verifier that cannot compute its EXPECTED fails
     # the setup, and once its run is recorded. Removed then: raw/ keeps the harness's records.
     skill = case.skill.read_text(encoding="utf-8")
     SANDBOXES.mkdir(parents=True, exist_ok=True)
-    sandbox = Path(tempfile.mkdtemp(prefix="", dir=SANDBOXES))
+    sandbox = Path(tempfile.mkdtemp(prefix="", dir=SANDBOXES)).resolve()
     try:
+        workspace = sandbox / "workspace"
+        workspace.mkdir()
+        # The case's inputs: the files its workspace starts with, each with its stored modification time if any.
+        times_file = plugins.task_folder(case.plugin) / "use-cases" / "files" / f"{case.id}.mtimes.json"
+        times = json.loads(times_file.read_text(encoding="utf-8")) if times_file.is_file() else {}
+        for name, data in files.items():
+            (workspace / name).parent.mkdir(parents=True, exist_ok=True)
+            (workspace / name).write_bytes(data)
+            if name in times:
+                os.utime(workspace / name, (times[name], times[name]))
         venv = sandbox / "venv"
         plugins.env_sync(case.env, venv, offline=True)
         plugins.judge(plugins.task_folder(case.plugin) / case.verifier, venv, today if case.relative else None)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
         connectors = apps.Connectors(apps.load(case.app_data(today), today), home / "apps")
-        done = asyncio.run(work(config, config.harness, config.model.value, folder, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons, connectors))
+        try:
+            done = asyncio.run(work(config, config.harness, config.model.value, folder, workspace, case.time_zone, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons, connectors))
+        finally:
+            # The workspace as the harness left it joins the run's folder, where the verifier reads it.
+            folder.workspace.rmdir()
+            shutil.move(workspace, folder.workspace)
         # A relative case's dates hold only for the day it was rendered for: a run that crossed midnight gave the
         # agent two dates, and has no result.
-        if case.relative and (ended := date.today()) != today:
-            raise RuntimeError(f"the run crossed midnight: its case was rendered for {today}, but the local date was {ended} when its harness ended")
-        return record(config, home, folder, done, venv, case, today, prompt, task_code_hash, benchmark_version, started, skill, workspace_record(files, workspace))
+        if case.relative and (ended := case.today()) != today:
+            raise RuntimeError(f"the run crossed midnight: its case was rendered for {today}, but the date in {case.time_zone} was {ended} when its harness ended")
+        return record(config, home, folder, done, venv, case, today, prompt, task_code_hash, benchmark_version, started, skill, workspace_record(files, folder.workspace))
     finally:
         shutil.rmtree(sandbox)
 

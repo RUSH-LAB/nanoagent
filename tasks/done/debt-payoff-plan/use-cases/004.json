@@ -1,6 +1,7 @@
 {
   "prompt": "Here's my debt tracker. I've freed up $850 a month for debt now that the Old Navy card is done. Plan it out for me: which order do I pay them in, and when is each one finished?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Debt tracker.csv": "use-cases/files/004/Debt tracker.csv"
   }

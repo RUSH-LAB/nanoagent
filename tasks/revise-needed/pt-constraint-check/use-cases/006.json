@@ -1,6 +1,7 @@
 {
   "prompt": "Our custodian rounds the cash balance. Will this pass a 20% name limit, 40% sector ceiling and 20% cash minimum? The approved list is AAPL, MSFT, JNJ and PFE.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "proposal.csv": "use-cases/files/006/proposal.csv"
   }

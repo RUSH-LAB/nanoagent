@@ -1,6 +1,7 @@
 {
   "prompt": "Our treasury memo describes the full 8,402 due in fiscal 2025 as principal. Can you split that figure into consolidated borrowings and estimated interest? Use the same units as the filing. Label the figures Borrowings and Interest.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "disney-maturities.csv": "use-cases/files/003/disney-maturities.csv"
   }

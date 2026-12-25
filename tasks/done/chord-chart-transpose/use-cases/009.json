@@ -1,6 +1,7 @@
 {
   "prompt": "hey, I'm singing Late Bloom at the jam this week and I want it in E. can you transpose the lead sheet for me?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "late_bloom.txt": "use-cases/files/009/late_bloom.txt"
   }

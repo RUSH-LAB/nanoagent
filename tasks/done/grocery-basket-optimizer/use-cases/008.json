@@ -1,6 +1,7 @@
 {
   "prompt": "I batch cook purees for my daughter and only ever use organic veg. For this round I need 1 kg of carrots, 1.5 kg of sweet potatoes and 500 g of frozen peas. Can I get all of that in one order, and if so what's the cheapest way? I've attached what the app showed me.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "purees.txt": "use-cases/files/008/purees.txt"
   }

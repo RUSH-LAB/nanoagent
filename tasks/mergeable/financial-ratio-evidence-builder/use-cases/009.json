@@ -1,6 +1,7 @@
 {
   "prompt": "Pinehaven Works has a September year end. I need a three-year ROA trend for the credit memo, most recent first, covering fiscal 2025, 2024 and 2023. Can you use the attached extracts?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Pinehaven annual summary.csv": "use-cases/files/009/Pinehaven annual summary.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Hello, I run a small Persian and Turkish homeware shop in Glendale, and in January 2025 my supplier sent me a box of samples by DHL. Their invoice is attached. A friend told me I might not owe any duty on something this small. Is that right? And is there anything in the box that would be a problem with customs?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "invoice.csv": "use-cases/files/003/manifest.csv"
   }

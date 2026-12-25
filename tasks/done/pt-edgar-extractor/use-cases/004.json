@@ -3,5 +3,6 @@
   "files": {
     "uber_10q_q3_2025.txt": "use-cases/files/004/uber_10q_q3_2025.txt"
   },
-  "verifier": "verifiers/verifier_004.py"
+  "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago"
 }

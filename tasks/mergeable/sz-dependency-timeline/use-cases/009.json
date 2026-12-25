@@ -1,6 +1,7 @@
 {
   "prompt": "I'm pulling together the sign-off timeline for the spring conference. The venue plan, print supplier plan and registration team's sheet are here. Can you give me the day numbers for Proof Approval, Badge Pickup and Doors Open, including start and finish for each, and tell me how long the combined plan takes? We just heard that Sponsor Artwork needs six days.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "venue-plan.csv": "use-cases/files/009/venue-plan.csv",
     "print-supplier.csv": "use-cases/files/009/print-supplier.csv",

@@ -1,6 +1,7 @@
 {
   "prompt": "Our group is finishing a big survey on efficient language models and a student used a chatbot to produce part of the background citations, they're in survey_citations.bib. The group library is library.bib and it's long, with a lot of papers in there twice because we keep both the arXiv version and the published one. I've already caught the chatbot mixing those up once, giving the conference paper the preprint's year. Can you check each generated entry and tell me which ones really are in the library?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "library.bib": "use-cases/files/002/library.bib",
     "survey_citations.bib": "use-cases/files/002/survey_citations.bib"

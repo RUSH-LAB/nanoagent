@@ -1,6 +1,7 @@
 {
   "prompt": "I'm checking a chart that shows Freshpet turning profitable at the operating level. What did it report for operating income in the second quarter of 2024? I only have the more recent reports handy.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "freshpet-10q-2025-q2.txt": "use-cases/files/006/freshpet-10q-2025-q2.txt",
     "freshpet-10k-2024.txt": "use-cases/files/006/freshpet-10k-2024.txt",

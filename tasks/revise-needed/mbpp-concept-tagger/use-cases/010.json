@@ -1,6 +1,7 @@
 {
   "prompt": "I'm writing a lesson on list comprehensions vs. plain loops and grabbed these solutions as examples. Please tag each file with its concepts, I need to know exactly which ones have a real if statement and which only filter inside the comprehension.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "amicable_numbers_sum.py": "use-cases/files/010/amicable_numbers_sum.py",
     "empty_dit.py": "use-cases/files/010/empty_dit.py",

@@ -1,6 +1,7 @@
 {
   "prompt": "Booking the cinema for me and my wife on Saturday night, here's the seat map from the app. Which seats should I go for?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "seats.png": "use-cases/files/001/seats.png"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Before I add these to the problem bank, which programming concepts does each of these solutions use? One set of tags per file.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Node.py": "use-cases/files/004/Node.py",
     "assign_freq.py": "use-cases/files/004/assign_freq.py",

@@ -1,6 +1,7 @@
 {
   "prompt": "two tickets for thursday's 7.20, which seats? map attached",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "map.png": "use-cases/files/009/map.png"
   }

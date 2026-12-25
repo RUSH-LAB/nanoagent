@@ -1,6 +1,7 @@
 {
   "prompt": "Hatched a Gible from a 10k egg tonight, 609 CP and 96 HP. I got that egg back when I was level 41, I'm 42 now. What IVs could it have?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "raw.githubusercontent.com"
   ]

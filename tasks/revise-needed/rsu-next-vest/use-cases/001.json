@@ -1,6 +1,7 @@
 {
   "prompt": "Pulled my equity awards export off the stock portal, it's in the folder. Stock's trading at $63.18 right now and they sell 22% of every vest to cover taxes. How much am I actually going to walk away with from my next vest, shares and dollars?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "EquityAwards.csv": "use-cases/files/001/EquityAwards.csv"
   },

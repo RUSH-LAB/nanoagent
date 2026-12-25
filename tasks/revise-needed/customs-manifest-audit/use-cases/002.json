@@ -1,6 +1,7 @@
 {
   "prompt": "ceramics entry for Casa Loma Imports, arrived Laredo jan 14 2025. check the lines and give me the duty",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "casa-loma-manifest.csv": "use-cases/files/002/manifest.csv"
   }

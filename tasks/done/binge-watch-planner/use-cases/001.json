@@ -1,6 +1,7 @@
 {
   "prompt": "Can you plan my TV for next week? I want to get through Glass Harbour first, then The Ninth Kitchen, then Saltmarsh. Glass Harbour has episodes 7 to 10 left, 45, 60, 50 and 40 minutes long, and it leaves the service on Tuesday at 9pm. The Ninth Kitchen is three episodes of 30, 30 and 60 minutes, and Saltmarsh is two, 25 and 50 minutes. I watch every evening from 7 to 10, plus Saturday mornings 10 to 11, whenever I don't have something on. My calendar's attached. What do I end up watching each day?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "calendar.ics": "use-cases/files/001/calendar.ics"

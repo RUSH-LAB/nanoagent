@@ -1,4 +1,5 @@
 {
   "prompt": "German ç and x, contrastive or complementary? If complementary, where does each go, and fill in the gaps. Data: ɪç 'I', buːx 'book', mɪç 'me', bax 'brook', lɪçt 'light', naxt 'night', ɛçt 'genuine', dɔx 'but', mɪlç 'milk', lɔx 'hole', dʊʁç 'through', tuːx 'cloth', ʃpʁɛçən 'speak', hoːx 'high', bɛçə 'brooks', naːx 'after', lœçɐ 'holes', kuːxən 'cake', byːçɐ 'books', maxən 'make', kʏçə 'kitchen', vɔxə 'week', çiːna 'China', bʁʊx 'break', mançə 'some', zʊxt 'addiction'. Gaps: ʃlʊ_t 'gorge', ʃtɪ_ 'sting', kɔ_ 'cook', ʃlɛ_t 'bad', ʃpʁaː_ə 'language', fʊʁ_t 'fear', mœ_tə 'would like'.",
-  "verifier": "verifiers/verifier_004.py"
+  "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago"
 }

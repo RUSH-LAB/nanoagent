@@ -1,6 +1,7 @@
 {
   "prompt": "Season's over. I need the final standings through the last games on November 10, 2026 for the banquet program. Every result is in the attached sheet.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/007/schedule.csv"
   }

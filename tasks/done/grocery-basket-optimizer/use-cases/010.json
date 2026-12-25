@@ -1,6 +1,7 @@
 {
   "prompt": "We're running a barbecue for the youth club on Sunday and I'm ordering the food. We need at least 30 sausages, 3 litres of orange juice and 12 corn on the cob. The sausages all have to be halal, and one of the kids is coeliac so they need to be gluten free too. I copied the delivery app's results into a file, what should I order to keep the cost down?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "delivery-app.txt": "use-cases/files/010/delivery-app.txt"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "The schedule for Thursday changed a lot this week. Attached is the export from our conference tool and the change log from the organizers' channel, in the order they were posted. Can you work out the final schedule, what's cancelled, and which clashes are still left?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/001/schedule.csv",
     "changes.csv": "use-cases/files/001/changes.csv"

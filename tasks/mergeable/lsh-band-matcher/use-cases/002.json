@@ -1,6 +1,7 @@
 {
   "prompt": "We're setting up dedup for the utility's public notices with an LSH layout of 16 bands of 8 rows. Attached is the first signature dump. Which notices come up as candidates for the new one, incoming-0305-11, and in which bands?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "signatures.jsonl": "use-cases/files/002/signatures.jsonl"
   }

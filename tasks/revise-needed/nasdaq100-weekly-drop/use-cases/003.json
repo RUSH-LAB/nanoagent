@@ -1,6 +1,7 @@
 {
   "prompt": "Which Nasdaq-100 stocks had fallen 5% or more over the past week as of 10 am Eastern on Thursday, December 3, 2026? Give me each one's change, please.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "SODWeightings_20261125_NDX.xlsx": "use-cases/files/003/SODWeightings_20261125_NDX.xlsx",
     "prices/AAPL.csv": "use-cases/files/003/prices/AAPL.csv",

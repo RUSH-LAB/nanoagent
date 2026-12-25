@@ -1,6 +1,7 @@
 {
   "prompt": "Lucia Herrera from port operations has to get down to Bogotá for the terminal audit, leaving Miami on {{+9d>work|%A the %o}}. She asked for business. The search for that day is attached. What should I book her on?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"

@@ -1,6 +1,7 @@
 {
   "prompt": "I'm seeing the Hendersons on Thursday. They're retired, so their investment policy statement keeps them on the conservative mandate: nothing above 10% in a single position, 30% at most in any sector, and a minimum of 20% in cash. The latest screen is attached. Which weights give the best total score within those limits?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/002/screen.csv"
   }

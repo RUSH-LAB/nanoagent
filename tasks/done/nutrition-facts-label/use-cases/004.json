@@ -1,6 +1,7 @@
 {
   "prompt": "Could you make the Nutrition Facts for our house lemon garlic dressing? The recipe and our ingredient nutrient values are attached.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "ingredients.csv": "use-cases/files/004/ingredients.csv",
     "dressing.txt": "use-cases/files/004/dressing.txt"

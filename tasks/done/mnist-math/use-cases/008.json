@@ -1,6 +1,7 @@
 {
   "prompt": "Spelling test scores for the two Year 4 classes. Mr Lee's class is on scan_2.png and Ms Diaz's on scan_1.png, take Mr Lee's first please. What's the average score across both classes for the newsletter?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "scan_1.png": "use-cases/files/008/scan_1.png",
     "scan_2.png": "use-cases/files/008/scan_2.png"

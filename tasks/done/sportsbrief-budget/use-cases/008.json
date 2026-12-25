@@ -1,4 +1,5 @@
 {
   "prompt": "hi, I read the morning announcements at school and the athletics part can be 30 words at most. these are today's items, the number in brackets is how important the athletic director says each one is. which ones do I read?\n\n1. (3) Basketball tryouts start Monday after school, main gym.\n2. (6) Girls soccer beat Central 2-1 on Tuesday and plays for the district title Friday at home.\n3. (4) Winter sports physicals are due to the athletic office Friday.\n4. (4) The swim team opens its season at home against Jefferson on Thursday.\n5. (5) Boys cross country finished third at the county meet, its best finish since 2017.\n6. (2) The pep band needs two more trumpets for Friday.\n7. (1) Spirit wear orders close on Wednesday.",
-  "verifier": "verifiers/verifier_008.py"
+  "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago"
 }

@@ -1,6 +1,7 @@
 {
   "prompt": "Quick check on the Mavs-Pelicans game (New Orleans 119 at home, Dallas 116), box score attached:\n1. Javonte Green played 27 minutes.\n2. The Dallas Mavericks handed out 20 or more assists.\n3. Jayson Tatum scored at least 10 points.\n4. Klay Thompson scored under 12 points.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pelicans_mavs.csv": "use-cases/files/005/pelicans_mavs.csv"
   }

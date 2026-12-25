@@ -1,6 +1,7 @@
 {
   "prompt": "We're running a long rent burden investigation on Sunday and it leans on a lot of sources, including the census tables, an advocacy report, the bill text and our own earlier coverage. I've attached the draft and everything the archiver captured for it, which includes a few pages we ended up not citing. Can you go through all the footnotes and tell me which are verified and what's wrong with the rest? I'd rather hear about problems now than in a correction.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "rent-burden-investigation.md": "use-cases/files/009/rent-burden-investigation.md",
     "captures.jsonl": "use-cases/files/009/captures.jsonl"

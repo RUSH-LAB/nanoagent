@@ -1,6 +1,7 @@
 {
   "prompt": "Attached is my payoff plan spreadsheet. I'd like to knock out the smallest balances first, it keeps me motivated even if it's not the cheapest way. Total I can pay is $1,100 a month. What month does each one get paid off, and how much interest will I pay overall?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Payoff plan.csv": "use-cases/files/008/Payoff plan.csv"
   }

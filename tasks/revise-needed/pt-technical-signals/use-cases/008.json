@@ -1,6 +1,7 @@
 {
   "prompt": "I'm checking FAST around the stock split. Where did the 8 and 34 day SMAs and 14 day RSI land at the June 2 2025 close, and which signal did that give?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "FAST.csv": "use-cases/files/008/FAST.csv"
   }

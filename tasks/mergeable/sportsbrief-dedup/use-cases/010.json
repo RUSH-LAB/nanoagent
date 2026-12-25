@@ -1,6 +1,7 @@
 {
   "prompt": "Product is testing a looser matcher for the app feed, one that ignores word order: single-word shingles, but with a high bar of 90%. The playoff weekend export is attached. Which stories would it collapse, and into which ones?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stories.csv": "use-cases/files/010/stories.csv"
   }

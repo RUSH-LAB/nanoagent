@@ -1,6 +1,7 @@
 {
   "prompt": "Please check the half-year filing for Alder Ridge. I need Q2 revenue and profit alongside the closing asset figure for my quarterly sheet.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "alder_half_year.txt": "use-cases/files/009/alder_half_year.txt"
   }

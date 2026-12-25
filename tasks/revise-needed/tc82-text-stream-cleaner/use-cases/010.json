@@ -1,6 +1,7 @@
 {
   "prompt": "I've got Sunday's Bay Area capture split into four city shards. My preprocessing box is down, so can you run the cleaning by hand exactly per the config, put the output where it says, and tell me how many tokens each city went from and to, and the overall reduction? Reposts stay in for this batch, I already set that.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pipeline_config.json": "use-cases/files/010/pipeline_config.json",
     "protected_terms.txt": "use-cases/files/010/protected_terms.txt",

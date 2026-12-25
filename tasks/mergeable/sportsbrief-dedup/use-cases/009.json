@@ -1,6 +1,7 @@
 {
   "prompt": "The consultants want us on a tighter setting, 4-word shingles with the bar at 75%. Before I sign off, show me what that would flag in Thursday's export and which story each one copies.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stories.csv": "use-cases/files/009/stories.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "My copy of the Pine Vale annual filing cuts off early. Please pull the latest sales, net income and assets you can find for the model.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pine_vale_annual.txt": "use-cases/files/007/pine_vale_annual.txt"
   }

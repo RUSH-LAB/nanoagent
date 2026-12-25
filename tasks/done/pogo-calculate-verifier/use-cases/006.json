@@ -1,6 +1,7 @@
 {
   "prompt": "Windy weather boost was on for the Mewtwo raid this morning and I caught it at 2929 CP with 152 HP. Is it any good? What are its IVs?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "raw.githubusercontent.com"
   ]

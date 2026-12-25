@@ -3,5 +3,6 @@
   "files": {
     "chipotle_10k_2025.txt": "use-cases/files/001/chipotle_10k_2025.txt"
   },
-  "verifier": "verifiers/verifier_001.py"
+  "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago"
 }

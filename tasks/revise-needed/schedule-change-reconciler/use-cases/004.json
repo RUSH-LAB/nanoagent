@@ -1,6 +1,7 @@
 {
   "prompt": "Can you reconcile Friday's sessions? I've attached the original export and every change announced since, oldest first. I need the final timetable, the cancellations and the remaining conflicts.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/004/schedule.csv",
     "changes.csv": "use-cases/files/004/changes.csv"

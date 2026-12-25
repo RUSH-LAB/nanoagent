@@ -1,6 +1,7 @@
 {
   "prompt": "I only had this KO history when I wrote the year-end recap. What signal would I have logged on Dec 31, 2024 using 20/63 SMAs and a 30-session RSI? Include the readings too.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "KO.csv": "use-cases/files/010/KO.csv"
   }

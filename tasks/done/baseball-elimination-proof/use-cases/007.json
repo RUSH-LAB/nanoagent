@@ -1,6 +1,7 @@
 {
   "prompt": "We're the Comets and we've dug ourselves a deep hole in the South, but we still have a bunch of games left against the Herons. Half my teammates say we're done for the year. Are they right? While you're at it, go through the rest of the South too. Schedule and team list from the league site are in the folder.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/007/schedule.csv",
     "teams.csv": "use-cases/files/007/teams.csv"

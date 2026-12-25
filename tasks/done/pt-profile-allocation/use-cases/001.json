@@ -1,6 +1,7 @@
 {
   "prompt": "This week's screen from my scoring model is attached. My own account runs on what I call the moderate profile: no one stock gets past a fifth of the portfolio, no sector goes over 40%, and I always keep at least a tenth in cash. Within that, what allocation gets the highest total score?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/001/screen.csv"
   }

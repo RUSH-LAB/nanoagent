@@ -1,6 +1,7 @@
 {
   "prompt": "fewest steps from spawn to exit in sewers.txt?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "sewers.txt": "use-cases/files/003/sewers.txt"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "kevin duarte in customer marketing is going out to the nonprofit customer conference in LA. he's in our chicago office, so o'hare to lax on {{+28d>work|%B %-d}}, economy. he said he doesn't care about times as long as it's cheap. search is attached, which one do i pick?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"

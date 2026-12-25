@@ -1,6 +1,7 @@
 {
   "prompt": "Our office manager thinks Cigna paid one of our claims twice last month. Can you run the insurance reconciliation for {{-1m|%B}}, everything posted through the {{+0m-1d|%o}}, and show me where each claim stands? Both exports from the billing system are attached.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "open_claims.csv": "use-cases/files/002/open_claims.csv",

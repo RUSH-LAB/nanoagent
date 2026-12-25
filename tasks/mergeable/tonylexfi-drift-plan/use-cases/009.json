@@ -1,6 +1,7 @@
 {
   "prompt": "Our 3PL switched warehouse systems last week, and attached is the first full day of shipments from the new one, along with the schema of our shipments table. The old feed never gave us trouble, but I don't trust this one yet. Can you go through every field before tonight's load and tell me what to do with each?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "shipments-wms-20261212.jsonl": "use-cases/files/009/shipments-wms-20261212.jsonl",
     "shipments_schema.json": "use-cases/files/009/shipments_schema.json"

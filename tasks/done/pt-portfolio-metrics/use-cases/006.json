@@ -1,6 +1,7 @@
 {
   "prompt": "Can you run the standard performance numbers on my Friday balances? We used 3.75% for the risk-free rate in this review.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "balances.csv": "use-cases/files/006/balances.csv"
   }

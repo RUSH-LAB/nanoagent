@@ -1,6 +1,7 @@
 {
   "prompt": "The Mayridge 10-K extract starts with the balance sheet. What were the most recent full-year revenue and net result, and assets at that year end?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "mayridge.txt": "use-cases/files/008/mayridge.txt"
   }

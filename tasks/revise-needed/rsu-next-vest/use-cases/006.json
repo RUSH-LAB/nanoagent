@@ -1,6 +1,7 @@
 {
   "prompt": "coming up on 4 years here (!!) so my original grant should be wrapping up. both of my rsu emails are in the folder. stock's sitting at $12.85 and they hold back 40% for taxes. what do i actually end up with from the next vest?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "hire_grant_notice.txt": "use-cases/files/006/hire_grant_notice.txt",
     "refresh_grant_notice.txt": "use-cases/files/006/refresh_grant_notice.txt"

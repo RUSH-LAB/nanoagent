@@ -1,6 +1,7 @@
 {
   "prompt": "My PI bet me the 2001 Nature human genome paper, the Lander one, has over 250 authors on PubMed. What's the exact number?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "eutils.ncbi.nlm.nih.gov"
   ]

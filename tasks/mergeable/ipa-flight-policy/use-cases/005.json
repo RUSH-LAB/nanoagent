@@ -1,6 +1,7 @@
 {
   "prompt": "keisha needs to get to atlanta the morning of {{+9d>work|%b %-d}} for the finance systems training (starts 3pm). she'd like a refundable ticket in case the date moves. her supervisor tom approved the trip. search attached",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"

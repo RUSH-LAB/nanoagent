@@ -1,6 +1,7 @@
 {
   "prompt": "Treasury wants to understand the change in consolidated maturities from 2025 to 2026. Break it down across the parent, bank and broker-dealer, then give the overall movement. Use 2026 less 2025 and the table's units. Label the figures Parent, Bank, Broker-dealer and Consolidated.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "citibank-maturities.csv": "use-cases/files/010/citibank-maturities.csv"
   }

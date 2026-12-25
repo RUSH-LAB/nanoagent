@@ -1,6 +1,7 @@
 {
   "prompt": "My mom's gallbladder surgery bill came in. I've attached the itemized bill with the allowed amounts, claim IP-70318. Her plan: $1,000 deductible with $400 already met, 20% coinsurance, and the plan pays at most $15,000 per admission. What does insurance cover and what is she on the hook for?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "itemized-bill.pdf": "use-cases/files/005/itemized-bill.pdf"
   }

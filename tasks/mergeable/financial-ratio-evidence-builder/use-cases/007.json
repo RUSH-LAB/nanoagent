@@ -1,6 +1,7 @@
 {
   "prompt": "I'm reviewing Glenhaven Solar SPV after they cleared the last construction payables. How did its current ratio change? Give me FY2023 first, then FY2024 and FY2025.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Glenhaven liquidity.csv": "use-cases/files/007/Glenhaven liquidity.csv"
   }

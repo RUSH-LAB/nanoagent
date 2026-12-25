@@ -1,6 +1,7 @@
 {
   "prompt": "I'm writing up the deals that came across our desk in 2017, and one was Bird, the messaging company in Amsterdam (not the scooters). From the YC directory export attached, who were its competitors, and what risk score and recommendation would the rubric have given it that year?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "companies.csv": "use-cases/files/001/companies.csv"
   }

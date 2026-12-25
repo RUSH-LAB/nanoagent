@@ -1,6 +1,7 @@
 {
   "prompt": "The window display is all orange-tag stuff because orange is our half-price colour this week. Before I write the window cards, can you work out what everything in the attached till export sells for today, and which items should go to the back instead?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "tagged_items.csv": "use-cases/files/005/tagged_items.csv"

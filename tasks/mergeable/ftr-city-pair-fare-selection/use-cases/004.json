@@ -1,6 +1,7 @@
 {
   "prompt": "I'm stuck on Luis Ferreira's Sigonella inspection trip. He wants the same deal as last fiscal year (\"I flew United for $555 on the government fare, so the same again please, it's cheaper\") and asks for premium economy if a trip this long allows it. Is any of that right? His TA and the awards file are attached. I need the fare and his M&IE.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "travel_authorization.txt": "use-cases/files/004/travel_authorization.txt",
     "awards_2027.csv": "use-cases/files/001/awards_2027.csv"

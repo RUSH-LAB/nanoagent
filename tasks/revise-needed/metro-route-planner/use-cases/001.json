@@ -1,6 +1,7 @@
 {
   "prompt": "12th Street Oakland City Center is closed right now because of police activity. Can I still get from MacArthur to Fruitvale on BART, and if so what's the fastest way? I grabbed BART's GTFS file from their developer page.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/001/google_transit.zip"
   }

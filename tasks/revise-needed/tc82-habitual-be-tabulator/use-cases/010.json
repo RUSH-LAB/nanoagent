@@ -1,6 +1,7 @@
 {
   "prompt": "I typed up the three Birmingham kitchen table conversations in Word and saved them into this folder with my marker sheet. For the Alabama chapter I need negative concord and double modals for each speaker, by conversation and overall, with anyone at 4 or more flagged.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "bham-kitchen-table-1.txt": "use-cases/files/010/bham-kitchen-table-1.txt",
     "bham-kitchen-table-2.txt": "use-cases/files/010/bham-kitchen-table-2.txt",

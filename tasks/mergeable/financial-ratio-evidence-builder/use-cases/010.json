@@ -1,6 +1,7 @@
 {
   "prompt": "For the Rookfield Components turnaround slide I need the FY2025 return on assets, then the current ratio at the start and end of that year (FY2024 and FY2025 respectively). Can you work those out?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Rookfield investor tables.csv": "use-cases/files/010/Rookfield investor tables.csv"
   }

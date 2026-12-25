@@ -1,6 +1,7 @@
 {
   "prompt": "My RA transcribed the three Detroit recordings from September pretty quickly and they're in here with the marker sheet. Could you count habitual be and negative concord for each person, per recording and overall, and tell me who's at 5 or more?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "det-eastside-a.txt": "use-cases/files/006/det-eastside-a.txt",
     "det-eastside-b.txt": "use-cases/files/006/det-eastside-b.txt",

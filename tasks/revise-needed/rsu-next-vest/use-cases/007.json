@@ -1,6 +1,7 @@
 {
   "prompt": "My partner and I are trying to budget for redoing the kitchen and we want to know what my next stock vest is actually going to put in the bank. I attached the grants export from our equity portal. Price today is 96.33 and the company sells 22% of each vest for taxes.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stock_plan_grants.csv": "use-cases/files/007/stock_plan_grants.csv"
   },

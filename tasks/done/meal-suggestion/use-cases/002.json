@@ -1,6 +1,7 @@
 {
   "prompt": "Lunch plan please. Dairy-free and nut-free, at least 45 g protein and 25 g fibre, no more than 1100 calories, 45 g fat or 800 mg sodium. Recipes, pantry list and food sheet are attached. Three dishes max, two servings of each max.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "food-sheet.csv": "use-cases/files/002/food-sheet.csv",
     "pantry.txt": "use-cases/files/002/pantry.txt",

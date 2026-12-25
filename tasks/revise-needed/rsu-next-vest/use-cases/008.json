@@ -1,6 +1,7 @@
 {
   "prompt": "Attaching the full export from my stock account plus the award email for the refresher I got this year, just in case the export is missing something. Price is 57.20, they withhold 35%. How many shares and how much money am I getting at my next vest?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stock_account_export.csv": "use-cases/files/008/stock_account_export.csv",
     "refresher_award.txt": "use-cases/files/008/refresher_award.txt"

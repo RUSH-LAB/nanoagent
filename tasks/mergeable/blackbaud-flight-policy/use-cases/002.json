@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding this from Thomas Reyes, our CRO: \"Need to get to Boston on {{+35d>work|%B %-d}} for the leadership offsite in Cambridge. Economy out of Austin is fine, whatever's cheapest.\" For context, Sandra Kim, Victor Hale and Nora Patel are already ticketed on JetBlue 1540 that morning, the 7:00. All four of them are on the ELT (Sandra's CFO, Victor's CTO, Nora's Chief People Officer). The search is attached. What do I book for Thomas?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"

@@ -1,4 +1,5 @@
 {
   "prompt": "My sister says I'll be working until I drop. I'm 45, I have $24,000 in my 401k, I bring home $41k and somehow spend $52k a year, I know. Assume 4% returns, 1% raises and 3% inflation. Is she right, or when could I retire?",
-  "verifier": "verifiers/verifier_004.py"
+  "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago"
 }

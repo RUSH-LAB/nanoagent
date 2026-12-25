@@ -1,6 +1,7 @@
 {
   "prompt": "I'm preparing our midyear financial review and need the remaining balance for every invoice on the attached invoice list. Our accounting software exported the first and second quarters of payments separately, so I've included both files.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "invoices.csv": "use-cases/files/007/invoices.csv",
     "payments_q1_2026.csv": "use-cases/files/007/payments_q1_2026.csv",

@@ -1,6 +1,7 @@
 {
   "prompt": "Just omelettes for 2 and pancakes for 2 this week. We've got a dozen eggs, a litre of milk, 250 ml of oil, half a pound of cheese and a 1 kg bag of flour, so I think we have everything already. Can you check against our recipes?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "recipes.txt": "use-cases/files/004/recipes.txt"
   }

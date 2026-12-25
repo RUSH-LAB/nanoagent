@@ -1,5 +1,5 @@
 """Dates that move with the run: a case with ``"dates": "relative"`` writes every date in its prompt and text
-files as a placeholder, rendered from the run's date (the host's local date when the run starts) before the
+files as a placeholder, rendered from the run's date (the date in the case's time zone when the run starts) before the
 agent starts. The agent sees only rendered text; its harness and sandbox tell it today's date, as in real use.
 
 A placeholder is ``{{STEPS}}`` or ``{{STEPS|FORMAT}}``. STEPS start from the run's date and apply in order:

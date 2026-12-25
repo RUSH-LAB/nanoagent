@@ -1,6 +1,7 @@
 {
   "prompt": "We sell our weeknight chili in tubs at the farmers market and the market now wants a Nutrition Facts panel. The recipe and the ingredient nutrient data we use are attached.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "ingredients.csv": "use-cases/files/003/ingredients.csv",
     "chili.txt": "use-cases/files/003/chili.txt"

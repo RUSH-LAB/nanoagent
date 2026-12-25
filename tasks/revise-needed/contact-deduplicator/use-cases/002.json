@@ -1,6 +1,7 @@
 {
   "prompt": "Before we move our Toronto office onto the new CRM I need to know which entries in our Outlook contacts are the same person. The export's attached.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Toronto",
   "files": {
     "outlook_contacts.csv": "use-cases/files/002/outlook_contacts.csv"
   }

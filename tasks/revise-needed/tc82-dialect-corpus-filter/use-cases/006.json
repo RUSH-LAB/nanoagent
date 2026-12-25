@@ -1,6 +1,7 @@
 {
   "prompt": "My committee keeps pushing on whether Pittsburgh speech is really just Midwestern. Can you pull every post from the Great Lakes capture that uses one of our Midwest or Pittsburgh terms? I want to see which words actually turn up and who's using them.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "greatlakes-2026-12-01.txt": "use-cases/files/006/greatlakes-2026-12-01.txt",
     "greatlakes-2026-12-02.txt": "use-cases/files/006/greatlakes-2026-12-02.txt",

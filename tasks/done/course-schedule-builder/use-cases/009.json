@@ -1,6 +1,7 @@
 {
   "prompt": "I'm working 20 hours a week at the lab this spring, so my advisor and I agreed I'd keep it to 14 credits at most. I need COMP 321, DSCI 301, Linear Algebra and Introduction to Creative Writing for my distribution requirement. I've completed COMP 140, COMP 182, COMP 215, DSCI 101, MATH 101, MATH 102 and MATH 212. Spring listing attached. What sections should I pick?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "spring_2028_schedule.csv": "use-cases/files/009/spring_2028_schedule.csv"
   }

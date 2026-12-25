@@ -1,6 +1,7 @@
 {
   "prompt": "Here are this quarter's invoices and the payments we've received, both attached. What's the balance on each invoice?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "invoices.csv": "use-cases/files/004/invoices.csv",
     "payments.csv": "use-cases/files/004/payments.csv"

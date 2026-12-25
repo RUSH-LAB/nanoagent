@@ -241,12 +241,12 @@ def _spellings(path: Path) -> set[Path]:
     return spellings
 
 
-def coding_environment(workspace: Path, private: Path, *, credentials: dict[str, str], proxy: str, egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> tuple[list[str], dict[str, str]]:
+def coding_environment(workspace: Path, private: Path, *, time_zone: str, credentials: dict[str, str], proxy: str, egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> tuple[list[str], dict[str, str]]:
     """The sandbox prefix and environment for a harness: it writes its workspace, the home, temp and bin
     folders it gets in ``private`` (the run's own short folder, run.work_use_case) and the run's ``raw``
     folder (where its runner keeps the harness's own records), reads the runtimes, ``reads`` and this
     checkout's runners (with the npm harnesses' installed packages), and gets the variables ``credentials``
-    gives (the run's own token for its model proxy, never the OpenRouter key) and none of this process's. Nothing else exists, as it sees it: any other path, there or
+    gives (the run's own token for its model proxy, never the OpenRouter key), ``time_zone`` as its clock's (TZ) and none of this process's. Nothing else exists, as it sees it: any other path, there or
     not, answers that it is missing, whatever is asked of it (read, list, stat, test). Of the folders above
     the ones it reads only each one's own metadata is seen, so a path through it resolves, and only "/" is
     listed: dyld opens it to find the system's shared library cache, and no process starts without it.
@@ -291,6 +291,7 @@ def coding_environment(workspace: Path, private: Path, *, credentials: dict[str,
     env.update(
         PATH=os.pathsep.join(map(str, dict.fromkeys(search))),
         HOME=str(home),
+        TZ=time_zone,
         TMPDIR=str(temp),
         TMP=str(temp),
         TEMP=str(temp),
@@ -859,7 +860,8 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # --system-prompt replaces Claude Code's own system prompt.
     command += ["--system-prompt", required(options, "system_prompt")]
     # Every agent runs as a single loop: no tool that starts or talks to another agent.
-    command += ["--disallowedTools", "Agent", "Workflow", "ListAgents", "SendMessage"]
+    # And no web search, whose results change by the day.
+    command += ["--disallowedTools", "Agent", "Workflow", "ListAgents", "SendMessage", "WebSearch"]
     # A variant's MCP servers, and no other (no user, project or plugin server).
     servers = mcp_servers(options)
     if servers:
@@ -1182,6 +1184,8 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
         "--disable", "plugins",
         # Every agent runs as a single loop: no subagents.
         "--disable", "multi_agent",
+        # No web search, whose results change by the day.
+        "-c", 'web_search="disabled"',
         "--model", required(options, "model"),
         "-c", f"model_provider={json.dumps(provider)}", "-c", f"model_providers.{provider}={table}",
         # The model's reasoning text as it streams it, not only its summaries.
@@ -1195,7 +1199,7 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
         command += ["-c", f"mcp_servers.{name}.command={json.dumps(server['command'])}", "-c", f"mcp_servers.{name}.args={json.dumps(server['args'])}", "-c", f"mcp_servers.{name}.required=true"]
     relay = CodexRelay()
     try:
-        with tempfile.TemporaryDirectory(prefix="taskbench-codex-") as home:
+        with tempfile.TemporaryDirectory(prefix="codex-") as home:
             # model_instructions_file replaces Codex's own base instructions.
             instructions = Path(home, "instructions.md")
             instructions.write_text(required(options, "system_prompt"), encoding="utf-8")
@@ -1972,7 +1976,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
             relay(event)
 
     try:
-        with tempfile.TemporaryDirectory(prefix="taskbench-dsh-") as folder:
+        with tempfile.TemporaryDirectory(prefix="dsh-") as folder:
             home = Path(folder)
             tap = home / "usage.jsonl"
             (home / "usage_tap.cjs").write_text(DSH_USAGE_TAP, encoding="utf-8")

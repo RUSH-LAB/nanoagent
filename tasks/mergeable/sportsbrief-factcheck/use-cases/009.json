@@ -1,6 +1,7 @@
 {
   "prompt": "Long one, sorry. This is my game story on last night's double-overtime semifinal, Harbor Lynx 131, Summit Foxes 127 at Harbor Arena, boiled down to the sentences that carry a number. Box score attached. Mark each one before the desk sees it.\n\n1. Mara Okafor scored 38 points.\n2. Mara Okafor pulled down 14 rebounds.\n3. Mara Okafor logged over 50 minutes.\n4. Teo Lindqvist poured in 40-plus points.\n5. Teo Lindqvist played more than 52 minutes.\n6. Ines Duarte handed out 11 assists.\n7. Ines Duarte scored fewer than 24 points.\n8. Abel Okoro grabbed at least 15 rebounds.\n9. Ravi Menon dished out 10 or more assists.\n10. Kofi Brennan added 21 points.\n11. Sol Navarro pulled down 12 rebounds.\n12. Pax Brannigan grabbed no more than 9 rebounds.\n13. June Castillo scored under 20 points.\n14. Sam Idowu scored 6 points.\n15. Lior Ben-Ami played at most 9 minutes.\n16. Dex Ferreira logged 4 minutes.\n17. The Harbor Lynx topped 130 points.\n18. The Summit Foxes were held under 127 points.\n19. The Summit Foxes handed out 29 assists.\n20. The Lakeside Cranes scored 127 points.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lynx_foxes_2ot.csv": "use-cases/files/009/lynx_foxes_2ot.csv"
   }

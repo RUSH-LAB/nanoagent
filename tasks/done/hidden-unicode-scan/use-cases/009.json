@@ -1,6 +1,7 @@
 {
   "prompt": "A teammate pasted this YAML snippet from a web forum into our deployment repo and git diff looks scrambled on the allow_admin line. Can you report every hidden or direction-control character in the attached file?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "deploy_config.yaml": "use-cases/files/009/deploy_config.yaml"
   }

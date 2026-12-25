@@ -1,6 +1,7 @@
 {
   "prompt": "Pines broadcast producer here. I'm building the November 2026 crew schedule off the team calendar, attached. I need the game count for the month, home and away, every back-to-back, and the longest road trip and longest homestand.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "PortAlderPines_2026-27.ics": "use-cases/files/006/PortAlderPines_2026-27.ics"
   }

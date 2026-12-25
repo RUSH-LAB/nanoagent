@@ -3,5 +3,6 @@
   "files": {
     "netflix_10k_excerpt.txt": "use-cases/files/003/netflix_10k_excerpt.txt"
   },
-  "verifier": "verifiers/verifier_003.py"
+  "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago"
 }

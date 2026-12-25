@@ -1,6 +1,7 @@
 {
   "prompt": "dallas to chicago, target 129, log attached. which checks should have alerted me?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fare_history.csv": "use-cases/files/009/fare_history.csv"
   }

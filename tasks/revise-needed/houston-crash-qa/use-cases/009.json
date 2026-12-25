@@ -1,6 +1,7 @@
 {
   "prompt": "On which day of the week do the most crashes with injuries happen on I-10? I've attached the 2024 export for all the Harris County freeways.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "harris_freeways_2024.csv": "use-cases/files/009/harris_freeways_2024.csv"
   }

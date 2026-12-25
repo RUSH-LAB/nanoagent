@@ -1,6 +1,7 @@
 {
   "prompt": "We paid down one facility and retired a borrower last year. Please screen everyone still showing FY2025 figures in this export for the annual renewal. Maximum leverage is 2.35x and minimum interest coverage is 3.1x.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Credit spreads.csv": "use-cases/files/010/Credit spreads.csv"
   }

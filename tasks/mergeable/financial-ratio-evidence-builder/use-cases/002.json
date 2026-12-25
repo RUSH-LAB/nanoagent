@@ -1,6 +1,7 @@
 {
   "prompt": "We supply Grainger and our credit team reviews its big customers every year. What was their current ratio at the end of 2021? It goes into the review to two decimals, so I need it exact. Their balance sheet is attached.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Grainger balance sheet 2021.csv": "use-cases/files/002/Grainger balance sheet 2021.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "faith njoroge (QA manager, nairobi) is going to delhi on {{+58d>work-1d|%b %-d}} to visit our indian manufacturing partner, meetings start on the {{+58d>work|%o}}. she asked for premium economy if the policy allows it, otherwise economy is fine. search attached, what should I book?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "Africa/Nairobi",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"

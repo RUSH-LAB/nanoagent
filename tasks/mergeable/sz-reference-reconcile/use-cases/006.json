@@ -1,6 +1,7 @@
 {
   "prompt": "Can you do the {{-1m|%B}} bank rec for the print studio? Meridian paid one invoice in three transfers. I've attached the statement and cash ledger exports. Please match by payment reference and show the gap.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "bank_statement.csv": "use-cases/files/006/bank_statement.csv",

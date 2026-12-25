@@ -1,6 +1,7 @@
 {
   "prompt": "The parks office only needs the trail indexes from our wayfinding project, not the survey notes. Please put together the manifest for their copy. Some parks have a single index and the bigger ones split theirs by sector.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "wayfinding/archive-rules": "use-cases/files/009/wayfinding/archive-rules",
     "wayfinding/parks/index.csv": "use-cases/files/009/wayfinding/parks/index.csv",

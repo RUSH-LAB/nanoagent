@@ -1,6 +1,7 @@
 {
   "prompt": "Before I post the standings on the league page, I want to be sure about one thing: is anybody in the North actually out of the running for first yet? It's bunched up near the top this year and I'd hate to write a team off too early. The team list and the schedule export are attached.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/006/schedule.csv",
     "teams.csv": "use-cases/files/006/teams.csv"

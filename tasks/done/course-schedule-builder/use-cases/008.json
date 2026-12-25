@@ -1,6 +1,7 @@
 {
   "prompt": "Hi! I'm trying to lock in my fall classes before I fly home. I'd like Reasoning about Algorithms, Multivariable Calculus, Mechanics and Introduction to Sociology. I've already passed COMP 140, COMP 182, MATH 101 and MATH 102. Can you tell me which sections to take? The schedule export is attached.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fall_2027_schedule.csv": "use-cases/files/008/fall_2027_schedule.csv"
   }

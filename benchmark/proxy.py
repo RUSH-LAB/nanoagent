@@ -354,7 +354,7 @@ class Proxy:
         self.host, self.root, self.provider, self.effort, self.max_output, self.log = parts.netloc, parts.path.rstrip("/"), provider, effort, max_output, raw / "calls.jsonl"
         self.model, self.key = model, key
         # The one credential the harness gets, good only here for this run: the proxy alone holds the key.
-        self.token = f"taskbench-{secrets.token_hex(24)}"
+        self.token = secrets.token_hex(24)
         self.bodies = raw
         self.bodies.mkdir(parents=True)
         self.count = 0

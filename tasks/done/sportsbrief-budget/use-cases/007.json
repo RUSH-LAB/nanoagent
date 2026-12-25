@@ -1,4 +1,5 @@
 {
   "prompt": "Putting together the volleyball club's Friday email, and the sports box holds 30 words. Here is what the coaches sent me, with the importance the director gave each one in brackets. What goes in?\n\n1. (8) The women's first team swept Riverside 3-0 on Saturday and moved up to second place in the league table.\n2. (6) Setter Hana Sato was named the league's player of the week after 41 assists in the Riverside match.\n3. (6) The under-18 boys qualified for regional finals.\n4. (5) Thursday's practice moves to the high school gym because of floor repairs at the club.\n5. (4) Spring beach league registration opens Monday.\n6. (3) New club hoodies arrive Friday.\n7. (3) Thanks to the Okafor family for running the snack bar at every home match.",
-  "verifier": "verifiers/verifier_007.py"
+  "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago"
 }

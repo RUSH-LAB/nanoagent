@@ -1,6 +1,7 @@
 {
   "prompt": "Attached is the permissions export for our Projects folder tree, sorry it only has folder numbers and no names. I'm reconciling it against our access request log and need everyone's effective preview, download and upload rights on every folder, and their groups.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "permissions-export.json": "use-cases/files/009/policy.json"
   }

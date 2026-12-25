@@ -1,6 +1,7 @@
 {
   "prompt": "Hey, I just pulled ten more MBPP solutions into our problem bank and the concept column is empty for all of them. Could you go through the folder and fill in the tags for each one? We use them to build the weekly practice sets, so I'd rather they be exact than fast.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Sort.py": "use-cases/files/007/Sort.py",
     "check_occurences.py": "use-cases/files/007/check_occurences.py",

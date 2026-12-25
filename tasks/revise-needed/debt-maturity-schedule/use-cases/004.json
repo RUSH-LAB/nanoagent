@@ -1,6 +1,7 @@
 {
   "prompt": "I'm trying to reconcile the maturity schedule to the reported debt balance. Give me the scheduled principal, the signed adjustment for discounts and issuance costs, and the resulting carrying amount in millions. Label those figures Principal, Adjustment and Carrying amount.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fedex-maturities.csv": "use-cases/files/004/fedex-maturities.csv"
   }

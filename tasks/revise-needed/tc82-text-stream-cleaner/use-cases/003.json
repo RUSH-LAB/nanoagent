@@ -1,6 +1,7 @@
 {
   "prompt": "I moved the steps around in the Philly config last week to test something and honestly don't remember if I ever put them back. Leave it however it is for now, I want this run to line up with last week's. Save the cleaned shards and give me the token reduction for each shard and overall.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pipeline_config.json": "use-cases/files/003/pipeline_config.json",
     "protected_terms.txt": "use-cases/files/003/protected_terms.txt",

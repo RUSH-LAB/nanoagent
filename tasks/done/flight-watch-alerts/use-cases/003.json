@@ -1,6 +1,7 @@
 {
   "prompt": "the austin to seattle fare keeps going a few bucks either side of my $300 target and I've lost track of what the app should have told me. history attached, which checks should've alerted?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fare_history.csv": "use-cases/files/003/fare_history.csv"
   }

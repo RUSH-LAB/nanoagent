@@ -1,6 +1,7 @@
 {
   "prompt": "Our dashboard shows exactly 2.50x interest coverage for both clinics. Do they both clear the FY2025 tests? The minimum is 2.50x and the debt to EBITDA ceiling is 3x.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Credit spreads.csv": "use-cases/files/008/Credit spreads.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "attached are the request log export and the search results, fifteen travellers this time. which tickets do i book?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "Europe/London",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv",
     "travel_requests.csv": "use-cases/files/003/travel_requests.csv"

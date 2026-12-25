@@ -1,4 +1,5 @@
 {
   "prompt": "Doing the Christmas draw for my side of the family and my head is spinning. It's Uncle Ray, Aunt June and their son Toby, who still lives at home with them, plus me (Mel), my husband Sanjay and my sister Ana. We just pile everything under the tree and open it all together, so it doesn't matter how it pairs up. Sanjay and I can't draw each other, and Ray, June and Toby shouldn't draw each other either. I had Ray last year and Sanjay had June, so not those again. And honestly I'd rather not get June this time, and Sanjay says he can't face buying for Ray, he never knows what to get him. Can you make it work?",
-  "verifier": "verifiers/verifier_007.py"
+  "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago"
 }

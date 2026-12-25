@@ -1,6 +1,7 @@
 {
   "prompt": "It's my son's birthday and I'm taking him and four of his friends to the Saturday lunchtime showing, so five of us. I took a screenshot of the seat map. Which seats should I book?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "seats_birthday.png": "use-cases/files/005/seats_birthday.png"
   }
