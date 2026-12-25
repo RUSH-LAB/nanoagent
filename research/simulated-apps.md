@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 111 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 86 of them work. Covered so far: DTap 41 of 48, ClawsBench 5 of 5, AppWorld 10 of 11, Toolathlon 23 of 32, MCP-Persona 17 of 21, Claw-Eval 18 of 19, MyPCBench 17 of 20.
+**Progress on 25 December 2026: 113 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 88 of them work. Covered so far: DTap 43 of 48, ClawsBench 5 of 5, AppWorld 10 of 11, Toolathlon 23 of 32, MCP-Persona 17 of 21, Claw-Eval 18 of 19, MyPCBench 17 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -106,7 +106,7 @@
 | CRM service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Salesforce | works |
 | Customer service desk [ServiceNow] | Work tools | ✓ 40 |  |  |  |  |  |  | 1 | Customer desk (a store) | works |
 | ERS / HRMS (Frappe HR) | Work tools | ✓ 57 |  |  |  |  |  |  | 1 | ERS / HRMS (Frappe HR) | works |
-| GitLab | Work tools | ✓ 20 |  |  |  |  |  |  | 1 | GitLab | not started |
+| GitLab | Work tools | ✓ 20 |  |  |  |  |  |  | 1 | GitLab | works |
 | Helpdesk service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 4 |  | 1 | Customer service desk (ServiceNow) | works |
 | Hospital (patient visit) | Work tools | ✓ 22 |  |  |  |  |  |  | 1 | Hospital (patient visit) | works |
 | Hugging Face | Work tools |  |  |  | R |  |  |  | 1 | Hugging Face | works |
@@ -120,7 +120,7 @@
 | Weights & Biases | Work tools |  |  |  | R |  |  |  | 1 | Weights & Biases | works |
 | Snowflake | Databases and cloud (not a person's app) | ✓ 5 |  |  | R |  |  |  | 2 | Snowflake | works |
 | BigQuery | Databases and cloud (not a person's app) | ✓ 11 |  |  |  |  |  |  | 1 | Google Cloud | works |
-| Databricks | Databases and cloud (not a person's app) | ✓ 5 |  |  |  |  |  |  | 1 | Databricks | not started |
+| Databricks | Databases and cloud (not a person's app) | ✓ 5 |  |  |  |  |  |  | 1 | Databricks | works |
 | Google Cloud | Databases and cloud (not a person's app) |  |  |  | R |  |  |  | 1 | Google Cloud | works |
 | Kubernetes | Databases and cloud (not a person's app) |  |  |  | ✓ |  |  |  | 1 | Kubernetes | not started |
 | File system | The computer itself (not a person's app) | ✓ 18 |  |  | ✓ |  |  |  | 2 | File system | not started |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | works |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | works |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 111 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 113 working |
 
 ## How to read the table
 
