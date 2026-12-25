@@ -267,19 +267,6 @@
       }
     },
     {
-      "name": "skipToPrevious",
-      "description": "Skip to the previous track in the current Spotify playback queue",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "deviceId": {
-            "type": "string",
-            "description": "The Spotify device ID to skip on"
-          }
-        }
-      }
-    },
-    {
       "name": "createPlaylist",
       "description": "Create a new playlist on Spotify",
       "inputSchema": {
@@ -430,31 +417,6 @@
           "state": {
             "type": "boolean",
             "description": "true to enable shuffle, false to disable"
-          },
-          "deviceId": {
-            "type": "string",
-            "description": "The Spotify device ID to target (defaults to the active device)"
-          }
-        },
-        "required": [
-          "state"
-        ]
-      }
-    },
-    {
-      "name": "setRepeat",
-      "description": "Set the repeat mode: \"off\", \"context\" (repeat current playlist/album) or \"track\" (repeat current track). Requires Spotify Premium.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "state": {
-            "type": "string",
-            "enum": [
-              "off",
-              "context",
-              "track"
-            ],
-            "description": "The repeat mode"
           },
           "deviceId": {
             "type": "string",
@@ -732,27 +694,6 @@
     {
       "name": "saveTracksToLibrary",
       "description": "Save one or more tracks to the user's \"Liked Songs\" library by track ID (max 40 per request)",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "trackIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "minItems": 1,
-            "maxItems": 40,
-            "description": "Array of Spotify track IDs (1-40)"
-          }
-        },
-        "required": [
-          "trackIds"
-        ]
-      }
-    },
-    {
-      "name": "checkUsersSavedTracks",
-      "description": "Check whether tracks are saved in the user's \"Liked Songs\" library (max 40 per request)",
       "inputSchema": {
         "type": "object",
         "properties": {

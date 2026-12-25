@@ -1,10 +1,10 @@
 """Spotify: search music, playlists, Liked Songs and saved albums, what is playing, the queue and the devices of one account.
 
-The tools are 33 of the 40 of marcelmarais/spotify-mcp-server (https://github.com/marcelmarais/spotify-mcp-server, commit
+The tools are 30 of the 40 of marcelmarais/spotify-mcp-server (https://github.com/marcelmarais/spotify-mcp-server, commit
 28d7be755f2de871cefe186a4edf0a47a3f75588, MIT, its LICENSE beside this file), with their names, descriptions, arguments and answers. Spotify's
 own server shows its tools to nobody without a sign-in. Left out: getTopTracks and getTopArtists (no data holds such statistics),
-reorderPlaylistItems (replacePlaylistItems sets any order), adjustVolume, seekToPosition, getSavedShows and saveOrRemoveShows. Podcasts are
-refused by name wherever a tool takes them.
+reorderPlaylistItems (replacePlaylistItems sets any order), checkUsersSavedTracks (getUsersSavedTracks lists them), skipToPrevious, setRepeat,
+adjustVolume, seekToPosition, getSavedShows and saveOrRemoveShows. Podcasts are refused by name wherever a tool takes them.
 
 The rules are Spotify's own (developer.spotify.com/documentation/web-api, its reference and "Working with Playlists", read 2026-12-25):
 
@@ -21,16 +21,17 @@ The rules are Spotify's own (developer.spotify.com/documentation/web-api, its re
 Where they do not settle it, the choice made here is this:
 
   * search finds what has any word of the query, by apps.py's rules, in its name, artists or album, a playlist in its name, description or
-    owner; most words first, then in the data's order. A filter's value is one word, a phrase in quotes, or years as 1990 or 1990-1999, and must
-    match. Only public playlists are found. tag:, upc: and an artist's year: are refused, as is a filter on playlists;
-  * an artist plays with its tracks in the data's order, an album too. A shuffled order is fixed, made from the ids. Turning shuffle
-    off goes on in the album's or playlist's own order. Changing a playlist does not change what is already playing of it;
-  * added tracks play before the rest of the album or playlist, once. After the last track playback stops at the first one, or with repeat
-    "context" goes on there. Going back from the first track starts it again. Nothing plays on its own: the clock stands still, so what is
-    played is not added to the recently played;
+    owner; most words first, then most in its own name, then the name with the fewest other words, then the data's order. A filter's value is
+    one word, a phrase in quotes, or years as 1990 or 1990-1999, and must match. Only public playlists are found. tag:, upc: and an artist's
+    year: are refused, as are a filter on playlists and a query without a letter or digit;
+  * an artist plays with its tracks in the data's order, an album too. Shuffle is a setting that is kept and shown, but orders nothing;
+    there is no repeat. Changing a playlist does not change what is already playing of it;
+  * added tracks play before the rest of the album or playlist, once. After the last track playback stops at the first one. Nothing plays on
+    its own: the clock stands still, so what is played is not added to the recently played;
   * an unknown device is refused, where the connector would take another one without a word; so is a device that is not the active one, but
     to play, resume, transfer or set its volume;
-  * a removal of what is not there is refused; saving what is saved already is not. A new playlist comes first in the library;
+  * a removal of what is not there is refused, and one with the snapshotId of an older version; saving what is saved already is not. A new
+    playlist comes first in the library. A private playlist one was invited to cannot be opened any more once it left the library;
   * an empty optional argument counts as left out, but for updatePlaylist's description, which it clears. Dates and times are UTC.
     Errors are in our own words behind the connector's, and so are the notes on what an answer leaves out.
 
@@ -43,19 +44,20 @@ start of the run's date. Times are as 2026-02-02T10:14:09Z.
     else that is in the library is one the user was invited to. The owner "Spotify" is Spotify itself;
   * ``saved_tracks`` are the Liked Songs. ``devices`` are those that are on;
   * ``player``: the active ``device``, the ``track`` loaded, whether it is ``playing``, its ``progress`` in seconds; the ``context`` it is
-    of, as album:ID, with what comes before (``past``) and after it (``rest``); ``queue``, the tracks added by hand; ``queued``, whether the
-    loaded track was one of those.
+    of, as album:ID, with the tracks after it (``rest``); ``queue``, the tracks added by hand; ``queued``, whether the loaded track was one
+    of those.
 """
 
 import functools
 import hashlib
 import json
+import math
 import re
 import string
 import unicodedata
 from datetime import UTC, date, datetime, time
 
-from apps import App, ToolError, has, hits, problem
+from apps import App, ToolError, has, hits, problem, words
 
 MOST, SPOTIFY = 100, "Spotify"
 KINDS = {"track": "tracks", "album": "albums", "artist": "artists", "playlist": "playlists"}
@@ -86,8 +88,8 @@ SHAPES = {
     "recently_played": rows({"track": ID, "played_at": TIME}, {}),
     "devices": rows({"id": FILLED, "name": FILLED, "type": FILLED}, {"volume": COUNT | {"maximum": 100}, "restricted": FLAG}),
     "player": row({}, {
-        "device": FILLED, "track": ID, "playing": FLAG, "progress": COUNT, "context": STRING, "past": IDS, "rest": IDS, "queue": IDS, "queued": FLAG,
-        "shuffle": FLAG, "repeat": STRING | {"enum": ["off", "context", "track"]},
+        "device": FILLED, "track": ID, "playing": FLAG, "progress": COUNT, "context": STRING, "rest": IDS, "queue": IDS, "queued": FLAG,
+        "shuffle": FLAG,
     }),
 }
 DATA = row({"user": row({"name": FILLED, "premium": FLAG}, {}), **{name: SHAPES[name] for name in ("artists", "albums", "tracks")}}, SHAPES)
@@ -124,7 +126,7 @@ def named(name: str) -> str:
 
 def whole(**numbers: float) -> list[int]:
     for name, value in numbers.items():
-        if value != int(value):
+        if not math.isfinite(value) or value != int(value):
             raise Refused(f"{name} must be a whole number, not {value}")
     return [int(value) for value in numbers.values()]
 
@@ -148,11 +150,6 @@ def day(moment: datetime) -> str:
     return f"{moment.month}/{moment.day}/{moment.year}"
 
 
-def shuffled(tracks: list[str]) -> list[str]:
-    places = sorted(range(len(tracks)), key=lambda at: hashlib.sha256(f"{at} {' '.join(tracks)}".encode()).digest())
-    return [tracks[at] for at in places]
-
-
 def snapshot(playlist: dict) -> str:
     return hashlib.sha256(json.dumps(playlist, sort_keys=True).encode()).hexdigest()[:32]
 
@@ -173,7 +170,7 @@ class SpotifyMusic(App):
             ("tracks", "album", [track["album"] for track in self.state["tracks"]]), ("playlists", "track", [track for playlist in self.state.get("playlists", []) for track in playlist["tracks"]]),
             ("saved_tracks", "track", [saved["track"] for saved in self.state.get("saved_tracks", [])]), ("saved_albums", "album", self.state.get("saved_albums", [])),
             ("followed_artists", "artist", self.state.get("followed_artists", [])), ("recently_played", "track", [played["track"] for played in self.state.get("recently_played", [])]),
-            ("player", "track", [*([player["track"]] if "track" in player else []), *(track for field in ("past", "rest", "queue") for track in player.get(field, []))]),
+            ("player", "track", [*([player["track"]] if "track" in player else []), *(track for field in ("rest", "queue") for track in player.get(field, []))]),
         ):
             if unknown := set(used) - set(self.items[kind]):
                 raise ValueError(f"{name}: no such {kind} in the data: {sorted(unknown)}")
@@ -197,14 +194,18 @@ class SpotifyMusic(App):
             raise ValueError("player: device: is not in devices")
         if player.get("playing") and not {"device", "track"} <= set(player):
             raise ValueError("player: only a track on a device is playing")
-        if "track" not in player and any(player.get(field) for field in ("progress", "context", "past", "rest", "queued")):
-            raise ValueError("player: progress, context, past, rest and queued are of a track")
+        if "track" not in player and any(player.get(field) for field in ("progress", "context", "rest", "queued")):
+            raise ValueError("player: progress, context, rest and queued are of a track")
         if "track" in player and player.get("progress", 0) > self.items["track"][player["track"]]["seconds"]:
             raise ValueError("player: progress: is more than the track's length")
         if "context" in player:
             kind, _, key = player["context"].partition(":")
-            if kind not in ("album", "artist", "playlist") or key not in self.items[kind] or not {"past", "rest"} <= set(player):
-                raise ValueError("player: context: must be album:, artist: or playlist: and an id in the data, and past and rest say what is before and after the track")
+            if kind not in ("album", "artist", "playlist") or key not in self.items[kind] or "rest" not in player:
+                raise ValueError("player: context: must be album:, artist: or playlist: and an id in the data, and rest the tracks after the one loaded")
+            after = ([] if player.get("queued") else [player["track"]]) + player["rest"]
+            # A playlist may have been changed since.
+            if kind != "playlist" and after != (tracks := self.tracks_of(kind, key))[len(tracks) - len(after):]:
+                raise ValueError(f"player: the track, unless it was queued, and rest must be the last tracks of the {kind}, in its order")
 
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
         kept = (*tool["inputSchema"].get("required", []), *(["description"] if tool["name"] == "updatePlaylist" else []))
@@ -296,9 +297,11 @@ class SpotifyMusic(App):
                 raise Refused(f"The filter {name}: is not supported for type {type}, which takes {', '.join(f'{known}:' for known in FILTERS[type]) or 'none'}")
             if name == "year" and not re.fullmatch("[0-9]{4}(-[0-9]{4})?", value, re.ASCII) or not re.search(r"\w", value):
                 raise Refused(f"The filter {name}: needs a value right after the colon, as {'year:1990 or year:1990-1999' if name == 'year' else f'{name}:word or {name}:' + chr(34) + 'two words' + chr(34)}")
+            if name == "year" and value[:4] > value[-4:]:
+                raise Refused(f"The filter year:{value} ends before it begins: the earlier year comes first")
         text = FILTER.sub(" ", query)
         if not re.search(r"\w", query):
-            raise Refused("400 Bad Request: No search query")
+            raise Refused("400 Bad Request: No search query: it needs a letter or a digit")
         found = []
         for item in self.state.get(KINDS[type], []):
             if type == "playlist" and not item["public"] or not self.matches(type, item, filters):
@@ -310,8 +313,9 @@ class SpotifyMusic(App):
                 texts += [self.by(item)] + ([self.items["album"][item["album"]]["name"]] if type == "track" else [])
             score = hits(text, *texts)
             if score or not re.search(r"\w", text):
-                found.append((score, item))
-        found.sort(key=lambda pair: -pair[0])
+                named_by = hits(text, item["name"])
+                found.append(((-score, -named_by, len(words(item["name"])) if named_by else 0), item))
+        found.sort(key=lambda pair: pair[0])
         lines = []
         for at, (_, item) in enumerate(found[offset:offset + limit], 1):
             if type == "track":
@@ -395,11 +399,6 @@ class SpotifyMusic(App):
     def there(keys: list, held: list, where: str) -> None:
         if missing := [key for key in keys if key not in held]:
             raise Refused(f"Nothing was removed, since these are not in {where}: {', '.join(missing)}")
-
-    @says("checking saved tracks", True)
-    def checkUsersSavedTracks(self, trackIds: list) -> str:
-        saved = {item["track"] for item in self.state.get("saved_tracks", [])}
-        return "# Liked Songs Status\n\n" + "\n".join(f"{at}. {key}: {'Saved' if self.get('track', key)['id'] in saved else 'Not saved'}" for at, key in enumerate(trackIds, 1))
 
     @says("changing saved albums", False)
     def saveOrRemoveAlbumForUser(self, albumIds: list, action: str) -> str:
@@ -568,27 +567,21 @@ class SpotifyMusic(App):
         return player
 
     @staticmethod
-    def load(player: dict, track: str, past: list, rest: list, queued: bool = False) -> None:
-        player.update({"track": track, "progress": 0, "past": past, "rest": rest, "queued": queued})
+    def load(player: dict, tracks: list, queued: bool = False) -> None:
+        player.update({"track": tracks[0], "progress": 0, "queued": queued})
+        if not queued:
+            player["rest"] = tracks[1:]
 
     def advance(self, player: dict) -> None:
-        """To the next track: the queue's, the context's, or at its end its first."""
-        past, rest = player.get("past", []), player.get("rest", [])
-        done = past + ([player["track"]] if "track" in player and not player.get("queued") else [])
+        """To the next track: the queue's or the context's. At its end, back to the first one, stopped."""
         if player.get("queue"):
-            self.load(player, player["queue"].pop(0), done, rest, queued=True)
-        elif rest:
-            self.load(player, rest[0], done, rest[1:])
-        elif done:
-            self.load(player, done[0], [], done[1:])
-            player["playing"] = player.get("repeat") == "context"
+            self.load(player, [player["queue"].pop(0)], queued=True)
+        elif player.get("rest"):
+            self.load(player, player["rest"])
         else:
+            if "context" in player and (tracks := self.tracks_of(*player["context"].split(":"))):
+                self.load(player, tracks)
             player.update({"progress": 0, "playing": False})
-
-    def upcoming(self) -> list[str]:
-        player = self.player
-        again = player.get("past", []) + ([player["track"]] if "track" in player and not player.get("queued") else []) if player.get("repeat") == "context" else []
-        return player.get("queue", []) + player.get("rest", []) + again
 
     @says("getting current track", False)
     def getNowPlaying(self) -> str:
@@ -600,7 +593,7 @@ class SpotifyMusic(App):
         return (
             f'# Currently {"Playing" if player.get("playing") else "Paused"}\n\n**Track**: "{track["name"]}"\n**Artist**: {self.by(track)}\n**Album**: {self.items["album"][track["album"]]["name"]}\n'
             f"**Progress**: {lasts(player.get('progress', 0))} / {lasts(track['seconds'])}\n**ID**: {track['id']}\n{code}\n"
-            f"**Device**: {device['name']} ({device['type']})\n**Volume**: {self.volume(device)}\n**Shuffle**: {'On' if player.get('shuffle') else 'Off'} | **Repeat**: {player.get('repeat', 'off')}"
+            f"**Device**: {device['name']} ({device['type']})\n**Volume**: {self.volume(device)}\n**Shuffle**: {'On' if player.get('shuffle') else 'Off'}"
         )
 
     @staticmethod
@@ -609,7 +602,7 @@ class SpotifyMusic(App):
 
     @says("fetching queue", False)
     def getQueue(self, limit: float = 10) -> str:
-        [limit], player, coming = whole(limit=limit), self.player, self.upcoming()
+        [limit], player, coming = whole(limit=limit), self.player, self.player.get("queue", []) + self.player.get("rest", [])
         now = "Nothing is currently playing"
         if "track" in player:
             track = self.items["track"][player["track"]]
@@ -655,11 +648,7 @@ class SpotifyMusic(App):
         player.pop("context", None)
         if kind != "track":
             player["context"] = f"{kind}:{key}"
-        if player.get("shuffle"):
-            others = shuffled(tracks if offset is None else tracks[:at] + tracks[at + 1:])
-            self.load(player, *((others[0], [], others[1:]) if offset is None else (tracks[at], [], others)))
-        else:
-            self.load(player, tracks[at], tracks[:at], tracks[at + 1:])
+        self.load(player, tracks[at:])
         player["playing"] = True
         return f"Now playing: {what}{self.moved(before)}"
 
@@ -685,15 +674,6 @@ class SpotifyMusic(App):
         player["playing"] = True
         self.advance(player)
         return "Skipped to next track" + ("" if player["playing"] else ". That was the last one: playback has stopped")
-
-    @says("skipping to previous track", True)
-    def skipToPrevious(self, deviceId: str | None = None) -> str:
-        player = self.loaded(self.command(deviceId))
-        past, rest = player.get("past", []), player.get("rest", [])
-        if past:
-            self.load(player, past[-1], past[:-1], rest if player.get("queued") else [player["track"], *rest])
-        player.update({"progress": 0, "playing": True})
-        return "Skipped to previous track" if past else "Skipped to previous track: this is the first one, so it starts again"
 
     @says("reading what to queue", True)
     def addToQueue(self, trackIds: list | None = None, uri: str | None = None, type: str | None = None, id: str | None = None, offset: int = 0, limit: int = MOST, deviceId: str | None = None) -> str:
@@ -736,25 +716,8 @@ class SpotifyMusic(App):
 
     @says("setting shuffle", True)
     def setShuffle(self, state: bool, deviceId: str | None = None) -> str:
-        player = self.command(deviceId)
-        if state != player.get("shuffle", False) and "context" in player:
-            past, last = player["past"], player["track"]
-            if player.get("queued"):
-                last = past[-1] if past else None
-            if state:
-                before = past[:-1] if player.get("queued") else past
-                player.update({"past": past[-1:] if player.get("queued") else [], "rest": shuffled(before + player["rest"])})
-            else:
-                tracks = self.tracks_of(*player["context"].split(":"))
-                at = tracks.index(last) if last in tracks else -1
-                player.update({"past": tracks[:at + 1] if player.get("queued") else tracks[:max(at, 0)], "rest": tracks[at + 1:]})
-        player["shuffle"] = state
+        self.command(deviceId)["shuffle"] = state
         return f"Shuffle turned {'on' if state else 'off'}"
-
-    @says("setting repeat mode", True)
-    def setRepeat(self, state: str, deviceId: str | None = None) -> str:
-        self.command(deviceId)["repeat"] = state
-        return f"Repeat mode set to {state}"
 
     @says("transferring playback", True)
     def transferPlayback(self, deviceId: str, play: bool = False) -> str:
