@@ -1,0 +1,387 @@
+{
+  "serverInfo": {
+    "name": "TurboTax",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "list_tax_returns",
+      "description": "List the tax returns in your account, this year's and prior years', newest first: tax year, status (in_progress or filed), filing status, and for a filed one its federal and state refund or amount owed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_tax_return",
+      "description": "Get everything on one tax return: personal info, dependents, income forms (W-2 wages, 1099) with their amounts, deductions, and for a filed return its totals. Works for prior years too.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tax_year": {
+            "type": "integer",
+            "description": "The tax year, such as 2025 for the return due in April 2026"
+          }
+        },
+        "required": [
+          "tax_year"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_tax_summary",
+      "description": "Review the 2025 federal return: calculates income, adjusted gross income, the standard or itemized deduction (whichever is larger), tax, credits and payments, and the refund or the amount owed, and lists what still needs attention. Does not file anything.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "tax_estimate",
+      "description": "Quick estimate of a 2025 federal tax refund or amount owed from a few facts, without touching your tax return.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filing_status": {
+            "type": "string",
+            "description": "Filing status",
+            "enum": [
+              "single",
+              "married_filing_jointly",
+              "married_filing_separately",
+              "head_of_household",
+              "qualifying_surviving_spouse"
+            ]
+          },
+          "wages": {
+            "type": "number",
+            "description": "Total wages for the year, before tax"
+          },
+          "federal_tax_withheld": {
+            "type": "number",
+            "description": "Federal income tax withheld from pay",
+            "default": 0
+          },
+          "age": {
+            "type": "integer",
+            "description": "Your age at the end of 2025"
+          },
+          "spouse_age": {
+            "type": "integer",
+            "description": "Your spouse's age at the end of 2025, for married_filing_jointly"
+          },
+          "children_under_17": {
+            "type": "integer",
+            "description": "Children under 17 at the end of 2025 who lived with you",
+            "default": 0
+          },
+          "other_dependents": {
+            "type": "integer",
+            "description": "Other people you support, who do not count for the earned income credit",
+            "default": 0
+          }
+        },
+        "required": [
+          "filing_status",
+          "wages",
+          "age"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_personal_info",
+      "description": "Change the personal info on the 2025 tax return: filing status, spouse, blindness, and whether someone else can claim you. Only what you give is changed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filing_status": {
+            "type": "string",
+            "description": "Filing status",
+            "enum": [
+              "single",
+              "married_filing_jointly",
+              "married_filing_separately",
+              "head_of_household",
+              "qualifying_surviving_spouse"
+            ]
+          },
+          "spouse": {
+            "type": "object",
+            "description": "The spouse, for a joint return",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Full name"
+              },
+              "birth_date": {
+                "type": "string",
+                "description": "YYYY-MM-DD"
+              },
+              "blind": {
+                "type": "boolean",
+                "description": "Legally blind at the end of the year"
+              },
+              "can_be_claimed": {
+                "type": "boolean",
+                "description": "Someone else can claim the spouse as a dependent"
+              }
+            },
+            "required": [
+              "name",
+              "birth_date"
+            ],
+            "additionalProperties": false
+          },
+          "blind": {
+            "type": "boolean",
+            "description": "You were legally blind at the end of the year"
+          },
+          "can_be_claimed": {
+            "type": "boolean",
+            "description": "Someone else, such as a parent, can claim you as a dependent"
+          },
+          "spouse_itemizes": {
+            "type": "boolean",
+            "description": "For married_filing_separately: your spouse itemizes deductions on their own return"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_dependent",
+      "description": "Add a dependent, such as a child or a parent, to the 2025 tax return. Child tax credit, credit for other dependents and earned income credit follow from the answers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Full name"
+          },
+          "birth_date": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "relationship": {
+            "type": "string",
+            "description": "What the person is to you. child includes a stepchild, adopted or foster child; sibling_or_descendant is a brother, a sister, a grandchild, a niece or a nephew; other_relative is a grandparent, an aunt, an uncle, a stepparent or an in-law; not_related is anyone else, such as a partner, a friend or a cousin, who must have lived with you all year",
+            "enum": [
+              "child",
+              "sibling_or_descendant",
+              "parent",
+              "other_relative",
+              "not_related"
+            ]
+          },
+          "months_lived_with_you": {
+            "type": "integer",
+            "description": "Months the person lived with you in 2025, 0 to 12; 12 for a child born in 2025 who has lived with you since"
+          },
+          "full_time_student": {
+            "type": "boolean",
+            "description": "Full-time student during 2025"
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "Permanently and totally disabled"
+          }
+        },
+        "required": [
+          "name",
+          "birth_date",
+          "relationship",
+          "months_lived_with_you"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_dependent",
+      "description": "Remove a dependent from the 2025 tax return.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The dependent's name as on the return"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_income_form",
+      "description": "Add an income form you received to the 2025 tax return: a W-2 for wages, or a 1099 for interest, dividends, stock sales, freelance work or unemployment. Retirement income (1099-R), Social Security (SSA-1099), 1099-K, 1099-MISC, K-1 and rental income are not supported.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "form": {
+            "type": "string",
+            "description": "Kind of form",
+            "enum": [
+              "W-2",
+              "1099-INT",
+              "1099-DIV",
+              "1099-B",
+              "1099-NEC",
+              "1099-G"
+            ]
+          },
+          "payer": {
+            "type": "string",
+            "description": "Employer, bank, broker or client on the form"
+          },
+          "amounts": {
+            "type": "object",
+            "description": "Amounts in dollars by name, with the form's box in brackets here. W-2: wages (box 1), federal_tax_withheld (2), social_security_wages (3), social_security_tax_withheld (4), medicare_wages (5), medicare_tax_withheld (6), state_tax_withheld (17). 1099-INT: interest (1), treasury_interest (3), federal_tax_withheld (4), tax_exempt_interest (8). 1099-DIV: ordinary_dividends (1a), qualified_dividends (1b), capital_gain_distributions (2a), federal_tax_withheld (4). 1099-B, one entry for all sales held a year or less and one for the longer ones: short_term_proceeds and short_term_cost, or long_term_proceeds and long_term_cost, and federal_tax_withheld. 1099-NEC, also for freelance income without a form: income (1), expenses (your business costs against it), federal_tax_withheld (4). 1099-G: unemployment (1), federal_tax_withheld (4)",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "person": {
+            "type": "string",
+            "description": "Whose form it is",
+            "enum": [
+              "taxpayer",
+              "spouse"
+            ],
+            "default": "taxpayer"
+          }
+        },
+        "required": [
+          "form",
+          "payer",
+          "amounts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_income_form",
+      "description": "Correct amounts or the payer on an income form (W-2 or 1099) of the 2025 tax return. Amounts you leave out stay as they are.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The form's id, from get_tax_return"
+          },
+          "amounts": {
+            "type": "object",
+            "description": "The amounts to change, by the names add_income_form gives",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "payer": {
+            "type": "string",
+            "description": "New name of the employer or payer"
+          }
+        },
+        "required": [
+          "form_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_income_form",
+      "description": "Delete an income form (W-2 or 1099) from the 2025 tax return.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": "string",
+            "description": "The form's id, from get_tax_return"
+          }
+        },
+        "required": [
+          "form_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_deductions",
+      "description": "Set deductions and estimated tax payments on the 2025 tax return. Each amount given replaces the one before; 0 removes it. Not supported: IRA, HSA, educator, child care, education, energy, retirement savings and health insurance deductions or credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "student_loan_interest": {
+            "type": "number",
+            "description": "Student loan interest paid (Form 1098-E)"
+          },
+          "medical_expenses": {
+            "type": "number",
+            "description": "Medical and dental expenses you paid that were not reimbursed"
+          },
+          "state_local_income_tax": {
+            "type": "number",
+            "description": "State and local income tax paid in 2025 besides what the W-2s show as withheld, which is counted already"
+          },
+          "property_tax": {
+            "type": "number",
+            "description": "Real estate and personal property tax paid"
+          },
+          "mortgage_interest": {
+            "type": "number",
+            "description": "Home mortgage interest (Form 1098, box 1), on loans of up to $750,000 taken to buy, build or improve the home"
+          },
+          "charity_cash": {
+            "type": "number",
+            "description": "Charitable donations by cash, card or check"
+          },
+          "charity_goods": {
+            "type": "number",
+            "description": "Value of donated clothes and other goods, up to $500"
+          },
+          "qualified_tips": {
+            "type": "number",
+            "description": "Qualified tips included in your wages or freelance income"
+          },
+          "qualified_overtime": {
+            "type": "number",
+            "description": "Qualified overtime: only the part of overtime pay above the regular rate"
+          },
+          "car_loan_interest": {
+            "type": "number",
+            "description": "Interest on a loan for a new car for personal use, bought in 2025 and assembled in the United States"
+          },
+          "estimated_tax_payments": {
+            "type": "number",
+            "description": "Federal estimated tax payments made for 2025"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "file_tax_return",
+      "description": "E-file (submit) the 2025 federal tax return with the IRS. This is final: a filed return can no longer be changed here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prior_year_agi": {
+            "type": "number",
+            "description": "Adjusted gross income on your filed 2024 return, which signs this one; 0 if you filed none"
+          }
+        },
+        "required": [
+          "prior_year_agi"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

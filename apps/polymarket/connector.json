@@ -1,0 +1,576 @@
+{
+  "serverInfo": {
+    "name": "polymarket-trading",
+    "version": "0.3.0"
+  },
+  "tools": [
+    {
+      "name": "search_markets",
+      "description": "Search markets by text query, slug, or keywords. Returns markets matching the search criteria.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query (market title, slug, or keywords)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results (default 20). The search endpoint caps results per type at 50; results are flattened from matching events and truncated to this limit.",
+            "default": 20
+          },
+          "filters": {
+            "type": "object",
+            "description": "Optional filters (active, closed, tags, etc.)",
+            "properties": {
+              "active": {
+                "type": "string"
+              },
+              "closed": {
+                "type": "string"
+              },
+              "tag": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "get_trending_markets",
+      "description": "Get markets with highest trading volume in specified timeframe. Returns top markets sorted by volume.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timeframe": {
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d",
+              "30d"
+            ],
+            "description": "Time period for volume calculation",
+            "default": "24h"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Number of markets to return (default 10)",
+            "default": 10,
+            "maximum": 1000
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "filter_markets_by_category",
+      "description": "Filter markets by category or tag (e.g., Politics, Sports, Crypto). Returns markets in the specified category.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category/tag to filter by"
+          },
+          "active_only": {
+            "type": "boolean",
+            "description": "Only return active markets (default True)",
+            "default": true
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results (default 20)",
+            "default": 20,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "category"
+        ]
+      }
+    },
+    {
+      "name": "get_event_markets",
+      "description": "Get all markets for a specific event. Returns all markets belonging to the event.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "event_slug": {
+            "type": "string",
+            "description": "Event slug (e.g., 'presidential-election-2024')"
+          },
+          "event_id": {
+            "type": "string",
+            "description": "Event ID (alternative to slug)"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_closing_soon_markets",
+      "description": "Get markets closing within specified timeframe. Returns markets sorted by closing time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hours": {
+            "type": "integer",
+            "description": "Number of hours to look ahead (default 24)",
+            "default": 24,
+            "minimum": 1
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results (default 20)",
+            "default": 20,
+            "maximum": 1000
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_market_details",
+      "description": "Get complete market information including metadata, tokens, volume, and liquidity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "Market ID"
+          },
+          "condition_id": {
+            "type": "string",
+            "description": "Condition ID (alternative identifier)"
+          },
+          "slug": {
+            "type": "string",
+            "description": "Market slug (alternative identifier)"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_current_price",
+      "description": "Get current bid/ask prices for a token. Returns PriceData with bid, ask, and mid prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token_id": {
+            "type": "string",
+            "description": "Token ID"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL",
+              "BOTH"
+            ],
+            "description": "Price side to fetch (default: BOTH)",
+            "default": "BOTH"
+          }
+        },
+        "required": [
+          "token_id"
+        ]
+      }
+    },
+    {
+      "name": "get_orderbook",
+      "description": "Get complete order book with bids and asks arrays.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token_id": {
+            "type": "string",
+            "description": "Token ID"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of price levels per side (default 20)",
+            "default": 20
+          }
+        },
+        "required": [
+          "token_id"
+        ]
+      }
+    },
+    {
+      "name": "create_limit_order",
+      "description": "Create a limit order on Polymarket. Validates order against safety limits before execution. Supports GTC, GTD, FOK, and FAK order types.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "Market condition ID"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ],
+            "description": "Order side"
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 0.99,
+            "description": "Limit price (0.01-0.99)"
+          },
+          "size": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Order size in USD"
+          },
+          "order_type": {
+            "type": "string",
+            "enum": [
+              "GTC",
+              "GTD",
+              "FOK",
+              "FAK"
+            ],
+            "default": "GTC",
+            "description": "Order type"
+          },
+          "expiration": {
+            "type": "integer",
+            "description": "Unix timestamp for GTD orders (optional)"
+          },
+          "confirm": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to place an order that requires confirmation. Without it the order is described back to you instead of being placed."
+          },
+          "outcome": {
+            "type": "string",
+            "description": "Outcome to trade, e.g. 'Yes', 'No', 'Lakers'. Defaults to 'Yes' on Yes/No markets; required for sports and other multi-outcome markets."
+          }
+        },
+        "required": [
+          "market_id",
+          "side",
+          "price",
+          "size"
+        ]
+      }
+    },
+    {
+      "name": "create_market_order",
+      "description": "Execute market order at best available price using FOK. Provides immediate execution at current market price.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "Market condition ID"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ],
+            "description": "Order side"
+          },
+          "size": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Order size in USD"
+          },
+          "confirm": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to place an order that requires confirmation. Without it the order is described back to you instead of being placed."
+          },
+          "outcome": {
+            "type": "string",
+            "description": "Outcome to trade, e.g. 'Yes', 'No', 'Lakers'. Defaults to 'Yes' on Yes/No markets; required for sports and other multi-outcome markets."
+          }
+        },
+        "required": [
+          "market_id",
+          "side",
+          "size"
+        ]
+      }
+    },
+    {
+      "name": "get_open_orders",
+      "description": "Get all active/open orders, optionally filtered by market.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "Optional market filter"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_order_history",
+      "description": "Get historical orders with optional filters for market and date range.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "Optional market filter"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date (ISO format)"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date (ISO format)"
+          },
+          "limit": {
+            "type": "integer",
+            "default": 100,
+            "description": "Maximum number of orders"
+          }
+        }
+      }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Cancel a specific open order by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order ID to cancel"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "cancel_market_orders",
+      "description": "Cancel all open orders in a specific market.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "Market condition ID"
+          },
+          "asset_id": {
+            "type": "string",
+            "description": "Optional asset/token filter"
+          }
+        },
+        "required": [
+          "market_id"
+        ]
+      }
+    },
+    {
+      "name": "cancel_all_orders",
+      "description": "Cancel all open orders across all markets. Use with caution.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "rebalance_position",
+      "description": "Adjust position to target size or close position entirely. Automatically calculates required trades and validates slippage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "Market condition ID"
+          },
+          "target_size": {
+            "type": "number",
+            "description": "Target position size in USD (null to close)"
+          },
+          "max_slippage": {
+            "type": "number",
+            "default": 0.02,
+            "description": "Maximum acceptable slippage (0.02 = 2%)"
+          },
+          "confirm": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to place an order that requires confirmation. Without it the order is described back to you instead of being placed."
+          },
+          "outcome": {
+            "type": "string",
+            "description": "Outcome to rebalance, e.g. 'Yes', 'No', 'Lakers'. Defaults to 'Yes' on Yes/No markets; required for sports and other multi-outcome markets."
+          }
+        },
+        "required": [
+          "market_id"
+        ]
+      }
+    },
+    {
+      "name": "get_all_positions",
+      "description": "Get all user positions with filtering and sorting options",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include_closed": {
+            "type": "boolean",
+            "description": "Include closed positions (default: false)",
+            "default": false
+          },
+          "min_value": {
+            "type": "number",
+            "description": "Minimum position value in USD (default: 1.0)",
+            "default": 1.0,
+            "minimum": 0
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "value",
+              "pnl",
+              "size"
+            ],
+            "description": "Sort field (default: value)",
+            "default": "value"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_position_details",
+      "description": "Get detailed view of a specific position including market data and suggestions",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "Market condition ID"
+          }
+        },
+        "required": [
+          "market_id"
+        ]
+      }
+    },
+    {
+      "name": "get_portfolio_value",
+      "description": "Get total portfolio value with optional market breakdown",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include_breakdown": {
+            "type": "boolean",
+            "description": "Include market-by-market breakdown (default: true)",
+            "default": true
+          }
+        }
+      }
+    },
+    {
+      "name": "get_pnl_summary",
+      "description": "Get profit/loss summary for specified timeframe",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timeframe": {
+            "type": "string",
+            "enum": [
+              "24h",
+              "7d",
+              "30d",
+              "all"
+            ],
+            "description": "Time period (default: all)",
+            "default": "all"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_trade_history",
+      "description": "Get historical trades with filtering options",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "description": "Filter by market ID (optional)"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in ISO format (optional)"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date in ISO format (optional)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum trades to return (default: 100; server caps at 500)",
+            "default": 100,
+            "maximum": 500
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL",
+              "BOTH"
+            ],
+            "description": "Filter by side (default: BOTH)",
+            "default": "BOTH"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_watchlist",
+      "description": "Get your watchlist: the markets you saved (bookmarked) to track, with their current prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "update_watchlist",
+      "description": "Add markets to your watchlist to track them, or remove markets from it. Returns the watchlist as it then is.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "add": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Markets to add to the watchlist: condition IDs, market IDs or slugs"
+          },
+          "remove": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Markets to remove from the watchlist: condition IDs, market IDs or slugs"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

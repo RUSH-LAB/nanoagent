@@ -1,0 +1,232 @@
+{
+  "serverInfo": {
+    "name": "Tushare Stock Info",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "search_stocks",
+      "description": "搜索股票\n\n参数:\n    keyword: 关键词（可以是股票代码的一部分或股票名称的一部分）",
+      "inputSchema": {
+        "properties": {
+          "keyword": {
+            "title": "Keyword",
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "title": "search_stocksArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_stock_basic_info",
+      "description": "获取股票基本信息\n\n参数:\n    ts_code: 股票代码（如：000001.SZ）\n    name: 股票名称（如：平安银行）",
+      "inputSchema": {
+        "properties": {
+          "ts_code": {
+            "default": "",
+            "title": "Ts Code",
+            "type": "string"
+          },
+          "name": {
+            "default": "",
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "title": "get_stock_basic_infoArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_stock_daily",
+      "description": "获取A股日线行情数据\n\n参数:\n    ts_code: 股票代码（如：000001.SZ，支持多个股票同时提取，逗号分隔，如：000001.SZ,600000.SH）\n    trade_date: 交易日期（YYYYMMDD格式，如：20240101，查询指定日期的数据）\n    start_date: 开始日期（YYYYMMDD格式，如：20240101，需与end_date配合使用）\n    end_date: 结束日期（YYYYMMDD格式，如：20241231，需与start_date配合使用）\n\n注意：\n    - 如果提供了trade_date，将查询该特定日期的数据\n    - 如果提供了start_date和end_date，将查询该日期范围内的数据\n    - trade_date优先级高于start_date/end_date\n    - 数据说明：交易日每天15点～16点之间入库，本接口是未复权行情，停牌期间不提供数据",
+      "inputSchema": {
+        "properties": {
+          "ts_code": {
+            "default": "",
+            "title": "Ts Code",
+            "type": "string"
+          },
+          "trade_date": {
+            "default": "",
+            "title": "Trade Date",
+            "type": "string"
+          },
+          "start_date": {
+            "default": "",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "end_date": {
+            "default": "",
+            "title": "End Date",
+            "type": "string"
+          }
+        },
+        "title": "get_stock_dailyArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_index_daily",
+      "description": "获取A股指数日线行情数据\n\n参数:\n    ts_code: 指数代码（如：000300.SH沪深300、000001.SH上证指数、399001.SZ深证成指等，支持多个指数同时提取，逗号分隔，如：000300.SH,000001.SH）\n    trade_date: 交易日期（YYYYMMDD格式，如：20240101，查询指定日期的数据）\n    start_date: 开始日期（YYYYMMDD格式，如：20240101，需与end_date配合使用）\n    end_date: 结束日期（YYYYMMDD格式，如：20241231，需与end_date配合使用）\n\n注意：\n    - 如果提供了trade_date，将查询该特定日期的数据\n    - 如果提供了start_date和end_date，将查询该日期范围内的数据\n    - trade_date优先级高于start_date/end_date\n    - 数据说明：交易日每天15点～16点之间入库，本接口是未复权行情\n\n常用指数代码：\n    - 000300.SH: 沪深300指数\n    - 000001.SH: 上证指数\n    - 399001.SZ: 深证成指\n    - 399006.SZ: 创业板指\n    - 000016.SH: 上证50指数\n    - 399005.SZ: 中小板指",
+      "inputSchema": {
+        "properties": {
+          "ts_code": {
+            "default": "",
+            "title": "Ts Code",
+            "type": "string"
+          },
+          "trade_date": {
+            "default": "",
+            "title": "Trade Date",
+            "type": "string"
+          },
+          "start_date": {
+            "default": "",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "end_date": {
+            "default": "",
+            "title": "End Date",
+            "type": "string"
+          }
+        },
+        "title": "get_index_dailyArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_etf_daily",
+      "description": "获取ETF日线行情数据\n\n参数:\n    ts_code: ETF基金代码（如：510330.SH沪深300ETF华夏，支持多个ETF同时提取，逗号分隔，如：510330.SH,510300.SH）\n    trade_date: 交易日期（YYYYMMDD格式，如：20240101，查询指定日期的数据）\n    start_date: 开始日期（YYYYMMDD格式，如：20240101，需与end_date配合使用）\n    end_date: 结束日期（YYYYMMDD格式，如：20241231，需与end_date配合使用）\n\n注意：\n    - 如果提供了trade_date，将查询该特定日期的数据\n    - 如果提供了start_date和end_date，将查询该日期范围内的数据\n    - trade_date优先级高于start_date/end_date\n    - 数据说明：获取ETF行情每日收盘后成交数据，历史超过10年\n    - 限量：单次最大2000行记录，可以根据ETF代码和日期循环获取历史\n\n常用ETF代码示例：\n    - 510330.SH: 沪深300ETF华夏\n    - 510300.SH: 沪深300ETF\n    - 159919.SZ: 沪深300ETF",
+      "inputSchema": {
+        "properties": {
+          "ts_code": {
+            "default": "",
+            "title": "Ts Code",
+            "type": "string"
+          },
+          "trade_date": {
+            "default": "",
+            "title": "Trade Date",
+            "type": "string"
+          },
+          "start_date": {
+            "default": "",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "end_date": {
+            "default": "",
+            "title": "End Date",
+            "type": "string"
+          }
+        },
+        "title": "get_etf_dailyArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_daily_basic",
+      "description": "获取每日指标数据\n\n参数:\n    ts_code: 股票代码（如：600230.SH，支持多个股票同时提取，逗号分隔，如：600230.SH,600237.SH）\n    trade_date: 交易日期（YYYYMMDD格式，如：20180726，查询指定日期的数据）\n    start_date: 开始日期（YYYYMMDD格式，如：20180101，需与end_date配合使用）\n    end_date: 结束日期（YYYYMMDD格式，如：20181231，需与start_date配合使用）\n\n注意:\n    - 如果提供了trade_date，将查询该特定日期的数据\n    - 如果提供了start_date和end_date，将查询该日期范围内的数据\n    - trade_date优先级高于start_date/end_date\n    - 数据说明：获取每日指标数据，包括估值指标（PE、PB、PS）、换手率、量比、市值等\n\n返回:\n    包含每日指标数据的格式化字符串",
+      "inputSchema": {
+        "properties": {
+          "ts_code": {
+            "default": "",
+            "title": "Ts Code",
+            "type": "string"
+          },
+          "trade_date": {
+            "default": "",
+            "title": "Trade Date",
+            "type": "string"
+          },
+          "start_date": {
+            "default": "",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "end_date": {
+            "default": "",
+            "title": "End Date",
+            "type": "string"
+          }
+        },
+        "title": "get_daily_basicArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_income_statement",
+      "description": "获取利润表数据\n\n参数:\n    ts_code: 股票代码（如：000001.SZ）\n    start_date: 开始日期（YYYYMMDD格式，如：20230101）\n    end_date: 结束日期（YYYYMMDD格式，如：20231231）\n    report_type: 报告类型（1合并报表；2单季合并；3调整单季合并表；4调整合并报表；5调整前合并报表；6母公司报表；7母公司单季表；8母公司调整单季表；9母公司调整表；10母公司调整前报表；11母公司调整前合并报表；12母公司调整前报表）",
+      "inputSchema": {
+        "properties": {
+          "ts_code": {
+            "title": "Ts Code",
+            "type": "string"
+          },
+          "start_date": {
+            "default": "",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "end_date": {
+            "default": "",
+            "title": "End Date",
+            "type": "string"
+          },
+          "report_type": {
+            "default": "1",
+            "title": "Report Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ts_code"
+        ],
+        "title": "get_income_statementArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_fina_indicator",
+      "description": "获取财务指标数据\n\n参数:\n    ts_code: 股票代码（如：600000.SH，留空则查询所有股票）\n    ann_date: 公告日期（YYYYMMDD格式）\n    start_date: 报告期开始日期（YYYYMMDD格式，如：20170101，需与end_date配合使用）\n    end_date: 报告期结束日期（YYYYMMDD格式，如：20180801，需与start_date配合使用）\n    period: 报告期（每年发布4次）\n\n返回:\n    包含财务指标数据的格式化字符串\n\n说明:\n    - 数据来源于上市公司定期报告，每年发布4次（一季报、半年报、三季报、年报）\n    - 包含盈利能力、成长能力、运营能力、偿债能力等各类财务指标\n    - 支持按股票代码、公告日期、报告期、日期范围筛选",
+      "inputSchema": {
+        "properties": {
+          "ts_code": {
+            "default": "",
+            "title": "Ts Code",
+            "type": "string"
+          },
+          "ann_date": {
+            "default": "",
+            "title": "Ann Date",
+            "type": "string"
+          },
+          "start_date": {
+            "default": "",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "end_date": {
+            "default": "",
+            "title": "End Date",
+            "type": "string"
+          },
+          "period": {
+            "default": "",
+            "title": "Period",
+            "type": "string"
+          }
+        },
+        "title": "get_fina_indicatorArguments",
+        "type": "object"
+      }
+    }
+  ]
+}

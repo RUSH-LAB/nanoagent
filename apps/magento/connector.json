@@ -1,0 +1,1115 @@
+{
+  "serverInfo": {
+    "name": "MageMCP",
+    "version": "1.26.0"
+  },
+  "tools": [
+    {
+      "name": "c_search_products",
+      "title": "Search Products",
+      "description": "Search the storefront product catalog by keyword, category, or price range — exactly what a shopper sees (no disabled/hidden products). Returns SKU, name, url_key, stock_status (IN_STOCK/OUT_OF_STOCK), regular and final pricing with any discount percent, and thumbnail image. Also returns aggregations (faceted filters): available brands, sizes, colors, price ranges, and other custom attributes with product counts per option. Use aggregation option 'value' fields as input to the 'attributes' parameter to filter by brand, color, size, or any custom attribute (e.g. attributes={\"brand\": \"115\"} to filter by Bvlgari). Use in_stock_only=True to filter to orderable items. sort_field: relevance (default with search term), name, price. Use c_get_product for full description, images, and configurable options.",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Search"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category Id"
+          },
+          "price_from": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Price From"
+          },
+          "price_to": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Price To"
+          },
+          "attributes": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Attributes"
+          },
+          "in_stock_only": {
+            "default": false,
+            "title": "In Stock Only",
+            "type": "boolean"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          },
+          "page_size": {
+            "default": 20,
+            "title": "Page Size",
+            "type": "integer"
+          },
+          "current_page": {
+            "default": 1,
+            "title": "Current Page",
+            "type": "integer"
+          },
+          "sort_field": {
+            "default": "relevance",
+            "title": "Sort Field",
+            "type": "string"
+          },
+          "sort_direction": {
+            "default": "ASC",
+            "title": "Sort Direction",
+            "type": "string"
+          }
+        },
+        "title": "c_search_productsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_search_productsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_get_product",
+      "title": "Get Product",
+      "description": "Get complete storefront product detail by SKU. Returns name, full HTML-stripped description, pricing (regular + final + discount %), all gallery images, category breadcrumbs, stock_status, and configurable options (size/color choices with labels) for ConfigurableProduct types. Use c_search_products to discover SKUs first.",
+      "inputSchema": {
+        "properties": {
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sku"
+        ],
+        "title": "c_get_productArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_get_productDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_get_categories",
+      "title": "Get Categories",
+      "description": "Get the storefront category tree (up to 3 levels deep). Use to answer 'what product categories do you have?' or to find category_id values for filtering c_search_products. Returns each category's uid, name, url_path, product_count, and include_in_menu flag. Filter by parent_id to navigate subtrees, name (partial match) to find a specific category, or include_in_menu=True to list only navigation menu categories. Results are cached for 5 minutes.",
+      "inputSchema": {
+        "properties": {
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "include_in_menu": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Include In Menu"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          },
+          "page_size": {
+            "default": 20,
+            "title": "Page Size",
+            "type": "integer"
+          },
+          "current_page": {
+            "default": 1,
+            "title": "Current Page",
+            "type": "integer"
+          }
+        },
+        "title": "c_get_categoriesArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_get_categoriesDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_get_policy_page",
+      "title": "Get Policy Page",
+      "description": "Fetch the content of a CMS page by its URL identifier. Use this to answer policy questions: 'what is the return policy?', 'what is the privacy policy?', 'what are the shipping terms?'. Common identifiers: 'privacy-policy', 'returns', 'shipping', 'terms-and-conditions', 'about-us'. Returns title, HTML content, and meta fields.",
+      "inputSchema": {
+        "properties": {
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier"
+        ],
+        "title": "c_get_policy_pageArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_get_policy_pageDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_create_cart",
+      "title": "Create Cart",
+      "description": "Start a new guest checkout session by creating an empty cart. Must be called first before any other cart operation. Returns a cart_id (opaque string) used by all subsequent c_* cart tools.",
+      "inputSchema": {
+        "properties": {
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "title": "c_create_cartArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_create_cartDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_get_cart",
+      "title": "Get Cart",
+      "description": "Read the current state of a cart: line items with SKU/qty/price, grand_total, subtotal, applied coupon codes, shipping address with available shipping methods, selected shipping method, and selected payment method. Use after any mutation to confirm the cart state before proceeding.",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id"
+        ],
+        "title": "c_get_cartArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_get_cartDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_add_to_cart",
+      "title": "Add to Cart",
+      "description": "Add a product to the cart by SKU. Use c_search_products or c_get_product to obtain the SKU first. quantity defaults to 1. Returns the full updated cart state. Raises an error if the SKU is out of stock or not purchasable as a guest.",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "quantity": {
+            "default": 1,
+            "title": "Quantity",
+            "type": "number"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id",
+          "sku"
+        ],
+        "title": "c_add_to_cartArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_add_to_cartDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_update_cart_item",
+      "title": "Update Cart Item",
+      "description": "Change the quantity of a cart line item, or remove it entirely. cart_item_uid comes from the items[].uid field in c_get_cart response. Set quantity=0 to remove the item from the cart. Returns updated cart state.",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "cart_item_uid": {
+            "title": "Cart Item Uid",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "number"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id",
+          "cart_item_uid",
+          "quantity"
+        ],
+        "title": "c_update_cart_itemArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_update_cart_itemDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_apply_coupon",
+      "title": "Apply Coupon",
+      "description": "Apply a coupon code to the cart to activate a discount. Returns updated cart with applied_coupons and recalculated prices.",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "coupon_code": {
+            "title": "Coupon Code",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id",
+          "coupon_code"
+        ],
+        "title": "c_apply_couponArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_apply_couponDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_set_guest_email",
+      "title": "Set Guest Email",
+      "description": "Set the contact email for a guest checkout. Required step before c_place_order — Magento will not place the order without it. Should be called after adding items and before setting addresses.",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id",
+          "email"
+        ],
+        "title": "c_set_guest_emailArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_set_guest_emailDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_set_shipping_address",
+      "title": "Set Shipping Address",
+      "description": "Set the delivery address on the cart. street is a list of address lines (e.g. ['123 Main St', 'Apt 4']). country_code is ISO 3166-1 alpha-2 (e.g. 'US', 'DE'). Returns available_shipping_methods with carrier_code, method_code, and price — use these values with c_set_shipping_method.",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "firstname": {
+            "title": "Firstname",
+            "type": "string"
+          },
+          "lastname": {
+            "title": "Lastname",
+            "type": "string"
+          },
+          "street": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Street",
+            "type": "array"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "postcode": {
+            "title": "Postcode",
+            "type": "string"
+          },
+          "country_code": {
+            "title": "Country Code",
+            "type": "string"
+          },
+          "telephone": {
+            "title": "Telephone",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id",
+          "firstname",
+          "lastname",
+          "street",
+          "city",
+          "region",
+          "postcode",
+          "country_code",
+          "telephone"
+        ],
+        "title": "c_set_shipping_addressArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_set_shipping_addressDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_set_billing_address",
+      "title": "Set Billing Address",
+      "description": "Set the billing address on the cart. Required before c_place_order. Often the same as the shipping address. Same field format as c_set_shipping_address (street list, ISO country_code).",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "firstname": {
+            "title": "Firstname",
+            "type": "string"
+          },
+          "lastname": {
+            "title": "Lastname",
+            "type": "string"
+          },
+          "street": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Street",
+            "type": "array"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "postcode": {
+            "title": "Postcode",
+            "type": "string"
+          },
+          "country_code": {
+            "title": "Country Code",
+            "type": "string"
+          },
+          "telephone": {
+            "title": "Telephone",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id",
+          "firstname",
+          "lastname",
+          "street",
+          "city",
+          "region",
+          "postcode",
+          "country_code",
+          "telephone"
+        ],
+        "title": "c_set_billing_addressArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_set_billing_addressDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_set_shipping_method",
+      "title": "Set Shipping Method",
+      "description": "Select a shipping method for the cart. carrier_code and method_code come from available_shipping_methods returned by c_set_shipping_address (e.g. carrier_code='flatrate', method_code='flatrate'). Must be called after c_set_shipping_address and before c_place_order.",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "carrier_code": {
+            "title": "Carrier Code",
+            "type": "string"
+          },
+          "method_code": {
+            "title": "Method Code",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id",
+          "carrier_code",
+          "method_code"
+        ],
+        "title": "c_set_shipping_methodArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_set_shipping_methodDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_set_payment_method",
+      "title": "Set Payment Method",
+      "description": "Select a payment method for the cart. payment_method_code defaults to 'checkmo' (check/money order). Other common codes: 'free' (zero-total orders), 'purchaseorder'. Must be called after addresses and shipping are set, before c_place_order.",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "payment_method_code": {
+            "default": "checkmo",
+            "title": "Payment Method Code",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id"
+        ],
+        "title": "c_set_payment_methodArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_set_payment_methodDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_place_order",
+      "title": "Place Order",
+      "description": "Submit the cart as a confirmed order. All prerequisites must be complete: items added, guest email set, shipping address set, shipping method selected, billing address set, payment method set. Returns order_number (the customer-facing increment ID, e.g. '000000042'). c_cancel_order cancels an order before it ships, if the store allows it.",
+      "inputSchema": {
+        "properties": {
+          "cart_id": {
+            "title": "Cart Id",
+            "type": "string"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id"
+        ],
+        "title": "c_place_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_place_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_initiate_return",
+      "title": "Initiate Return",
+      "description": "Initiate a return (RMA) request for an order via GraphQL. Requires Adobe Commerce with the RMA module enabled. order_uid and order_item_uid are base64-encoded GraphQL UIDs from a prior order query. items: [{order_item_uid, quantity_to_return}] — at least one item required. Pass customer_token for an authenticated customer return. Pass idempotency_key to prevent duplicate submissions. Requires confirmation — call with confirm=True to proceed.",
+      "inputSchema": {
+        "properties": {
+          "order_uid": {
+            "title": "Order Uid",
+            "type": "string"
+          },
+          "contact_email": {
+            "title": "Contact Email",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Comment"
+          },
+          "customer_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Customer Token"
+          },
+          "confirm": {
+            "default": false,
+            "title": "Confirm",
+            "type": "boolean"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Idempotency Key"
+          },
+          "store_scope": {
+            "default": "default",
+            "title": "Store Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_uid",
+          "contact_email",
+          "items"
+        ],
+        "title": "c_initiate_returnArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_initiate_returnDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_search_orders",
+      "title": "Search My Orders",
+      "description": "List the signed-in customer's own orders (My Orders, purchase history), newest first: order_number, date, status, items with quantity and price, and grand_total. Filter by status (Pending, Processing, Complete, Closed, Canceled, On Hold), by the dates the orders were placed (YYYY-MM-DD, both days included), and by words of a product's name, its SKU or an order number. page_size is at most 50; total_count says how many orders there are in all pages. Use c_get_order for one order in full.",
+      "inputSchema": {
+        "properties": {
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Search"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "date_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date From"
+          },
+          "date_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date To"
+          },
+          "page_size": {
+            "default": 20,
+            "title": "Page Size",
+            "type": "integer"
+          },
+          "current_page": {
+            "default": 1,
+            "title": "Current Page",
+            "type": "integer"
+          }
+        },
+        "title": "c_search_ordersArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_search_ordersDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_get_order",
+      "title": "Get My Order",
+      "description": "Get one of the customer's own orders in full by its order_number (e.g. '000000042'): items with their options such as size or color, what was shipped and refunded, shipping, tax, discount and grand_total, addresses, payment method, tracking numbers, return requests, whether it can be cancelled and for which reasons. Returns order_uid and order_item_uid, which c_initiate_return needs.",
+      "inputSchema": {
+        "properties": {
+          "order_number": {
+            "title": "Order Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_number"
+        ],
+        "title": "c_get_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_get_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_cancel_order",
+      "title": "Cancel My Order",
+      "description": "Cancel one of the customer's own orders, all of it, before anything of it was shipped. reason is one of the store's cancellation_reasons, which c_get_order shows. An order that was paid is refunded and becomes Closed, another becomes Canceled. This cannot be undone.",
+      "inputSchema": {
+        "properties": {
+          "order_number": {
+            "title": "Order Number",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_number",
+          "reason"
+        ],
+        "title": "c_cancel_orderArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_cancel_orderDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_get_product_reviews",
+      "title": "Get Product Reviews",
+      "description": "Read the published customer reviews of a product by SKU, newest first: nickname of the reviewer, stars (1 to 5), summary, text and date, with the average rating. search keeps only the reviews that have any of its words. page_size is at most 50; total_count says how many reviews there are in all pages.",
+      "inputSchema": {
+        "properties": {
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Search"
+          },
+          "page_size": {
+            "default": 20,
+            "title": "Page Size",
+            "type": "integer"
+          },
+          "current_page": {
+            "default": 1,
+            "title": "Current Page",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sku"
+        ],
+        "title": "c_get_product_reviewsArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_get_product_reviewsDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_create_product_review",
+      "title": "Write Product Review",
+      "description": "Write and submit a review of a product by SKU: nickname is the name shown with it, summary its title, text the review itself, rating the stars from 1 to 5. The store has to approve a review before others can see it.",
+      "inputSchema": {
+        "properties": {
+          "sku": {
+            "title": "Sku",
+            "type": "string"
+          },
+          "nickname": {
+            "title": "Nickname",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "rating": {
+            "title": "Rating",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sku",
+          "nickname",
+          "summary",
+          "text",
+          "rating"
+        ],
+        "title": "c_create_product_reviewArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_create_product_reviewDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_get_my_cart",
+      "title": "Get My Cart",
+      "description": "Get the signed-in customer's own open shopping cart, with what is in it already: its id (the cart_id that the other c_* cart tools take), items with quantity and price, coupon, addresses, shipping and payment method, totals, and what is still missing to place the order. Use this, and not c_create_cart, when the customer speaks of their cart or basket. If they have none, an empty one is made.",
+      "inputSchema": {
+        "properties": {},
+        "title": "c_get_my_cartArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_get_my_cartDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
