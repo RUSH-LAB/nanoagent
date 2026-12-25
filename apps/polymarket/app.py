@@ -349,9 +349,11 @@ class Polymarket(App):
             if (named or anywhere == len(terms(query))) and ("tag" not in filters or hits(filters["tag"], *market["tags"])):
                 found.append(((-named, -anywhere, market["closed"] != closed, -market["volume24hr"]), market))
         found.sort(key=lambda pair: pair[0])
-        if found and (first := found[0][1])["closed"] != closed:
+        side = [self.shown(market) for _, market in found if market["closed"] == closed]
+        # Whoever asks for one side on purpose gets it, unless it has none.
+        if found and (first := found[0][1])["closed"] != closed and not (side and {"active", "closed"} & set(filters)):
             raise fail(f"The best match for {query!r} is {'an open' if closed else 'a closed'} market, {first['question']!r}. filters with closed={'false' if closed else 'true'} finds it")
-        return answer([self.shown(market) for _, market in found if market["closed"] == closed][:count(limit)])
+        return answer(side[:count(limit)])
 
     def get_trending_markets(self, timeframe: str, limit: int) -> str:
         current = [market for market in self.open_markets() if moment(market["endDate"], "endDate") > self.now]
