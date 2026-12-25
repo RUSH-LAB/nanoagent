@@ -1,0 +1,947 @@
+{
+ "serverInfo": {
+  "name": "openalex",
+  "version": "0.5.0",
+  "title": "OpenAlex"
+ },
+ "instructions": "OpenAlex is a free, open index of the world's scholarly research: 250M+ works (papers, books, datasets, preprints) with citations, about 100 million author profiles, and every journal, institution, funder and topic they connect to. Data is CC0.\n\nTools:\n- search_works: find papers. By default a query matches titles, abstracts and the keywords its phrases name. preview=true returns just the count and a sample so a query can be tuned cheaply before running it.\n- get_work: full record for one paper by OpenAlex ID, DOI, arXiv id, PMID or PMCID.\n- resolve_references: check a list of citations (DOIs, PMIDs, or free-text references) against OpenAlex; reports whether each exists and what it matched. Use it to verify bibliographies.\n- list_citations: papers citing a work, the works it references, or related works.\n- search_entities: find authors, institutions, sources (journals), topics, funders or publishers by name and/or filters. Resolve names to IDs before filtering works by ID. Also the expert-finding tool: authors currently at an institution working on a topic (institution_ids + topic_ids).\n- get_entity: full profile for an author, institution, source, topic, funder or publisher. Free.\n- group_works: count works along one dimension (author, institution, country, source, year, topic, type, OA status…). Answers \"who publishes most on X\", \"how has X grown\", \"which journals\".\n\nRetracted and pulled works: OpenAlex marks works their publisher, host or authors retracted, withdrew or removed as pulled (is_pulled; retracted works, is_retracted, are one kind). The API's default view leaves pulled works out of every list, search, count and calculation, and so does every tool here, saying so (pulled_works); pass include_pulled=true to include them (include_retracted is a deprecated alias). get_work and resolve_references never hide: a retracted or pulled work comes back with is_retracted / is_pulled: true and a warning as its first fields. Never present a retracted or withdrawn work as valid evidence; when one appears, tell the user.\n\nIDs: works W…, authors A…, sources S…, institutions I…, topics T…, funders F…, publishers P…. Any tool accepts the bare ID or the https://openalex.org/… URL. Link to works with openalex_url or https://doi.org/<doi>.",
+ "tools": [
+  {
+   "name": "search_works",
+   "title": "Search works",
+   "description": "Search OpenAlex for scholarly works (papers, preprints, books, datasets). mode=\"keyword\" (default) supports Boolean syntax: AND, OR, NOT, \"quoted phrases\", parentheses. By default it searches titles, abstracts and keywords: a phrase in the query that names an OpenAlex keyword also matches works carrying that keyword (search_in to change). mode=\"semantic\" matches by meaning and is best for descriptive or long queries (up to 2,000 characters; max 50 results; no min_citations/countries filters). mode=\"exact\" matches words without stemming. Omit query to list works by filters alone (e.g. everything by an author, institution or funder). Set preview=true to get only the result count and a small sample, which is the cheap way to tune a query before running it. Returns compact records: title, year, authors (first 5), venue, citations, FWCI, open-access link, primary topic, truncated abstract. Use get_work for a full record.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "preview": {
+      "type": "boolean",
+      "description": "Return only total_results and a sample of preview_limit works (no abstracts). Use while tuning a query."
+     },
+     "preview_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25,
+      "description": "Sample size for preview. Default 10."
+     },
+     "query": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Search text. Keyword mode supports Boolean operators."
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "keyword",
+       "semantic",
+       "exact"
+      ],
+      "description": "Search mode. Default keyword."
+     },
+     "search_in": {
+      "type": "string",
+      "enum": [
+       "title_abstract_keywords",
+       "title_and_abstract",
+       "fulltext",
+       "title"
+      ],
+      "description": "Where keyword/exact queries match. title_abstract_keywords (default, what openalex.org searches) matches title and abstract text, and also works tagged with a keyword that a phrase in the query names (catches other wordings, other languages and works with no abstract; every other word must still be in the text); title_and_abstract matches the text only; fulltext also matches the body text of ~100M works, plus keywords (broader, more noise; large reviews that merely mention a term will rank high); title matches titles only. Ignored for semantic mode."
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "relevance",
+       "cited_by_count",
+       "publication_date",
+       "fwci"
+      ],
+      "description": "Sort order, descending. Default: relevance when there is a query, otherwise cited_by_count. Semantic mode takes relevance only."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Results per page, 1-50. Default 15."
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Page number. Default 1."
+     },
+     "include_abstracts": {
+      "type": "boolean",
+      "description": "Include a truncated abstract per result. Default true."
+     },
+     "from_year": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 2100,
+      "description": "Earliest publication year, inclusive (e.g. 2020)."
+     },
+     "to_year": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 2100,
+      "description": "Latest publication year, inclusive."
+     },
+     "types": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "article",
+        "review",
+        "preprint",
+        "book",
+        "book-chapter",
+        "book-review",
+        "dissertation",
+        "dataset",
+        "data-paper",
+        "software",
+        "software-paper",
+        "conference-paper",
+        "conference-abstract",
+        "report",
+        "editorial",
+        "letter",
+        "erratum",
+        "retraction",
+        "paratext",
+        "reference-entry",
+        "peer-review",
+        "standard",
+        "supplementary-materials",
+        "study-registration",
+        "other"
+       ]
+      },
+      "description": "Only these work types (OR). Common: article, review, preprint, book-chapter, dataset."
+     },
+     "open_access_only": {
+      "type": "boolean",
+      "description": "Only works with a free-to-read copy."
+     },
+     "is_traditional": {
+      "type": "boolean",
+      "description": "true = only traditional scholarly works: the kinds the scholarly record has long counted (articles, books, chapters, theses, conference papers, preprints, reviews, editorials, letters...). false = only the rest (datasets, software, reports, abstracts, paratext...). Not the same as peer-reviewed: preprints and editorials are traditional."
+     },
+     "oa_status": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "gold",
+        "green",
+        "hybrid",
+        "bronze",
+        "diamond",
+        "closed"
+       ]
+      },
+      "description": "Only these open-access statuses (OR)."
+     },
+     "min_citations": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum cited_by_count. Not supported with semantic search."
+     },
+     "author_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex author IDs (e.g. A5067184382). Resolve names with search_entities first."
+     },
+     "institution_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex institution IDs (e.g. I27837315). Matches any author's affiliation, including the institution's sub-units (a university's hospitals and labs, CNRS's labs)."
+     },
+     "source_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex source (journal/repository) IDs (e.g. S137773608)."
+     },
+     "topic_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex topic IDs (e.g. T10102), any of them (OR): works whose PRIMARY topic is one of these. For works that carry the topic among any of their (up to 3) topics, use any_topic_ids."
+     },
+     "any_topic_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex topic IDs (OR): works that carry one of these among ANY of their topics, primary or not (typically ~3x as many works as topic_ids)."
+     },
+     "keyword_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex keyword ids (e.g. microplastics, human-health), any of them (OR). Keywords widen a text search; they do not replace it."
+     },
+     "funder_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex funder IDs (e.g. F4320332161)."
+     },
+     "publisher_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex publisher IDs (e.g. P4310319908). Includes the publisher's imprints and sub-publishers (Springer Nature includes Springer and BMC)."
+     },
+     "countries": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 2
+      },
+      "description": "ISO-3166 alpha-2 country codes of author institutions (OR), e.g. [\"US\",\"GB\"]. Not supported with semantic search."
+     },
+     "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2,
+      "description": "ISO-639-1 language code, e.g. \"en\"."
+     },
+     "core_sources_only": {
+      "type": "boolean",
+      "description": "Only works published in 'core' sources: reputable, well-indexed journals and repositories (see https://help.openalex.org/data/sources/). Useful to exclude low-quality venues."
+     },
+     "exclude_ai_authors": {
+      "type": "boolean",
+      "description": "Leave out works with known AI authors (authors typed software-agent: authorships.author.type:!software-agent). Only typed authors are caught; most authors have no type, so works with untyped AI authors stay in. Not supported with semantic search. See https://help.openalex.org/data/author-types/."
+     },
+     "raw_filter": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Escape hatch: extra OpenAlex filter expression appended verbatim, using the syntax documented at https://help.openalex.org/api/filtering/ (e.g. \"has_abstract:true,primary_topic.field.id:17\"). Combined with the structured filters above using AND."
+     },
+     "include_pulled": {
+      "type": "boolean",
+      "description": "Include pulled works: ones their publisher, host or authors retracted, withdrew or removed. Default false: they are hidden, as in the API's default view."
+     },
+     "include_retracted": {
+      "type": "boolean",
+      "description": "Deprecated: same as include_pulled."
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Search works",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "get_work",
+   "title": "Get work",
+   "description": "Fetch the full record for one scholarly work by OpenAlex ID (W2741809807), DOI (10.7717/peerj.4375 or a doi.org URL), arXiv id (2305.18290, arXiv:2305.18290v2 or an arxiv.org URL), PMID, or PMCID. Returns the authors with affiliations, ORCIDs and author type where known (software-agent marks an AI agent) (all of them up to 100; a bigger collaboration lists the first 100, the last and the corresponding authors, numbered, with authors_total), the full abstract, venue, open-access links, topics, keywords, funding, citations in every year the API counts, and related works.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "OpenAlex work ID, DOI, arXiv id, PMID, or PMCID."
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Get work",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "resolve_references",
+   "title": "Resolve references",
+   "description": "Check up to 25 references against OpenAlex in one call and report what each one matched. Each item may be a DOI, PMID, OpenAlex ID, or a free-text citation (e.g. \"Piwowar et al. (2018) The state of OA. PeerJ\"). IDs are looked up exactly; free-text citations are matched on title with a confidence rating (exact, likely, uncertain, none). Use it to verify a bibliography, detect fabricated or garbled citations, fill in missing DOIs, or turn a reading list into OpenAlex IDs.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "references": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 3,
+       "maxLength": 600
+      },
+      "minItems": 1,
+      "maxItems": 25,
+      "description": "Citations to resolve, one per item."
+     }
+    },
+    "required": [
+     "references"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Resolve references",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "list_citations",
+   "title": "List citations",
+   "description": "List works connected to a given work: direction=\"citing\" (default) returns works that cite it; \"references\" returns the works it cites; \"related\" returns OpenAlex's related works (similar topic and citation neighbourhood). Useful for tracing influence, finding follow-up studies, or reading a paper's bibliography. Supports the same year/type/open-access filters as search_works.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "work_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "OpenAlex work ID or DOI of the anchor work."
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "citing",
+       "references",
+       "related"
+      ],
+      "description": "citing (default), references, or related."
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "cited_by_count",
+       "publication_date"
+      ],
+      "description": "Default cited_by_count (descending)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Results per page, 1-50. Default 15."
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Page number. Default 1."
+     },
+     "include_abstracts": {
+      "type": "boolean",
+      "description": "Include a truncated abstract per result. Default false."
+     },
+     "from_year": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 2100,
+      "description": "Earliest publication year, inclusive (e.g. 2020)."
+     },
+     "to_year": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 2100,
+      "description": "Latest publication year, inclusive."
+     },
+     "types": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "article",
+        "review",
+        "preprint",
+        "book",
+        "book-chapter",
+        "book-review",
+        "dissertation",
+        "dataset",
+        "data-paper",
+        "software",
+        "software-paper",
+        "conference-paper",
+        "conference-abstract",
+        "report",
+        "editorial",
+        "letter",
+        "erratum",
+        "retraction",
+        "paratext",
+        "reference-entry",
+        "peer-review",
+        "standard",
+        "supplementary-materials",
+        "study-registration",
+        "other"
+       ]
+      },
+      "description": "Only these work types (OR). Common: article, review, preprint, book-chapter, dataset."
+     },
+     "open_access_only": {
+      "type": "boolean",
+      "description": "Only works with a free-to-read copy."
+     },
+     "is_traditional": {
+      "type": "boolean",
+      "description": "true = only traditional scholarly works: the kinds the scholarly record has long counted (articles, books, chapters, theses, conference papers, preprints, reviews, editorials, letters...). false = only the rest (datasets, software, reports, abstracts, paratext...). Not the same as peer-reviewed: preprints and editorials are traditional."
+     },
+     "oa_status": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "gold",
+        "green",
+        "hybrid",
+        "bronze",
+        "diamond",
+        "closed"
+       ]
+      },
+      "description": "Only these open-access statuses (OR)."
+     },
+     "min_citations": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum cited_by_count. Not supported with semantic search."
+     },
+     "author_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex author IDs (e.g. A5067184382). Resolve names with search_entities first."
+     },
+     "institution_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex institution IDs (e.g. I27837315). Matches any author's affiliation, including the institution's sub-units (a university's hospitals and labs, CNRS's labs)."
+     },
+     "source_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex source (journal/repository) IDs (e.g. S137773608)."
+     },
+     "topic_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex topic IDs (e.g. T10102), any of them (OR): works whose PRIMARY topic is one of these. For works that carry the topic among any of their (up to 3) topics, use any_topic_ids."
+     },
+     "any_topic_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex topic IDs (OR): works that carry one of these among ANY of their topics, primary or not (typically ~3x as many works as topic_ids)."
+     },
+     "keyword_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex keyword ids (e.g. microplastics, human-health), any of them (OR). Keywords widen a text search; they do not replace it."
+     },
+     "funder_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex funder IDs (e.g. F4320332161)."
+     },
+     "publisher_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex publisher IDs (e.g. P4310319908). Includes the publisher's imprints and sub-publishers (Springer Nature includes Springer and BMC)."
+     },
+     "countries": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 2
+      },
+      "description": "ISO-3166 alpha-2 country codes of author institutions (OR), e.g. [\"US\",\"GB\"]. Not supported with semantic search."
+     },
+     "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2,
+      "description": "ISO-639-1 language code, e.g. \"en\"."
+     },
+     "core_sources_only": {
+      "type": "boolean",
+      "description": "Only works published in 'core' sources: reputable, well-indexed journals and repositories (see https://help.openalex.org/data/sources/). Useful to exclude low-quality venues."
+     },
+     "exclude_ai_authors": {
+      "type": "boolean",
+      "description": "Leave out works with known AI authors (authors typed software-agent: authorships.author.type:!software-agent). Only typed authors are caught; most authors have no type, so works with untyped AI authors stay in. Not supported with semantic search. See https://help.openalex.org/data/author-types/."
+     },
+     "raw_filter": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Escape hatch: extra OpenAlex filter expression appended verbatim, using the syntax documented at https://help.openalex.org/api/filtering/ (e.g. \"has_abstract:true,primary_topic.field.id:17\"). Combined with the structured filters above using AND."
+     },
+     "include_pulled": {
+      "type": "boolean",
+      "description": "Include pulled works: ones their publisher, host or authors retracted, withdrew or removed. Default false: they are hidden, as in the API's default view."
+     },
+     "include_retracted": {
+      "type": "boolean",
+      "description": "Deprecated: same as include_pulled."
+     }
+    },
+    "required": [
+     "work_id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "List citations",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "search_entities",
+   "title": "Search authors, institutions, sources, topics, funders, publishers",
+   "description": "Find OpenAlex entities by name and/or filters, returning IDs plus a short profile. Entity types: authors (researchers), institutions (universities, labs, companies), sources (journals, conferences, repositories), topics (research areas), funders, publishers. Use it to resolve a name to an ID before filtering works, or as a directory. It is the right tool for expert finding: authors currently at an institution working on a topic (institution_ids + topic_ids, sort by works_count or h_index; each result reports works_in_topic), journals in a field that are open access (sources + topic_ids + is_oa), the institutions or journals with the most works on a topic (institutions or sources + topic_ids: ranked by their works on it, works_in_topic), institutions of a type in a country. Author results include current institutions, h-index and top topics so the right person can be picked when names collide.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "entity_type": {
+      "type": "string",
+      "enum": [
+       "authors",
+       "institutions",
+       "sources",
+       "topics",
+       "funders",
+       "publishers"
+      ],
+      "description": "Which kind of entity to search."
+     },
+     "query": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Name or partial name, e.g. \"Jennifer Doudna\", \"MIT\", \"Nature Communications\", \"CRISPR\". Optional when filters are given."
+     },
+     "institution_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "authors: current institution (includes child institutions). institutions: restrict to these or their children."
+     },
+     "topic_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Topics (T…), meaning works carrying any of them among any of their topics (the any_topic_ids meaning in the works tools, not their primary-topic topic_ids). authors: only those with these among their topics; works_in_topic counts those works. institutions/sources: ranked by their works on these topics, counted from the works as group_works counts (an institution with its sub-units; a source as the works' primary source), most first unless sort says otherwise; works_in_topic is that count; the 200 with the most are ranked."
+     },
+     "country": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2,
+      "description": "ISO country code: authors (current institution), institutions, sources, funders, publishers."
+     },
+     "type": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "institutions: education, healthcare, company, government, nonprofit, facility, funder, archive, other. sources: journal, repository, conference, ebook platform, book series."
+     },
+     "has_orcid": {
+      "type": "boolean",
+      "description": "authors: only profiles with an ORCID."
+     },
+     "is_oa": {
+      "type": "boolean",
+      "description": "sources: only fully open-access venues."
+     },
+     "is_in_doaj": {
+      "type": "boolean",
+      "description": "sources: only venues listed in DOAJ."
+     },
+     "max_apc_usd": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "sources: article processing charge at most this many USD (0 = no APC)."
+     },
+     "min_works_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum number of works."
+     },
+     "min_h_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "authors/sources/institutions: minimum h-index."
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "relevance",
+       "works_count",
+       "cited_by_count",
+       "h_index"
+      ],
+      "description": "Default: relevance when there is a query, otherwise works_count. Descending. Institutions and sources with topic_ids: works_count means works on the topics (works_in_topic)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Results per page, 1-50. Default 10."
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Page number. Default 1."
+     },
+     "raw_filter": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Escape hatch: extra filter expression appended verbatim, using the syntax at https://help.openalex.org/api/filtering/ for this entity type."
+     }
+    },
+    "required": [
+     "entity_type"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Search entities",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "get_entity",
+   "title": "Get author, institution, source, topic, funder or publisher",
+   "description": "Fetch the full profile of one non-work entity by OpenAlex ID, or by ORCID (authors), ROR (institutions), or ISSN (sources). Includes works and citation counts, h-index, works/citations by year, top topics, affiliation history (authors), and identifiers.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "entity_type": {
+      "type": "string",
+      "enum": [
+       "authors",
+       "institutions",
+       "sources",
+       "topics",
+       "funders",
+       "publishers"
+      ],
+      "description": "Which kind of entity the ID refers to."
+     },
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "OpenAlex ID (A5067184382, I27837315, S137773608, T10102, F…, P…), ORCID, ROR, or ISSN."
+     }
+    },
+    "required": [
+     "entity_type",
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Get entity",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "group_works",
+   "title": "Count works by author, institution, year, topic, etc.",
+   "description": "Aggregate works matching a query and/or filters, counting them by one dimension: author, institution, institution_type, country, source (journal), publisher, funder, year, type, is_traditional (traditional scholarly works vs the rest), topic, subfield, field, domain, keyword, oa_status, is_oa, top_10_percent, top_1_percent, language, or sdg. Answers \"who are the top authors on X\", \"which institutions publish most on Y\", \"how has research on Z grown per year\", \"which journals carry the most papers on W\", \"who does institution A collaborate with\" (institution_ids + group_by institution). Returns each group's ID, display name and work count, sorted by count. Keyword/exact queries aggregate over all matching works; semantic queries aggregate over the 50 most relevant works only. A publisher or institution row counts the organization with all its sub-units (Springer Nature includes Springer and BMC; CNRS includes its labs), so a parent and its sub-units each get a row: rows nest, so don't add them up. Note: group_by author over institution-filtered works also counts co-authors from other institutions; for \"researchers AT institution X on topic Y\" use search_entities with institution_ids and topic_ids instead.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "group_by": {
+      "type": "string",
+      "enum": [
+       "author",
+       "institution",
+       "institution_type",
+       "country",
+       "source",
+       "publisher",
+       "funder",
+       "year",
+       "type",
+       "is_traditional",
+       "topic",
+       "subfield",
+       "field",
+       "domain",
+       "keyword",
+       "oa_status",
+       "is_oa",
+       "top_10_percent",
+       "top_1_percent",
+       "language",
+       "sdg"
+      ],
+      "description": "Dimension to count by."
+     },
+     "query": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Optional search text (same as search_works)."
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "keyword",
+       "semantic",
+       "exact"
+      ],
+      "description": "Search mode. Default keyword."
+     },
+     "search_in": {
+      "type": "string",
+      "enum": [
+       "title_abstract_keywords",
+       "title_and_abstract",
+       "fulltext",
+       "title"
+      ],
+      "description": "Where keyword/exact queries match. title_abstract_keywords (default, what openalex.org searches) matches title and abstract text, and also works tagged with a keyword that a phrase in the query names (catches other wordings, other languages and works with no abstract; every other word must still be in the text); title_and_abstract matches the text only; fulltext also matches the body text of ~100M works, plus keywords (broader, more noise; large reviews that merely mention a term will rank high); title matches titles only. Ignored for semantic mode."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Max groups to return, 1-200. Default 25."
+     },
+     "from_year": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 2100,
+      "description": "Earliest publication year, inclusive (e.g. 2020)."
+     },
+     "to_year": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 2100,
+      "description": "Latest publication year, inclusive."
+     },
+     "types": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "article",
+        "review",
+        "preprint",
+        "book",
+        "book-chapter",
+        "book-review",
+        "dissertation",
+        "dataset",
+        "data-paper",
+        "software",
+        "software-paper",
+        "conference-paper",
+        "conference-abstract",
+        "report",
+        "editorial",
+        "letter",
+        "erratum",
+        "retraction",
+        "paratext",
+        "reference-entry",
+        "peer-review",
+        "standard",
+        "supplementary-materials",
+        "study-registration",
+        "other"
+       ]
+      },
+      "description": "Only these work types (OR). Common: article, review, preprint, book-chapter, dataset."
+     },
+     "open_access_only": {
+      "type": "boolean",
+      "description": "Only works with a free-to-read copy."
+     },
+     "is_traditional": {
+      "type": "boolean",
+      "description": "true = only traditional scholarly works: the kinds the scholarly record has long counted (articles, books, chapters, theses, conference papers, preprints, reviews, editorials, letters...). false = only the rest (datasets, software, reports, abstracts, paratext...). Not the same as peer-reviewed: preprints and editorials are traditional."
+     },
+     "oa_status": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "gold",
+        "green",
+        "hybrid",
+        "bronze",
+        "diamond",
+        "closed"
+       ]
+      },
+      "description": "Only these open-access statuses (OR)."
+     },
+     "min_citations": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum cited_by_count. Not supported with semantic search."
+     },
+     "author_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex author IDs (e.g. A5067184382). Resolve names with search_entities first."
+     },
+     "institution_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex institution IDs (e.g. I27837315). Matches any author's affiliation, including the institution's sub-units (a university's hospitals and labs, CNRS's labs)."
+     },
+     "source_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex source (journal/repository) IDs (e.g. S137773608)."
+     },
+     "topic_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex topic IDs (e.g. T10102), any of them (OR): works whose PRIMARY topic is one of these. For works that carry the topic among any of their (up to 3) topics, use any_topic_ids."
+     },
+     "any_topic_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex topic IDs (OR): works that carry one of these among ANY of their topics, primary or not (typically ~3x as many works as topic_ids)."
+     },
+     "keyword_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex keyword ids (e.g. microplastics, human-health), any of them (OR). Keywords widen a text search; they do not replace it."
+     },
+     "funder_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex funder IDs (e.g. F4320332161)."
+     },
+     "publisher_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "OpenAlex publisher IDs (e.g. P4310319908). Includes the publisher's imprints and sub-publishers (Springer Nature includes Springer and BMC)."
+     },
+     "countries": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 2
+      },
+      "description": "ISO-3166 alpha-2 country codes of author institutions (OR), e.g. [\"US\",\"GB\"]. Not supported with semantic search."
+     },
+     "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2,
+      "description": "ISO-639-1 language code, e.g. \"en\"."
+     },
+     "core_sources_only": {
+      "type": "boolean",
+      "description": "Only works published in 'core' sources: reputable, well-indexed journals and repositories (see https://help.openalex.org/data/sources/). Useful to exclude low-quality venues."
+     },
+     "exclude_ai_authors": {
+      "type": "boolean",
+      "description": "Leave out works with known AI authors (authors typed software-agent: authorships.author.type:!software-agent). Only typed authors are caught; most authors have no type, so works with untyped AI authors stay in. Not supported with semantic search. See https://help.openalex.org/data/author-types/."
+     },
+     "raw_filter": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Escape hatch: extra OpenAlex filter expression appended verbatim, using the syntax documented at https://help.openalex.org/api/filtering/ (e.g. \"has_abstract:true,primary_topic.field.id:17\"). Combined with the structured filters above using AND."
+     },
+     "include_pulled": {
+      "type": "boolean",
+      "description": "Include pulled works: ones their publisher, host or authors retracted, withdrew or removed. Default false: they are hidden, as in the API's default view."
+     },
+     "include_retracted": {
+      "type": "boolean",
+      "description": "Deprecated: same as include_pulled."
+     }
+    },
+    "required": [
+     "group_by"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Group works",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  }
+ ]
+}
