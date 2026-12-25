@@ -22,13 +22,13 @@ Where the service would mislead, or nothing settles it, the choice made here is 
     updated. Two jobs may have the same name, or run at the same time;
   * status is success, failed or stopped, a job's last (all, too, gives every one); another status, and a tag that no job has, is refused
     with those there are, not answered with an empty list. Neither depends on case;
-  * a blank text and an empty list of tags count as not given, so no tool takes a job's last tag away;
+  * a blank text and an empty list of tags count as not given, so no tool takes a job's last tag away: an update of only that says so;
   * a new job's id is one above the highest there was, and its ``created_by`` the data's ``user``: the service leaves it null;
   * disabling a job drops its last_disable_reason, which was of an earlier time; enabling it does not;
   * a limit of runs below 1 is refused; the total counts all of them.
 
 The data file: ``user``, whose account it is; ``time_zone``, such as Asia/Shanghai; and ``jobs``. JOB and RUN have the fields. Times
-have a UTC offset, and runs are before now, latest first. A job's last run, next run and last status are not in the data, but derived.
+have the offset of the time_zone, and runs are before now, latest first. A job's last run, next run and last status are not in the data, but derived.
 """
 
 import json
@@ -52,7 +52,7 @@ def record(needed: dict, **maybe: dict) -> dict:
     return {"type": "object", "properties": needed | maybe, "required": list(needed), "additionalProperties": False}
 
 
-RUN = record({"run_time": TIME, "status": TEXT | {"enum": list(STATUSES)}, "duration_seconds": {"type": "number", "minimum": 0}}, error=TEXT, notes=TEXT)
+RUN = record({"run_time": TIME, "status": TEXT | {"enum": list(STATUSES)}, "duration_seconds": {"type": "number", "minimum": 0, "maximum": 10**9}}, error=TEXT, notes=TEXT)
 JOB = record(
     {
         "job_id": {"type": "string", "pattern": r"^JOB-\d{3,}$"}, "name": TEXT, "cron_expression": TEXT, "action": TEXT, "enabled": {"type": "boolean"},
@@ -103,7 +103,7 @@ def next_run(expression: str, today: date, zone: str) -> str:
                 at = datetime(day.year, day.month, day.day, *clock, tzinfo=there)
                 if real(at):
                     return at.isoformat()
-                if "*" != fields[1]:
+                if len(hours) < 24:
                     while not real(at):
                         at += timedelta(minutes=1)
                     return at.isoformat()
@@ -134,6 +134,9 @@ class Scheduler(App):
                 next_run(job["cron_expression"], self.today, self.state["time_zone"])
             except ValueError as error:
                 raise ValueError(f"the data: {job['job_id']}: its cron_expression, {job['cron_expression']}: {error}") from error
+            times_given = [job["created_at"], *(run["run_time"] for run in job["execution_history"])]
+            if any(datetime.fromisoformat(at).astimezone(there).isoformat() != at for at in times_given):
+                raise ValueError(f"the data: {job['job_id']}: a time does not have the offset of {self.state['time_zone']}")
             made, runs = datetime.fromisoformat(job["created_at"]), [datetime.fromisoformat(run["run_time"]) for run in job["execution_history"]]
             if made > self.now or runs and (runs[0] >= self.now or runs[-1] < made) or any(later <= earlier for later, earlier in zip(runs, runs[1:])):
                 raise ValueError(f"the data: {job['job_id']}: its runs are not latest first, between its created_at and the start of the run's date")
@@ -143,7 +146,7 @@ class Scheduler(App):
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
         """The service takes null for an argument that may be left out, and "5" for 5; a blank one is here as one left out."""
         required = tool["inputSchema"]["required"]
-        given = {name: value for name, value in arguments.items() if name in required or value not in (None, "", []) and not (isinstance(value, str) and value.isspace())}
+        given = {name: value for name, value in arguments.items() if name in required or value not in (None, "") and not (isinstance(value, str) and value.isspace())}
         if isinstance(limit := given.get("limit"), str) and re.fullmatch("[0-9]{1,9}", limit):
             given["limit"] = int(limit)
         if isinstance(enabled := given.get("enabled"), str) and enabled.strip().lower() in ("true", "false"):
@@ -214,11 +217,13 @@ class Scheduler(App):
     def scheduler_update_job(
         self, job_id: str, enabled: bool | None = None, cron_expression: str | None = None, name: str | None = None, action: str | None = None, tags: list[str] | None = None,
     ) -> dict:
-        job, fields = self.job(job_id), self.written(name, action, tags)
+        job, fields = self.job(job_id), self.written(name, action, tags or None)
         if cron_expression is not None:
             fields["cron_expression"] = self.expression(cron_expression)
         if enabled is not None:
             fields["enabled"] = enabled
+        if tags == [] and not fields:
+            raise refused("tags: a job's last tag cannot be removed here; give the tags it should have")
         if all(job[field] == value for field, value in fields.items()):
             raise refused(f"Nothing to change: {job['job_id']} is already so" if fields else "Nothing to change: give enabled, cron_expression, name, action or tags")
         if job["enabled"] and enabled is False:
