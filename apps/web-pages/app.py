@@ -43,8 +43,10 @@ site sends: a page's HTML, or a text. A page that answers with an error has, ins
 to 599: a search finds it by its title and description. No tool changes the data.
 
 To store a real page: open it in a browser, and save its HTML once its scripts have run (document.documentElement.outerHTML),
-unedited, with its address and date. Then call fetch on it, and read that all the case needs is there: a page that shows
-nothing without its scripts is refused, and so is a content that is not of its type. A PDF, an image or a page over 5 MiB cannot be stored: fetch does not read them.
+unedited, as a UTF-8 file under the task's use-cases/apps/. The data names it, ``"content": {"file": "001/page.html"}``, beside
+the page's address and date; dates inside the file do not move with a relative case. Then call fetch on it, and read that all
+the case needs is there: a page that shows nothing without its scripts is refused, and so is a content that is not of its
+type. A PDF, an image or a page over 5 MiB cannot be stored: fetch does not read them.
 Store also the pages a person would meet on the way, right and wrong ones, as a search shows only what is stored.
 """
 
