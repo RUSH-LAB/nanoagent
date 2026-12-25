@@ -286,7 +286,7 @@
     },
     {
       "name": "airbnb_get_messages",
-      "description": "Read the messages between you and Airbnb hosts, oldest first. Give a reservationId or a listingId for the conversation about it, or neither for all of them. Requires being logged in.",
+      "description": "Read your Airbnb inbox: the messages and replies between you and hosts, oldest first. Give a reservationId or a listingId for the conversation with that host about it, or neither for all of them. Requires being logged in.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -303,7 +303,7 @@
     },
     {
       "name": "airbnb_write_review",
-      "description": "Write your review of a finished stay, with a star rating. It can be written once, from the day of checkout until 14 days after it, and cannot be changed here. Requires being logged in.",
+      "description": "Leave a review of a finished stay: rate it with stars and write your feedback on the place and the host. It can be written once, from the day of checkout until 14 days after it, and cannot be changed here. Requires being logged in.",
       "inputSchema": {
         "type": "object",
         "properties": {

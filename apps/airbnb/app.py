@@ -32,15 +32,17 @@ Where no page settles it, the choice made here is this:
 
   * now is the start of the run's date in the account's ``zone``, and time stands still: a request stays pending;
   * the service fee is not refunded after the free period; the cleaning fee is refunded in full before check-in and not after; every
-    long stay has the Firm policy; amounts are rounded to the cent, half a cent up;
+    long stay has the Firm policy, though Airbnb has a Strict one too; no stay begins more than 730 days ahead; amounts are rounded to the cent, half a cent up;
   * the service fee is a part of the nights and the cleaning fee, taxes a part of the same;
   * adults and children count towards the most guests, infants and pets do not; pets need a listing that allows them;
-  * a search finds what lies in the place named, by its city, region, country or other names, or has all the words said in them and
-    its title; the best match first, then in the data's order; with dates only what can be booked for them. Those of another place
-    that shares fewer words are left out;
+  * a search finds what lies in the city named, or in a part of it; without any, what has all the words in its title and its places;
+    without any, what lies in the state or country named first. Whatever follows a comma must fit too: Paris, Texas is not in France.
+    Those with more of the words come first, then in the data's order; with dates only what can be booked for them;
   * a listing shows all its amenities, rules and description, where the connector cuts them short, and its check-in and
     check-out times and cancellation policy, which the connector names but never fills;
-  * a preview of a booking that cannot be made is refused; one of a cancellation tells the refund, as Airbnb's own page does;
+  * a preview of a booking that cannot be made is refused, and one that can tells the title and the policy for that stay; one of a
+    cancellation tells the refund, and the list of reservations tells it afterwards, as it tells until when a stay can be
+    reviewed or the rating given;
   * a stay is upcoming until its check-out date is past; cancelled ones are with the past. Upcoming
     ones come soonest first, past ones last first;
   * a review is written once, of a stay that was not canceled, in whole stars; it is not shown among the listing's until it is posted,
@@ -55,7 +57,8 @@ letters are known), description, amenities, rules, cleaning_fee, service_fee_per
 check_in_time and check_out_time ("15:00"), instant_book (true when left out), min_nights, max_nights, pets, superhost, unavailable
 [{from, to}] (nights, ``to`` not included), reviews [{author, date, rating, text}], and rating with review_count, when there are more
 reviews than those. A reservation is {id ("HM" and 8 letters or digits), listing, check_in, check_out, adults, status, booked_at,
-price_per_night}, maybe with children, cleaning_fee, service_fee, taxes, refund once canceled (0 where nothing was charged), and the
+price_per_night}, maybe with children, cleaning_fee, service_fee, taxes, refund once canceled (0 where nothing was
+charged, or any amount up to the total, since a host may give back more), and the
 guest's own review {rating, text, date}. A message is {listing, from ("guest" or "host"), at, text}, maybe with reservation.
 
 What calls leave in it: ``reservations`` with their status, refund and review, ``wishlists`` and ``messages``.
@@ -74,16 +77,20 @@ import apps
 from apps import App, ToolError, problem
 
 HOME = "https://www.airbnb.com"
-MOST_SHOWN, LONG_STAY, INSTANT_BELOW, REVIEW_DAYS, LETTERS = 50, 28, 31, 14, "ABCDEFGHJKMNPQRSTWXYZ23456789"
+MOST_SHOWN, LONG_STAY, INSTANT_BELOW, REVIEW_DAYS, FARTHEST, LETTERS = 50, 28, 31, 14, 730, "ABCDEFGHJKMNPQRSTWXYZ23456789"
+LONG = "Firm long-term: full refund until 30 days before check-in; after that 30 nights are kept, and after check-in all"
+LATER = {"Flexible": "after that the nights stayed and one more are kept", "Moderate": "after that the nights stayed, one more and half of the rest are kept", "Non-refundable": "no refund"}
 # Until how many days before check-in each policy refunds all and then half of the nights.
 DEADLINES = {"Flexible": (1, None), "Moderate": (5, None), "Limited": (14, 7), "Firm": (30, 7), "Strict": (None, 7), "Non-refundable": (None, None)}
 # The short names by which places in the United States are asked for: "Scranton, PA".
-SHORT = {"United States": "USA"} | dict(pair.split(":") for pair in (
+SHORT = dict(pair.split(":") for pair in (
     "Alabama:AL,Alaska:AK,Arizona:AZ,Arkansas:AR,California:CA,Colorado:CO,Connecticut:CT,Delaware:DE,Florida:FL,Georgia:GA,Hawaii:HI,Idaho:ID,Illinois:IL,Indiana:IN,Iowa:IA,Kansas:KS,Kentucky:KY,"
     "Louisiana:LA,Maine:ME,Maryland:MD,Massachusetts:MA,Michigan:MI,Minnesota:MN,Mississippi:MS,Missouri:MO,Montana:MT,Nebraska:NE,Nevada:NV,New Hampshire:NH,New Jersey:NJ,New Mexico:NM,New York:NY,"
     "North Carolina:NC,North Dakota:ND,Ohio:OH,Oklahoma:OK,Oregon:OR,Pennsylvania:PA,Rhode Island:RI,South Carolina:SC,South Dakota:SD,Tennessee:TN,Texas:TX,Utah:UT,Vermont:VT,Virginia:VA,Washington:WA,"
     "West Virginia:WV,Wisconsin:WI,Wyoming:WY,District of Columbia:DC"
 ).split(","))
+CITIES = {"New York": "NYC", "Los Angeles": "LA", "San Francisco": "SF", "Philadelphia": "Philly", "Las Vegas": "Vegas", "New Orleans": "NOLA"}
+COUNTRIES = {"United States": ["USA", "US"], "United Kingdom": ["UK"], "United Arab Emirates": ["UAE"]}
 
 TEXT = {"type": "string", "pattern": r"\S"}
 MONEY = {"type": "number", "minimum": 0, "maximum": 1_000_000}
@@ -265,8 +272,11 @@ class Airbnb(App):
     def why_not(self, listing: dict, start: str, end: str, guests: int) -> str:
         """Why a stay cannot be booked; nothing when it can."""
         stay, least, most = nights({"check_in": start, "check_out": end}), listing.get("min_nights", 1), listing.get("max_nights", 1000)
-        if date.fromisoformat(start) < self.now.astimezone(zoneinfo.ZoneInfo(listing["zone"])).date():
-            return "the check-in date is past"
+        ahead = (date.fromisoformat(start) - self.today).days
+        if ahead < -1 or ahead <= 1 and self.arrival({"listing": listing["id"], "check_in": start}) < self.now:
+            return "the time to check in is past there"
+        if ahead > FARTHEST:
+            return f"it takes bookings for the next {FARTHEST} days only"
         if guests > listing["guests"]:
             return f"it takes {times(listing['guests'], 'guest')} at most"
         if not least <= stay <= most:
@@ -360,6 +370,15 @@ class Airbnb(App):
         cleaning = 0 if started or policy == "Non-refundable" else costs["cleaning_fee"]
         return rounded(costs["nights"] * (1 - kept / stay)) + rounded(costs["taxes"] * taxes) + cleaning, f"{policy} policy: the time to cancel for a full refund is past"
 
+    def policy(self, listing: dict, stay: int = 1) -> str:
+        """What cancelling a stay of so many nights gives back, in words."""
+        if stay >= LONG_STAY:
+            return f"{LONG}."
+        name, (full, half) = listing["policy"], DEADLINES[listing["policy"]]
+        rules = [f"full refund until {times(full, 'day')} before check-in"] if full else []
+        rules += [f"half of the nights refunded until {times(half, 'day')} before check-in, then none"] if half else [LATER[name]]
+        return f"{name}: {'; '.join(rules)}. Full refund for 24 hours after booking, if that is at least 7 days before check-in."
+
     def rating(self, listing: dict) -> tuple[str | None, int]:
         """The rating of a listing, and of how many reviews it is."""
         if "rating" in listing:
@@ -376,17 +395,42 @@ class Airbnb(App):
             "superhost": listing.get("superhost", False), "type": listing["type"], "guests": listing["guests"], "beds": listing["beds"], "baths": listing["baths"],
         })
 
-    def fits(self, listing: dict, asked: str) -> int:
-        """How well a listing lies in the place asked for: how many of its words fit, 0 when it is not there."""
-        said, first = f" {' '.join(apps.words(asked))} ", f" {' '.join(apps.words(asked.split(',')[0]))} "
+    def named(self, listing: dict) -> tuple[set[str], set[str]]:
+        """The names of the city a listing is in, or of a part of it, and those of its state and country."""
         parts = [part.strip() for part in listing["location"].split(",")]
-        places = [*parts, *listing.get("areas", []), *(SHORT[part] for part in (parts[1:] if parts[-1] == "United States" else []) if part in SHORT)]
-        names = [" ".join(apps.words(name)) for name in places]
-        terms = [term for term in apps.terms(asked) if term.casefold() not in apps.SMALL] or apps.terms(asked)
-        every = (listing["title"], *places)
-        if not any(name and f" {name} " in first for name in names) and not (terms and all(apps.has(term, *every) for term in terms)):
-            return 0
-        return sum(len(name.split()) for name in set(names) if name and f" {name} " in said) + sum(apps.has(term, *every) for term in terms)
+        inner = max(1, len(parts) - (2 if parts[-1] == "United States" else 1))
+        city, wide = [*parts[:inner], *listing.get("areas", [])], parts[inner:]
+        if parts[-1] == "United States":
+            city, wide = [*city, *(CITIES[part] for part in parts[:inner] if part in CITIES)], [*wide, *(SHORT[part] for part in wide if part in SHORT)]
+        wide = [*wide, *COUNTRIES.get(parts[-1], [])]
+        return {" ".join(apps.words(name)) for name in city} - {""}, {" ".join(apps.words(name)) for name in wide} - {""}
+
+    def fits(self, listing: dict, asked: list[tuple[str, set[str]]]) -> tuple[int, int]:
+        """How well a listing lies in the place asked for, by the names in each part of it: 3 in its city, 2 by its title, 1 only in
+        its state or country, 0 not there; and how many of the words fit."""
+        city, wide = self.named(listing)
+        terms = [term for text, _ in asked for term in apps.terms(text)]
+        words = [apps.has(term, listing["title"], *city, *wide) for term in terms]
+
+        def after(at: int) -> bool:
+            return all(names & (city | wide) for _, names in asked[at + 1:])
+
+        if any(names & city and after(at) for at, (_, names) in enumerate(asked)):
+            return 3, sum(words)
+        if terms and all(words) and any(apps.has(term, listing["title"]) for term in terms):
+            return 2, sum(words)
+        # LA alone is Los Angeles, not Louisiana.
+        return (1, sum(words)) if asked[0][1] & wide - {name.casefold() for name in CITIES.values()} and after(0) else (0, 0)
+
+    def places(self, text: str) -> list[tuple[str, set[str]]]:
+        """The parts of a place asked for, between its commas, each with the longest names of places in it: New York is not York."""
+        known = {" ".join(apps.words(name)) for name in (*SHORT, *COUNTRIES)}.union(*(names for listing in self.state["listings"] for names in self.named(listing)))
+        parts = [" ".join(apps.words(part)) for part in text.replace(".", "").split(",")]
+        asked = []
+        for part in [part for part in parts if part and not part.isdigit()]:
+            names = {name for name in known if f" {name} " in f" {part} "}
+            asked.append((part, {name for name in names if not any(name != other and f" {name} " in f" {other} " for other in names)}))
+        return asked
 
     # The tools.
 
@@ -423,29 +467,25 @@ class Airbnb(App):
         guests, most = self.guests(adults, children), self.most(maxResults)
         if min(infants, pets) < 0:
             raise refuse("infants and pets cannot be fewer than 0")
-        if not apps.words(location):
+        if not (asked := self.places(location)):
             raise refuse("location must name a place, such as Paris, France")
         if (checkIn is None) != (checkOut is None):
             raise refuse("checkIn and checkOut go together")
         if checkIn is not None:
             self.dates(checkIn, checkOut)
-        found = [(self.fits(listing, location), listing) for listing in self.state["listings"]]
-        best = max((score for score, _ in found), default=0)
+        found = sorted(((*self.fits(listing, asked), listing) for listing in self.state["listings"]), key=lambda one: one[:2], reverse=True)
         shown = []
-        for score, listing in found:
+        for score, _, listing in found:
             free = not self.why_not(listing, checkIn, checkOut, guests) if checkIn else guests <= listing["guests"]
-            if score and score == best and free and (not pets or listing.get("pets", False)):
+            if score and score == found[0][0] and free and (not pets or listing.get("pets", False)):
                 shown.append(self.card(listing, self.quote(listing, checkIn, checkOut) if checkIn else None))
         return filled({"success": True, "location": location, "checkIn": checkIn, "checkOut": checkOut, "count": len(shown[:most]), "listings": shown[:most]})
 
     def airbnb_get_listing(self, listingIdOrUrl: str) -> dict:
         listing = self.listing(listingIdOrUrl)
-        policy, (full, half) = listing["policy"], DEADLINES[listing["policy"]]
-        rules = [f"full refund until {times(full, 'day')} before check-in" if full else "", f"half of the nights until {times(half, 'day')} before check-in" if half else ""]
-        told = "; ".join(rule for rule in rules if rule) or "no refund"
         more = {
             "description": listing.get("description"), "amenities": listing.get("amenities", []), "hostName": listing["host"], "checkInTime": listing.get("check_in_time"), "checkOutTime": listing.get("check_out_time"),
-            "cancellationPolicy": f"{policy}: {told}", "rules": listing.get("rules", []),
+            "cancellationPolicy": self.policy(listing) + (f" Stays of {LONG_STAY} nights or more: {LONG}." if listing.get("max_nights", 1000) >= LONG_STAY else ""), "rules": listing.get("rules", []),
         }
         return {"success": True, "listing": self.card(listing) | filled(more)}
 
@@ -482,7 +522,7 @@ class Airbnb(App):
         instant = listing.get("instant_book", True) and nights(price) < INSTANT_BELOW
         if not confirm:
             kind = "" if instant else f" This will be a request: {listing['host']} has 24 hours to accept it, and you are charged only then."
-            preview = {"listingId": listing["id"], "checkIn": checkIn, "checkOut": checkOut, "adults": adults, "children": children, "pricing": self.pricing(price)}
+            preview = {"listingId": listing["id"], "title": listing["title"], "checkIn": checkIn, "checkOut": checkOut, "adults": adults, "children": children, "pricing": self.pricing(price), "cancellationPolicy": self.policy(listing, nights(price))}
             preview["message"] = f"Booking not initiated. Call airbnb_book with confirm=true to proceed.{kind}"
             note = "Call airbnb_book with confirm=true to initiate booking. IMPORTANT: Only do this after getting explicit user confirmation."
             return {"success": True, "requiresConfirmation": True, "preview": preview, "note": note}
@@ -507,10 +547,12 @@ class Airbnb(App):
         found = (split["upcoming"] if type != "past" else []) + (split["past"][::-1] if type != "upcoming" else [])
         shown = []
         for one in found:
-            listing = self.listings[one["listing"]]
+            listing, day = self.listings[one["listing"]], self.local_day(one)
+            open_until = one["status"] == "confirmed" and "review" not in one and date.fromisoformat(one["check_out"]) <= day <= self.last_day(one)
             shown.append(filled({
                 "id": one["id"], "listingTitle": listing["title"], "listingUrl": f"{HOME}/rooms/{listing['id']}", "checkIn": one["check_in"], "checkOut": one["check_out"], "guests": one["adults"] + one.get("children", 0),
-                "totalPrice": usd(sum(bill(one).values())), "status": one["status"].capitalize(), "hostName": listing["host"], "confirmationCode": one["id"] if one["status"] != "pending" else None,
+                "totalPrice": usd(sum(bill(one).values())), "refund": usd(cents(one["refund"])) if "refund" in one else None, "status": one["status"].capitalize(), "hostName": listing["host"], "confirmationCode": one["id"] if one["status"] != "pending" else None,
+                "reviewUntil": self.last_day(one).isoformat() if open_until else None, "yourRating": one["review"]["rating"] if "review" in one else None,
             }))
         return {"success": True, "type": type, "count": len(shown), "reservations": shown}
 
