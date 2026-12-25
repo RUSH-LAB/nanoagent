@@ -16,11 +16,13 @@ What ending a process does follows man7.org, read on 2026-12-25:
   * SIGTERM can be handled or ignored and does not reach a stopped process, SIGKILL always ends it (signal(7)). The answer is the same
     whether the process ended or not: the connector only says that it sent the signal;
   * a systemd service whose main process ends loses its other processes too (KillMode=control-group, systemd.kill(5)) and, by its
-    Restart=, starts again: always, or on-failure, for which SIGTERM is a clean end and SIGKILL is not (systemd.service(5)).
+    Restart=, starts again: always, or on-failure, for which SIGTERM is a clean end and SIGKILL is not (systemd.service(5)). It does not
+    when it ends with its parent, which is then the service manager.
 
 The data, whose sizes are in bytes:
 
-  * ``user``: whom the connector runs as; ``boot_time``: "2026-02-01T08:30:00Z"; ``cpu`` {cores, maybe mhz};
+  * ``user``: whom the connector runs as; ``boot_time``: "2026-02-01T08:30:00Z", in a relative case with a
+    placeholder for the date, since get_system_health warns after 14 days and a run before it does not load; ``cpu`` {cores, maybe mhz};
   * ``memory`` {total, other}: other is what is used outside the processes, as by the kernel; ``swap`` {total, used};
   * ``disks`` [{mountpoint, device, fstype, total, used, free}]; ``disk_io`` {read, written} since the start;
   * ``network`` [{name, up, maybe speed in Mbps, ipv4 [...], ipv6 [...], sent, received}];
@@ -30,7 +32,8 @@ The data, whose sizes are in bytes:
     as a browser's; ``service`` {restart, rss}: the main process of a service, and its memory just after a start.
 
 The CPU's and the memory's use are never given but added up from the processes, so they fall when one ends. Ours, as nothing documents it:
-memory that processes share is counted for each; a process is never seen half ended; one in disk-sleep does not end while the case lasts;
+memory that processes share is counted for each; a process is never seen half ended; one in disk-sleep does not end while the case lasts,
+nor with its parent; an ended process's ports are free, though a child it forked could still hold them;
 a service starts again at once, however often, with a new pid, its ports, no children, no CPU use and no longer hung; a CPU use is
 shown at the first call, where psutil first says 0.0; now is midnight UTC.
 """
@@ -46,6 +49,9 @@ SIZE, YES, FLAG = {"type": "integer", "minimum": 0}, {"const": True}, {"type": "
 SHARE = {"type": "number", "minimum": 0}
 # psutil's, but for those a process has only for a moment.
 STATUSES = ["running", "sleeping", "disk-sleep", "stopped", "tracing-stop", "zombie", "idle"]
+
+# Those on a disk of their own: psutil leaves out the others (tmpfs, overlay, nfs), but for zfs.
+FILE_SYSTEMS = ["ext2", "ext3", "ext4", "xfs", "btrfs", "zfs", "f2fs", "vfat", "exfat", "ntfs3", "fuseblk", "hfsplus", "iso9660", "udf", "squashfs"]
 
 
 def record(needed: dict[str, Any], **maybe: Any) -> dict[str, Any]:
@@ -72,7 +78,10 @@ DATA = record(
         "cpu": record({"cores": {"type": "integer", "minimum": 1}}, mhz={"type": "number", "exclusiveMinimum": 0}),
         "memory": record({"total": {"type": "integer", "minimum": 1}, "other": SIZE}),
         "swap": record({"total": SIZE, "used": SIZE}),
-        "disks": many(record({"mountpoint": TEXT, "device": TEXT, "fstype": TEXT, "total": {"type": "integer", "minimum": 1}, "used": SIZE, "free": SIZE})),
+        "disks": many(record({
+            "mountpoint": TEXT, "device": TEXT, "fstype": {"enum": FILE_SYSTEMS},
+            "total": {"type": "integer", "minimum": 1}, "used": SIZE, "free": SIZE,
+        })),
         "disk_io": record({"read": SIZE, "written": SIZE}),
         "network": many(record(
             {"name": TEXT, "up": FLAG, "ipv4": many(TEXT), "ipv6": many(TEXT), "sent": SIZE, "received": SIZE},
@@ -132,31 +141,43 @@ class SystemMonitor(App):
                     kind(address)
         need("seconds_left" not in data.get("battery", {}) or not data["battery"]["plugged"], "battery: seconds_left is for one that is not plugged")
 
-        parents, by_pid = {one["ppid"] for one in processes}, {one["pid"]: one for one in processes}
+        children, by_pid = self.children(), {one["pid"]: one for one in processes}
         need(1 in by_pid and by_pid[1]["user"] == "root" and by_pid[1]["ppid"] == 0, "process 1 must be there, root's, with the ppid 0")
-        ports = [(port["proto"], ipaddress.ip_address(port["address"]), port["port"]) for one in processes for port in one.get("ports", [])]
-        need(len(set(ports)) == len(ports), "two processes listen on the same port of the same address")
+        listeners: dict[int, list[tuple[Any, int]]] = {}
+        for one in processes:
+            for port in one.get("ports", []):
+                address = ipaddress.ip_address(port["address"])
+                if port["proto"] == "UDP":
+                    continue
+                for other, pid in listeners.setdefault(port["port"], []):
+                    every = address.version == other.version and (address.is_unspecified or other.is_unspecified) and pid != one["pid"]
+                    need(address != other and not every, f"{pid} and {one['pid']} listen on the same TCP port {port['port']} of the same address")
+                listeners[port["port"]].append((address, one["pid"]))
         # Process 2 is the kernel's first thread. Walking down from the two reaches every process unless parents go round in a circle.
         need(all(one["ppid"] in by_pid or one["pid"] <= 2 and one["ppid"] == 0 for one in processes), "a process's ppid is no process's pid")
-        need(len(self.below(0, processes)) == len(processes), "processes are each other's parents")
+        need(len(self.below(0, children)) == len(processes), "processes are each other's parents")
         for one in processes:
             if one["status"] == "zombie":
-                idle = not one["rss"] and not one["cpu_percent"] and one["pid"] not in parents
+                idle = not one["rss"] and not one["cpu_percent"] and one["pid"] not in children
                 need(idle and not one.keys() & PROCESS["properties"].keys() - set(PROCESS["required"]), f"{one['pid']} is a zombie, which has nothing")
                 need(one["ppid"] != 1, f"{one['pid']} is a zombie, which process 1 removes")
+            if one["status"] in ("stopped", "tracing-stop"):
+                need(not one["cpu_percent"], f"{one['pid']} is stopped, which uses no CPU")
             if "service" in one:
                 need(one["service"]["rss"] <= one["rss"], f"the service of {one['pid']} uses more memory just after a start than now")
-                need(not any("service" in other for other in self.below(one["pid"], processes)), f"a service runs inside the service of {one['pid']}")
+                need(not any("service" in other for other in self.below(one["pid"], children)), f"a service runs inside the service of {one['pid']}")
 
-    def below(self, pid: int, processes: list[dict[str, Any]], every: bool = True) -> list[dict[str, Any]]:
-        """The processes under ``pid``; unless ``every``, only those that end with it."""
-        children: dict[int, list[dict[str, Any]]] = {}
-        for one in processes:
-            children.setdefault(one["ppid"], []).append(one)
+    def below(self, pid: int, children: dict[int, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+        """The processes under ``pid``; ``children`` are those of each pid."""
         found = list(children.get(pid, []))
         for one in found:
-            if every or one.get("ends_children"):
-                found += children.get(one["pid"], [])
+            found += children.get(one["pid"], [])
+        return found
+
+    def children(self) -> dict[int, list[dict[str, Any]]]:
+        found: dict[int, list[dict[str, Any]]] = {}
+        for one in self.state["processes"]:
+            found.setdefault(one["ppid"], []).append(one)
         return found
 
     def uptime(self) -> int:
@@ -232,8 +253,15 @@ class SystemMonitor(App):
 
     def end(self, one: dict[str, Any], force: bool) -> None:
         processes, service = self.state["processes"], one.get("service")
-        gone = self.below(one["pid"], processes, every=bool(service)) if service or "ends_children" in one else []
-        ended = {other["pid"] for other in gone} | {one["pid"]}
+        children, ended, ending = self.children(), set(), [(one, False)]
+        for other, whole in ending:
+            # One in disk-sleep stays, and a zombie does as long as its parent.
+            ends = other["status"] not in ("zombie", "disk-sleep")
+            if ends:
+                ended.add(other["pid"])
+            whole = whole or ends and "service" in other
+            if whole or ends and "ends_children" in other:
+                ending += [(child, whole) for child in children.get(other["pid"], [])]
         # Who is left of the ended ones' children is process 1's, which removes the zombies.
         processes[:] = [other for other in processes if other["pid"] not in ended and (other["ppid"] not in ended or other["status"] != "zombie")]
         for other in processes:
