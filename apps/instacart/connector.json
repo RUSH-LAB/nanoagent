@@ -1,0 +1,223 @@
+{
+  "serverInfo": {
+    "name": "opentabs",
+    "version": "0.0.115"
+  },
+  "tools": [
+    {
+      "name": "instacart__get_current_user",
+      "description": "Get the authenticated Instacart user profile including name, email, order count, and avatar.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__list_addresses",
+      "description": "List all saved delivery addresses on the Instacart account. Returns street address, city, state, postal code, coordinates, and delivery instructions.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__get_location_context",
+      "description": "Get the current delivery location context including zone ID, postal code, and coordinates. This context is needed for search and store queries. The data comes from the active session — no API call is made.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__search_products",
+      "description": "Search for products across all available retailers near the delivery address. Returns suggested items with thumbnails. Use get_location_context first if you need the zone ID. The search uses the user's current delivery location automatically.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query (e.g. \"milk\", \"organic eggs\", \"chicken breast\")"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Max results (default 10)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__get_product",
+      "description": "Get detailed information about a product by its item ID. The item ID format is \"items_{shopId}-{productId}\" (e.g. \"items_121560-7079\"). Requires a shop ID for pricing context.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "item_ids": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Item IDs to look up (format: items_{shopId}-{productId})"
+          },
+          "shop_id": {
+            "type": "string",
+            "description": "Shop ID for pricing context"
+          }
+        },
+        "required": [
+          "item_ids",
+          "shop_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__list_active_carts",
+      "description": "List all active shopping carts across all retailers. Returns cart ID, item count, and retailer name for each cart.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__get_cart",
+      "description": "Get full details of a shopping cart by its ID, including all items with item IDs and quantities. Use list_active_carts first to discover cart IDs. Use get_product with item IDs to get product names and images.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "cart_id": {
+            "type": "string",
+            "description": "Cart ID (from list_active_carts)"
+          }
+        },
+        "required": [
+          "cart_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__update_cart_items",
+      "description": "Add, update, or remove items in a shopping cart. Each update specifies an item ID and a quantity. Set quantity to 0 to remove an item. Set quantity > 0 to add or update. The item ID format is \"items_{shopId}-{productId}\" (e.g. \"items_121560-7079\"). Returns the updated cart.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "updates": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item_id": {
+                  "type": "string",
+                  "description": "Item ID (format: items_{shopId}-{productId})"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "New quantity (0 to remove)"
+                }
+              },
+              "required": [
+                "item_id",
+                "quantity"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Item updates to apply"
+          }
+        },
+        "required": [
+          "updates"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__delete_cart",
+      "description": "Delete a shopping cart and all its items. This action cannot be undone. Use list_active_carts to find cart IDs.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "cart_id": {
+            "type": "string",
+            "description": "Cart ID to delete"
+          }
+        },
+        "required": [
+          "cart_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__navigate_to_checkout",
+      "description": "Open the Instacart cart panel so the user can review items, select delivery time, and proceed to checkout. Call this after adding items to the cart. The user completes payment manually in the browser.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__list_orders",
+      "description": "List recent Instacart orders with status, retailer, total, and item count. Supports cursor-based pagination. Returns orders sorted by most recent first.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "first": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Number of orders to return (default 10)"
+          },
+          "after": {
+            "type": "string",
+            "description": "Pagination cursor from a previous response"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "instacart__get_order",
+      "description": "Get details of a specific order by its delivery ID. Returns status, retailer name, total, and item count.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order delivery ID (from list_orders)"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
