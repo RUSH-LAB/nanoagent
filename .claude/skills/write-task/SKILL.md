@@ -23,10 +23,11 @@ tasks/new/<task>/
   env/<tool>/                  a uv path package building a pinned native tool (optional)
   use-cases/001.json ... 005.json
   use-cases/files/NNN/...      the files case NNN's workspace starts with (optional)
+  use-cases/apps/<name>.json   the data a simulated app starts with (optional)
   verifiers/verifier_001.py ... verifier_005.py
 ```
 
-Each `use-cases/NNN.json` holds exactly `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`, plus only when needed `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}`, copied into the workspace before the agent starts, `"hosts": ["<hostname>", ...]`, the only internet hosts the run may reach, over HTTPS (lowercase names, no wildcard or IP address; none by default; section 4), and `"dates": "relative"`, when the case's dates move with the run (section 4a).
+Each `use-cases/NNN.json` holds exactly `{"prompt": ..., "verifier": "verifiers/verifier_NNN.py"}`, plus only when needed `"files": {"<workspace path>": "use-cases/files/NNN/<file>"}`, copied into the workspace before the agent starts, `"hosts": ["<hostname>", ...]`, the only internet hosts the run may reach, over HTTPS (lowercase names, no wildcard or IP address; none by default; section 4), `"dates": "relative"`, when the case's dates move with the run (section 4a), and `"apps": {"<app>": "use-cases/apps/<name>.json"}`, the simulated apps it comes with (section 4b).
 
 A run gives the agent the skill, installed whole, and one use case's prompt, in a fresh workspace holding that case's files, with `env/` preinstalled as its Python.
 
@@ -114,6 +115,12 @@ FILES = Path(__file__).resolve().parent.parent / "use-cases/files"
 EXPECTED = scale(render((FILES / "001/lasagna.txt").read_text(encoding="utf-8"), today), cook_on=day("+3d", today))
 ```
 
+## 4b. Simulated apps
+
+When the job is done in an app the person uses (a shared drive, a mailbox), the case comes with a simulated one, `apps/<app>/`, which the agent reaches through its connector's tools. The prompt speaks of it as a person does ("our shared drive"), never of tools or ids. Its data is JSON in the form the docstring of `apps/<app>/app.py` tells, as realistic as a starting file, written indented. In a relative case its texts hold placeholders, and the verifier reads it as `rundate.render_json(json.loads(text), today)`.
+
+When the agent must change the app, EXPECTED also holds `"apps": {"<app>": <the state it leaves>}`, alone or beside `"answer"` and `"files"`, computed from the data. The verifier compares what the skill decides (who has access, say) in `run / "apps/<app>/state.json"`, never times or new ids; `run / "apps/<app>/calls.jsonl"` holds every call. When nothing may change, it checks that too.
+
 ## 5. The verifiers
 
 `verifiers/verifier_NNN.py` defines the case's `EXPECTED` and `def check(run):`, which returns `{"correct": bool, "reason": str}`. `EXPECTED` is the result in the skill's form, so a right run can be built from it alone: the list of lines inside `<answer> ... </answer>` (e.g. `["Serves: 10", "pasta: 1250 g", ...]`), or, when the answer is files the agent leaves, `{workspace path: text}`, or, when it is both, `{"answer": lines, "files": {workspace path: text}}`. EXPECTED is one right result; where the skill allows others (a binary file, say), the verifier checks the properties the skill states and accepts them all. It runs in the task's `env/`, so it imports only the standard library, the modules beside it and the packages `env/` lists: a package it needs goes into `env/pyproject.toml`, never the root one.
@@ -177,6 +184,7 @@ Use cases
 - [ ] The five vary in phrasing and length, differ in substance, and at least one turns on an easy-to-overlook rule of the skill.
 - [ ] No answer changes over time; a live service it queries gives a fixed answer, is listed in `hosts` and is queried by the agent itself, never replaced by a saved copy.
 - [ ] No prompt says what today is. A case whose answer depends on today's date is `"dates": "relative"`, with every date in its prompt and text files a placeholder (section 4a), and none in a binary file. A work event takes `>work`, and a weekday the wording names is rendered, never stated.
+- [ ] (code) An app's data loads and is consistent, and every file in `use-cases/apps/` is named by a case.
 - [ ] (code) A relative case renders on every day of a year and on February 29, and its verifier says right for the right run and wrong for one value changed on each, with the same answer, but for the dates it holds moving with the run.
 
 Verifiers

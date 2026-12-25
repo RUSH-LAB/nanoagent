@@ -26,6 +26,7 @@ loads it as the module ``rundate``, its ``today`` the run's date).
 
 import re
 from datetime import date, timedelta
+from typing import Any
 
 # The run's date, set by plugins.JUDGE for a relative case's verifier.
 today: date | None = None
@@ -122,3 +123,12 @@ def render(text: str, start: date) -> str:
     if stray := re.search(r"\{\{|\}\}", out):
         raise ValueError(f"{stray.group()} is not part of a placeholder, near {out[max(0, stray.start() - 40):stray.end() + 40]!r}")
     return out
+
+
+def render_json(value: Any, start: date) -> Any:
+    """:func:`render` of every text in ``value``, JSON as Python reads it (an app's data)."""
+    if isinstance(value, str):
+        return render(value, start)
+    if isinstance(value, list):
+        return [render_json(item, start) for item in value]
+    return {render(key, start): render_json(item, start) for key, item in value.items()} if isinstance(value, dict) else value

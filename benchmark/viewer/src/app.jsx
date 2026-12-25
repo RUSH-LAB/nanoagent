@@ -209,6 +209,7 @@ function Run({id, section, onClose}) {
         {fold('given', <>
           <Block title="user_prompt" value={d.given.user_prompt} />
           <Block title="skill" value={d.given.skill.text} language="markdown" />
+          {d.given.apps && <Block title="apps" value={d.given.apps} />}
         </>)}
         {fold('transcript', <Trace entries={d.entries} modelCalls={d.model_calls} types={d.entry_types} />)}
         {fold('result', <>

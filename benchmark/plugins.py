@@ -32,6 +32,8 @@ import rundate
 
 ROOT = Path(__file__).resolve().parent.parent
 TASKS = ROOT / "tasks"
+# The simulated apps (apps.py), each a folder.
+APPS = ROOT / "apps"
 
 
 # What runs share, apart from outputs/ (which holds only run folders): the cases' Python packages
@@ -136,7 +138,7 @@ def egress(hosts: Sequence[str]) -> Iterator[int]:
 # ---------------------------------------------------------------------------------------------------
 # A task: tasks/<category>/<plugin>/ (<category> its review's folder in feedback/; the task is named by <plugin> alone), self-contained, and all a run reads. skill/<name>/SKILL.md the general how-to; env/ the Python environment every run gets, its .python-version, pyproject.toml and uv.lock;
 # use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
-# "verifiers/verifier_NNN.py"}, maybe with "dates": "relative" (rundate.py); and that verifier, Python defining EXPECTED and check(run).
+# "verifiers/verifier_NNN.py"}, maybe with "dates": "relative" (rundate.py) and "apps" (apps.py); and that verifier, Python defining EXPECTED and check(run).
 
 
 def skill_frontmatter(text: str) -> dict[str, str]:
@@ -180,8 +182,22 @@ def task_names() -> list[str]:
 
 def task_code_hash(plugin: str) -> str:
     """Which task a run was made with: the code hash (code_hash) of tasks/<category>/<plugin>/, its paths relative
-    to that folder (so a category move leaves it unchanged)."""
-    return code_hash(task_folder(plugin))
+    to that folder (so a category move leaves it unchanged), and of the apps/<app>/ its cases use, so a changed app
+    retires the runs of the tasks that use it and of no other."""
+    folder = task_folder(plugin)
+    paths = tracked(folder)
+    if not paths:
+        raise ValueError(f"{folder.relative_to(ROOT)} has no git-tracked files to hash")
+    for app in apps_used(folder):
+        if not (files := tracked(APPS / app)):
+            raise ValueError(f"apps/{app} has no git-tracked files to hash")
+        paths += files
+    return digest(paths, f"{folder.relative_to(ROOT).as_posix()}/")
+
+
+def apps_used(folder: Path) -> list[str]:
+    """The apps the cases of the task at ``folder`` name, sorted."""
+    return sorted({app for path in (folder / "use-cases").glob("*.json") for app in json.loads(path.read_text(encoding="utf-8")).get("apps", {})})
 
 
 def task_code_hashes() -> dict[str, str]:
@@ -189,7 +205,13 @@ def task_code_hashes() -> dict[str, str]:
     folders: dict[tuple[str, str], list[str]] = {}
     for name in tracked(TASKS):
         folders.setdefault(tuple(name.split("/")[1:3]), []).append(name)
-    return {plugin: digest(paths, f"tasks/{category}/{plugin}/") for (category, plugin), paths in folders.items() if (TASKS / category / plugin / "use-cases").is_dir()}
+    apps: dict[str, list[str]] = {}
+    for name in tracked(APPS):
+        apps.setdefault(name.split("/")[1], []).append(name)
+    return {
+        plugin: digest([*paths, *(name for app in apps_used(TASKS / category / plugin) for name in apps[app])], f"tasks/{category}/{plugin}/")
+        for (category, plugin), paths in folders.items() if (TASKS / category / plugin / "use-cases").is_dir()
+    }
 
 
 def benchmark_version() -> str:
@@ -249,6 +271,14 @@ class UseCase:
     hosts: tuple[str, ...] = ()
     # Whether its dates move with the run ("dates": "relative"): its prompt and files hold placeholders (rundate.py).
     relative: bool = False
+    # The simulated apps its run comes with (apps.py): each app and its data file, relative to the task's folder.
+    apps: tuple[tuple[str, Path], ...] = ()
+
+    def app_data(self, today: date | None) -> dict[str, dict[str, Any]]:
+        """The data each app starts with on a run on ``today``, read afresh, a relative case's rendered."""
+        folder = task_folder(self.plugin)
+        stored = {app: json.loads((folder / path).read_text(encoding="utf-8")) for app, path in self.apps}
+        return rundate.render_json(stored, today) if self.relative else stored
 
     def inputs(self, today: date | None) -> tuple[str, dict[str, bytes]]:
         """What the agent is given on a run on ``today``: the prompt and each workspace file's bytes, a relative
@@ -272,17 +302,22 @@ class UseCase:
 HOSTNAME = re.compile(r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
 
+# An app's name, also its MCP server's: what every harness takes (dsh's mcp-client allows the fewest).
+APP_NAME = re.compile(r"[A-Za-z0-9_-]{1,32}")
+
+
 def use_cases(plugin: str) -> list[UseCase]:
     """A task's cases, each with exactly the keys prompt and verifier, and maybe files: {workspace path: a
     stored file under use-cases/files/}, both relative and inside the workspace and the task, hosts:
-    the hostnames its run may reach, each a name (no wildcard, no IP address), and dates: "relative", when its
-    dates move with the run (rundate.py)."""
+    the hostnames its run may reach, each a name (no wildcard, no IP address), dates: "relative", when its
+    dates move with the run (rundate.py), and apps: {app: its data, a JSON file under use-cases/apps/}, each app a folder of
+    apps/ (apps.py)."""
     folder = task_folder(plugin)
     cases = []
     for path in sorted((folder / "use-cases").glob("*.json")):
         value = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict) or set(value) - {"files", "hosts", "dates"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
-            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\", \"hosts\" and \"dates\"")
+        if not isinstance(value, dict) or set(value) - {"files", "hosts", "dates", "apps"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
+            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\", \"hosts\", \"dates\" and \"apps\"")
         if value.get("dates", "relative") != "relative":
             raise ValueError(f"{path}: dates, when given, is \"relative\", not {value['dates']!r}")
         files = value.get("files", {})
@@ -296,7 +331,15 @@ def use_cases(plugin: str) -> list[UseCase]:
         hosts = value.get("hosts", [])
         if not isinstance(hosts, list) or not hosts and "hosts" in value or len(set(hosts)) != len(hosts) or not all(isinstance(host, str) and HOSTNAME.fullmatch(host) for host in hosts):
             raise ValueError(f"{path}: hosts must be a non-empty list of distinct lowercase hostnames, with no wildcard and no IP address: {hosts!r}")
-        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items())), tuple(hosts), "dates" in value))
+        apps = value.get("apps", {})
+        if not isinstance(apps, dict) or not apps and "apps" in value:
+            raise ValueError(f"{path}: apps must map each app to its data file")
+        for app, stored in apps.items():
+            if not APP_NAME.fullmatch(app) or not (APPS / app / "app.py").is_file():
+                raise ValueError(f"{path}: there is no app {app}: apps/{app}/ holds no app.py")
+            if not isinstance(stored, str) or Path(stored).parts[:2] != ("use-cases", "apps") or ".." in Path(stored).parts or not (folder / stored).is_file():
+                raise ValueError(f"{path}: {app}'s data must be a file under use-cases/apps/, not {stored!r}")
+        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items())), tuple(hosts), "dates" in value, tuple((app, Path(stored)) for app, stored in sorted(apps.items()))))
     return cases
 
 

@@ -4,7 +4,8 @@ model call.
     ./run.sh check task=<task>
 
 It checks the layout (one skill, env/, exactly use-cases/001.json ... 005.json, each with its
-verifiers/verifier_NNN.py, and nothing else in use-cases/ but the cases' files/NNN/); SKILL.md's frontmatter (its
+verifiers/verifier_NNN.py, and nothing else in use-cases/ but the cases' files/NNN/ and their apps' data in apps/); that each app loads
+the data its case gives it and finds it consistent (apps.load); SKILL.md's frontmatter (its
 folder's name and a description of 30-200 characters) and its one line `## Output format`, heading a section that
 isn't empty; env/ (an exact .python-version, pyproject.toml and a current
 uv.lock); that the task's Python passes ruff; that no prompt names the skill, says "skill" or holds machine syntax, and neither
@@ -16,8 +17,10 @@ their distance from the dates the case's placeholders name (canonical).
 
 EXPECTED is the result in the skill's form, so the right run is built from it alone: a list of the lines inside the
 final reply's <answer> ... </answer>, {workspace path: text} for the files the agent must leave, or both as
-{"answer": lines, "files": {workspace path: text}}. The made-up run's workspace starts with the case's files, as a
-run's does; a verifier whose result the task's tools must produce (such as moves played by clicking in an app) may
+{"answer": lines, "files": {workspace path: text}}; and, when the agent must change an app, "apps": {app: the state it
+leaves}, alone or beside "answer" and "files" (whose verifier must also say wrong for a run that left the apps as they
+started). The made-up run's workspace starts with the case's files, and its apps' states are the data they start with, as a
+run's do; a verifier whose result the task's tools must produce (such as moves played by clicking in an app) may
 define ``right_workspace(workspace, expected)``, which makes that result in the made-up run's workspace with those
 tools, and is never used when judging a real run.
 """
@@ -36,6 +39,7 @@ from pathlib import Path
 from omegaconf import MISSING
 from slimconfig import Config, load_config
 
+import apps
 import plugins
 import rundate
 
@@ -72,23 +76,36 @@ def changed(text: str) -> tuple[str, str]:
     return text, re.search(r"\S*$", text[:at + 1]).group() + re.match(r"\S*", text[at + 1:]).group()
 
 
-def runs(expected) -> tuple[tuple[str | None, dict[str, str]], tuple[str | None, dict[str, str]], str]:
-    """The right run and the wrong one EXPECTED makes, each (its answer's lines or None, the files it leaves), and the word changed."""
+# What a made-up run leaves: its answer's lines or None, its files, and the state of each app it changed.
+Left = tuple[str | None, dict[str, str], dict[str, dict]]
+
+
+def runs(expected) -> tuple[Left, list[tuple[Left, str | None]]]:
+    """The right run EXPECTED makes, and the wrong ones, each with the word changed in it: one with a value changed and,
+    when the agent must change an app, one that left every app as it started (no word)."""
+    if isinstance(expected, dict) and isinstance(states := expected.get("apps"), dict):
+        rest = {key: value for key, value in expected.items() if key != "apps"}
+        if not states or not all(isinstance(state, dict) for state in states.values()):
+            raise ValueError(f"EXPECTED's apps must be {{app: the state it leaves}}, not {states!r}")
+        if not rest:
+            return (None, {}, states), [((None, {}, {}), None)]
+        (answer, files, _), wrongs = runs(next(iter(rest.values())) if len(rest) == 1 and set(rest) <= {"answer", "files"} else rest)
+        return (answer, files, states), [*(((lines, left, states), word) for (lines, left, _), word in wrongs), ((answer, files, {}), None)]
     if isinstance(expected, list) and expected and all(isinstance(line, str) for line in expected):
         wrong, word = changed("\n".join(expected))
-        return ("\n".join(expected), {}), (wrong, {}), word
+        return ("\n".join(expected), {}, {}), [((wrong, {}, {}), word)]
     if isinstance(expected, dict) and expected and all(isinstance(name, str) and isinstance(text, str) for name, text in expected.items()):
         last = sorted(expected)[-1]
         text, word = changed(expected[last])
-        return (None, expected), (None, {**expected, last: text}), word
+        return (None, expected, {}), [((None, {**expected, last: text}, {}), word)]
     if isinstance(expected, dict) and set(expected) == {"answer", "files"}:
-        (answer, _), (wrong, _), word = runs(expected["answer"])
+        (answer, _, _), [((wrong, _, _), word)] = runs(expected["answer"])
         files = expected["files"]
         if not (isinstance(files, dict) and files and all(isinstance(name, str) and isinstance(text, str) for name, text in files.items())):
             raise ValueError(f"EXPECTED's files must be {{workspace path: text}}, not {files!r}")
-        return (answer, files), (wrong, files), word
+        return (answer, files, {}), [((wrong, files, {}), word)]
     raise ValueError(
-        f"EXPECTED must be the answer's lines (a nonempty list of str), the files left ({{workspace path: text}}) or both ({{\"answer\": lines, \"files\": files}}), not {expected!r}"
+        f"EXPECTED must be the answer's lines (a nonempty list of str), the files left ({{workspace path: text}}) or both ({{\"answer\": lines, \"files\": files}}), maybe with \"apps\", not {expected!r}"
     )
 
 
@@ -98,9 +115,9 @@ def replies(answer: str | None) -> list[str]:
     return [literal, f"Here is what I found.\n\n{literal}\n\nTell me if you need anything else."]
 
 
-def made_up(case: plugins.UseCase, today: date | None, reply: str, files: dict[str, str], folder: Path) -> Path:
+def made_up(case: plugins.UseCase, today: date | None, reply: str, files: dict[str, str], states: dict[str, dict], folder: Path) -> Path:
     """A run folder at ``folder`` of a run on ``today``: its workspace the case's files, as the agent gets them, and
-    then ``files``, its final reply ``reply``."""
+    then ``files``, its final reply ``reply``, and its apps' states the data they start with but for ``states``."""
     workspace = folder / "workspace"
     workspace.mkdir(parents=True)
     prompt, given = case.inputs(today)
@@ -110,6 +127,13 @@ def made_up(case: plugins.UseCase, today: date | None, reply: str, files: dict[s
     for name, text in files.items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         (workspace / name).write_text(text, encoding="utf-8")
+    started = case.app_data(today)
+    if unknown := set(states) - set(started):
+        raise ValueError(f"EXPECTED's apps names {sorted(unknown)}, which the case does not come with")
+    for app, state in (started | states).items():
+        (folder / "apps" / app).mkdir(parents=True)
+        (folder / "apps" / app / "state.json").write_text(json.dumps(state), encoding="utf-8")
+        (folder / "apps" / app / "calls.jsonl").touch()
     entries = [{"t": 0, "type": "user_prompt", "content": prompt}, {"t": 1, "type": "assistant_message", "content": reply}]
     (folder / "transcript.json").write_text(json.dumps({"entries": entries, "model_calls": []}), encoding="utf-8")
     return folder
@@ -118,30 +142,33 @@ def made_up(case: plugins.UseCase, today: date | None, reply: str, files: dict[s
 def check_verifier(case: plugins.UseCase, dates: list[date | None], verifier: Path, environment: Path) -> str:
     """The case's verifier on each of ``dates`` (a relative case's run dates, or [None]), in two processes: it
     computes EXPECTED in under LIMIT seconds, says right for the right runs EXPECTED makes and wrong for the run with
-    one value changed, naming it; and a relative case's answer is the same on every date (canonical). What it says
+    one value changed, naming it, and for one that left the apps as they started when EXPECTED changes them; and a relative case's answer is the same on every date (canonical). What it says
     of the first wrong run; a failure (ValueError) otherwise."""
     judged = plugins.judge_all(verifier, environment, [(today, None, False) for today in dates])
-    jobs, made, answers = [], [], {}
+    jobs, claims, answers = [], [], {}  # claims: for each job, whether it is right, what a verdict otherwise says, and the word changed in it
     with tempfile.TemporaryDirectory() as scratch:
         for today, result in zip(dates, judged):
             if result["seconds"] > LIMIT:
                 raise ValueError(f"takes {result['seconds']:.1f} seconds to compute EXPECTED{on(today)}, over {LIMIT}")
-            (answer, files), (wrong_answer, wrong_files), word = runs(result["expected"])
+            (answer, files, states), wrongs = runs(result["expected"])
+            for app, state in states.items():
+                apps.load(app, state, today or date.today())
             folder = Path(scratch) / str(today)
-            jobs += [(today, made_up(case, today, reply, files, folder / f"right-{index}"), True) for index, reply in enumerate(replies(answer))]
-            jobs.append((today, made_up(case, today, replies(wrong_answer)[1], wrong_files, folder / "wrong"), True))
-            made.append((today, word, "the answer's lines" if files == {} else "the files the agent leaves"))
+            given = "the files the agent leaves" if files else "the answer's lines" if answer else "the apps' states"
+            for index, reply in enumerate(replies(answer)):
+                jobs.append((today, made_up(case, today, reply, files, states, folder / f"right-{index}"), True))
+                claims.append((True, f"says wrong{on(today)} for a right run{' with free text around the answer' if index else ''}, taking EXPECTED as {given}", None))
+            for index, ((wrong_answer, wrong_files, wrong_states), word) in enumerate(wrongs):
+                jobs.append((today, made_up(case, today, replies(wrong_answer)[1], wrong_files, wrong_states, folder / f"wrong-{index}"), True))
+                claims.append((False, f"says right{on(today)} for a run " + ("that left every app as it started" if word is None else f"with {word!r} changed"), word))
             if today is not None:
                 answers.setdefault(canonical(case, today, result["expected"]), today)
         verdicts = [result["check"] for result in plugins.judge_all(verifier, environment, jobs)]
-    for (today, word, given), (right, free, wrong) in zip(made, zip(*[iter(verdicts)] * 3)):
-        for index, verdict in enumerate((right, free)):
-            if not verdict["correct"]:
-                raise ValueError(f"says wrong{on(today)} for a right run{' with free text around the answer' if index else ''}, taking EXPECTED as {given}: {verdict['reason']}")
-        if wrong["correct"]:
-            raise ValueError(f"says right{on(today)} for a run with {word!r} changed: {wrong['reason']}")
-        if word not in wrong["reason"]:
-            raise ValueError(f"does not name {word!r}{on(today)}, the value changed: {wrong['reason']}")
+    for (today, _, _), (right, otherwise, word), verdict in zip(jobs, claims, verdicts):
+        if verdict["correct"] != right:
+            raise ValueError(f"{otherwise}: {verdict['reason']}")
+        if word is not None and word not in verdict["reason"]:
+            raise ValueError(f"does not name {word!r}{on(today)}, the value changed: {verdict['reason']}")
     if len(answers) > 1:
         shown = "; ".join(f"on {today}: {answer[:300]}" for answer, today in list(answers.items())[:2])
         raise ValueError(f"gives an answer that changes with the run's date, beyond the dates it holds moving with the run: {shown}")
@@ -150,11 +177,16 @@ def check_verifier(case: plugins.UseCase, dates: list[date | None], verifier: Pa
     return f"EXPECTED in {seconds:.1f} s; right runs pass and a value changed is rejected{within}: {verdicts[2]['reason']}"
 
 
+def stored_texts(case: plugins.UseCase) -> list[str]:
+    """A relative case's prompt, files and apps' data as stored, placeholders and all."""
+    return [case.prompt, *((plugins.task_folder(case.plugin) / stored).read_text(encoding="utf-8") for _, stored in (*case.files, *case.apps))]
+
+
 def canonical(case: plugins.UseCase, today: date, expected) -> str:
     """A relative case's EXPECTED on ``today``, as JSON with each date it holds (written in ISO or a format of the
     case's placeholders that names a month, year or weekday) replaced by its distance from the nearest date a
     placeholder names, so the same answer reads the same on every run date."""
-    texts = [case.prompt, *((plugins.task_folder(case.plugin) / stored).read_text(encoding="utf-8") for _, stored in case.files)]
+    texts = stored_texts(case)
     found = [placeholder for text in texts for placeholder in rundate.placeholders(text)]
     forms = {form for _, form in found if re.search(r"%(?:[YyBbAa]|-?m)", form)} | {"%Y-%m-%d"}
     names: dict[str, tuple[tuple[int, int], str]] = {}
@@ -227,8 +259,11 @@ def check(task: str) -> list[str]:
         return [*problems, str(error)]
     if [case.id for case in cases] != CASES:
         return [*problems, f"use-cases/ must hold exactly 001.json ... 005.json, not {[case.id + '.json' for case in cases]}"]
-    if extra := sorted(path.name for path in (folder / "use-cases").iterdir() if path.name not in {f"{case}.json" for case in CASES} | {"files"}):
-        problems.append(f"use-cases/ holds more than the cases and files/: {extra}")
+    if extra := sorted(path.name for path in (folder / "use-cases").iterdir() if path.name not in {f"{case}.json" for case in CASES} | {"files", "apps"}):
+        problems.append(f"use-cases/ holds more than the cases, files/ and apps/: {extra}")
+    data = {path.relative_to(folder) for path in (folder / "use-cases" / "apps").rglob("*") if path.is_file()}
+    if extra := sorted(map(str, data - {stored for case in cases for _, stored in case.apps})):
+        problems.append(f"use-cases/apps/ holds data no case names: {extra}")
     files = folder / "use-cases" / "files"
     if files.is_dir() and (extra := sorted(path.name for path in files.iterdir() if path.name not in CASES or not path.is_dir())):
         problems.append(f"use-cases/files/ holds more than a folder per case: {extra}")
@@ -240,9 +275,15 @@ def check(task: str) -> list[str]:
         except ValueError as error:
             problems.append(f"case {case.id}: {error}")
             continue
-        texts = [case.prompt, *((folder / stored).read_text(encoding="utf-8") for _, stored in case.files)] if case.relative else []
-        if case.relative and not any(rundate.placeholders(text) for text in texts):
-            problems.append(f"case {case.id}: its dates are relative, but neither its prompt nor its files hold a placeholder")
+        if case.relative and not any(rundate.placeholders(text) for text in stored_texts(case)):
+            problems.append(f"case {case.id}: its dates are relative, but neither its prompt, its files nor its apps' data hold a placeholder")
+        try:
+            for today in (DATES if case.relative else [date.today()]) if case.apps else []:
+                for app, given in case.app_data(today).items():
+                    apps.load(app, given, today)
+        except (ValueError, KeyError, TypeError) as error:
+            problems.append(f"case {case.id}: the data of its app {app}{on(today)}: {type(error).__name__}: {error}")
+            continue
         prompt = prompts[0]
         if name.lower() in prompt.lower():
             problems.append(f"case {case.id}: the prompt names the skill, {name}")

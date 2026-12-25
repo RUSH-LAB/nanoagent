@@ -1,6 +1,6 @@
 """A static site for reviewing every task by eye, with no model call: an index of the tasks, searchable, each with
-chips for dates that move with the run and a live service, and a page per task with its skill's description and
-## Output format, and each case's prompt, attachments and EXPECTED (behind a click), light and dark.
+chips for dates that move with the run, a live service and simulated apps, and a page per task with its skill's description and
+## Output format, and each case's prompt, attachments, apps' data and EXPECTED (behind a click), light and dark.
 
     ./run.sh review [site=<folder>]
 
@@ -107,8 +107,8 @@ def render_expected(value) -> str:
 
     if isinstance(value, list):
         return block("\n".join(map(str, value)))
-    if isinstance(value, dict) and set(value) == {"answer", "files"}:
-        return "<p><b>Answer</b></p>" + render_expected(value["answer"]) + "<p><b>Files</b></p>" + render_expected(value["files"])
+    if isinstance(value, dict) and (set(value) == {"answer", "files"} or isinstance(value.get("apps"), dict)):
+        return "".join(f"<p><b>{key.capitalize()}</b></p>" + render_expected(part) for key, part in value.items())
     if isinstance(value, dict):
         return "".join(f'<p class="file name">{html.escape(str(k))}</p>' + block(v if isinstance(v, str) else json.dumps(v, indent=2)) for k, v in value.items())
     return block(json.dumps(value, indent=2))
@@ -167,7 +167,8 @@ def main(config: ReviewConfig) -> int:
         skill = cases[task][0].skill.read_text(encoding="utf-8")
         description = plugins.skill_frontmatter(skill)["description"]
         relative, live = any(case.relative for case in cases[task]), any(case.hosts for case in cases[task])
-        info[task] = (description, relative, live)
+        apps = sorted({app for case in cases[task] for app, _ in case.apps})
+        info[task] = (description, relative, live, apps)
         nav = '<nav class="pn">' + (f'<a href="{tasks[index - 1]}.html">← {tasks[index - 1]}</a>' if index else "<span></span>") + '<a href="index.html">All tasks</a>' \
             + (f'<a href="{tasks[index + 1]}.html">{tasks[index + 1]} →</a>' if index + 1 < len(tasks) else "<span></span>") + "</nav>"
         body = [nav, f"<h1>{html.escape(task)}</h1>", f"<p>{html.escape(description)}</p>",
@@ -183,6 +184,9 @@ def main(config: ReviewConfig) -> int:
             if files:
                 body.append(f'<p class="muted">{len(files)} attachment{"s" if len(files) != 1 else ""}</p>')
                 body += [render_file(site, task, case.id, name, data) for name, data in sorted(files.items())]
+            for app, data in case.app_data(today).items():
+                body.append(f'<p class="muted">The app {html.escape(app)} starts with</p>')
+                body.append(render_file(site, task, case.id, f"{app}.json", json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8")))
             inner = f'<pre class="err">{html.escape(error)}</pre>' if error else render_expected(value)
             body.append(f"<details><summary>Expected answer</summary>{inner}</details></section>")
         body.append(nav)
@@ -192,8 +196,9 @@ def main(config: ReviewConfig) -> int:
     live = sum(info[task][2] for task in tasks)
     items = []
     for task in tasks:
-        description, dated, served = info[task]
-        chips = ('<span class="chip dates">dates move with the run</span>' if dated else "") + ('<span class="chip live">live service</span>' if served else "")
+        description, dated, served, apps = info[task]
+        chips = ('<span class="chip dates">dates move with the run</span>' if dated else "") + ('<span class="chip live">live service</span>' if served else "") \
+            + "".join(f'<span class="chip">{html.escape(app)}</span>' for app in apps)
         items.append(f'<li><a href="{task}.html">{html.escape(task)}</a>{chips}<span class="desc">{html.escape(description)}</span></li>')
     count = sum(len(cases[task]) for task in tasks)
     index = (f'<h1>Task review</h1><p class="muted">{len(tasks)} tasks · {count} cases · {relative} with dates that move with the run (shown for {today.isoformat()}) · '

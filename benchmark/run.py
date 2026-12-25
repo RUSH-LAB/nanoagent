@@ -65,6 +65,7 @@ from omegaconf import MISSING
 from slimconfig import Config, Layout, Output, Workspace, load_config, write_output
 from slimconfig.layouts import close_layout, open_layout
 
+import apps
 import plugins
 from harnesses import RunnerResult, SubprocessRunner, coding_environment, npm_version
 from profiler import accumulate_usage
@@ -260,7 +261,7 @@ class Result(Output):
     and the one a relative case is rendered for (rundate.py); and platform, the system it ran on (platform.platform(): on WSL2 its
     kernel names it).
     given: what the benchmark gives the agent: the use case's prompt (user_prompt, a relative case's rendered), the skill (name and
-    text) and the harness (a variant's harness.yaml as written; null for a provided harness). What the harness sent the model is in the transcript.
+    text) and the harness (a variant's harness.yaml as written; null for a provided harness), and, for a case with apps, each app's data file (apps), relative to the task's folder. What the harness sent the model is in the transcript.
     result: what the verifier's check(run) returned on the run's folder, verbatim (null when the harness
     failed, so check did not run), and what failed (error); the case's EXPECTED, the harness's last reply
     (final_message) and the verifier file, relative to the task's folder.
@@ -319,6 +320,14 @@ class RunFolder(Layout):
     # The ground truth, byte for byte: the proxy's requests and responses, and the harness's own records.
     # A Workspace, as what it holds is the harnesses' formats, not the run's records.
     raw: Workspace
+
+
+@dataclass
+class AppRunFolder(RunFolder):
+    """A run's folder when its case comes with apps."""
+
+    # Each app's <app>/calls.jsonl, every call the agent made, and <app>/state.json, its data as they left it (apps.Connectors).
+    apps: Workspace
 
 
 def run_prefix(plugin: str, task_code_hash: str, benchmark_version: str, case: str, harness: str, model: str) -> str:
@@ -399,17 +408,17 @@ def finished_steps(timeline: list[dict[str, Any]], seconds: float) -> dict[str, 
     }
 
 
-async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], venv: Path, pythons: tuple[Path, ...]) -> dict[str, Any]:
+async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], venv: Path, pythons: tuple[Path, ...], connectors: apps.Connectors) -> dict[str, Any]:
     """The harness given the prompt in its sandbox, its model calls through the proxy and the internet
-    only at the case's ``hosts`` (plugins.egress), timed: what it did, before it is put in the standard's terms."""
+    only at the case's ``hosts`` (plugins.egress), with the case's apps (``connectors``), timed: what it did, before it is put in the standard's terms."""
     route, settings = config.openrouter, config.models[Model(model)]
     with (
         Proxy(route.base_url, os.environ[route.api_key_env], model, settings.provider, config.reasoning_effort, settings.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
         plugins.egress(hosts) as egress,
     ):
-        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, proxy.token, f"http://127.0.0.1:{egress}", venv, pythons)
-    # A request OpenRouter refused (or the proxy did) fails the run, whatever the harness made of it.
-    done["error"] = proxy.failure or done["error"]
+        done = await harnessed(config, harness, model, folder, prompt, skill, proxy.base_url, proxy.token, f"http://127.0.0.1:{egress}", venv, pythons, connectors)
+    # A request OpenRouter refused (or the proxy did), or a bug in an app, fails the run, whatever the harness made of it.
+    done["error"] = proxy.failure or connectors.failure or done["error"]
     done["clocks"] = list(proxy.clocks)
     # Our runners hand the harness the case's prompt verbatim, so any change to it is the harness's.
     handed = next((event["text"] for event in done["timeline"] if event["type"] == "prompt"), None)
@@ -426,7 +435,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, p
     return done
 
 
-async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, token: str, egress: str, venv: Path, pythons: tuple[Path, ...]) -> dict[str, Any]:
+async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFolder, prompt: str, skill: tuple[str, str, Path], base_url: str, token: str, egress: str, venv: Path, pythons: tuple[Path, ...], connectors: apps.Connectors) -> dict[str, Any]:
     """``skill`` is the skill's name, its SKILL.md and its folder, installed whole (subfolders and
     file modes kept); ``venv``, the task's Python environment, active and first on PATH, and ``pythons``, the Python install it runs on, which the harness reads."""
     workspace, raw = folder.workspace.resolve(), folder.raw.resolve()
@@ -435,8 +444,6 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
     runner_name = base(harness)
     given = config.harness_options[Harness(runner_name)].given()
     options = {"model": model, "provider": "openrouter", "base_url": base_url, "api_key_env": key, "system_prompt": system_prompt(config), "raw": str(raw / runner_name), "context_window": str(config.models[Model(model)].context_window), "input_modalities": ",".join(config.models[Model(model)].input_modalities), **given}
-    if servers := mcp_servers(harness):
-        options["mcp_servers"] = json.dumps(servers)
     (raw / runner_name).mkdir()
     command = ["node", str(HERE / "pi-runner/dist/index.js")] if runner_name in ("pi", "pi-repl") else [sys.executable, "-P", "-c", RUNNER, str(HERE / "profiler.py"), str(HERE / "harnesses.py"), runner_name]
     timeline: list[dict[str, Any]] = []
@@ -456,12 +463,19 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
         prefix, env = coding_environment(workspace, venv.parent, credentials={key: token}, proxy=base_url, egress=egress, venv=venv, reads=reads, raw=raw)
         name, _, source = skill
         shutil.copytree(source, Path(env["HOME"]) / given["skills"] / name, copy_function=shutil.copy2)
-        runner = SubprocessRunner(runner_name, command, cwd=workspace, options=options, prefix=prefix, env=env, )
-        started, wall, used = time.monotonic(), time.time(), cpu()
-        try:
-            result = await asyncio.wait_for(runner.run(workspace, prompt, stamped), config.timeout)
-        finally:
-            seconds, cpu_seconds = time.monotonic() - started, cpu() - used
+        own = mcp_servers(harness)
+        if both := set(own) & set(connectors.apps):
+            raise ValueError(f"{harness}'s MCP servers and the case's apps share the names {sorted(both)}")
+        # The case's apps are MCP servers beside the variant's: each a relay in the sandbox to the app, outside it.
+        with connectors.served(Path(env["TMPDIR"])) as served:
+            if servers := own | served:
+                options["mcp_servers"] = json.dumps(servers)
+            runner = SubprocessRunner(runner_name, command, cwd=workspace, options=options, prefix=prefix, env=env, )
+            started, wall, used = time.monotonic(), time.time(), cpu()
+            try:
+                result = await asyncio.wait_for(runner.run(workspace, prompt, stamped), config.timeout)
+            finally:
+                seconds, cpu_seconds = time.monotonic() - started, cpu() - used
         version = result.version
         if result.profile is None:
             raise RuntimeError(f"{harness}'s runner reports no profile, so the run cannot be profiled")
@@ -483,13 +497,13 @@ async def harnessed(config: RunConfig, harness: str, model: str, folder: RunFold
 
 
 
-def fresh(plugin: str, task_code_hash: str, benchmark_version: str, case: str, model: str, harness: str) -> tuple[Path, RunFolder, str]:
-    """A new run's folder, outputs/<run_prefix>--started-at-<start>/, its layout (its folders made) and its
+def fresh(plugin: str, task_code_hash: str, benchmark_version: str, case: str, model: str, harness: str, layout: type[RunFolder]) -> tuple[Path, RunFolder, str]:
+    """A new run's folder, outputs/<run_prefix>--started-at-<start>/, its ``layout`` (its folders made) and its
     start."""
     started = datetime.now().strftime("%Y%m%dT%H%M%S%f")
     home = OUTPUTS / f"{run_prefix(plugin, task_code_hash, benchmark_version, case, harness, model)}--started-at-{started}"
     home.mkdir(parents=True)
-    return home, open_layout(str(home), RunFolder), started
+    return home, open_layout(str(home), layout), started
 
 
 def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any], venv: Path, case: plugins.UseCase, today: date, prompt: str, task_code_hash: str, benchmark_version: str, started: str, skill: str, workspace: dict[str, Any]) -> Result:
@@ -523,7 +537,7 @@ def record(config: RunConfig, home: Path, folder: RunFolder, done: dict[str, Any
             "task": case.plugin, "case": case.id, "task_code_hash": task_code_hash, "benchmark_version": benchmark_version, "harness": config.harness, "harness_version": harness_version(config.harness),
             "model": config.model.value, "started_at": started, "date": today.isoformat(), "platform": platform.platform(),
         },
-        given={"user_prompt": prompt, "skill": {"name": case.skill.parent.name, "text": skill}, "harness": variant(config.harness)},
+        given={"user_prompt": prompt, "skill": {"name": case.skill.parent.name, "text": skill}, "harness": variant(config.harness), **({"apps": {app: str(path) for app, path in case.apps}} if case.apps else {})},
         result={
             "check": judged["check"], "error": done["error"], "expected": judged["expected"], "final_message": done["answer"],
             "verifier": str(case.verifier),
@@ -648,7 +662,7 @@ def workspace_record(files: dict[str, bytes], workspace: Path) -> dict[str, Any]
 def run_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str, case: plugins.UseCase) -> Result:
     """A use case, worked once: the skill installed, the case's prompt sent verbatim, and the case's
     standalone verifier file judging the run's folder against its EXPECTED."""
-    home, folder, started = fresh(case.plugin, task_code_hash, benchmark_version, case.id, config.model.value, config.harness)
+    home, folder, started = fresh(case.plugin, task_code_hash, benchmark_version, case.id, config.model.value, config.harness, AppRunFolder if case.apps else RunFolder)
     try:
         return work_use_case(config, task_code_hash, benchmark_version, case, home, folder, started)
     except Exception:
@@ -686,7 +700,8 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         plugins.judge(plugins.task_folder(case.plugin) / case.verifier, venv, today if case.relative else None)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
-        done = asyncio.run(work(config, config.harness, config.model.value, folder, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons))
+        connectors = apps.Connectors({app: apps.load(app, data, today) for app, data in case.app_data(today).items()}, home / "apps")
+        done = asyncio.run(work(config, config.harness, config.model.value, folder, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons, connectors))
         # A relative case's dates hold only for the day it was rendered for: a run that crossed midnight gave the
         # agent two dates, and has no result.
         if case.relative and (ended := date.today()) != today:

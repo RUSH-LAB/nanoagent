@@ -455,8 +455,8 @@ def input_modalities(options: dict[str, Any]) -> list[str]:
 
 
 def mcp_servers(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    """The MCP servers a variant adds (run.mcp_servers), ``{name: {"command", "args"}}``, each started by the harness
-    in its sandbox; none for a provided harness. Every runner fails the run when one does not start."""
+    """The MCP servers of a variant (run.mcp_servers) and of the case's apps (apps.py), ``{name: {"command", "args"}}``, each started by the harness
+    in its sandbox; often none. Every runner fails the run when one does not start."""
     value = option(options, "mcp_servers")
     return {} if value is None else json.loads(value)
 
