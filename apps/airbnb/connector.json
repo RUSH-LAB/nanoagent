@@ -1,0 +1,331 @@
+{
+  "serverInfo": {
+    "name": "strider-airbnb",
+    "version": "0.1.0"
+  },
+  "tools": [
+    {
+      "name": "airbnb_status",
+      "description": "Check Airbnb login status and session info. Use this to verify authentication before performing other actions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "airbnb_search",
+      "description": "Search Airbnb listings by location, dates, and guest count. Returns listing titles, prices, ratings, and URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Destination location (e.g., 'Paris, France', 'New York, NY', 'Miami Beach')"
+          },
+          "checkIn": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format (e.g., '2025-07-01')"
+          },
+          "checkOut": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format (e.g., '2025-07-07')"
+          },
+          "adults": {
+            "type": "number",
+            "description": "Number of adult guests (default: 1)"
+          },
+          "children": {
+            "type": "number",
+            "description": "Number of child guests (default: 0)"
+          },
+          "infants": {
+            "type": "number",
+            "description": "Number of infants (default: 0)"
+          },
+          "pets": {
+            "type": "number",
+            "description": "Number of pets (default: 0)"
+          },
+          "maxResults": {
+            "type": "number",
+            "description": "Maximum number of results to return (default: 10, max: 50)"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "airbnb_get_listing",
+      "description": "Get detailed information about an Airbnb listing by its ID or URL. Returns title, price, amenities, host info, and house rules.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listingIdOrUrl": {
+            "type": "string",
+            "description": "Airbnb listing ID (e.g., '12345678') or full URL (e.g., 'https://www.airbnb.com/rooms/12345678')"
+          }
+        },
+        "required": [
+          "listingIdOrUrl"
+        ]
+      }
+    },
+    {
+      "name": "airbnb_check_availability",
+      "description": "Check whether an Airbnb listing is available for specific dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "Airbnb listing ID"
+          },
+          "checkIn": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format"
+          },
+          "checkOut": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format"
+          },
+          "adults": {
+            "type": "number",
+            "description": "Number of adult guests (default: 1)"
+          }
+        },
+        "required": [
+          "listingId",
+          "checkIn",
+          "checkOut"
+        ]
+      }
+    },
+    {
+      "name": "airbnb_get_price",
+      "description": "Get full price breakdown for a listing including nightly rate, cleaning fee, service fee, taxes, and total.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "Airbnb listing ID"
+          },
+          "checkIn": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format"
+          },
+          "checkOut": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format"
+          },
+          "adults": {
+            "type": "number",
+            "description": "Number of adult guests (default: 1)"
+          },
+          "children": {
+            "type": "number",
+            "description": "Number of child guests (default: 0)"
+          }
+        },
+        "required": [
+          "listingId",
+          "checkIn",
+          "checkOut"
+        ]
+      }
+    },
+    {
+      "name": "airbnb_save_listing",
+      "description": "Save an Airbnb listing to your wishlist. Requires being logged in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "Airbnb listing ID to save"
+          },
+          "wishlistName": {
+            "type": "string",
+            "description": "Optional name of the wishlist to save to. If not provided, saves to the default wishlist."
+          }
+        },
+        "required": [
+          "listingId"
+        ]
+      }
+    },
+    {
+      "name": "airbnb_get_saved",
+      "description": "View all saved listings and wishlists. Requires being logged in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "airbnb_book",
+      "description": "Book an Airbnb listing. IMPORTANT: Set confirm=true only when you have explicit user confirmation. Without confirm=true, returns a price preview instead of booking.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "Airbnb listing ID to book"
+          },
+          "checkIn": {
+            "type": "string",
+            "description": "Check-in date in YYYY-MM-DD format"
+          },
+          "checkOut": {
+            "type": "string",
+            "description": "Check-out date in YYYY-MM-DD format"
+          },
+          "adults": {
+            "type": "number",
+            "description": "Number of adult guests (default: 1)"
+          },
+          "children": {
+            "type": "number",
+            "description": "Number of child guests (default: 0)"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "Set to true to actually initiate booking. If false or omitted, returns a preview only. NEVER set to true without explicit user confirmation."
+          }
+        },
+        "required": [
+          "listingId",
+          "checkIn",
+          "checkOut"
+        ]
+      }
+    },
+    {
+      "name": "airbnb_get_reservations",
+      "description": "View upcoming or past Airbnb reservations. Requires being logged in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "upcoming",
+              "past",
+              "all"
+            ],
+            "description": "Type of reservations to retrieve (default: 'upcoming')"
+          }
+        }
+      }
+    },
+    {
+      "name": "airbnb_cancel_reservation",
+      "description": "Cancel an Airbnb reservation. IMPORTANT: Set confirm=true only with explicit user confirmation. Cancellation policies vary — always check refund terms first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "description": "Reservation ID or confirmation code (e.g., 'HMXXXXXX')"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "Set to true to actually cancel. If false or omitted, returns a warning only. NEVER set to true without explicit user confirmation."
+          }
+        },
+        "required": [
+          "reservationId"
+        ]
+      }
+    },
+    {
+      "name": "airbnb_message_host",
+      "description": "Send a message to an Airbnb host. Provide either a reservationId (for existing bookings) or a listingId (for pre-booking inquiries).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "description": "Reservation ID or confirmation code for an existing booking"
+          },
+          "listingId": {
+            "type": "string",
+            "description": "Listing ID to contact the host before booking (pre-booking inquiry)"
+          },
+          "message": {
+            "type": "string",
+            "description": "The message text to send to the host"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "airbnb_get_reviews",
+      "description": "Get guest reviews for an Airbnb listing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "string",
+            "description": "Airbnb listing ID"
+          },
+          "maxResults": {
+            "type": "number",
+            "description": "Maximum number of reviews to return (default: 10, max: 50)"
+          }
+        },
+        "required": [
+          "listingId"
+        ]
+      }
+    },
+    {
+      "name": "airbnb_get_messages",
+      "description": "Read your Airbnb inbox: the messages and replies between you and hosts, oldest first. Give a reservationId or a listingId for the conversation with that host about it, or neither for all of them. Requires being logged in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "description": "Reservation ID or confirmation code of a booking"
+          },
+          "listingId": {
+            "type": "string",
+            "description": "Airbnb listing ID"
+          }
+        }
+      }
+    },
+    {
+      "name": "airbnb_write_review",
+      "description": "Leave a review of a finished stay: rate it with stars and write your feedback on the place and the host. It can be written once, from the day of checkout until 14 days after it, and cannot be changed here. Requires being logged in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "description": "Reservation ID or confirmation code of the stay"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Overall rating, from 1 to 5 stars"
+          },
+          "text": {
+            "type": "string",
+            "description": "The public text of the review"
+          }
+        },
+        "required": [
+          "reservationId",
+          "rating",
+          "text"
+        ]
+      }
+    }
+  ]
+}

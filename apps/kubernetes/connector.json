@@ -1,0 +1,454 @@
+{
+  "serverInfo": {
+    "name": "kubernetes",
+    "version": "4.2.5"
+  },
+  "tools": [
+    {
+      "name": "kubectl_get",
+      "description": "Get or list Kubernetes resources by resource type, name, and optionally namespace",
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resourceType": {
+            "type": "string",
+            "description": "Type of resource to get (e.g., pods, deployments, services, configmaps, events, etc.)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the resource (optional - if not provided, lists all resources of the specified type)"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Kubernetes namespace",
+            "default": "default"
+          },
+          "output": {
+            "type": "string",
+            "enum": [
+              "json",
+              "yaml",
+              "wide",
+              "name",
+              "custom"
+            ],
+            "description": "Output format",
+            "default": "json"
+          },
+          "allNamespaces": {
+            "type": "boolean",
+            "description": "If true, list resources across all namespaces",
+            "default": false
+          },
+          "labelSelector": {
+            "type": "string",
+            "description": "Filter resources by label selector (e.g. 'app=nginx')"
+          },
+          "fieldSelector": {
+            "type": "string",
+            "description": "Filter resources by field selector (e.g. 'metadata.name=my-pod')"
+          },
+          "sortBy": {
+            "type": "string",
+            "description": "Sort events by a field (default: lastTimestamp). Only applicable for events."
+          },
+          "context": {
+            "type": "string",
+            "description": "Kubeconfig Context to use for the command (optional - defaults to null)",
+            "default": ""
+          }
+        },
+        "required": [
+          "resourceType"
+        ]
+      }
+    },
+    {
+      "name": "kubectl_describe",
+      "description": "Describe Kubernetes resources by resource type, name, and optionally namespace",
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resourceType": {
+            "type": "string",
+            "description": "Type of resource to describe (e.g., pods, deployments, services, etc.)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the resource to describe"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Kubernetes namespace",
+            "default": "default"
+          },
+          "context": {
+            "type": "string",
+            "description": "Kubeconfig Context to use for the command (optional - defaults to null)",
+            "default": ""
+          },
+          "allNamespaces": {
+            "type": "boolean",
+            "description": "If true, describe resources across all namespaces",
+            "default": false
+          }
+        },
+        "required": [
+          "resourceType",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "kubectl_apply",
+      "description": "Apply a Kubernetes YAML manifest from a string or file",
+      "annotations": {
+        "destructiveHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "manifest": {
+            "type": "string",
+            "description": "YAML manifest to apply"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Path to a YAML file to apply (optional - use either manifest or filename). The path is read on the machine running the MCP server, so it is rejected when the server runs over a remote (SSE/Streamable HTTP) transport; use 'manifest' to pass the file's contents instead."
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Kubernetes namespace",
+            "default": "default"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "If true, only validate the resource, don't actually execute the operation",
+            "default": false
+          },
+          "force": {
+            "type": "boolean",
+            "description": "If true, immediately remove resources from API and bypass graceful deletion",
+            "default": false
+          },
+          "context": {
+            "type": "string",
+            "description": "Kubeconfig Context to use for the command (optional - defaults to null)",
+            "default": ""
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "kubectl_delete",
+      "description": "Delete Kubernetes resources by resource type, name, labels, or from a manifest file",
+      "annotations": {
+        "destructiveHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resourceType": {
+            "type": "string",
+            "description": "Type of resource to delete (e.g., pods, deployments, services, etc.)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the resource to delete"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Kubernetes namespace",
+            "default": "default"
+          },
+          "labelSelector": {
+            "type": "string",
+            "description": "Delete resources matching this label selector (e.g. 'app=nginx')"
+          },
+          "manifest": {
+            "type": "string",
+            "description": "YAML manifest defining resources to delete (optional)"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Path to a YAML file to delete resources from (optional). The path is read on the machine running the MCP server, so it is rejected when the server runs over a remote (SSE/Streamable HTTP) transport; use 'manifest' to pass the file's contents instead."
+          },
+          "allNamespaces": {
+            "type": "boolean",
+            "description": "If true, delete resources across all namespaces",
+            "default": false
+          },
+          "force": {
+            "type": "boolean",
+            "description": "If true, immediately remove resources from API and bypass graceful deletion",
+            "default": false
+          },
+          "gracePeriodSeconds": {
+            "type": "number",
+            "description": "Period of time in seconds given to the resource to terminate gracefully"
+          },
+          "context": {
+            "type": "string",
+            "description": "Kubeconfig Context to use for the command (optional - defaults to null)",
+            "default": ""
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "kubectl_logs",
+      "description": "Get logs from Kubernetes resources like pods, deployments, or jobs",
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resourceType": {
+            "type": "string",
+            "enum": [
+              "pod",
+              "deployment",
+              "job",
+              "cronjob"
+            ],
+            "description": "Type of resource to get logs from"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the resource"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Kubernetes namespace",
+            "default": "default"
+          },
+          "container": {
+            "type": "string",
+            "description": "Container name (required when pod has multiple containers)"
+          },
+          "tail": {
+            "type": "number",
+            "description": "Number of lines to show from end of logs"
+          },
+          "since": {
+            "type": "string",
+            "description": "Show logs since relative time (e.g. '5s', '2m', '3h')"
+          },
+          "sinceTime": {
+            "type": "string",
+            "description": "Show logs since absolute time (RFC3339)"
+          },
+          "timestamps": {
+            "type": "boolean",
+            "description": "Include timestamps in logs",
+            "default": false
+          },
+          "previous": {
+            "type": "boolean",
+            "description": "Include logs from previously terminated containers",
+            "default": false
+          },
+          "follow": {
+            "type": "boolean",
+            "description": "Not supported: following never exits and would block the server. Use tail or since instead",
+            "default": false
+          },
+          "labelSelector": {
+            "type": "string",
+            "description": "Filter resources by label selector"
+          },
+          "context": {
+            "type": "string",
+            "description": "Kubeconfig Context to use for the command (optional - defaults to null)",
+            "default": ""
+          }
+        },
+        "required": [
+          "resourceType",
+          "name",
+          "namespace"
+        ]
+      }
+    },
+    {
+      "name": "kubectl_scale",
+      "description": "Scale a Kubernetes deployment",
+      "annotations": {
+        "destructiveHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the deployment to scale"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Kubernetes namespace",
+            "default": "default"
+          },
+          "replicas": {
+            "type": "number",
+            "description": "Number of replicas to scale to"
+          },
+          "resourceType": {
+            "type": "string",
+            "description": "Resource type to scale (deployment, replicaset, statefulset)",
+            "default": "deployment"
+          },
+          "context": {
+            "type": "string",
+            "description": "Kubeconfig Context to use for the command (optional - defaults to null)",
+            "default": ""
+          }
+        },
+        "required": [
+          "name",
+          "replicas"
+        ]
+      }
+    },
+    {
+      "name": "kubectl_patch",
+      "description": "Update field(s) of a resource using strategic merge patch, JSON merge patch, or JSON patch",
+      "annotations": {
+        "destructiveHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resourceType": {
+            "type": "string",
+            "description": "Type of resource to patch (e.g., pods, deployments, services)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the resource to patch"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Kubernetes namespace",
+            "default": "default"
+          },
+          "patchType": {
+            "type": "string",
+            "description": "Type of patch to apply",
+            "enum": [
+              "strategic",
+              "merge",
+              "json"
+            ],
+            "default": "strategic"
+          },
+          "patchData": {
+            "type": [
+              "object",
+              "array"
+            ],
+            "description": "Patch data: a JSON object for 'strategic' and 'merge' patches, or an array of JSON Patch operations for patchType 'json'"
+          },
+          "patchFile": {
+            "type": "string",
+            "description": "Path to a file containing the patch data (alternative to patchData). The path is read on the machine running the MCP server, so it is rejected when the server runs over a remote (SSE/Streamable HTTP) transport; use 'patchData' to pass the patch contents instead."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "If true, only validate the resource, don't actually execute the operation",
+            "default": false
+          },
+          "context": {
+            "type": "string",
+            "description": "Kubeconfig Context to use for the command (optional - defaults to null)",
+            "default": ""
+          }
+        },
+        "required": [
+          "resourceType",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "kubectl_rollout",
+      "description": "Manage the rollout of a resource (e.g., deployment, daemonset, statefulset)",
+      "annotations": {
+        "destructiveHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subCommand": {
+            "type": "string",
+            "description": "Rollout subcommand to execute",
+            "enum": [
+              "history",
+              "pause",
+              "restart",
+              "resume",
+              "status",
+              "undo"
+            ],
+            "default": "status"
+          },
+          "resourceType": {
+            "type": "string",
+            "description": "Type of resource to manage rollout for",
+            "enum": [
+              "deployment",
+              "daemonset",
+              "statefulset"
+            ],
+            "default": "deployment"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the resource"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Kubernetes namespace",
+            "default": "default"
+          },
+          "revision": {
+            "type": "number",
+            "description": "Revision to rollback to (for undo subcommand)"
+          },
+          "toRevision": {
+            "type": "number",
+            "description": "Revision to roll back to (for history subcommand)"
+          },
+          "timeout": {
+            "type": "string",
+            "description": "The length of time to wait before giving up (e.g., '30s', '1m', '2m30s')"
+          },
+          "watch": {
+            "type": "boolean",
+            "description": "Watch the rollout status in real-time until completion",
+            "default": false
+          },
+          "context": {
+            "type": "string",
+            "description": "Kubeconfig Context to use for the command (optional - defaults to null)",
+            "default": ""
+          }
+        },
+        "required": [
+          "subCommand",
+          "resourceType",
+          "name",
+          "namespace"
+        ]
+      }
+    }
+  ]
+}
