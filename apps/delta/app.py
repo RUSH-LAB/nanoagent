@@ -619,13 +619,16 @@ class Delta(App):
         """The airports a code or a city names."""
         if (code := asked.strip().upper()) in self.airports:
             return [code]
-        found = [
-            airport["code"] for airport in self.state["airports"]
-            if terms(asked) and hits(asked, *(airport[key] for key in ("code", "city", "name", "country")), airport.get("state", ""), *airport.get("other_names", [])) == len(terms(asked))
-        ]
-        if not found:
-            raise refuse(f"{name}: Delta flies to no airport or city {asked!r} here; give a three-letter airport code or a city")
-        return found
+        fit = {
+            airport["code"]: hits(asked, *(airport[key] for key in ("code", "city", "name", "country")), airport.get("state", ""), *airport.get("other_names", []))
+            for airport in self.state["airports"]
+        }
+        most = max(fit.values(), default=0)
+        best = [code for code, found in fit.items() if found == most]
+        if not most or most < len(terms(asked)):
+            near = f". The nearest in name: {', '.join(f'{code} ({self.airports[code]['city']})' for code in best[:5])}" if most else ""
+            raise refuse(f"{name}: Delta flies to no airport or city {asked!r} here; give a three-letter airport code or a city{near}")
+        return best
 
     def offer(self, flight_id: str) -> tuple[dict[str, Any], dict[str, Any], int, int]:
         """The flight and fare that a flightId names, with its adults and children."""
