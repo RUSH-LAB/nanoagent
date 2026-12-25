@@ -10,7 +10,7 @@ complete_task, since the harness gives the task and ends the run.
 
 Where the paper does not say, or this app differs, the choice made here is this:
 
-  * birthday and sex may be missing, and are then not shown;
+  * birthday and sex may be missing, and an address may have no state or zip_code, as in many countries; what is missing is not shown;
   * zip_code, card_number and cvv_number are texts, where AppWorld has numbers: a number loses the zero that a ZIP code may start with;
   * a card is shown in full, as in AppWorld, and an expired one like any other: nothing says that it has expired but its date, which may be
     what a case is about. Whoever uses a card finds out;
@@ -33,10 +33,10 @@ def record(needed: dict, **maybe: dict) -> dict:
 
 
 PROFILE = record(
-    {"first_name": TEXT, "last_name": TEXT, "email": {"type": "string", "pattern": r"^[^@\s]+@[^@\s]+\.[^@\s.]+$"}, "phone_number": {"type": "string", "pattern": r"^\+?\d[\d ().-]+\d$"}},
+    {"first_name": TEXT, "last_name": TEXT, "email": {"type": "string", "pattern": r"^[^@\s,;<>.]+(\.[^@\s,;<>.]+)*@[^@\s,;<>.]+(\.[^@\s,;<>.]+)+$"}, "phone_number": {"type": "string", "pattern": r"^(\+|\(|\+\()?\d[\d ().-]+\d$"}},
     birthday=DAY, sex={"type": "string", "enum": ["male", "female"]},
 )
-ADDRESS = record({"name": TEXT, "street_address": TEXT, "city": TEXT, "state": TEXT, "country": TEXT, "zip_code": TEXT})
+ADDRESS = record({"name": TEXT, "street_address": TEXT, "city": TEXT, "country": TEXT}, state=TEXT, zip_code=TEXT)
 CARD = record({
     "owner_name": TEXT, "card_name": TEXT, "card_number": {"type": "string", "pattern": r"^\d{12,19}$"}, "expiry_year": {"type": "integer", "minimum": 2000, "maximum": 2099},
     "expiry_month": {"type": "integer", "minimum": 1, "maximum": 12}, "cvv_number": {"type": "string", "pattern": r"^\d{3,4}$"},
