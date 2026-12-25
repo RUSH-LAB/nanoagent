@@ -13,7 +13,7 @@ What the connector leaves open, or gets wrong, and the choice made here:
     must be whole numbers from 1 on; the connector waits forever for a limit of 0;
   * a mail's number in the list is its uid; in the connector the list shows a POP3 number and the other tool wants an IMAP one. A uid
     that is not there, for which it waits forever, is an error;
-  * a recipient is an address, maybe as ``Name <address>``; a blank one counts as left out, as does a blank ``html``. A mail that says and
+  * a recipient is an address, maybe as ``Name <address>``, and any of to, cc and bcc may hold them; a blank one counts as left out, as does a blank ``html``. A mail that says and
     holds nothing is refused;
   * an attachment needs a filename and its content in base64. One given by its path is refused: an app cannot read the agent's files;
   * what is sent arrives nowhere in the data, also when it is sent to the account itself, and no tool shows it;
@@ -33,8 +33,7 @@ from hashlib import sha256
 from apps import App, ToolError, problem
 
 LINE = "─" * 32
-MAILBOX = r"[^\s<>@,;\"]+@[^\s<>@,;\"]+\.[^\s<>@,;\"]+"
-ADDRESS = re.compile(rf'\s*(?:(?:"([^"<>\n]*)"|([^"<>\n,;]*?))\s*<({MAILBOX})>|({MAILBOX}))\s*')
+MAILBOX = r"[\w!#$%&'*+/=?^`{|}~-]+(?:\.[\w!#$%&'*+/=?^`{|}~-]+)*@[\w-]+(?:\.[\w-]+)+"
 
 TEXT = {"type": "string"}
 FILLED = TEXT | {"pattern": r"\S"}
@@ -64,23 +63,27 @@ def refuse(wrong: str) -> ToolError:
     return ToolError(f"错误: {wrong}", flagged=False)
 
 
-def shown(address: str) -> str:
-    """An address as mailparser writes it."""
-    quoted, plain, inside, alone = ADDRESS.fullmatch(address).groups()
-    return alone or (f'"{quoted or plain}" <{inside}>' if quoted or plain else inside)
+def shown(address: str) -> str | None:
+    """An address as mailparser writes it, or None when it is none."""
+    name, bracket, inside = address.strip().rpartition("<")
+    name = name.strip()
+    if not re.fullmatch(MAILBOX, inside.removesuffix(">")) or bool(bracket) != inside.endswith(">") or not re.fullmatch(r'"[^"<>\n]*"|[^"<>\n,;]*', name):
+        return None
+    name = name.strip('"').strip()
+    return f'"{name}" {bracket}{inside}' if name else inside.removesuffix(">")
 
 
 def unsendable(mail: dict) -> str | None:
     """Why a mail cannot be sent, or None."""
-    if not mail["to"]:
-        return "没有收件人，请在 to 中填写邮箱地址"
+    if not any(mail.get(key) for key in ("to", "cc", "bcc")):
+        return "没有收件人，请在 to、cc 或 bcc 中填写邮箱地址"
     for key in ("to", "cc", "bcc"):
         for address in mail.get(key, []):
-            if not ADDRESS.fullmatch(address):
+            if not shown(address):
                 return f"{key} 中的 {address!r:.80} 不是邮箱地址。每一项填写一个地址，如 user@163.com 或 张三 <user@163.com>"
     for attached in mail.get("attachments", []):
         try:
-            whole = base64.b64decode(attached["content"], validate=True)
+            whole = base64.b64decode("".join(attached["content"].split()), validate=True)
         except ValueError:
             whole = b""
         if not whole:
@@ -99,7 +102,7 @@ class Mail163(App):
             here = (mail["uid"], datetime.fromisoformat(mail["at"]))
             if not (before[0] < here[0] and before[1] <= here[1] <= self.now):
                 raise ValueError(f"mail {mail['uid']} is not in order of uid and time, or is from after the start of the run's date")
-            if odd := [address for address in (mail["from"], *mail["to"], *mail.get("cc", [])) if not ADDRESS.fullmatch(address)]:
+            if odd := [address for address in (mail["from"], *mail["to"], *mail.get("cc", [])) if not shown(address)]:
                 raise ValueError(f"mail {mail['uid']}: {odd[0]!r} is no address")
             before = here
         for at, mail in enumerate(self.state["sent"]):
