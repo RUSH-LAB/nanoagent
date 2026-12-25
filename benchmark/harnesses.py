@@ -887,7 +887,7 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # A variant's MCP servers, and no other (no user, project or plugin server).
     servers = mcp_servers(options)
     if servers:
-        command += ["--mcp-config", json.dumps({"mcpServers": {name: {"type": "stdio", **server} for name, server in servers.items()}}), "--strict-mcp-config"]
+        command += ["--mcp-config", json.dumps({"mcpServers": {name: {"type": "stdio", **server, "timeout": int(required(options, "tool_timeout")) * 1000} for name, server in servers.items()}}), "--strict-mcp-config"]
     relay = ClaudeRelay()
     window = required(options, "context_window")
     env = {
@@ -1218,7 +1218,7 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
     ]
     # A variant's MCP servers, each required: Codex fails when one does not start.
     for name, server in mcp_servers(options).items():
-        command += ["-c", f"mcp_servers.{name}.command={json.dumps(server['command'])}", "-c", f"mcp_servers.{name}.args={json.dumps(server['args'])}", "-c", f"mcp_servers.{name}.required=true"]
+        command += ["-c", f"mcp_servers.{name}.command={json.dumps(server['command'])}", "-c", f"mcp_servers.{name}.args={json.dumps(server['args'])}", "-c", f"mcp_servers.{name}.required=true", "-c", f"mcp_servers.{name}.tool_timeout_sec={required(options, 'tool_timeout')}"]
     relay = CodexRelay()
     try:
         with tempfile.TemporaryDirectory(prefix="codex-") as home:
@@ -1578,7 +1578,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any], lean: bool
     # that shell before taking the environment (terminal.shell_init_files) gives PATH back as Hermes got it.
     path = soul.parent / "path.sh"
     path.write_text(f"export PATH={shlex.quote(os.environ['PATH'])}\n", encoding="utf-8")
-    servers = mcp_servers(options)
+    servers = {name: {**server, "timeout": int(required(options, "tool_timeout"))} for name, server in mcp_servers(options).items()}
     (soul.parent / "config.yaml").write_text(
         f"model:\n  context_length: {int(required(options, 'context_window'))}\n  supports_vision: {vision}\nagent:\n  disabled_toolsets: [{', '.join(['delegation', *(HERMES_LEAN_OFF if lean else [])])}]\n"
         f"terminal:\n  shell_init_files: [{json.dumps(str(path))}]\n"
@@ -1982,7 +1982,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
         # A variant's MCP servers, one mcp-client plugin each, which fails dsh's start when its server does not start.
         + "".join(
             f"- insert:\n    - id: {json.dumps(f'mcp-{name}')}\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: "
-            + json.dumps({"serverName": name, "transport": "stdio", **server, "failOnStartupError": True}) + "\n"
+            + json.dumps({"serverName": name, "transport": "stdio", **server, "toolCallTimeoutMs": int(required(options, "tool_timeout")) * 1000, "failOnStartupError": True}) + "\n"
             for name, server in mcp_servers(options).items()
         )
     )

@@ -73,6 +73,8 @@ from proxy import Proxy, spent
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
+# The seconds every harness waits for one call of an MCP server's tool. Their own limits differ, from 30 s to hours.
+TOOL_TIMEOUT = 600
 # The harnesses made from a provided one, each harnesses/<name>/harness.yaml (variant).
 HARNESSES = plugins.ROOT / "harnesses"
 # Every run's sandbox folder is ~/.cache/agents/<8 random characters>/, which holds the agent's workspace while it works: no
@@ -470,7 +472,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, raw: Path, work
         # The case's apps are MCP servers beside the variant's: each a relay in the sandbox to the app, outside it.
         with connectors.served(Path(env["TMPDIR"])) as served:
             if servers := own | served:
-                options["mcp_servers"] = json.dumps(servers)
+                options |= {"mcp_servers": json.dumps(servers), "tool_timeout": str(TOOL_TIMEOUT)}
             runner = SubprocessRunner(runner_name, command, cwd=workspace, options=options, prefix=prefix, env=env, )
             started, wall, used = time.monotonic(), time.time(), cpu()
             try:

@@ -26,7 +26,9 @@ import inspect
 import json
 import math
 import os
+import queue
 import re
+import socket
 import socketserver
 import stat
 import sys
@@ -296,6 +298,15 @@ def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any],
             if found := problem(known.get(key, extra if isinstance(extra, dict) else {}), item, key, defs, True):
                 return found
     return None
+
+
+def pings(line: bytes) -> bool:
+    """Whether a JSON-RPC message is a ping."""
+    try:
+        message = json.loads(cut(line)[0])
+    except ValueError:
+        return False
+    return isinstance(message, dict) and message.get("method") == "ping"
 
 
 def cut(line: bytes) -> tuple[bytes, bool]:
@@ -757,13 +768,38 @@ class Connectors:
             os.close(working)
 
     def handler(self, name: str) -> type[socketserver.StreamRequestHandler]:
-        """A connection to the app ``name``: MCP's stdio transport, one JSON-RPC message a line."""
+        """A connection to the app ``name``: MCP's stdio transport, one JSON-RPC message a line, answered in turn, but
+        for a ping, answered at once: Hermes takes a server that answers none while a call runs for dead."""
 
         class Handler(socketserver.StreamRequestHandler):
             def handle(handler) -> None:
-                for line in handler.rfile:
+                lines: queue.SimpleQueue[bytes | None] = queue.SimpleQueue()
+                writing = threading.Lock()
+
+                def write(line: bytes) -> None:
                     if (answer := self.answer(name, line)) is not None:
-                        handler.wfile.write(json.dumps(answer).encode() + b"\n")
+                        with writing:
+                            handler.wfile.write(json.dumps(answer).encode() + b"\n")
+
+                def in_turn() -> None:
+                    try:
+                        while (line := lines.get()) is not None:
+                            write(line)
+                    except BaseException:
+                        handler.request.shutdown(socket.SHUT_RDWR)  # so that the harness does not wait for an answer
+                        raise
+
+                working = threading.Thread(target=in_turn, daemon=True)
+                working.start()
+                try:
+                    for line in handler.rfile:
+                        if pings(line):
+                            write(line)
+                        else:
+                            lines.put(line)
+                finally:
+                    lines.put(None)
+                    working.join()
 
         return Handler
 
