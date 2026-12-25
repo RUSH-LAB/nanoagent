@@ -16,12 +16,12 @@ The rules from others, read 2026-12-25:
 
 The choices made here:
 
-  * a number may be written with spaces, dots, hyphens, slashes and brackets, and 00 for + (or 011 where the code is 1). A 0 right after the
-    country code is dropped, but in the countries that keep it, as Italy. In a country with the code 1 the number has 10 digits, the first
-    2 to 9. Elsewhere one that has neither + nor 0 before it, and begins with the user's country code or is a contact's with + before it,
-    can be read two ways and is refused. 3 to 6 digits are a short number, as banks text from, and are left as they are. Where a
-    country code ends and which countries keep the 0 is from general knowledge, and no other prefix than 0 is known (Russia's 8, Hungary's
-    06). No two contacts have the same number;
+  * a number may be written with spaces, dots, hyphens, slashes and brackets, and 00 for + (or 011 where the code is 1). A 0 right after the country
+    code is dropped, but in the countries that keep it, as Italy. In a country with the code 1 the number has 10 digits, the first 2 to 9; 10 with
+    the code 7 too. Elsewhere one that has neither + nor 0 before it, and begins with the user's country code or is a contact's with + before it,
+    can be read two ways and is refused; any other foreign number without + is taken for one of the user's country. 3 to 6 digits are a short
+    number, as banks text from, and are left as they are. Where a country code ends and which countries keep the 0 is from general knowledge, and no
+    other prefix than 0 is known (Hungary's 06). No two contacts have the same number;
   * a search of contacts finds any word of a name, email, address or relationship by its beginning, or a number or 4 or more digits of one;
     those with most words first, then most in the name, then whole words, then by name. One of messages looks in the text and the
     contact's name, and keeps those with more than half as many words as the best, by time;
@@ -131,7 +131,7 @@ class Phone(App):
                 digits = f"+{code}{digits}"
         if (land := COUNTRY.match(digits, 1)) and digits[0] == "+" and land[0] not in KEEPS_0 and digits[land.end():].startswith("0"):
             digits = digits[:land.end()] + digits[land.end() + 1:]
-        if digits.startswith("+1") and not re.fullmatch("[+]1[2-9][0-9]{9}", digits) or not re.fullmatch(NUMBER["pattern"][1:-1], digits):
+        if digits[:2] in ("+1", "+7") and not re.fullmatch("[+](1[2-9]|7[0-9])[0-9]{9}", digits) or not re.fullmatch(NUMBER["pattern"][1:-1], digits):
             raise ToolError(f"{written!r} does not have the right digits for a phone number: write it with + and the country code, as {self.user['phone_number']}")
         return digits
 
@@ -158,14 +158,14 @@ class Phone(App):
             contacts = [contact for contact in contacts if any(all(has(word, kind) for word in terms(relationship)) for kind in contact.get("relationships", []))]
         full, digits = None, ""
         if re.fullmatch(r"[\s().+0-9\u2010-\u2013/-]*[0-9][\s().+0-9\u2010-\u2013/-]*", query, re.ASCII):
-            digits = re.sub("[^0-9]", "", query).lstrip("0")
+            digits = re.sub("[^0-9]", "", query)
             with contextlib.suppress(ToolError):
                 full = self.number(query)
         found = []
         for contact in contacts:
             name, kinds = contact["name"], contact.get("relationships", [])
             score, named = hits(query, name, contact.get("email", ""), contact.get("address", ""), *kinds, start=True), hits(query, name, start=True)
-            if not query or score or contact["phone_number"] == full or len(digits) > 3 and digits in contact["phone_number"]:
+            if not query or score or contact["phone_number"] == full or len(digits) > 3 and any(part in contact["phone_number"] for part in (digits, digits.lstrip("0")) if len(part) > 2):
                 other = words(relationship) not in map(words, kinds)
                 found.append((other, -score, -named, -hits(query, name), name.casefold(), contact["id"], contact))
         answer = self.page("contacts", [contact for *_, contact in sorted(found, key=lambda each: each[:-1])], page_index, page_limit)
