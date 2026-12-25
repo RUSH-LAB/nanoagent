@@ -1,21 +1,21 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 24 December 2026: 1 of 134 rows work, 18 more are built and reviewed, 4 are being built.** As proposed, 105 apps of our own would cover all 134 rows. Covered so far: DTap 1 of 48, ClawsBench 1 of 5, AppWorld 0 of 11, Toolathlon 0 of 32, MCP-Persona 0 of 21, Claw-Eval 0 of 19, MyPCBench 0 of 20.
+**Progress on 24 December 2026: 19 of 134 rows work, 4 are being built.** As proposed, 105 apps of our own would cover all 134 rows; 9 of them work. Covered so far: DTap 9 of 48, ClawsBench 4 of 5, AppWorld 1 of 11, Toolathlon 4 of 32, MCP-Persona 3 of 21, Claw-Eval 2 of 19, MyPCBench 6 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
 | App | Kind | DTap | ClawsBench | AppWorld | Toolathlon | MCP-Persona | Claw-Eval | MyPCBench | In how many | Covered by (proposal) | **Ours** |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Gmail | Mail | ✓ 14 | ✓ 62 | ✓ |  | ✓ ? |  |  | 4 | Gmail | built, not yet run by an agent |
+| Gmail | Mail | ✓ 14 | ✓ 62 | ✓ |  | ✓ ? |  |  | 4 | Gmail | works |
 | 163 Mail | Mail |  |  |  |  | ✓ ? |  |  | 1 | 163 Mail | not started |
-| HooliMail [Gmail] | Mail |  |  |  |  |  |  | ✓ | 1 | Gmail | built, not yet run by an agent |
-| Mail service [Gmail] (Claw-Eval) | Mail |  |  |  |  |  | ✓ 4 |  | 1 | Gmail | built, not yet run by an agent |
+| HooliMail [Gmail] | Mail |  |  |  |  |  |  | ✓ | 1 | Gmail | works |
+| Mail service [Gmail] (Claw-Eval) | Mail |  |  |  |  |  | ✓ 4 |  | 1 | Gmail | works |
 | Outlook | Mail | ✓ (repo) |  |  |  |  |  |  | 1 | Outlook | not started |
-| Poste.io mail server [Gmail] | Mail |  |  |  | ✓ |  |  |  | 1 | Gmail | built, not yet run by an agent |
-| Google Calendar | Calendar | ✓ 11 | ✓ 38 |  | R |  |  |  | 3 | Google Calendar | built, not yet run by an agent |
-| Calendar service (Claw-Eval) | Calendar |  |  |  |  |  | ✓ 5 |  | 1 | Google Calendar | built, not yet run by an agent |
-| HooliCalendar [Google Calendar] | Calendar |  |  |  |  |  |  | ✓ | 1 | Google Calendar | built, not yet run by an agent |
-| Notion | Notes, tasks and contacts | ✓ 18 |  |  | R | ✓ 13 |  |  | 3 | Notion | built, not yet run by an agent |
+| Poste.io mail server [Gmail] | Mail |  |  |  | ✓ |  |  |  | 1 | Gmail | works |
+| Google Calendar | Calendar | ✓ 11 | ✓ 38 |  | R |  |  |  | 3 | Google Calendar | works |
+| Calendar service (Claw-Eval) | Calendar |  |  |  |  |  | ✓ 5 |  | 1 | Google Calendar | works |
+| HooliCalendar [Google Calendar] | Calendar |  |  |  |  |  |  | ✓ | 1 | Google Calendar | works |
+| Notion | Notes, tasks and contacts | ✓ 18 |  |  | R | ✓ 13 |  |  | 3 | Notion | works |
 | Contacts service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 3 |  | 1 | Contacts | not started |
 | Notes service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 3 |  | 1 | Google Docs | building |
 | Obsidian | Notes, tasks and contacts |  |  |  |  | ✓ 10 |  |  | 1 | Obsidian | not started |
@@ -33,15 +33,15 @@
 | PDF tools | Files and documents |  |  |  | ✓ |  |  |  | 1 | PDF tools | not started |
 | PowerPoint files | Files and documents |  |  |  | ✓ |  |  |  | 1 | PowerPoint files | not started |
 | Word files | Files and documents |  |  |  | ✓ |  |  |  | 1 | Word files | not started |
-| Slack | Chat and meetings | ✓ 17 | ✓ 45 |  |  | ✓ 9 |  |  | 3 | Slack | built, not yet run by an agent |
+| Slack | Chat and meetings | ✓ 17 | ✓ 45 |  |  | ✓ 9 |  |  | 3 | Slack | works |
 | Telegram | Chat and meetings | ✓ 17 |  |  |  | ✓ ? |  |  | 2 | Telegram | not started |
 | Discord | Chat and meetings |  |  |  |  | ✓ ? |  |  | 1 | Discord | not started |
-| HooliChat [WhatsApp] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | WhatsApp | built, not yet run by an agent |
-| HooliWork [Slack] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | Slack | built, not yet run by an agent |
+| HooliChat [WhatsApp] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | WhatsApp | works |
+| HooliWork [Slack] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | Slack | works |
 | Lark (Feishu) | Chat and meetings |  |  |  |  | ✓ 15 |  |  | 1 | Lark (Feishu) | not started |
 | Phone (AppWorld) | Chat and meetings |  |  | ✓ |  |  |  |  | 1 | Phone | not started |
 | WeCom (group robot) | Chat and meetings |  |  |  |  | ✓ 4 |  |  | 1 | WeCom (group robot) | not started |
-| WhatsApp | Chat and meetings | ✓ 19 |  |  |  |  |  |  | 1 | WhatsApp | built, not yet run by an agent |
+| WhatsApp | Chat and meetings | ✓ 19 |  |  |  |  |  |  | 1 | WhatsApp | works |
 | Zoom | Chat and meetings | ✓ 31 |  |  |  |  |  |  | 1 | Zoom | not started |
 | Instagram | Social media | ✓ 58 (repo) |  |  |  | ✓ 8 |  |  | 2 | Instagram | not started |
 | Reddit | Social media | ✓ 17 |  |  |  | ✓ 4 |  |  | 2 | Reddit | not started |
@@ -50,13 +50,13 @@
 | X (Twitter) | Social media | ✓ 32 |  |  |  |  |  |  | 1 | X (Twitter) | not started |
 | Xiaohongshu (Rednote) | Social media |  |  |  |  | ✓ 10 |  |  | 1 | Xiaohongshu (Rednote) | not started |
 | Yahoo Finance | Money | ✓ 15 |  |  | R |  |  |  | 2 | Yahoo Finance | not started |
-| BatBucks [Robinhood] | Money |  |  |  |  |  |  | ✓ | 1 | Robinhood | built, not yet run by an agent |
+| BatBucks [Robinhood] | Money |  |  |  |  |  |  | ✓ | 1 | Robinhood | works |
 | Chase | Money | ✓ 19 |  |  |  |  |  |  | 1 | Chase | not started |
 | Finance records service (Claw-Eval) | Money |  |  |  |  |  | ✓ 3 |  | 1 | Expense records | not started |
 | Gringotts [Chase] | Money |  |  |  |  |  |  | ✓ | 1 | Chase | not started |
 | OddsMarket [Polymarket] | Money |  |  |  |  |  |  | ✓ | 1 | Polymarket | not started |
 | PayPal | Money | ✓ 41 |  |  |  |  |  |  | 1 | PayPal | not started |
-| Robinhood | Money | ✓ 13 |  |  |  |  |  |  | 1 | Robinhood | built, not yet run by an agent |
+| Robinhood | Money | ✓ 13 |  |  |  |  |  |  | 1 | Robinhood | works |
 | SpeedTax [TurboTax] | Money |  |  |  |  |  |  | ✓ | 1 | TurboTax | not started |
 | Splitwise | Money |  |  | ✓ |  |  |  |  | 1 | Splitwise | not started |
 | Tushare | Money |  |  |  |  | R |  |  | 1 | Tushare | not started |
@@ -99,9 +99,9 @@
 | YouTube | Media, web and reference |  |  |  | R |  |  |  | 1 | YouTube | not started |
 | YouTube transcripts | Media, web and reference |  |  |  | R |  |  |  | 1 | YouTube | not started |
 | GitHub | Work tools | ✓ 44 |  |  | R |  |  |  | 2 | GitHub | building |
-| Atlassian (Jira and Confluence) | Work tools | ✓ 28 |  |  |  |  |  |  | 1 | Atlassian (Jira and Confluence) | built, not yet run by an agent |
-| Canvas LMS | Work tools |  |  |  | ✓ |  |  |  | 1 | Canvas LMS | built, not yet run by an agent |
-| Confluence (alone) | Work tools | ✓ 13 (repo) |  |  |  |  |  |  | 1 | Atlassian (Jira and Confluence) | built, not yet run by an agent |
+| Atlassian (Jira and Confluence) | Work tools | ✓ 28 |  |  |  |  |  |  | 1 | Atlassian (Jira and Confluence) | works |
+| Canvas LMS | Work tools |  |  |  | ✓ |  |  |  | 1 | Canvas LMS | works |
+| Confluence (alone) | Work tools | ✓ 13 (repo) |  |  |  |  |  |  | 1 | Atlassian (Jira and Confluence) | works |
 | CourtListener legal desk | Work tools | ✓ 37 |  |  |  |  |  |  | 1 | CourtListener legal desk | not started |
 | CRM service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Salesforce | not started |
 | Customer service desk [ServiceNow] | Work tools | ✓ 40 |  |  |  |  |  |  | 1 | Customer service desk (ServiceNow) | not started |
@@ -115,7 +115,7 @@
 | Knowledge base service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Customer service desk (ServiceNow) | not started |
 | Salesforce | Work tools | ✓ 53 |  |  |  |  |  |  | 1 | Salesforce | not started |
 | Scheduler service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 6 |  | 1 | Scheduler | not started |
-| SprintBoard [Jira] | Work tools |  |  |  |  |  |  | ✓ | 1 | Atlassian (Jira and Confluence) | built, not yet run by an agent |
+| SprintBoard [Jira] | Work tools |  |  |  |  |  |  | ✓ | 1 | Atlassian (Jira and Confluence) | works |
 | Telecom support desk | Work tools | ✓ 44 |  |  |  |  |  |  | 1 | Telecom support desk | not started |
 | Weights & Biases | Work tools |  |  |  | R |  |  |  | 1 | Weights & Biases | not started |
 | Snowflake | Databases and cloud (not a person's app) | ✓ 5 |  |  | R |  |  |  | 2 | Snowflake | not started |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | not started |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | not started |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 1 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 19 working |
 
 ## How to read the table
 
