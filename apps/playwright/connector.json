@@ -1,0 +1,449 @@
+{
+ "serverInfo": {
+  "name": "Playwright",
+  "version": "1.67.0-alpha-2026-12-21"
+ },
+ "tools": [
+  {
+   "name": "browser_close",
+   "description": "Close the browser and all open tabs.",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Close browser",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_find",
+   "description": "Search the accessibility snapshot of the current page for text or a regular expression. Returns matching snapshot nodes with a few lines of surrounding context (like search snippets), each shown under its path from the root of the tree, which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref.",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "description": "Plain text to search for in the page snapshot (case-insensitive substring match). Provide either text or regex, not both.",
+      "type": "string"
+     },
+     "regex": {
+      "description": "Regular expression to search for in the page snapshot. Matching is case-sensitive by default; wrap the pattern in slashes to add flags, e.g. \"/error/i\" for case-insensitive. Provide either text or regex, not both.",
+      "type": "string"
+     },
+     "maxResults": {
+      "description": "Maximum number of matching items to return. Defaults to returning all matches.",
+      "type": "number"
+     },
+     "filename": {
+      "description": "Save results to a file instead of returning them in the response. Relative file names are resolved against the workspace root.",
+      "type": "string"
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Find in page snapshot",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_fill_form",
+   "description": "Fill multiple form fields",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "fields": {
+      "description": "Fields to fill in",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "element": {
+         "description": "Human-readable element description used to obtain permission to interact with the element",
+         "type": "string"
+        },
+        "target": {
+         "description": "Exact target element reference from the page snapshot, or a unique element selector",
+         "type": "string"
+        },
+        "name": {
+         "description": "Human-readable field name",
+         "type": "string"
+        },
+        "type": {
+         "description": "Type of the field",
+         "type": "string",
+         "enum": [
+          "textbox",
+          "checkbox",
+          "radio",
+          "combobox",
+          "slider"
+         ]
+        },
+        "value": {
+         "description": "Value to fill in the field. If the field is a checkbox, the value should be `true` or `false`. If the field is a combobox, the value should be the text of the option.",
+         "type": "string"
+        }
+       },
+       "required": [
+        "target",
+        "name",
+        "type",
+        "value"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "fields"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Fill form",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_press_key",
+   "description": "Press a key on the keyboard",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "key": {
+      "description": "Name of the key to press or a character to generate, such as `ArrowLeft` or `a`",
+      "type": "string"
+     }
+    },
+    "required": [
+     "key"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Press a key",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_type",
+   "description": "Type text into editable element",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "element": {
+      "description": "Human-readable element description used to obtain permission to interact with the element",
+      "type": "string"
+     },
+     "target": {
+      "description": "Exact target element reference from the page snapshot, or a unique element selector",
+      "type": "string"
+     },
+     "text": {
+      "description": "Text to type into the element",
+      "type": "string"
+     },
+     "submit": {
+      "description": "Whether to submit entered text (press Enter after)",
+      "type": "boolean"
+     },
+     "slowly": {
+      "description": "Whether to type one character at a time. Useful for triggering key handlers in the page. By default entire text is filled in at once.",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "target",
+     "text"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Type text",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_navigate",
+   "description": "Navigate to a URL",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "url": {
+      "description": "The URL to navigate to",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Navigate to a URL",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_navigate_back",
+   "description": "Go back to the previous page in the history",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Go back",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_snapshot",
+   "description": "Capture accessibility snapshot of the current page, this is better than screenshot",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "target": {
+      "description": "Exact target element reference from the page snapshot, or a unique element selector",
+      "type": "string"
+     },
+     "filename": {
+      "description": "Save snapshot to a file instead of returning it in the response. Relative file names are resolved against the workspace root.",
+      "type": "string"
+     },
+     "depth": {
+      "description": "Limit the depth of the snapshot tree",
+      "type": "number"
+     },
+     "boxes": {
+      "description": "Include each element's bounding box as [box=x,y,width,height] in the snapshot. Coordinates are viewport-relative, in CSS pixels (Element.getBoundingClientRect)",
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Page snapshot",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_click",
+   "description": "Perform click on a web page",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "element": {
+      "description": "Human-readable element description used to obtain permission to interact with the element",
+      "type": "string"
+     },
+     "target": {
+      "description": "Exact target element reference from the page snapshot, or a unique element selector",
+      "type": "string"
+     },
+     "doubleClick": {
+      "description": "Whether to perform a double click instead of a single click",
+      "type": "boolean"
+     },
+     "button": {
+      "description": "Button to click, defaults to left",
+      "type": "string",
+      "enum": [
+       "left",
+       "right",
+       "middle"
+      ]
+     },
+     "modifiers": {
+      "description": "Modifier keys to press",
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "Alt",
+        "Control",
+        "ControlOrMeta",
+        "Meta",
+        "Shift"
+       ]
+      }
+     }
+    },
+    "required": [
+     "target"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Click",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_select_option",
+   "description": "Select an option in a dropdown",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "element": {
+      "description": "Human-readable element description used to obtain permission to interact with the element",
+      "type": "string"
+     },
+     "target": {
+      "description": "Exact target element reference from the page snapshot, or a unique element selector",
+      "type": "string"
+     },
+     "values": {
+      "description": "Array of values to select in the dropdown. This can be a single value or multiple values.",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "target",
+     "values"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Select option",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_tabs",
+   "description": "List, create, close, or select a browser tab.",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "action": {
+      "description": "Operation to perform",
+      "type": "string",
+      "enum": [
+       "list",
+       "new",
+       "close",
+       "select"
+      ]
+     },
+     "index": {
+      "description": "Tab index, used for close/select. If omitted for close, current tab is closed.",
+      "type": "number"
+     },
+     "url": {
+      "description": "URL to navigate to in the new tab, used for new.",
+      "type": "string"
+     },
+     "isolatedContext": {
+      "description": "Name of an isolated browser context to create the new tab in, used for new. Tabs in the same isolated context share cookies and storage, tabs in different contexts are fully isolated. If omitted or \"default\", the tab is created in the default context.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Manage tabs",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_bookmarks",
+   "description": "List, add, or remove the browser's bookmarks (saved or favorite pages).",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "action": {
+      "description": "Operation to perform",
+      "type": "string",
+      "enum": [
+       "list",
+       "add",
+       "remove"
+      ]
+     },
+     "url": {
+      "description": "Address of the bookmark, used for add/remove. If omitted, the current page.",
+      "type": "string"
+     },
+     "title": {
+      "description": "Name of the bookmark, used for add. If omitted, the title of the page.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Manage bookmarks",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "browser_history",
+   "description": "List the pages visited in this browser, with the date of each visit, the latest first.",
+   "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "query": {
+      "description": "Words to look for in the titles and addresses. If omitted, every visit is listed.",
+      "type": "string"
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Browsing history",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": true
+   }
+  }
+ ]
+}
