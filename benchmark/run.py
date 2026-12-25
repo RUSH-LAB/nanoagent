@@ -703,7 +703,7 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
         office = plugins.libreoffice() if plugins.needs_libreoffice(case.env) else None
-        connectors = apps.Connectors(apps.load(case.app_data(today), today), home / "apps")
+        connectors = apps.Connectors(apps.load(case.app_data(today), today), home / "apps", workspace)
         try:
             done = asyncio.run(work(config, config.harness, config.model.value, folder, workspace, case.time_zone, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons, office, connectors))
         finally:

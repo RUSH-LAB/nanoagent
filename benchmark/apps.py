@@ -25,8 +25,10 @@ import importlib.util
 import inspect
 import json
 import math
+import os
 import re
 import socketserver
+import stat
 import sys
 import threading
 import unicodedata
@@ -58,6 +60,8 @@ INTEGERS = {"int32": 32, "int64": 64}
 # The most levels a call's arguments may nest, themselves the first: far more than a real tool takes, and few enough for
 # Python, which fails on a few hundred (copying them) and on some thousands (reading them).
 DEEPEST = 100
+# The largest file an app gives the agent or takes from it (App.new_file, App.read_file), in bytes.
+LARGEST_FILE = 20_000_000
 # The marks written with a letter, such as the vowel signs of Hindi and Thai; and the letters of the scripts that put no
 # space between words, or, as Korean, write what follows a noun with it.
 SIGNS = "".join(mark for mark in map(chr, range(0x300, 0xffff)) if unicodedata.category(mark)[0] == "M")
@@ -127,6 +131,8 @@ class App:
     checks_arguments = True
     # The apps that share its data, itself among them, by name, as :func:`load` fills it.
     apps: dict[str, "App"]
+    # The agent's working folder, open, as :class:`Connectors` gives it, and its path: only a run has one.
+    working: tuple[int, Path]
 
     def __init__(self, state: dict[str, Any], today: date) -> None:
         # The case's data file, as JSON. What the calls leave of it is the run's state.json.
@@ -150,6 +156,54 @@ class App:
         """1, 2, ... in the order asked for: what the ids of new things are made from."""
         self._numbers += 1
         return self._numbers
+
+    def check_file_name(self, name: str) -> None:
+        """A ToolError when ``name`` is no plain file name, without a folder."""
+        if not name or name in (".", "..") or re.search(r"[/\\\x00-\x1f\x7f]", name) or len(name.encode("utf-8", "surrogatepass")) > 255 or re.search(r"[\ud800-\udfff]", name):
+            raise ToolError(f"{json.dumps(name)} is not a file name: give one without a folder")
+
+    def check_new_file(self, name: str) -> None:
+        """A ToolError when :meth:`new_file` would refuse ``name``: no plain file name, or one that is taken."""
+        self.check_file_name(name)
+        try:
+            os.stat(name, dir_fd=self.working[0], follow_symlinks=False)
+        except FileNotFoundError:
+            return
+        raise ToolError(f"{name} already exists in the working folder")
+
+    def new_file(self, name: str, data: bytes) -> str:
+        """``data`` as the new file ``name`` in the agent's working folder: its path. A ToolError for a name check_new_file
+        refuses or for more than LARGEST_FILE bytes: nothing there is overwritten, and no link is followed. The file
+        stays when the call fails later, so a tool makes it last."""
+        self.check_new_file(name)
+        if len(data) > LARGEST_FILE:
+            raise ToolError(f"{name} is too large: {len(data)} bytes, over {LARGEST_FILE}")
+        try:
+            made = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o644, dir_fd=self.working[0])
+        except FileExistsError:
+            raise ToolError(f"{name} already exists in the working folder") from None
+        with open(made, "wb") as file:
+            file.write(data)
+        return str(self.working[1] / name)
+
+    def read_file(self, name: str) -> bytes:
+        """What the file ``name`` in the agent's working folder holds. A ToolError when there is none, when it is no
+        regular file (a folder, a link, a pipe) and when it has more than LARGEST_FILE bytes. All of it is asked of the
+        file once open, which the agent cannot change for another."""
+        self.check_file_name(name)
+        try:
+            found = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=self.working[0])
+        except FileNotFoundError:
+            raise ToolError(f"{name} is not in the working folder") from None
+        except OSError:  # a link, a socket, or a file its own user may not read
+            raise ToolError(f"{name} is not a file that can be read") from None
+        with open(found, "rb") as file:
+            if not stat.S_ISREG(os.fstat(found).st_mode):
+                raise ToolError(f"{name} is not a file that can be read")
+            data = file.read(LARGEST_FILE + 1)
+        if len(data) > LARGEST_FILE:
+            raise ToolError(f"{name} is too large: over {LARGEST_FILE} bytes")
+        return data
 
 
 def types(schema: dict[str, Any]) -> list[str]:
@@ -663,11 +717,11 @@ def connector(folder: Path, data: dict[str, Any]) -> dict[str, Any]:
 
 
 class Connectors:
-    """A run's apps, served to its harness and recorded in ``folder``/<app>/ (the run's apps/). ``failure`` is the
-    first bug an app hit, which fails the run."""
+    """A run's apps, served to its harness and recorded in ``folder``/<app>/ (the run's apps/), which may put new files in
+    ``workspace``, the agent's working folder, and read its files (App.new_file, App.read_file). ``failure`` is the first bug an app hit, which fails the run."""
 
-    def __init__(self, apps: dict[str, App], folder: Path) -> None:
-        self.apps, self.folder = apps, folder
+    def __init__(self, apps: dict[str, App], folder: Path, workspace: Path) -> None:
+        self.apps, self.folder, self.workspace = apps, folder, workspace
         self.failure: str | None = None
         # Set once the states are written: a connection a process of the agent still holds changes nothing more.
         self.closed = False
@@ -679,6 +733,9 @@ class Connectors:
         """While the block runs, each app at a Unix socket in ``sockets``, a folder the sandbox may connect in: the
         MCP servers the harness starts, as harnesses.mcp_servers gives them. The state is written when it ends."""
         servers, listening = {}, []
+        working = os.open(self.workspace, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        for app in self.apps.values():
+            app.working = working, self.workspace
         try:
             for name in self.apps:
                 (self.folder / name).mkdir()
@@ -695,6 +752,7 @@ class Connectors:
                 self.closed = True
                 for name, app in self.apps.items():
                     (self.folder / name / "state.json").write_text(json.dumps(app.state, indent=2) + "\n", encoding="utf-8")
+            os.close(working)
 
     def handler(self, name: str) -> type[socketserver.StreamRequestHandler]:
         """A connection to the app ``name``: MCP's stdio transport, one JSON-RPC message a line."""
