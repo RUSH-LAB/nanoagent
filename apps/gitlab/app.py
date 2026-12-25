@@ -1,22 +1,26 @@
 """GitLab, through GitLab's own connector, the MCP server that is part of GitLab.
 
-The tools, their schemas (connector.json, 26 of its tools/list), what they return and their errors are those of app/services/mcp/ and
+The tools (connector.json, 26 of its tools/list), what they return and their errors are those of app/services/mcp/ and
 app/graphql/queries/mcp/ in https://gitlab.com/gitlab-org/gitlab at v19.7.0-ee, commit e550935b1397, its MIT part (see LICENSE); nothing is from ee/.
 connector.json leaves out the icons and _meta. Answers are the text of its JSON; the REST objects of search, save_merge_request, list_branches and
-list_pipelines have only the fields the data can fill, and GraphQL's leave out suggestions. Refused by name: comments on lines of a diff, epics, OKRs and other work items of a
-group, forks, to-dos, wikis, snippets, auto-merge, submit_review and update_note, the conflicts facet, artifacts, search in notes and milestones, base64
-and file modes in a commit, last_commit_id, line_byte_offset, and the sorts by popularity, priority, severity, position and user.
+list_pipelines have only the fields the data can fill, and GraphQL's leave out suggestions. What is not here is cut from the copied descriptions and
+arguments, which are otherwise word for word: submit_review and Duo's review, epics, OKRs and other work items of a group, agent plans, forks,
+to-dos, wikis, snippets, auto-merge, the conflicts facet, artifacts, search in groups and notes, notes of a commit, base64 and file modes in a commit,
+last_commit_id, line_byte_offset, and the sorts by escalation, popularity, priority, severity, position and user. An epic's address is refused by name.
 
 What GitLab itself does follows its documentation, under https://docs.gitlab.com/, read 2026-12-25:
 
   * user/permissions/: what Reporters, Developers, Maintainers and Owners may do; there are no Guests and Planners here. user/discussions/ and
-    user/project/issues/confidential_issues/: who sees internal notes and confidential items, locked discussions, a reply makes a comment a thread;
+    user/project/issues/confidential_issues/: who sees internal notes and confidential items, locked discussions, a reply makes a comment a thread,
+    who may edit a comment;
   * user/project/repository/branches/protected/: the default branch is protected, where the project does not say otherwise, for Maintainers;
-  * user/project/issues/managing_issues/: the closing pattern, in commits that reach the default branch and in what is merged into it;
+  * user/project/issues/managing_issues/: the closing pattern, in commits that reach the default branch, and in the title, description and
+    commits of what is merged into it (closes_issues in app/models/merge_request.rb);
   * user/project/merge_requests/: drafts, commit_templates/, and that merging and deleting a branch moves the merge requests into it on to
     its target; approvals/settings/: an author cannot approve, and a new commit removes approvals; api/merge_requests/#merge-status;
   * user/project/labels/: of labels key::value a new one replaces that of the same key; an unknown label given to a merge request is made;
-  * user/search/: basic search, by exact text in code with filename:, path: and extension:, all else newest first.
+  * user/search/: basic search, by exact text in code with filename:, path: and extension:, all else newest first. Of a file only the
+    first place is shown, as there; matching_lines, which GitLab does not have, says where the others are.
 
 Where neither settles anything, the choice made here is this:
 
@@ -25,10 +29,14 @@ Where neither settles anything, the choice made here is this:
   * a search by words keeps what has the most of them, whatever their case, accents and endings, so that one odd word does not empty it;
   * no pipeline runs: a new commit has none, so that a project which requires one cannot merge it;
   * a merge is done at once, by a merge commit; merge and rebase settings, push rules and the web's hooks are not here;
-  * of several reasons not to merge the first in the order of :meth:`GitLab.status` is told;
+  * of several reasons not to merge the first in the order of :meth:`GitLab.status` is told, that of app/models/merge_request.rb and
+    app/services/merge_requests/mergeability/; missing approvals, which only ee/ has, come after unresolved threads;
   * a merge request all of whose commits reach its target another way is merged, by the account;
   * all merge requests into a deleted branch move on, not just four, and one whose source is deleted is closed;
   * an assignee or reviewer who cannot see the item is refused, where GitLab drops them in silence, as is a change that names nothing to change;
+  * in the data, a merge into the default branch is still there, as it is not rewritten, and who approved or merged is still a Developer;
+  * who has no role in a project cannot set more of a new issue than its texts and whether it is confidential, where GitLab may drop the rest;
+  * a comment on a diff stays at the line numbers it was given; a merge request that a deleted branch would make another's twin is closed;
   * changes leave no system notes; a branch the merge should delete stays if it is protected or the account may not push to it;
   * a diff may group lines another way than git's, without the function's name after @@; only a file moved unchanged counts as renamed. Two
     sides that change neighbouring lines conflict. Of several merge bases the latest is taken;
@@ -48,7 +56,8 @@ after now. A project also has:
   * ``work_items``: ``type`` Issue, Incident, Task or Ticket, ``labels`` titles, ``milestone`` and ``parent`` ids, ``locked`` its discussion;
   * ``merge_requests``: closed or merged, one has ``head_sha`` and ``base_sha``, where its two branches were and had parted; merged, also ``merged_at``
     and ``merged_by``, and maybe ``merge_commit_sha``;
-  * ``discussions`` of both: {id, notes, thread?, resolved_by?}, ``thread`` one started to be resolved, notes oldest first;
+  * ``discussions`` of both: {id, notes, thread?, position?, resolved_by?}, ``thread`` one started to be resolved, notes oldest first, and
+    ``position`` of a comment on the diff: {old_path, new_path, old_line?, new_line?}, the old line of a deleted one, the new of an added, or both;
   * ``pipelines``: {id, iid, sha, ref, status, source, created_at, updated_at, name?, jobs?}, a job's ``log`` a text.
 """
 
@@ -57,10 +66,9 @@ import fnmatch
 import hashlib
 import json
 import re
-from collections import Counter
+from bisect import bisect_left
 from collections.abc import Callable
 from datetime import UTC, datetime
-from difflib import SequenceMatcher
 from urllib.parse import unquote, urlsplit
 
 from apps import SMALL, App, ToolError, hits, problem, terms
@@ -69,7 +77,6 @@ SITE = "https://gitlab.com/"
 ROLES = {"guest": 10, "planner": 15, "reporter": 20, "security_manager": 25, "developer": 30, "maintainer": 40, "owner": 50}
 DEVELOPER = 30
 STATUSES = "created waiting_for_resource preparing waiting_for_callback pending running success failed canceling canceled skipped manual scheduled".split()
-NO_ARTIFACTS = "Artifacts are not available here; include jobs of get_pipeline and log of get_job tell what a job did"
 ENDED = {"success", "failed", "canceled", "skipped", "manual"}
 # A type's number and the widgets the tools here show or change; only a task has a parent.
 WIDGETS = ["ASSIGNEES", "DESCRIPTION", "DEVELOPMENT", "HIERARCHY", "LABELS", "MILESTONE", "NOTES", "START_AND_DUE_DATE"]
@@ -106,7 +113,8 @@ SHA = {"type": "string", "pattern": "^[0-9a-f]{40}$"}
 WHO, WHOLE = {"anyOf": [NAME, record({"name": NAME, "email": TEXT})]}, {"type": "integer", "minimum": 0}
 MILESTONE = record({"id": ID, "iid": ID, "title": NAME}, description=TEXT, state=one("active", "closed"), start_date=DAY, due_date=DAY)
 NOTE = record({"id": ID, "author": NAME, "body": TEXT, "created_at": TIME}, updated_at=TIME, internal=YES, system=YES)
-DISCUSSIONS = listed(record({"id": {"type": "string", "pattern": "^[0-9A-Za-z_-]+$"}, "notes": listed(NOTE) | {"minItems": 1}}, thread=YES, resolved_by=NAME))
+POSITION = record({"old_path": NAME, "new_path": NAME}, old_line=ID, new_line=ID)
+DISCUSSIONS = listed(record({"id": {"type": "string", "pattern": "^[0-9A-Za-z_-]+$"}, "notes": listed(NOTE) | {"minItems": 1}}, thread=YES, position=POSITION, resolved_by=NAME))
 ITEM = {"description": TEXT, "assignees": listed(NAME), "labels": listed(NAME), "milestone": ID, "locked": YES, "closed_at": TIME, "discussions": DISCUSSIONS}
 MADE = {"id": ID, "iid": ID, "title": NAME, "author": NAME, "created_at": TIME, "updated_at": TIME}
 WORK = record(MADE | {"type": one(*KINDS), "state": one("opened", "closed")}, **ITEM, confidential=YES, start_date=DAY, due_date=DAY, parent=ID)
@@ -167,20 +175,67 @@ def lines(text: str) -> list[str]:
 
 
 def edits(a: list[str], b: list[str]) -> list[tuple[int, int, int, int]]:
-    """What turns ``a`` into ``b``, in order: a[start:end] becomes b[first:last]."""
+    """What turns ``a`` into ``b``, in order: a[start:end] becomes b[first:last]. It is what is left between the lines of a
+    longest common subsequence (Hunt and Szymanski)."""
     low, high = 0, 0
     while low < min(len(a), len(b)) and a[low] == b[low]:
         low += 1
     while high < min(len(a), len(b)) - low and a[-1 - high] == b[-1 - high]:
         high += 1
-    old, new = a[low:len(a) - high], b[low:len(b) - high]
-    if not old and not new:
-        return []
-    seen = Counter(new)
+    places: dict[str, list[int]] = {}
+    for place in range(len(b) - high - 1, low - 1, -1):
+        places.setdefault(b[place], []).append(place)
     # Too many lines alike to compare: the whole middle is one change.
-    if sum(seen[line] for line in old) > 1_000_000:
-        return [(low, low + len(old), low, low + len(new))]
-    return [(low + i, low + j, low + k, low + m) for tag, i, j, k, m in SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if tag != "equal"]
+    if sum(len(places.get(line, ())) for line in a[low:len(a) - high]) > 1_000_000:
+        return [(low, len(a) - high, low, len(b) - high)]
+    tails: list[int] = []
+    chains: list[tuple] = []
+    for left in range(low, len(a) - high):
+        for right in places.get(a[left], ()):
+            length = bisect_left(tails, right)
+            tails[length:length + 1], chains[length:length + 1] = [right], [(left, right, chains[length - 1] if length else None)]
+    matched, chain = [(len(a) - high, len(b) - high)], chains[-1] if chains else None
+    while chain:
+        matched.append(chain[:2])
+        chain = chain[2]
+    found, done = [], (low, low)
+    for left, right in reversed(matched):
+        if done != (left, right):
+            found.append((done[0], left, done[1], right))
+        done = (left + 1, right + 1)
+    return slid(a, b, found)
+
+
+def slid(a: list[str], b: list[str], found: list[tuple]) -> list[tuple]:
+    """The same changes where git has them: lines only added or only removed among equal ones are joined with others of
+    their kind that they reach, put next to a change of the other kind when they can be, and else as far down as they go."""
+    out: list[tuple] = []
+    ahead = found[::-1]
+    while ahead:
+        low, high, left, right = ahead.pop()
+        above, below = out[-1] if out else (0, 0, 0, 0), ahead[-1] if ahead else (len(a), len(a), len(b), len(b))
+        if low == high or left == right:
+            body, first, last, other = (b, left, right, 0) if low == high else (a, low, high, 2)
+            up = down = 0
+            while low - up > above[1] and left - up > above[3] and body[first - up - 1] == body[last - up - 1]:
+                up += 1
+            if out and low - up == above[1] and above[other] == above[other + 1]:
+                out.pop()
+                ahead.append((above[0], high - up, above[2], right - up))
+                continue
+            while high + down < below[0] and right + down < below[2] and body[first + down] == body[last + down]:
+                down += 1
+            if ahead and high + down == below[0] and below[other] == below[other + 1]:
+                ahead[-1] = (low + down, below[1], left + down, below[3])
+                continue
+            meets = high + down == below[0] and below[other] < below[other + 1]
+            by = -up if low - up == above[1] and above[other] < above[other + 1] and not meets else down
+            low, high, left, right = low + by, high + by, left + by, right + by
+        if out and low == above[1]:
+            low, left = above[0], above[2]
+            out.pop()
+        out.append((low, high, left, right))
+    return out
 
 
 def patch(old: str, new: str) -> tuple[int, int, str]:
@@ -317,6 +372,10 @@ def numbered(items: list, page: int = 1, per_page: int = 20) -> list:
     return items[(page - 1) * min(per_page, 100):page * min(per_page, 100)]
 
 
+def placed(position: dict | None) -> dict | None:
+    return position and {"newPath": position["new_path"], "oldPath": position["old_path"], "newLine": position.get("new_line"), "oldLine": position.get("old_line")}
+
+
 def by_id(item: dict) -> int:
     return item["id"]
 
@@ -377,7 +436,12 @@ class GitLab(App):
             for pipeline in project.get("pipelines", []):
                 failed = any(job["status"] == "failed" and not job.get("allow_failure") for job in pipeline.get("jobs", []))
                 need(pipeline["sha"] in commits and self.dated(pipeline), f"{path}, pipeline {pipeline['id']}: its commit is not there")
+                need(commits[pipeline["sha"]]["at"] <= pipeline["created_at"] <= pipeline["updated_at"], f"{path}, pipeline {pipeline['id']}: it is older than its commit, or updated before it was created")
+                need(pipeline["status"] not in ("success", "failed") or all(job["status"] in ENDED for job in pipeline.get("jobs", [])), f"{path}, pipeline {pipeline['id']}: it has ended, and a job of it has not")
                 need(not pipeline.get("jobs") or pipeline["status"] not in ("success", "failed") or failed == (pipeline["status"] == "failed"), f"{path}, pipeline {pipeline['id']}: its status is not what its jobs make it")
+            kept = self.reached(path, project["branches"][project["default_branch"]]) if commits else set()
+            pairs = [(item["source_branch"], item["target_branch"]) for item in project.get("merge_requests", []) if item["state"] == "opened"]
+            need(len(set(pairs)) == len(pairs), f"{path}: two open merge requests have the same branches")
             for item in project.get("merge_requests", []):
                 where, open_ = f"{path}!{item['iid']}", item["state"] == "opened"
                 need(item["source_branch"] != item["target_branch"], f"{where}: its two branches are the same")
@@ -387,6 +451,8 @@ class GitLab(App):
                 need({item[key] for key in ("head_sha", "base_sha", "merge_commit_sha") if key in item} <= set(commits), f"{where}: a commit it names is not there")
                 need(open_ or item["base_sha"] in self.reached(path, item["head_sha"]), f"{where}: base_sha is not in the history of head_sha")
                 need("merge_commit_sha" not in item or item["state"] == "merged", f"{where}: only a merged one has a merge commit")
+                if item["state"] == "merged" and item["target_branch"] == project["default_branch"]:
+                    need(item.get("merge_commit_sha", item["head_sha"]) in kept and (item["head_sha"] in kept or item.get("squash")), f"{where}: it is merged, but its commits are not in {item['target_branch']}")
         self.items = {item["id"]: (path, item) for path, item in work}
         for path, item in work + merges:
             kind, where = "!" if "source_branch" in item else "#", ""
@@ -395,17 +461,22 @@ class GitLab(App):
             notes = [note for discussion in item.get("discussions", []) for note in discussion["notes"]]
             need({*people, *(note["author"] for note in notes), *(one["resolved_by"] for one in item.get("discussions", []) if "resolved_by" in one)} <= set(self.users), f"{where}: someone in it is not among the users")
             need(all(len(set(item.get(key, []))) == len(item.get(key, [])) for key in ("assignees", "reviewers", "approved_by", "labels")), f"{where}: an assignee, reviewer, approver or label is there twice")
+            need(all(self.may_see(path, item, name) for key in ("assignees", "reviewers") for name in item.get(key, [])), f"{where}: an assignee or reviewer has no access to it")
+            need(all(self.role(path, name) >= DEVELOPER for name in people[1 + len(item.get("assignees", [])) + len(item.get("reviewers", [])):]) and item["author"] not in item.get("approved_by", []), f"{where}: who approved or merged it is no Developer, or approved their own")
             need(set(item.get("labels", [])) <= set(self.labels(path)), f"{where}: a label is not one of its project")
             need(self.scoped(item.get("labels", [])) == item.get("labels", []), f"{where}: two labels have the same scope")
             need("milestone" not in item or item["milestone"] in self.milestones(path), f"{where}: its milestone is not one of its project")
             need(("closed_at" in item) == (item["state"] == "closed"), f"{where}: closed_at is for a closed one, which needs it")
             need(self.dated(item) and item["created_at"] <= min([item["updated_at"], *(item[key] for key in ("closed_at", "merged_at") if key in item)]), f"{where}: it was updated, closed or merged before it was created")
+            need(item["updated_at"] >= max([item.get("closed_at", ""), item.get("merged_at", ""), *(note.get("updated_at", note["created_at"]) for note in notes)]), f"{where}: it was closed, merged or commented on after updated_at")
             need(item.get("start_date", "") <= item.get("due_date", "9") and (item.get("type") != "Incident" or not {"start_date", "due_date"} & set(item)), f"{where}: it is due before it starts, or is an incident, which has no dates")
             above = self.items.get(item.get("parent"))
             need("parent" not in item or item["type"] == "Task" and above and above[1]["type"] != "Task", f"{where}: only a task has a parent, which is no task")
             for discussion in item.get("discussions", []):
                 times = [note["created_at"] for note in discussion["notes"]]
                 need(all(map(self.dated, discussion["notes"])) and [item["created_at"], *times] == sorted([item["created_at"], *times]), f"{where}: the notes of discussion {discussion['id']} are not in order, or before it")
+                need(all(note.get("updated_at", note["created_at"]) >= note["created_at"] for note in discussion["notes"]), f"{where}: a note of discussion {discussion['id']} was updated before it was written")
+                need("position" not in discussion or "source_branch" in item and {"old_line", "new_line"} & set(discussion["position"]), f"{where}: discussion {discussion['id']} has a position, but no line, or is not of a merge request")
                 need("resolved_by" not in discussion or self.resolvable(discussion), f"{where}: discussion {discussion['id']} is resolved, but is a comment and no thread")
         kinds = {
             "users": self.users.values(), "projects": self.projects.values(), "labels": [label for space in self.projects.values() for label in space.get("labels", {}).values()],
@@ -624,10 +695,14 @@ class GitLab(App):
         for mr, base, head in others:
             self.finish(mr, base, head)
         if branch == project["default_branch"]:
-            texts = [commit["message"] for commit in self.newest(path, self.reached(path, sha) - old)] + [mr.get("description", "") for mr in [*([merging] if merging else []), *(mr for mr, *_ in others)]]
+            texts = [commit["message"] for commit in self.newest(path, self.reached(path, sha) - old)] + [text for mr in [*([merging] if merging else []), *(mr for mr, *_ in others)] for text in self.said(path, mr)]
             for where, item in [found for text in texts for found in self.named(path, text, closing=True)]:
                 if item["state"] == "opened" and self.edits_item(where, item):
                     item.update(state="closed", closed_at=self.now, updated_at=self.now)
+
+    def said(self, path: str, mr: dict) -> list[str]:
+        """The texts of a merge request that may name what it closes."""
+        return [mr["title"], mr.get("description", ""), *(commit["message"] for commit in self.commits_of(path, mr))]
 
     def finish(self, mr: dict, base: str | None, head: str) -> None:
         mr.update(state="merged", head_sha=head, base_sha=base or head, merged_at=self.now, merged_by=self.me, updated_at=self.now)
@@ -647,21 +722,24 @@ class GitLab(App):
         project = self.projects[path]
         if mr["state"] != "opened":
             return "NOT_OPEN"
-        if not self.commits_of(path, mr):
-            return "COMMITS_STATUS"
-        if self.merge_tree(path, mr) is None:
-            return "CONFLICT"
         if DRAFT.match(mr["title"]):
             return "DRAFT_STATUS"
         if project.get("threads_must_be_resolved") and any(self.resolvable(one) and "resolved_by" not in one for one in mr.get("discussions", [])):
             return "DISCUSSIONS_NOT_RESOLVED"
         if len(mr.get("approved_by", [])) < project.get("approvals_required", 0):
             return "NOT_APPROVED"
+        if not self.commits_of(path, mr):
+            return "COMMITS_STATUS"
+        if self.conflicts(path, mr):
+            return "CONFLICT"
         pipelines = [one_ for one_ in project.get("pipelines", []) if one_["sha"] == self.ends(path, mr)[1]]
         pipeline = max(pipelines, key=by_id)["status"] if pipelines else None
         if project.get("pipeline_must_succeed") and pipeline != "success":
             return "CI_MUST_PASS" if pipeline in {None, *ENDED} else "CI_STILL_RUNNING"
         return "MERGEABLE"
+
+    def conflicts(self, path: str, mr: dict) -> bool:
+        return mr["state"] == "opened" and self.merge_tree(path, mr) is None
 
     def merge_tree(self, path: str, mr: dict) -> dict | None:
         base, head = self.ends(path, mr)
@@ -671,9 +749,9 @@ class GitLab(App):
         project, (base, head), tree = self.projects[path], self.ends(path, mr), self.merge_tree(path, mr)
         source, target, commits, side = mr["source_branch"], mr["target_branch"], self.commits_of(path, mr), head
         if squash and (len(commits) > 1 or squash_commit_message):
-            side = self.commit(path, [base] if base else [], self.tree(path, head), squash_commit_message or mr["title"])
-        closes = [f"{'' if where == path else where}#{item['iid']}" for where, item in self.named(path, mr.get("description", ""), closing=True)] if target == project["default_branch"] else []
-        parts = [f"Merge branch '{source}' into '{target}'", mr["title"], f"Closes {', '.join(dict.fromkeys(closes))}" if closes else "", f"See merge request {path}!{mr['iid']}"]
+            side, mr["squash"] = self.commit(path, [base] if base else [], self.tree(path, head), squash_commit_message or mr["title"]), True
+        closes = list(dict.fromkeys(f"{'' if where == path else where}#{item['iid']}" for text in self.said(path, mr) for where, item in self.named(path, text, closing=True))) if target == project["default_branch"] else []
+        parts = [f"Merge branch '{source}' into '{target}'", mr["title"], f"Closes {' and '.join(filter(None, [', '.join(closes[:-1]), closes[-1]]))}" if closes else "", f"See merge request {path}!{mr['iid']}"]
         made = self.commit(path, [project["branches"][target], side], tree, commit_message or "\n\n".join(filter(None, parts)))
         self.finish(mr, base, head)
         mr["merge_commit_sha"] = made
@@ -681,7 +759,7 @@ class GitLab(App):
         if remove_source_branch and source in project["branches"] and source != project["default_branch"] and not self.protection(path, source) and self.can_push(path, source):
             for other in project["merge_requests"]:
                 if other["state"] == "opened" and source in (other["source_branch"], other["target_branch"]):
-                    if other["source_branch"] in (source, target):
+                    if other["source_branch"] in (source, target) or any(one_["state"] == "opened" and (one_["source_branch"], one_["target_branch"]) == (other["source_branch"], target) for one_ in project["merge_requests"]):
                         base, head = self.ends(path, other)
                         self.shut(other, base or head, head)
                     else:
@@ -717,8 +795,6 @@ class GitLab(App):
             raise ToolError("Validation error: Provide group_id or project_id, not both")
         kind, path = ("project", self.space("project", project_id)) if project_id else ("group", self.space("group", group_id) if group_id else "")
         level, only = ("project" if project_id else "group" if group_id else "instance-wide"), ("blobs", "commits")
-        if scope in ("wiki_blobs", "snippet_titles", "notes", "milestones", "groups"):
-            raise ToolError(f"scope '{scope}' is not available here: list_projects shows the group of each project, list_milestones finds milestones, and get_work_item and get_merge_request include notes")
         if project_id and scope == "projects" or not project_id and scope in only:
             raise ToolError(f"scope '{scope}' is not available for {level} search." + (" To use this scope, provide project_id." if scope in only else " Leave out project_id to use it."))
         states = {"work_items": ("opened", "closed", "all"), "merge_requests": ("opened", "closed", "merged", "locked", "all")}.get(scope, (state,))
@@ -735,6 +811,10 @@ class GitLab(App):
         elif scope == "projects":
             found = self.matching(inside, search, lambda at: (at, self.projects[at]["name"], self.projects[at].get("description", "")))
             found = [self.rest_space(at) | {"path_with_namespace": at, "default_branch": self.projects[at]["default_branch"], "archived": self.projects[at].get("archived", False)} for at in found if not self.projects[at].get("archived")]
+        elif scope == "milestones":
+            found = [(at, one_) for at in inside for one_ in self.milestones(at).values() if project_id or not self.projects[at].get("archived")]
+            found = sorted(self.matching(found, search, lambda pair: (pair[1]["title"], pair[1].get("description", ""))), key=lambda pair: pair[1]["id"], reverse=not up)
+            found = [self.rest_milestone(at, one_["id"]) | {"project_id": self.projects[at]["id"], "description": one_.get("description"), "web_url": SITE[:-1] + self.milestone_path(at, one_)} for at, one_ in found]
         elif scope == "users":
             names = [name for name in self.users if not path or any(self.role(at, name) for at in inside)]
             found = [self.rest_user(name) for name in self.matching(names, search, lambda name: (name, self.users[name]["name"], self.users[name].get("email", "")))]
@@ -770,11 +850,12 @@ class GitLab(App):
             if not all(fits(name, kind, value) != bool(negated) for negated, kind, value in filters):
                 continue
             rows = lines(content) if isinstance(content, str) else []
-            row = next((at for at, line in enumerate(rows) if " ".join(line.split()).casefold().find(text) >= 0), None)
+            places = [at for at, line in enumerate(rows) if text in " ".join(line.split()).casefold()]
+            row = places[0] if places else None
             if row is None and text not in name.casefold() and text:
                 continue
             start = max((row or 0) - 3, 0)
-            found.append({"basename": name.rpartition(".")[0] or name, "data": "".join(rows[start:start + 7]), "path": name, "filename": name, "id": None, "ref": ref, "startline": start + 1, "project_id": self.projects[path]["id"]})
+            found.append({"basename": name.rpartition(".")[0] or name, "data": "".join(rows[start:start + 7]), "path": name, "filename": name, "id": None, "ref": ref, "startline": start + 1, "project_id": self.projects[path]["id"]} | ({"matching_lines": [at + 1 for at in places]} if text and len(places) > 1 else {}))
         return found
 
     # REST objects
@@ -805,7 +886,7 @@ class GitLab(App):
         return self.rest_item(path, mr, "!") | {
             "merged_by": self.rest_user(mr.get("merged_by")), "merged_at": mr.get("merged_at"), "target_branch": mr["target_branch"], "source_branch": mr["source_branch"], "reviewers": [self.rest_user(name) for name in mr.get("reviewers", [])],
             "draft": bool(DRAFT.match(mr["title"])), "detailed_merge_status": status.lower(), "sha": self.ends(path, mr)[1], "merge_commit_sha": mr.get("merge_commit_sha"),
-            "force_remove_source_branch": mr.get("remove_source_branch", False), "squash": mr.get("squash", False), "has_conflicts": status == "CONFLICT",
+            "force_remove_source_branch": mr.get("remove_source_branch", False), "squash": mr.get("squash", False), "has_conflicts": self.conflicts(path, mr),
         }
 
     def signed(self, commit: dict) -> tuple[str, str]:
@@ -888,7 +969,7 @@ class GitLab(App):
     @staticmethod
     def resolvable(discussion: dict) -> bool:
         notes = discussion["notes"]
-        return not notes[0].get("system") and bool(discussion.get("thread") or len(notes) > 1)
+        return not notes[0].get("system") and bool({"thread", "position"} & set(discussion) or len(notes) > 1)
 
     def notes(self, path: str, item: dict) -> list[tuple[dict, dict]]:
         """The notes the account sees, oldest first, each after its discussion."""
@@ -916,7 +997,7 @@ class GitLab(App):
             rows = []
             for discussion, note in page["nodes"]:
                 by = {} if work else {"resolvedBy": self.person(discussion["resolved_by"]) if "resolved_by" in discussion else None}
-                rows.append(shown(discussion, note, not work) | ({} if work else {"position": None}) | {"discussion": {"id": gid("Discussion", discussion["id"])} if work else state(discussion) | by})
+                rows.append(shown(discussion, note, not work) | ({} if work else {"position": placed(discussion.get("position"))}) | {"discussion": {"id": gid("Discussion", discussion["id"])} if work else state(discussion) | by})
             if not work:
                 threads = [one_ for one_ in item.get("discussions", []) if self.resolvable(one_)]
                 found |= {"resolvedDiscussionsCount": sum("resolved_by" in one_ for one_ in threads), "resolvableDiscussionsCount": len(threads)}
@@ -932,7 +1013,7 @@ class GitLab(App):
         return found
 
     def get_work_item(self, **given) -> str:
-        path, item = self.target(given.get("url"), given.get("project_id"), None, given.get("work_item_iid"), given.get("group_id"))
+        path, item = self.target(given.get("url"), given.get("project_id"), None, given.get("work_item_iid"))
         if "source_branch" in item:
             raise ToolError("Validation error: the URL is of a merge request; use get_merge_request")
         labels, milestone, facets = self.labels(path), self.milestones(path).get(item.get("milestone")), given.get("include", [])
@@ -974,9 +1055,7 @@ class GitLab(App):
     def list_work_items(self, url: str | None = None, group_id: str | None = None, project_id: str | None = None, search: str | None = None, sort: str = "CREATED_DESC", first: int | None = None, after: str | None = None, **given) -> str:
         kind, path = self.parent(url, project_id, group_id)
         key, _, way = sort.rpartition("_")
-        key = {"CREATED": "created_at", "UPDATED": "updated_at", "CLOSED_AT": "closed_at", "TITLE": "title"}.get(key)
-        if not key:
-            raise ToolError(f"Validation error: sort {sort} is not available here; use CREATED, UPDATED, CLOSED_AT or TITLE with _ASC or _DESC")
+        key = {"CREATED": "created_at", "UPDATED": "updated_at", "CLOSED_AT": "closed_at", "TITLE": "title"}[key]
         titles, wildcard, today, above = given.get("milestone_title"), given.get("milestone_wildcard_id"), str(self.today), None
         if titles and wildcard:
             raise ToolError("Validation error: Provide milestone_title or milestone_wildcard_id, not both")
@@ -1058,19 +1137,17 @@ class GitLab(App):
 
     def save_work_item(self, **given) -> str:
         update = "work_item_iid" in given or bool(re.search(r"/-/(?:work_items|issues|epics)/\d+(?:[/?#]|\Z)", given.get("url", "")))
-        if sum(key in given for key in ("url", "project_id", "group_id")) != 1:
-            raise ToolError("Validation error: Provide exactly one of url, project_id, or group_id")
-        if {"todo_action", "todo_id"} & set(given):
-            raise ToolError("Tool execution failed: to-dos are not available here; leave out todo_action and todo_id")
+        if ("url" in given) == ("project_id" in given):
+            raise ToolError("Validation error: Provide exactly one of url or project_id")
         wrong = {"type_name", "label_ids", "labels"} if update else {"state", "add_label_ids", "add_labels", "remove_label_ids", "remove_labels", "clear_milestone", "description_edits"}
         if wrong := sorted(wrong & set(given)):
             raise ToolError(f"Validation error: {wrong[0]} can only be used when {'creating (omit work_item_iid)' if update else 'updating (provide work_item_iid)'}")
         if update:
-            path, item = self.target(given.get("url"), given.get("project_id"), None, given.get("work_item_iid"), given.get("group_id"))
+            path, item = self.target(given.get("url"), given.get("project_id"), None, given.get("work_item_iid"))
             if not self.edits_item(path, item) or not self.role(path) and set(given) - {"url", "project_id", "work_item_iid", "title", "description", "description_edits", "state"}:
                 raise ToolError("Tool execution failed: you don't have permission to change this work item: that takes a role in the project, or for its title, description and state to be its author or assignee")
         else:
-            kind, path = self.parent(given.get("url"), given.get("project_id"), given.get("group_id"))
+            kind, path = self.parent(given.get("url"), given.get("project_id"))
             if kind == "group":
                 raise ToolError("Tool execution failed: work items of a group, such as epics, are not available here, only those of a project")
             if "title" not in given or "type_name" not in given:
@@ -1080,6 +1157,8 @@ class GitLab(App):
             if not type_:
                 raise ToolError(f"Validation error: Work item type '{given['type_name']}' not found. Valid types: {', '.join(names)}")
             self.allowed(path, 0, "create a work item")
+            if not self.role(path) and (extra := sorted(set(given) - {"url", "project_id", "title", "type_name", "description", "confidential"})):
+                raise ToolError(f"Tool execution failed: only members of {path} can set {', '.join(extra)}: leave that out")
             item = {"type": type_, "author": self.me, "state": "opened"}
         changes = {key: given[key] for key in ("confidential", "start_date", "due_date") if key in given}
         if "title" in given:
@@ -1157,12 +1236,12 @@ class GitLab(App):
         named = {word.rstrip("?"): word[-1] == "?" for word in rules[method].split()}
         if missing := [name for name, free in named.items() if not free and name not in given]:
             raise ToolError(f"Validation error: Missing required parameters for {method}: {', '.join(missing)}")
-        if extra := sorted(set(given) - set(named) - {"method", "url", "project_id", "group_id", "merge_request_iid", "work_item_iid"}):
+        if extra := sorted(set(given) - set(named) - {"method", "url", "project_id", "merge_request_iid", "work_item_iid"}):
             raise ToolError(f"Validation error: Parameters not valid for method '{method}': {', '.join(extra)}")
         no_actions(given.get("body"), "note body")
         if not given.get("body", "-").strip():
             raise ToolError("Validation error: Note can't be blank")
-        path, item = self.target(given.get("url"), given.get("project_id"), given.get("merge_request_iid"), given.get("work_item_iid"), given.get("group_id"))
+        path, item = self.target(given.get("url"), given.get("project_id"), given.get("merge_request_iid"), given.get("work_item_iid"))
         if self.projects[path].get("archived") or item.get("locked") and not self.role(path):
             raise ToolError(f"Tool execution failed: {path} is archived, or the discussion is locked: only the project's members can comment")
         return path, item
@@ -1197,10 +1276,9 @@ class GitLab(App):
         return dumped({"method": "resolve_discussion", "discussion_id": gid("Discussion", discussion["id"]), "resolved": given["resolved"], "web_url": f"{self.link(path, item)}#note_{discussion['notes'][0]['id']}"})
 
     def save_merge_request_review(self, method: str, **given) -> str:
-        if method in ("submit_review", "post_duo_review", "update_note", "create_diff_note"):
-            raise ToolError(f"{method} is not available here: post each comment with create_note, naming the file and line in it")
         path, mr = self.commented(given, method, {
-            "create_note": "body internal? resolvable?", "reply_discussion": "body discussion_id", "resolve_discussion": "discussion_id resolved", "approve": "sha?", "unapprove": "",
+            "create_note": "body internal? resolvable?", "reply_discussion": "body discussion_id", "create_diff_note": "body old_path? new_path? old_line? new_line?", "resolve_discussion": "discussion_id resolved",
+            "update_note": "body note_id?", "approve": "sha?", "unapprove": "",
         })
         if "source_branch" not in mr:
             raise ToolError("Validation error: Invalid merge request URL")
@@ -1208,8 +1286,50 @@ class GitLab(App):
             return self.resolve(path, mr, given)
         if method in ("approve", "unapprove"):
             return self.approve(path, mr, method, given.get("sha"))
-        discussion, note = self.write(path, mr, given["body"], given.get("internal", False), given.get("resolvable", False), given.get("discussion_id"))
+        if method == "update_note":
+            discussion, note = self.rewrite(path, mr, given)
+        else:
+            position = self.position(path, mr, given) if method == "create_diff_note" else None
+            discussion, note = self.write(path, mr, given["body"], given.get("internal", False), given.get("resolvable", False), given.get("discussion_id"))
+            if position:
+                discussion["position"] = position
         return dumped({"method": method, "note_id": note["id"], "discussion_id": gid("Discussion", discussion["id"]), "web_url": f"{self.link(path, mr)}#note_{note['id']}"} | ({"resolvable": True} if given.get("resolvable") else {}))
+
+    def rewrite(self, path: str, mr: dict, given: dict) -> tuple[dict, dict]:
+        """A note with another text."""
+        linked = re.search(r"#note_(\d{1,18})\s*\Z", given.get("url", ""), re.A)
+        id = given.get("note_id") or linked and int(linked[1])
+        if not id or linked and int(linked[1]) != id:
+            raise ToolError("Validation error: " + ("note_id does not match the note ID in the URL" if id else "note_id is required for this method"))
+        discussion, note = next(((discussion, note) for discussion, note in self.notes(path, mr) if note["id"] == id), (None, None))
+        if not note:
+            raise ToolError("Note not found on this merge request: include notes in get_merge_request lists them")
+        if note.get("system") or note["author"] != self.me and self.role(path) < ROLES["maintainer"]:
+            raise ToolError("Tool execution failed: you don't have permission to edit this note: it is its author's, or a Maintainer's, to edit, and a system note is nobody's")
+        note.update(body=given["body"], updated_at=self.now)
+        mr["updated_at"] = self.now
+        return discussion, note
+
+    def position(self, path: str, mr: dict, given: dict) -> dict:
+        """The line of the diff that a comment is on: an added one by its new number, a deleted one by its old, any other by both."""
+        names, old, new = {key: given[key].removeprefix("/") for key in ("old_path", "new_path") if key in given}, given.get("old_line"), given.get("new_line")
+        if not names or not (old or new):
+            raise ToolError(f"Validation error: Provide {'old_line and/or new_line' if names else 'old_path and/or new_path'} for create_diff_note")
+        changed = self.changes(path, mr)
+        change = next((change for change in changed if all(change[key.removesuffix("_path")] == name for key, name in names.items())), None)
+        if not change or not all(isinstance(text, str | None) for text in change["texts"]):
+            raise ToolError(f"Failed to find diff file: this merge request changes {', '.join(change['new'] for change in changed)[:1000] or 'no file'}, and lines are only in text files")
+        a, b = (lines(text or "") for text in change["texts"])
+        # Each line's number before and after, 0 where it is not.
+        pairs, done = [], (0, 0)
+        for start, end, first, last in [*edits(a, b), (len(a), len(a), len(b), len(b))]:
+            pairs += [(done[0] + at + 1, done[1] + at + 1) for at in range(start - done[0])] + [(at + 1, 0) for at in range(start, end)] + [(0, at + 1) for at in range(first, last)]
+            done = end, last
+        if (old or 0, new or 0) not in pairs:
+            meant = next((pair for pair in pairs if new and pair[1] == new or not new and pair[0] == old), None)
+            hint = f". For that line give {' and '.join(f'{key} {number}' for key, number in zip(('old_line', 'new_line'), meant) if number)} alone" if meant else ""
+            raise ToolError(f"Failed to find diff line for: {change['new']}, old_line: {old or ''}, new_line: {new or ''}{hint}")
+        return {"old_path": change["old"], "new_path": change["new"]} | {key: number for key, number in (("old_line", old), ("new_line", new)) if number}
 
     def approve(self, path: str, mr: dict, method: str, sha: str | None) -> str:
         head, approvers = self.ends(path, mr)[1], mr.get("approved_by", [])
@@ -1243,15 +1363,13 @@ class GitLab(App):
 
     def get_merge_request(self, **given) -> str:
         facets, detail = given.get("include", []), given.get("detail", "stats")
-        if "conflicts" in facets:
-            raise ToolError("The conflicts facet is not available here: leave it out; conflicts in the answer says whether there are any, and diffs and get_repository_file show both sides")
         if "diffs" in facets and detail == "full_patch" and len(set(facets)) > 1:
             raise ToolError('Validation error: detail=full_patch cannot be combined with other include facets. Request include: ["diffs"] on its own, then the other facets in a second call.')
         path, mr = self.target(given.get("url"), given.get("project_id"), given.get("merge_request_iid"))
         if "source_branch" not in mr:
             raise ToolError("Validation error: Invalid merge request URL")
         status, head, approvers, needed = self.status(path, mr), self.ends(path, mr)[1], mr.get("approved_by", []), self.projects[path].get("approvals_required", 0)
-        found = self.merge_fields(path, mr) | {"description": mr.get("description", ""), "mergedAt": mr.get("merged_at"), "mergeAfter": None, "diffHeadSha": head, "detailedMergeStatus": status, "conflicts": status == "CONFLICT"}
+        found = self.merge_fields(path, mr) | {"description": mr.get("description", ""), "mergedAt": mr.get("merged_at"), "mergeAfter": None, "diffHeadSha": head, "detailedMergeStatus": status, "conflicts": self.conflicts(path, mr)}
         found |= self.note_facets(path, mr, facets, given)
         if "approvals" in facets:
             found |= {"approved": len(approvers) >= needed, "approvedBy": {"pageInfo": {"hasNextPage": False}, "nodes": [self.person(name) for name in approvers]}, "approvalsRequired": needed, "approvalsLeft": max(0, needed - len(approvers))}
@@ -1296,8 +1414,6 @@ class GitLab(App):
         return dumped(page | {"nodes": rows})
 
     def save_merge_request(self, project_id: str, merge_request_iid: int | None = None, **given) -> str:
-        if refused := sorted({"todo_action", "target_project_id", "allow_collaboration"} & set(given)):
-            raise ToolError(f"Tool execution failed: {refused[0]} is not available here: there are no to-dos and no forks. Leave it out")
         path = self.project(project_id=project_id)
         project, branches = self.projects[path], self.projects[path]["branches"]
         if merge_request_iid:
@@ -1364,9 +1480,7 @@ class GitLab(App):
         mr["updated_at"] = self.now
         return f"Merge request {'updated' if merge_request_iid else 'created'} successfully via save_merge_request. {dumped(self.rest_merge(path, mr))}"
 
-    def accept_merge_request(self, sha: str, url: str | None = None, project_id: str | None = None, merge_request_iid: int | None = None, strategy: str | None = None, squash: bool | None = None, commit_message: str | None = None, squash_commit_message: str | None = None, should_remove_source_branch: bool | None = None) -> str:
-        if strategy:
-            raise ToolError("Auto-merge is not available here, as no pipeline runs: omit strategy to merge immediately, once detailedMergeStatus is MERGEABLE")
+    def accept_merge_request(self, sha: str, url: str | None = None, project_id: str | None = None, merge_request_iid: int | None = None, squash: bool | None = None, commit_message: str | None = None, squash_commit_message: str | None = None, should_remove_source_branch: bool | None = None) -> str:
         path, mr = self.target(url, project_id, merge_request_iid)
         if "source_branch" not in mr:
             raise ToolError("Validation error: Invalid merge request URL")
@@ -1436,9 +1550,7 @@ class GitLab(App):
             rows.append({"id": hashlib.sha1(f"{kind} {len(data)}\0".encode() + data).hexdigest(), "name": name.rpartition("/")[2], "type": kind, "path": name} | ({"mode": "100644"} if kind == "blob" else {}))
         return dumped({"entries": rows, "pageInfo": page["pageInfo"]})
 
-    def get_repository_file(self, url: str | None = None, project_id: str | None = None, file_path: str | None = None, ref: str | None = None, offset: int = 0, line_byte_offset: int = 0, limit: int = 500) -> str:
-        if line_byte_offset:
-            raise ToolError("line_byte_offset is not available here: lines are never cut; use offset and limit")
+    def get_repository_file(self, url: str | None = None, project_id: str | None = None, file_path: str | None = None, ref: str | None = None, offset: int = 0, limit: int = 500) -> str:
         if url:
             place, _, rest = self.address(url).partition("/-/")
             place, rest = self.project(project_id=place), re.sub("^(blob|raw|blame)/", "", rest)
@@ -1500,7 +1612,7 @@ class GitLab(App):
             rows = [row | {"diffStatsSummary": {key: value for key, value in totals(self.diff_of(place, commit)).items() if key != "changes"}} for row, commit in zip(rows, page["nodes"])]
         return dumped(page | {"nodes": rows})
 
-    def get_commit(self, url: str | None = None, project_id: str | None = None, commit_sha: str | None = None, include: list = [], diff_detail: str = "stats", notes_first: int | None = None, notes_after: str | None = None) -> str:  # noqa: B006
+    def get_commit(self, url: str | None = None, project_id: str | None = None, commit_sha: str | None = None, include: list = [], diff_detail: str = "stats") -> str:  # noqa: B006
         if bool(url) == bool(project_id or commit_sha) or not url and not (project_id and commit_sha):
             raise ToolError("Validation error: Provide either url, or project_id and commit_sha, not both")
         if url:
@@ -1517,15 +1629,13 @@ class GitLab(App):
         if "diff" in include:
             changed = self.diff_of(path, commit)
             found |= {"diffs": patches(changed)} if diff_detail == "full_patch" else {"diffStatsSummary": totals(changed), "diffStats": stats(changed)}
-        if "notes" in include:
-            found["notes"] = paged([], str, notes_first, notes_after) | {"count": 0}
         return dumped(found)
 
-    def add_commit(self, branch: str, commit_message: str, actions: list, url: str | None = None, project_id: str | None = None, start_branch: str | None = None, start_sha: str | None = None, start_project: str | None = None) -> str:
+    def add_commit(self, branch: str, commit_message: str, actions: list, url: str | None = None, project_id: str | None = None, start_branch: str | None = None, start_sha: str | None = None) -> str:
         path = self.project(url, project_id)
         self.allowed(path, DEVELOPER, "commit")
         project = self.projects[path]
-        if start_branch and start_sha or start_project and self.space("project", start_project) != path:
+        if start_branch and start_sha:
             raise ToolError("Validation error: Provide start_branch or start_sha, not both, and no other project to start from: there are no forks here")
         if not commit_message.strip():
             raise ToolError("Validation error: You must provide a commit message")
@@ -1554,8 +1664,6 @@ class GitLab(App):
         """One action of a commit."""
         kind, name, content, partial = action["action"], action["file_path"].removeprefix("/"), action.get("content"), {"old_str", "new_str"} & set(action)
         source = (action.get("previous_path") or "").removeprefix("/") if kind == "move" else name
-        if kind == "chmod" or {"execute_filemode", "last_commit_id"} & set(action) or action.get("encoding") == "base64":
-            raise ToolError("Tool execution failed: chmod, execute_filemode, last_commit_id and base64 are not available here: give the content as text")
         if bad_path(name):
             raise ToolError(f"Validation error: invalid path: {name[:200]!r}")
         if kind in ("create", "move") and name in tree:
@@ -1578,8 +1686,6 @@ class GitLab(App):
 
     def list_pipelines(self, id: str, ref: str | None = None, status: str | None = None, source: str | None = None, created_after: str | None = None, created_before: str | None = None, order_by: str = "id", sort: str = "desc", page: int = 1, per_page: int = 20) -> str:
         path = self.project(project_id=id)
-        if order_by == "user_id":
-            raise ToolError("order_by user_id is not available here; use id, status, ref or updated_at")
         low, high = moment("created_after", created_after), moment("created_before", created_before)
         found = [one_ for one_ in self.projects[path].get("pipelines", []) if ref in (None, one_["ref"]) and status in (None, one_["status"]) and source in (None, one_["source"]) and (not low or at(one_["created_at"]) >= low) and (not high or at(one_["created_at"]) <= high)]
         found.sort(key=lambda one_: (one_[order_by], one_["id"]), reverse=sort == "desc")
@@ -1593,8 +1699,6 @@ class GitLab(App):
         return {key: job[key] for key in ("id", "name", "status", "stage")} | {"allow_failure": job.get("allow_failure", False), "web_url": f"{SITE}{path}/-/jobs/{job['id']}"}
 
     def get_pipeline(self, id: str, pipeline_id: int, include: list = [], job_status: str | None = None, first: int | None = None, after: str | None = None) -> str:  # noqa: B006
-        if "artifacts" in include:
-            raise ToolError(NO_ARTIFACTS)
         path = self.project(project_id=id)
         pipeline = next((one_ for one_ in self.projects[path].get("pipelines", []) if one_["id"] == pipeline_id), None)
         if not pipeline:
@@ -1607,8 +1711,6 @@ class GitLab(App):
         return dumped(found | ({"poll_after_seconds": 30} if pipeline["status"] not in ENDED else {}))
 
     def get_job(self, id: str, job_id: int, include: list = [], byte_offset: int | None = None, byte_limit: int = 512000, **given) -> str:  # noqa: B006
-        if "artifacts" in include:
-            raise ToolError(NO_ARTIFACTS)
         path = self.project(project_id=id)
         job = next((job for one_ in self.projects[path].get("pipelines", []) for job in one_.get("jobs", []) if job["id"] == job_id), None)
         if not job:
