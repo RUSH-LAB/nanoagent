@@ -25,9 +25,9 @@ Where the pages settle nothing, the choice made here is this:
   * a search finds what holds any word of the query, in a video's title, tags, description or channel, or in a channel's
     name, handle or description. By relevance, first is what holds the most of the words, one
     in the title or name counting twice, then what holds more there, then what has more views or subscribers. Any other
-    order sorts only what holds as many of the words as the first by relevance does. Case, accents, plurals, commas in numbers and hyphens do not matter
-    (wifi, Wi-Fi, wi fi), and words such as "the" count only alone. Transcripts are not searched. Quotation marks do
-    nothing. A query without words finds everything;
+    order sorts only what holds as many of the words as the first by relevance does. Words are compared by apps.py (timelapse is
+    Time-lapse, knitting is knit), and those such as "the" count only alone. Transcripts are not searched. Quotation marks
+    do nothing, but for a phrase to exclude, -"tap dance". A query without words finds everything;
   * date is newest first, viewCount, videoCount and rating (a video's likes) highest first, title from A to Z; videoCount is
     refused for videos, and rating for channels;
   * a search gives at most 50 results, as the other lists do, and 10 or 5 by default, as in the connector's code;
@@ -60,11 +60,9 @@ the run's date:
 
 import json
 import re
-import unicodedata
 from datetime import UTC, datetime
-from functools import cache
 
-from apps import App, ToolError, problem
+from apps import App, ToolError, has, hits, problem, terms, words
 
 MOST = 50
 CUT = 160
@@ -117,42 +115,12 @@ LISTS = {
 DATA = {"type": "object", "properties": LISTS, "required": ["channels", "videos"], "additionalProperties": False}
 
 
-def stem(word: str) -> str:
-    """The word without its plural: taxes and tax, movies and movie, cities and city are the same."""
-    if len(word) > 3 and word[-1] == "s" and word[-2] not in "siu":
-        word = word[:-1]
-    if len(word) > 3 and word[-1] == "e":
-        word = word[:-1]
-    return f"{word[:-1]}i" if len(word) > 3 and word[-1] == "y" else word
-
-
-@cache
-def words(phrase: str) -> list[str]:
-    """The words of a text as a search compares them. C++ and C# are words, as is each character of a script written
-    without spaces."""
-    plain = "".join(letter for letter in unicodedata.normalize("NFKD", phrase.casefold()) if not unicodedata.combining(letter))
-    plain = re.sub(r"(?<=\d),(?=\d{3})|['\u2019]", "", unicodedata.normalize("NFC", plain))
-    return [stem(word) for word in re.findall(r"\b[a-z](?:\+\+|#)(?!\w)|[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]|[^\W_\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]+", plain)]
-
-
-@cache
-def index(phrase: str) -> frozenset[str]:
-    """A text's words, and every two neighbors written as one: Wi-Fi is also wifi."""
-    found = words(phrase)
-    return frozenset(found) | {stem(one + other) for one, other in zip(found, found[1:], strict=False)}
-
-
-def asked(query: str) -> tuple[list[set[str]], set[str]]:
-    """What a query looks for, each word with the spellings it is found by, and the parts it excludes."""
-    parts = query.replace("|", " ").split()
-    out = {part[1:] for part in parts if part[0] == "-" and words(part[1:])}
-    found = words(" ".join(part for part in parts if part[0] != "-"))
-    wanted = [{word} | {stem(one + other) for one, other in zip(found, found[1:], strict=False) if word in (one, other)} for word in found]
-    return [spellings for word, spellings in zip(found, wanted, strict=True) if word not in SMALL] or wanted, out
-
-
-def holds(part: str, known: frozenset[str]) -> bool:
-    return stem("".join(words(part))) in known or set(words(part)) <= known
+def asked(query: str) -> tuple[str, list[str]]:
+    """The words a query looks for, and what it excludes."""
+    query = re.sub("[\u201c\u201d]", '"', query.replace("|", " "))
+    out = re.compile(r'(?<!\S)-("[^"]*"|\S+)')
+    wanted = terms(out.sub(" ", query).replace('"', " "))
+    return " ".join([term for term in wanted if not SMALL.issuperset(words(term))] or wanted), [term for part in out.findall(query) for term in terms(part)]
 
 
 def moment(name: str, value: str, day: bool = True) -> datetime:
@@ -325,14 +293,12 @@ class YouTube(App):
                 texts = [row["title"], owner["title"], owner.get("customUrl", ""), *row.get("tags", []), row.get("description", "")]
             else:
                 texts = [row["title"], row.get("customUrl", ""), row.get("description", "")]
-            known = [index(part) for part in texts]
-            everywhere = frozenset().union(*known)
-            hits = sum(not everywhere.isdisjoint(spellings) for spellings in wanted)
-            if (hits or not wanted) and not any(holds(part, everywhere) for part in out):
-                in_title = sum(not known[0].isdisjoint(spellings) for spellings in wanted)
-                ranked.append((hits + in_title, in_title, row["viewCount"] if kind == "video" else row.get("subscriberCount", 0), hits, row))
+            held = hits(wanted, *texts)
+            if (held or not wanted) and not any(has(term, *texts) for term in out):
+                in_title = hits(wanted, row["title"])
+                ranked.append((held + in_title, in_title, row["viewCount"] if kind == "video" else row.get("subscriberCount", 0), held, row))
         ranked.sort(key=lambda found: found[:3], reverse=True)
-        found = [row for *_, hits, row in ranked if order == "relevance" or hits >= ranked[0][3]]
+        found = [row for *_, held, row in ranked if order == "relevance" or held >= ranked[0][3]]
         keys = {
             "date": lambda row: row["publishedAt"],
             "viewCount": lambda row: row["viewCount"] if kind == "video" else self.total(row, "viewCount"),
