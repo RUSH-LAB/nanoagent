@@ -36,8 +36,11 @@ PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 # JSON Schema's types, as Python reads them from JSON.
 TYPES = {"string": str, "boolean": bool, "integer": int, "number": (int, float), "array": list, "object": dict, "null": type(None)}
 # The JSON Schema keywords problem() checks, and those that only describe.
-CHECKED = {"type", "enum", "anyOf", "properties", "required", "additionalProperties", "items", "$ref", "$defs", "format"}
-DESCRIBES = {"description", "title", "default", "examples", "deprecated", "readOnly", "x-google-enum-descriptions"}
+CHECKED = {
+    *("type", "enum", "anyOf", "oneOf", "properties", "required", "additionalProperties", "items", "$ref", "$defs", "format"),
+    *("minimum", "maximum", "minLength", "maxLength", "pattern"),
+}
+DESCRIBES = {"description", "title", "default", "examples", "deprecated", "readOnly", "x-google-enum-descriptions", "x-mcp-header"}
 # The formats that bound an integer, by their bits; any other format (date-time, byte) only describes a text, which the
 # app reads.
 INTEGERS = {"int32": 32, "int64": 64}
@@ -121,6 +124,14 @@ def types(schema: dict[str, Any]) -> list[str]:
     return schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
 
 
+def regex(pattern: str) -> re.Pattern[str]:
+    """A schema's pattern, which is JavaScript's, for Python's re: $ is the very end, not also before a last line break,
+    and \\d and \\w are ASCII. An re.error for one that re cannot take, or would read otherwise: \\s, but in [\\s\\S]."""
+    if re.search(r"\\s", pattern.replace(r"[\s\S]", ""), re.IGNORECASE):
+        raise re.error("\\s is not the same in JavaScript and Python")
+    return re.compile(re.sub(r"\\.|\[(?:\\.|[^\]\\])*\]|\$", lambda found: r"\Z" if found[0] == "$" else found[0], pattern), re.ASCII)
+
+
 def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any]) -> str | None:
     """What is wrong with ``value`` by ``schema``, or None. ``defs`` is the tool's schema's $defs, which $ref names.
     A text that cannot be written as UTF-8 (half an emoji) is always wrong."""
@@ -130,12 +141,26 @@ def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any])
         return found
     if "anyOf" in schema and all(problem(option, value, name, defs) for option in schema["anyOf"]):
         return f"{name}: {json.dumps(value)} matches none of the forms it may take"
+    if "oneOf" in schema and sum(not problem(option, value, name, defs) for option in schema["oneOf"]) != 1:
+        return f"{name}: {json.dumps(value)} does not match exactly one of the forms it may take"
     if "type" in schema and not any(isinstance(value, TYPES[kind]) and (kind == "boolean" or not isinstance(value, bool)) for kind in types(schema)):
         return f"{name}: must be of type {' or '.join(types(schema))}, not {json.dumps(value)}"
     if "enum" in schema and value not in schema["enum"]:
         return f"{name}: must be one of {json.dumps(schema['enum'])}, not {json.dumps(value)}"
     if schema.get("format") in INTEGERS and isinstance(value, int) and not -(limit := 2 ** (INTEGERS[schema["format"]] - 1)) <= value < limit:
         return f"{name}: {value} is out of range for {schema['format']}"
+    if isinstance(value, int | float) and not isinstance(value, bool):
+        if "minimum" in schema and not value >= schema["minimum"]:
+            return f"{name}: must be {schema['minimum']} or more, not {json.dumps(value)}"
+        if "maximum" in schema and not value <= schema["maximum"]:
+            return f"{name}: must be {schema['maximum']} or less, not {json.dumps(value)}"
+    if isinstance(value, str):
+        if len(value) < schema.get("minLength", 0):
+            return f"{name}: must have at least {schema['minLength']} characters, not {len(value)}"
+        if len(value) > schema.get("maxLength", len(value)):
+            return f"{name}: must have at most {schema['maxLength']} characters, not {len(value)}"
+        if "pattern" in schema and not regex(schema["pattern"]).search(value):
+            return f"{name}: {json.dumps(value)} does not match the pattern {schema['pattern']}"
     if isinstance(value, list):
         return next(filter(None, (problem(schema.get("items", {}), item, f"{name}[{index}]", defs) for index, item in enumerate(value))), None)
     if isinstance(value, dict):
@@ -174,8 +199,12 @@ def unchecked(schema: dict[str, Any], defs: dict[str, Any]) -> set[str]:
     odd = set(schema) - CHECKED - DESCRIBES
     odd |= {"type"} if "type" in schema and not set(types(schema)) <= set(TYPES) else set()
     odd |= {"items"} if not isinstance(schema.get("items", {}), dict) else set()
+    try:
+        regex(schema.get("pattern", ""))
+    except re.error:
+        odd |= {"pattern"}
     odd |= {"$ref"} if "$ref" in schema and schema["$ref"] not in {f"#/$defs/{name}" for name in defs} else set()
-    inner = [*schema.get("properties", {}).values(), *schema.get("$defs", {}).values(), *schema.get("anyOf", []), *(value for key in ("items", "additionalProperties") if isinstance(value := schema.get(key), dict))]
+    inner = [*schema.get("properties", {}).values(), *schema.get("$defs", {}).values(), *schema.get("anyOf", []), *schema.get("oneOf", []), *(value for key in ("items", "additionalProperties") if isinstance(value := schema.get(key), dict))]
     return odd | {keyword for part in inner for keyword in unchecked(part, defs)}
 
 
@@ -294,9 +323,9 @@ class Connectors:
         return {"jsonrpc": "2.0", "id": message["id"], "result": result}
 
     def call(self, name: str, tool: Any, arguments: Any, deep: bool = False) -> dict[str, Any]:
-        """One tool call, made and logged: MCP's result, an object also as structuredContent, and a text so when the
-        tool declares an output schema, as FastMCP wraps it. ``deep`` when :func:`cut` shortened the arguments, which are
-        then refused."""
+        """One tool call, made and logged: MCP's result, and also as structuredContent when the tool declares an
+        output schema, a text in {"result": ...} as FastMCP wraps it: MCP asks for it of every answer that is not an
+        isError. ``deep`` when :func:`cut` shortened the arguments, which are then refused."""
         with self.lock:
             if self.closed:
                 return {"content": [{"type": "text", "text": "The run has ended"}], "isError": True}
@@ -305,32 +334,34 @@ class Connectors:
             definition = next((known for known in app.connector["tools"] if known["name"] == tool), None)
             structured, failed, flagged = None, False, False
             try:
-                if definition is None:
-                    raise ToolError(f"Unknown tool: {tool!r}")
-                if deep:
-                    raise ToolError(f"Invalid arguments for tool {tool}: arguments: nested more than {DEEPEST} levels deep")
-                schema = definition["inputSchema"] if app.checks_arguments else {}
-                known = schema.get("properties", {})
-                given = app.normalize_arguments(definition, copy.deepcopy(arguments)) if isinstance(arguments, dict) else arguments
-                # A tool takes the arguments it names and no others, whether or not its schema says so.
-                if found := problem({"type": "object", **schema, "additionalProperties": not app.checks_arguments}, given, "arguments", schema.get("$defs", {})):
-                    raise ToolError(f"Invalid arguments for tool {tool}: {found}")
-                act = getattr(app, method(tool))
-                output = act(**{key: copy.deepcopy(value["default"]) for key, value in known.items() if "default" in value} | given) if app.checks_arguments else act(given)
-                app.check_state()
-                if not isinstance(output, str | dict):
-                    raise TypeError(f"it returned {output!r}, neither a text nor an object")
-                text = output if isinstance(output, str) else json.dumps(output, ensure_ascii=False)
-                if "outputSchema" in definition:
-                    structured = {"result": output} if isinstance(output, str) else output
-            except ToolError as error:
-                text, failed, flagged = str(error), True, error.flagged
-                if not error.keeps:
-                    app.state = before
-                app.check_state()
+                try:
+                    if definition is None:
+                        raise ToolError(f"Unknown tool: {tool!r}")
+                    if deep:
+                        raise ToolError(f"Invalid arguments for tool {tool}: arguments: nested more than {DEEPEST} levels deep")
+                    schema = definition["inputSchema"] if app.checks_arguments else {}
+                    known = schema.get("properties", {})
+                    given = app.normalize_arguments(definition, copy.deepcopy(arguments)) if isinstance(arguments, dict) else arguments
+                    # A tool takes the arguments it names and no others, whether or not its schema says so.
+                    if found := problem({"type": "object", **schema, "additionalProperties": not app.checks_arguments}, given, "arguments", schema.get("$defs", {})):
+                        raise ToolError(f"Invalid arguments for tool {tool}: {found}")
+                    act = getattr(app, method(tool))
+                    output = act(**{key: copy.deepcopy(value["default"]) for key, value in known.items() if "default" in value} | given) if app.checks_arguments else act(given)
+                    app.check_state()
+                    if not isinstance(output, str | dict):
+                        raise TypeError(f"it returned {output!r}, neither a text nor an object")
+                    text = output if isinstance(output, str) else json.dumps(output, ensure_ascii=False)
+                except ToolError as error:
+                    output = text = str(error)
+                    failed, flagged = True, error.flagged
+                    if not error.keeps:
+                        app.state = before
+                    app.check_state()
             except Exception as error:
                 self.failure = self.failure or f"the app {name} failed on {tool}: {type(error).__name__}: {error}"
                 text, failed, flagged = "Internal error", True, True
+            if not flagged and "outputSchema" in definition:
+                structured = {"result": output} if isinstance(output, str) else output
             with (self.folder / name / "calls.jsonl").open("a", encoding="utf-8") as log:
                 log.write(json.dumps({"tool": tool, "arguments": arguments, "result": text, "is_error": failed}) + "\n")
         return {"content": [{"type": "text", "text": text}], **({} if structured is None else {"structuredContent": structured}), "isError": flagged}
