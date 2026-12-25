@@ -23,8 +23,8 @@ Where these pages settle nothing, the choice made here is this:
   * a train that stops at several stations of a city is listed for each pair of them;
   * a transfer has 20 minutes or more in one station, 60 or more between two stations of a city, and 12 hours at most. Two
     trains are shown once, with the transfer in one station and then the longest wait first; not when a seat is left to stay on
-    the first train, or to take the second from the start on the same day. Staying on one train with two tickets (同车换乘) is shown
-    when no seat is left for the whole way. Without a sortFlag the shortest way comes first;
+    the first train, or to take the second from the start, no earlier than the first, on the same day. Staying on one train with
+    two tickets (同车换乘) is shown when no seat is left for the whole way. Without a sortFlag the shortest way comes first;
   * without showWZ a transfer needs a seat, not only standing room, in each train.
 
 The data file: ``presale_days``, ``stations`` and ``trains``.
@@ -380,7 +380,7 @@ class Railway12306(App):
                     for end in self.ends(other, stop, destinations):
                         second = self.ticket(other, after, stop, end)
                         early = other is not train and any(
-                            other["stops"][at_first]["station_code"] in origins and self.moment(other, after, at_first, 1).date() == day and self.free(self.ticket(other, after, at_first, end), standing)
+                            other["stops"][at_first]["station_code"] in origins and self.moment(train, run, at, 1) <= self.moment(other, after, at_first, 1) < start + timedelta(1) and self.free(self.ticket(other, after, at_first, end), standing)
                             for at_first in range(stop)
                         )
                         if self.free(second, standing) and not early:
