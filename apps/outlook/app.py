@@ -995,8 +995,8 @@ class Outlook(App):
         given = filled(body)
         if not given and len(body) == 1 and next(iter(body)) in lists and next(iter(body.values())) == []:
             return body
-        for key in (*lists, "subject", "location"):
-            if key in body and key not in given and filled(now[key]):
+        for key in (*lists, "subject", "location", "body"):
+            if key in body and key not in given and filled(now["bodyPreview" if key == "body" else key]):
                 how = f"to empty it, give {key} [] alone, in an update of its own" if key in lists else "it cannot be emptied here"
                 raise bad(f"Nothing was changed: {key} is given blank but holds something. Leave it out to keep it; {how}")
         if not given:
