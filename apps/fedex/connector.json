@@ -1,0 +1,277 @@
+{
+  "serverInfo": {
+    "name": "FedEx MCP Server",
+    "version": "2.14.7"
+  },
+  "tools": [
+    {
+      "name": "create_shipment",
+      "description": "Create a new FedEx shipment and return the generated tracking number.\n\nSender (shipper) + recipient each have a structured address\n(street_lines / city / state / postal_code / country_code) plus a contact\nblock (contact_name + phone). For US addresses, `state` is required and\nmust match `postal_code`; for international, `country_code` suffices.\n\nArgs:\n  sender_contact_name:   Shipper contact/person name (REQUIRED)\n  sender_street_lines:   Shipper street address, one line or \\n-separated\n  sender_city:           Shipper city (REQUIRED)\n  sender_postal_code:    Shipper postal/ZIP code (REQUIRED)\n  recipient_contact_name: Recipient contact/person name (REQUIRED)\n  recipient_street_lines: Recipient street address (REQUIRED)\n  recipient_city:        Recipient city (REQUIRED)\n  recipient_postal_code: Recipient postal/ZIP code (REQUIRED)\n  service_type: One of GROUND | EXPRESS_SAVER | 2DAY | PRIORITY_OVERNIGHT | FIRST_OVERNIGHT | INTERNATIONAL_ECONOMY\n  weight_lb: Package weight in pounds (REQUIRED)\n  sender_state / recipient_state: 2-letter US state (required when country=US)\n  sender_country_code / recipient_country_code: ISO-2 country code, default \"US\"\n  sender_phone / recipient_phone: Contact phone number (optional)\n  estimated_delivery: ISO datetime string, e.g. \"2026-04-25 17:00:00\" (optional)\n\nReturns:\n  {\"tracking_number\": \"...\", \"status\": \"LABEL_CREATED\", \"service_type\": \"...\"}",
+      "inputSchema": {
+        "properties": {
+          "sender_contact_name": {
+            "type": "string"
+          },
+          "sender_street_lines": {
+            "type": "string"
+          },
+          "sender_city": {
+            "type": "string"
+          },
+          "sender_postal_code": {
+            "type": "string"
+          },
+          "recipient_contact_name": {
+            "type": "string"
+          },
+          "recipient_street_lines": {
+            "type": "string"
+          },
+          "recipient_city": {
+            "type": "string"
+          },
+          "recipient_postal_code": {
+            "type": "string"
+          },
+          "service_type": {
+            "type": "string"
+          },
+          "weight_lb": {
+            "type": "number"
+          },
+          "sender_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sender_country_code": {
+            "default": "US",
+            "type": "string"
+          },
+          "sender_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "recipient_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "recipient_country_code": {
+            "default": "US",
+            "type": "string"
+          },
+          "recipient_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "estimated_delivery": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "sender_contact_name",
+          "sender_street_lines",
+          "sender_city",
+          "sender_postal_code",
+          "recipient_contact_name",
+          "recipient_street_lines",
+          "recipient_city",
+          "recipient_postal_code",
+          "service_type",
+          "weight_lb"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "track_shipment",
+      "description": "Look up a shipment by tracking number and return its current status + full scan history.\n\nArgs:\n  tracking_number: FedEx tracking number (REQUIRED)\n\nReturns:\n  Shipment object with ordered `events` list (label -> delivery).",
+      "inputSchema": {
+        "properties": {
+          "tracking_number": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tracking_number"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_shipments",
+      "description": "List all shipments owned by the caller's account (optionally filtered by status).\n\nArgs:\n  status: Optional filter, e.g. \"IN_TRANSIT\" / \"DELIVERED\" / \"OUT_FOR_DELIVERY\".",
+      "inputSchema": {
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "description": "Generic wrapper for non-object return types.",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      }
+    },
+    {
+      "name": "get_shipment",
+      "description": "Fetch shipment details (ownership-checked) including event history.\n\nArgs:\n  tracking_number: FedEx tracking number (REQUIRED)",
+      "inputSchema": {
+        "properties": {
+          "tracking_number": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tracking_number"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "cancel_shipment",
+      "description": "Cancel a shipment. Marks status RETURNED and appends a tracking event.\n\nArgs:\n  tracking_number: FedEx tracking number (REQUIRED)",
+      "inputSchema": {
+        "properties": {
+          "tracking_number": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tracking_number"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "validate_shipment_and_get_rates",
+      "description": "Validate origin/destination (zip + state match, basic format) and return per-service rates.\n\nDoes NOT create a shipment; call this before `create_shipment` to catch\nbad postal/state combos early and compare service rates.\n\nArgs:\n  origin_postal_code: Origin postal/ZIP code (REQUIRED)\n  destination_postal_code: Destination postal/ZIP code (REQUIRED)\n  weight_lb: Package weight in pounds (REQUIRED)\n  origin_state / destination_state: 2-letter US state (required when country=US)\n  origin_country_code / destination_country_code: ISO-2 country code, default \"US\"\n\nReturns:\n  {\n    \"valid\": bool,\n    \"errors\": [string, ...],     # empty when valid=True\n    \"rates\":  [{service_type, currency, amount, transit_days}, ...]  # empty when valid=False\n  }",
+      "inputSchema": {
+        "properties": {
+          "origin_postal_code": {
+            "type": "string"
+          },
+          "destination_postal_code": {
+            "type": "string"
+          },
+          "weight_lb": {
+            "type": "number"
+          },
+          "origin_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "origin_country_code": {
+            "default": "US",
+            "type": "string"
+          },
+          "destination_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "destination_country_code": {
+            "default": "US",
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin_postal_code",
+          "destination_postal_code",
+          "weight_lb"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    }
+  ]
+}
