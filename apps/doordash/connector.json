@@ -1,0 +1,1333 @@
+{
+  "serverInfo": {
+    "name": "doordash-cli-mcp",
+    "version": "0.1.0"
+  },
+  "tools": [
+    {
+      "name": "dd_search_restaurants",
+      "title": "Search restaurants",
+      "description": "Find nearby restaurants (dd-cli `search`). Restaurants only: for grocery/retail/pets/alcohol use dd_find_nearby_stores. Location: pass address_id (from dd_address_list) OR lat+lng; if all are omitted dd-cli falls back to a default location that may be wrong. Before routing the user into a new order, check dd_cart_list for an existing open cart at a result store.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Search text, e.g. 'sushi' or 'thai noodles'."
+          },
+          "address_id": {
+            "description": "Saved address id from dd_address_list (mutually exclusive with lat/lng).",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "limit": {
+            "description": "Max restaurants (dd-cli default 5).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "dashpass_only": {
+            "type": "boolean"
+          },
+          "price_tiers": {
+            "description": "Price tiers to include (1 lowest … 4 highest).",
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "distance_preference": {
+            "type": "string",
+            "enum": [
+              "nearby",
+              "balanced",
+              "broad"
+            ]
+          },
+          "max_eta_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search restaurants",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_find_nearby_stores",
+      "title": "Find nearby stores",
+      "description": "Discover non-restaurant stores within 16 miles (dd-cli `find-nearby-stores`): grocery (default), alcohol, convenience, pets, retail, or nv (all non-restaurant). Defaults to the account's default delivery address unless address_id or lat+lng is given. distance_meters is in meters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "vertical": {
+            "type": "string",
+            "enum": [
+              "grocery",
+              "alcohol",
+              "convenience",
+              "pets",
+              "retail",
+              "nv"
+            ]
+          },
+          "max": {
+            "description": "Max stores (dd-cli default 10).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "address_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find nearby stores",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_store_details",
+      "title": "Store details",
+      "description": "Store details (dd-cli `store-details`): name, printable_address (to disambiguate chain branches), business metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Store details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_get_menu",
+      "title": "Get restaurant menu",
+      "description": "Restaurant menu (dd-cli `menu`): menu_id, items[] with item_id, orderability, promotions. Use menu_id + item_id with dd_restaurant_item_details to see required customizations before dd_cart_add_items. For grocery/retail catalogs prefer dd_find_items.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "address_id": {
+            "description": "Saved address for promo eligibility; default address if omitted.",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get restaurant menu",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_restaurant_item_details",
+      "title": "Restaurant item details & customizations",
+      "description": "Full details for a restaurant menu item (dd-cli `restaurant-item-details`): price, description and extras[] customization groups. Pass the selected extras[].options[].option_id values as nested_options[].id in dd_cart_add_items (never extra_id).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "menu_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "item_id": {
+            "type": "string",
+            "pattern": "^(?:i_)?[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "description": "Menu item id; an 'i_' prefix from menu output is stripped automatically."
+          },
+          "address_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          }
+        },
+        "required": [
+          "store_id",
+          "menu_id",
+          "item_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Restaurant item details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_find_items",
+      "title": "Find items in a grocery/retail store",
+      "description": "Search items inside a grocery or retail store by name (dd-cli `find-items`, one --query per entry). Returns item_ids per query. Then use dd_item_details for options and menu_id. Returns empty results for restaurants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "queries": {
+            "minItems": 1,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "description": "Item names to resolve, e.g. ['milk', 'eggs']."
+          }
+        },
+        "required": [
+          "store_id",
+          "queries"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find items in store",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_item_details",
+      "title": "Grocery/retail item details",
+      "description": "Details for a grocery/retail item (dd-cli `item-details`): pricing, options, and the menu_id needed by dd_cart_add_items. Empty for restaurant items.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "item_id": {
+            "type": "string",
+            "pattern": "^(?:i_)?[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          }
+        },
+        "required": [
+          "store_id",
+          "item_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Item details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_promo_list",
+      "title": "List store promotions",
+      "description": "Campaign promotions eligible at a store for this account (dd-cli `promo list`). A per-store catalog, not cart state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List promotions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_address_list",
+      "title": "List saved addresses",
+      "description": "Saved delivery addresses (dd-cli `address list`): address_id, printable_address, label, is_default (best-effort). Read-only. Changing the account-wide default is not available by default.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List saved addresses",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_payment_method_list",
+      "title": "List saved cards",
+      "description": "Saved credit/debit cards (dd-cli `payment-method list`): brand, last4, expiry and default_payment_method_id. Cards only: wallets and gift cards are NOT listed, so an empty list does not mean no payment method. Read-only; provider ids are removed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List saved cards",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_cart_list",
+      "title": "List open carts",
+      "description": "Active (unsubmitted) carts (dd-cli `cart list`), optionally for one store. Only ONE open cart per store exists: check this before adding items without a cart_uuid.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List open carts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_cart_show",
+      "title": "Show cart",
+      "description": "Cart contents (dd-cli `cart show`): items[].id is the cart-line id (for remove/update), items[].item_id is the menu id. No pricing: use dd_order_preview.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cart_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          }
+        },
+        "required": [
+          "cart_uuid"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Show cart",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_cart_add_items",
+      "title": "Add items to cart",
+      "description": "Add items to a personal cart (dd-cli `cart add-items`). APPENDS: quantities of an identical existing line are summed. Not idempotent; never retried. Without cart_uuid, items append to the existing open cart at this store if there is one (check dd_cart_list first). Inspect item_errors[] / required_options[] in the response. Group carts and guests are intentionally not supported.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "menu_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ],
+            "description": "menu_id from dd_get_menu (restaurants) or dd_item_details / dd_build_grocery_list (grocery)."
+          },
+          "items": {
+            "minItems": 1,
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item_id": {
+                  "type": "string",
+                  "pattern": "^(?:i_)?[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                  "description": "Menu item_id (from dd_get_menu / dd_find_items)."
+                },
+                "item_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "quantity": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100,
+                  "description": "Integer count, or a decimal weight for weight-priced items."
+                },
+                "nested_options": {
+                  "maxItems": 30,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "default_handling": {
+                  "description": "Set to 'exact' when nested_options is the complete modifier selection (including an empty list).",
+                  "type": "string",
+                  "const": "exact"
+                }
+              },
+              "required": [
+                "item_id",
+                "item_name",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "cart_uuid": {
+            "description": "Existing cart to extend (recommended).",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "fulfillment": {
+            "description": "Only for a NEW cart (no cart_uuid). dd-cli default: delivery.",
+            "type": "string",
+            "enum": [
+              "delivery",
+              "pickup"
+            ]
+          }
+        },
+        "required": [
+          "store_id",
+          "menu_id",
+          "items"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "$defs": {
+          "__schema0": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
+                "description": "Option id from dd_restaurant_item_details extras[].options[].option_id (or dd_item_details)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              },
+              "options": {
+                "description": "Sub-selections for combo choices.",
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "quantity"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "title": "Add items to cart",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_cart_update_item",
+      "title": "Update a cart line (quantity/options)",
+      "description": "Change a cart line's quantity or customizations. dd-cli has no in-place update, so this runs `cart remove-item` for the line and then `cart add-items` with the new line (quantity 0 = remove only). Runs under the mutation lock and is never retried; if the re-add fails after removal, the response says so and the line stays removed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cart_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "cart_item_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
+            "description": "Cart-line id from dd_cart_show items[].id (NOT the menu item_id)."
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "menu_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,20}$"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "item": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "string",
+                "pattern": "^(?:i_)?[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                "description": "Menu item_id (from dd_get_menu / dd_find_items)."
+              },
+              "item_name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "quantity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "New total quantity for this line; 0 removes it."
+              },
+              "nested_options": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              },
+              "default_handling": {
+                "description": "Set to 'exact' when nested_options is the complete modifier selection (including an empty list).",
+                "type": "string",
+                "const": "exact"
+              }
+            },
+            "required": [
+              "item_id",
+              "item_name",
+              "quantity"
+            ],
+            "additionalProperties": false,
+            "description": "The complete desired line after the update."
+          }
+        },
+        "required": [
+          "cart_uuid",
+          "cart_item_id",
+          "store_id",
+          "menu_id",
+          "item"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "$defs": {
+          "__schema0": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
+                "description": "Option id from dd_restaurant_item_details extras[].options[].option_id (or dd_item_details)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              },
+              "options": {
+                "description": "Sub-selections for combo choices.",
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "quantity"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "annotations": {
+        "title": "Update cart line",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_cart_remove_item",
+      "title": "Remove cart line",
+      "description": "Remove one line from a cart (dd-cli `cart remove-item`). The cart_uuid stays valid.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cart_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "cart_item_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
+            "description": "Cart-line id from dd_cart_show items[].id."
+          }
+        },
+        "required": [
+          "cart_uuid",
+          "cart_item_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Remove cart line",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_cart_delete",
+      "title": "Clear (delete) cart",
+      "description": "Empty a cart and abandon it (dd-cli `cart delete`). Treat the cart_uuid as invalid afterwards; a new dd_cart_add_items without cart_uuid starts a fresh cart. Confirm with the user first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cart_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          }
+        },
+        "required": [
+          "cart_uuid"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Delete cart",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_promo_apply",
+      "title": "Apply promo code",
+      "description": "Apply a promo code to a cart (dd-cli `promo apply`). For campaign promos from dd_promo_list pass all four ids; for typed codes pass only promo_code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cart_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "promo_code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "campaign_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "ad_group_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "ad_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          }
+        },
+        "required": [
+          "cart_uuid",
+          "promo_code"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Apply promo",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_promo_remove",
+      "title": "Remove promo code",
+      "description": "Remove a previously applied promo from a cart (dd-cli `promo remove`). Pass the same values used to apply it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cart_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "promo_code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "campaign_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "ad_group_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "ad_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          }
+        },
+        "required": [
+          "cart_uuid",
+          "promo_code"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Remove promo",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_order_preview",
+      "title": "Preview order (no charge)",
+      "description": "Price a cart without charging (dd-cli `order preview`): items, fees, taxes, credits, total (quote.net_total_before_tip), delivery address, fulfillment mode, ETA and tip suggestions. Read-only UNLESS fulfillment is passed: fulfillment permanently switches the cart between delivery and pickup, so only pass it when the user explicitly asked to switch. Show the user the items, total, delivery address and fulfillment mode. If preview fails or items were silently dropped (e.g. after reorder), stop and tell the user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cart_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "scheduled_time": {
+            "description": "ISO 8601 with timezone. Omit for ASAP.",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d{1,6})?)?(?:Z|[+-]\\d{2}:\\d{2})$"
+          },
+          "fulfillment": {
+            "description": "MUTATES the cart's mode. Only when the user explicitly asks to switch.",
+            "type": "string",
+            "enum": [
+              "delivery",
+              "pickup"
+            ]
+          },
+          "priority": {
+            "description": "Quote Priority (paid express) delivery. Not with scheduled_time or pickup.",
+            "type": "boolean"
+          },
+          "include_work_benefits": {
+            "type": "boolean"
+          },
+          "selected_budget_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "no_apply_credits": {
+            "description": "Only when the user explicitly opts out of credits.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cart_uuid"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Preview order",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_order_history",
+      "title": "Order history",
+      "description": "Recent past orders (dd-cli `order history`): order_uuid, store, items, fulfillment_type, is_reorderable, page_full. Defaults 50 orders / 90 days. Can omit very recent orders.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "max": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "days": {
+            "description": "0 = gateway's 30-day fallback.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 365
+          },
+          "include_group_orders": {
+            "type": "boolean"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Order history",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_order_status",
+      "title": "Order status",
+      "description": "Status of a submitted order (dd-cli `order status`): pending, action_required, order_declined, placed, scheduled, … completed, cancelled. One check per call; poll at most every 15 s and stop on a terminal status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          }
+        },
+        "required": [
+          "order_uuid"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Order status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_order_receipt",
+      "title": "Order receipt / details",
+      "description": "Itemized receipt for one past order (dd-cli `order receipt`): line items, fees, tax, tip, total, card last4. Sensitive.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          }
+        },
+        "required": [
+          "order_uuid"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Order receipt",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_order_reorder",
+      "title": "Reorder into a new cart (no charge)",
+      "description": "Create a NEW cart from a past order (dd-cli `order reorder`). Does not charge. The cart inherits the original fulfillment mode (a past pickup lands as pickup) and items can drop silently. Check dd_cart_list for an existing cart at that store first. Then run dd_order_preview (without fulfillment) and compare items with the original order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          }
+        },
+        "required": [
+          "order_uuid"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Reorder to cart",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_address_find",
+      "title": "Resolve a new address",
+      "description": "Resolve a typed street address into candidates with place_id (dd-cli `address find`). Saves nothing. Opt-in tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Complete street address."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Resolve address",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_address_add",
+      "title": "Add address and make it the ACCOUNT-WIDE default",
+      "description": "Save a confirmed address AND make it the account-wide default for the app, web and CLI (dd-cli `address add --yes`). Does not dedupe: prefer dd_address_set for saved addresses. Requires confirm_account_wide_change=true after the user confirmed the exact address. Opt-in tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "address_type": {
+            "type": "string",
+            "enum": [
+              "house",
+              "apartment",
+              "hotel",
+              "office",
+              "other"
+            ]
+          },
+          "subpremise": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "delivery_instructions": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "confirm_account_wide_change": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "place_id",
+          "confirm_account_wide_change"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Add default address",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_address_set",
+      "title": "Set ACCOUNT-WIDE default address",
+      "description": "Change the account-wide default delivery address used by the app, web and every CLI command (dd-cli `address set --yes`). Requires confirm_account_wide_change=true after the user confirmed. Existing carts may keep their old address. Opt-in tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "confirm_account_wide_change": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "address_id",
+          "confirm_account_wide_change"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Set default address",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dd_order_submit",
+      "title": "PLACE ORDER — charges real money",
+      "description": "DESTRUCTIVE, REAL MONEY: places the order and immediately charges the account's default payment method (dd-cli `order submit --yes`). Not idempotent and never retried. Requirements enforced by this server: confirm_live_charge=true; tip_cents between 0 and 2000 (exactly 0 when the previewed quote is pickup); approved_total_cents equal to the previewed net_total_before_tip the user approved; a fresh successful dd_order_preview of this cart in this session with the SAME scheduled_time, fulfillment, priority and no_apply_credits; the preview did NOT use a work budget or work benefits (budget-backed orders must go through dd_order_checkout_url); not a group cart; and the cart was not already submitted by this server process. Only call after the user explicitly approved the total, tip and payment method. Then poll dd_order_status; on timeout NEVER resubmit. Prefer dd_order_checkout_url.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cart_uuid": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+          },
+          "tip_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000,
+            "description": "Dasher tip in CENTS (500 = $5.00). Max 2000. Pickup: must be 0."
+          },
+          "approved_total_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000,
+            "description": "The previewed quote.net_total_before_tip.unit_amount (cents) the user approved. Must match the last preview exactly."
+          },
+          "confirm_live_charge": {
+            "type": "boolean",
+            "const": true,
+            "description": "Must be true: the user explicitly approved a real charge."
+          },
+          "scheduled_time": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d{1,6})?)?(?:Z|[+-]\\d{2}:\\d{2})$"
+          },
+          "fulfillment": {
+            "type": "string",
+            "enum": [
+              "delivery",
+              "pickup"
+            ]
+          },
+          "priority": {
+            "type": "boolean"
+          },
+          "no_apply_credits": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cart_uuid",
+          "tip_cents",
+          "approved_total_cents",
+          "confirm_live_charge"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Place order (real money)",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}
