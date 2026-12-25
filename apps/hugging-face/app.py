@@ -14,8 +14,9 @@ huggingface.co/docs/hub, read on 2026-12-25:
     base_model, and arxiv:ID for a paper it links to (model-cards, datasets-cards);
   * the files of a gated repository are for those who were given access (models-gated).
 
-Refused by name: papers, buckets, collections, documentation, pictures (attach), branches but main and the pull requests', older
-commits, hardware, protected Spaces, and the sorts by size, name and 30-day likes.
+What is not here is cut from the copied descriptions and arguments, which are otherwise word for word: papers, buckets, collections,
+documentation, pictures (attach), hardware, protected Spaces, and the sorts by upvotes, size, name and 30-day likes. Their hf:// addresses,
+branches but main and the pull requests' and older commits are refused by name.
 
 Where they document nothing, or the connector would mislead, the choice made here is this:
 
@@ -72,7 +73,7 @@ def listed(value: dict) -> dict:
 
 FILES = by_name({"anyOf": [TEXT, record({"size": COUNT}, sha256={"type": "string", "pattern": "^[0-9a-f]{64}$"})]})
 COMMITS = listed(record({"oid": OID, "title": TEXT, "author": TEXT, "at": TIME}, description=TEXT))
-REPO = {"private": YES, "likes": COUNT, "trending": COUNT, "tags": listed(TEXT), "commits": COMMITS, 
+REPO = {"private": YES, "likes": COUNT, "trending": COUNT, "tags": listed(TEXT), "commits": COMMITS,
         "pull_requests": listed(record({"number": {"type": "integer", "minimum": 1}, "title": TEXT, "author": TEXT, "created": TIME, "files": FILES}, description=TEXT, commits=COMMITS))}
 COUNTED = {"downloads": COUNT, "downloads_all_time": COUNT, "gated": {"enum": ["auto", "manual"]}, "access": YES}
 MADE = {"files": FILES, "created": TIME, "modified": TIME}
@@ -86,9 +87,9 @@ DATA = record({
 KINDS = {"models": "model", "datasets": "dataset", "spaces": "space"}
 # The tags the card gives, which the data's own tags may not contradict.
 CARD_TAGS = ("license:", "language:", "task_categories:", "arxiv:", "base_model:", "dataset:")
-SORTS = {"trending": "trending", "trendingScore": "trending", "upvotes": "trending", "downloads": "downloads", "likes": "likes", "createdAt": "created", "lastModified": "modified"}
-TYPES = {"file", "dir", "repo", "bucket", "collection", "paper", "link"}
-ALIASES = {"f": "file", "d": "dir", "l": "link", "model": "repo", "dataset": "repo", "space": "repo"}
+SORTS = {"trending": "trending", "trendingScore": "trending", "downloads": "downloads", "likes": "likes", "createdAt": "created", "lastModified": "modified"}
+TYPES = {"file", "dir", "repo"}
+ALIASES = {"f": "file", "d": "dir", "model": "repo", "dataset": "repo", "space": "repo"}
 # The options of each command, by what they set; the ones in capitals take no value, the ones in WHOLE a whole number.
 LIMIT, TYPE = {"-limit": "limit", "--limit": "limit"}, {"-type": "type", "--type": "type", "--entry-type": "type"}
 RECURSIVE, WHOLE = dict.fromkeys(("-R", "-r", "--recursive"), "RECURSIVE"), {"limit", "offset", "max_bytes"}
@@ -436,8 +437,6 @@ class HuggingFace(App):
         return {"results": results}
 
     def operate(self, cmd: str, args: list[str]) -> dict:
-        if cmd == "attach":
-            raise unsupported("attach is not available here: no picture can be shown; stat gives a file's size")
         words, given = options(cmd, args)
         uri = address(words[0])
         if cmd in ("cat", "stat") and len(words) == 2:
@@ -757,7 +756,7 @@ class HuggingFace(App):
     def page(kind: str, name: str) -> str:
         return f"https://huggingface.co/{'' if kind == 'models' else kind + '/'}{name}"
 
-    def create_repo(self, uri: str, source_uri: str = "", visibility: str = "", private: bool | None = None, sdk: str = "", hardware: str = "") -> dict:
+    def create_repo(self, uri: str, source_uri: str = "", visibility: str = "", private: bool | None = None, sdk: str = "") -> dict:
         def named(given: str, field: str) -> tuple[str, str]:
             kind, name, revision, path = self.place(given) if (parts := split(given)) and parts[0] in KINDS else ("", "", "", "")
             if "/" not in name or revision or path:
@@ -765,14 +764,10 @@ class HuggingFace(App):
             return kind, name
 
         kind, name = named(uri, "uri")
-        if hardware:
-            raise ToolError("hardware is not available here; a Space starts on the free cpu-basic when hardware is left out" if kind == "spaces" else "hardware is only valid for Space repositories.")
         if sdk and kind != "spaces":
             raise ToolError("sdk is only valid for Space repositories.")
         if visibility and private is not None:
             raise ToolError("Set either visibility or private, not both.")
-        if visibility == "protected":
-            raise ToolError("visibility protected is not available here: it is only for Spaces of paid plans. Use public or private")
         self.owns(name)
         owner, title = name.split("/")
         owner = next(one for one in (self.state["user"], *self.state["orgs"]) if one.lower() == owner.lower())

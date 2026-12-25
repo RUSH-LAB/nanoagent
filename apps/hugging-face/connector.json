@@ -570,7 +570,7 @@
   {
    "name": "create_repo",
    "title": "Create Hugging Face Repository",
-   "description": "Create a Hugging Face model, dataset, Space, or bucket repository using an hf:// destination URI. Set source_uri to duplicate an existing model, dataset, or Space server-side.",
+   "description": "Create a Hugging Face model, dataset, or Space repository using an hf:// destination URI. Set source_uri to duplicate an existing model, dataset, or Space server-side.",
    "inputSchema": {
     "type": "object",
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -578,7 +578,7 @@
      "uri": {
       "type": "string",
       "minLength": 1,
-      "description": "Destination repo URI in the form hf://models|datasets|spaces|buckets/OWNER/NAME."
+      "description": "Destination repo URI in the form hf://models|datasets|spaces/OWNER/NAME."
      },
      "source_uri": {
       "description": "Optional source repo URI to duplicate, in the form hf://models|datasets|spaces/OWNER/NAME. Must use the same repo type as uri.",
@@ -586,12 +586,11 @@
       "minLength": 1
      },
      "visibility": {
-      "description": "Visibility for the new repo: public, private, or protected (Spaces only). Omit to use the owner's default visibility, or to preserve the source visibility when duplicating.",
+      "description": "Visibility for the new repo: public or private. Omit to use the owner's default visibility, or to preserve the source visibility when duplicating.",
       "type": "string",
       "enum": [
        "public",
-       "private",
-       "protected"
+       "private"
       ]
      },
      "private": {
@@ -607,11 +606,6 @@
        "docker",
        "static"
       ]
-     },
-     "hardware": {
-      "description": "Space hardware to start on, for new or duplicated Spaces only (rejected for other repo types). Omit for the free cpu-basic. Examples: cpu-upgrade, zero-a10g, t4-small, t4-medium, l4x1, l4x4, l40sx1, l40sx4, l40sx8, a10g-small, a10g-large, a10g-largex2, a10g-largex4, a100-large, a100x4, a100x8, rtx-pro-6000, rtx-pro-6000x2, rtx-pro-6000x4, rtx-pro-6000x8. Use zero-a10g for ZeroGPU, which needs sdk gradio (the default for new ZeroGPU Spaces) and a PRO account (or a Team/Enterprise plan for an org-owned Space). suggested_hardware in the README does NOT set the hardware; only this parameter does. Paid flavors bill the owner from creation.",
-      "type": "string",
-      "minLength": 1
      }
     },
     "required": [
@@ -779,8 +773,8 @@
   },
   {
    "name": "hf_fs",
-   "title": "Hugging Face Hub: Find, use and view models, datasets, spaces, buckets, papers, documentation and collections. Get daily papers reports, and browse trending content. ",
-   "description": "When to use: Hugging Face Hub models, datasets, Spaces, collections, papers, daily papers, today's trending models, current paper leaderboard, docs; list and read repository files, model and dataset cards (README, license).\n\nExamples:\n  {\"operations\":[{\"cmd\":\"ls\",\"args\":[\"hf://models/trending\",\"--limit\",\"10\"]}]}\n  {\"operations\":[{\"cmd\":\"ls\",\"args\":[\"hf://papers/trending\"]}]}\n  {\"operations\":[{\"cmd\":\"ls\",\"args\":[\"hf://papers/daily/latest\"]}]}\n  {\"operations\":[{\"cmd\":\"cat\",\"args\":[\"hf://papers/2501.00001/paper.md\"]}]}\n  {\"operations\":[{\"cmd\":\"search\",\"args\":[\"hf://models\",\"--tag\",\"base_model:finetune:org/repo\"]}]}\n\nUse hf_fs for Hugging Face Hub filesystem operations. Call it with operations, an array of {cmd, args} items; multiple operations may be submitted together.\n\nUsage:\n  {\"operations\":[{\"cmd\":\"ls\",\"args\":[\"hf://models/org/repo\"]}]}\n\nGrammar; each string below is one args array item:\n  ls     URI [--recursive] [--glob GLOB] [--type TYPE] [--sort SORT] [--limit N]\n  cat    URI [--offset N] [--max-bytes N]\n  attach URI [--max-bytes N]\n  stat   URI\n  find   URI [--name GLOB] [--path GLOB] [--type TYPE] [--limit N]\n  search URI [QUERY] [--type TYPE] [--sort SORT] [--tag TAG] [--kind mcp] [--limit N]\n\nCOMMAND = ls|cat|attach|stat|find|search.\nTYPE = file|dir|repo|bucket|collection|paper|link.\nSORT = createdAt|downloads|likes|lastModified|likes30d|trendingScore|mainSize|id|trending|upvotes.\nURI is a canonical hf:// URI. QUERY and GLOB are each one string.\n\nUse search for resource discovery, not repository-content search; ls for a known directory, find for recursive file discovery by name/path (not file contents), stat for filesystem metadata or an uncertain target type, cat for text contents, and attach for a complete JPEG, PNG, or WebP image. When the request gives an exact text-file URI, use cat directly; do not add ls or stat first. stat does not read the contents of JSON, Markdown, or other text files.\n\nSearch scopes: hf://models[/OWNER], hf://datasets[/OWNER], hf://spaces[/OWNER], hf://collections[/OWNER], hf://papers, and hf://docs[/...]. Repository and repository-file scopes are not supported: search a resource root or owner scope to discover resources; use find for file discovery within a repository or cat for a known text file. Paper and documentation search require QUERY. --tag filters models, datasets, and Spaces by Hub tag (repeatable; all must match) and applies only to hf://models|datasets|spaces[/OWNER]; omit QUERY when the tag already identifies the target, because QUERY also filters repository names. Derived models carry base_model:ID and base_model:RELATION:ID tags, where RELATION is finetune, adapter, merge, or quantized. --kind applies only to hf://spaces[/OWNER]; the only valid --kind value is mcp, which selects MCP Spaces. Tag families are documented at hf://README.md.\nUse ls hf://models/trending, hf://datasets/trending, hf://spaces/trending, or hf://papers/trending for trending listings.\nhf://papers/ID is a paper directory, not paper text. Use cat hf://papers/ID/paper.md for paper text and cat hf://papers/ID/metadata.json for metadata. No preliminary listing is needed for these known paths. Use ls hf://papers/ID to discover other resources.\nOmit --limit, --sort, and --type unless the request requires them. Limits and path-specific behavior are documented at hf://README.md. Issue one hf_fs call.\n\nLinks: hf://models|datasets|spaces/OWNER/NAME/PATH maps to https://huggingface.co[/datasets|/spaces]/OWNER/NAME/resolve/main/PATH (buckets: https://huggingface.co/buckets/OWNER/NAME/resolve/PATH); URL-encode each path segment. arXiv ids (for example 2502.16161) link papers, models and datasets.",
+   "title": "Hugging Face Hub: Find, use and view models, datasets and spaces. Browse trending content.",
+   "description": "When to use: Hugging Face Hub models, datasets, Spaces, today's trending models; list and read repository files, model and dataset cards (README, license).\n\nExamples:\n  {\"operations\":[{\"cmd\":\"ls\",\"args\":[\"hf://models/trending\",\"--limit\",\"10\"]}]}\n  {\"operations\":[{\"cmd\":\"search\",\"args\":[\"hf://models\",\"--tag\",\"base_model:finetune:org/repo\"]}]}\n\nUse hf_fs for Hugging Face Hub filesystem operations. Call it with operations, an array of {cmd, args} items; multiple operations may be submitted together.\n\nUsage:\n  {\"operations\":[{\"cmd\":\"ls\",\"args\":[\"hf://models/org/repo\"]}]}\n\nGrammar; each string below is one args array item:\n  ls     URI [--recursive] [--glob GLOB] [--type TYPE] [--sort SORT] [--limit N]\n  cat    URI [--offset N] [--max-bytes N]\n  stat   URI\n  find   URI [--name GLOB] [--path GLOB] [--type TYPE] [--limit N]\n  search URI [QUERY] [--type TYPE] [--sort SORT] [--tag TAG] [--kind mcp] [--limit N]\n\nCOMMAND = ls|cat|stat|find|search.\nTYPE = file|dir|repo.\nSORT = createdAt|downloads|likes|lastModified|trendingScore|trending.\nURI is a canonical hf:// URI. QUERY and GLOB are each one string.\n\nUse search for resource discovery, not repository-content search; ls for a known directory, find for recursive file discovery by name/path (not file contents), stat for filesystem metadata or an uncertain target type, and cat for text contents. When the request gives an exact text-file URI, use cat directly; do not add ls or stat first. stat does not read the contents of JSON, Markdown, or other text files.\n\nSearch scopes: hf://models[/OWNER], hf://datasets[/OWNER], and hf://spaces[/OWNER]. Repository and repository-file scopes are not supported: search a resource root or owner scope to discover resources; use find for file discovery within a repository or cat for a known text file. --tag filters models, datasets, and Spaces by Hub tag (repeatable; all must match) and applies only to hf://models|datasets|spaces[/OWNER]; omit QUERY when the tag already identifies the target, because QUERY also filters repository names. Derived models carry base_model:ID and base_model:RELATION:ID tags, where RELATION is finetune, adapter, merge, or quantized. --kind applies only to hf://spaces[/OWNER]; the only valid --kind value is mcp, which selects MCP Spaces. Tag families are documented at hf://README.md.\nUse ls hf://models/trending, hf://datasets/trending, or hf://spaces/trending for trending listings.\nOmit --limit, --sort, and --type unless the request requires them. Limits and path-specific behavior are documented at hf://README.md. Issue one hf_fs call.\n\nLinks: hf://models|datasets|spaces/OWNER/NAME/PATH maps to https://huggingface.co[/datasets|/spaces]/OWNER/NAME/resolve/main/PATH; URL-encode each path segment. arXiv ids (for example 2502.16161) link models and datasets.",
    "inputSchema": {
     "type": "object",
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -797,7 +791,6 @@
          "enum": [
           "ls",
           "cat",
-          "attach",
           "stat",
           "find",
           "search"
@@ -826,7 +819,7 @@
     "additionalProperties": false
    },
    "annotations": {
-    "title": "Hugging Face Hub: Find, use and view models, datasets, spaces, buckets, papers, documentation and collections. Get daily papers reports, and browse trending content. ",
+    "title": "Hugging Face Hub: Find, use and view models, datasets and spaces. Browse trending content.",
     "destructiveHint": false,
     "idempotentHint": false,
     "readOnlyHint": true,
@@ -1260,7 +1253,7 @@
   {
    "name": "hf_fs_write",
    "title": "Hugging Face File Writes",
-   "description": "Write or remove files in Hugging Face repositories and buckets.\n\nGrammar; each token below is one args array element:\n  put URI [--base64] [(-m|--message) MESSAGE] [--description DESCRIPTION]\n          [--branch BRANCH] [--create-pr] [--parent-commit SHA]\n  rm  URI [(-m|--message) MESSAGE] [--description DESCRIPTION]\n          [--branch BRANCH] [--create-pr] [--parent-commit SHA]\n\nURI must be an hf://models|datasets|spaces|buckets/OWNER/NAME/PATH file URI.\nFor put, provide file data in the separate content field. Content is UTF-8 text unless --base64 is present.\nUse --create-pr to propose a change when direct repository writes are unavailable or undesirable.\nBranches, pull requests, descriptions, and parent commits are not supported for buckets.\nA URI '@revision' and --branch are equivalent; do not specify conflicting values.\n--parent-commit must be a full Git commit SHA (40 or 64 hex characters) and prevents overwriting concurrent changes.\nNo pipes, redirects, shell expansion, or multiple commands.",
+   "description": "Write or remove files in Hugging Face repositories.\n\nGrammar; each token below is one args array element:\n  put URI [--base64] [(-m|--message) MESSAGE] [--description DESCRIPTION]\n          [--branch BRANCH] [--create-pr] [--parent-commit SHA]\n  rm  URI [(-m|--message) MESSAGE] [--description DESCRIPTION]\n          [--branch BRANCH] [--create-pr] [--parent-commit SHA]\n\nURI must be an hf://models|datasets|spaces/OWNER/NAME/PATH file URI.\nFor put, provide file data in the separate content field. Content is UTF-8 text unless --base64 is present.\nUse --create-pr to propose a change when direct repository writes are unavailable or undesirable.\nBRANCH = main|refs/pr/N.\nA URI '@revision' and --branch are equivalent; do not specify conflicting values.\n--parent-commit must be a full Git commit SHA (40 or 64 hex characters) and prevents overwriting concurrent changes.\nNo pipes, redirects, shell expansion, or multiple commands.",
    "inputSchema": {
     "type": "object",
     "$schema": "https://json-schema.org/draft/2020-12/schema",
