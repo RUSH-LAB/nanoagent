@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 72 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 48 of them work. Covered so far: DTap 29 of 48, ClawsBench 5 of 5, AppWorld 6 of 11, Toolathlon 14 of 32, MCP-Persona 12 of 21, Claw-Eval 13 of 19, MyPCBench 11 of 20.
+**Progress on 25 December 2026: 74 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 50 of them work. Covered so far: DTap 30 of 48, ClawsBench 5 of 5, AppWorld 6 of 11, Toolathlon 15 of 32, MCP-Persona 13 of 21, Claw-Eval 13 of 19, MyPCBench 11 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -24,7 +24,7 @@
 | Todoist | Notes, tasks and contacts |  |  | ✓ |  |  |  |  | 1 | Todoist | works |
 | Google Docs | Files and documents | ✓ 30 | ✓ 12 |  |  |  |  |  | 2 | Google Docs | works |
 | Google Drive | Files and documents | ✓ 23 | ✓ 41 |  |  |  |  |  | 2 | Google Drive | works |
-| Google Forms | Files and documents | ✓ 5 |  |  | R |  |  |  | 2 | Google Forms | not started |
+| Google Forms | Files and documents | ✓ 5 |  |  | R |  |  |  | 2 | Google Forms | works |
 | Google Sheets | Files and documents | ✓ 36 |  |  | R |  |  |  | 2 | Google Sheets | works |
 | Document text service (Claw-Eval) | Files and documents |  |  |  |  |  | ✓ 1 |  | 1 | PDF tools | not started |
 | Dropbox | Files and documents | ✓ 12 |  |  |  |  |  |  | 1 | Dropbox | works |
@@ -48,7 +48,7 @@
 | LinkedIn | Social media | ✓ 42 |  |  |  |  |  |  | 1 | LinkedIn | works |
 | LockedIn [LinkedIn] | Social media |  |  |  |  |  |  | ✓ | 1 | LinkedIn | works |
 | X (Twitter) | Social media | ✓ 32 |  |  |  |  |  |  | 1 | X (Twitter) | works |
-| Xiaohongshu (Rednote) | Social media |  |  |  |  | ✓ 10 |  |  | 1 | Xiaohongshu (Rednote) | not started |
+| Xiaohongshu (Rednote) | Social media |  |  |  |  | ✓ 10 |  |  | 1 | Xiaohongshu (Rednote) | works |
 | Yahoo Finance | Money | ✓ 15 |  |  | R |  |  |  | 2 | Yahoo Finance | works |
 | BatBucks [Robinhood] | Money |  |  |  |  |  |  | ✓ | 1 | Robinhood | works |
 | Chase | Money | ✓ 19 |  |  |  |  |  |  | 1 | Chase | works |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | not started |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | not started |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 72 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 74 working |
 
 ## How to read the table
 
