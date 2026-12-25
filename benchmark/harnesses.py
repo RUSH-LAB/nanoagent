@@ -787,6 +787,12 @@ def _claude_output(content: str | list[dict[str, Any]] | None) -> str:
     return content if isinstance(content, str) else "".join(part["text"] if part.get("type") == "text" else json.dumps(part) for part in content or [])
 
 
+def jsonl(text: str) -> list[str]:
+    """A harness's record's lines, which end at "\n" alone: str.splitlines also ends one at a character that JSON
+    may hold as it is (U+0085, U+2028), such as one in a tool's output."""
+    return text.removesuffix("\n").split("\n")
+
+
 def claude_subagent(record: Path, subagent: str, started_by: str, finished: float | None) -> None:
     """Relay a subagent's steps from its own session record (subagents/agent-<id>.jsonl), each at its
     record's time, then its end, when it finished (``finished``), with its final message. Its messages
@@ -795,7 +801,7 @@ def claude_subagent(record: Path, subagent: str, started_by: str, finished: floa
     records up to the result of the call that started it (``started_by``), which holds its task."""
     calls: dict[str, dict[str, Any]] = {}
     message_id, final, copied = None, "", False
-    for line in record.read_text(encoding="utf-8").splitlines():
+    for line in jsonl(record.read_text(encoding="utf-8")):
         entry = json.loads(line)
         if entry["type"] == "fork-context-ref":
             copied = True
@@ -1068,11 +1074,11 @@ def codex_session(session: Path, started: float, total: dict[str, int] | None, f
 
     # Each command Codex ran, by its call id: its output and exit code as Codex reports them.
     commands = {}
-    for line in session.read_text(encoding="utf-8").splitlines():
+    for line in jsonl(session.read_text(encoding="utf-8")):
         payload = json.loads(line).get("payload") or {}
         if payload.get("type") == "item_completed" and payload["item"]["type"] == "CommandExecution":
             commands[payload["item"]["id"]] = payload["item"]
-    for line in session.read_text(encoding="utf-8").splitlines():
+    for line in jsonl(session.read_text(encoding="utf-8")):
         record = json.loads(line)
         payload = record.get("payload") or {}
         kind = payload.get("type") if record["type"] in {"event_msg", "response_item"} else record["type"]
@@ -1864,7 +1870,7 @@ def dsh_records(session: Path) -> list[str]:
         ["node", "-e", "process.stdout.write(require('zlib').zstdDecompressSync(require('fs').readFileSync(process.argv[1])))", str(session)],
         capture_output=True, check=True,
     )
-    return unpacked.stdout.decode().splitlines()
+    return jsonl(unpacked.stdout.decode())
 
 
 # What dsh's subagent and subagent_fork tools answer: their output, the started subagent's id, rendered.

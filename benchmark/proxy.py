@@ -267,8 +267,9 @@ def pinned(path: str, body: dict[str, Any], provider: str, effort: str, max_outp
 
 
 def events(text: str) -> list[dict[str, Any]]:
-    """A streamed response's events: the JSON of each ``data:`` line, but the closing ``[DONE]``."""
-    return [json.loads(line[5:]) for line in text.splitlines() if line.startswith("data:") and line[5:].strip() not in {"", "[DONE]"}]
+    """A streamed response's events: the JSON of each ``data:`` line, but the closing ``[DONE]``. A line ends at "\n", not
+    at the other characters str.splitlines knows (U+0085, U+2028), which JSON may hold as they are."""
+    return [json.loads(line[5:]) for line in text.split("\n") if line.startswith("data:") and line[5:].strip() not in {"", "[DONE]"}]
 
 
 def answer(call: dict[str, Any], data: bytes) -> tuple[bool, list[dict[str, Any]]]:
