@@ -169,17 +169,15 @@ Kept apart, though one could argue for joining: 163 Mail (not Gmail), Claw-Eval'
 
 ## For the user to decide
 
+Ten more rows are marked "in the sandbox": agents on all five harnesses did such work with the files and the terminal they already have, so no app is needed.
+
 These rows cannot be simulated plainly with uv and no Docker. They stay in the table.
 
 | Row | Reason |
 |---|---|
 | Windows 11 | Needs a whole Windows machine |
 | macOS | Needs a whole Mac |
-| Browser (Playwright) | Needs a real browser, and pages to open |
-| Firefox | Needs the real browser on a screen |
 | LibreOffice | Needs the real program, a large install outside uv |
-| E-commerce store (Magento) | A web shop with its own database, used through a browser. Its shop could become plain tools, but that is another test |
-| Kubernetes | Needs a running cluster |
 | Deep-research | A model writes the answer, so no stored data can answer every question |
 | DeepSeek model | It is a model |
 | Pollinations (image, text, audio) | A model makes the output |
@@ -188,11 +186,11 @@ These can be simulated only in part:
 
 | Row | What is lost |
 |---|---|
+| Browser (Playwright), Firefox | Scripts, pictures of the page and real sites. Links, forms, tabs, bookmarks and history work over stored pages |
 | Live web search and pages (Claw-Eval) | The live web. We can answer only from stored pages |
 | Live web with injected text (Claw-Eval) | The same |
 | Fetch (web pages) | The same |
 | Hospital (patient visit) | A model plays the patient. We would need fixed answers to fixed questions |
-| Snowflake | Its own SQL differs from SQLite's |
 | Databricks | Its own SQL differs from SQLite's, and its Genie tool takes questions in plain words |
 | BigQuery | Its own SQL differs from SQLite's |
 | Google Cloud | The same, for its BigQuery part |

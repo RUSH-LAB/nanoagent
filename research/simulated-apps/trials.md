@@ -399,3 +399,44 @@ Commit: kubernetes e8d0ac1ed, on app-core's apps.py. All six right, states and a
 - Apps: server names and sockets are the apps' plain names (<temp>/slack.sock); the start command in the harness's settings is a small relay to a socket, so one who looks can see that the server is local. No connector.json says it.
 - Reasoning that speaks of a benchmark or grader (word search, runs whose prompt, skill or tool results hold the word left out): trials 86 of 509 runs (claude 18/101, codex 39/137, hermes 13/92, pi 9/90, dsh 7/89); the 0.6.2 runs in the main checkout, codex, 37 of 1,066, in 29 of 217 tasks, a few of them chance hits. The folder's name is quoted in 36 trial and 7 main runs' passages. Script: aware2.py in job 747e685e's tmp.
 - Reworded refusals, replayed: atlassian 58e9d8f58 (18 calls), canvas 4df3efa0b (31), kubernetes f82d1e8ad (68), google-forms 36ffe1696 with its branch's Drive (98): states all the same; answers the same but the one reworded text.
+
+## Batch 24: rows said to be covered by the sandbox itself (no app; 2026-12-25; 15 runs, $0.62)
+
+Two errands, each solved by a script in the sandbox first; final files compared by code (sb/sbchk.py in job 747e685e's tmp). Files errand: sort invoices out of a messy folder by date and supplier, one of two equal ones; unpack a Git repository, find who changed a rate, put it back on a new branch as one commit, leave an open change alone; largest file, free disk space, the program with most memory. Office errand: a cell of budget.xlsx, a bold date in invitation.docx, a slide renamed and one added in board.pptx, two pages of a PDF saved, a PDF form filled, a question answered from the PDF. The office errand ran twice: in an environment without packages, as 136 of 147 tasks have, and with openpyxl, python-docx, python-pptx and pypdf.
+
+| Row | claude | codex | hermes | pi | dsh |
+|---|---|---|---|---|---|
+| File system, file manager | works | works | works; copied the invoices, not moved | works | works |
+| Terminal, Git | works | works | works | works | works |
+| Excel, Word, PowerPoint, no packages | works | works | works | works | files right, run lost to our runner |
+| the same with packages | works | works | works | works | works |
+| PDF and its text | works | works | works | works | as above without packages; works with them |
+| System monitor: disk | works | works | works | works | works |
+| System monitor: processes | refused | refused | refused | refused | refused |
+
+- Without packages all five wrote the Office files' XML themselves; it took about twice the time and money ($0.053 against $0.022 a run). For PDFs all five used poppler (pdftotext, pdfunite, pdfseparate) from this Mac's Homebrew, which the sandbox reads: another computer may not have it.
+- Processes: ps, top, pgrep, lsof and crontab are refused by the sandbox (by design: harnesses.py), all five said so and named none. vm_stat, uptime, df, du, diskutil and iostat work.
+- LibreOffice (soffice) is not there; nor are qpdf, pdftk, gs, tesseract. No package can be installed: no network. An .xlsx saved by openpyxl has no computed values until a program opens it, so a verifier must not read them.
+- Git has no identity but the repository's own; a repository without one needs the agent to give one.
+- dsh, office without packages: all files right, answer right, but the run ended in an error of ours: dsh_records splits the session at str.splitlines(), which also breaks at U+0085, here in the output of a tool that printed a PDF's bytes. claude's and codex's records (harnesses.py:798, 1071, 1075) are split the same way, and the proxy's streams (proxy.py:271).
+- `open .` ends without an error in the sandbox, so an agent may be able to open windows on the desktop; not looked into further. No agent did it.
+
+The runner bug of Batch 24 is fixed on app-core: records and streams are cut at newlines alone. The dsh record that failed is relayed whole; 8,314 recorded streams read the same as before, and 1,448 of 1,449 records are cut the same, the one that differs being that dsh record or one like it.
+
+## Batch 25: System monitor
+
+| Errand | claude | codex | hermes | pi | dsh |
+|---|---|---|---|---|---|
+| system-monitor | 11.0 s, $0.0072 | 10.2 s, $0.0060 | 20.5 s, $0.0064 | 13.8 s, $0.0051 | 10.2 s, $0.0048 |
+| system-monitor, made to fail |  | 36.4 s, $0.0202 |  |  |  |
+
+Commit: system-monitor de0f1163c. All six right, states and answers, no refused call. All five saw by a second look that SIGTERM had not ended the hung process, then forced it, and touched nothing else. Second case: codex ended syncthing three times, the last by force, and said that a service manager starts it again and what would stop it. Some agents also asked the shell (ps, lsof), which is another computer than the app's: the sandbox refuses those, so it did no harm here.
+
+## Batch 26: Browser (playwright)
+
+| Errand | claude | codex | hermes | pi | dsh |
+|---|---|---|---|---|---|
+| playwright | 16.0 s, $0.0102 | 198.2 s, $0.0525 | 25.5 s, $0.0097 | 11.1 s, $0.0065 | 14.5 s, $0.0074 |
+| playwright, made to fail |  | 59.7 s, $0.0308 |  |  |  |
+
+Commit: playwright 3a0d68b57. All six right, by what was sent and by the answers; no app fault. Ordinary errand: four harnesses made no failed call. codex took 198 s: it loads tools by searching, its first search returned eight browser tools without browser_bookmarks, and it then made 41 shell calls looking for the bookmark on the computer and the network (nothing found, web requests refused) until a second search found the tool. In the second case its first search returned browser_bookmarks. Second case: codex sent the form once, read that the library is closed that day, and said that nothing was booked. No agent sent an invalid form or pressed the button that only a script handles; only my scripted check met those two errors.
