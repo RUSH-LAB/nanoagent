@@ -3,7 +3,8 @@
 The connector is github.com/xpzouying/xiaohongshu-mcp at 7f0fe84a (Apache-2.0, see LICENSE), which drives the website in a browser.
 connector.json has 16 of its 20 tools, their names, arguments and Chinese descriptions copied from mcp_server.go. Left out:
 get_login_qrcode and delete_cookies, for the account stays signed in, and get_creator_stats and get_note_stats, dashboards the data does
-not hold. Refused by name: products, the search scopes 已看过 and 未看过, and the locations 同城 and 附近.
+not hold. Refused by name: products, the search scopes 已看过 and 未看过, and the locations 同城 and 附近. All it says is Chinese, so a
+case is written in Chinese: with English words an agent that searches for its tools does not find them.
 
 Answers, errors and rules are those of its code and README, read on 2026-12-25:
 
