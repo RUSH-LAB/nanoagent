@@ -241,7 +241,20 @@ def _spellings(path: Path) -> set[Path]:
     return spellings
 
 
-def coding_environment(workspace: Path, private: Path, *, time_zone: str, credentials: dict[str, str], proxy: str, egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> tuple[list[str], dict[str, str]]:
+# LibreOffice in a run: always without a window, with its profile in the run's own home and its Unix socket, which it
+# would bind in /tmp, in the run's temp folder. The folder is given relative to where it is called: with its whole path
+# the socket's name is over macOS's 103 bytes, and LibreOffice then ends without a word.
+LIBREOFFICE = """#!/bin/sh
+up=. at=$(pwd -P)
+while [ "$at" != "{private}" ]; do
+    [ -n "$at" ] || {{ echo "soffice: call it from the working folder or one in it" >&2; exit 1; }}
+    up=$up/.. at=${{at%/*}}
+done
+exec "{office}" "-env:UserInstallation=file://{private}/home/.config/libreoffice" "-env:OSL_SOCKET_PATH=$up/tmp" --headless "$@"
+"""
+
+
+def coding_environment(workspace: Path, private: Path, *, time_zone: str, credentials: dict[str, str], proxy: str, egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None, office: Path | None = None) -> tuple[list[str], dict[str, str]]:
     """The sandbox prefix and environment for a harness: it writes its workspace, the home, temp and bin
     folders it gets in ``private`` (the run's own short folder, run.work_use_case) and the run's ``raw``
     folder (where its runner keeps the harness's own records), reads the runtimes, ``reads`` and this
@@ -275,6 +288,12 @@ def coding_environment(workspace: Path, private: Path, *, time_zone: str, creden
         search.insert(1, node_bin)
         # A user-installed Node distribution (e.g. nvm) carries npm alongside Node.
         readable |= {Path(node), node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve()}
+    if office is not None:
+        # LibreOffice, as soffice and libreoffice (LIBREOFFICE), its files readable.
+        readable.add(office.parents[2] if sys.platform == "darwin" else office)
+        for name in ("soffice", "libreoffice"):
+            (bin_folder / name).write_text(LIBREOFFICE.format(private=private, office=office), encoding="utf-8")
+            (bin_folder / name).chmod(0o755)
     env = dict(credentials)
     if sys.platform == "darwin":
         # macOS's developer tools in /usr/bin (git, make, cc) are xcrun shims, which write a lookup cache in the
