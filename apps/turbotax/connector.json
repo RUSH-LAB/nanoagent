@@ -171,12 +171,13 @@
           },
           "relationship": {
             "type": "string",
-            "description": "What the person is to you. child includes a stepchild, adopted or foster child; sibling_or_descendant is a brother, a sister, a grandchild, a niece or a nephew",
+            "description": "What the person is to you. child includes a stepchild, adopted or foster child; sibling_or_descendant is a brother, a sister, a grandchild, a niece or a nephew; other_relative is a grandparent, an aunt, an uncle, a stepparent or an in-law; not_related is anyone else, such as a partner, a friend or a cousin, who must have lived with you all year",
             "enum": [
               "child",
               "sibling_or_descendant",
               "parent",
-              "other"
+              "other_relative",
+              "not_related"
             ]
           },
           "months_lived_with_you": {
@@ -346,7 +347,7 @@
           },
           "qualified_tips": {
             "type": "number",
-            "description": "Qualified tips included in your wages"
+            "description": "Qualified tips included in your wages or freelance income"
           },
           "qualified_overtime": {
             "type": "number",

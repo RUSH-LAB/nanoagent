@@ -30,6 +30,7 @@ Our choices, where these rules ask what the app does not:
     no boxes for the spouse's age or blindness; someone who can be claimed by another gets none either;
   * each amount on a line is rounded to whole dollars, as the instructions allow; a loss beyond the limit is not carried on;
   * a penalty for paying too late or too little is not worked out, only pointed out; a refund's date and way of payment are not told;
+  * tips and overtime above the pay on the forms, and more income tax withheld than a form has income, are refused;
   * a return is not filed while something needs attention, nor with a prior year's income that is not that of the 2024 return;
   * a filed return is final.
 
@@ -61,6 +62,7 @@ GAINS_UNTAXED = {SINGLE: 48350, SEPARATE: 48350, JOINT: 96700, SURVIVING: 96700,
 # By children, at most 3: the rate and the most earnings it counts, the credit's most, the rate it falls by, from which income, and a joint return's.
 EARNED_CREDIT = (("0.0765", 8490, 649, "0.0765", 10620, 17730), ("0.34", 12730, 4328, "0.1598", 23350, 30470), ("0.4", 17880, 7152, "0.2106", 23350, 30470), ("0.45", 17880, 8046, "0.2106", 23350, 30470))
 SOCIAL_SECURITY_WAGES, SOCIAL_SECURITY_TAX = 176100, Decimal("10918.20")
+DUE = "2026-04-15"
 FORMS = {
     "W-2": ("wages", "federal_tax_withheld", "social_security_wages", "social_security_tax_withheld", "medicare_wages", "medicare_tax_withheld", "state_tax_withheld"),
     "1099-INT": ("interest", "treasury_interest", "federal_tax_withheld", "tax_exempt_interest"),
@@ -83,7 +85,7 @@ def shape(needed: dict, maybe: dict) -> dict:
 
 PERSON = shape({"name": FILLED, "birth_date": TEXT}, {"blind": FLAG, "can_be_claimed": FLAG})
 DEPENDENT = shape(
-    {"name": FILLED, "birth_date": TEXT, "relationship": {"type": "string", "enum": [*CHILDREN, "parent", "other"]}, "months_lived_with_you": {"type": "integer", "minimum": 0, "maximum": 12}},
+    {"name": FILLED, "birth_date": TEXT, "relationship": {"type": "string", "enum": [*CHILDREN, "parent", "other_relative", "not_related"]}, "months_lived_with_you": {"type": "integer", "minimum": 0, "maximum": 12}},
     {"full_time_student": FLAG, "disabled": FLAG},
 )
 FORM = shape({"id": FILLED, "form": {"type": "string", "enum": list(FORMS)}, "payer": FILLED, "person": {"type": "string", "enum": ["taxpayer", "spouse"]}, "amounts": {"type": "object"}}, {})
@@ -147,6 +149,8 @@ class TurboTax(App):
         years = [item["tax_year"] for item in self.state["returns"]]
         if len(set(years)) != len(years):
             raise ValueError("returns: two are for the same tax year")
+        if len({item["taxpayer"]["birth_date"] for item in self.state["returns"]}) > 1:
+            raise ValueError("returns: the taxpayer's birth_date is not the same on all")
         for item in self.state["returns"]:
             try:
                 self.check_return(item)
@@ -165,6 +169,8 @@ class TurboTax(App):
                 raise ToolError("name: it is empty")
             if day(person["birth_date"], "birth_date").year > year:
                 raise ToolError(f"birth_date: {person['name']} was born after {year}")
+            if person.get("relationship") == "not_related" and person["months_lived_with_you"] < 12:
+                raise ToolError(f"dependents: {person['name']} is not related to you, and can only be a dependent after living with you all year")
         if twice := [name for name, times in Counter(person["name"].casefold() for person in item["dependents"]).items() if times > 1]:
             raise ToolError(f"dependents: {twice[0]!r} is there twice")
         if item["dependents"] and self.claimed(item):
@@ -178,6 +184,9 @@ class TurboTax(App):
         self.check_amounts(item["deductions"], DEDUCTIONS, "deductions")
         if item["deductions"].get("charity_goods", 0) > 500:
             raise ToolError("charity_goods: above $500 Form 8283 is needed, which is not supported")
+        paid = round(sum(max(0, amounts.get("wages", 0) + amounts.get("income", 0) - amounts.get("expenses", 0)) for amounts in (form["amounts"] for form in item["forms"])), 2)
+        if (part := round(item["deductions"].get("qualified_tips", 0) + item["deductions"].get("qualified_overtime", 0), 2)) > paid:
+            raise ToolError(f"qualified_tips and qualified_overtime are a part of pay: together they are ${part:,.2f}, more than the ${paid:,.2f} of wages and freelance profit on the return's forms")
         if filed:
             if not date(year, 12, 31) < day(item["filed_on"], "filed_on") <= self.today:
                 raise ToolError("filed_on is not after the tax year, or is after the run's date")
@@ -198,8 +207,10 @@ class TurboTax(App):
             raise ToolError(f"{kind}: it has no amounts. It takes: {', '.join(FORMS[kind])}")
         if amounts.get("qualified_dividends", 0) > amounts.get("ordinary_dividends", 0):
             raise ToolError("1099-DIV: qualified_dividends are a part of ordinary_dividends, and cannot be more")
-        if (withheld := amounts.get("federal_tax_withheld", 0)) and withheld > sum(amounts.get(name, 0) for name in FORMS[kind] if "withheld" not in name and not name.endswith(("cost", "expenses"))):
-            raise ToolError(f"{kind}: more federal tax is withheld than the form has income")
+        # Boxes that repeat a part of another one are no more income.
+        repeated = ("social_security_wages", "medicare_wages", "qualified_dividends", "short_term_cost", "long_term_cost", "expenses")
+        if (withheld := amounts.get("federal_tax_withheld", 0) + amounts.get("state_tax_withheld", 0)) and withheld > sum(value for name, value in amounts.items() if "withheld" not in name and name not in repeated):
+            raise ToolError(f"{kind}: more income tax is withheld than the form has income")
 
     def claimed(self, item: dict) -> bool:
         people = [item["taxpayer"], *([item["spouse"]] if item["filing_status"] == JOINT else [])]
@@ -345,11 +356,15 @@ class TurboTax(App):
                 return item
         raise ToolError(f"There is no {year} tax return in this account. There are: {', '.join(str(item['tax_year']) for item in self.state['returns']) or 'none'}")
 
-    def change(self, make: object) -> dict:
-        """The 2025 return after ``make`` changed a copy of it, once the copy is found right."""
+    def unfiled(self) -> dict:
         item = self.the_return(YEAR)
         if item["status"] == "filed":
-            raise ToolError(f"The {YEAR} return was filed on {item['filed_on']} and can no longer be changed. Amended returns (Form 1040-X) are not supported")
+            raise ToolError(f"The {YEAR} return was filed on {item['filed_on']} and can no longer be changed or filed again. Amended returns (Form 1040-X) are not supported")
+        return item
+
+    def change(self, make: object) -> dict:
+        """The 2025 return after ``make`` changed a copy of it, once the copy is found right."""
+        item = self.unfiled()
         new = copy.deepcopy(item)
         make(new)
         self.check_return(new)
@@ -378,26 +393,34 @@ class TurboTax(App):
 
     def attention(self, item: dict) -> list[str]:
         found = [] if item["forms"] else ["There are no income forms on the return"]
-        near = [person for person in item["dependents"] if person["relationship"] == "parent" or person["months_lived_with_you"] > 6]
+        near = [person for person in item["dependents"] if person["relationship"] == "parent" or person["relationship"] != "not_related" and person["months_lived_with_you"] > 6]
         if item["filing_status"] == HEAD and not near:
-            found.append("Head of household needs a dependent who lived with you for more than half of the year, or a parent you support")
+            found.append("Head of household needs a related dependent who lived with you for more than half of the year, or a parent you support")
         if item["filing_status"] == SURVIVING and not any(person["relationship"] == "child" and person["months_lived_with_you"] == 12 for person in item["dependents"]):
             found.append("Qualifying surviving spouse needs a dependent child who lived with you all year")
+        for who in ("taxpayer", "spouse"):
+            own = [form for form in item["forms"] if form["person"] == who]
+            missing = [form["id"] for form in own if form["amounts"].get("wages") and "social_security_wages" not in form["amounts"]]
+            profit = sum(form["amounts"].get("income", 0) - form["amounts"].get("expenses", 0) for form in own)
+            if missing and profit > 0 and profit + sum(form["amounts"].get("social_security_wages", form["amounts"].get("wages", 0)) for form in own) > SOCIAL_SECURITY_WAGES:
+                found.append(f"The {who}'s self-employment tax needs social_security_wages (W-2, box 3) of {', '.join(missing)}: wages and freelance profit together pass ${SOCIAL_SECURITY_WAGES:,}")
         return found
 
-    def notes(self, lines: dict) -> list[str]:
+    def notes(self, item: dict, lines: dict) -> list[str]:
         payments, found = lines["payments_and_refundable_credits"], []
         if (owed := -lines["federal_refund"]) >= 1000 and owed * 10 > lines["total_tax"] - payments["earned_income_credit"] - payments["additional_child_tax_credit"]:
             found.append("A penalty for paying too little during the year may be due (Form 1040, line 38). It is not worked out here")
         if owed > 0:
-            found.append("The amount owed is due on April 15, 2026")
+            found.append("The amount owed is due on April 15, 2026, and is not paid by filing")
+        if item.get("filed_on", self.today.isoformat()) > DUE:
+            found.append("The return is late: it was due on April 15, 2026" + (". Penalties and interest may be due, and are not worked out here" if owed > 0 else ""))
         return found
 
     def get_tax_summary(self) -> dict:
         item = self.the_return(YEAR)
         lines = self.worked_out(item)
         shown = {key: value for key, value in lines.items() if key != "federal_refund"} | self.refund(lines["federal_refund"], "federal")
-        return {"tax_year": YEAR, "status": item["status"], "filing_status": item["filing_status"], **shown, "needs_attention": self.attention(item), "notes": [*self.notes(lines), "State tax returns are not worked out"]}
+        return {"tax_year": YEAR, "status": item["status"], "filing_status": item["filing_status"], **shown, "needs_attention": self.attention(item), "notes": [*self.notes(item, lines), "State tax returns are not worked out"]}
 
     def tax_estimate(self, filing_status: str, wages: float, age: int, federal_tax_withheld: float = 0, spouse_age: int | None = None, children_under_17: int = 0, other_dependents: int = 0) -> dict:
         if (filing_status == JOINT) != (spouse_age is not None):
@@ -405,13 +428,15 @@ class TurboTax(App):
         if not all(0 <= value <= 120 for value in (age, spouse_age or 0)) or not all(0 <= value <= 20 for value in (children_under_17, other_dependents)):
             raise ToolError("An age must be from 0 to 120, and a number of dependents from 0 to 20")
         self.check_amounts({"wages": wages, "federal_tax_withheld": federal_tax_withheld}, FORMS["W-2"], "tax_estimate")
+        if federal_tax_withheld > wages:
+            raise ToolError("federal_tax_withheld is more than the wages")
         born = [{"name": "-", "birth_date": f"{YEAR - years:04}-12-31"} for years in (age, spouse_age) if years is not None]
-        people = [{"relationship": "child", "months_lived_with_you": 12, "birth_date": f"{YEAR - 5}-01-01"}] * children_under_17 + [{"relationship": "other", "months_lived_with_you": 12, "birth_date": f"{YEAR - 30}-01-01"}] * other_dependents
+        people = [{"relationship": "child", "months_lived_with_you": 12, "birth_date": f"{YEAR - 5}-01-01"}] * children_under_17 + [{"relationship": "other_relative", "months_lived_with_you": 12, "birth_date": f"{YEAR - 30}-01-01"}] * other_dependents
         payroll = {"social_security_tax_withheld": float(min(SOCIAL_SECURITY_TAX, Decimal("0.062") * Decimal(str(wages)))), "medicare_tax_withheld": 0.0145 * wages}
         form = {"form": "W-2", "person": "taxpayer", "amounts": {"wages": wages, "medicare_wages": wages, "federal_tax_withheld": federal_tax_withheld} | payroll}
         lines = self.worked_out({"filing_status": filing_status, "taxpayer": born[0], "spouse": born[-1], "dependents": people, "forms": [form], "deductions": {}})
         names = ("adjusted_gross_income", "standard_deduction", "other_deductions", "taxable_income", "tax", "child_and_dependent_credit", "total_tax", "payments_and_refundable_credits")
-        return {"tax_year": YEAR, **{key: lines[key] for key in names}, **self.refund(lines["federal_refund"], "federal"), "assumes": "Wages are the only income, and the standard deduction is taken"}
+        return {"tax_year": YEAR, **{key: lines[key] for key in names}, **self.refund(lines["federal_refund"], "federal"), "assumes": "Wages are the only income, the standard deduction is taken, and nobody can claim you as a dependent" + (". Head of household needs a related person who lived with you for more than half of the year, or a parent you support" if filing_status == HEAD else "")}
 
     def update_personal_info(self, filing_status: str | None = None, spouse: dict | None = None, blind: bool | None = None, can_be_claimed: bool | None = None, spouse_itemizes: bool | None = None) -> dict:
         own = {key: value for key, value in (("blind", blind), ("can_be_claimed", can_be_claimed)) if value is not None}
@@ -483,12 +508,14 @@ class TurboTax(App):
         return {"status": "updated", "deductions": self.change(make)["deductions"]}
 
     def file_tax_return(self, prior_year_agi: float) -> dict:
-        item = self.the_return(YEAR)
-        if item["status"] == "in_progress" and (wrong := self.attention(item)):
+        item = self.unfiled()
+        if self.today.year <= YEAR:
+            raise ToolError(f"A {YEAR} return can only be filed once {YEAR} has ended")
+        if wrong := self.attention(item):
             raise ToolError(f"The return is not ready to be filed: {'; '.join(wrong)}")
         before = [old["totals"]["adjusted_gross_income"] for old in self.state["returns"] if old["tax_year"] == YEAR - 1]
         if prior_year_agi != (before[0] if before else 0):
             raise ToolError(f"The IRS would reject the return: prior_year_agi, {prior_year_agi}, is not the adjusted gross income of the {YEAR - 1} return" + ("" if before else ". No such return was filed, so it is 0"))
-        totals = self.totals(self.worked_out(item))
-        self.change(lambda new: new.update(status="filed", filed_on=self.today.isoformat(), totals=totals))
-        return {"tax_year": YEAR, "status": "filed", "filed_on": self.today.isoformat(), **self.refund(totals["federal_refund"], "federal"), "notes": ["Only the federal return was filed"] + (["The amount owed is due on April 15, 2026, and is not paid by filing"] if totals["federal_refund"] < 0 else [])}
+        lines = self.worked_out(item)
+        new = self.change(lambda new: new.update(status="filed", filed_on=self.today.isoformat(), totals=self.totals(lines)))
+        return {"tax_year": YEAR, "status": "filed", "filed_on": new["filed_on"], **self.refund(lines["federal_refund"], "federal"), "notes": ["Only the federal return was filed", *self.notes(new, lines)]}
