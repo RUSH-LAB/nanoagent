@@ -22,19 +22,24 @@ Where Amap documents nothing, or the server's answer would mislead here, the cho
   * no route is ever worked out: one the data lacks is refused by name, with the modes there are. Only the straight line is
     computed, on a sphere of 6,371,000 m;
   * a point stands for the nearest place of the data within 100 m; reverse geocoding takes one within 1 km;
-  * an address must fit one place: after its province, city and district, with or without 省, 市, 区, the rest must be in the
-    place's name or address. Several are refused by name, for the answer does not tell a place's name. A city or a district
-    is found only when the data has it as a place, never as a place in it, and so is a number without its street. A street
-    without a number finds the only POI on it;
+  * an address must fit one place: after its province, city and district, with or without 省, 市, 区, the rest must be the
+    place's name, its address up to a house number, or both. Of a name only 博物院, 风景区, 景区, 店 and the branch in brackets may
+    be left out: 北京大学 is not 北京大学第三医院, nor is a street the POI on it. What fits none or several is refused by name, with
+    the nearest ones, for the answer does not tell a place's name. A city or a district is found only when the data has it as
+    a place, never as a place in it;
   * ``city`` of maps_geo and ``types`` of maps_text_search count, though the real server drops them without a word. A city is
-    given in Chinese, by citycode or by adcode; pinyin is refused;
+    given in Chinese, by citycode, by adcode, or by the pinyin the data has for it;
+  * a district without a forecast of its own is answered with its city's, under the city's name;
   * a search finds a place by any of its words, those with the most first, in name, alias, type and tag, or in the address
     and the area too, unless one place fits every word. The types have everyday words beside Amap's own (EVERYDAY): 超市 is
-    超级市场. 故宫附近的咖啡 (周边, 周围, 旁边) looks for 咖啡 around the place 故宫, and 故宫500米内的咖啡 for none farther away; one that
+    超级市场. No English word is known: a case in English gives its places English names as ``alias``, and a search without
+    Chinese that finds nothing is refused for that reason. A place asked for by its whole name comes first, and | stands between several keywords.
+    故宫附近的咖啡 (周边, 周围, 旁边, near) looks for 咖啡 within 5,000 m of the place 故宫, and 故宫500米内的咖啡 within 500; one that
     is not one place is refused, and an area is searched for by its words. That place itself is left out when it is
     said by its name, and not when by its address. Around a point only those with the most words stay,
     the nearest first. Generic words without a city are searched for as any other, not answered with a list of cities;
   * the city given for transit must be that of its end;
+  * a number given where a text is asked for, such as a radius, is taken as that text, for the server only puts it in a URL;
   * an optional argument given as null or an empty text is as if left out;
   * ``info`` of a distance is passed on, which the real server drops; a walk within transit has no ``origin`` and ``destination``;
   * ``opentime2``, the hours, is a field Amap's pages do not name.
@@ -54,6 +59,8 @@ none and ``one_way`` is true. In transit ``distance`` is the walk from end to en
 duration, maybe steps}, then maybe either ``buslines``, one or lines that do as well, {name, from, to, distance, duration, maybe
 via_stops}, with maybe ``entrance`` and ``exit`` of the metro, or a ``railway`` {name, trip, duration}.
 
+``pinyin``: cities by their pinyin, as {"beijing": "北京市"}; a case with prompts in English needs it.
+
 ``weather``: ``city``, ``adcode`` and ``casts``, one for each of the 4 days from the run's date, with the fields of CAST, all texts.
 """
 
@@ -62,24 +69,31 @@ import math
 import re
 import unicodedata
 from datetime import timedelta
+from functools import lru_cache
 
 import apps
 from apps import App, ToolError, problem
 
 MODES = {"driving": 10**8, "walking": 100_000, "bicycling": 500_000, "transit": 10**8}  # the longest, in metres
-NEAR, AROUND = 100, 1000  # metres
+NEAR, AROUND, WIDEST_CITY = 100, 1000, 500_000  # metres
 MOST_FOUND, MOST_ORIGINS, WALK_MEASURED, WIDEST, WIDE = 20, 100, 5000, 50_000, 5000
 WITHOUT_KEYWORDS = ("05", "07", "12")
 FASTEST = {"driving": 60, "walking": 4, "bicycling": 20, "transit": 170}  # metres a second; data beyond it is a mistake
 # What people call the places of a type of Amap's.
 EVERYDAY = {
-    "餐饮服务": "美食 餐馆 餐厅 饭店 饭馆 吃饭 小吃", "风景名胜": "景点 景区 旅游", "超级市场": "超市", "医药保健销售店": "药店 药房 药局", "住宿服务": "酒店 宾馆 旅馆 旅店 住宿", "影剧院": "影院 电影",
-    "咖啡厅": "咖啡店 咖啡馆", "火车站": "高铁站 车站", "地铁站": "地铁 车站", "公交车站": "公交站 车站", "购物服务": "购物 商店", "运动场馆": "健身房 体育馆", "公共厕所": "厕所 卫生间 洗手间", "自动提款机": "ATM 取款机",
+    "餐饮服务": "美食 餐馆 餐厅 饭店 饭馆 吃饭 小吃", "风景名胜": "景点 景区 旅游", "住宿服务": "酒店 宾馆 旅馆 旅店 住宿",
+    "超级市场": "超市", "医药保健销售店": "药店 药房 药局", "影剧院": "影院 电影", "咖啡厅": "咖啡店 咖啡馆",
+    "火车站": "高铁站", "地铁站": "地铁", "公交车站": "公交站", "购物服务": "购物 商店", "运动场馆": "健身房 体育馆", "公共厕所": "厕所 卫生间 洗手间",
+    "自动提款机": "ATM 取款机", "机场": "飞机场", "高等院校": "大学",
 }
 # The place something should be near, and maybe how near: 故宫附近的, 故宫500米内的.
 BESIDE = r"(\S*?)(?:附近|周边|周围|旁边)?\s*(?:(?<=附近)|(?<=周边)|(?<=周围)|(?<=旁边)|(?<![0-9.])([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(米|公里|千米)\s*(?:范围|之|以)?内)的?"
 CAST = ("dayweather", "nightweather", "daytemp", "nighttemp", "daywind", "nightwind", "daypower", "nightpower")
 TELLS = ("business_area", "alias", "tag", "rating", "cost", "opentime2")
+# The same in English: coffee near the Forbidden City, museums within 2 km of it.
+BESIDE_EN = r"(.*?)\s*\b(?:near|close\s+to|next\s+to|around|within\s+([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(m|km)\s+of)\s+(?:the\s+)?(\S.*)"
+# What of a POI's name an address may leave out.
+LEFT = ("", "博物院", "风景名胜区", "风景区", "景区", "店")
 
 FILLED = {"type": "string", "pattern": "[^ ]"}
 COUNT = {"type": "integer", "minimum": 0, "maximum": 10**8}
@@ -113,7 +127,7 @@ ROUTE = shape(ENDS | {"mode": {"type": "string", "enum": ["driving", "walking", 
 TRANSIT = shape(ENDS | {"mode": {"const": "transit"}, "transits": some(shape({"duration": COUNT | {"minimum": 1}, "segments": some(SEGMENT, minItems=1)}, {}), minItems=1)}, {"one_way": {"type": "boolean"}})
 DATA = shape(
     {"places": some({"type": "object"})},
-    {"routes": some({"type": "object"}), "weather": some(shape({"city": FILLED, "adcode": WHERE["adcode"], "casts": some(shape(dict.fromkeys(CAST, FILLED), {}), minItems=4, maxItems=4)}, {}))},
+    {"routes": some({"type": "object"}), "weather": some(shape({"city": FILLED, "adcode": WHERE["adcode"], "casts": some(shape(dict.fromkeys(CAST, FILLED) | dict.fromkeys(("daytemp", "nighttemp"), digits("-?[0-9]{1,2}")), {}), minItems=4, maxItems=4)}, {})), "pinyin": {"type": "object", "additionalProperties": FILLED}},
 )
 
 
@@ -135,6 +149,7 @@ def apart(one: tuple[float, float], other: tuple[float, float]) -> float:
     return 2 * 6_371_000 * math.asin(min(1, math.sqrt(half)))
 
 
+@lru_cache(2**16)
 def squash(text: str) -> str:
     """A name or an address as geocoding compares it: without spaces, punctuation, case and the width of its letters."""
     return re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", text).casefold())
@@ -145,20 +160,33 @@ def short(area: str) -> str:
     return re.sub(r"(?<=..)(?:特别行政区|(?:壮族|回族|维吾尔)?自治区|省|市|区|县)$", "", area)
 
 
-def within(part: str, whole: str) -> bool:
-    """Whether ``whole`` has ``part``, neither 6号 nor 街1 being in 街16号, nor a number alone."""
-    if len(part) < 2 or re.fullmatch(r"\d+\D?", part):
-        return False
-    return bool(re.search((r"(?<!\d)" if part[0].isdigit() else "") + re.escape(part) + (r"(?!\d)" if part[-1].isdigit() else ""), whole))
+def like(said: str, street: str, names: list[str]) -> bool:
+    """Whether a text, squashed, means the POI at ``street`` though it is not all of a name: see LEFT and the docstring."""
+    for part in {said, said.removeprefix(street), said.removesuffix(street)}:
+        for name in names:
+            for form in (squash(name), squash(re.sub(r"[(（][^()（）]*店[)）]\s*$", "", name))):
+                if len(part) > 1 and form.startswith(part) and form[len(part):] in LEFT:
+                    return True
+    # 望京街10号 of 望京街10号院2号楼, not 望京街1.
+    return bool(re.search(r"\D\d+\D?$", said)) and street.startswith(said) and not re.match(r"[\d号]", street[len(said):])
 
 
 def terms(text: str) -> list[str]:
-    """The words ``text`` is looked for by; a number written against Chinese is a word of its own."""
-    return apps.terms(re.sub(r"(?<=[^\W\d_a-zA-Z])(?=\d)|(?<=\d)(?=[^\W\d_a-zA-Z])", " ", text))
+    """The words ``text`` is looked for by; letters or a number written against Chinese are a word of their own."""
+    return apps.terms(re.sub(r"(?<=[\u3400-\u9fff])(?=[0-9A-Za-z])|(?<=[0-9A-Za-z])(?=[\u3400-\u9fff])", " ", text))
 
 
 def score(asked: list[str], *texts: str) -> int:
     return sum(apps.has(term, *texts) for term in asked)
+
+
+def beside(text: str) -> tuple[str, str, float | None] | None:
+    """Of 故宫500米内的咖啡 or coffee within 500 m of 故宫: 故宫, 咖啡 and 500, or None as the last when only 附近 is said."""
+    if said := re.search(BESIDE, text):
+        return said[1], f"{text[:said.start()]} {text[said.end():]}".strip(), float(said[2]) * (1 if said[3] == "米" else 1000) if said[2] else None
+    if said := re.fullmatch(BESIDE_EN, text.strip(), re.IGNORECASE):
+        return said[4], said[1], float(said[2]) * (1 if said[3].lower() == "m" else 1000) if said[2] else None
+    return None
 
 
 def kinds(place: dict) -> list[str]:
@@ -182,12 +210,24 @@ class Amap(App):
             if place["id"] in self.places or (at := point(place["location"])) is None or at in self.points.values():
                 raise ValueError(f"places {place['id']}: its id or point is another's too, or its location is not longitude,latitude")
             self.places[place["id"]], self.points[place["id"]] = place, at
+        self.pinyin = self.state.get("pinyin", {})
+        if not all(re.fullmatch("[a-z]+", said) for said in self.pinyin) or not set(self.pinyin.values()) <= {place["city"] for place in self.places.values()}:
+            raise ValueError("pinyin: must be small letters without spaces, each for the city of a place")
         codes = {(place["province"], place["city"] or place["district"], place["citycode"]) for place in self.places.values()}
         if len({code[:2] for code in codes}) != len(codes):
             raise ValueError("places: one city has two citycodes")
         districts = {(place["adcode"], *self.areas(place)) for place in self.places.values()}
         if len({district[0] for district in districts}) != len(districts) or len({district[1:] for district in districts}) != len(districts):
             raise ValueError("places: one district has two adcodes, or one adcode two districts")
+        if len({(place["adcode"][:2], place["province"]) for place in self.places.values()}) != len({place["adcode"][:2] for place in self.places.values()}):
+            raise ValueError("places: the adcodes of two provinces begin with the same two digits")
+        if len({(place["adcode"][:4], place["province"], place["city"]) for place in self.places.values()}) != len({place["adcode"][:4] for place in self.places.values()}):
+            raise ValueError("places: the adcodes of two cities begin with the same four digits")
+        first = {}
+        for place in self.places.values():
+            other = first.setdefault((place["province"], place["city"]), place)
+            if apart(self.points[other["id"]], self.points[place["id"]]) > WIDEST_CITY:
+                raise ValueError(f"places {place['id']}: is over {WIDEST_CITY} m from {other['id']}, in the same city")
         named = {squash(place["name"]): place["id"] for place in self.places.values() if "name" in place}
         for place in self.places.values():
             if taken := [alias for alias in place.get("alias", "").split("|") if named.get(squash(alias), place["id"]) != place["id"]]:
@@ -207,6 +247,9 @@ class Amap(App):
         cities = [city["adcode"] for city in self.state.get("weather", [])]
         if len(set(cities)) != len(cities):
             raise ValueError("weather: two are of one adcode")
+        for city in self.state.get("weather", []):
+            if not any(self.in_city(place, city["adcode"]) and self.in_city(place, city["city"]) for place in self.places.values()):
+                raise ValueError(f"weather: no place is in both {city['city']} and {city['adcode']}")
 
     def check_route(self, route: dict) -> None:
         where = f"routes: {route.get('mode')} from {route.get('from')} to {route.get('to')}"
@@ -217,8 +260,8 @@ class Amap(App):
         if not 0.99 * apart(self.points[route["from"]], self.points[route["to"]]) - 2 * NEAR <= route["distance"] <= MODES[route["mode"]]:
             raise ValueError(f"{where}: {route['distance']} m is shorter than the straight line, or longer than Amap plans for")
         fastest = min([route["duration"]] if "duration" in route else [transit["duration"] for transit in route["transits"]])
-        if route["distance"] > FASTEST[route["mode"]] * fastest + NEAR:
-            raise ValueError(f"{where}: {route['distance']} m in {fastest} s is too fast")
+        if route["distance"] > FASTEST[route["mode"]] * fastest + NEAR or route["mode"] != "transit" and fastest > 5 * route["distance"] + 3600:
+            raise ValueError(f"{where}: {route['distance']} m in {fastest} s is too fast or too slow")
         if "steps" in route and route.get("both_ways"):
             raise ValueError(f"{where}: steps are for one way only")
         segments = [segment for transit in route.get("transits", []) for segment in transit["segments"]]
@@ -255,9 +298,9 @@ class Amap(App):
 
     def in_city(self, place: dict, city: str) -> bool:
         """Whether the place is in the city, or the district, a text names in Chinese or by its code."""
-        said = city.strip()
+        said = self.pinyin.get(re.sub(r"[\s']", "", city.casefold()), city.strip())
         if not re.fullmatch(r"0?[0-9]{2,6}|[\u3400-\u9fff]+", said, re.ASCII):
-            raise ToolError(f"INVALID_PARAMS: city {city!r} must be a name in Chinese (北京), a citycode (010) or an adcode (110000)")
+            raise ToolError(f"INVALID_PARAMS: city {city!r} must be a name in Chinese (北京), a citycode (010), an adcode (110000)" + (f" or pinyin ({', '.join(self.pinyin)})" if self.pinyin else ""))
         if said.isdigit():
             return said == place["citycode"] or len(said) == 6 and place["adcode"].startswith(re.sub("(?:00){1,2}$", "", said))
         return any(short(said) == short(area) for area in self.areas(place))
@@ -271,13 +314,13 @@ class Amap(App):
             if "name" in place:
                 name, street = squash(place["name"]), squash(place["address"])
                 exact = {name, street + name, *(squash(alias) for alias in place.get("alias", "").split("|"))}
-                parts = {*exact, name + street}
+                exact |= {name + street, street}
             else:
-                exact = parts = {squash(place["street"] + place.get("number", ""))}
+                exact = {squash(place["street"] + place.get("number", ""))}
             rests = self.rests(place, address)
             areas += [place] * (not rests[-1])
             # 朝阳公园 is itself first, and only then 公园 in 朝阳: exact before a part, and little taken off before more.
-            fits += [(rest not in exact, taken, place) for taken, rest in enumerate(rests) if rest and (rest in exact or "name" in place and any(within(rest, text) for text in parts))]
+            fits += [(rest not in exact, taken, place) for taken, rest in enumerate(rests) if rest and (rest in exact or "name" in place and like(rest, street, [place["name"], *place.get("alias", "").split("|")]))]
         best = min((fit[:2] for fit in fits), default=None)
         found = [place for *how, place in fits if tuple(how) == best]
         if areas and squash(address) and not (best and not best[0]):
@@ -299,16 +342,23 @@ class Amap(App):
         left = [rests[0], rests[-1].replace(squash(place["address"]), "")]
         return any(part and part in squash(name) for part in left for name in (place["name"], *place.get("alias", "").split("|")))
 
-    def search(self, keywords: str) -> list[tuple[int, dict]]:
-        """The POIs that have a word of the keywords, and how many they have."""
-        asked, own, found = terms(keywords), {}, {}
-        for place in self.places.values():
-            if "name" in place:
-                texts = [*(place[field] for field in ("name", "alias", "tag") if field in place), *kinds(place)]
-                own[place["id"]], found[place["id"]] = score(asked, *texts), score(asked, *texts, *self.areas(place), place["address"], place.get("business_area", ""))
-        # Those found by their address alone are left out when one is all that was asked for.
-        full = any(own[place_id] and count == len(asked) for place_id, count in found.items())
-        return [(count, self.places[place_id]) for place_id, count in found.items() if count and (own[place_id] or not full)]
+    def search(self, keywords: str) -> list[tuple[float, dict]]:
+        """The POIs that have a word of one of the keywords, which have | between them, and how much of it, from 0 to 1."""
+        shares = {}
+        for asked in filter(None, map(terms, keywords.split("|"))):
+            own, found = {}, {}
+            for place in self.places.values():
+                if "name" in place:
+                    texts = [*(place[field] for field in ("name", "alias", "tag") if field in place), *kinds(place)]
+                    own[place["id"]], found[place["id"]] = score(asked, *texts), score(asked, *texts, *self.areas(place), place["address"], place.get("business_area", ""))
+            # Those found by their address alone are left out when one is all that was asked for.
+            full = any(own[place_id] and count == len(asked) for place_id, count in found.items())
+            for place_id, count in found.items():
+                if count and (own[place_id] or not full):
+                    shares[place_id] = max(count / len(asked), shares.get(place_id, 0))
+        if not shares and terms(keywords) and not re.search(r"[\u3400-\u9fff]", keywords):
+            raise ToolError(f"Search failed: this map has nothing for {keywords!r}. Its names are in Chinese: search in Chinese")
+        return [(shares[place_id], place) for place_id, place in self.places.items() if place_id in shares]
 
     def ends(self, failed: str, **said: str) -> list[dict]:
         """The places the ends of a route stand for."""
@@ -336,6 +386,7 @@ class Amap(App):
     # The tools.
 
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
+        arguments = {name: str(value) if isinstance(value, int | float) and not isinstance(value, bool) else value for name, value in arguments.items()}
         return {name: value for name, value in arguments.items() if name in tool["inputSchema"].get("required", []) or value is not None and value != ""}
 
     def maps_regeocode(self, location: str) -> str:
@@ -354,8 +405,11 @@ class Amap(App):
 
     def maps_weather(self, city: str) -> str:
         known = self.state.get("weather", [])
-        said = city.strip()
+        said = self.pinyin.get(re.sub(r"[\s']", "", city.casefold()), city.strip())
         found = [one for one in known if said == one["adcode"] or short(said) == short(one["city"])]
+        # A district without a forecast of its own has its city's, under the city's name.
+        whose = [place for place in self.places.values() if said in (place["adcode"], place["district"])]
+        found = found or [one for one in known if any(self.in_city(place, one["adcode"]) for place in whose)]
         if len(found) != 1:
             raise ToolError(f"Get weather failed: INVALID_PARAMS: this map has {'several forecasts' if found else 'no forecast'} for {city!r}; it has {', '.join(f'{one["city"]} ({one["adcode"]})' for one in known) or 'none at all'}")
         days = [self.today + timedelta(ahead) for ahead in range(4)]
@@ -431,20 +485,23 @@ class Amap(App):
         return pretty({"results": results})
 
     def maps_text_search(self, keywords: str, city: str = "", types: str = "") -> str:
-        near, reach = None, math.inf
-        if (said := re.search(BESIDE, keywords)) and not any(squash(keywords) == squash(place["name"]) for place in self.places.values() if "name" in place):
-            beside, rest = said[1], f"{keywords[:said.start()]} {keywords[said.end():]}".strip()
-            if not beside or not terms(rest):
+        near, reach, itself, asked = None, math.inf, None, {squash(keyword) for keyword in keywords.split("|")}
+        named = {place["id"] for place in self.places.values() if "name" in place and not asked.isdisjoint(map(squash, [place["name"], *place.get("alias", "").split("|")]))}
+        if not named and (said := beside(keywords)):
+            by, rest, metres = said
+            if not by or not terms(rest):
                 raise ToolError("Text Search failed: INVALID_PARAMS: say what to look for and near what, as in 故宫附近的咖啡厅, or use maps_around_search with the location of a point")
-            near = self.find(beside, None)
-            if isinstance(near, str) and (said[2] or " is an area, " not in near):
+            near = self.find(by, city)
+            if isinstance(near, str) and (metres is not None or " is an area, " not in near):
                 raise ToolError(f"Text Search failed: {near}")
-            keywords = rest if isinstance(near, dict) else f"{beside} {rest}"
-            reach = float(said[2]) * (1 if said[3] == "米" else 1000) if said[2] else reach
-        found = [(count, place) for count, place in self.search(keywords) if not types.strip() or any(self.has_type(place, kind) for kind in types.split("|"))]
-        away = {place["id"]: apart(self.points[near["id"]], self.points[place["id"]]) if isinstance(near, dict) else 0 for _, place in found}
-        found = [(count, place) for count, place in found if away[place["id"]] <= reach and not (place is near and self.by_name(beside, near))]
-        found.sort(key=lambda one: (bool(city.strip()) and not self.in_city(one[1], city), -one[0], away[one[1]["id"]]))
+            if isinstance(near, dict):
+                keywords, reach, itself = rest, WIDE if metres is None else metres, near if self.by_name(by, near) else None
+            else:
+                keywords, near = f"{by} {rest}", None
+        found = [(share, place) for share, place in self.search(keywords) if not types.strip() or any(self.has_type(place, kind) for kind in types.split("|"))]
+        away = {place["id"]: apart(self.points[near["id"]], self.points[place["id"]]) if near else 0 for _, place in found}
+        found = [(share, place) for share, place in found if away[place["id"]] <= reach and place is not itself]
+        found.sort(key=lambda one: (bool(city.strip()) and not self.in_city(one[1], city), one[1]["id"] not in named, -one[0], away[one[1]["id"]]))
         return pretty({"suggestion": {"keywords": [], "ciytes": []}, "pois": self.listed([place for _, place in found])})
 
     def maps_around_search(self, location: str, radius: str = "1000", keywords: str = "") -> str:

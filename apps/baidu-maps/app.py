@@ -24,19 +24,23 @@ Where Baidu documents nothing, or its answer would mislead here, the choice made
     value 0 and no text, and ``message`` says which pairs those are;
   * a point stands for the nearest place of the data within 100 m; reverse geocoding and the weather take one within 1 km. The
     distances in a straight line are on a sphere of 6,371,000 m;
-  * an address must fit one place: after its province, city and district, with or without 省, 市, 区, the rest must be in the
-    place's name or address. Several are refused by name, for the answer does not tell a place's name. A city or a district
-    is found only when the data has it as a place, never as a place in it, and so is a number without its street. A street
-    without a number finds the only POI on it;
+  * an address must fit one place: after its province, city and district, with or without 省, 市, 区, the rest must be the
+    place's name, its address up to a house number, or both. Of a name only 博物院, 风景区, 景区, 店 and the branch in brackets may
+    be left out: 北京大学 is not 北京大学第三医院, nor is a street the POI on it. What fits none or several is refused by name, with
+    the nearest ones, for the answer does not tell a place's name. A city or a district is found only when the data has it as
+    a place, never as a place in it;
   * a POI and a numbered address are ``precise`` with a ``confidence`` of 80, a street without a number is not, with 50;
   * a search finds a place by any of its words, those with the most first, in name, alias, tag, label and brand, or in the
     address and the area too, unless one place fits every word. The tags have everyday words beside Baidu's own (EVERYDAY).
-    故宫附近的咖啡 (周边, 周围, 旁边) looks for 咖啡 around the place 故宫, the nearest first, and 故宫500米内的咖啡 for none farther
+    No English word is known: a case in English gives its places English names as ``alias``, and a search without Chinese
+    that finds nothing is refused for that reason. 故宫附近的咖啡 (周边, 周围, 旁边, near) looks for 咖啡 around the place 故宫, the nearest first and in its city only, as
+    Baidu keeps to a point's city, and 故宫500米内的咖啡 for none farther
     away; one that is not one place is refused, and an area is searched for by its words. That
     place itself is left out when it is said by its name, and not when by its address. A plain address is not found by it;
   * several keywords have commas between them, as the tool says, though Baidu wants $. A region is one of the data's, by name in
     Chinese or by Baidu's code, or 全国, and is refused when this map has nothing there;
   * only China is on this map: ``is_china`` must be true, though the tool's description of it says the reverse;
+  * a number given as a text, or a text given as a number, is taken as the other, for the server only puts it in a URL;
   * an optional argument given as null or an empty text is as if left out;
   * reverse geocoding has no ``roads`` and no ``business``, and gives a POI's address without telling its street and number.
 
@@ -62,6 +66,7 @@ import math
 import re
 import unicodedata
 from datetime import timedelta
+from functools import lru_cache
 
 import apps
 from apps import App, ToolError, problem
@@ -69,7 +74,7 @@ from apps import App, ToolError, problem
 MODES = ("driving", "riding", "walking", "transit")
 FASTEST = {"driving": 60, "walking": 4, "riding": 20, "transit": 300}  # metres a second, a plane too; data beyond it is a mistake
 MOST_PAIRS = {"driving": 100, "riding": 50, "walking": 50}
-NEAR, AROUND, LONGEST_WALK = 100, 1000, 200_000  # metres
+NEAR, AROUND, LONGEST_WALK, WIDEST_CITY = 100, 1000, 200_000, 500_000  # metres
 MOST_FOUND, MOST_KEYWORDS, MOST_BYTES = 10, 10, 128
 WEEK = "一二三四五六日"
 WINDS = ("北", "东北", "东", "东南", "南", "西南", "西", "西北")
@@ -79,11 +84,17 @@ OUTSIDE, INSIDE = ("town", "telephone", "status"), ("shop_hours", "price", "labe
 LEVELS = {"美食": "餐饮", "酒店": "宾馆", "购物": "购物", "教育培训": "教育", "医疗": "医疗", "金融": "金融", "旅游景点": "旅游景点", "休闲娱乐": "休闲娱乐", "生活服务": "生活服务", "政府机构": "政府机构", "房地产": "地产小区"}
 # What people call the places of a tag of Baidu's.
 EVERYDAY = {
-    "美食": "餐饮 餐馆 餐厅 饭店 饭馆 吃饭 小吃", "旅游景点": "景点 景区 风景名胜", "酒店": "宾馆 旅馆 旅店 住宿", "超市": "超级市场", "药店": "药房 药局", "电影院": "影院 电影", "咖啡厅": "咖啡店 咖啡馆",
-    "火车站": "高铁站 车站", "地铁站": "地铁 车站", "公交车站": "公交站 车站", "购物": "商店", "健身中心": "健身房", "公共厕所": "厕所 卫生间 洗手间", "ATM": "取款机 自动提款机", "飞机场": "机场",
+    "美食": "餐饮 餐馆 餐厅 饭店 饭馆 吃饭 小吃", "旅游景点": "景点 景区 风景名胜", "酒店": "宾馆 旅馆 旅店 住宿",
+    "超市": "超级市场", "药店": "药房 药局", "电影院": "影院 电影", "咖啡厅": "咖啡店 咖啡馆",
+    "火车站": "高铁站", "地铁站": "地铁", "公交车站": "公交站", "购物": "商店", "健身中心": "健身房", "公共厕所": "厕所 卫生间 洗手间",
+    "ATM": "取款机 自动提款机", "飞机场": "机场",
 }
 # The place something should be near, and maybe how near: 故宫附近的, 故宫500米内的.
 BESIDE = r"(\S*?)(?:附近|周边|周围|旁边)?\s*(?:(?<=附近)|(?<=周边)|(?<=周围)|(?<=旁边)|(?<![0-9.])([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(米|公里|千米)\s*(?:范围|之|以)?内)的?"
+# The same in English: coffee near the Forbidden City, museums within 2 km of it.
+BESIDE_EN = r"(.*?)\s*\b(?:near|close\s+to|next\s+to|around|within\s+([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(m|km)\s+of)\s+(?:the\s+)?(\S.*)"
+# What of a POI's name an address may leave out.
+LEFT = ("", "博物院", "风景名胜区", "风景区", "景区", "店")
 
 FILLED = {"type": "string", "pattern": "[^ ]"}
 NUMBER = {"type": "number", "minimum": -100, "maximum": 100_000}
@@ -164,6 +175,7 @@ def told(value: int, sizes: tuple[tuple[int, str], ...]) -> dict:
     return {"text": f"{math.floor(value / size * 10 + 0.5) / 10:g}{unit}", "value": value}
 
 
+@lru_cache(2**16)
 def squash(text: str) -> str:
     """A name or an address as geocoding compares it: without spaces, punctuation, case and the width of its letters."""
     return re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", text).casefold())
@@ -174,16 +186,20 @@ def short(area: str) -> str:
     return re.sub(r"(?<=..)(?:特别行政区|(?:壮族|回族|维吾尔)?自治区|省|市|区|县)$", "", area)
 
 
-def within(part: str, whole: str) -> bool:
-    """Whether ``whole`` has ``part``, neither 6号 nor 街1 being in 街16号, nor a number alone."""
-    if len(part) < 2 or re.fullmatch(r"\d+\D?", part):
-        return False
-    return bool(re.search((r"(?<!\d)" if part[0].isdigit() else "") + re.escape(part) + (r"(?!\d)" if part[-1].isdigit() else ""), whole))
+def like(said: str, street: str, names: list[str]) -> bool:
+    """Whether a text, squashed, means the POI at ``street`` though it is not all of a name: see LEFT and the docstring."""
+    for part in {said, said.removeprefix(street), said.removesuffix(street)}:
+        for name in names:
+            for form in (squash(name), squash(re.sub(r"[(（][^()（）]*店[)）]\s*$", "", name))):
+                if len(part) > 1 and form.startswith(part) and form[len(part):] in LEFT:
+                    return True
+    # 望京街10号 of 望京街10号院2号楼, not 望京街1.
+    return bool(re.search(r"\D\d+\D?$", said)) and street.startswith(said) and not re.match(r"[\d号]", street[len(said):])
 
 
 def terms(text: str) -> list[str]:
-    """The words ``text`` is looked for by; a number written against Chinese is a word of its own."""
-    return apps.terms(re.sub(r"(?<=[^\W\d_a-zA-Z])(?=\d)|(?<=\d)(?=[^\W\d_a-zA-Z])", " ", text))
+    """The words ``text`` is looked for by; letters or a number written against Chinese are a word of their own."""
+    return apps.terms(re.sub(r"(?<=[\u3400-\u9fff])(?=[0-9A-Za-z])|(?<=[0-9A-Za-z])(?=[\u3400-\u9fff])", " ", text))
 
 
 def score(asked: list[str], *texts: str) -> int:
@@ -192,6 +208,15 @@ def score(asked: list[str], *texts: str) -> int:
 
 def names(place: dict) -> list[str]:
     return [place["name"], *place.get("alias", "").split("|")]
+
+
+def beside(text: str) -> tuple[str, str, float | None] | None:
+    """Of 故宫500米内的咖啡 or coffee within 500 m of 故宫: 故宫, 咖啡 and 500, or None as the last when only 附近 is said."""
+    if said := re.search(BESIDE, text):
+        return said[1], f"{text[:said.start()]} {text[said.end():]}".strip(), float(said[2]) * (1 if said[3] == "米" else 1000) if said[2] else None
+    if said := re.fullmatch(BESIDE_EN, text.strip(), re.IGNORECASE):
+        return said[4], said[1], float(said[2]) * (1 if said[3].lower() == "m" else 1000) if said[2] else None
+    return None
 
 
 def kinds(place: dict) -> list[str]:
@@ -216,6 +241,15 @@ class BaiduMaps(App):
         cities = {(place["province"], place["city"] or place["area"], place["citycode"]) for place in self.places.values() if "citycode" in place}
         if len({city[2] for city in cities}) != len(cities) or len({city[:2] for city in cities}) != len(cities):
             raise ValueError("places: one city has two citycodes, or one citycode two cities")
+        if len({(place["adcode"][:2], place["province"]) for place in self.places.values()}) != len({place["adcode"][:2] for place in self.places.values()}):
+            raise ValueError("places: the adcodes of two provinces begin with the same two digits")
+        if len({(place["adcode"][:4], place["province"], place["city"]) for place in self.places.values()}) != len({place["adcode"][:4] for place in self.places.values()}):
+            raise ValueError("places: the adcodes of two cities begin with the same four digits")
+        first = {}
+        for place in self.places.values():
+            other = first.setdefault((place["province"], place["city"]), place)
+            if apart(other["location"], place["location"]) > WIDEST_CITY:
+                raise ValueError(f"places {place['uid']}: is over {WIDEST_CITY} m from {other['uid']}, in the same city")
         named = {squash(place["name"]): place["uid"] for place in self.places.values() if "name" in place}
         for place in self.places.values():
             if taken := [alias for alias in place.get("alias", "").split("|") if named.get(squash(alias), place["uid"]) != place["uid"]]:
@@ -251,6 +285,8 @@ class BaiduMaps(App):
         for way in route.get("plans", [route]):
             if way["distance"] + 2 * NEAR < 0.99 * straight or way["distance"] > FASTEST[route["mode"]] * way["duration"] + NEAR:
                 raise ValueError(f"{where}: {way['distance']} m in {way['duration']} s is shorter than the straight line, or too fast")
+            if "plans" not in route and way["duration"] > 5 * way["distance"] + 3600:
+                raise ValueError(f"{where}: {way['distance']} m in {way['duration']} s is too slow")
             far, long = (way[total] - sum(step[total] for step in way.get("steps", [way])) for total in SPAN)
             slack = len(way.get("steps", [way]))
             if abs(far) > slack or long < -slack or long > slack and "plans" not in route:
@@ -290,12 +326,11 @@ class BaiduMaps(App):
         fits, areas = [], []
         for place in self.places.values():
             street = squash(self.street(place))
-            exact = {street} if "name" not in place else {street + squash(place["name"]), *map(squash, names(place))}
-            parts = exact if "name" not in place else {*exact, squash(place["name"]) + street}
+            exact = {street} if "name" not in place else {street, street + squash(place["name"]), squash(place["name"]) + street, *map(squash, names(place))}
             rests = self.rests(place, address)
             areas += [place] * (not rests[-1])
             # 朝阳公园 is itself first, and only then 公园 in 朝阳: exact before a part, and little taken off before more.
-            fits += [(rest not in exact, taken, place) for taken, rest in enumerate(rests) if rest and (rest in exact or "name" in place and any(within(rest, text) for text in parts))]
+            fits += [(rest not in exact, taken, place) for taken, rest in enumerate(rests) if rest and (rest in exact or "name" in place and like(rest, street, names(place)))]
         best = min((fit[:2] for fit in fits), default=None)
         found = [place for *how, place in fits if tuple(how) == best]
         if not squash(address):
@@ -356,6 +391,13 @@ class BaiduMaps(App):
     # The tools.
 
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
+        known = tool["inputSchema"]["properties"]
+        for name, value in arguments.items():
+            kind = known.get(name, {}).get("type")
+            if kind == "string" and isinstance(value, int | float) and not isinstance(value, bool):
+                arguments[name] = str(value)
+            elif kind in ("number", "integer") and isinstance(value, str) and re.fullmatch(r"\s*-?[0-9]{1,9}" + (r"(\.[0-9]{1,20})?" if kind == "number" else "") + r"\s*", value):
+                arguments[name] = int(value) if kind == "integer" else float(value)
         return {name: value for name, value in arguments.items() if name in tool["inputSchema"]["required"] or value is not None and value != ""}
 
     def in_china(self, is_china: str) -> None:
@@ -403,17 +445,19 @@ class BaiduMaps(App):
             inside = [place for place in self.places.values() if squash(region) in ("全国", "中国") or str(place.get("citycode")) == region.strip() or squash(region) and not self.rests(place, region)[-1]]
             if not inside and self.places:
                 raise refused(f"Parameter Invalid: this map has nothing in region {region!r}. A region is a city's or a district's name in Chinese (北京市, 北京市海淀区), Baidu's code of a city, or 全国. It has: {', '.join(dict.fromkeys(place['city'] or place['area'] for place in self.places.values()))}")
-        if (said := re.search(BESIDE, query)) and not whole:
-            beside, rest = said[1], f"{query[:said.start()]} {query[said.end():]}".strip()
-            if not beside or not terms(rest):
+        if not whole and (said := beside(query)):
+            by, rest, metres = said
+            if not by or not terms(rest):
                 raise refused("Parameter Invalid: say what to look for and near what, as in 故宫附近的咖啡厅, or give the location of a point")
-            if isinstance(anchor := self.find(beside), str) and (said[2] or " is an area, " not in anchor):
+            if isinstance(anchor := self.find(by), str) and (metres is not None or " is an area, " not in anchor):
                 raise refused(anchor)
             if isinstance(anchor, dict):
-                itself = anchor if self.by_name(beside, anchor) else None
-                query, center, reach = rest, anchor["location"], float(said[2]) * (1 if said[3] == "米" else 1000) if said[2] else math.inf
+                itself = anchor if self.by_name(by, anchor) else None
+                query, center, reach = rest, anchor["location"], math.inf if metres is None else metres
+                if metres is None:
+                    inside = [place for place in inside if (place["province"], place["city"]) == (anchor["province"], anchor["city"])]
             else:
-                query = f"{beside} {rest}"
+                query = f"{by} {rest}"
         keywords = [keyword for keyword in re.split("[,，$]", query) if terms(keyword)]
         if not keywords or len(keywords) > MOST_KEYWORDS:
             raise refused(f"Parameter Invalid: query must have 1 to {MOST_KEYWORDS} keywords, with commas between them")
@@ -421,6 +465,8 @@ class BaiduMaps(App):
         for keyword in keywords:
             for uid, share in self.search(keyword).items():
                 fits[uid] = max(share, fits.get(uid, 0))
+        if not fits and not re.search(r"[\u3400-\u9fff]", query):
+            raise refused(f"this map has nothing for {query!r}. Its names are in Chinese: search in Chinese")
         precise = {uid for uid, place in self.places.items() if "name" in place and any(squash(keyword) in map(squash, names(place)) for keyword in keywords)}
         tags, found = [terms(kind) for kind in re.split("[,，]", tag) if terms(kind)], []
         for place in inside:

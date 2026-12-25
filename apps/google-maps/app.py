@@ -23,7 +23,8 @@ Where Google documents nothing, or its answer would mislead here, the choice mad
   * no distance or time is ever worked out: a route the data lacks is refused by name, with the modes there are. In a matrix
     that pair is ZERO_RESULTS, and ``error_message``, which the real server does not pass on, says why;
   * an address must fit one place with each of its words, and is refused when it fits none or several, with the nearest
-    ones. Google may answer with a partial match, which the server does not show to be one. A number said before a street must
+    ones. Part of a place's name is not enough without its street number, but for a word of PLAIN or its city: Tokyo Station
+    is not Tokyo Station North Exit. Google may answer with a partial match, which the server does not show to be one. A number said before a street must
     be that street's; a street without one finds the only place on it, though Google gives the street. A city, a country or a
     postcode, or any number alone, is found only when the data has it as a place, never as a place in it;
   * coordinates stand for the nearest place of the data within 100 m, on which reverse geocoding and elevations rest too;
@@ -84,6 +85,8 @@ EVERYDAY = {
     "restaurant": "food, dining, place to eat",    "bar": "pub", "movie_theater": "cinema", "gas_station": "petrol station, fuel", "subway_station": "metro, underground, tube", "train_station": "railway, rail", "gym": "fitness center",
     "parking": "car park, garage", "store": "shop", "tourist_attraction": "sight, landmark, sightseeing", "university": "college", "laundry": "laundromat", "doctor": "clinic, physician",
 }
+# Words a name may be said without.
+PLAIN = set("the a an of and at coffee cafe restaurant hotel international inc".split())
 # What stands between what is looked for and the place it should be near.
 AROUND = r"\b(?:near(?:by|\s+to)?|(?:close|next)\s+to|around|within\s+([0-9]{1,6}(?:\.[0-9]{1,6})?)\s*(km|kilomet(?:er|re)s?|mi|miles?|m|met(?:er|re)s?)\s+(?:of|from))\b"
 SHORT = {
@@ -296,6 +299,13 @@ class GoogleMaps(App):
                         return False
         return True
 
+    def called(self, said: str, place: dict) -> bool:
+        """Whether an address that has only words of the place says enough: a name of it but for PLAIN words, or its address."""
+        address = plain(place["formatted_address"])
+        if any(number(word) and apps.has(word, address) and not apps.has(word, *self.regions[place["place_id"]]) for word in apps.words(plain(said))) or all(apps.has(term, address) for term in terms(said)):
+            return True
+        return any(all(word in PLAIN or apps.has(word, plain(said), *self.regions[place["place_id"]]) for word in apps.words(plain(name))) for name in named(place))
+
     def is_area(self, said: str) -> bool:
         return any(all(apps.has(term, *region) for term in terms(said)) for region in self.regions.values())
 
@@ -317,8 +327,10 @@ class GoogleMaps(App):
         fits = said_whole or [place for place in fits if not all(apps.has(term, *self.regions[place["place_id"]]) for term in asked)] or fits
         if fits and not said_whole and all(apps.has(term, *self.regions[fits[0]["place_id"]]) or all(re.search(r"\d", word) for word in apps.words(term)) for term in asked):
             return f"ZERO_RESULTS: {said!r} is an area or a number alone, which this map does not have as a place. Name a place there: {'; '.join(map(label, fits[:5]))}"
-        if len(fits) == 1:
+        if len(fits) == 1 and (exact or self.called(said, fits[0])):
             return fits[0]
+        if len(fits) == 1:
+            return f"ZERO_RESULTS: no place of this map is called {said!r}. The nearest to it: {label(fits[0])}"
         if fits:
             return f"{said!r} fits several places; say one by its name and address: {'; '.join(map(label, fits[:5]))}"
         close = [label(self.places[place_id]) for place_id in sorted(scores, key=scores.get, reverse=True) if scores[place_id]][:3]
