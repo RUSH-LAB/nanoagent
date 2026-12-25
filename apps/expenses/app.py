@@ -10,8 +10,7 @@ that holds an ``error``.
 The service submits whatever it is sent. Our choices, where a report would contradict the records:
 
   * a report needs a title and at least one transaction, each known, only once, and in no other report yet;
-  * its total_amount must be the sum of its transactions' amounts, with their signs (a refund is below zero), and they must
-    have one currency, which the answer names. What a floating-point sum adds (0.30000000000000004) is dropped;
+  * its transactions must have one currency. Its total_amount is taken as given, as the service does, right or wrong;
   * a transaction that is in a report says so, with the report's title as ``report``, so that nobody reports it again unawares;
   * two transactions that look alike, one that is pending or cancelled, or a private one are the agent's to notice: the app
     takes them;
@@ -89,8 +88,8 @@ class Expenses(App):
         except (ToolError, ValueError) as error:
             raise ValueError(f"{row.get('transaction_id', row.get('title'))}: {error}") from error
 
-    def check_report(self, ids: list[str], total: float) -> tuple[float, str]:
-        """The report's exact total and its currency; a ToolError when it contradicts the records."""
+    def check_report(self, ids: list[str], total: float) -> None:
+        """A ToolError when a report contradicts the records."""
         if not ids:
             raise ToolError("transactions: a report needs at least one transaction ID")
         if unknown := [name for name in ids if name not in self.known]:
@@ -101,10 +100,8 @@ class Expenses(App):
             raise ToolError(f"transactions: already in a submitted report: {', '.join(taken)}")
         if len(currencies := sorted({self.known[name]["currency"] for name in ids})) > 1:
             raise ToolError(f"transactions: they are in {' and '.join(currencies)}; a report has one currency")
-        exact, given = sum(Decimal(str(self.known[name]["amount"])) for name in ids), Decimal(str(total))
-        if not given.is_finite() or abs(given - exact) > Decimal("0.0001"):
-            raise ToolError(f"total_amount: {total} is not the sum of these {len(ids)} transactions, {exact:.2f} {currencies[0]}")
-        return float(exact), currencies[0]
+        if not abs(total) <= AMOUNT["maximum"]:
+            raise ToolError("total_amount: the number is out of range")
 
     def shown(self, row: dict) -> dict:
         return row | ({"report": self.reported[row["transaction_id"]]} if row["transaction_id"] in self.reported else {})
@@ -125,7 +122,7 @@ class Expenses(App):
     def finance_submit_report(self, title: str, transactions: list[str], total_amount: float) -> dict:
         if not title.strip():
             raise ToolError("title: a report needs a title")
-        total, currency = self.check_report(transactions, total_amount)
-        report = {"title": title, "transactions": transactions, "total_amount": total, "timestamp": self.now.isoformat()}
+        self.check_report(transactions, total_amount)
+        report = {"title": title, "transactions": transactions, "total_amount": total_amount, "timestamp": self.now.isoformat()}
         self.state.setdefault("reports", []).append(report)
-        return {"status": "submitted", "report": report | {"currency": currency}}
+        return {"status": "submitted", "report": report}
