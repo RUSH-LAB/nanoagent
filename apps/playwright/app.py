@@ -25,11 +25,11 @@ Where the real one would differ, or nothing is documented, the choice made here 
 The data: ``pages``, as in apps/web-pages: each {url, title, type, content}, maybe with ``date`` and ``description``, not shown here. A page of an error has
 its HTTP ``status``, 400 or more, and type and content only when the site sends a page with it. ``forms`` says what a POST does: {url, opens, maybe when}. The
 first whose ``url`` is the form's action, and whose ``when``, {field: value}, is all in what was sent, leads to the page at ``opens``; the last of an address
-has no ``when``. With the ``method`` get, it names the page that answers to any query at ``url`` that has no page of its own, as a search without results.
-``sent`` then has each POST, {url, page, fields, opens}, ``page`` the one the form is on; a field sent more than once has a list. ``bookmarks``, each {url,
-title}, and ``visited``, each {url, title, date}, the oldest first, may be there from the start. ``tabs``, each {history, at}, are the open ones, ``current``
-the one in front; a page in a history is {url, maybe fields and focus}: each field used, by its ref, with its text, whether it is checked (or a <details>
-open), or the places of its chosen options.
+has no ``when``. With the ``method`` get, it names the page that answers to any query at ``url`` that has no page of its own, as a search without results;
+there the first page whose query differs only in case or spaces is the one meant. ``sent`` then has each POST, {url, page, fields, opens}, ``page`` the one
+the form is on; a field sent more than once has a list. ``bookmarks``, each {url, title}, and ``visited``, each {url, title, date}, the oldest first, may be
+there from the start. ``tabs``, each {history, at}, are the open ones, ``current`` the one in front; a page in a history is {url, maybe fields and focus}:
+each field used, by its ref, with its text, whether it is checked (or a <details> open), or the places of its chosen options.
 
 To store a real page, see apps/web-pages. Before saving it, mark what its style sheets hide, in the browser's console:
 document.querySelectorAll("body *").forEach(e => { if (getComputedStyle(e).display == "none") e.hidden = true })
@@ -623,8 +623,14 @@ class Playwright(App):
                 raise ValueError(f"{view.entry['url']}: {ref} is no element, or no field that can hold {used!r}")
 
     def found(self, key: tuple) -> dict:
-        """The page at the address ``key``, or the one that answers there to what the case has no page for; empty when there is none."""
-        return self.pages.get(key) or (self.others.get(key[0], {}) if len(key) > 1 else {})
+        """The page at the address ``key``; empty when there is none. A get form's rule answers to what no page matches, and there, as in a
+        search, case and spaces around the words do not matter."""
+        def loose(pairs: tuple) -> list[tuple[str, str]]:
+            return sorted((name, " ".join(value.split()).casefold()) for name, value in pairs)
+
+        if key in self.pages or len(key) == 1 or key[0] not in self.others:
+            return self.pages.get(key, {})
+        return next((page for other, page in self.pages.items() if other[0] == key[0] and loose(other[1:]) == loose(key[1:])), self.others[key[0]])
 
     def stored(self, url: str) -> dict:
         """The page at ``url``, which a browser can show."""
