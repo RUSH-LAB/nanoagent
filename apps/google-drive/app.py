@@ -19,15 +19,19 @@ What Drive itself does follows Google's documentation, under https://developers.
   * ref-search-terms, search-files: the query language. ``and`` and ``or`` are taken left to right;
   * handle-errors: the errors. Its reasons are used where it lists one.
 
+Undocumented, so our choice: ``fullText`` finds a file with any of the words, whatever their case, accents and plural; the files with most of the words come first, then those with most of them in the name,
+then the latest changed. The words Google and form fit every form, document and doc every Doc, and so on (FILE_TYPES).
+A query has at most MOST_JOINED of ``and``, ``or``, ``not`` and opening parentheses.
+
 The data file: ``user``, the account's email; ``root``, the id of its My Drive; ``people`` {email: name}; ``groups``
 {email: [member emails, groups too]}; ``drives``, the shared drives (id, name, createdTime, permissions, maybe hidden and
 restrictions, {name: true or false}); and ``files``, folders too, each with the fields of the API's file resource in FILE. ``permissions`` holds
 only those given on the item itself, never the inherited ones: {type, role} with emailAddress or domain, maybe
 expirationTime and allowFileDiscovery. A file shared from someone else's My Drive has no ``parents``. ``content`` is the
 text a reader gets: a Doc's text, a Sheet's first sheet as CSV (what Drive exports), a PDF's text; a file with none is
-binary, its ``size`` in bytes. A Doc's or a Sheet's may instead be an object, in the form the app google-docs or
-google-sheets tells, which must then share this data; Drive asks that app for its text. ``approved``, which only those two
-read, are the tools of theirs the person allowed for good.
+binary, its ``size`` in bytes. A Doc's or a Sheet's may instead be an object, and a form's is one, in the form the app
+google-docs, google-sheets or google-forms tells, which must then share this data; Drive asks that app for its text and
+for the content of a copy. ``approved``, which only the first two read, are the tools of theirs the person allowed for good.
 """
 
 import base64
@@ -37,14 +41,15 @@ import hashlib
 import re
 from datetime import UTC, datetime, timedelta
 
-from apps import App, ToolError, problem
+from apps import App, ToolError, hits, problem, terms
 
 GOOGLE = "application/vnd.google-apps."
+FORM = GOOGLE + "form"
 FOLDER, SHORTCUT = GOOGLE + "folder", GOOGLE + "shortcut"
 # The Google types whose content exports as text, and the editor their links open.
 EDITORS = {GOOGLE + "document": "document", GOOGLE + "spreadsheet": "spreadsheets", GOOGLE + "presentation": "presentation"}
 # The apps that read and write the content of a Google type.
-EDITOR_APPS = {GOOGLE + "document": "google-docs", GOOGLE + "spreadsheet": "google-sheets"}
+EDITOR_APPS = {GOOGLE + "document": "google-docs", GOOGLE + "spreadsheet": "google-sheets", FORM: "google-forms"}
 RANK = {role: rank for rank, role in enumerate(("reader", "commenter", "writer", "fileOrganizer", "organizer", "owner"))}
 # The restrictions of a shared drive that hold here: people of the account's domain only; the drive's members only; no
 # copy or download for readers and commenters; folders shared by organizers only. adminManagedRestrictions is about changing
@@ -59,11 +64,12 @@ FILE = {
 FILE_TYPES = {
     name: mime for mime, names in {
         FOLDER: "folder folders", GOOGLE + "document": "document doc documents docs", GOOGLE + "spreadsheet": "spreadsheet sheet spreadsheets sheets",
-        GOOGLE + "presentation": "presentation presentations slide slides", GOOGLE + "form": "form forms", GOOGLE + "drawing": "drawing drawings",
+        GOOGLE + "presentation": "presentation presentations slide slides", FORM: "form forms", GOOGLE + "drawing": "drawing drawings",
         "application/pdf": "pdf pdfs", SHORTCUT: "shortcut shortcuts", GOOGLE + "script": "script scripts", GOOGLE + "site": "site sites",
         GOOGLE + "jam": "jam jamboard jamboards",
     }.items() for name in names.split()
 }
+MOST_JOINED = 200
 ORDER_KEYS = {
     "createdTime", "folder", "modifiedByMeTime", "modifiedTime", "name", "name_natural", "quotaBytesUsed", "recency", "sharedWithMeTime", "starred", "viewedByMeTime",
 }
@@ -150,6 +156,8 @@ def link(file: dict) -> str:
         return f"https://drive.google.com/drive/folders/{file['id']}"
     if file["mimeType"] in EDITORS:
         return f"https://docs.google.com/{EDITORS[file['mimeType']]}/d/{file['id']}/edit?usp=drivesdk"
+    if file["mimeType"] == FORM:
+        return f"https://docs.google.com/forms/d/{file['id']}/edit?usp=drivesdk"
     return f"https://drive.google.com/file/d/{file['id']}/view?usp=drivesdk"
 
 
@@ -204,7 +212,7 @@ class Drive(App):
             if file["mimeType"] in (FOLDER, SHORTCUT) and {"content", "size"} & set(file):
                 raise ValueError(f"file {file['id']} is a folder or a shortcut, which has no content")
             if not isinstance(file.get("content", ""), str) and EDITOR_APPS.get(file["mimeType"]) not in self.apps:
-                raise ValueError(f"file {file['id']} has a content that is no text, which only a Doc or a Sheet may have, and only with its app sharing this data")
+                raise ValueError(f"file {file['id']} has a content that is no text, which only a Doc, a Sheet or a form may have, and only with its app sharing this data")
             for time in ("createdTime", "modifiedTime", "sharedWithMeTime", "viewedByMeTime"):
                 instant(file.get(time, file["createdTime"]))
         for item in self.items.values():
@@ -406,7 +414,7 @@ class Drive(App):
             raise HttpError(400, "invalid", "The specified corpora, driveId and includeItemsFromAllDrives do not go together.", location="corpora")
         if drive_id and (drive_id not in self.drives or self.role(self.drives[drive_id]) is None):
             raise HttpError(404, "notFound", f"Shared drive not found: {drive_id}", location="driveId")
-        matches = Query(query, self).matches
+        asked = Query(query, self)
         keys = [key.split() for key in (order_by or "").split(",") if key.strip()]
         if any(key[0] not in ORDER_KEYS or key[1:] not in ([], ["desc"]) for key in keys):
             raise HttpError(400, "invalid", "Invalid Value", location="orderBy")
@@ -421,10 +429,12 @@ class Drive(App):
                 return any(given["type"] == "domain" for given in self.permissions(file))
             return corpora == "allDrives" or self.drive(file) == drive_id
 
-        found = [file for file in self.state["files"] if held(file) and matches(file)]
+        found = [file for file in self.state["files"] if held(file) and asked.matches(file)]
         # With no order asked for, Drive promises none: the latest changed first.
         for key, *desc in reversed(keys or [["modifiedTime", "desc"]]):
             found.sort(key=functools.partial(self.sort_key, key), reverse=bool(desc))
+        if asked.sought:
+            found.sort(key=asked.score, reverse=True)
         return self.page(found, page_size, page_token, f"{query}|{corpora}|{drive_id}|{order_by}", 1000)
 
     def sort_key(self, key: str, file: dict):
@@ -459,8 +469,10 @@ class Drive(App):
         """files.create"""
         if not self.may(folder, "writer"):
             raise HttpError(403, "insufficientParentPermissions", "Insufficient permissions for the specified parent.")
+        while (made := "1" + base64.urlsafe_b64encode(hashlib.sha256(f"file {self.new_number()}".encode()).digest()).decode()[:32]) in self.items:
+            pass
         file = {
-            "id": "1" + base64.urlsafe_b64encode(hashlib.sha256(f"file {self.new_number()}".encode()).digest()).decode()[:32], "name": name, "mimeType": mime_type, "parents": [folder["id"]],
+            "id": made, "name": name, "mimeType": mime_type, "parents": [folder["id"]],
             "createdTime": self.now, "modifiedTime": self.now, "lastModifyingUser": self.state["user"],
             "permissions": [] if self.drive(folder) else [{"type": "user", "role": "owner", "emailAddress": self.state["user"]}], **fields,
         }
@@ -786,6 +798,8 @@ class Drive(App):
         self.no_transfer(fileUrl=fileUrl, base64_content=base64_content)
         if content is None:
             raise Refused("You must provide one of 'content', 'fileUrl', or 'base64_content'.")
+        if mime.startswith(GOOGLE) and mime not in EDITORS:
+            raise HttpError(400, "invalid", f"Text cannot be converted into {mime}. {'create_form makes a form' if mime == FORM and 'google-forms' in self.apps else 'Choose another type'}.", location="mimeType")
         file = self.create(file_name, mime, self.folder(folder_id), content=content)
         return f"Successfully created file '{file_name}' (ID: {file['id']}) in folder '{folder_id}' for {user_google_email}. Link: {link(file)}"
 
@@ -1056,8 +1070,8 @@ class Drive(App):
         if file["mimeType"] == FOLDER or self.locked(file):
             raise HttpError(403, "cannotCopyFile", "This file cannot be copied by the user.", f"files/{file['id']}/copy")
         fields = copy.deepcopy({key: file[key] for key in ("content", "size", "description", "properties") if key in file})
-        if not isinstance(fields.get("content", ""), str) and not copy_comments:
-            fields["content"] = self.apps[EDITOR_APPS[file["mimeType"]]].uncommented(fields["content"])
+        if not isinstance(fields.get("content", ""), str):
+            fields["content"] = self.apps[EDITOR_APPS[file["mimeType"]]].copied(fields["content"], copy_comments)
         made = self.create(new_name or f"Copy of {file['name']}", file["mimeType"], folder, **fields)
         return "\n".join([
             f"Successfully copied '{file['name']}'", "", f"Original file ID: {file['id']}", f"New file ID: {made['id']}", f"New file name: {made['name']}", f"File type: {made['mimeType']}",
@@ -1114,11 +1128,15 @@ class Query:
 
     def __init__(self, text: str, drive: Drive, shared_drives: bool = False) -> None:
         self.drive, self.shared_drives, self.tokens, at = drive, shared_drives, [], 0
+        # What each fullText looks for.
+        self.sought: list[str] = []
         while at < len(text.rstrip()):
             if (found := self.TOKEN.match(text, at)) is None:
                 self.wrong()
             self.tokens.append(found[1])
             at = found.end()
+        if sum(token.lower() in ("and", "or", "not", "(") for token in self.tokens) > MOST_JOINED:
+            raise HttpError(400, "invalid", "The query is too complex. Use fewer terms", "drives" if shared_drives else "files", "q")
         self.matches = self.expression()
         if self.tokens:
             self.wrong()
@@ -1218,16 +1236,18 @@ class Query:
         return lambda file: ((values[field](file) or "").lower() == value.lower()) == (sign == "=")
 
     def full_text(self, value: str):
-        """Every whole word, or with "double quotes" the phrase, in the name, the description or the content."""
-        phrase, wanted = value.startswith('"') and value.endswith('"') and len(value) > 1, words(value)
+        """Any of the whole words, or of the phrases in "double quotes", in the name, the description, the content or the type."""
+        self.sought.append(value)
+        return lambda file: not terms(value) or hits(value, *self.texts(file)) > 0
 
-        def matches(file: dict) -> bool:
-            held = words("\n".join((file["name"], file.get("description", ""), self.drive.text(file))))
-            if phrase:
-                return any(held[at:at + len(wanted)] == wanted for at in range(len(held)))
-            return set(wanted) <= set(held)
+    def texts(self, file: dict) -> list[str]:
+        kinds = [name for name, mime in FILE_TYPES.items() if mime == file["mimeType"]]
+        return [file["name"], file.get("description", ""), self.drive.text(file), *kinds, *(["Google"] if file["mimeType"].startswith(GOOGLE) else [])]
 
-        return matches
+    def score(self, file: dict) -> tuple[int, int]:
+        """How many of the words looked for the file has, and how many its name."""
+        texts = self.texts(file)
+        return sum(hits(value, *texts) for value in self.sought), sum(hits(value, file["name"]) for value in self.sought)
 
     def visibility(self, file: dict) -> str:
         """The widest the file is open."""
