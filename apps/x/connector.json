@@ -129,72 +129,6 @@
       }
     },
     {
-      "name": "getUsersById",
-      "description": "Look up an X (Twitter) user's profile by user id. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[0-9]{1,19}$",
-            "description": "The id of the user."
-          },
-          "user.fields": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "connection_status",
-                "created_at",
-                "description",
-                "id",
-                "location",
-                "name",
-                "protected",
-                "public_metrics",
-                "receives_your_dm",
-                "url",
-                "username",
-                "verified"
-              ]
-            },
-            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
-          },
-          "expansions": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "pinned_post_id"
-              ]
-            },
-            "description": "Adds the user's pinned post, under includes."
-          },
-          "post.fields": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "attachments",
-                "conversation_id",
-                "created_at",
-                "entities",
-                "id",
-                "lang",
-                "note_post",
-                "public_metrics",
-                "text"
-              ]
-            },
-            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
-          }
-        },
-        "required": [
-          "id"
-        ]
-      }
-    },
-    {
       "name": "searchUsers",
       "description": "Search X (Twitter) for people and accounts by name, handle or words of their bio, best match first. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
       "inputSchema": {
@@ -522,6 +456,84 @@
       }
     },
     {
+      "name": "getUsersMuting",
+      "description": "List the accounts you muted on X (Twitter), the last muted first. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "format": "int32",
+            "default": 100,
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pinned_post_id"
+              ]
+            },
+            "description": "Adds the user's pinned post, under includes."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
       "name": "usersIdBlock",
       "description": "Block an account on X (Twitter). Neither of you follows the other any more, which unblocking does not bring back, and you cannot see each other's posts or send messages.",
       "inputSchema": {
@@ -564,6 +576,84 @@
         "required": [
           "source_user_id",
           "target_user_id"
+        ]
+      }
+    },
+    {
+      "name": "getUsersBlocking",
+      "description": "List the accounts you blocked on X (Twitter), the last blocked first. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "format": "int32",
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 16,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pinned_post_id"
+              ]
+            },
+            "description": "Adds the user's pinned post, under includes."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          }
+        },
+        "required": [
+          "id"
         ]
       }
     },
@@ -1529,14 +1619,6 @@
           "id",
           "tweet_id"
         ]
-      }
-    },
-    {
-      "name": "getTrendsPersonalizedTrends",
-      "description": "Get what is trending for you on X (Twitter): trending topics and hashtags, with their number of posts.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
       }
     },
     {

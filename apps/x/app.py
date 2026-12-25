@@ -3,7 +3,7 @@
 The connector is xmcp, github.com/xdevplatform/xmcp at 63d34362, which makes one tool of each operation in X's public OpenAPI
 file, api.x.com/2/openapi.json, here version 2.175. Neither has a licence that allows copying, so connector.json has the names and
 arguments of 31 of its tools and every description in it is our own. Left out: media uploads, polls, lists, Spaces, communities,
-group chats, drafts, streams and analytics; the fields and expansions the data cannot answer; and Idempotency-Key. X's API has no
+group chats, drafts, streams, trends and analytics; the fields and expansions the data cannot answer; and Idempotency-Key. X's API has no
 tool for editing a profile or for the Notifications tab. An answer is the API's JSON, as a text; no tool declares an output schema.
 
 What X does follows its documentation, docs.x.com, read on 2026-12-25:
@@ -37,7 +37,8 @@ Where neither settles it, the choice made here is this:
   * in a query AND in capitals is a space. To like, bookmark, repost or follow again, or to undo what is not there, answers as if it had just been done. What is done to a
     repost is done to the original. The same text posted twice within a day is refused, as X does without documenting it;
   * a protected post cannot be quoted. One's own likes, bookmarks and reposts can be taken back also when the author is now blocked
-    or hidden, and one's own repost stays in one's own posts. A search with only an end before the last 30 days is refused;
+    or hidden, and one's own repost stays in one's own posts. A search with only an end before the last 30 days is refused, and
+    so is from: with a user who does not exist, or whose posts the account cannot see;
   * liked posts are shown only to who liked them. A message has at most 10,000 characters. The errors' details are our own.
 
 The data file: ``user``, the account's username; ``users``; ``posts``; and maybe the other lists of SHAPES below, which names every
@@ -47,7 +48,7 @@ field. Users are named by username. Ids are digits, those of posts and messages 
   * a post has a ``text``, and maybe ``reply_to`` or ``quotes``, an older post's id; or it has ``reposts``, an original's id, and no text;
   * a ``..._count`` counts everybody: left out, it is what the data holds (views are then not shown); given, it cannot be less;
   * ``likes`` and ``bookmarks`` are post ids, the last added last; they, ``muted``, ``blocked``, ``follow_requests`` (sent, not yet
-    approved), ``messages`` and ``trends`` are the account's own. ``deleted_posts`` are those a reply or quote still points to.
+    approved) and ``messages`` are the account's own. ``deleted_posts`` are those a reply or quote still points to.
 """
 
 import json
@@ -92,7 +93,6 @@ SHAPES = {
     "deleted_posts": rows({"id": ID, "author": USERNAME}, {"reply_to": ID}),
     "follows": rows({"follower": USERNAME, "followed": USERNAME}, {}),
     "messages": rows({"id": ID, "from": USERNAME, "to": USERNAME, "text": FILLED | {"maxLength": MESSAGE}, "created_at": TIME}, {}),
-    "trends": rows({"trend_name": FILLED}, {"post_count": FILLED, "category": FILLED, "trending_since": FILLED}),
     **dict.fromkeys(("likes", "bookmarks"), {"type": "array", "items": ID}),
     **dict.fromkeys(("muted", "blocked", "follow_requests"), {"type": "array", "items": USERNAME}),
 }
@@ -442,9 +442,6 @@ class X(App):
     def getUsersMe(self, **options) -> dict:
         return self.one_user(self.me, options)
 
-    def getUsersById(self, id: str, **options) -> dict:
-        return self.one_user(self.find_user(id), options)
-
     def getUsersByUsername(self, username: str, **options) -> dict:
         if (found := next((user for name, user in self.users.items() if name.casefold() == username.casefold()), None)) is None:
             raise fail(404, "Not Found", f"Could not find user with username: [{username}]. searchUsers finds users by name", "resource-not-found")
@@ -520,6 +517,10 @@ class X(App):
         self.listed("muted", self.other(target_user_id, "unmute")["username"], False)
         return {"data": {"muting": False}}
 
+    def getUsersMuting(self, id: str, **options) -> dict:
+        self.mine(id)
+        return self.many_users([self.users[name] for name in reversed(self.state.get("muted", []))], "muted", options)
+
     def usersIdBlock(self, id: str, target_user_id: str) -> dict:
         me, name = self.mine(id), self.other(target_user_id, "block")["username"]
         self.listed("blocked", name, True)
@@ -532,6 +533,10 @@ class X(App):
         self.mine(source_user_id)
         self.listed("blocked", self.other(target_user_id, "unblock")["username"], False)
         return {"data": {"blocking": False}}
+
+    def getUsersBlocking(self, id: str, **options) -> dict:
+        self.mine(id)
+        return self.many_users([self.users[name] for name in reversed(self.state.get("blocked", []))], "blocked", options)
 
     # Posts.
 
@@ -673,9 +678,6 @@ class X(App):
             self.drop(repost)
         return {"data": {"retweeted": False}}
 
-    def getTrendsPersonalizedTrends(self) -> dict:
-        return {"data": self.state.get("trends", [])}
-
     # Search. A query is read into nested lists: ("and", parts), ("or", parts) and ("is", what a post is asked, its operator, not).
 
     def searchPostsAll(self, query: str, **options) -> dict:
@@ -743,6 +745,13 @@ class X(App):
                 raise bad(f"The operator {named[1]}:{value} is not supported here. {f'Use {instead} instead. ' if instead else ''}Supported: {', '.join(f'{one}:' for one in ALONE)}, lang:, {', '.join(f'{one}:{kind}' for one in ('is', 'has') for kind in BESIDE[one])}. To search for the words themselves, put them in quotes")
             if (name.startswith("min_") or name.endswith("_id")) and not re.fullmatch("[0-9]{1,19}", value) or not value:
                 raise bad(f"{name}: needs {'a whole number' if name.startswith('min_') else 'an id' if name.endswith('_id') else 'a value'}, not {value!r}")
+            if name == "from" and not out:
+                person = value.removeprefix("@").casefold()
+                author = next((user for user in self.users.values() if person in (user["username"].casefold(), user["id"])), None)
+                if author is None:
+                    raise bad(f"from:{value} names no user. searchUsers finds users by name")
+                if why := self.hidden(author):
+                    raise bad(f"from:{value} finds nothing, which does not mean that there are no posts: {why}")
             return ("is", name, value.casefold(), out)
         if text.lower().removesuffix(":") in (*ALONE, *BESIDE) and text.endswith(":"):
             raise bad(f"{text} needs its value right after it, without a space or a parenthesis: ({text}one OR {text}other)")
