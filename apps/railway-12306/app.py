@@ -9,7 +9,7 @@ unless the scope says ``exact``. Changed here: an unknown sortFlag is refused, n
 What 12306 does follows its own pages, read on 2026-12-25:
 
   * tickets go on sale so many days ahead, today included (``presale_days``): 15, and 30 for trains after 30 December 2026
-    (kyfw.12306.cn/otn/leftTicket/init);
+    (kyfw.12306.cn/otn/leftTicket/init). The data has one number, so no case is dated in the second half of December 2026;
   * a transfer is one change of trains, and only some of those there are get shown (the same page, and
     kyfw.12306.cn/otn/gonggao/chooseSeat_transferConnection.html);
   * no ticket is shown when none is left for the whole way asked for, even if part of the way has some (news.cn, 19 June 2026).
@@ -21,17 +21,17 @@ Where these pages settle nothing, the choice made here is this:
   * what is left between two stops is the least that is left on any section between them; 20 or more is shown as 有;
   * the price between two stops is the data's own for them, else the sum of its sections. No child, student or other discount;
   * a train that stops at several stations of a city is listed for each pair of them;
-  * a transfer has 20 minutes or more in one station, 60 or more between two stations of a city, and 12 hours at most. Two trains
-    are shown once, with the transfer in one station and then the longest wait first; not when a seat is left to stay on the first
-    train. Staying on one train with two tickets (同车换乘) is shown when no seat is left for the whole way. Without a sortFlag the
-    shortest way comes first;
+  * a transfer has 20 minutes or more in one station, 60 or more between two stations of a city, and 12 hours at most. Two
+    trains are shown once, with the transfer in one station and then the longest wait first; not when a seat is left to stay on
+    the first train, or to take the second from the start on the same day. Staying on one train with two tickets (同车换乘) is shown
+    when no seat is left for the whole way. Without a sortFlag the shortest way comes first;
   * without showWZ a transfer needs a seat, not only standing room, in each train.
 
 The data file: ``presale_days``, ``stations`` and ``trains``.
 
   * A station is {station_name, station_code, city}, maybe with 12306's other fields (station_id, station_pinyin, station_short,
     station_index, code, r1, r2). The name is without 站, the code has three letters. A city's own code is that of the station
-    with its name.
+    with its name: without such a station, get-station-code-of-citys does not find the city.
   * A train is {train_no, train_code, train_class_name, stops, seats, runs}, maybe flags (FLAGS) and air_conditioned (true).
     A stop is {station_code}, with arrives but at the first and departs but at the last ("08:05"), and maybe train_code when the
     train has another number from there on (G1202, then G1203). A time earlier than the one before is on the next day.
@@ -150,7 +150,7 @@ class Railway12306(App):
                 self.days |= {start + timedelta(days=departs // 1440) for _, departs in self.clocks[train["train_no"]][:-1]}
 
     def clock(self, train: dict[str, Any]) -> list[tuple[int, int]]:
-        found, last, stops = [], -1, train["stops"]
+        found, last, stops = [], 0, train["stops"]
         for at, stop in enumerate(stops):
             if ("arrives" in stop, "departs" in stop) != (at > 0, at < len(stops) - 1):
                 raise ValueError(f"{train['train_code']}: each stop has arrives, but not the first, and departs, but not the last")
@@ -163,6 +163,8 @@ class Railway12306(App):
             found.append((both[0], both[-1]))
         if last // 1440 >= len(ARRIVES) or any(arrives <= before for (_, before), (arrives, _) in zip(found, found[1:], strict=False)):
             raise ValueError(f"{train['train_code']} takes more than {len(ARRIVES)} days, or no time between two stops")
+        if any(departs - arrives > 360 for arrives, departs in found):
+            raise ValueError(f"{train['train_code']} stands at a station for more than 6 hours: a stop departs before it arrives, or a time is wrong")
         return found
 
     def check_train(self, train: dict[str, Any]) -> None:
@@ -377,7 +379,11 @@ class Railway12306(App):
                         continue
                     for end in self.ends(other, stop, destinations):
                         second = self.ticket(other, after, stop, end)
-                        if self.free(second, standing):
+                        early = other is not train and any(
+                            other["stops"][at_first]["station_code"] in origins and self.moment(other, after, at_first, 1).date() == day and self.free(self.ticket(other, after, at_first, end), standing)
+                            for at_first in range(stop)
+                        )
+                        if self.free(second, standing) and not early:
                             key = (train["train_no"], at, run["date"], other["train_no"], after["date"], end)
                             best = (there == here, leaves - lands)
                             if key not in found or best > found[key][0]:
