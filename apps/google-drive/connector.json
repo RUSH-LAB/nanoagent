@@ -1,0 +1,845 @@
+{
+ "serverInfo": {
+  "name": "google_workspace",
+  "version": "4.2.11"
+ },
+ "instructions": "Connected Google account: {{user}}\n\nWhen using Google Workspace tools, always use `{{user}}` as the `user_google_email` parameter. Do not ask the user for their email address.",
+ "tools": [
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "Searches for files and folders within a user's Google Drive, including shared drives.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "query": {
+      "type": "string",
+      "description": "The search query string. Supports Google Drive search operators.\n         NOTE: Owner-based queries ('user@example.com' in owners) DO NOT WORK in Shared Drives\n         because files are owned by the shared drive itself, not individual users.\n         For recent files by a specific user in Shared Drives, search by modifiedTime\n         and use order_by='modifiedTime desc' instead."
+     },
+     "page_size": {
+      "default": 10,
+      "type": "integer",
+      "description": "The maximum number of files to return. Defaults to 10."
+     },
+     "page_token": {
+      "type": "string",
+      "description": "Page token from a previous response's nextPageToken to retrieve the next page of results."
+     },
+     "drive_id": {
+      "type": "string",
+      "description": "ID of the shared drive to search. If None, behavior depends on `corpora` and `include_items_from_all_drives`."
+     },
+     "include_items_from_all_drives": {
+      "default": true,
+      "type": "boolean",
+      "description": "Whether shared drive items should be included in results. Defaults to True. This is effective when not specifying a `drive_id`."
+     },
+     "corpora": {
+      "type": "string",
+      "description": "Bodies of items to query (e.g., 'user', 'domain', 'drive', 'allDrives').\n                     If 'drive_id' is specified and 'corpora' is None, it defaults to 'drive'.\n                     Otherwise it defaults to 'allDrives' when `include_items_from_all_drives` is True.\n                     Pass 'user' to search only My Drive and files shared with the user."
+     },
+     "file_type": {
+      "type": "string",
+      "description": "Restrict results to a specific file type. Accepts a friendly\n                       name ('folder', 'document'/'doc', 'spreadsheet'/'sheet',\n                       'presentation'/'slides', 'form', 'drawing', 'pdf', 'shortcut',\n                       'script', 'site', 'jam'/'jamboard') or any raw MIME type\n                       string (e.g. 'application/pdf'). Defaults to None (all types)."
+     },
+     "detailed": {
+      "default": true,
+      "type": "boolean",
+      "description": "Whether to include size, modified time, and link in results. Defaults to True."
+     },
+     "order_by": {
+      "type": "string",
+      "description": "Sort order. Comma-separated list of sort keys with optional 'desc' modifier.\n                      Valid keys: 'createdTime', 'folder', 'modifiedByMeTime', 'modifiedTime',\n                      'name', 'name_natural', 'quotaBytesUsed', 'recency', 'sharedWithMeTime',\n                      'starred', 'viewedByMeTime'. Example: 'modifiedTime desc' or 'folder,modifiedTime desc,name'.\n                      Defaults to None (Drive API default ordering)."
+     },
+     "include_trashed": {
+      "default": false,
+      "type": "boolean",
+      "description": "Whether to include files in the trash. Defaults to False, matching\n                    the Drive web UI and `list_drive_items`. Ignored when `query` already\n                    contains its own `trashed` clause (`=` or `!=`), which always wins."
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "search_drive_files",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Search Drive Files"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "Retrieves the content of a specific Google Drive file by ID, supporting files in shared drives.\n\n• Native Google Docs, Sheets, Slides → exported as text / CSV.\n• Office files (.docx, .xlsx, .pptx) → unzipped & parsed with std-lib to\n  extract readable text.\n• PDFs → text extracted with pypdf when possible; scanned/image-only PDFs\n  fall back to a download hint.\n• Images (PNG, JPEG, GIF, WebP) → returned as MCP image content after the\n  metadata header. SVG → returned as its markup; raster images it embeds\n  as base64 are attached as image content, numbered to match their place\n  in the markup. BMP and TIFF → base64 text, or a download hint when over\n  the default page size.\n• Any other file → downloaded; tries UTF-8 decode, else notes binary.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "file_id": {
+      "type": "string",
+      "description": "Drive file ID."
+     },
+     "offset": {
+      "default": 0,
+      "type": "integer",
+      "description": "Character offset to read on from after a truncated result."
+     },
+     "full_content": {
+      "default": false,
+      "type": "boolean",
+      "description": "Return all content from offset onward in one call\ninstead of a page of the default size."
+     }
+    },
+    "required": [
+     "file_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "get_drive_file_content",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Drive File Content"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "Lists files/folders or shared drive containers, supporting shared drives.\nIf `drive_id` is specified, lists items within that shared drive. `folder_id` is then relative to that drive (or use drive_id as folder_id for root).\nIf `drive_id` is not specified, lists items from user's \"My Drive\" and accessible shared drives (if `include_items_from_all_drives` is True).\nSet `resource_type` to \"shared_drives\" to list shared drive containers instead of folder contents.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "folder_id": {
+      "default": "root",
+      "type": "string",
+      "description": "The ID of the Google Drive folder. Defaults to 'root'. For a shared drive, this can be the shared drive's ID to list its root, or a folder ID within that shared drive."
+     },
+     "page_size": {
+      "default": 100,
+      "type": "integer",
+      "description": "The maximum number of items to return. Defaults to 100."
+     },
+     "page_token": {
+      "type": "string",
+      "description": "Page token from a previous response's nextPageToken to retrieve the next page of results."
+     },
+     "drive_id": {
+      "type": "string",
+      "description": "ID of the shared drive. If provided, the listing is scoped to this drive."
+     },
+     "include_items_from_all_drives": {
+      "default": true,
+      "type": "boolean",
+      "description": "Whether items from all accessible shared drives should be included if `drive_id` is not set. Defaults to True."
+     },
+     "corpora": {
+      "type": "string",
+      "description": "Corpus to query ('user', 'drive', 'allDrives'). If `drive_id` is set and `corpora` is None, 'drive' is used. If None and no `drive_id`, 'allDrives' is used when `include_items_from_all_drives` is True."
+     },
+     "file_type": {
+      "type": "string",
+      "description": "Restrict results to a specific file type. Accepts a friendly\n                       name ('folder', 'document'/'doc', 'spreadsheet'/'sheet',\n                       'presentation'/'slides', 'form', 'drawing', 'pdf', 'shortcut',\n                       'script', 'site', 'jam'/'jamboard') or any raw MIME type\n                       string (e.g. 'application/pdf'). Defaults to None (all types)."
+     },
+     "detailed": {
+      "default": true,
+      "type": "boolean",
+      "description": "Whether to include size, modified time, and link in results. Defaults to True."
+     },
+     "order_by": {
+      "type": "string",
+      "description": "Sort order. Comma-separated list of sort keys with optional 'desc' modifier.\n                      Valid keys: 'createdTime', 'folder', 'modifiedByMeTime', 'modifiedTime',\n                      'name', 'name_natural', 'quotaBytesUsed', 'recency', 'sharedWithMeTime',\n                      'starred', 'viewedByMeTime'. Example: 'modifiedTime desc' or 'folder,modifiedTime desc,name'.\n                      Defaults to None (Drive API default ordering)."
+     },
+     "resource_type": {
+      "default": "items",
+      "type": "string",
+      "description": "What to list. Use \"items\" for folder contents or\n                 \"shared_drives\" for shared drive containers. Defaults to \"items\"."
+     },
+     "query": {
+      "type": "string",
+      "description": "Shared drive query used only when resource_type=\"shared_drives\",\n                   e.g. \"name contains 'Engineering'\"."
+     },
+     "include_organizers": {
+      "default": false,
+      "type": "boolean",
+      "description": "When resource_type=\"shared_drives\", include principals\n                       with the organizer role. This costs one extra permissions.list\n                       API call per shared drive returned. Defaults to False."
+     }
+    },
+    "required": [],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "list_drive_items",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "List Drive Items"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+   },
+   "description": "Creates a new folder in Google Drive, supporting creation within shared drives.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "folder_name": {
+      "type": "string",
+      "description": "The name for the new folder."
+     },
+     "parent_folder_id": {
+      "default": "root",
+      "type": "string",
+      "description": "The ID of the parent folder. Defaults to 'root'.\nFor shared drives, use a folder ID within that shared drive."
+     }
+    },
+    "required": [
+     "folder_name"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "create_drive_folder",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Create Drive Folder"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+   },
+   "description": "Creates a new file in Google Drive, supporting creation within shared drives.\nAccepts direct text content, inline base64 bytes, or a fileUrl to fetch content from.\nWhere local file access is disabled it can instead return an upload URL for the\ncaller to PUT file bytes to. With shortcut_target_id it creates a Drive shortcut\nto an existing file or folder instead.\nThis stores the supplied bytes without converting them to Google Docs, Sheets, or\nSlides. Use the matching import_to_google_* tool for Google-native conversion.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "file_name": {
+      "type": "string",
+      "description": "The name for the new file."
+     },
+     "content": {
+      "type": "string",
+      "description": "If provided, the content to write to the file."
+     },
+     "folder_id": {
+      "default": "root",
+      "type": "string",
+      "description": "The ID of the parent folder. Defaults to 'root'. For shared drives, this must be a folder ID within the shared drive."
+     },
+     "mime_type": {
+      "type": "string",
+      "description": "The MIME type of the file. Defaults to 'text/plain'; required with return_upload_url."
+     },
+     "fileUrl": {
+      "type": "string",
+      "description": "If provided, fetches the file content from this URL. Supports http:// and https://; file:// only where local file access is enabled. Where it is disabled, files on the caller's machine go through an upload URL instead (see the upload-URL parameter, if offered)."
+     },
+     "base64_content": {
+      "type": "string",
+      "description": "Standard base64-encoded file bytes."
+     },
+     "content_mime_type": {
+      "type": "string",
+      "description": "MIME type for base64_content uploads."
+     },
+     "base64_sha256": {
+      "type": "string",
+      "description": "Expected SHA-256 of decoded base64_content. Recommended for binary payload integrity checks."
+     },
+     "shortcut_target_id": {
+      "type": "string",
+      "description": "ID of an existing file or folder. Creates a shortcut named file_name in folder_id that points to it, so the item shows up in a second folder without being copied. Not combinable with content sources; mime_type may be omitted."
+     }
+    },
+    "required": [
+     "file_name"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "create_drive_file",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Create Drive File"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "Gets detailed metadata about a Google Drive file including sharing permissions,\nparent folder IDs, ownership, and lifecycle timestamps.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "file_id": {
+      "type": "string",
+      "description": "The ID of the file to check permissions for."
+     }
+    },
+    "required": [
+     "file_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "get_drive_file_permissions",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Drive File Permissions"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "Searches for a file by name and checks if it has public link sharing enabled.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "file_name": {
+      "type": "string",
+      "description": "The name of the file to check."
+     },
+     "drive_id": {
+      "type": "string",
+      "description": "ID of the shared drive to scope the search to. When set, the\n                      underlying files.list call uses corpora='drive' and the given\n                      driveId, which is required to reliably find files that live only\n                      in that shared drive. When None, behaviour is unchanged\n                      (default API corpora applies)."
+     }
+    },
+    "required": [
+     "file_name"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "check_drive_file_public_access",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Check Drive File Public Access"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+   },
+   "description": "Updates metadata, properties, and/or content of a Google Drive file.\n\nProviding new content (inline as ``content``, fetched from ``file_url``, or on a\nlocal server read from a file path) replaces the file's content in place,\npreserving the existing file ID, sharing, comments, and links.\nFor native Google Docs/Sheets/Slides the source is uploaded with its source MIME\ntype so the Drive API applies the same format conversion as import_to_google_doc\n(markdown headings, tables, bold, etc.). For any other file (.md, .txt, .pdf, ...)\nthere is nothing to convert, so the bytes are written back as-is under the file's\nown MIME type. Metadata and content can be updated in a single call.\n\n``mode='append'``/``'prepend'`` splice ``content`` onto the file's existing text\nserver-side, so only the new text has to be supplied — no need to send the whole\nfile back to rewrite it.\n\nDrive shortcuts are handled according to the kind of update: supported\nresource-local metadata changes (rename, move, trash, star, description, and\ncustom properties) apply to the supplied shortcut, while content replacement\nfollows the shortcut and updates its target. To avoid applying metadata to the\nwrong resource, a shortcut call cannot combine content with resource-local\nmetadata. Update the shortcut metadata and target content in separate calls.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "file_id": {
+      "type": "string",
+      "description": "The ID of the file to update. Required."
+     },
+     "name": {
+      "type": "string",
+      "description": "New name for the file."
+     },
+     "description": {
+      "type": "string",
+      "description": "New description for the file."
+     },
+     "mime_type": {
+      "type": "string",
+      "description": "New MIME type (note: changing type may require\ncontent upload). For a shortcut ID, this must accompany content and applies\nto the resolved target."
+     },
+     "add_parents": {
+      "type": "string",
+      "description": "Comma-separated folder IDs to add as parents."
+     },
+     "remove_parents": {
+      "type": "string",
+      "description": "Comma-separated folder IDs to remove from parents."
+     },
+     "starred": {
+      "type": "boolean",
+      "description": "Whether to star/unstar the file."
+     },
+     "trashed": {
+      "type": "boolean",
+      "description": "Whether to move file to/from trash."
+     },
+     "writers_can_share": {
+      "type": "boolean",
+      "description": "Whether editors can share the file. Pass the\ntarget ID directly; this cannot be changed on a shortcut resource."
+     },
+     "copy_requires_writer_permission": {
+      "type": "boolean",
+      "description": "Whether copying requires writer\npermission. Pass the target ID directly; this cannot be changed on a\nshortcut resource."
+     },
+     "properties": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Custom key-value properties for the file."
+     },
+     "content": {
+      "type": "string",
+      "description": "New text content for text-based formats (markdown, TXT, HTML)."
+     },
+     "file_path": {
+      "type": "string",
+      "description": "Local file path for binary formats (DOCX, ODT). Supports file:// URLs."
+     },
+     "file_url": {
+      "type": "string",
+      "description": "Remote http(s) URL to fetch new content from."
+     },
+     "source_format": {
+      "type": "string",
+      "description": "Source format hint for conversion\n(md, markdown, docx, txt, html, rtf, odt). Auto-detected when omitted, and\nignored for non-Google files, which are uploaded without conversion.\nProvide at most one content source."
+     },
+     "mode": {
+      "default": "replace",
+      "type": "string",
+      "description": "How to apply the new content — 'replace' (default), 'append', or\n'prepend'. Append/prepend require 'content' and a UTF-8 text file such as\n.md or .txt; a newline is inserted at the seam if neither side has one.\nFor native Google Docs use insert_doc_elements, modify_doc_text, or\nfind_and_replace_doc, which edit in place instead of rewriting the file."
+     }
+    },
+    "required": [
+     "file_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "update_drive_file",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Update Drive File"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "Gets the shareable link for a Google Drive file or folder.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "file_id": {
+      "type": "string",
+      "description": "The ID of the file or folder to get the shareable link for. Required."
+     }
+    },
+    "required": [
+     "file_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "get_drive_shareable_link",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Drive Shareable Link"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+   },
+   "description": "Consolidated tool for managing Google Drive file and folder access permissions.\n\nSupports granting, batch-granting, updating, revoking permissions, and\ntransferring file ownership -- all through a single entry point.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "file_id": {
+      "type": "string",
+      "description": "The ID of the file or folder. Required."
+     },
+     "action": {
+      "type": "string",
+      "description": "The access management action to perform. Required. One of:\n- \"grant\": Share with a single user, group, domain, or anyone.\n- \"grant_batch\": Share with multiple recipients in one call.\n- \"update\": Modify an existing permission (role or expiration).\n- \"revoke\": Remove an existing permission.\n- \"transfer_owner\": Transfer file ownership to another user."
+     },
+     "share_with": {
+      "type": "string",
+      "description": "Email address (user/group), domain name (domain),\nor omit for 'anyone'. Used by \"grant\"."
+     },
+     "role": {
+      "type": "string",
+      "description": "Permission role -- 'reader', 'commenter', or 'writer'.\nUsed by \"grant\" (defaults to 'reader') and \"update\"."
+     },
+     "share_type": {
+      "default": "user",
+      "type": "string",
+      "description": "Type of sharing -- 'user', 'group', 'domain', or 'anyone'.\nUsed by \"grant\". Defaults to 'user'."
+     },
+     "permission_id": {
+      "type": "string",
+      "description": "The permission ID to modify or remove.\nRequired for \"update\" and \"revoke\" actions."
+     },
+     "recipients": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "description": "List of recipient objects for\n\"grant_batch\". Each should have: email (str), role (str, optional),\nshare_type (str, optional), expiration_time (str, optional). For domain\nshares use 'domain' field instead of 'email'."
+     },
+     "send_notification": {
+      "default": true,
+      "type": "boolean",
+      "description": "Whether to send notification emails. Defaults to True.\nUsed by \"grant\" and \"grant_batch\"."
+     },
+     "email_message": {
+      "type": "string",
+      "description": "Custom notification email message.\nUsed by \"grant\" and \"grant_batch\"."
+     },
+     "expiration_time": {
+      "type": "string",
+      "description": "Expiration in RFC 3339 format\n(e.g., \"2025-01-15T00:00:00Z\"). Used by \"grant\" and \"update\"."
+     },
+     "allow_file_discovery": {
+      "type": "boolean",
+      "description": "For 'domain'/'anyone' shares, whether\nthe file appears in search. Used by \"grant\"."
+     },
+     "new_owner_email": {
+      "type": "string",
+      "description": "Email of the new owner.\nRequired for \"transfer_owner\"."
+     },
+     "move_to_new_owners_root": {
+      "default": false,
+      "type": "boolean",
+      "description": "Move file to the new owner's My Drive root.\nDefaults to False. Used by \"transfer_owner\"."
+     }
+    },
+    "required": [
+     "file_id",
+     "action"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "manage_drive_access",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Manage Drive Access"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+   },
+   "description": "Creates a copy of an existing Google Drive file.\n\nThis tool copies the template document to a new location with an optional new name.\nThe copy maintains all formatting and content from the original file.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "file_id": {
+      "type": "string",
+      "description": "The ID of the file to copy. Required."
+     },
+     "new_name": {
+      "type": "string",
+      "description": "New name for the copied file. If not provided, uses \"Copy of [original name]\"."
+     },
+     "parent_folder_id": {
+      "default": "root",
+      "type": "string",
+      "description": "The ID of the folder where the copy should be created. Defaults to 'root' (My Drive)."
+     },
+     "copy_comments": {
+      "default": false,
+      "type": "boolean",
+      "description": "Copy open comments and suggestions (Docs/Sheets/Slides only). Defaults to False."
+     }
+    },
+    "required": [
+     "file_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "copy_drive_file",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Copy Drive File"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": []
+    }
+   },
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+   },
+   "description": "Sets file-level sharing settings and controls link sharing for a Google Drive file or folder.\n\nThis is a high-level tool for the most common permission changes. Use this to toggle\n\"anyone with the link\" access or configure file-level sharing behavior. For managing\nindividual user/group permissions, use share_drive_file or update_drive_permission instead.",
+   "inputSchema": {
+    "properties": {
+     "user_google_email": {
+      "type": "string",
+      "description": "Optional. Defaults to {{user}}; omit it.",
+      "default": "{{user}}"
+     },
+     "file_id": {
+      "type": "string",
+      "description": "The ID of the file or folder. Required."
+     },
+     "link_sharing": {
+      "type": "string",
+      "description": "Control \"anyone with the link\" access for the file.\n- \"off\": Disable \"anyone with the link\" access for this file.\n- \"reader\": Anyone with the link can view.\n- \"commenter\": Anyone with the link can comment.\n- \"writer\": Anyone with the link can edit."
+     },
+     "writers_can_share": {
+      "type": "boolean",
+      "description": "Whether editors can change permissions and share.\nIf False, only the owner can share. Defaults to None (no change)."
+     },
+     "copy_requires_writer_permission": {
+      "type": "boolean",
+      "description": "Whether viewers and commenters\nare prevented from copying, printing, or downloading. Defaults to None (no change)."
+     }
+    },
+    "required": [
+     "file_id"
+    ],
+    "type": "object",
+    "additionalProperties": false
+   },
+   "name": "set_drive_file_permissions",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Set Drive File Permissions"
+  }
+ ]
+}
