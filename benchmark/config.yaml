@@ -36,15 +36,17 @@ reasoning_effort: medium
 # per million tokens as the provider lists them; the paper's setup table states them, and a run's cost is the one
 # the provider reports with each call (proxy.py).
 models > dict[run.Model, run.ModelSettings]:
-  # Together: on 2026-12-24 OpenRouter listed it for deepseek-v4.1-flash-1017 with tools, reasoning effort, 100% uptime
-  # over the last day, the model's whole context and output (Together, quantization not stated: 943718 of 1048576), at
-  # flat list prices (no discount, no time-of-day rates; cache writes at the input price: no cache write price was listed).
+  # Together's US endpoint: on 2026-12-24 OpenRouter listed it for deepseek-v4.1-flash-1017 with tools, reasoning effort,
+  # 100% uptime over the last day, the model's whole context and output (quantization not stated: 943718 of 1048576), at
+  # flat list prices (no discount, no time-of-day rates; cache writes at the input price: no cache write price was
+  # listed), and it answered an image on all three APIs the harnesses speak. `together` alone would match all of
+  # Together's endpoints, at several prices: OpenRouter sent some runs to the spot one, some to the US one.
   deepseek/deepseek-v4.1-flash-1017:
-    provider: together
+    provider: together/us
     max_output_tokens: 943718
     context_window: 1048576
     input_modalities: [text, image]
-    prices > run.Prices: {input: 0.30, cached_input: 0.006, cache_write: 0.30, output: 1.20}
+    prices > run.Prices: {input: 0.375, cached_input: 0.0075, cache_write: 0.375, output: 1.50}
   # OpenAI (standard tier): on 2026-12-08 OpenRouter listed it for gpt-6-luna with tools and reasoning, 100% uptime
   # over the last 30 minutes, the model's whole context (1050000) and 128000 output tokens, at list prices with a
   # cache write price of 0.125. Smoke-tested as Task 0's second model (Codex only).
