@@ -1,0 +1,234 @@
+{
+  "serverInfo": {
+    "name": "@pinkpixel/mcpollinations",
+    "version": "1.3.1"
+  },
+  "tools": [
+    {
+      "name": "generateImage",
+      "description": "Generate an image. The image is saved as a new PNG file in the working folder. User-configured settings in MCP config will be used as defaults unless specifically overridden.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The text description of the image to generate"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model name to use for generation (default: user config). Use listImageModels to see all available models"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed for reproducible results (default: random)"
+          },
+          "width": {
+            "type": "integer",
+            "description": "Width of the generated image, a multiple of 16 from 256 to 2048 (default: 1024)"
+          },
+          "height": {
+            "type": "integer",
+            "description": "Height of the generated image, a multiple of 16 from 256 to 2048 (default: 1024)"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Name of the file to save (without extension, default: picture-1, picture-2, ...)"
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "editImage",
+      "description": "Edit or modify an existing image based on a text prompt. The image is saved as a new PNG file in the working folder. User-configured settings in MCP config will be used as defaults unless specifically overridden.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The text description of how to edit the image (e.g., \"remove the cat and add a dog\", \"change background to mountains\")"
+          },
+          "imageUrl": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "File name(s) of the input image(s) to edit, PNG or JPEG files in the working folder, at most 4. Accepts a string or an array for multiple references (first is most important). URLs are not supported: download the image first."
+          },
+          "model": {
+            "type": "string",
+            "description": "Model name to use for editing (default: user config). Use listImageModels to see all available models"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed for reproducible results (default: random)"
+          },
+          "width": {
+            "type": "integer",
+            "description": "Width of the generated image, a multiple of 16 from 256 to 2048 (default: 1024)"
+          },
+          "height": {
+            "type": "integer",
+            "description": "Height of the generated image, a multiple of 16 from 256 to 2048 (default: 1024)"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Name of the file to save (without extension, default: picture-1, picture-2, ...)"
+          }
+        },
+        "required": [
+          "prompt",
+          "imageUrl"
+        ]
+      }
+    },
+    {
+      "name": "generateImageFromReference",
+      "description": "Generate a new image using an existing image as reference. The image is saved as a new PNG file in the working folder. User-configured settings in MCP config will be used as defaults unless specifically overridden.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The text description of what to generate based on the reference image (e.g., \"create a cartoon version\", \"make it look like a painting\")"
+          },
+          "imageUrl": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "File name(s) of reference images, PNG or JPEG files in the working folder, at most 4. Accepts a string or an array for multi-reference. URLs are not supported: download the image first."
+          },
+          "model": {
+            "type": "string",
+            "description": "Model name to use for generation (default: user config). Use listImageModels to see all available models"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed for reproducible results (default: random)"
+          },
+          "width": {
+            "type": "integer",
+            "description": "Width of the generated image, a multiple of 16 from 256 to 2048 (default: 1024)"
+          },
+          "height": {
+            "type": "integer",
+            "description": "Height of the generated image, a multiple of 16 from 256 to 2048 (default: 1024)"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Name of the file to save (without extension, default: picture-1, picture-2, ...)"
+          }
+        },
+        "required": [
+          "prompt",
+          "imageUrl"
+        ]
+      }
+    },
+    {
+      "name": "listImageModels",
+      "description": "List available image models",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "respondAudio",
+      "description": "Generate an audio response to a text prompt and save it as a new WAV file (speech) in the working folder. Returns its length and transcript",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The text prompt to respond to with audio"
+          },
+          "voice": {
+            "type": "string",
+            "description": "Voice to use for audio generation (default: \"alloy\"). Available options: \"alloy\", \"echo\", \"fable\", \"onyx\", \"nova\", \"shimmer\", \"coral\", \"verse\", \"ballad\", \"ash\", \"sage\""
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed for reproducible results (default: random)"
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "listAudioVoices",
+      "description": "List all available audio voices for text-to-speech generation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "respondText",
+      "description": "Respond with text to a prompt. User-configured settings in MCP config will be used as defaults unless specifically overridden.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The text prompt to generate a response for"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model to use for text generation (default: user config). Use listTextModels to see all available models"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed for reproducible results (default: random)"
+          },
+          "temperature": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2,
+            "description": "Controls randomness in the output (0.0 to 2.0, default: user config or model default)"
+          },
+          "top_p": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Controls diversity via nucleus sampling (0.0 to 1.0, default: user config or model default)"
+          },
+          "system": {
+            "type": "string",
+            "description": "System prompt to guide the model's behavior (default: user config or none)"
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "listTextModels",
+      "description": "List available text models",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "serverInfo": {
+    "name": "deep-research",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "deep-research",
+      "description": "Research a question or topic in depth: search the web, read many pages, and write a report that cites its sources, with their links. Use it for current information, comparisons, background and latest developments. It can take a minute or more.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The question or topic to research, with what the report should cover"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}
