@@ -23,9 +23,12 @@ import re
 import socketserver
 import sys
 import threading
+import unicodedata
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date
+from functools import lru_cache
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +52,23 @@ INTEGERS = {"int32": 32, "int64": 64}
 # The most levels a call's arguments may nest, themselves the first: far more than a real tool takes, and few enough for
 # Python, which fails on a few hundred (copying them) and on some thousands (reading them).
 DEEPEST = 100
+# The marks written with a letter, such as the vowel signs of Hindi and Thai; and the letters of the scripts that put no
+# space between words, or, as Korean, write what follows a noun with it.
+SIGNS = "".join(mark for mark in map(chr, range(0x300, 0xffff)) if unicodedata.category(mark)[0] == "M")
+UNSPACED = "\u0e01-\u0e30\u0e32\u0e33\u0e40-\u0e46\u0e81-\u0eb0\u0eb2\u0eb3\u0ec0-\u0ec6\u1000-\u102a\u1780-\u17a2\u3005-\u3007\u3040-\u3098\u309b-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7af"
+EMAIL = r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
+WORD = re.compile(rf"\d+\.\d+(?![\w.])|[{UNSPACED}][{SIGNS}]*|[^\W_{UNSPACED}][^\W_{UNSPACED}{SIGNS}]*(?:[{SIGNS}]+[^\W_{UNSPACED}{SIGNS}]*)*(?:(?:\+\+|#)(?!\w))?")
+# Letters that Unicode does not take apart into a plain one and an accent; what is not seen, and vowel points, are dropped.
+LETTERS = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ð": "d", "ı": "i", "æ": "ae", "œ": "oe", "þ": "th"} | dict.fromkeys(map(chr, (0xAD, *range(0x300, 0x370), *range(0x591, 0x5BE), *range(0x64B, 0x653), *range(0x200B, 0x2010), 0x2060, 0xFEFF))))
+# Words that are not one with a neighbour (no table is not notable), and those whose ending is not a plural's or a verb's.
+SMALL = set("a an and as at be but by do for he i if in is it me my no not now of off on one or our out over so the they this to up us we you".split())
+WHOLE = set("news canvas lens during evening morning outing wedding earring herring pudding ceiling".split())
+ENDINGS = [(re.compile(ending), instead) for ending, instead in (
+    (r"(..+(?:[sxz]|[cs]h)|...+o)es", r"\1"), (r"(.+z)zes", r"\1"), (r"(..+)ies", r"\1y"), (r"(.*(?:l|ar|ea|oa|ie))ves", r"\1f"), (r"(.+i)ves", r"\1fe"),
+    # taping is of tape, not tap; tapping of tap; cooking of cook, housing of house.
+    (r"([^aeiou]*[aeiouy][^aeiouwxy])ing", r"\1e"), (r"(?![^aeiou]*[aeiouy][^aeiouwxy]ing)(?=.*[aeiouy].*ing)(...+)ing", r"\1"),
+    (r"(?=.*[aeiouy].*ing)(...+)ing", r"\1e"), (r"(.*[aeiouy].*([^aeiouy]))\2ing", r"\1"),
+)]
 
 # What the harness starts in the sandbox: its stdin and stdout, copied to and from the app's socket.
 RELAY = """
@@ -228,6 +248,79 @@ def unchecked(schema: dict[str, Any], defs: dict[str, Any]) -> set[str]:
     odd |= {"$ref"} if "$ref" in schema and schema["$ref"] not in {f"#/$defs/{name}" for name in defs} else set()
     inner = [*schema.get("properties", {}).values(), *schema.get("$defs", {}).values(), *schema.get("anyOf", []), *schema.get("oneOf", []), *(value for key in ("items", "additionalProperties") if isinstance(value := schema.get(key), dict))]
     return odd | {keyword for part in inner for keyword in unchecked(part, defs)}
+
+
+def words(text: str) -> list[str]:
+    """The words of ``text`` in order, as a search compares them: without case, accents and punctuation, 1,200 as 1200. C++,
+    C# and 5.1 are words, and so is each letter of a script written without spaces."""
+    return [word for _, _, word in spans(text)[1]]
+
+
+def spans(text: str) -> tuple[str, list[tuple[int, int, str]]]:
+    """``text`` without case and accents, and each word of it with where it begins and ends there."""
+    plain = unicodedata.normalize("NFC", unicodedata.normalize("NFKD", unicodedata.normalize("NFKD", text).casefold()).translate(LETTERS))
+    # we'll is not well.
+    plain = re.sub(r"(?<=\d),(?=\d{3}(?!\d))|(?<=\w)['\u2019](?:ll|re|ve|d|m)\b", "", plain)
+    return plain, [(*found.span(), found[0]) for found in WORD.finditer(plain)]
+
+
+@lru_cache(2**16)
+def forms(word: str) -> frozenset[str]:
+    """What a word is compared by: itself, and what it may be the plural or the -ing form of. Some are no words."""
+    if not word.isascii() or word in WHOLE or len(word) > 40:
+        return frozenset({word})
+    single = forms(word[:-1]) if re.fullmatch(r"\w{2,}[^\Ws]s|[^aeiouy\W]{2}s", word) and (len(word) > 3 or not re.search("[aeiouy]", word)) else ()
+    return frozenset({word, *single, *(ending.sub(instead, word) for ending, instead in ENDINGS if ending.fullmatch(word))})
+
+
+@lru_cache(2**16)
+def known(text: str) -> tuple[list[str], frozenset[str]]:
+    """The words of ``text``, and all it is found by: their forms, its email addresses, and two neighbours as one word, so that
+    Wi-Fi and live stream are also wifi and livestream."""
+    plain, found = spans(text)
+    pairs = [
+        one + other for (_, end, one), (start, _, other) in pairwise(found)
+        if re.fullmatch(r"[-\u2010-\u2013'\u2019.&/]", gap := plain[end:start]) and not (one + other).isdigit() or gap == " " and not {one, other} & SMALL and (one + other).isalpha()
+    ]
+    return [word for *_, word in found], frozenset(re.findall(EMAIL, plain)).union(*map(forms, [word for *_, word in found] + pairs))
+
+
+def terms(query: str) -> list[str]:
+    """What ``query`` looks for: each "phrase in quotes" and each other word as it is written there, an email address or Wi-Fi
+    whole. What holds no word, such as a lone dash, is left out, and a run of letters written without spaces is every two of them."""
+    found = []
+    for term in re.findall(r'"[^"]*"|[^\s"]+', re.sub("[\u201c\u201d]", '"', query)):
+        said = words(term)
+        if term[0] != '"' and len(said) > 2 and all(re.match(f"[{UNSPACED}]", word) for word in said):
+            found += map("".join, pairwise(said))
+        elif said:
+            found.append(term)
+    return found
+
+
+def has(term: str, *texts: str, start: bool = False) -> bool:
+    """Whether one of ``texts`` has ``term``, one of :func:`terms`: a phrase in quotes word for word, an email address whole, any
+    other whatever its plural, -ing, hyphens or apostrophes. ``start``: a word that begins with it is enough."""
+    said, plain = words(term), spans(term)[0].strip(".,;:!?()<>[]")
+    for sequence, every in map(known, texts):
+        if re.fullmatch(EMAIL, plain):
+            if plain in every:
+                return True
+        elif len(said) > 1:
+            runs = (sequence[at:at + len(said)] for at in range(len(sequence) - len(said) + 1))
+            if any(run == said if term[0] == '"' else all(forms(one) & forms(other) for one, other in zip(run, said)) for run in runs) or term[0] != '"' and forms("".join(said)) & every:
+                return True
+        elif said and (said[0] in sequence if term[0] == '"' else forms(said[0]) & every) or start and said and any(word.startswith(said[0]) for word in sequence):
+            return True
+    return False
+
+
+def hits(query: str, *texts: str, start: bool = False) -> int:
+    """How many of the query's terms the texts have, a word also as one with its neighbour: live stream is in livestream."""
+    asked = terms(query)
+    whole = [not any(sign in term for sign in '"@') for term in asked]
+    pairs = [whole[at] and whole[at + 1] and not {one.casefold(), other.casefold()} & SMALL and has(one + other, *texts) for at, (one, other) in enumerate(pairwise(asked))]
+    return sum(has(term, *texts, start=start) or any(pairs[max(at - 1, 0):at + 1]) for at, term in enumerate(asked))
 
 
 def method(tool: str) -> str:
