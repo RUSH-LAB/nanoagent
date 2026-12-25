@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 115 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 90 of them work. Covered so far: DTap 44 of 48, ClawsBench 5 of 5, AppWorld 10 of 11, Toolathlon 24 of 32, MCP-Persona 17 of 21, Claw-Eval 18 of 19, MyPCBench 17 of 20.
+**Progress on 25 December 2026: 116 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 91 of them work. Covered so far: DTap 44 of 48, ClawsBench 5 of 5, AppWorld 10 of 11, Toolathlon 24 of 32, MCP-Persona 18 of 21, Claw-Eval 18 of 19, MyPCBench 17 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -131,7 +131,7 @@
 | Firefox | The computer itself (not a person's app) |  |  |  |  |  |  | ✓ | 1 | Firefox | not started |
 | Git | The computer itself (not a person's app) |  |  |  | ✓ |  |  |  | 1 | Git | not started |
 | macOS | The computer itself (not a person's app) | ✓ 10 |  |  |  |  |  |  | 1 | macOS | not started |
-| System monitor | The computer itself (not a person's app) |  |  |  |  | R |  |  | 1 | System monitor | not started |
+| System monitor | The computer itself (not a person's app) |  |  |  |  | R |  |  | 1 | System monitor | works |
 | Windows 11 | The computer itself (not a person's app) | ✓ 14 |  |  |  |  |  |  | 1 | Windows 11 | not started |
 | ApiDocs (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 4 |  |  |  |  | 1 | ApiDocs (AppWorld) | works |
 | DeepSeek model | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | DeepSeek model | not started |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | works |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | works |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 115 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 116 working |
 
 ## How to read the table
 
