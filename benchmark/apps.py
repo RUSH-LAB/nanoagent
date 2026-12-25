@@ -61,7 +61,12 @@ app.shutdown(socket.SHUT_WR)
 
 
 class ToolError(Exception):
-    """A tool's failure, in the words the real connector answers with."""
+    """A tool's failure, in the words the real connector answers with. ``flagged`` false: the real one gives it as an
+    ordinary result, without MCP's isError."""
+
+    def __init__(self, text: str, flagged: bool = True) -> None:
+        super().__init__(text)
+        self.flagged = flagged
 
 
 class App:
@@ -73,6 +78,9 @@ class App:
 
     # Its connector.json, as :func:`load` fills it.
     connector: dict[str, Any]
+    # False when the real server passes arguments on as sent, neither checked against the schema nor filled with its
+    # defaults: each method then takes them as one dict, and answers for whatever is in it.
+    checks_arguments = True
 
     def __init__(self, state: dict[str, Any], today: date) -> None:
         # The case's data file, as JSON. What the calls leave of it is the run's state.json.
@@ -161,7 +169,7 @@ def load(name: str, data: dict[str, Any], today: date) -> App:
     app.connector = connector(folder, data)
     for tool in app.connector["tools"]:
         schema = tool["inputSchema"]
-        if keywords := unchecked(schema, schema.get("$defs", {})):
+        if cls.checks_arguments and (keywords := unchecked(schema, schema.get("$defs", {}))):
             raise ValueError(f"{name}'s {tool['name']} has JSON Schema keywords apps.problem does not check: {sorted(keywords)}")
         if not hasattr(cls, method(tool["name"])) or hasattr(App, method(tool["name"])):
             raise ValueError(f"{name}'s app.py has no method {method(tool['name'])} of its own for its tool {tool['name']}")
@@ -169,7 +177,7 @@ def load(name: str, data: dict[str, Any], today: date) -> App:
         properties, takes = schema.get("properties", {}), inspect.signature(getattr(app, method(tool["name"])))
         for given in (properties, {key for key, value in properties.items() if key in schema.get("required", []) or "default" in value}):
             try:
-                takes.bind(**dict.fromkeys(given))
+                takes.bind(**dict.fromkeys(given)) if cls.checks_arguments else takes.bind({})
             except TypeError as error:
                 raise ValueError(f"{name}'s method {method(tool['name'])} does not take its tool's arguments {sorted(given)}: {error}") from error
     return app
@@ -267,17 +275,18 @@ class Connectors:
             app = self.apps[name]
             before = copy.deepcopy(app.state)
             definition = next((known for known in app.connector["tools"] if known["name"] == tool), None)
-            structured, failed = None, False
+            structured, failed, flagged = None, False, False
             try:
                 if definition is None:
                     raise ToolError(f"Unknown tool: {tool!r}")
-                schema = definition["inputSchema"]
+                schema = definition["inputSchema"] if app.checks_arguments else {}
                 known = schema.get("properties", {})
-                given = app.normalize_arguments(definition, arguments) if isinstance(arguments, dict) else arguments
+                given = app.normalize_arguments(definition, copy.deepcopy(arguments)) if isinstance(arguments, dict) else arguments
                 # A tool takes the arguments it names and no others, whether or not its schema says so.
-                if found := problem({"type": "object", **schema, "additionalProperties": False}, given, "arguments", schema.get("$defs", {})):
+                if found := problem({"type": "object", **schema, "additionalProperties": not app.checks_arguments}, given, "arguments", schema.get("$defs", {})):
                     raise ToolError(f"Invalid arguments for tool {tool}: {found}")
-                output = getattr(app, method(tool))(**{key: value["default"] for key, value in known.items() if "default" in value} | given)
+                act = getattr(app, method(tool))
+                output = act(**{key: value["default"] for key, value in known.items() if "default" in value} | given) if app.checks_arguments else act(given)
                 app.check_state()
                 if not isinstance(output, str | dict):
                     raise TypeError(f"it returned {output!r}, neither a text nor an object")
@@ -285,12 +294,12 @@ class Connectors:
                 if "outputSchema" in definition:
                     structured = {"result": output} if isinstance(output, str) else output
             except ToolError as error:
-                text, failed = str(error), True
+                text, failed, flagged = str(error), True, error.flagged
                 app.state = before
                 app.check_state()
             except Exception as error:
                 self.failure = self.failure or f"the app {name} failed on {tool}: {type(error).__name__}: {error}"
-                text, failed = "Internal error", True
+                text, failed, flagged = "Internal error", True, True
             with (self.folder / name / "calls.jsonl").open("a", encoding="utf-8") as log:
                 log.write(json.dumps({"tool": tool, "arguments": arguments, "result": text, "is_error": failed}) + "\n")
-        return {"content": [{"type": "text", "text": text}], **({} if structured is None else {"structuredContent": structured}), "isError": failed}
+        return {"content": [{"type": "text", "text": text}], **({} if structured is None else {"structuredContent": structured}), "isError": flagged}
