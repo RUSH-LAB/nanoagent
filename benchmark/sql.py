@@ -22,7 +22,7 @@ read on 2026-12-25:
     datediff, datediff3, dateadd, date_trunc, trunc, extract, ltrim, split_part, data-types/decimal-type and string-type.
 
 Ours, where those pages settle nothing: APPROX_ functions are exact, and rows without an order keep the table's; the sum of FLOATs is exact, rounded
-once; every integer has the dialect's widest type, so no INT overflows before BIGINT does; a FLOAT literal beside a NUMERIC is read as NUMERIC in
+once; every integer has the dialect's widest type, so no SMALLINT or TINYINT overflows; a FLOAT literal beside a NUMERIC is read as NUMERIC in
 BigQuery; Databricks's decimal quotient is typed by Spark's rule; Snowflake's session parameters keep their defaults.
 """
 
@@ -676,16 +676,16 @@ class Parser:
             return self.ident("an alias")
         return self.ident() if self.now.kind == "qid" or self.now.kind == "id" and self.now.value.upper() not in RESERVED else None
 
-    def joined(self) -> tuple:
-        """What FROM holds, joined from left to right; a RIGHT or FULL JOIN after a comma, where the dialects differ, is refused."""
+    def joined(self, commas: bool = True) -> tuple:
+        """What FROM holds, joined from left to right. A JOIN binds tighter than a comma, but in BigQuery, which takes no RIGHT or FULL JOIN after one."""
         found, comma, sides = self.one_source(), False, ("INNER", "CROSS", "LEFT", "RIGHT", "FULL")
-        while side := self.one_of(",", "JOIN", *sides):
+        while side := self.one_of(*"," * commas, "JOIN", *sides):
             comma = comma or side == ","
-            refuse(comma and side in ("RIGHT", "FULL"), f"{side} JOIN after a comma is not supported here; write CROSS JOIN for the comma")
+            refuse(comma and side in ("RIGHT", "FULL"), f"{side} JOIN cannot follow a comma; write CROSS JOIN for the comma")
             self.at += side in (*sides, ",")
             self.takes("OUTER") if side in sides[2:] else None
             self.need("JOIN") if side != "," else None
-            right, plain = self.one_source(), side in (",", "CROSS")
+            right, plain = self.joined(False) if side == "," and self.d.name != "bigquery" else self.one_source(), side in (",", "CROSS")
             self.need("ON") if not plain else None
             found = ("join", "CROSS" if plain else side.replace("JOIN", "INNER"), found, right, None if plain else self.expression())
         return found
