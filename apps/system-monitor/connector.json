@@ -1,0 +1,122 @@
+{
+  "serverInfo": {
+    "name": "mcp-sysmon",
+    "version": "1.27.0"
+  },
+  "instructions": "System monitoring server for the local machine. Provides read-only system metrics (CPU, memory, disk, network) and process management. All tools except kill_process are safe, read-only operations with no side effects. Use system_overview for a quick health check, then drill down with specialized tools. Results are returned as Markdown tables and lists.",
+  "tools": [
+    {
+      "name": "get_system_overview",
+      "description": "Retrieve a full system health snapshot: CPU usage, core count, memory, swap, disk usage, and uptime.\n\nUse this as the first tool when diagnosing system performance issues or answering\nquestions like \"why is my machine slow?\" or \"how much disk space is left?\".\nFor deeper investigation, follow up with get_top_processes, get_disk_usage, or get_network_info.\n\nThis is a read-only operation with no side effects. Takes ~0.5 seconds due to CPU sampling.\n\nReturns a Markdown report with sections: CPU, Memory, Swap, and Disks.\nEach section shows current usage as absolute values and percentages.\nDisk partitions that require elevated privileges are silently skipped.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_system_overviewArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_top_processes",
+      "description": "List the top resource-consuming processes sorted by CPU or memory usage.\n\nUse this to identify which processes are consuming the most resources.\nUse sort_by=\"memory\" (default) to find memory hogs, or sort_by=\"cpu\" to find\nCPU-intensive processes. Use get_system_overview first for the big picture,\nthen this tool to drill down into specific processes.\nTo search for a specific process by name, use find_process instead.\n\nThis is a read-only operation with no side effects. When sorting by CPU,\ntakes ~0.5 seconds for accurate sampling; memory sorting is instant.\n\nReturns a Markdown table with columns: PID, Name, CPU%, Mem%, RSS, Status.\nProcesses that exit during enumeration or require elevated access are skipped.\n\nArgs:\n    sort_by: Sort criterion — \"cpu\" for CPU usage or \"memory\" for RAM usage.\n        Default: \"memory\". Any value other than \"cpu\" is treated as \"memory\".\n    limit: Maximum number of processes to return. Range: 1-50. Default: 10.\n        Values outside the range are clamped automatically.\n",
+      "inputSchema": {
+        "properties": {
+          "sort_by": {
+            "default": "memory",
+            "title": "Sort By",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "get_top_processesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_disk_usage",
+      "description": "Show detailed disk usage for all mounted partitions with I/O statistics.\n\nUse this for disk space analysis — identifying full partitions, comparing\nfilesystem usage, or checking I/O throughput. For a quick disk summary as part\nof overall system health, use get_system_overview instead.\n\nThis is a read-only operation with no side effects.\n\nReturns a Markdown table with columns: Mount, Device, Total, Used, Free, Usage%, FS type.\nAlso includes cumulative disk I/O since boot (total bytes read/written).\nPartitions requiring elevated privileges are silently skipped.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_disk_usageArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_network_info",
+      "description": "Show all network interfaces with IP addresses, link speed, status, and traffic counters.\n\nUse this to check network connectivity, find the machine's IP addresses,\nor investigate network throughput. Not suitable for packet-level analysis\nor firewall rule inspection.\n\nThis is a read-only operation with no side effects.\n\nReturns a Markdown report grouped by interface. Each interface shows:\nUP/DOWN status, link speed in Mbps, IPv4/IPv6 addresses, and cumulative\nbytes sent/received since boot. Loopback and virtual interfaces are included.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_network_infoArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "find_process",
+      "description": "Search for running processes by name using case-insensitive partial matching.\n\nUse this to locate specific processes — for example, find_process(\"chrome\") returns\nall Chrome-related processes. Use get_top_processes instead when you want to see the\nhighest resource consumers regardless of name. After finding a process, you can use\nits PID with kill_process to terminate it.\n\nThis is a read-only operation with no side effects.\n\nReturns a Markdown table with columns: PID, Name, CPU%, Mem%, RSS, User, Status.\nReturns a plain text message if no processes match.\nProcesses that exit during enumeration or require elevated access are skipped.\n\nArgs:\n    name: Process name or substring to search for. Matching is case-insensitive\n        and partial — \"fire\" matches \"firefox\", \"Firewall\", etc.\n",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "find_processArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "kill_process",
+      "description": "Terminate a process by its PID. This is a DESTRUCTIVE operation.\n\nUse this only after identifying the target process with find_process or\nget_top_processes. Always confirm the PID and process name with the user\nbefore calling this tool. Killing system processes may cause instability.\n\nSide effects: sends a signal to the target process.\n- Default (force=False): sends SIGTERM, allowing the process to clean up gracefully.\n- force=True: sends SIGKILL, immediately terminating the process without cleanup.\nMay require elevated privileges (sudo) for processes owned by other users.\n\nReturns a confirmation message with the process name, or an error message\nif the process does not exist or access is denied.\n\nArgs:\n    pid: The numeric process ID to terminate. Use find_process or\n        get_top_processes to discover valid PIDs.\n    force: If False (default), send SIGTERM for graceful shutdown.\n        If True, send SIGKILL for immediate termination — use only when\n        SIGTERM fails or the process is unresponsive.\n",
+      "inputSchema": {
+        "properties": {
+          "pid": {
+            "title": "Pid",
+            "type": "integer"
+          },
+          "force": {
+            "default": false,
+            "title": "Force",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pid"
+        ],
+        "title": "kill_processArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_open_ports",
+      "description": "List all listening TCP/UDP ports with the process that owns each one.\n\nUse this to check what services are running and which ports are in use.\nHelpful for debugging \"port already in use\" errors or checking if a\nserver is actually listening. For general network interface info, use\nget_network_info instead.\n\nThis is a read-only operation with no side effects.\n\nReturns a Markdown table with columns: Proto, Local Address, Port, PID, Process.\nOnly shows LISTEN (TCP) and bound (UDP) sockets. Connections requiring elevated\nprivileges show \"N/A\" for PID and process name.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_open_portsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_battery_status",
+      "description": "Retrieve battery charge level, power source, and estimated time remaining.\n\nUse this when the user asks about battery life, charging status, or power source.\nOnly available on laptops and devices with a battery. On desktops or VMs without\na battery, returns a message indicating no battery was detected.\n\nThis is a read-only operation with no side effects.\n\nReturns a Markdown report with: charge percentage, plugged-in status,\nestimated time remaining (if on battery), and a low-battery warning\nwhen charge drops below 20%.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_battery_statusArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_system_health",
+      "description": "Run a quick health check and return warnings for any metrics outside normal ranges.\n\nUse this as a fast diagnostic — it checks CPU, memory, swap, disk, and battery\nand only reports problems. If everything is healthy, it says so.\nUse get_system_overview for full metrics regardless of health status.\n\nThis is a read-only operation with no side effects. Takes ~0.5 seconds due to CPU sampling.\n\nReturns a Markdown list of warnings (high CPU, low memory, full disk, etc.)\nor a confirmation that all metrics are within normal ranges.\nEach warning includes the current value and the threshold that was exceeded.\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_system_healthArguments",
+        "type": "object"
+      }
+    }
+  ]
+}
