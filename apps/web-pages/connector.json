@@ -1,6 +1,6 @@
 {
   "serverInfo": {
-    "name": "web",
+    "name": "web-pages",
     "version": "1.0.0"
   },
   "tools": [
@@ -9,6 +9,7 @@
       "title": "brave_web_search",
       "description": "Performs web searches using the Brave Search API and returns comprehensive search results with rich metadata.\n\n    When to use:\n        - General web searches for information, facts, or current topics\n        - Location-based queries (restaurants, businesses, points of interest)\n        - News searches for recent events or breaking stories\n        - Finding videos, discussions, or FAQ content\n        - Research requiring diverse result types (web pages, images, reviews, etc.)\n\n    Returns a JSON list of web results with title, description, and URL.\n    \n    When the \"results_filter\" parameter is empty, JSON results may also contain FAQ, Discussions, News, and Video results.",
       "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "query": {
@@ -258,15 +259,11 @@
             "anyOf": [
               {
                 "type": "string",
-                "enum": [
-                  "metric"
-                ]
+                "const": "metric"
               },
               {
                 "type": "string",
-                "enum": [
-                  "imperial"
-                ]
+                "const": "imperial"
               }
             ]
           },
