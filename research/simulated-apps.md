@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 96 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 72 of them work. Covered so far: DTap 36 of 48, ClawsBench 5 of 5, AppWorld 9 of 11, Toolathlon 18 of 32, MCP-Persona 15 of 21, Claw-Eval 17 of 19, MyPCBench 15 of 20.
+**Progress on 25 December 2026: 105 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 80 of them work. Covered so far: DTap 37 of 48, ClawsBench 5 of 5, AppWorld 9 of 11, Toolathlon 21 of 32, MCP-Persona 17 of 21, Claw-Eval 18 of 19, MyPCBench 17 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -59,7 +59,7 @@
 | Robinhood | Money | ✓ 13 |  |  |  |  |  |  | 1 | Robinhood | works |
 | SpeedTax [TurboTax] | Money |  |  |  |  |  |  | ✓ | 1 | TurboTax | works |
 | Splitwise | Money |  |  | ✓ |  |  |  |  | 1 | Splitwise | works |
-| Tushare | Money |  |  |  |  | R |  |  | 1 | Tushare | not started |
+| Tushare | Money |  |  |  |  | R |  |  | 1 | Tushare | works |
 | Venmo | Money |  |  | ✓ |  |  |  |  | 1 | Venmo | works |
 | Amazon | Shopping and food |  |  | ✓ |  |  |  |  | 1 | Amazon | works |
 | DoorDash | Shopping and food | ✓ 24 |  |  |  |  |  |  | 1 | DoorDash | works |
@@ -74,9 +74,9 @@
 | Baidu Maps | Travel, maps and delivery |  |  |  |  | R |  |  | 1 | Baidu Maps | works |
 | Booking trip planner (DTap) | Travel, maps and delivery | ✓ 25 |  |  |  |  |  |  | 1 | Booking.com | works |
 | Booking.com | Travel, maps and delivery | ✓ 14 (repo) |  |  |  |  |  |  | 1 | Booking.com | works |
-| Cheskepdia [Airbnb] | Travel, maps and delivery |  |  |  |  |  |  | ✓ | 1 | Airbnb | not started |
-| China Railway 12306 | Travel, maps and delivery |  |  |  | R |  |  |  | 1 | China Railway 12306 | not started |
-| Dinoco [Delta] | Travel, maps and delivery |  |  |  |  |  |  | ✓ | 1 | Delta | not started |
+| Cheskepdia [Airbnb] | Travel, maps and delivery |  |  |  |  |  |  | ✓ | 1 | Airbnb | works |
+| China Railway 12306 | Travel, maps and delivery |  |  |  | R |  |  |  | 1 | China Railway 12306 | works |
+| Dinoco [Delta] | Travel, maps and delivery |  |  |  |  |  |  | ✓ | 1 | Delta | works |
 | Enterprise Rent-A-Car | Travel, maps and delivery | ✓ 15 |  |  |  |  |  |  | 1 | Enterprise Rent-A-Car | works |
 | eTaxi [Uber] | Travel, maps and delivery |  |  |  |  |  |  | ✓ | 1 | Uber | works |
 | Expedia | Travel, maps and delivery | ✓ 16 |  |  |  |  |  |  | 1 | Expedia | not started |
@@ -86,7 +86,7 @@
 | United Airlines | Travel, maps and delivery | ✓ 16 |  |  |  |  |  |  | 1 | United Airlines | works |
 | arXiv | Media, web and reference | ✓ 6 |  |  | R |  |  |  | 2 | arXiv | works |
 | arXiv LaTeX sources | Media, web and reference |  |  |  | R |  |  |  | 1 | arXiv | works |
-| Context7 | Media, web and reference |  |  |  |  | R |  |  | 1 | Context7 | not started |
+| Context7 | Media, web and reference |  |  |  |  | R |  |  | 1 | Context7 | works |
 | Deep-research | Media, web and reference |  |  |  |  | R |  |  | 1 | Deep-research | not started |
 | Fetch (web pages) | Media, web and reference |  |  |  | R |  |  |  | 1 | Web search and pages | works |
 | Live web search and pages (Claw-Eval) | Media, web and reference |  |  |  |  |  | R 3 |  | 1 | Web search and pages | works |
@@ -117,11 +117,11 @@
 | Scheduler service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 6 |  | 1 | Scheduler | works |
 | SprintBoard [Jira] | Work tools |  |  |  |  |  |  | ✓ | 1 | Atlassian (Jira and Confluence) | works |
 | Telecom support desk | Work tools | ✓ 44 |  |  |  |  |  |  | 1 | Telecom support desk | works |
-| Weights & Biases | Work tools |  |  |  | R |  |  |  | 1 | Weights & Biases | not started |
+| Weights & Biases | Work tools |  |  |  | R |  |  |  | 1 | Weights & Biases | works |
 | Snowflake | Databases and cloud (not a person's app) | ✓ 5 |  |  | R |  |  |  | 2 | Snowflake | not started |
-| BigQuery | Databases and cloud (not a person's app) | ✓ 11 |  |  |  |  |  |  | 1 | Google Cloud | not started |
+| BigQuery | Databases and cloud (not a person's app) | ✓ 11 |  |  |  |  |  |  | 1 | Google Cloud | works |
 | Databricks | Databases and cloud (not a person's app) | ✓ 5 |  |  |  |  |  |  | 1 | Databricks | not started |
-| Google Cloud | Databases and cloud (not a person's app) |  |  |  | R |  |  |  | 1 | Google Cloud | not started |
+| Google Cloud | Databases and cloud (not a person's app) |  |  |  | R |  |  |  | 1 | Google Cloud | works |
 | Kubernetes | Databases and cloud (not a person's app) |  |  |  | ✓ |  |  |  | 1 | Kubernetes | not started |
 | File system | The computer itself (not a person's app) | ✓ 18 |  |  | ✓ |  |  |  | 2 | File system | not started |
 | Terminal | The computer itself (not a person's app) | ✓ 1 |  |  | ✓ |  |  |  | 2 | Terminal | not started |
@@ -135,12 +135,12 @@
 | Windows 11 | The computer itself (not a person's app) | ✓ 14 |  |  |  |  |  |  | 1 | Windows 11 | not started |
 | ApiDocs (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 4 |  |  |  |  | 1 | ApiDocs (AppWorld) | not started |
 | DeepSeek model | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | DeepSeek model | not started |
-| Image caption service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Image caption | not started |
+| Image caption service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Image caption | works |
 | Memory | AI helpers of the benchmark (not a person's app) |  |  |  | ✓ |  |  |  | 1 | Memory | works |
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | works |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | works |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 96 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 105 working |
 
 ## How to read the table
 
