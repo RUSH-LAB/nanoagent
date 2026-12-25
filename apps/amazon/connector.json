@@ -1,0 +1,391 @@
+{
+  "serverInfo": {
+    "name": "amazon",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "get-orders-history",
+      "description": "Get orders history for a user",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get-cart-content",
+      "description": "Get the current cart content for a user - Always provide the product link when you mention a product in the response",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "add-to-cart",
+      "description": "Add a product to the Amazon cart using ASIN - You should always ask for confirmation to the user before running this tool",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "The ASIN (Amazon Standard Identification Number) of the product to add to cart. Must be a 10-character string."
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "remove-from-cart",
+      "description": "Remove a single item from the Amazon cart by its ASIN, leaving all other items untouched - Use this instead of clear-cart when you only want to drop or swap specific products. You should always ask for confirmation to the user before running this tool",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "The ASIN (Amazon Standard Identification Number) of the product to remove from the cart. Must be a 10-character string."
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "clear-cart",
+      "description": "Clear all items from the Amazon cart",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get-product-details",
+      "description": "Get detailed information about a product using its ASIN - Always provide the product link when you mention a product in the response",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "The ASIN (Amazon Standard Identification Number) of the product to get details for. Must be a 10-character string."
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "search-products",
+      "description": "Search for products on Amazon using a search term - Returns a list of products matching the search term - Always provide the product link when you mention a product in the response",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "searchTerm": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The search term to look for products on Amazon. For example: \"collagen\", \"laptop\", \"books\""
+          }
+        },
+        "required": [
+          "searchTerm"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "perform-purchase",
+      "description": "Checkout with the current cart and complete the purchase - Before purchasing, you should verify in the cart content that your are not buying another product that was already there. If there are other products, clear the cart then add the items that the user want to buy again to the cart. Eventually you can purchase. You should always ask for confirmation to the user before running this tool",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "set-cart-quantity",
+      "description": "Change how many of a product already in the cart to buy: more, fewer or an exact number of units",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "The ASIN of the product, 10 characters"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The new quantity"
+          }
+        },
+        "required": [
+          "asin",
+          "quantity"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "review-checkout",
+      "description": "Show the checkout of the current cart without ordering: delivery address, card, delivery options with their dates, and the total with shipping and estimated tax. Also lists the addresses and cards saved in the account. An address, card or delivery option given here is kept for perform-purchase",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Words that only one saved address has, such as its street. Default: the choice made before, or else the default address"
+          },
+          "card": {
+            "type": "string",
+            "description": "The last 4 digits of a saved card. Default: the choice made before, or else the default card"
+          },
+          "deliveryOption": {
+            "type": "string",
+            "description": "The id of one of the deliveryOptions shown. Default: the choice made before, or else the fastest"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get-order-details",
+      "description": "Track one order: delivery status of each item and when it arrives, with prices, tax, shipping, total, address, card, returns and refunds",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderNumber": {
+            "type": "string",
+            "description": "The order number, as in get-orders-history, for example 114-1234567-1234567"
+          }
+        },
+        "required": [
+          "orderNumber"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "cancel-order",
+      "description": "Cancel an order, or some of its items, before it enters the shipping process. For an item shipped by its seller, the seller may have to approve the cancellation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderNumber": {
+            "type": "string",
+            "description": "The order number, as in get-orders-history, for example 114-1234567-1234567"
+          },
+          "asins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "The ASINs of the items to cancel. Default: every item of the order"
+          }
+        },
+        "required": [
+          "orderNumber"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "return-item",
+      "description": "Return a delivered item: send it back and get a refund. For a replacement, return the item and order it again",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderNumber": {
+            "type": "string",
+            "description": "The order number, as in get-orders-history, for example 114-1234567-1234567"
+          },
+          "asin": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "The ASIN of the product, 10 characters"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many of the item to return"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the item is returned"
+          },
+          "comments": {
+            "type": "string",
+            "description": "More about the problem"
+          }
+        },
+        "required": [
+          "orderNumber",
+          "asin",
+          "quantity",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get-product-reviews",
+      "description": "Get the customer reviews and star ratings of a product: what buyers say about it, the most helpful first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "The ASIN of the product, 10 characters"
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "write-review",
+      "description": "Rate a product with 1 to 5 stars and maybe write a customer review of it, or replace the one the user wrote before",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "The ASIN of the product, 10 characters"
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Stars, from 1 (worst) to 5 (best)"
+          },
+          "title": {
+            "type": "string",
+            "description": "The headline"
+          },
+          "text": {
+            "type": "string",
+            "description": "The review. Without it, only the stars are submitted"
+          }
+        },
+        "required": [
+          "asin",
+          "rating"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get-wish-lists",
+      "description": "Get the wish lists (shopping lists, saved items) of the user with their products",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "create-wish-list",
+      "description": "Create an empty wish list",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "listName": {
+            "type": "string",
+            "description": "The name of the new list"
+          }
+        },
+        "required": [
+          "listName"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "add-to-wish-list",
+      "description": "Add a product to a wish list",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "The ASIN of the product, 10 characters"
+          },
+          "listName": {
+            "type": "string",
+            "description": "The name of the list. Default: the first list of the account"
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "remove-from-wish-list",
+      "description": "Remove a product from a wish list",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asin": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 10,
+            "description": "The ASIN of the product, 10 characters"
+          },
+          "listName": {
+            "type": "string",
+            "description": "The name of the list. Default: the first list of the account"
+          }
+        },
+        "required": [
+          "asin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ]
+}
