@@ -21,11 +21,12 @@ The rules are Graph's, read on 2026-12-25 under https://learn.microsoft.com/en-u
 What those pages leave open, and the choice made here:
 
   * now is midnight at the start of the run's date in the mailbox's zone. Nothing arrives and nobody answers during a run;
-  * a blank text and an empty list count as left out, but for an update that gives one empty list and nothing else, which empties it;
+  * a blank text and an empty list count as left out, but for an update that gives one empty list and nothing else, which empties it. Beside
+    another change, a blank for what holds something is refused;
   * a list is newest first, a calendar view by start; users and folders are all given. In filter: and, or, not, the comparisons, contains,
     startswith, endswith and categories/any(c:c eq 'x'), on the properties of FILTERS, whatever the case of a text;
   * a search of plain words, without operators, keeps the mails with most of them. A property's value may be the beginning of a word. AND binds
-    before OR. size, kind, "this week" and more than 1,000 characters are refused, and so is search with filter, orderby or skip;
+    before OR. size, kind, a date in words and more than 1,000 characters are refused, and so is search with filter, orderby or skip;
   * a body is given as text, HTML turned into it. A quoted mail follows the comment. Subjects get RE: and FW: once. A reply goes to who
     ``Message`` says, when it says; reply-all leaves the person out;
   * a mail moved becomes <id>.1, .2 and so on; a folder's id is its well-known name. No subfolders. Only a draft can be in Drafts;
@@ -57,7 +58,7 @@ from calendar import monthrange
 from collections.abc import Callable, Iterator
 from datetime import UTC, date, datetime, time, timedelta
 from html.parser import HTMLParser
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode
 
 from apps import App, ToolError, has, hits, problem, terms
 
@@ -513,10 +514,10 @@ PROPERTIES = {
     "subject": ("subject",), "body": ("body",), "attachment": ("attachment",), "hasattachment": bool, "hasattachments": bool, "importance": str, "received": datetime, "sent": datetime,
 }
 UNSUPPORTED = ("size", "kind", "category", "isread", "isflagged", "folder", "conversationid", "filename", "filetype", "near", "onear")
-KQL = re.compile(r"""\s*(?:([()])|([A-Za-z]+)[ ]?(:|<>|<=|>=|=|<|>)|("[^"]*"|(?<![^\s(:=])'[^']*'(?![^\s)]))|([+-])(?=[\w"(])|([^\s()"]+)|("))""")
+KQL = re.compile(r"""\s*(?:([()])|([A-Za-z]+)[ ]?(:|<=|>=|=|<|>)|("[^"]*"|(?<![^\s(:=])'[^']*'(?![^\s)]))|([+-])(?=[\w"(])|([^\s()"]+)|("))""")
 
 
-def searching(query: str, today: date) -> tuple[Test, list[str]]:
+def searching(query: str) -> tuple[Test, list[str]]:
     """The test a KQL query is, of a mail's texts, and the plain words to rank by when it has no operator."""
     if len(query) > LONGEST:
         raise ValueError(f"the search is longer than {LONGEST} characters: look for a few words")
@@ -571,24 +572,22 @@ def searching(query: str, today: date) -> tuple[Test, list[str]]:
     def valued(name: str, order: str, value: str) -> Test:
         kind, said = PROPERTIES[name], value.strip('"').strip()
         if isinstance(kind, tuple):
-            if order not in (":", "=", "<>"):
+            if order not in (":", "="):
                 raise ValueError(f"search {name}{order} is not supported: use {name}:value")
             if not terms(said) and said != "*":
                 raise ValueError(f"the search has nothing to look for after {name}{order}")
-            test = (lambda texts: any(text for key in kind for text in texts[key])) if said == "*" else worded(kind, value, True if value[0] != '"' else "*" in value)
-            return (lambda texts: not test(texts)) if order == "<>" else test
+            return (lambda texts: any(text for key in kind for text in texts[key])) if said == "*" else worded(kind, value, value[0] != '"' or "*" in value)
         if kind is not datetime:
             options = {"true": True, "yes": True, "1": True, "false": False, "no": False, "0": False} if kind is bool else {"low": "low", "normal": "normal", "medium": "normal", "high": "high"}
             if order not in (":", "=") or said.lower() not in options:
                 raise ValueError(f"search {name}{order}{said:.40} is not supported: use {name}: and one of {', '.join(options)}")
             return lambda texts: texts["importance" if kind is str else "hasattachment"] == options[said.lower()]
         begins, _, ends = said.partition("..")
-        (since, _), (_, until) = period(begins, today), period(ends or begins, today)
+        (since, _), (_, until) = period(begins), period(ends or begins)
         if ends and order not in (":", "="):
             raise ValueError(f"search {name}{order}{said:.60}: a range goes with {name}:")
         tests = {
-            ":": lambda at: since <= at < until, "<>": lambda at: not since <= at < until, "<": lambda at: at < since,
-            ">=": lambda at: at >= since, ">": lambda at: at >= until, "<=": lambda at: at < until,
+            ":": lambda at: since <= at < until, "<": lambda at: at < since, ">=": lambda at: at >= since, ">": lambda at: at >= until, "<=": lambda at: at < until,
         }
         return lambda texts: tests[order.replace("=", ":") if order == "=" else order](texts["at"])
 
@@ -604,22 +603,14 @@ def searching(query: str, today: date) -> tuple[Test, list[str]]:
     return whole(tokens[::-1], leaf, ("AND", "OR", "NOT"), True) if tokens else lambda texts: True, loose
 
 
-def period(text: str, today: date) -> tuple[datetime, datetime]:
+def period(text: str) -> tuple[datetime, datetime]:
     """When a date or a time a search names begins and ends, in UTC."""
-    first, last = today.replace(day=1), today.replace(day=1) - DAY
-    named = {
-        "today": (today, today), "yesterday": (today - DAY, today - DAY), "this month": (first, first.replace(day=monthrange(first.year, first.month)[1])),
-        "last month": (last.replace(day=1), last), "this year": (date(today.year, 1, 1), date(today.year, 12, 31)), "last year": (date(today.year - 1, 1, 1), date(today.year - 1, 12, 31)),
-    }
-    if text.lower() in named:
-        begins, ends = named[text.lower()]
-        return instant(begins.isoformat()), instant(ends.isoformat()) + DAY
     if american := re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", text):
         text = f"{american[3]}-{int(american[1]):02}-{int(american[2]):02}"
     try:
         at = instant(text)
     except ValueError:
-        raise ValueError(f"the search has the date {text!r:.60}: use 2026-12-21, 2026-12-01..2026-12-21, or in quotes {', '.join(named)}") from None
+        raise ValueError(f"the search has the date {text!r:.60}: use 2026-12-21, or 2026-12-01..2026-12-21 for a range") from None
     return at, at + (DAY if len(text.strip()) == 10 else timedelta(seconds=1))
 
 
@@ -672,12 +663,19 @@ class Outlook(App):
             raise ValueError(f"{name}: Drafts holds drafts and nothing else, and a draft is the person's own, there or in Deleted Items")
         if message.get("bcc") and not own:
             raise ValueError(f"{name}: a mail received does not show its bcc")
-        for when in ("startDateTime", "dueDateTime"):
-            if when in message.get("flag", {}):
-                utc(message["flag"][when])
+        self.check_flag(message.get("flag", {}))
         for attached in message.get("attachments", []):
             if "contentBytes" in attached and len(base64.b64decode(attached["contentBytes"], validate=True)) != attached["size"]:
                 raise ValueError(f"{name}: {attached['name']} is not of its size")
+
+    def check_flag(self, flag: dict) -> None:
+        if "dueDateTime" in flag and "startDateTime" not in flag:
+            raise ValueError("a flag with a dueDateTime needs its startDateTime too")
+        if flag.get("flagStatus") != "flagged" and len(flag) > 1:
+            raise ValueError("only a flag whose flagStatus is flagged has dates")
+        dates = [utc(flag[key]) for key in ("startDateTime", "dueDateTime") if key in flag]
+        if dates != sorted(dates):
+            raise ValueError("the flag's dueDateTime is before its startDateTime")
 
     def check_event(self, event: dict) -> None:
         """A ValueError when an event, or one of its occurrences, is not one Outlook can hold."""
@@ -773,11 +771,12 @@ class Outlook(App):
     ) -> dict:
         """A page of ``items``, which a search has already chosen, as a list tool answers. ``show`` makes of one what is given."""
         fields = self.selected(kind, select)
+        orderby, select = (value if isinstance(value, str) else ",".join(value) for value in (orderby, select))
         if search and (filter or orderby or skip):
             raise bad(f"search cannot be combined with {'filter' if filter else 'orderby' if orderby else 'skip'}. Use one of them; for the next page, skiptoken")
         if top is not None and not 1 <= top <= 1000:
             raise bad(f"top must be from 1 to 1000, not {top}")
-        order = [part.split() for part in (orderby if isinstance(orderby, str) else ",".join(orderby)).split(",") if part.strip()]
+        order = [part.split() for part in orderby.split(",") if part.strip()]
         try:
             test, named = filtering(filter, FILTERS[kind]) if filter else (None, [])
             for name, *way in order:
@@ -794,15 +793,19 @@ class Outlook(App):
         for name, *way in reversed(order):
             items = sorted(items, key=lambda item: (value.casefold() if isinstance(value := within(item, name), str) else value or ""), reverse=[word.lower() for word in way] == ["desc"])
         if skiptoken:
-            page = re.search(r"(?:^|[?&])(?:\$|%24)skip(?:token)?=(\d{1,9})(?=&|$)", skiptoken.strip(), re.I)
-            if not page:
-                raise bad("skiptoken must be the whole @odata.nextLink of the previous answer")
-            skip = int(page[1])
+            path, _, query = skiptoken.strip().partition("?")
+            link = {key: value for key, (value, *_) in parse_qs(query).items()}
+            place = link.get("$skiptoken", link.get("$skip", ""))
+            if not path.endswith(f"/v1.0/{url}") or not re.fullmatch(r"[0-9]{1,9}", place):
+                raise bad("skiptoken must be the whole @odata.nextLink of the previous answer of this list")
+            for key, value in {**window, "$search": search, "$filter": filter, "$orderby": orderby}.items():
+                if link.get(key, "") != value:
+                    raise bad(f"The @odata.nextLink is of a list with {key} {link.get(key, '')!r:.200}: give the same {key.lstrip('$')} with it")
+            skip = int(place)
         shown = items[skip:] if fetchAllPages else items[skip:][:top or size]
         answer = {"@odata.count": len(items)} if count else {}
         answer["value"] = [{key: value for key, value in (show(item) if show else item).items() if fields is None or key in fields} for item in shown]
         if skip + len(shown) < len(items):
-            orderby, select = (value if isinstance(value, str) else ",".join(value) for value in (orderby, select))
             asked = {**window, "$top": top, "$search": search, "$filter": filter, "$orderby": orderby, "$select": select}
             asked["$skiptoken" if search else "$skip"] = skip + len(shown)
             answer["@odata.nextLink"] = f"https://graph.microsoft.com/v1.0/{url}?{urlencode({key: value for key, value in asked.items() if value}, safe='$,')}"
@@ -838,7 +841,7 @@ class Outlook(App):
         messages = [message for _, message in sorted(enumerate(messages), key=lambda pair: (pair[1]["at"], pair[0]), reverse=True)]
         if search := options.get("search"):
             try:
-                test, words = searching(search, self.today)
+                test, words = searching(search)
             except ValueError as error:
                 raise bad(error) from None
             texts = {}
@@ -909,7 +912,7 @@ class Outlook(App):
             message |= {} if given["importance"] == "normal" else {"importance": given["importance"]}
         if "body" in given:
             if "content" not in given["body"]:
-                raise bad("body needs its content")
+                raise bad("body needs its content, and a blank one counts as left out")
             message.pop("quoted", None)
             message |= {"body": given["body"]["content"], "html": given["body"].get("contentType") == "html"}
         for attached in given.get("attachments", []):
@@ -944,7 +947,7 @@ class Outlook(App):
 
     def update_mail_message(self, messageId: str, body: dict, select: str | list = "") -> dict:
         message = self.message(messageId)
-        given = self.changes(body, ("toRecipients", "ccRecipients", "bccRecipients", "categories"))
+        given = self.changes(body, self.mail(message), ("toRecipients", "ccRecipients", "bccRecipients", "categories"))
         if not message.get("draft") and (fixed := {"subject", "body", "toRecipients", "ccRecipients", "bccRecipients"} & set(given)):
             raise bad(f"{', '.join(sorted(fixed))} can be changed only on a draft, and this message is none")
         self.compose(message, given)
@@ -954,26 +957,25 @@ class Outlook(App):
         if "flag" in given:
             message.pop("flag", None)
             flag = {"flagStatus": "flagged"} | given["flag"]
-            if "dueDateTime" in flag and "startDateTime" not in flag:
-                raise bad("To set the flag's dueDateTime, give its startDateTime too")
             try:
                 flag |= {key: given_time(flag[key], key) for key in ("startDateTime", "dueDateTime") if key in flag}
-                if "dueDateTime" in flag and utc(flag["dueDateTime"]) < utc(flag["startDateTime"]):
-                    raise ValueError("the flag's dueDateTime is before its startDateTime")
+                self.check_flag(flag)
             except ValueError as error:
                 raise bad(error) from None
-            if flag["flagStatus"] != "flagged" and len(flag) > 1:
-                raise bad("Only a flag whose flagStatus is flagged has dates")
             message |= {} if flag["flagStatus"] == "notFlagged" else {"flag": flag}
         return self.one("message", self.mail(message), select)
 
-    def changes(self, body: dict, lists: tuple) -> dict:
-        """What an update changes: one empty list and nothing else empties it."""
+    def changes(self, body: dict, now: dict, lists: tuple) -> dict:
+        """What an update changes of an item that Graph gives as ``now``: one empty list and nothing else empties it."""
         given = filled(body)
         if not given and len(body) == 1 and next(iter(body)) in lists and next(iter(body.values())) == []:
             return body
+        for key in (*lists, "subject", "location"):
+            if key in body and key not in given and filled(now[key]):
+                how = f"to empty it, give {key} [] alone, in an update of its own" if key in lists else "it cannot be emptied here"
+                raise bad(f"Nothing was changed: {key} is given blank but holds something. Leave it out to keep it; {how}")
         if not given:
-            raise bad("The update changes nothing: give the properties to change. An empty text or list is not one, but for a single empty list, which empties it")
+            raise bad("The update changes nothing: give the properties to change. A blank text or list counts as left out, but for a single empty list, which empties it")
         return given
 
     def send_mail(self, body: dict) -> dict:
@@ -1183,7 +1185,7 @@ class Outlook(App):
             made["allDay"] = given["isAllDay"]
         if "body" in given:
             if "content" not in given["body"]:
-                raise ValueError("body needs its content")
+                raise ValueError("body needs its content, and a blank one counts as left out")
             made |= {"body": given["body"]["content"], "html": given["body"].get("contentType") == "html"}
         if "location" in given:
             made["location"] = given["location"]["displayName"]
@@ -1255,7 +1257,7 @@ class Outlook(App):
 
     def update_calendar_event(self, eventId: str, body: dict) -> dict:
         event = self.event(eventId)
-        given = self.changes(body, ("attendees", "categories"))
+        given = self.changes(body, self.seen(event), ("attendees", "categories"))
         before = [guest["address"] for guest in event.get("attendees", [])]
         try:
             made = {key: value for key, value in self.fields(given, event).items() if event.get(key) != value}
@@ -1396,8 +1398,10 @@ class Outlook(App):
             if len(search) > LONGEST:
                 raise bad(f"The search is longer than {LONGEST} characters: look for a name")
             words = " ".join(re.sub(r'(?i)"|\b(?:displayName|mail|userPrincipalName|jobTitle|department|givenName|surname|description):', " ", re.sub(r"\b(?:OR|AND)\b", " ", search)).split())
-            scores = {user["id"]: hits(words, *(user[key] or "" for key in SELECTED["user"][1:]), start=True) for user in found}
+            texts = {user["id"]: [user[key] or "" for key in SELECTED["user"][1:]] for user in found}
+            scores = {name: hits(words, *held, start=True) for name, held in texts.items()}
             if not terms(words):
                 raise bad("The search holds no word: use \"displayName:name\"")
             found = [user for user in found if scores[user["id"]] == max(scores.values()) > 0]
+            found.sort(key=lambda user: -hits(words, *texts[user["id"]]))  # Whole words before beginnings.
         return self.listed("user", found, "users", 100, **options)
