@@ -1,0 +1,110 @@
+{
+  "serverInfo": {
+    "name": "universal-email-server",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "send_email",
+      "description": "发送邮件",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "收件人邮箱地址列表"
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "抄送邮箱地址列表（可选）"
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "密送邮箱地址列表（可选）"
+          },
+          "subject": {
+            "type": "string",
+            "description": "邮件主题"
+          },
+          "text": {
+            "type": "string",
+            "description": "纯文本邮件内容"
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML格式邮件内容（可选）"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "description": "附件文件名"
+                },
+                "path": {
+                  "type": "string",
+                  "description": "附件文件路径"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "附件内容(base64编码)"
+                }
+              }
+            },
+            "description": "邮件附件列表（可选）"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "get_recent_emails",
+      "description": "获取最近三天的邮件列表",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "description": "返回邮件数量限制（默认20）"
+          },
+          "days": {
+            "type": "number",
+            "description": "获取最近几天的邮件（默认3天）"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_email_content",
+      "description": "获取指定邮件的详细内容",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "邮件唯一标识符"
+          }
+        },
+        "required": [
+          "uid"
+        ]
+      }
+    }
+  ]
+}
