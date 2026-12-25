@@ -1,0 +1,225 @@
+{
+  "serverInfo": {
+    "name": "medical-mcp",
+    "version": "2.1.0"
+  },
+  "tools": [
+    {
+      "name": "search-drugs",
+      "description": "Search national drug regulators (FDA, DailyMed, TGA, Health Canada, EMA). Defaults to US, AU, CA, and EU. Pass countries: [\"US\"] for FDA/DailyMed only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Drug name to search for (brand name or generic name)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Number of results to return per source (max 50)"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Jurisdiction codes to search: US, AU, CA, EU. Unsupported codes return an error. Defaults to all first-wave regulators."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search-drug-safety",
+      "description": "Search pharmacovigilance data: FDA FAERS adverse events, recalls, and drug shortages",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Drug name to search for safety records"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "Number of results to return per safety source"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search-clinical-trials",
+      "description": "Search ClinicalTrials.gov for trials by condition, intervention, or drug",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Condition, intervention, or drug to search"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "Number of results to return"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get-health-statistics",
+      "description": "Get health statistics and indicators from WHO Global Health Observatory",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "indicator": {
+            "type": "string",
+            "description": "Health indicator to search for (e.g., 'Life expectancy', 'Mortality rate')"
+          },
+          "country": {
+            "type": "string",
+            "description": "Country code (e.g., 'USA', 'GBR') - optional"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Number of results to return (max 20)"
+          }
+        },
+        "required": [
+          "indicator"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search-medical-literature",
+      "description": "Search for medical research articles in PubMed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Medical topic or condition to search for"
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10,
+            "description": "Maximum number of articles to return (max 20)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get-article-details",
+      "description": "Get detailed information about a specific medical article by PMID. Full text is attached only when the PMC record's PMID/DOI matches this article.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pmid": {
+            "type": "string",
+            "description": "PubMed ID (PMID) of the article"
+          }
+        },
+        "required": [
+          "pmid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search-drug-nomenclature",
+      "description": "Search for drug information using RxNorm (standardized drug nomenclature)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Drug name to search for in RxNorm database"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 25,
+            "description": "Maximum number of RxNorm concepts to return (max 50)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search-clinical-guidelines",
+      "description": "Search for clinical guidelines and practice recommendations from medical organizations",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Medical condition or topic to search for guidelines"
+          },
+          "organization": {
+            "type": "string",
+            "description": "Specific medical organization to filter by (e.g., 'American Heart Association', 'WHO')"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search-pediatric-drugs",
+      "description": "Search for drugs with pediatric labeling and dosing information from FDA database",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Drug name to search for (brand name or generic name)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10,
+            "description": "Number of results to return (max 50)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
