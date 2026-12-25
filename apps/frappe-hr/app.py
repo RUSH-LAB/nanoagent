@@ -448,7 +448,7 @@ class FrappeHR(App):
         if not many and isinstance(wanted, list):
             raise refused(f"filters: {field} {operator} needs one value, not a list; in takes a list")
         if "like" in operator and not isinstance(wanted, str):
-            raise refused(f"filters: {field} {operator} needs a text, such as %leave%")
+            raise refused(f"filters: {field} {operator} needs a text, in which % is any text")
         asked = [self.typed(form, field, one, "like" in operator) for one in (wanted if many else [wanted])]
         if "like" in operator:
             return like(asked[0], "" if value is None else str(value).casefold()) == (operator == "like")
@@ -483,7 +483,7 @@ class FrappeHR(App):
                     raise ValueError
                 datetime.fromisoformat(wanted)
             except ValueError:
-                raise refused(f"filters: {field}: {wanted} is not written as {'2026-01-31' if form is DAY else '2026-01-31 09:00:00'}") from None
+                raise refused(f"filters: {field}: {wanted} is not written as {'YYYY-MM-DD' if form is DAY else 'YYYY-MM-DD HH:MM:SS'}") from None
             return f"{wanted} 00:00:00" if form is TIME and len(wanted) == 10 else wanted
         return wanted.casefold()
 
@@ -504,7 +504,7 @@ class FrappeHR(App):
         if isinstance(filters, dict):
             filters = [[field, *(wanted if isinstance(wanted, list) and len(wanted) == 2 and wanted[0] in OPERATORS else ["=", wanted])] for field, wanted in filters.items()]
         if not isinstance(filters, list) or not all(isinstance(one, list) and len(one) in (3, 4) for one in filters):
-            raise refused('filters_json must be an object such as {"status": "Open"}, or a list such as [["from_date", ">=", "2026-01-01"]]')
+            raise refused('filters_json must be an object of fields and values, or a list of [field, operator, value]')
         if wrong := problem({}, filters, "filters_json", {}):
             raise refused(wrong)
         if other := [one[0] for one in filters if len(one) == 4 and one[0] != doctype]:
@@ -519,7 +519,7 @@ class FrappeHR(App):
         for order in reversed(order_by.split(",") if order_by else []):
             field, way = (*order.replace("`", "").split(), "asc")[:2] if len(order.split()) in (1, 2) else ("", "")
             if way.lower() not in ("asc", "desc"):
-                raise refused(f"order_by: {order.strip()} is not a field and asc or desc, such as from_date desc")
+                raise refused(f"order_by: {order.strip()} is not a field and asc or desc")
             known(field, "order_by")
             docs.sort(key=lambda doc: (doc.get(field) is not None, doc.get(field)) if doc.get(field) is not None else (False,), reverse=way.lower() == "desc")
         if limit < 0 or start < 0:
@@ -572,7 +572,7 @@ class FrappeHR(App):
         if "employee" in DATA[doctype]["required"]:
             employee = self.docs["Employee"].get(given.get("employee")) if isinstance(given.get("employee"), str) else None
             if employee is None:
-                raise refused(f"Could not find employee: {given.get('employee')}. It is an employee's name such as HR-EMP-00001")
+                raise refused(f"Could not find employee: {given.get('employee')}. It is an employee's name in the system, not the person's: ers_get_list finds it")
             if not self.hr and not self.mine(given):
                 raise refused(f"{self.state['user']} has no permission to create {doctype} for {given['employee']}", 403)
             self.sanctioned(given.get("expenses"))
@@ -620,7 +620,7 @@ class FrappeHR(App):
     ) -> str:
         fields = read("fields_json", fields_json) if fields_json else ["name"]
         if not isinstance(fields, list):
-            raise refused('fields_json must be a list such as ["name", "employee_name"]')
+            raise refused('fields_json must be a list of field names')
         return self.listed(doctype, filters_json, fields, limit_page_length, limit_start, order_by)
 
     def ers_get_doc(self, doctype: str, name: str) -> dict:
@@ -693,7 +693,7 @@ class FrappeHR(App):
             raise refused(f"{self.state['user']} has no permission to see the leave of {person}", 403)
         kind, day = self.found("Leave Type", leave_type)["name"], date.strip()
         if problem(DAY, day, "date", {}) or self.wrong_values({"on_date": day}):
-            raise refused(f"date: {date} is not a date such as 2026-01-31")
+            raise refused(f"date: {date} is not a date written as YYYY-MM-DD")
         allocation = self.allocation(person, kind, day)
         if allocation is None:
             return {"leave_balance": 0, "total_leaves_allocated": 0, "note": f"{person} has no {kind} allocated on {day}"}
@@ -712,7 +712,7 @@ class FrappeHR(App):
         at = f"{at}:00" if re.fullmatch(r"\S{10} \d{2}:\d{2}", at, re.ASCII) else at
         doc = json.dumps({"doctype": "Employee Checkin", "employee": employee.strip(), "log_type": log_type, "time": at})
         if problem(TIME, at, "time", {}) or self.wrong_values({"time": at}):
-            raise refused(f"time: {time} is not a time such as 2026-01-05 09:00:00")
+            raise refused(f"time: {time} is not a time written as YYYY-MM-DD HH:MM:SS")
         if at[:10] > self.today.isoformat():
             raise refused(f"time: {time} is after today")
         if any(one["employee"] == employee.strip() and one["log_type"] == log_type and one["time"] == at for one in self.state["Employee Checkin"]):

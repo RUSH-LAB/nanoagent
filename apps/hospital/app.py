@@ -166,7 +166,7 @@ class Hospital(App):
     def request_other_test(self, patient_id: str, test_name: str) -> dict:
         patient = self.patient(patient_id)
         if not parts(test_name, TESTING):
-            raise refused("test_name is required, in words that say which test, such as MRI_Brain")
+            raise refused("test_name is required, in words that say which test")
         named = [(name, result) for result in patient["results"] for name in (result["test"], *result.get("also", []))]
         if (found := next((result for name, result in named if alike(test_name, name, TESTING)), None)) is not None:
             return self.requested(patient, found) | {"requested": test_name}

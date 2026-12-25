@@ -50,7 +50,8 @@ The data file, whose fields DATA has:
   * ``promos`` and ``corporate_accounts``, whose number the case tells the agent, as no tool does;
   * ``bookings``, oldest first, as list_bookings shows them. ``status`` is confirmed before the pickup, active until the return, then
     completed, or cancelled, with cancelled_at in the user's time and, when prepaid, cancellation_fee_usd and refund_usd. booked_through
-    names another website. The amounts may be of older rates, but each booking must be one that could be made; without_account true is one that somebody else made, which only lookup_booking finds.
+    names another website. The amounts may be of older rates, but each booking must be one that could be made, but
+    for the opening hours, which are not checked; without_account true is one that somebody else made, which only lookup_booking finds.
 """
 
 import re
@@ -261,7 +262,7 @@ class Enterprise(App):
 
     def moment(self, field: str, given: str, place: dict) -> tuple[datetime, datetime]:
         """A time as it was given, local to a location, and as an instant."""
-        wrong = f"{field}: {given} is not a date and a time at {place['code']}, such as 2026-05-01T10:00"
+        wrong = f"{field}: {given} is not a date and a time at {place['code']}, written as YYYY-MM-DDTHH:MM"
         if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:00)?", given.strip(), re.ASCII):
             raise ToolError(wrong)
         try:
@@ -394,7 +395,7 @@ class Enterprise(App):
         partial = {}
         if search is not None:
             if not (asked := terms(search)):
-                raise ToolError("search has no word: give a city, an airport, a state such as CA, a street or a code")
+                raise ToolError("search has no word: give a city, an airport, a state, a street or a code")
             scores = [hits(search, *(place[field] for field in ("code", "name", "type", "city", "state", "address")), STATES[place["state"]]) for place in found]
             best = [place for place, score in zip(found, scores) if score and score == max(scores)]
             if len(asked) > max(scores, default=0):

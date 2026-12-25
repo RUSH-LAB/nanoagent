@@ -110,7 +110,7 @@ class Integrations(App):
     def config_send_notification(self, to: str, subject: str, body: str) -> dict:
         notification = {"to": to.strip(), "subject": subject, "body": body, "timestamp": self.now}
         if problem(EMAIL, notification["to"], "to", {}):
-            raise refused(f"to: {to} is not one email address, such as ann@example.com")
+            raise refused(f"to: {to} is not one email address")
         for field in ("subject", "body"):
             if blank(notification[field]):
                 raise refused(f"{field} must not be blank")

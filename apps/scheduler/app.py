@@ -72,13 +72,13 @@ def times(expression: str) -> list[set[int]]:
     """The numbers each of the five fields allows, a Sunday as 0: a ValueError when the expression is wrong."""
     fields = expression.split()
     if len(fields) != 5:
-        raise ValueError("it is not the 5 fields minute, hour, day of month, month and day of week, such as 0 9 * * 1")
+        raise ValueError("it is not the 5 fields minute, hour, day of month, month and day of week")
     allowed = []
     for field, (name, low, high, names) in zip(fields, FIELDS):
         found = set()
         for part in field.lower().split(","):
             if (form := re.fullmatch(r"(?:(\*)|(\w+)(?:-(\w+))?)(?:/([0-9]{1,4}))?", part, re.ASCII)) is None or form[4] and not (form[1] or form[3]):
-                raise ValueError(f"its {name}, {part}, is not *, a number, a range such as 1-5, or a step such as */15")
+                raise ValueError(f"its {name}, {part}, is not *, a number, a range with -, or a step with / after * or a range")
             ends = [names.get(end) if end in names else int(end) if end.isdigit() and len(end) < 5 else None for end in (form[2], form[3] or form[2]) if end]
             first, last = ends or (low, high)
             if first is None or last is None or not low <= first <= last <= high or form[4] and not int(form[4]):

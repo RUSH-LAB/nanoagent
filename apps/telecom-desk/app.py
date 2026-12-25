@@ -178,9 +178,9 @@ class TelecomDesk(App):
                     raise refused(f"{name}: the clocks skip {given} in {self.zone.key}")
             at = at.astimezone(self.zone)
         except (ValueError, OverflowError) as error:
-            raise refused(f"{name}: {given} is not a time such as 2026-01-15T09:00:00-06:00") from error
+            raise refused(f"{name}: {given} is not a time written as YYYY-MM-DDTHH:MM:SS, with or without an offset") from error
         if len(at.isoformat()) != 25:
-            raise refused(f"{name}: {given} is not a time such as 2026-01-15T09:00:00-06:00")
+            raise refused(f"{name}: {given} is not a time written as YYYY-MM-DDTHH:MM:SS, with or without an offset")
         return at
 
     def checked(self, table: str, fields: dict) -> dict:
@@ -198,12 +198,12 @@ class TelecomDesk(App):
                     value = float(value)
             if form is MONEY:
                 if not isinstance(value, int | float) or isinstance(value, bool) or not 0 <= value <= form["maximum"] / 100 or (cents := Decimal(str(value)) * 100) % 1:
-                    raise refused(f"{name}: {value} is not an amount of money such as 12.50")
+                    raise refused(f"{name}: {value} is not an amount of money, 0 or more and in whole cents")
                 value = int(cents)
             if form is TIME and isinstance(value, str):
                 value = self.moment(name, value).isoformat()
             if wrong := problem(form, value, name, {}):
-                like = {"email": "an email address, such as ann@example.com", "phone": "a phone number, such as +15550001001"}.get(name)
+                like = {"email": "an email address", "phone": "a phone number"}.get(name)
                 raise refused(f"{name}: it must not be blank" if value == "" else f"{name}: {value} is not {like}" if like else wrong)
             if name in ("plan", "area"):
                 value = self.listed(name, value)
