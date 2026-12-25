@@ -1,9 +1,12 @@
-"""Airbnb as a guest has it, through the one open connector that also books.
+"""Airbnb as a guest has it, through the one open connector that also books, and two tools of our own.
 
 The tools and their schemas (connector.json) are those of https://github.com/markswendsen-code/mcp-airbnb 0.1.0 at commit e807a095
 (Strider Labs; its package.json and README say MIT, and it has no licence file to keep), read from src/index.ts: 12 of its 14.
 Left out are airbnb_login and airbnb_logout. Airbnb has no connector of its own, and the most used open one,
-openbnb-org/mcp-server-airbnb, only searches and shows listings. No tool here reads messages, writes a review or changes a stay.
+openbnb-org/mcp-server-airbnb, only searches and shows listings.
+
+OURS, names and descriptions: airbnb_get_messages and airbnb_write_review, since guests do both and no connector has them. No tool
+here changes a stay.
 
 As the connector has it: booking and cancelling take ``confirm``, and without it only tell what would happen; what it books is
 confirmed at once, or is a request where the host does not take instant bookings. Its answers have the fields its code declares.
@@ -21,6 +24,8 @@ What Airbnb itself says, read on 2026-12-25 at airbnb.com/help/article/...:
   * 3066: "the service fee is refunded if you cancel during the free cancellation period";
   * 523 and 85: Instant Book needs no approval and is for less than 31 nights; a host has 24 hours to answer a request, nothing is
     charged before it is accepted, and until then the guest can withdraw it;
+  * 13 and 995: a stay can be reviewed for 14 days from the day of checkout, and the review is "only posted after both parties have
+    submitted their reviews, or once the 14-day period has ended";
   * 125: the total is the nightly price, the host's fees, taxes, and the service fee where the guest pays one.
 
 Where no page settles it, the choice made here is this:
@@ -38,6 +43,9 @@ Where no page settles it, the choice made here is this:
   * a preview of a booking that cannot be made is refused; one of a cancellation tells the refund, as Airbnb's own page does;
   * a stay is upcoming until its check-out date is past; cancelled ones are with the past. Upcoming
     ones come soonest first, past ones last first;
+  * a review is written once, of a stay that was not canceled, in whole stars; it is not shown among the listing's until it is posted,
+    which here it never is; the days are those of the listing's zone;
+  * messages about a reservation are also among those about its listing;
   * a saved listing goes to the list of the name given, a new one if there is none, or to the first list.
 
 The data file, in US dollars: ``user`` {name}, maybe email; ``zone``, an IANA zone; ``listings``; and maybe ``reservations``, ``wishlists``
@@ -47,9 +55,10 @@ letters are known), description, amenities, rules, cleaning_fee, service_fee_per
 check_in_time and check_out_time ("15:00"), instant_book (true when left out), min_nights, max_nights, pets, superhost, unavailable
 [{from, to}] (nights, ``to`` not included), reviews [{author, date, rating, text}], and rating with review_count, when there are more
 reviews than those. A reservation is {id ("HM" and 8 letters or digits), listing, check_in, check_out, adults, status, booked_at,
-price_per_night}, maybe with children, cleaning_fee, service_fee, taxes, and refund once canceled (0 where nothing was charged).
+price_per_night}, maybe with children, cleaning_fee, service_fee, taxes, refund once canceled (0 where nothing was charged), and the
+guest's own review {rating, text, date}. A message is {listing, from ("guest" or "host"), at, text}, maybe with reservation.
 
-What calls leave in it: ``reservations`` with their status and refund, ``wishlists``, and ``messages`` [{listing, reservation, text}].
+What calls leave in it: ``reservations`` with their status, refund and review, ``wishlists`` and ``messages``.
 """
 
 import functools
@@ -65,7 +74,7 @@ import apps
 from apps import App, ToolError, problem
 
 HOME = "https://www.airbnb.com"
-MOST_SHOWN, LONG_STAY, INSTANT_BELOW, LETTERS = 50, 28, 31, "ABCDEFGHJKMNPQRSTWXYZ23456789"
+MOST_SHOWN, LONG_STAY, INSTANT_BELOW, REVIEW_DAYS, LETTERS = 50, 28, 31, 14, "ABCDEFGHJKMNPQRSTWXYZ23456789"
 # Until how many days before check-in each policy refunds all and then half of the nights.
 DEADLINES = {"Flexible": (1, None), "Moderate": (5, None), "Limited": (14, 7), "Firm": (30, 7), "Strict": (None, 7), "Non-refundable": (None, None)}
 # The short names by which places in the United States are asked for: "Scranton, PA".
@@ -115,11 +124,11 @@ LISTING = shape(
 )
 RESERVATION = shape(
     {"id": CODE, "listing": TEXT, "check_in": DAY, "check_out": DAY, "adults": count(1, 100), "status": {"enum": ["confirmed", "pending", "canceled"]}, "booked_at": WHEN, "price_per_night": MONEY},
-    {"children": count(0, 100), "cleaning_fee": MONEY, "service_fee": MONEY, "taxes": MONEY, "refund": MONEY},
+    {"children": count(0, 100), "cleaning_fee": MONEY, "service_fee": MONEY, "taxes": MONEY, "refund": MONEY, "review": shape({"rating": count(1, 5), "text": TEXT, "date": DAY})},
 )
 STATE = shape(
     {"user": shape({"name": TEXT}, {"email": TEXT}), "zone": TEXT, "listings": some(LISTING)},
-    {"reservations": some(RESERVATION), "wishlists": some(shape({"name": TEXT, "listings": some(TEXT)})), "messages": some(shape({"listing": TEXT, "text": TEXT}, {"reservation": TEXT}))},
+    {"reservations": some(RESERVATION), "wishlists": some(shape({"name": TEXT, "listings": some(TEXT)})), "messages": some(shape({"listing": TEXT, "from": {"enum": ["guest", "host"]}, "at": WHEN, "text": TEXT}, {"reservation": TEXT}))},
 )
 
 
@@ -195,6 +204,8 @@ class Airbnb(App):
         for message in self.state.get("messages", []):
             if message["listing"] not in self.listings or "reservation" in message and booked.get(message["reservation"]) != message["listing"]:
                 raise ValueError(f"messages: {message['listing']} is not one of the listings, or not that of the reservation")
+            if datetime.fromisoformat(message["at"]) > self.now:
+                raise ValueError(f"messages: one is of {message['at']}, after the run's start")
 
     def check_listing(self, listing: dict, where: str) -> None:
         cents(listing["price_per_night"]), cents(listing.get("cleaning_fee", 0))
@@ -223,7 +234,18 @@ class Airbnb(App):
         if one["status"] != "canceled" and (busy := self.busy(listing, one["check_in"], one["check_out"], one)):
             raise ValueError(f"{where}: the listing is {busy} for some of these nights")
 
+        if "review" in one and (one["status"] != "confirmed" or not date.fromisoformat(one["check_out"]) <= date.fromisoformat(one["review"]["date"]) <= min(self.last_day(one), self.local_day(one))):
+            raise ValueError(f"{where}: a review is of a stay that was not canceled, from its check-out day to {REVIEW_DAYS} days after it")
+
     # Stays.
+
+    def local_day(self, one: dict) -> date:
+        """The day it now is where a stay is."""
+        return self.now.astimezone(zoneinfo.ZoneInfo(self.listings[one["listing"]]["zone"])).date()
+
+    def last_day(self, one: dict) -> date:
+        """The last day on which a stay can be reviewed."""
+        return date.fromisoformat(one["check_out"]) + timedelta(days=REVIEW_DAYS)
 
     def here(self) -> datetime:
         return self.now.astimezone(zoneinfo.ZoneInfo(self.state["zone"]))
@@ -481,8 +503,7 @@ class Airbnb(App):
     def airbnb_get_reservations(self, type: str = "upcoming") -> dict:
         split = {"upcoming": [], "past": []}
         for one in sorted(self.reservations, key=lambda one: (one["check_in"], one["id"])):
-            here = self.now.astimezone(zoneinfo.ZoneInfo(self.listings[one["listing"]]["zone"])).date()
-            split["upcoming" if one["status"] != "canceled" and date.fromisoformat(one["check_out"]) >= here else "past"].append(one)
+            split["upcoming" if one["status"] != "canceled" and date.fromisoformat(one["check_out"]) >= self.local_day(one) else "past"].append(one)
         found = (split["upcoming"] if type != "past" else []) + (split["past"][::-1] if type != "upcoming" else [])
         shown = []
         for one in found:
@@ -497,8 +518,7 @@ class Airbnb(App):
         one = self.reservation(reservationId)
         if one["status"] == "canceled":
             raise refuse(f"Reservation {one['id']} is already canceled")
-        listing = self.listings[one["listing"]]
-        if date.fromisoformat(one["check_out"]) <= self.now.astimezone(zoneinfo.ZoneInfo(listing["zone"])).date():
+        if date.fromisoformat(one["check_out"]) <= self.local_day(one):
             raise refuse(f"Reservation {one['id']} is over, so it cannot be canceled")
         back, why = self.refund(one)
         total = sum(bill(one).values())
@@ -509,19 +529,52 @@ class Airbnb(App):
         one |= {"status": "canceled", "refund": 0 if one["status"] == "pending" else back / 100}
         return {"success": True, "message": f"Reservation {one['id']} cancelled successfully.", "refundInfo": f"Refund: {told}" if back or total else told}
 
+    def about(self, code: str | None, key: str | None) -> tuple[dict | None, dict]:
+        """The reservation, if one is named, and the listing that messages are about."""
+        one = self.reservation(code) if code is not None else None
+        listing = self.listing(key) if key is not None else self.listings[one["listing"]]
+        if one and one["listing"] != listing["id"]:
+            raise refuse(f"Reservation {one['id']} is of listing {one['listing']}, not {listing['id']}; give one of the two")
+        return one, listing
+
     def airbnb_message_host(self, message: str, reservationId: str | None = None, listingId: str | None = None) -> dict:
         if reservationId is None and listingId is None:
             raise refuse("Either reservationId or listingId is required.")
         if not message.strip():
             raise refuse("The message is empty")
-        one = self.reservation(reservationId) if reservationId is not None else None
-        listing = self.listing(listingId) if listingId is not None else self.listings[one["listing"]]
-        if one and one["listing"] != listing["id"]:
-            raise refuse(f"Reservation {one['id']} is of listing {one['listing']}, not {listing['id']}; give one of the two")
-        self.state.setdefault("messages", []).append({"listing": listing["id"], **({"reservation": one["id"]} if one else {}), "text": message})
+        one, listing = self.about(reservationId, listingId)
+        self.state.setdefault("messages", []).append({"listing": listing["id"], **({"reservation": one["id"]} if one else {}), "from": "guest", "at": self.here().isoformat(), "text": message})
         return {"success": True, "message": f"Message sent successfully to host {listing['host']}."}
 
     def airbnb_get_reviews(self, listingId: str, maxResults: int = 10) -> dict:
         listing, most = self.listing(listingId), self.most(maxResults)
         latest = sorted(listing.get("reviews", []), key=lambda review: review["date"], reverse=True)[:most]
         return {"success": True, "listingId": listing["id"], "count": len(latest), "reviews": [{"author": review["author"], "date": review["date"], "rating": str(review["rating"]), "text": review["text"]} for review in latest]}
+
+    # Our own.
+
+    def airbnb_get_messages(self, reservationId: str | None = None, listingId: str | None = None) -> dict:
+        one, listing = self.about(reservationId, listingId) if reservationId is not None or listingId is not None else (None, None)
+        shown = []
+        for message in sorted(self.state.get("messages", []), key=lambda message: datetime.fromisoformat(message["at"])):
+            if (one is None or message.get("reservation") == one["id"]) and (listing is None or message["listing"] == listing["id"]):
+                place = self.listings[message["listing"]]
+                who = place["host"] if message["from"] == "host" else self.state["user"]["name"]
+                shown.append(filled({"from": who, "isHost": message["from"] == "host", "sentAt": message["at"], "text": message["text"], "listingId": place["id"], "listingTitle": place["title"], "reservationId": message.get("reservation")}))
+        return {"success": True, "count": len(shown), "messages": shown}
+
+    def airbnb_write_review(self, reservationId: str, rating: int, text: str) -> dict:
+        one = self.reservation(reservationId)
+        day, last = self.local_day(one), self.last_day(one)
+        if one["status"] != "confirmed":
+            raise refuse(f"Reservation {one['id']} is {one['status']}, so there is no stay to review")
+        if "review" in one:
+            raise refuse(f"You have already reviewed reservation {one['id']}, on {one['review']['date']}")
+        if day < date.fromisoformat(one["check_out"]):
+            raise refuse(f"The stay of reservation {one['id']} is not over; it can be reviewed from {one['check_out']} to {last}")
+        if day > last:
+            raise refuse(f"The time to review reservation {one['id']} ended on {last}, {REVIEW_DAYS} days after checkout")
+        if not 1 <= rating <= 5 or not text.strip():
+            raise refuse("A review needs a rating from 1 to 5 stars and a text")
+        one["review"] = {"rating": rating, "text": text, "date": day.isoformat()}
+        return {"success": True, "message": f"Review of {self.listings[one['listing']]['title']} submitted: {times(rating, 'star')}. Airbnb posts it once the host has reviewed you too, or after {last}."}

@@ -283,6 +283,49 @@
           "listingId"
         ]
       }
+    },
+    {
+      "name": "airbnb_get_messages",
+      "description": "Read the messages between you and Airbnb hosts, oldest first. Give a reservationId or a listingId for the conversation about it, or neither for all of them. Requires being logged in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "description": "Reservation ID or confirmation code of a booking"
+          },
+          "listingId": {
+            "type": "string",
+            "description": "Airbnb listing ID"
+          }
+        }
+      }
+    },
+    {
+      "name": "airbnb_write_review",
+      "description": "Write your review of a finished stay, with a star rating. It can be written once, from the day of checkout until 14 days after it, and cannot be changed here. Requires being logged in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "description": "Reservation ID or confirmation code of the stay"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Overall rating, from 1 to 5 stars"
+          },
+          "text": {
+            "type": "string",
+            "description": "The public text of the review"
+          }
+        },
+        "required": [
+          "reservationId",
+          "rating",
+          "text"
+        ]
+      }
     }
   ]
 }
