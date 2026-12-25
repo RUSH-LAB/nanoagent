@@ -198,9 +198,10 @@ class App:
             raise ToolError(f"{name} is not in the working folder") from None
         except OSError:  # a link, a socket, or a file its own user may not read
             raise ToolError(f"{name} is not a file that can be read") from None
+        if not stat.S_ISREG(os.fstat(found).st_mode):
+            os.close(found)
+            raise ToolError(f"{name} is not a file that can be read")
         with open(found, "rb") as file:
-            if not stat.S_ISREG(os.fstat(found).st_mode):
-                raise ToolError(f"{name} is not a file that can be read")
             data = file.read(LARGEST_FILE + 1)
         if len(data) > LARGEST_FILE:
             raise ToolError(f"{name} is too large: over {LARGEST_FILE} bytes")
