@@ -1,0 +1,867 @@
+{
+ "serverInfo": {
+  "name": "simplenote",
+  "version": "2.1.0"
+ },
+ "tools": [
+  {
+   "name": "list_tags",
+   "title": "List Tags",
+   "description": "List all tags in Simplenote",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "index": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "name",
+        "index"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "tags"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "list_notes",
+   "title": "List Notes",
+   "description": "List recent notes, optionally filtered by tag",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "tag": {
+      "type": "string",
+      "description": "Filter by tag name"
+     },
+     "limit": {
+      "default": 20,
+      "description": "Max notes to return (0–100)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "include_deleted": {
+      "default": false,
+      "description": "Include trashed notes",
+      "type": "boolean"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "tags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "pinned": {
+         "type": "boolean"
+        },
+        "modified": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "deleted": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "id",
+        "title",
+        "tags",
+        "pinned",
+        "modified",
+        "deleted"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "notes"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "search_notes",
+   "title": "Search Notes",
+   "description": "Search notes by content, title, or tags",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Search term"
+     },
+     "limit": {
+      "default": 10,
+      "description": "Max results (0–100)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "include_deleted": {
+      "default": false,
+      "description": "Include deleted notes",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "tags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "snippet": {
+         "type": "string"
+        },
+        "modified": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "deleted": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "id",
+        "title",
+        "tags",
+        "snippet",
+        "modified",
+        "deleted"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "notes"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get_note",
+   "title": "Get Note",
+   "description": "Get full content of a specific note",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Note ID (simperiumkey)"
+     },
+     "include_deleted": {
+      "default": false,
+      "description": "Allow retrieving deleted notes",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "content": {
+        "type": "string"
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "pinned": {
+        "type": "boolean"
+       },
+       "markdown": {
+        "type": "boolean"
+       },
+       "deleted": {
+        "type": "boolean"
+       },
+       "created": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "modified": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "content",
+       "tags",
+       "pinned",
+       "markdown",
+       "deleted",
+       "created",
+       "modified"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "note"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "create_note",
+   "title": "Create Note",
+   "description": "Create a new note in Simplenote. Requires write-mode enabled in `simplenote-mcp setup` and a provider that supports writes (Simperium API).",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "content": {
+      "type": "string",
+      "description": "Note content (first line becomes title)"
+     },
+     "tags": {
+      "description": "Tags to attach to the note",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "markdown": {
+      "description": "Enable markdown rendering (default: true)",
+      "type": "boolean"
+     },
+     "pinned": {
+      "description": "Pin note to top of list (default: false)",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "content"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "result": {
+      "type": "object",
+      "properties": {
+       "success": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "version": {
+        "type": "number"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "success",
+       "id",
+       "version",
+       "title"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "update_note",
+   "title": "Update Note",
+   "description": "Update an existing note in Simplenote. IMPORTANT: When changing only part of the content (e.g. fixing a typo, adding a section), call get_note first — `content` replaces the entire note, so a partial value will erase the rest. Tags, when provided, also replace the existing list in full. Requires write-mode enabled in `simplenote-mcp setup` and a provider that supports writes (Simperium API).",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Note ID to update"
+     },
+     "content": {
+      "type": "string",
+      "description": "New note content"
+     },
+     "tags": {
+      "description": "Replace tags (provide full list)",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "markdown": {
+      "description": "Enable/disable markdown rendering",
+      "type": "boolean"
+     },
+     "pinned": {
+      "description": "Pin/unpin note",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "result": {
+      "type": "object",
+      "properties": {
+       "success": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "version": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "success",
+       "id",
+       "version"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "trash_note",
+   "title": "Trash Note",
+   "description": "Move a note to the Simplenote trash. Soft-delete only — the note stays in the bucket and can be restored from any Simplenote client. One note per call. Requires write-mode enabled in `simplenote-mcp setup` and a provider that supports writes (Simperium API).",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Note ID (simperiumkey) to trash"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "result": {
+      "type": "object",
+      "properties": {
+       "success": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "trashed_at": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "success",
+       "id",
+       "title",
+       "trashed_at"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "restore_note",
+   "title": "Restore Note",
+   "description": "Restore a previously-trashed note so it reappears in active lists. Inverse of trash_note. One note per call. Requires write-mode enabled in `simplenote-mcp setup` and a provider that supports writes (Simperium API).",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Note ID (simperiumkey) to restore"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "result": {
+      "type": "object",
+      "properties": {
+       "success": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "restored_at": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "success",
+       "id",
+       "title",
+       "restored_at"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get_note_version",
+   "title": "Get Note Version",
+   "description": "Fetch a specific historical version of a note. Read-only — does not modify state. Use to preview content before calling revert_note. Versions outside Simperium's retention window return version_not_found.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Note ID"
+     },
+     "version": {
+      "description": "Version number (positive integer)",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     }
+    },
+    "required": [
+     "id",
+     "version"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "note": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "content": {
+        "type": "string"
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "pinned": {
+        "type": "boolean"
+       },
+       "markdown": {
+        "type": "boolean"
+       },
+       "deleted": {
+        "type": "boolean"
+       },
+       "created": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "modified": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "version": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "id",
+       "content",
+       "tags",
+       "pinned",
+       "markdown",
+       "deleted",
+       "created",
+       "modified",
+       "version"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "note"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get_note_history",
+   "title": "Get Note History",
+   "description": "List recent versions of a note with short content previews. Read-only. Entries are sorted current-first; entry[1] is the next available earlier version. Versions outside Simperium's retention window are silently dropped — check entry.version numbers for non-contiguity.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Note ID"
+     },
+     "limit": {
+      "default": 10,
+      "description": "Max versions to return (1–25)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "history": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "current_version": {
+        "type": "number"
+       },
+       "entries": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "version": {
+           "type": "number"
+          },
+          "modified_at": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "content_preview": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "version",
+          "modified_at",
+          "content_preview"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "current_version",
+       "entries"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "history"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "revert_note",
+   "title": "Revert Note",
+   "description": "Restore a note to a prior version. Normally counts toward the write-rate budget, except when the target version already matches the current version; in that no-op case, no POST is performed and no budget is consumed. Bypasses the trashed-note guard — reverting to a non-trashed version will un-trash the note; reverting to a trashed version will re-trash. Use get_note_history first to pick a version, and get_note_version to preview the full content before reverting. Requires write-mode enabled in `simplenote-mcp setup`.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Note ID"
+     },
+     "version": {
+      "description": "Target version to restore (positive integer)",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+     }
+    },
+    "required": [
+     "id",
+     "version"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "result": {
+      "type": "object",
+      "properties": {
+       "success": {
+        "type": "boolean"
+       },
+       "id": {
+        "type": "string"
+       },
+       "reverted_from_version": {
+        "type": "number"
+       },
+       "new_version": {
+        "type": "number"
+       },
+       "no_op": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "success",
+       "id",
+       "reverted_from_version",
+       "new_version",
+       "no_op"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ]
+}

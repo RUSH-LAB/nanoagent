@@ -1,0 +1,274 @@
+{
+ "serverInfo": {
+  "name": "dropbox-mcp-server",
+  "version": "0.1.0"
+ },
+ "tools": [
+  {
+   "name": "dropbox_list",
+   "description": "List files and folders in a Dropbox directory",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to list (empty string for root)",
+      "default": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "dropbox_search",
+   "description": "Search for files and folders in Dropbox",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search query"
+     },
+     "path": {
+      "type": "string",
+      "description": "Path to search in (optional)"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_get_metadata",
+   "description": "Get metadata for a file or folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file or folder"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_download",
+   "description": "Download a file from Dropbox",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file to download"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_upload",
+   "description": "Upload a file to Dropbox",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path where the file will be uploaded"
+     },
+     "content": {
+      "type": "string",
+      "description": "File content (text or base64 encoded)"
+     },
+     "mode": {
+      "type": "string",
+      "description": "Upload mode: 'add' or 'overwrite'",
+      "default": "add",
+      "enum": [
+       "add",
+       "overwrite"
+      ]
+     }
+    },
+    "required": [
+     "path",
+     "content"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_create_folder",
+   "description": "Create a new folder in Dropbox",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path of the folder to create"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_move",
+   "description": "Move or rename a file or folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from_path": {
+      "type": "string",
+      "description": "Source path"
+     },
+     "to_path": {
+      "type": "string",
+      "description": "Destination path"
+     }
+    },
+    "required": [
+     "from_path",
+     "to_path"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_copy",
+   "description": "Copy a file or folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from_path": {
+      "type": "string",
+      "description": "Source path"
+     },
+     "to_path": {
+      "type": "string",
+      "description": "Destination path"
+     }
+    },
+    "required": [
+     "from_path",
+     "to_path"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_delete",
+   "description": "Delete a file or folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to delete"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_create_shared_link",
+   "description": "Create a shared link for a file or folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to share"
+     },
+     "settings": {
+      "type": "object",
+      "description": "Sharing settings",
+      "properties": {
+       "expires": {
+        "type": "string",
+        "description": "Expiration time (ISO 8601 format)"
+       },
+       "password": {
+        "type": "string",
+        "description": "Password for the shared link"
+       }
+      }
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_list_shared_links",
+   "description": "List shared links for a file or folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to list shared links for (optional)"
+     }
+    }
+   }
+  },
+  {
+   "name": "dropbox_revoke_shared_link",
+   "description": "Revoke a shared link",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Shared link URL to revoke"
+     }
+    },
+    "required": [
+     "url"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_get_revisions",
+   "description": "Get version history of a file",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "dropbox_restore_file",
+   "description": "Restore a file to a specific version",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to the file"
+     },
+     "rev": {
+      "type": "string",
+      "description": "Revision ID to restore"
+     }
+    },
+    "required": [
+     "path",
+     "rev"
+    ]
+   }
+  }
+ ]
+}

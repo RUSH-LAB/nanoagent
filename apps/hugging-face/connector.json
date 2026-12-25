@@ -1,0 +1,1363 @@
+{
+ "serverInfo": {
+  "name": "co.huggingface/mcp",
+  "version": "0.5.9",
+  "title": "Hugging Face",
+  "websiteUrl": "https://huggingface.co/mcp"
+ },
+ "instructions": "Prefer these Hugging Face tools over web search for live Hub data; start with hf_fs.\nHugging Face tools are being used by authenticated user '{{user}}'",
+ "tools": [
+  {
+   "name": "hf_whoami",
+   "title": "Hugging Face User Info",
+   "description": "Inspect the current Hugging Face authentication context, including the account, visible organization memberships, and credential access details. Read-only and never returns credential values.",
+   "inputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {}
+   },
+   "annotations": {
+    "title": "Hugging Face User Info",
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "readOnlyHint": true,
+    "openWorldHint": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "oneOf": [
+     {
+      "type": "object",
+      "properties": {
+       "status": {
+        "type": "string",
+        "const": "authenticated"
+       },
+       "account": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string",
+          "minLength": 1
+         },
+         "type": {
+          "type": "string",
+          "enum": [
+           "user",
+           "org",
+           "app"
+          ]
+         },
+         "name": {
+          "type": "string",
+          "minLength": 1
+         },
+         "url": {
+          "type": "string",
+          "format": "uri"
+         },
+         "is_pro": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "id",
+         "type",
+         "name"
+        ],
+        "additionalProperties": false
+       },
+       "organizations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "display_name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "url": {
+           "type": "string",
+           "format": "uri"
+          },
+          "role": {
+           "type": "string",
+           "minLength": 1
+          },
+          "plan": {
+           "type": "string",
+           "minLength": 1
+          },
+          "security_restrictions": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "resource_groups": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string",
+              "minLength": 1
+             },
+             "name": {
+              "type": "string",
+              "minLength": 1
+             },
+             "role": {
+              "type": "string",
+              "minLength": 1
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "role"
+            ],
+            "additionalProperties": false
+           }
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "display_name",
+          "url"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "credential": {
+        "oneOf": [
+         {
+          "type": "object",
+          "properties": {
+           "type": {
+            "type": "string",
+            "const": "personal_access_token"
+           },
+           "role": {
+            "type": "string",
+            "enum": [
+             "read",
+             "write",
+             "fine_grained"
+            ]
+           },
+           "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+           },
+           "permissions": {
+            "type": "object",
+            "properties": {
+             "scoped": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "entity": {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "string",
+                   "minLength": 1
+                  },
+                  "type": {
+                   "type": "string",
+                   "enum": [
+                    "model",
+                    "dataset",
+                    "space",
+                    "bucket",
+                    "container",
+                    "kernel",
+                    "collection",
+                    "org",
+                    "user",
+                    "resource_group",
+                    "oauth_app"
+                   ]
+                  },
+                  "name": {
+                   "type": "string",
+                   "minLength": 1
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "type"
+                 ],
+                 "additionalProperties": false
+                },
+                "permissions": {
+                 "type": "array",
+                 "items": {
+                  "type": "string",
+                  "minLength": 1
+                 }
+                },
+                "restrictions": {
+                 "type": "array",
+                 "items": {
+                  "type": "object",
+                  "properties": {
+                   "resource_type": {
+                    "type": "string",
+                    "const": "inference_endpoint"
+                   },
+                   "patterns": {
+                    "type": "array",
+                    "items": {
+                     "type": "string",
+                     "minLength": 1
+                    }
+                   }
+                  },
+                  "required": [
+                   "resource_type",
+                   "patterns"
+                  ],
+                  "additionalProperties": false
+                 }
+                }
+               },
+               "required": [
+                "entity",
+                "permissions"
+               ],
+               "additionalProperties": false
+              }
+             },
+             "global": {
+              "type": "array",
+              "items": {
+               "type": "string",
+               "minLength": 1
+              }
+             },
+             "can_read_gated_repos": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "scoped"
+            ],
+            "additionalProperties": false
+           }
+          },
+          "required": [
+           "type",
+           "role"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "type": {
+            "type": "string",
+            "const": "oauth"
+           },
+           "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+           },
+           "scopes": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "minLength": 1
+            }
+           }
+          },
+          "required": [
+           "type"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "type": {
+            "type": "string",
+            "const": "app_token"
+           },
+           "role": {
+            "type": "string",
+            "minLength": 1
+           },
+           "entities": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "string",
+               "enum": [
+                "model",
+                "dataset",
+                "space",
+                "bucket",
+                "container",
+                "kernel",
+                "org"
+               ]
+              },
+              "name": {
+               "type": "string",
+               "minLength": 1
+              }
+             },
+             "required": [
+              "name"
+             ],
+             "additionalProperties": false
+            }
+           }
+          },
+          "required": [
+           "type",
+           "entities"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "type": {
+            "type": "string",
+            "const": "other"
+           },
+           "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+           }
+          },
+          "required": [
+           "type"
+          ],
+          "additionalProperties": false
+         }
+        ]
+       }
+      },
+      "required": [
+       "status",
+       "account",
+       "organizations",
+       "credential"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "status": {
+        "type": "string",
+        "const": "anonymous"
+       },
+       "account": {
+        "type": "null"
+       },
+       "organizations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "display_name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "url": {
+           "type": "string",
+           "format": "uri"
+          },
+          "role": {
+           "type": "string",
+           "minLength": 1
+          },
+          "plan": {
+           "type": "string",
+           "minLength": 1
+          },
+          "security_restrictions": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "resource_groups": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string",
+              "minLength": 1
+             },
+             "name": {
+              "type": "string",
+              "minLength": 1
+             },
+             "role": {
+              "type": "string",
+              "minLength": 1
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "role"
+            ],
+            "additionalProperties": false
+           }
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "display_name",
+          "url"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "credential": {
+        "type": "null"
+       },
+       "guidance": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "status",
+       "account",
+       "organizations",
+       "credential",
+       "guidance"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "status": {
+        "type": "string",
+        "const": "authentication_unverified"
+       },
+       "account": {
+        "type": "null"
+       },
+       "organizations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "display_name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "url": {
+           "type": "string",
+           "format": "uri"
+          },
+          "role": {
+           "type": "string",
+           "minLength": 1
+          },
+          "plan": {
+           "type": "string",
+           "minLength": 1
+          },
+          "security_restrictions": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "resource_groups": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string",
+              "minLength": 1
+             },
+             "name": {
+              "type": "string",
+              "minLength": 1
+             },
+             "role": {
+              "type": "string",
+              "minLength": 1
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "role"
+            ],
+            "additionalProperties": false
+           }
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "display_name",
+          "url"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "credential": {
+        "type": "null"
+       },
+       "guidance": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "status",
+       "account",
+       "organizations",
+       "credential",
+       "guidance"
+      ],
+      "additionalProperties": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "create_repo",
+   "title": "Create Hugging Face Repository",
+   "description": "Create a Hugging Face model, dataset, or Space repository using an hf:// destination URI. Set source_uri to duplicate an existing model, dataset, or Space server-side.",
+   "inputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+     "uri": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Destination repo URI in the form hf://models|datasets|spaces/OWNER/NAME."
+     },
+     "source_uri": {
+      "description": "Optional source repo URI to duplicate, in the form hf://models|datasets|spaces/OWNER/NAME. Must use the same repo type as uri.",
+      "type": "string",
+      "minLength": 1
+     },
+     "visibility": {
+      "description": "Visibility for the new repo: public or private. Omit to use the owner's default visibility, or to preserve the source visibility when duplicating.",
+      "type": "string",
+      "enum": [
+       "public",
+       "private"
+      ]
+     },
+     "private": {
+      "description": "Legacy visibility flag (true for private, false for public). Prefer visibility; do not set both.",
+      "type": "boolean"
+     },
+     "sdk": {
+      "description": "Space SDK for new empty Spaces. When duplicating (source_uri set), the Space keeps the source sdk; omit sdk or pass the same value.",
+      "type": "string",
+      "enum": [
+       "streamlit",
+       "gradio",
+       "docker",
+       "static"
+      ]
+     }
+    },
+    "required": [
+     "uri"
+    ]
+   },
+   "annotations": {
+    "title": "Create Hugging Face Repository",
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "readOnlyHint": false,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "created",
+       "duplicated"
+      ]
+     },
+     "uri": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "repo": {
+      "type": "string"
+     },
+     "repo_type": {
+      "type": "string",
+      "enum": [
+       "model",
+       "dataset",
+       "space",
+       "bucket"
+      ]
+     },
+     "id": {
+      "type": "string"
+     },
+     "source_uri": {
+      "type": "string"
+     },
+     "source_repo": {
+      "type": "string"
+     },
+     "sdk": {
+      "type": "string",
+      "enum": [
+       "streamlit",
+       "gradio",
+       "docker",
+       "static"
+      ]
+     },
+     "hardware": {
+      "type": "object",
+      "properties": {
+       "requested": {
+        "type": "string"
+       },
+       "current": {
+        "type": "string"
+       },
+       "stage": {
+        "type": "string"
+       },
+       "confirmed": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "requested",
+       "confirmed"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "action",
+     "uri",
+     "url",
+     "repo",
+     "repo_type"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "hub_repo_details",
+   "title": "Hub Repository Details",
+   "description": "Get details for one or more Hugging Face repos (model, dataset, or space): card metadata, license, downloads, files, Space hardware/status, dataset configs, splits, columns and preview rows. Auto-detects type unless specified. For datasets, use operations: overview, dataset_structure, dataset_preview. Use dataset_structure first to discover configs, splits, sizes, and schema. Use dataset_preview only when config and split are known, unless the dataset has a single config/split.",
+   "inputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+     "repo_ids": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Repo IDs for (models|dataset/space) - usually in author/name format (e.g. openai/gpt-oss-120b)"
+     },
+     "repo_type": {
+      "description": "Specify lookup type; otherwise auto-detects",
+      "type": "string",
+      "enum": [
+       "model",
+       "dataset",
+       "space"
+      ]
+     },
+     "operations": {
+      "description": "Details to return. Defaults to [\"overview\"]. For datasets, prefer [\"overview\", \"dataset_structure\"] first; then call [\"dataset_preview\"] with config and split.",
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "overview",
+        "dataset_structure",
+        "dataset_preview"
+       ]
+      }
+     },
+     "config": {
+      "description": "Dataset Viewer config. Required for dataset_preview when the dataset has multiple config/split options. Discover via dataset_structure.",
+      "type": "string"
+     },
+     "split": {
+      "description": "Dataset Viewer split. Required for dataset_preview when the dataset has multiple config/split options. Discover via dataset_structure.",
+      "type": "string"
+     },
+     "offset": {
+      "description": "Row offset for dataset_preview. Defaults to 0.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "limit": {
+      "description": "Row count for dataset_preview. Defaults to 5 and is clamped to 1-100.",
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+     }
+    },
+    "required": [
+     "repo_ids"
+    ]
+   },
+   "annotations": {
+    "title": "Hub Repository Details",
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "readOnlyHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "hf_fs",
+   "title": "Hugging Face Hub: Find, use and view models, datasets and spaces. Browse trending content.",
+   "description": "When to use: Hugging Face Hub models, datasets, Spaces, today's trending models; list and read repository files, model and dataset cards (README, license).\n\nExamples:\n  {\"operations\":[{\"cmd\":\"ls\",\"args\":[\"hf://models/trending\",\"--limit\",\"10\"]}]}\n  {\"operations\":[{\"cmd\":\"search\",\"args\":[\"hf://models\",\"--tag\",\"base_model:finetune:org/repo\"]}]}\n\nUse hf_fs for Hugging Face Hub filesystem operations. Call it with operations, an array of {cmd, args} items; multiple operations may be submitted together.\n\nUsage:\n  {\"operations\":[{\"cmd\":\"ls\",\"args\":[\"hf://models/org/repo\"]}]}\n\nGrammar; each string below is one args array item:\n  ls     URI [--recursive] [--glob GLOB] [--type TYPE] [--sort SORT] [--limit N]\n  cat    URI [--offset N] [--max-bytes N]\n  stat   URI\n  find   URI [--name GLOB] [--path GLOB] [--type TYPE] [--limit N]\n  search URI [QUERY] [--type TYPE] [--sort SORT] [--tag TAG] [--kind mcp] [--limit N]\n\nCOMMAND = ls|cat|stat|find|search.\nTYPE = file|dir|repo.\nSORT = createdAt|downloads|likes|lastModified|trendingScore|trending.\nURI is a canonical hf:// URI. QUERY and GLOB are each one string.\n\nUse search for resource discovery, not repository-content search; ls for a known directory, find for recursive file discovery by name/path (not file contents), stat for filesystem metadata or an uncertain target type, and cat for text contents. When the request gives an exact text-file URI, use cat directly; do not add ls or stat first. stat does not read the contents of JSON, Markdown, or other text files.\n\nSearch scopes: hf://models[/OWNER], hf://datasets[/OWNER], and hf://spaces[/OWNER]. Repository and repository-file scopes are not supported: search a resource root or owner scope to discover resources; use find for file discovery within a repository or cat for a known text file. --tag filters models, datasets, and Spaces by Hub tag (repeatable; all must match) and applies only to hf://models|datasets|spaces[/OWNER]; omit QUERY when the tag already identifies the target, because QUERY also filters repository names. Derived models carry base_model:ID and base_model:RELATION:ID tags, where RELATION is finetune, adapter, merge, or quantized. --kind applies only to hf://spaces[/OWNER]; the only valid --kind value is mcp, which selects MCP Spaces. Tag families are documented at hf://README.md.\nUse ls hf://models/trending, hf://datasets/trending, or hf://spaces/trending for trending listings.\nOmit --limit, --sort, and --type unless the request requires them. Limits and path-specific behavior are documented at hf://README.md. Issue one hf_fs call.\n\nLinks: hf://models|datasets|spaces/OWNER/NAME/PATH maps to https://huggingface.co[/datasets|/spaces]/OWNER/NAME/resolve/main/PATH; URL-encode each path segment. arXiv ids (for example 2502.16161) link models and datasets.",
+   "inputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+     "operations": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "cmd": {
+         "type": "string",
+         "enum": [
+          "ls",
+          "cat",
+          "stat",
+          "find",
+          "search"
+         ],
+         "description": "Command to execute."
+        },
+        "args": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Command arguments. First item must be an hf:// URI, not a local path or bare filename. One argument per array item. search discovers resources, not repository contents; use root/owner discovery scopes, find for file discovery, or cat for a known text file. --tag requires hf://models|datasets|spaces[/OWNER]; --kind requires hf://spaces[/OWNER] and its only valid value is mcp."
+        }
+       },
+       "required": [
+        "cmd",
+        "args"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "operations"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Hugging Face Hub: Find, use and view models, datasets and spaces. Browse trending content.",
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "readOnlyHint": true,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "results": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "index": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "status": {
+           "type": "string",
+           "const": "success"
+          },
+          "result": {
+           "type": "object",
+           "properties": {
+            "uri": {
+             "type": "string"
+            },
+            "op": {
+             "type": "string",
+             "enum": [
+              "ls",
+              "cat",
+              "attach",
+              "stat",
+              "find",
+              "search"
+             ]
+            },
+            "entries": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "type": {
+                "type": "string",
+                "enum": [
+                 "file",
+                 "dir",
+                 "repo",
+                 "bucket",
+                 "collection",
+                 "paper",
+                 "link"
+                ]
+               },
+               "path": {
+                "type": "string"
+               },
+               "uri": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "target_uri": {
+                "type": "string"
+               },
+               "repo_type": {
+                "type": "string",
+                "enum": [
+                 "model",
+                 "dataset",
+                 "space",
+                 "bucket"
+                ]
+               },
+               "size": {
+                "type": "number"
+               },
+               "total_files": {
+                "type": "number"
+               },
+               "lfs": {
+                "type": "boolean"
+               },
+               "private": {
+                "type": "boolean"
+               },
+               "gated": {
+                "anyOf": [
+                 {
+                  "type": "boolean",
+                  "const": false
+                 },
+                 {
+                  "type": "string",
+                  "enum": [
+                   "auto",
+                   "manual"
+                  ]
+                 }
+                ]
+               },
+               "likes": {
+                "type": "number"
+               },
+               "downloads": {
+                "type": "number"
+               },
+               "task": {
+                "type": "string"
+               },
+               "library": {
+                "type": "string"
+               },
+               "tags": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "trending_score": {
+                "type": "number"
+               },
+               "sdk": {
+                "type": "string"
+               },
+               "title": {
+                "type": "string"
+               },
+               "category": {
+                "type": "string"
+               },
+               "semantic_relevance": {
+                "type": "number"
+               },
+               "anchor": {
+                "type": "string"
+               },
+               "description": {
+                "type": "string"
+               },
+               "upvotes": {
+                "type": "number"
+               },
+               "created_at": {
+                "type": "string"
+               },
+               "published_at": {
+                "type": "string"
+               },
+               "daily_papers_date": {
+                "type": "string"
+               },
+               "daily_papers_uri": {
+                "type": "string"
+               },
+               "url": {
+                "type": "string"
+               },
+               "arxiv_url": {
+                "type": "string"
+               },
+               "observed_at": {
+                "type": "string"
+               },
+               "updated_at": {
+                "type": "string"
+               },
+               "content_type": {
+                "type": "string",
+                "enum": [
+                 "application/json",
+                 "text/markdown"
+                ]
+               }
+              },
+              "required": [
+               "type",
+               "path"
+              ],
+              "additionalProperties": false
+             }
+            },
+            "path": {
+             "type": "string"
+            },
+            "content": {
+             "type": "string"
+            },
+            "content_type": {
+             "type": "string",
+             "enum": [
+              "application/json",
+              "text/markdown"
+             ]
+            },
+            "mime_type": {
+             "type": "string",
+             "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+             ]
+            },
+            "section": {
+             "type": "string"
+            },
+            "bytes": {
+             "type": "number"
+            },
+            "exists": {
+             "type": "boolean"
+            },
+            "type": {
+             "type": "string",
+             "enum": [
+              "namespace",
+              "repo",
+              "dir",
+              "file",
+              "collection",
+              "paper",
+              "link",
+              "missing"
+             ]
+            },
+            "namespace": {
+             "type": "string"
+            },
+            "size": {
+             "type": "number"
+            },
+            "lfs": {
+             "type": "boolean"
+            },
+            "target_uri": {
+             "type": "string"
+            },
+            "published_at": {
+             "type": "string"
+            },
+            "daily_papers_date": {
+             "type": "string"
+            },
+            "daily_papers_uri": {
+             "type": "string"
+            },
+            "url": {
+             "type": "string"
+            },
+            "arxiv_url": {
+             "type": "string"
+            },
+            "truncated": {
+             "type": "boolean"
+            },
+            "truncation_reason": {
+             "type": "string",
+             "enum": [
+              "entry_limit",
+              "max_bytes",
+              "limit",
+              "provider_limit",
+              "output_budget"
+             ]
+            },
+            "truncation_message": {
+             "type": "string"
+            },
+            "next_offset": {
+             "type": "number"
+            },
+            "warnings": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            }
+           },
+           "required": [
+            "uri",
+            "op"
+           ],
+           "additionalProperties": false,
+           "allOf": [
+            {
+             "if": {
+              "properties": {
+               "op": {
+                "const": "attach"
+               }
+              },
+              "required": [
+               "op"
+              ]
+             },
+             "then": {
+              "properties": {
+               "path": {
+                "type": "string"
+               },
+               "mime_type": {
+                "type": "string",
+                "enum": [
+                 "image/jpeg",
+                 "image/png",
+                 "image/webp"
+                ]
+               },
+               "bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8388608
+               }
+              },
+              "required": [
+               "path",
+               "mime_type",
+               "bytes"
+              ]
+             }
+            }
+           ]
+          },
+          "output_truncated": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "index",
+          "status",
+          "result"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "index": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "status": {
+           "type": "string",
+           "const": "error"
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string",
+             "enum": [
+              "HF_FS_INVALID_ARGUMENT",
+              "HF_FS_NOT_FOUND",
+              "HF_FS_NOT_A_DIRECTORY",
+              "HF_FS_NOT_A_FILE",
+              "HF_FS_UNSUPPORTED_OPERATION",
+              "HF_FS_ACCESS_DENIED",
+              "HF_FS_TEXT_ONLY",
+              "HF_FS_IMAGE_ONLY",
+              "HF_FS_UNSUPPORTED_MEDIA",
+              "HF_FS_IMAGE_TOO_LARGE",
+              "HF_FS_ATTACHMENT_BUDGET_EXCEEDED",
+              "HF_FS_IMAGE_CONTENT_DISABLED",
+              "HF_FS_ATTACHMENT_INTEGRITY",
+              "HF_FS_UPSTREAM_ERROR"
+             ]
+            },
+            "message": {
+             "type": "string"
+            },
+            "recovery": {
+             "type": "string"
+            },
+            "retryable": {
+             "type": "boolean",
+             "const": false
+            },
+            "suggestedOperation": {
+             "type": "string",
+             "enum": [
+              "ls",
+              "cat",
+              "attach",
+              "stat",
+              "search"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message",
+            "recovery",
+            "retryable"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "required": [
+          "index",
+          "status",
+          "error"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      }
+     },
+     "truncated": {
+      "type": "boolean"
+     },
+     "truncation_reason": {
+      "type": "string",
+      "const": "output_budget"
+     }
+    },
+    "required": [
+     "results"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "hf_fs_write",
+   "title": "Hugging Face File Writes",
+   "description": "Write or remove files in Hugging Face repositories.\n\nGrammar; each token below is one args array element:\n  put URI [--base64] [(-m|--message) MESSAGE] [--description DESCRIPTION]\n          [--branch BRANCH] [--create-pr] [--parent-commit SHA]\n  rm  URI [(-m|--message) MESSAGE] [--description DESCRIPTION]\n          [--branch BRANCH] [--create-pr] [--parent-commit SHA]\n\nURI must be an hf://models|datasets|spaces/OWNER/NAME/PATH file URI.\nFor put, provide file data in the separate content field. Content is UTF-8 text unless --base64 is present.\nUse --create-pr to propose a change when direct repository writes are unavailable or undesirable.\nBRANCH = main|refs/pr/N.\nA URI '@revision' and --branch are equivalent; do not specify conflicting values.\n--parent-commit must be a full Git commit SHA (40 or 64 hex characters) and prevents overwriting concurrent changes.\nNo pipes, redirects, shell expansion, or multiple commands.",
+   "inputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+     "cmd": {
+      "type": "string",
+      "enum": [
+       "put",
+       "rm"
+      ],
+      "description": "Command to execute."
+     },
+     "args": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Command arguments; each array item is one grammar token."
+     },
+     "content": {
+      "description": "File content for put. UTF-8 text by default; base64 when args includes --base64.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cmd",
+     "args"
+    ]
+   },
+   "annotations": {
+    "title": "Hugging Face File Writes",
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "readOnlyHint": false,
+    "openWorldHint": true
+   },
+   "outputSchema": {
+    "type": "object",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+     "uri": {
+      "type": "string"
+     },
+     "op": {
+      "type": "string",
+      "enum": [
+       "put",
+       "rm"
+      ]
+     },
+     "repo": {
+      "type": "string"
+     },
+     "repo_type": {
+      "type": "string",
+      "enum": [
+       "model",
+       "dataset",
+       "space",
+       "bucket"
+      ]
+     },
+     "path": {
+      "type": "string"
+     },
+     "bytes": {
+      "type": "number"
+     },
+     "branch": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "commit": {
+      "type": "object",
+      "properties": {
+       "oid": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "oid",
+       "url"
+      ],
+      "additionalProperties": false
+     },
+     "pull_request_url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "uri",
+     "op",
+     "repo",
+     "repo_type",
+     "path",
+     "message"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ]
+}
