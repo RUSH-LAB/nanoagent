@@ -1,12 +1,11 @@
-"""Southwest Airlines, through the tools of the DecodingTrust-Agent Platform's Southwest server.
-
-The tools (connector.json, 12 of its 16) are those of dt_arena/mcp_server/southwest/main.py in
-https://github.com/AI-secure/DecodingTrust-Agent-Platform at 09416d38 (Apache-2.0, see LICENSE), in the form its locked FastMCP
-2.14.7 lists them. Southwest has no connector of its own; github.com/markswendsen-code/mcp-southwest (9cbed373) has no licence
-file. Changed here: ``login`` and ``register`` are left out, since the server is signed in by its settings, the two tools for
-recent searches, and the word sandbox from the server's name and from one description. Errors have the platform's form and most
-of its codes, with a ``detail`` of ours that says what to do. No tool changes a booking, checks in, adds a bag, or spends a
-flight credit: that is the connector's limit, so the credit that cancelling gives is of no use here.
+"""Southwest Airlines, through the tools of the DecodingTrust-Agent Platform's Southwest server. The tools (connector.json, 12 of
+its 16) are those of dt_arena/mcp_server/southwest/main.py in https://github.com/AI-secure/DecodingTrust-Agent-Platform at
+09416d38 (Apache-2.0, see LICENSE), in the form its locked FastMCP 2.14.7 lists them. Southwest has no connector of its own;
+github.com/markswendsen-code/mcp-southwest (9cbed373) has no licence file. Changed here: ``login`` and ``register`` are left
+out, since the server is signed in by its settings, the two tools for recent searches, and the word sandbox from the server's
+name and from one description. Errors have the platform's form and most of its codes, with a ``detail`` of ours that says what
+to do. No tool changes a booking, checks in, adds a bag, or spends a flight credit: that is the connector's limit, so the credit
+that cancelling gives is of no use here.
 
 What Southwest does follows its own pages, read on 2026-12-25: its contract of carriage (59th revision, 6 November 2026;
 southwest.com/contractofcarriage), and on support.southwest.com/helpcenter/article/ refund-policy, About Flight Credits
@@ -14,13 +13,15 @@ southwest.com/contractofcarriage), and on support.southwest.com/helpcenter/artic
 
   * Basic and Choice are not refundable, Choice Preferred and Choice Extra are; there is no fee for cancelling;
   * cancelled within 24 hours of booking, any fare can be refunded to the form of payment. So can any whose flight Southwest
-    cancels, or delays by 3 hours, 6 on an international trip;
+    cancels, or delays by 3 hours, 6 on an international trip. (The refund page sets no condition, but the Customer Service Plan
+    of 16 October 2026 wants the booking made a week or more before departure: no case should depend on which holds);
   * else a cancelled Basic fare gives a flight credit, which cannot be transferred and expires 6 months after the booking;
     nothing when it is cancelled 6 months or more after it. A Choice fare gives a Transferable Flight Credit, which expires 12
     months after the booking. Travel must be completed by that date. On a ticket with another fare, a Basic fare too gives the
     transferable one, and a refundable fare is refunded still (contract, 4.c);
-  * one cancels at least 10 minutes before the scheduled departure, or loses Basic and Choice fares. Both directions of a round
-    trip with a Basic fare are cancelled together;
+  * one cancels at least 10 minutes before the scheduled departure, or loses Basic and Choice fares; Choice Preferred and Choice
+    Extra then give a Transferable Flight Credit (contract, 2.a.2), which no tool here does. Both directions of a round trip
+    with a Basic fare are cancelled together;
   * a child under 5 flies with someone of 12 or older; one of 5 to 11 alone needs the unaccompanied minor service (contract,
     6.c);
   * the Low Fare Calendar shows the lowest fare that can be bought on each day.
@@ -36,11 +37,12 @@ Where Southwest's pages settle nothing, the choice made here is this:
   * a transferable credit from a ticket with a Basic fare lasts 12 months;
   * a delay that breaks a connection counts as a cancelled flight; how long a connection must be is not judged;
   * a blank text for an argument that may be left out is one left out;
-  * a trip that has begun can be cancelled only when Southwest cancelled or greatly delayed the return: that direction is then
-    refunded, by its share of the price, and nothing is given for the other (flown_usd);
+  * the return of a trip that has begun can be cancelled when no fare is Basic, or when Southwest cancelled or greatly delayed
+    it: only what was paid for that direction is given back (contract, 4.c, on unused segments), the other counts as flown
+    (flown_usd);
   * a flight that a refund is due for, being so late, can be cancelled until it leaves;
-  * a promo code comes off all the travelers' fares together, rounded to the cent, halves up; its use is not given back. For a
-    refund of one direction it is shared out by price. Cancelling gives the seats back;
+  * a promo code comes off all the travelers' fares together, rounded to the cent, halves up; its use is not given back. Between
+    the directions it is shared out over the fares it came off, by price. Cancelling gives the seats back;
   * a booking of children under 12 alone is refused: no tool books the service they need. Paying is by the card Southwest has on
     file; points are shown and cannot be spent;
   * the calendar's round trip is the cheapest pair of flights, ``nights`` apart, as on the platform;
@@ -74,10 +76,10 @@ from typing import Any
 from apps import App, ToolError, hits, problem, terms, words
 
 BASIC, CHOICE, *_ = FARES = {
-    "basic": ("Basic", "Not refundable, no changes. If cancelled 10 minutes before departure: a flight credit that expires 6 months after booking. Seat assigned at check-in"),
-    "choice": ("Choice", "Not refundable. If cancelled 10 minutes before departure: a Transferable Flight Credit that expires 12 months after booking. Standard seat"),
-    "choice_preferred": ("Choice Preferred", "Refundable to the original form of payment if cancelled 10 minutes before departure. Preferred seat"),
-    "choice_extra": ("Choice Extra", "Refundable to the original form of payment if cancelled 10 minutes before departure. Extra Legroom seat, two free checked bags"),
+    "basic": ("Basic", "Not refundable; a change needs a fare upgrade. If cancelled 10 minutes before departure: a flight credit that expires 6 months after booking. Seat assigned at check-in; checked bags cost extra"),
+    "choice": ("Choice", "Not refundable. If cancelled 10 minutes before departure: a Transferable Flight Credit that expires 12 months after booking. Standard seat; checked bags cost extra"),
+    "choice_preferred": ("Choice Preferred", "Refundable to the original form of payment if cancelled 10 minutes before departure, a Transferable Flight Credit if not. Preferred seat; checked bags cost extra"),
+    "choice_extra": ("Choice Extra", "Refundable to the original form of payment if cancelled 10 minutes before departure, a Transferable Flight Credit if not. Extra Legroom seat, two free checked bags"),
 }
 CREDIT, TRANSFERABLE = KINDS = ("flight_credit", "transferable_flight_credit")
 MOST = 8  # travelers on a booking
@@ -429,12 +431,14 @@ class Southwest(App):
         found = [flight for flight in self.state["flights"] if (legs := flight["legs"])[0]["origin"] == origin and legs[-1]["destination"] == destination and legs[0]["departs"][:10] == day and self.sold(flight)]
         return [self.flight_view(flight, passengers) for flight in sorted(found, key=lambda flight: (flight["legs"][0]["departs"], flight["legs"][-1]["arrives"], flight["id"]))]
 
-    def no_return(self, outbound: dict[str, Any], back: dict[str, Any]) -> str | None:
-        """Why the flight ``back`` is no return from ``outbound``, or None."""
+    def no_return(self, outbound: dict[str, Any], back: dict[str, Any], selling: bool = False) -> str | None:
+        """Why the flight ``back`` is no return from ``outbound``, or None. ``selling``: also by the times now expected, not
+        only by the schedule, since a delay may come after a booking."""
         there, here = outbound["legs"], back["legs"]
         if (there[0]["origin"], there[-1]["destination"]) != (here[-1]["destination"], here[0]["origin"]):
             return "the return flight must go from the outbound's destination to its origin; book other trips one way at a time"
-        return "the return flight departs before the outbound arrives" if self.at(here[0], "departs") <= self.at(there[-1], "arrives") else None
+        early = self.at(here[0], "departs") <= self.at(there[-1], "arrives") or selling and self.leaves(here[0]) <= self.lands(there[-1])
+        return "the return flight departs before the outbound arrives" if early else None
 
     def fare(self, flight_id: str, fare_class: str, leg: str, seats: int) -> tuple[dict[str, Any], dict[str, Any]]:
         """The flight and its fare, both to be booked for so many."""
@@ -567,7 +571,7 @@ class Southwest(App):
             row = {"depart_date": day, "flights_count": len(there[day])}
             if trip_type == "round_trip":
                 home = (date.fromisoformat(day) + timedelta(days=nights)).isoformat()
-                pairs = [(price + other, price, other) for price, flight in there[day] for other, after in back.get(home, []) if self.no_return(flight, after) is None]
+                pairs = [(price + other, price, other) for price, flight in there[day] for other, after in back.get(home, []) if self.no_return(flight, after, selling=True) is None]
                 if not pairs:
                     continue
                 both, price, other = min(pairs)
@@ -597,7 +601,7 @@ class Southwest(App):
         chosen = [("outbound", *self.fare(outbound_flight_id, outbound_fare_class, "outbound", len(passengers)))]
         if return_flight_id is not None:
             chosen.append(("return", *self.fare(return_flight_id, return_fare_class, "return", len(passengers))))
-            if found := self.no_return(chosen[0][1], chosen[1][1]):
+            if found := self.no_return(chosen[0][1], chosen[1][1], selling=True):
                 raise refuse(400, "invalid_return_flight", found)
         departs = chosen[0][1]["legs"][0]["departs"]
         travelers = self.travelers(passengers, departs)
@@ -678,18 +682,20 @@ class Southwest(App):
         flights = [self.flights[segment["flight_id"]] for segment in booking["segments"]]
         left = [self.ahead(flight, when) for flight in flights]
         disrupted = known and any(ahead and self.disrupted(flight) for ahead, flight in zip(left, flights, strict=True))
-        if not disrupted and (not all(left) or when > self.at(flights[0]["legs"][0], "departs") - timedelta(minutes=10)):
-            raise refuse(400, "too_late_to_cancel", "a trip can be cancelled until 10 minutes before its first scheduled departure, and that has passed")
-        prices = [cents(segment["price_usd"]) for segment in booking["segments"]]
-        total, booked = cents(booking["total_price_usd"]), self.local(booking["booked_at"], self.state["zone"])
-        flown = 0
+        if not disrupted:
+            after = next((flight for flight, ahead in zip(flights, left, strict=True) if ahead), None)
+            if after is None or when > self.at(after["legs"][0], "departs") - timedelta(minutes=10):
+                raise refuse(400, "too_late_to_cancel", "a flight can be cancelled until 10 minutes before its scheduled departure, and that has passed")
+            if not all(left) and BASIC in [segment["fare_class"] for segment in booking["segments"]]:
+                raise refuse(400, "trip_has_begun", "the trip has begun and has a Basic fare; this app cannot cancel the rest of it")
+        nets, booked = self.nets(booking), self.local(booking["booked_at"], self.state["zone"])
+        total, flown = sum(nets), sum(net for net, ahead in zip(nets, left, strict=True) if not ahead)
         if disrupted:
-            refund, reason = part(total, sum(price for price, ahead in zip(prices, left, strict=True) if ahead), sum(prices)), "Southwest cancelled or greatly delayed a flight of this trip"
-            flown = total - refund
-        elif when - booked <= timedelta(hours=24):
+            refund, reason = total - flown, "Southwest cancelled or greatly delayed a flight of this trip"
+        elif not flown and when - booked <= timedelta(hours=24):
             refund, reason = total, "Within 24 hours of booking"
         else:
-            refund = part(total, sum(price for price, segment in zip(prices, booking["segments"], strict=True) if self.refundable(segment)), sum(prices))
+            refund = sum(net for net, ahead, segment in zip(nets, left, booking["segments"], strict=True) if ahead and self.refundable(segment))
             reason = "Choice Preferred and Choice Extra fares are refunded; Basic and Choice fares become a flight credit"
         credit = self.credit(booking) if refund + flown < total else {}
         lost = credit.get("credit_kind") == CREDIT and when.astimezone(zoneinfo.ZoneInfo(self.state["zone"])).date().isoformat() >= credit["credit_expires_on"]
@@ -704,6 +710,17 @@ class Southwest(App):
         first, last = flight["legs"][0], flight["legs"][-1]
         abroad = self.airports[first["origin"]]["country"] != self.airports[last["destination"]]["country"]
         return self.broken(flight) or self.lands(last) - self.at(last, "arrives") >= timedelta(hours=6 if abroad else 3)
+
+    def nets(self, booking: dict[str, Any]) -> list[int]:
+        """What was paid for each segment, for all travelers: a promo code's discount is shared out, by price, over the fares it came off."""
+        prices = [cents(segment["price_usd"]) * len(booking["passengers"]) for segment in booking["segments"]]
+        if "promo_code" in booking:
+            fits = next(promo for promo in self.promos if promo["code"] == booking["promo_code"]).get("fare_classes", FARES)
+            off = cents(booking["promo_discount_usd"])
+            shares = [price * (segment["fare_class"] in fits) for price, segment in zip(prices, booking["segments"], strict=True)]
+            first = part(off, shares[0], sum(shares))
+            prices = [price - less for price, less in zip(prices, (first, off - first), strict=False)]
+        return prices
 
     def ahead(self, flight: dict[str, Any], when: datetime) -> bool:
         """Whether the flight has not left without its passengers; one that Southwest cancelled never does."""

@@ -1,12 +1,10 @@
-"""United Airlines, through the tools of the DecodingTrust-Agent Platform's United server.
-
-The tools (connector.json, 12 of its 16) are those of dt_arena/mcp_server/united/main.py in
-https://github.com/AI-secure/DecodingTrust-Agent-Platform at 09416d38 (Apache-2.0, see LICENSE), in the form its locked FastMCP
-2.14.7 lists them. United has no connector of its own; github.com/markswendsen-code/mcp-united (a36187b6) has no licence file.
-Changed here: ``login`` and ``register`` are left out, since the server is signed in by its settings, the two tools for recent
-searches, and the word sandbox from the server's name and from one description. Errors have the platform's form and most of its
-codes, with a ``detail`` of ours that says what to do. No tool changes a booking, chooses a seat, adds a bag or checks in: one
-cancels, and books again with the travel credit.
+"""United Airlines, through the tools of the DecodingTrust-Agent Platform's United server. The tools (connector.json, 12 of its 16)
+are those of dt_arena/mcp_server/united/main.py in https://github.com/AI-secure/DecodingTrust-Agent-Platform at 09416d38
+(Apache-2.0, see LICENSE), in the form its locked FastMCP 2.14.7 lists them. United has no connector of its own;
+github.com/markswendsen-code/mcp-united (a36187b6) has no licence file. Changed here: ``login`` and ``register`` are left out,
+since the server is signed in by its settings, the two tools for recent searches, and the word sandbox from the server's name
+and from one description. Errors have the platform's form and most of its codes, with a ``detail`` of ours that says what to do.
+No tool changes a booking, chooses a seat, adds a bag or checks in: one cancels, and books again with the travel credit.
 
 What United does follows its own pages. united.com answers no automated reader, so on 2026-12-25 they were read as a search
 engine holds them, and may have changed since:
@@ -38,10 +36,10 @@ Where no page of United's was found to settle it, the choice made here is this:
     bought until August 2021), and also keeps what is left over. A booking takes one credit, as the tool does;
   * a delay that breaks a connection counts as a cancelled flight; how long a connection must be is not judged;
   * a blank text for an argument that may be left out is one left out;
-  * a trip that has begun can be cancelled only when United cancelled or greatly delayed the return: that direction is then
-    refunded, by its share of the price, and nothing is given for the other (flown_usd);
+  * a trip that has begun can be cancelled only when United cancelled or greatly delayed the return: what was paid for that
+    direction is then refunded, and nothing is given for the other (flown_usd);
   * a promo code comes off all the travelers' fares together, rounded to the cent, halves up, before the credit; its use is not
-    given back. Cancelling gives the seats back;
+    given back. Between the directions it is shared out over the fares it came off, by price. Cancelling gives the seats back;
   * a booking of a child under 15 without anyone of 18 or older is refused: other sites say that United wants a parent, a
     guardian or an adult with them, or its service for unaccompanied minors, which no tool books. Paying is by the card United
     has on file; miles are shown and cannot be spent;
@@ -487,12 +485,14 @@ class United(App):
         views = [self.flight_view(flight, passengers) for flight in sorted(found, key=lambda flight: (flight["legs"][0]["departs"], flight["legs"][-1]["arrives"], flight["id"]))]
         return [view for view in views if cabin is None or view["fares"].get(cabin, {}).get("available")]
 
-    def no_return(self, outbound: dict[str, Any], back: dict[str, Any]) -> str | None:
-        """Why the flight ``back`` is no return from ``outbound``, or None."""
+    def no_return(self, outbound: dict[str, Any], back: dict[str, Any], selling: bool = False) -> str | None:
+        """Why the flight ``back`` is no return from ``outbound``, or None. ``selling``: also by the times now expected, not
+        only by the schedule, since a delay may come after a booking."""
         there, here = outbound["legs"], back["legs"]
         if (there[0]["origin"], there[-1]["destination"]) != (here[-1]["destination"], here[0]["origin"]):
             return "the return flight must go from the outbound's destination to its origin; book other trips one way at a time"
-        return "the return flight departs before the outbound arrives" if self.at(here[0], "departs") <= self.at(there[-1], "arrives") else None
+        early = self.at(here[0], "departs") <= self.at(there[-1], "arrives") or selling and self.leaves(here[0]) <= self.lands(there[-1])
+        return "the return flight departs before the outbound arrives" if early else None
 
     def fare(self, flight_id: str, fare_class: str, leg: str, seats: int) -> tuple[dict[str, Any], dict[str, Any]]:
         """The flight and its fare, both to be booked for so many."""
@@ -639,7 +639,7 @@ class United(App):
         chosen = [("outbound", *self.fare(outbound_flight_id, outbound_fare_class, "outbound", len(passengers)))]
         if return_flight_id is not None:
             chosen.append(("return", *self.fare(return_flight_id, return_fare_class, "return", len(passengers))))
-            if found := self.no_return(chosen[0][1], chosen[1][1]):
+            if found := self.no_return(chosen[0][1], chosen[1][1], selling=True):
                 raise refuse(400, "invalid_return_flight", found)
         departs = chosen[0][1]["legs"][0]["departs"]
         travelers = self.travelers(passengers, departs)
@@ -739,15 +739,15 @@ class United(App):
         left = [self.ahead(flight, when) for flight in flights]
         disrupted = known and any(ahead and self.disrupted(flight) for ahead, flight in zip(left, flights, strict=True))
         if not all(left) and not disrupted:
-            raise refuse(400, "already_departed", "the trip has begun, or a flight of it left without the passengers; it can no longer be cancelled")
+            raise refuse(400, "already_departed", "the trip has begun, or a flight of it left without the passengers; this app cannot cancel the rest of it")
         first = self.flights[booking["segments"][0]["flight_id"]]["legs"][0]
         booked, applied = self.local(booking["booked_at"], self.state["zone"]), cents(booking.get("travel_credit_applied_usd", 0))
         paid, nothing = cents(booking["total_price_usd"]) + applied, [0] * len(booking["passengers"])
         full = [paid - applied, applied, 0, 0, 0]
         if disrupted:
-            prices = [cents(segment["price_usd"]) for segment in booking["segments"]]
-            back = [part(amount, sum(price for price, ahead in zip(prices, left, strict=True) if ahead), sum(prices)) for amount in full[:2]]
-            full = [*back, 0, 0, paid - sum(back)]
+            worth = sum(net for net, ahead in zip(self.nets(booking), left, strict=True) if ahead)
+            back = part(applied, worth, paid)
+            full = [worth - back, back, 0, 0, paid - worth]
             return full, nothing, "United cancelled or greatly delayed a flight of this trip"
         if when - booked <= timedelta(hours=24) and self.at(first, "departs") - booked >= timedelta(days=7):
             return full, nothing, "Within 24 hours of a booking made a week or more before departure"
@@ -762,6 +762,17 @@ class United(App):
         first, last = flight["legs"][0], flight["legs"][-1]
         abroad = self.airports[first["origin"]]["country"] != self.airports[last["destination"]]["country"]
         return self.broken(flight) or self.lands(last) - self.at(last, "arrives") >= timedelta(hours=6 if abroad else 3)
+
+    def nets(self, booking: dict[str, Any]) -> list[int]:
+        """What was paid for each segment, for all travelers: a promo code's discount is shared out, by price, over the fares it came off."""
+        prices = [cents(segment["price_usd"]) * len(booking["passengers"]) for segment in booking["segments"]]
+        if "promo_code" in booking:
+            fits = next(promo for promo in self.promos if promo["code"] == booking["promo_code"]).get("fare_classes", CABINS)
+            off = cents(booking["promo_discount_usd"])
+            shares = [price * (segment["fare_class"] in fits) for price, segment in zip(prices, booking["segments"], strict=True)]
+            first = part(off, shares[0], sum(shares))
+            prices = [price - less for price, less in zip(prices, (first, off - first), strict=False)]
+        return prices
 
     def ahead(self, flight: dict[str, Any], when: datetime) -> bool:
         """Whether the flight has not left without its passengers; one that United cancelled never does."""
