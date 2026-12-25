@@ -31,7 +31,10 @@ other; ``conversation`` and ``requested`` what was asked and requested so far, e
 
 The author of a case asks chat_with_patient 20 to 30 questions of their own, in the words an agent may use, before the case counts, and adds
 what is missing: the words for one thing (smoke, tobacco, cigarette), the ways to ask (how much smoke, when start chest pain), an opening
-question (brings you). An answer is a whole sentence that says what it is about, as it may follow a question worded otherwise.
+question (brings you), and the plain question about a known fact (allergic, allergic penicillin). A word that only says whose, when or how
+(father, family, how long, start, worse) never stands alone in ``about``, but with its subject (father heart, how long chest pain): with
+smoke in one answer and father in another, "Did your father smoke?" would get both. An answer is a whole sentence that says what it is
+about, as it may follow a question worded otherwise.
 """
 
 import json
