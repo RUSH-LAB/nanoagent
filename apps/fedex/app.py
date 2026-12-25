@@ -11,27 +11,31 @@ What FedEx does follows the FedEx Service Guide (effective 5 January 2026, updat
   * a price goes by service, zone and weight, any fraction of a pound rounded up to the next pound; a parcel weighs 150 lb at most;
   * business days are Monday to Friday but for six holidays (the guide's definition): New Year's, Memorial, Independence, Labor,
     Thanksgiving and Christmas Day;
-  * Express Saver takes 3 business days and does not go to Alaska or Hawaii (fedex.com/en-us/shipping/3-day-express-saver-shipping.html);
-    2Day takes 2, or 3 to those; the overnight services 1, or 2 to and from those (developer.fedex.com, Ship API); Ground 1 to 5, or
-    3 to 7 to and from those (fedex.com/en-us/shipping/ground.html);
+  * Express Saver takes 3 business days and does not go to Alaska or Hawaii (fedex.com/en-us/shipping/3-day-express-saver-shipping.html),
+    nor has the guide a price for it from those; 2Day takes 2, or 3 to those; the overnight services 1, or 2 to and from those
+    (developer.fedex.com, Ship API); Ground 1 to 5, or 3 to 7 to and from those (fedex.com/en-us/shipping/ground.html), and 1 to 7
+    within them (the guide). Remote ZIP codes of Alaska take up to 5 more (the guide);
   * a shipment cannot be cancelled once FedEx has the parcel (the Ship API's error for it).
 
 Where FedEx's pages settle nothing, the choice made here is this:
 
   * now is the start of the run's date in the account's ``zone``. A parcel leaves today, or on the next business day, and arrives so
     many business days later; Ground too, though to homes it also runs on weekends. The day is said, not the hour, and holidays
-    abroad are not known;
+    abroad are not known. A holiday on a Sunday is not kept on the Monday, though in 2021 Express was closed on Monday 5 July;
   * ``estimated_delivery`` is FedEx's to say: create_shipment refuses one on another day than FedEx's own;
   * a price is what the data's chart says, dimensions, surcharges and account discounts left aside. A lane, service or weight that
     the data does not have is refused by name, never guessed;
+  * the data's estimated_delivery of a shipment whose lane it has is FedEx's day, or up to LATEST days after it, for a delay;
   * anyone may track any number, but sees names, streets and phones only for the account's own shipments;
-  * a cancelled shipment is RETURNED, as on the platform. Only the account's own can be cancelled.
+  * a cancelled shipment is RETURNED, as on the platform. Only the account's own can be cancelled, and FedEx has the parcel once an
+    event is one of TENDERED: an EXCEPTION alone does not say so.
 
 The data file: ``account`` {account_number, name, email}; ``zone``, its IANA zone; ``lanes``, ``rates`` and maybe ``shipments``.
 
   * A lane is {origin, destination, services}, one way: a place is the first three digits of a ZIP code, or a country's two letters
     outside the US. ``services`` has, by service, {zone, transit_days}: what FedEx's zone chart and transit times say.
-  * A rate is {service_type, zone, prices_usd}: the prices for 1 lb, 2 lb and so on.
+  * A rate is {service_type, zone, prices_usd}: the prices for 1 lb, 2 lb and so on, none lower than the one before. All services
+    of a lane have prices up to the same weight, or a heavier parcel would seem to have fewer services.
   * A shipment is {tracking_number, sender, recipient, service_type, weight_lb, events}, maybe estimated_delivery and
     ``other_account`` true: someone else's, which can only be tracked. Sender and recipient have contact_name, street_lines, city,
     postal_code, maybe state, phone and country_code (US). The events, in order, are {status, event_time}, maybe location and
@@ -51,10 +55,13 @@ from apps import App, ToolError, problem, words
 
 SERVICES = GROUND, SAVER, TWO_DAY, PRIORITY, FIRST, INTERNATIONAL = ("GROUND", "EXPRESS_SAVER", "2DAY", "PRIORITY_OVERNIGHT", "FIRST_OVERNIGHT", "INTERNATIONAL_ECONOMY")
 STATUSES = CREATED, PICKED_UP, IN_TRANSIT, OUT, DELIVERED, EXCEPTION, RETURNED = ("LABEL_CREATED", "PICKED_UP", "IN_TRANSIT", "OUT_FOR_DELIVERY", "DELIVERED", "EXCEPTION", "RETURNED")
+TENDERED = {PICKED_UP, IN_TRANSIT, OUT, DELIVERED}
 HEAVIEST = 150
+LATEST = 30
 FAR = ("AK", "HI")
-# The business days a service may take, by whether Alaska or Hawaii is at one end.
-DAYS = {GROUND: ((1, 5), (3, 7)), SAVER: ((3, 3), None), TWO_DAY: ((2, 2), (2, 3)), PRIORITY: ((1, 1), (1, 2)), FIRST: ((1, 1), (1, 2))}
+# The business days a service may take, by how many of the two ends are in Alaska or Hawaii, and how many more to Alaska.
+DAYS = {GROUND: ((1, 5), (3, 7), (1, 7)), SAVER: ((3, 3),), TWO_DAY: ((2, 2), (2, 3), (2, 3)), PRIORITY: ((1, 1), (1, 2), (1, 2)), FIRST: ((1, 1), (1, 2), (1, 2))}
+REMOTE = 5
 # The ZIP codes of each state.
 STATES = {
     "AL": [(35000, 36999)], "AK": [(99500, 99999)], "AZ": [(85000, 86999)], "AR": [(71600, 72999), (75502, 75502)], "CA": [(90000, 96199)], "CO": [(80000, 81999)],
@@ -147,7 +154,7 @@ def mistakes(label: str, party: dict[str, Any]) -> list[str]:
     elif not state:
         found = "state is required for a US address"
     elif state.upper() not in STATES:
-        found = f"{state!r} is not the two letters of a US state"
+        found = f"{state!r} is not the two letters of a US state" + (", but a country_code of its own" if state.upper() == "PR" else "")
     else:
         found = "" if any(low <= int(code[:5]) <= high for low, high in STATES[state.upper()]) else f"the ZIP code {code} is not in {state.upper()}"
     return [f"{label}: {found}"] if found else []
@@ -171,6 +178,8 @@ class FedEx(App):
             self.check_lane(origin, destination, services)
         if any(Decimal(str(price)) * 100 % 1 for prices in self.prices.values() for price in prices):
             raise ValueError("a price of the data is not a whole number of cents")
+        if found := next((key for key, prices in self.prices.items() if prices != sorted(prices)), None):
+            raise ValueError(f"a price of {found[0]} in zone {found[1]} is lower than the one of a pound less")
         for shipment in self.shipments.values():
             self.check_shipment(shipment)
 
@@ -184,9 +193,11 @@ class FedEx(App):
             if (service, offer["zone"]) not in self.prices:
                 raise ValueError(f"{name} has no rate for {service} in zone {offer['zone']}")
             if origin.isdigit() and destination.isdigit():
-                allowed = DAYS[service][any(end in FAR for end in ends)]
-                if not allowed or not allowed[0] <= offer["transit_days"] <= allowed[1]:
+                least, most = DAYS[service][sum(end in FAR for end in ends)]
+                if not least <= offer["transit_days"] <= most + REMOTE * (ends[1] == "AK"):
                     raise ValueError(f"{name}: {service} does not take {offer['transit_days']} business days there")
+        if len({len(self.prices[service, offer["zone"]]) for service, offer in services.items()}) > 1:
+            raise ValueError(f"{name}: the prices of its services do not all go up to the same weight")
 
     def check_shipment(self, shipment: dict[str, Any]) -> None:
         name, events = f"shipment {shipment['tracking_number']}", shipment["events"]
@@ -201,10 +212,14 @@ class FedEx(App):
             raise ValueError(f"{name}'s first event, and no other, must be {CREATED}")
         if said.count(PICKED_UP) > 1 or PICKED_UP in said and {IN_TRANSIT, OUT, DELIVERED} & set(said[:said.index(PICKED_UP)]):
             raise ValueError(f"{name} was picked up twice, or after it was on its way")
-        if {DELIVERED, RETURNED} & set(said[:-1]) or said[-1] == DELIVERED and not {PICKED_UP, IN_TRANSIT, OUT} & set(said):
+        if {DELIVERED, RETURNED} & set(said[:-1]) or said[-1] == DELIVERED and not TENDERED & set(said[:-1]):
             raise ValueError(f"{name} has events after its end, or was delivered without having been on its way")
-        if "estimated_delivery" in shipment and datetime.fromisoformat(shipment["estimated_delivery"]).date() < times[0].date():
-            raise ValueError(f"{name}'s estimated_delivery is before it was made")
+        if "estimated_delivery" in shipment:
+            arrives, made = datetime.fromisoformat(shipment["estimated_delivery"]).date(), times[0].date()
+            offer = self.lanes.get((place(shipment["sender"]), place(shipment["recipient"])), {}).get(shipment["service_type"])
+            due = business_day(business_day(made), offer["transit_days"]) if offer else made
+            if arrives < due or offer and arrives > due + timedelta(days=LATEST):
+                raise ValueError(f"{name}'s estimated_delivery is before {due}, the first day it can arrive, or more than {LATEST} days after it")
 
     def normalize_arguments(self, tool: dict[str, Any], arguments: dict[str, Any]) -> dict[str, Any]:
         """A blank text for an argument that may be left out is one left out."""
@@ -219,7 +234,9 @@ class FedEx(App):
         if service == INTERNATIONAL and not abroad:
             return f"{service} is for shipments to or from another country"
         if abroad and service != INTERNATIONAL and (service != GROUND or abroad != ["CA"]):
-            return f"{service} does not go between the US and {abroad[0]}; {INTERNATIONAL} is for that"
+            return f"{service} does not go between the US and {abroad[0]}; {INTERNATIONAL}{f' and {GROUND} are' if abroad == ['CA'] else ' is'} for that"
+        if service == SAVER and any(state_of(end) in FAR for end in (origin, destination)):
+            return f"{service} does not go to or from Alaska or Hawaii"
         return None
 
     def offers(self, sender: dict[str, Any], recipient: dict[str, Any], weight: float) -> dict[str, dict[str, Any]]:
@@ -231,10 +248,9 @@ class FedEx(App):
             raise refuse(404, f"no rates or transit times are on file from {origin} to {destination} (the first three digits of a ZIP code, or a country)")
         ships, found = business_day(self.today), {}
         for service, offer in self.lanes[origin, destination].items():
-            if len(prices := self.prices[service, offer["zone"]]) >= pounds:
-                found[service] = {"service_type": service, "currency": "USD", "amount": prices[pounds - 1], "transit_days": offer["transit_days"], "estimated_delivery": business_day(ships, offer["transit_days"]).isoformat()}
-        if not found:
-            raise refuse(404, f"no rates are on file from {origin} to {destination} for {pounds} lb")
+            if len(prices := self.prices[service, offer["zone"]]) < pounds:
+                raise refuse(404, f"no rates are on file from {origin} to {destination} for {pounds} lb")
+            found[service] = {"service_type": service, "currency": "USD", "amount": prices[pounds - 1], "transit_days": offer["transit_days"], "estimated_delivery": business_day(ships, offer["transit_days"]).isoformat()}
         return found
 
     # What the tools show
@@ -294,7 +310,7 @@ class FedEx(App):
             raise refuse(400, found)
         offers = self.offers(sender, recipient, weight_lb)
         if service not in offers:
-            raise refuse(400, f"{service} is not offered for this parcel; these are: {', '.join(offers)}")
+            raise refuse(404, f"no {service} is on file from {place(sender)} to {place(recipient)}; these are: {', '.join(offers)}")
         arrives = offers[service]["estimated_delivery"]
         if estimated_delivery is not None:
             try:
@@ -330,11 +346,11 @@ class FedEx(App):
 
     def cancel_shipment(self, tracking_number: str) -> dict[str, Any]:
         shipment = self.find(tracking_number)
-        status = shipment["events"][-1]["status"]
-        if status == RETURNED:
+        said = [event["status"] for event in shipment["events"]]
+        if said[-1] == RETURNED:
             raise refuse(400, "the shipment is cancelled or returned already")
-        if status != CREATED:
-            raise refuse(400, f"the package has already been tendered to FedEx (it is {status}), so the shipment cannot be cancelled")
+        if TENDERED & set(said):
+            raise refuse(400, f"the package has already been tendered to FedEx (it is {said[-1]}), so the shipment cannot be cancelled")
         shipment.pop("estimated_delivery", None)
         shipment["events"].append({"status": RETURNED, "location": "", "description": "Shipment cancelled by sender", "event_time": self.now.isoformat()})
         return {"tracking_number": shipment["tracking_number"], "status": RETURNED}
