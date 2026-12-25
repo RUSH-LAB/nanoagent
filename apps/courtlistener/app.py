@@ -142,7 +142,7 @@ CHOICES: dict[str, dict] = {
 # The lookups of each type of filter: docket_number, date_filed__gte, name_last__istartswith.
 LOOKUPS = {"int": ["gt", "gte", "lt", "lte", "range"], "date": ["gt", "gte", "lt", "lte", "range"], "text": ["iexact", "startswith", "istartswith"]}
 DAY = r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
-JSON = {"str": {"type": "string"}, "text": {"type": "string"}, "int": {"type": "integer", "minimum": 0}, "bool": {"type": "boolean"}, "date": {"type": "string", "pattern": DAY}, "list": {"type": "array", "items": {"type": "string", "pattern": r"^\d{1,4} (?:[^\s,;]*[A-Za-z][^\s,;]* )+\d{1,8}$"}}}
+JSON = {"str": {"type": "string"}, "text": {"type": "string"}, "int": {"type": "integer", "minimum": 0}, "bool": {"type": "boolean"}, "date": {"type": "string", "pattern": DAY}, "list": {"type": "array", "items": {"type": "string", "pattern": r"^(?:\d{1,4} (?:[^\s,;]*[A-Za-z][^\s,;]* )+|\d{4}-Ohio-)\d{1,8}$"}}}
 
 # The search's types and what each is found and sorted by; which results a filter is for, how it compares, and with which fields.
 SORTS = {
@@ -172,14 +172,16 @@ TOKEN = re.compile(r'\s*((?:[-%]|NOT\s)?\s*(?:[A-Za-z_]+:)?(?:\(|"[^"]*"|\[[^\]]
 
 # A reporter by its shape: abbreviations (Cal. App. 3d), capitals (US, WL, OK) or a state's whole name (Ohio St. 3d), but no month, title or part of a file.
 REPORTER = (
-    r"(?!(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|Nos?|Vols?|Ch|Secs?|Arts?|Pts?|Exs?|Doc|Dkt|Tr|St|Ave|Blvd|Mr|Mrs|Ms|Dr|Id|Ibid|Inc|Co|Corp)\.\s|(?:AM|PM|ECF|AD|BC)\b|Fed\.\s?R\.\s?(?:Civ|Crim|Evid|App|Bankr))"
+    r"(?!(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|Nos?|Vols?|Ch|Secs?|Arts?|Pts?|Exs?|Doc|Dkt|Tr|St|Ave|Blvd|Mr|Mrs|Ms|Dr|Id|Ibid|Inc|Co|Corp|Civ|Crim|Cr|[AP]\.\s?M|F\.\s?R\.\s?(?:C\.\s?P|Crim\.\s?P|E))\.\s?|(?:AM|PM|ECF|AD|BC)\b|Fed\.\s?R\.\s?(?:Civ|Crim|Evid|App|Bankr))"
     r"(?:[A-Z][a-z'\u2019]{0,5}\.[\w.'\u2019]*|[A-Z][a-z]+(?=\sL\.\s?(?:J|Rev|Q))|[A-Z]{1,6}(?:[2-9]d|\dth)?\b|Ohio|Iowa|Idaho|Utah|Alaska|Hawai['\u2019]?i|Maine|Guam|Cranch|Black)"
     r"(?:[\s-]?(?:[A-Z][\w.'\u2019]*|[2-9]d|\dth|&|\(\w+\))){0,5}?"
 )
 # Of the same shape, but no case: statutes and regulations, and journals, which are only named in the answer.
 STATUTE = r"\b\d+ U\. ?S\. ?C\.(?: ?A\.)?(?: §§?)? ?\d+\w*|\b\d+ C\. ?F\. ?R\.(?: §§?)? ?\d+(?:\.\d+)?|\b\d+ (?:Fed\. ?Reg\.|Stat\.) ?\d+"
 JOURNAL = re.compile(r"\bL\.\s?(?:Rev|J|Q)|\bJ\.\s?L|\b(?:Rev|Comp|Code|Cong|Stats?|Reg)\b", re.I)
-FULL = rf"\b(?P<volume>\d{{1,4}})[\s-](?P<reporter>{REPORTER})(?:[\s-]?(?P<page>\d{{1,8}}\b(?![\w%/]|\.\d)|_{{2,}})|,?\s?at\s(?P<at>\*?\d+))"
+# The reporter of its time in brackets, 5 U.S. (1 Cranch) 137, is no part of the citation, and a number after "No." is a docket's.
+EARLY = r"\s?\(\d{1,2} [A-Z][A-Za-z. ]{1,15}\)"
+FULL = rf"\b(?<!No\.\s)(?<!Nos\.\s)(?P<volume>\d{{1,4}})[\s-](?P<reporter>{REPORTER})(?:{EARLY})?(?:[\s-]?(?P<page>\d{{1,8}}\b(?![\w%/]|\.\d)|_{{2,}})|,?\s?at\s(?P<at>\*?\d+))"
 SIGNALS = re.compile(r"^(?:(?:But |E\.g\., |Also |Compare |Accord |Cf\. |See |In (?!re\b)|Under |And |With |The Court in )+(?:also |generally |e\.g\., )?)", re.I)
 GENERIC = {"united", "states", "state", "people", "commonwealth", "of", "the", "city", "county"}
 NOTES = {
@@ -199,7 +201,7 @@ def cited(text: str) -> str:
 
 def full_citations(text: str) -> set[str]:
     """The case citations in a text, as they are compared."""
-    return {cited(found[0]) for found in re.finditer(FULL, text) if found["page"] and not JOURNAL.search(found["reporter"])}
+    return {cited(f"{found['volume']} {found['reporter']} {found['page']}") for found in re.finditer(FULL, text) if found["page"] and not JOURNAL.search(found["reporter"])}
 
 
 def docket_key(number: str) -> tuple:
@@ -274,16 +276,20 @@ class CourtListener(App):
                 for item in self.items[child].values():
                     self.children.setdefault((endpoint, name, item[back]), []).append(item)
         citing = Counter(self.items["opinions"][link["cited_opinion"]]["cluster"] for link in self.items["opinions-cited"].values())
+        last: dict[int, str] = {}
         for number, cluster in self.items["clusters"].items():
             if not self.child("clusters", "sub_opinions", number):
                 raise ValueError(f"clusters {number} has no opinion")
             docket, judges = self.items["dockets"][cluster["docket"]], words(cluster.get("judges", ""))
-            if cluster["date_filed"] < max(docket.get("date_filed", ""), docket.get("date_argued", "")):
-                raise ValueError(f"clusters {number} is decided before its docket was filed or argued")
+            last[docket["id"]] = max(last.get(docket["id"], ""), cluster["date_filed"])
+            if cluster["date_filed"] < docket.get("date_filed", ""):
+                raise ValueError(f"clusters {number} is decided before its docket was filed")
             if judges and (author := self.opinions(number)[0].get("author")) and not set(words(self.items["people"][author]["name_last"])) <= set(judges):
                 raise ValueError(f"clusters {number} has judges without the author of its main opinion, {self.person(author)}")
             if citing[number] > cluster.get("citation_count", 0):
                 raise ValueError(f"clusters {number} has a citation_count below its {citing[number]} in opinions_cited")
+        if early := next((number for number, decided in last.items() if decided < self.items["dockets"][number].get("date_argued", "")), None):
+            raise ValueError(f"dockets {early} is argued after its last decision")
         links = [(link["citing_opinion"], link["cited_opinion"]) for link in self.items["opinions-cited"].values()]
         if len(set(links)) < len(links) or any(one == other for one, other in links):
             raise ValueError("opinions_cited has a pair twice, or an opinion that cites itself")
@@ -371,7 +377,7 @@ class CourtListener(App):
             elif value is None and name in ("assigned_to_str", "referred_to_str", "author_str"):
                 out[name] = self.person(item.get(name.removesuffix("_str")))
             elif name == "citations":
-                out[name] = [{"volume": text.split()[0], "reporter": " ".join(text.split()[1:-1]), "page": text.split()[-1]} for text in value or []]
+                out[name] = [{"volume": first, "reporter": " ".join(middle), "page": last} for first, *middle, last in (text.replace("-Ohio-", " Ohio ").split() for text in value or [])]
             elif name == "school":
                 out[name] = {"name": value}
             else:
@@ -626,7 +632,7 @@ class CourtListener(App):
 
     def parse(self, q: str, rows: list[Row]) -> tuple[Callable[[Row], bool], list[str], bool]:
         """A query as a test of a row, the terms that rank, and whether it is without operators."""
-        plain = q.translate({0x201c: '"', 0x201d: '"'})
+        plain = " ".join(q.translate({0x201c: '"', 0x201d: '"'}).split())
         tokens = [token.strip() for token in TOKEN.findall(plain if plain.count('"') % 2 == 0 else plain.replace('"', " "))]
         asked: list[str] = []
         at, loose = 0, True
@@ -654,12 +660,14 @@ class CourtListener(App):
         def one(field: str, deep: int) -> Callable[[Row], bool] | None:
             nonlocal at, loose
             token = tokens[at]
+            if deep >= 20:
+                raise wrong("brackets or NOT stand more than 20 deep in one another.")
             if no := re.match(r"NOT\s+|NOT$|[-%](?=\S)", token):
                 loose, before, tokens[at] = False, len(asked), token[no.end():]
                 at += not tokens[at]
                 if at == len(tokens) or tokens[at] in ("AND", "OR", ")"):
                     raise wrong("NOT needs a term after it.")
-                test = one(field, deep)
+                test = one(field, deep + 1)
                 del asked[before:]
                 return test and (lambda row: not test(row))
             at += 1
@@ -669,8 +677,6 @@ class CourtListener(App):
                     raise wrong(f"there is no field {found[1]}. The fields are those of a search result, e.g. caseName, court_id, docketNumber, dateFiled.")
             if token == "(":
                 loose = False
-                if deep == 20:
-                    raise wrong("the brackets nest more than 20 deep.")
                 test = group(field, deep + 1)
                 at += 1
                 return test
@@ -706,6 +712,7 @@ class CourtListener(App):
 
     def rank(self, q: str, rows: list[Row], every: list[Row], semantic: bool) -> list[tuple[float, Row]]:
         """The rows the query finds, best first, each with its score."""
+        q = re.sub(rf"(?<=\.){EARLY}(?=\s\d)", "", q)
         own = full_citations(q)
         if semantic:
             asked = [term for term in terms(q) if term.strip('.,?!"').casefold() not in COMMON | VERSUS]
@@ -731,8 +738,8 @@ class CourtListener(App):
                     scores[id(row)] += weight * math.log(1 + (len(every) - some + 0.5) / (some + 0.5)) * times * 2.2 / (times + 1.2 * (0.25 + 0.75 * counted(text)[1] / length))
         for row in found:
             scores[id(row)] += 1000 * (not own.isdisjoint(map(cited, row.of("citation"))))
-            name = [word for word in words(" ".join(row.of("caseName"))) if word not in VERSUS]
-            scores[id(row)] += 500 * (len(name) > 1 and all(has(word, q) for word in name))
+            name, said = ([word for word in words(text) if word not in VERSUS] for text in (" ".join(row.of("caseName")), q))
+            scores[id(row)] += 500 * (len(name) > 1 and f" {' '.join(name)} " in f" {' '.join(said)} ")
         ranked = sorted(((scores[id(row)], row) for row in found), key=lambda pair: -pair[0])
         return ranked[:20] if semantic else ranked
 
@@ -821,7 +828,7 @@ class CourtListener(App):
         result = {
             "absolute_url": self.shown("clusters", cluster)["absolute_url"], "attorney": cluster.get("attorneys", ""), "caseName": cluster["case_name"], "caseNameFull": cluster.get("case_name_full", ""), "citation": cites, "citeCount": cluster.get("citation_count", 0),
             "cluster_id": cluster["id"], **self.court(docket["court"]), "dateArgued": docket.get("date_argued"), "dateFiled": cluster["date_filed"], "docketNumber": docket["docket_number"], "docket_id": docket["id"], "judge": cluster.get("judges", ""),
-            "neutralCite": next((cite for cite in cites if re.fullmatch(r"(?:1[89]|20)\d\d .+ \d+", cite) and not re.search("WL|LEXIS", cite)), ""),
+            "neutralCite": next((cite for cite in cites if re.fullmatch(r"(?:1[89]|20)\d\d[ -].+[ -]\d+", cite) and not re.search("WL|LEXIS", cite)), ""),
             "opinions": [{"author_id": one.get("author"), "cites": [link["cited_opinion"] for link in self.child("opinions", "opinions_cited", one["id"])], "id": one["id"], "per_curiam": one.get("per_curiam", False), "snippet": text[:500], "type": slug(CHOICES["type"][one["type"]])}
                          for one, text in zip(opinions, texts)],
             "posture": cluster.get("posture", ""), "procedural_history": cluster.get("procedural_history", ""), "sibling_ids": [one["id"] for one in opinions], "status": cluster["precedential_status"], "suitNature": cluster.get("nature_of_suit", ""), "syllabus": cluster.get("syllabus", ""),
