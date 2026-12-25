@@ -36,12 +36,11 @@ reasoning_effort: medium
 # per million tokens as the provider lists them; the paper's setup table states them, and a run's cost is the one
 # the provider reports with each call (proxy.py).
 models > dict[run.Model, run.ModelSettings]:
-  # Nebius: on 2026-12-04 OpenRouter listed it for deepseek-v4.1-flash-1017 with tools, reasoning effort, 100% uptime
-  # over the last day, the model's whole context and output (Nebius, fp4: 943718 of 1048576), at flat list prices
-  # (no discount, no time-of-day rates; cache writes at the input price: no cache write price was listed), and it
-  # answered an image on all three APIs the harnesses speak.
+  # Together: on 2026-12-24 OpenRouter listed it for deepseek-v4.1-flash-1017 with tools, reasoning effort, 100% uptime
+  # over the last day, the model's whole context and output (Together, quantization not stated: 943718 of 1048576), at
+  # flat list prices (no discount, no time-of-day rates; cache writes at the input price: no cache write price was listed).
   deepseek/deepseek-v4.1-flash-1017:
-    provider: nebius
+    provider: together
     max_output_tokens: 943718
     context_window: 1048576
     input_modalities: [text, image]
