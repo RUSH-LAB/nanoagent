@@ -24,13 +24,18 @@ Where nothing settles it, the choice made here is this:
 
   * relevance is the rarity of each word found, 3 times as much in the title, twice that when the query is the title. When no
     work has all the words of a query without operators, those with the most of them, at least half, are the answer, its
-    "phrases" always kept, where OpenAlex finds nothing; every tool takes the same works. An author or another thing by name
+    "phrases" always kept, where OpenAlex finds nothing: the answer's ``note`` says so and names the words no work has, and
+    group_works never counts such works. An author or another thing by name
     must have all the words; one letter is an initial. mode semantic is any word, the best 50;
   * a ? at a word's end is punctuation. ``~``, the wildcards * and ?, and ! together with |, are refused, and so is a field
-    that is not one of FILTERS;
+    that is not one of FILTERS, or a value OpenAlex does not have (type:journal-article, language:english);
   * a reference in free text is compared with every title by rules like the real ones, not the same: ``title_overlap`` is the
     share of the words of its title-like part that the title has. Its answers are exact, likely, uncertain and none, with the
-    real thresholds. A verifier must not rest on likely and uncertain;
+    real thresholds. A title without its subtitle is a title. A verifier must not rest on likely and uncertain;
+  * a DOI alone decides, as in the connector: a reference whose DOI is another paper's is ``exact`` with that paper, to which a
+    ``note`` of ours is added when the title in the text does not fit it, and one whose DOI the data lacks is ``none``, though the
+    data may have its title, so give a work its ``doi``;
+  * an author's works_in_topic adds up the topics asked for, so a work on two of them counts twice, as in the connector;
   * the top 10% and 1% are a citation_percentile of 0.9 and 0.99; countries and languages are named by their codes; equal
     items go by citations, then id; an empty text or list is an argument not given.
 
@@ -58,6 +63,9 @@ TYPES = (
     "article review preprint book book-chapter book-review dissertation dataset data-paper software software-paper conference-paper conference-abstract report "
     "editorial letter erratum retraction paratext reference-entry peer-review standard supplementary-materials study-registration other"
 ).split()
+PLACES = "education healthcare company archive nonprofit government facility other funder".split()
+SOURCES = ["journal", "repository", "conference", "ebook platform", "book series", "metadata", "other"]
+STATUSES = "gold green hybrid bronze diamond closed".split()
 TRADITIONAL = "article book book-chapter book-review conference-paper data-paper dissertation editorial erratum letter preprint retraction review software-paper".split()
 SDGS = (
     "No poverty|Zero hunger|Good health and well-being|Quality education|Gender equality|Clean water and sanitation|Affordable and clean energy|Decent work and economic growth|"
@@ -93,7 +101,7 @@ def record(properties: dict[str, Any], *required: str) -> dict[str, Any]:
 
 FORMS = {kind: text_of(f"^{kind}[1-9][0-9]*$") for kind in KINDS.values()} | {
     "text": text_of(r"\S"), "title": text_of(r"\S") | {"maxLength": 500}, "long": text_of(r"\S") | {"maxLength": 20000}, "count": COUNT, "flag": {"type": "boolean"}, "real": {"type": "number", "minimum": 0},
-    "share": {"type": "number", "minimum": 0, "maximum": 1}, "type": {"enum": TYPES}, "status": {"enum": "gold green hybrid bronze diamond closed".split()}, "sdg": {"type": "integer", "minimum": 1, "maximum": 17},
+    "share": {"type": "number", "minimum": 0, "maximum": 1}, "type": {"enum": TYPES}, "status": {"enum": STATUSES}, "sdg": {"type": "integer", "minimum": 1, "maximum": 17},
     "date": text_of(r"^\d{4}-\d\d-\d\d$"), "doi": text_of(r"^10\.\d{4,9}/[^\sA-Z]+$"), "number": text_of(r"^\d+$"), "code": text_of("^[a-z]{2}$"), "country": text_of("^[A-Z]{2}$"),
     "orcid": text_of(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$"), "issn": text_of(r"^\d{4}-\d{3}[\dX]$"), "named": record({"id": COUNT, "name": text_of(r"\S")}, "id", "name"),
 }  # fmt: skip
@@ -114,6 +122,11 @@ def shape(fields: str) -> dict[str, Any]:
 DATA = record({kind: {"type": "array", "items": shape(fields)} for kind, fields in FIELDS.items()}, "works")
 
 # What raw_filter and the tools' own arguments can ask of each kind: a capital is an id, "number" one that > and < compare, "id" a vocabulary's.
+# What a filter may ask for, by its field or by the kind of thing and its field.
+VALUES = {
+    "works type": TYPES, "institutions type": PLACES, "sources type": SOURCES, "open_access.oa_status": STATUSES, "authorships.institutions.type": PLACES, "authorships.author.type": ["human", "organization", "software-agent"],
+    "primary_location.source.type": SOURCES,
+}  # fmt: skip
 FILTERS = {
     "works": {
         **dict.fromkeys(("openalex", "ids.openalex", "cites", "cited_by", "related_to", "referenced_works"), "W"), "authorships.author.id": "A", "authorships.institutions.id": "I",
@@ -344,8 +357,6 @@ class Scholar(App):
             raise wrong("an author has neither an id nor a name")
         if item["oa_status"] == "closed" and "oa_url" in item:
             raise wrong("it is closed, yet has an oa_url")
-        if item.get("is_retracted") and item.get("is_pulled") is False:
-            raise wrong("a retracted work is a pulled one")
         if not {award["funder"] for award in item.get("awards", [])} <= set(item.get("funders", [])):
             raise wrong("an award's funder is not among its funders")
         for field in ("doi", "pmid", "pmcid", "arxiv"):
@@ -396,7 +407,7 @@ class Scholar(App):
             "has_abstract": ["abstract" in work], "has_doi": ["doi" in work], "has_fulltext": ["fulltext" in work], **{f"primary_location.source.{flag}": [source.get(flag, False)] for flag in ("is_core", "is_oa", "is_in_doaj")},
             "citation_normalized_percentile.is_in_top_10_percent": [] if share is None else [share >= 0.9], "citation_normalized_percentile.is_in_top_1_percent": [] if share is None else [share >= 0.99],
             "type": [work["type"]], "open_access.oa_status": [work["oa_status"]], "authorships.institutions.country_code": countries, "authorships.countries": countries,
-            "authorships.institutions.type": sorted({self.rows["institutions"][id]["type"] for id in lineage}), "language": [work["language"]] if "language" in work else [], "doi": [work["doi"]] if "doi" in work else [],
+            "authorships.institutions.type": sorted({one["type"] for one in institutions}), "language": [work["language"]] if "language" in work else [], "doi": [work["doi"]] if "doi" in work else [],
             "authorships.author.type": sorted({kind for one in byline if "author" in one and (kind := self.rows["authors"][one["author"]].get("type"))}),
             "primary_location.source.type": [source["type"]] if source else [], "primary_location.source.country_code": [source["country"]] if "country" in source else [],
             **dict.fromkeys(("publication_date", "from_publication_date", "to_publication_date"), [work["publication_date"]]),
@@ -462,6 +473,12 @@ class Scholar(App):
             raise rejected(f"{field}: ! and | do not go together; write {field}:!a,{field}:!b.")
         if len(options) > 100:
             raise rejected(f"{field}: at most 100 values can be joined with |.")
+        allowed = VALUES.get(field) or VALUES.get(f"{kind} {field}")
+        for option in (option.strip().lower().replace("types/", "") for option in options):
+            if option != "null" and allowed and option not in allowed:
+                raise rejected(f"'{clipped(option, 80)}' is not a valid value for {field}. Valid values are: {', '.join(allowed)}.")
+            if option != "null" and ("countr" in field and form == "text" and not re.fullmatch("[a-z]{2}", option) or field == "language" and not re.fullmatch("[a-z]{2}(-[a-z]{2})?", option)):
+                raise rejected(f"'{clipped(option, 80)}' is not a {'language' if field == 'language' else 'country'} code: two letters, such as {'en' if field == 'language' else 'US'}.")
         checks = [self.value(field, form, option.strip()) for option in options]
         return lambda facts: any(check(facts[field]) for check in checks) != turned
 
@@ -476,17 +493,20 @@ class Scholar(App):
                 raise rejected(f"{field} is true or false, not '{clipped(text, 80)}'.")
             wanted = text.lower() == "true"
         elif form == "number":
-            if not (numbers := re.fullmatch(r"([<>])?(\d{1,12}(?:\.\d{1,9})?)(?:-(\d{1,12}(?:\.\d{1,9})?))?", text, re.ASCII)) or numbers[1] and numbers[3]:
-                raise rejected(f"{field} takes a number: 5, >5, <5 or 5-9, not '{clipped(text, 80)}'.")
-            low, high = float(numbers[2]), float(numbers[3] or numbers[2])
+            if not (numbers := re.fullmatch(r"([<>])?(\d{1,12}(?:\.\d{1,9})?)?(?:(-)(\d{1,12}(?:\.\d{1,9})?)?)?", text, re.ASCII)) or numbers[1] and (numbers[3] or not numbers[2]) or not numbers[2] and not numbers[4]:
+                raise rejected(f"{field} takes a number: 5, >5, <5, 5-9, 5- or -9, not '{clipped(text, 80)}'.")
+            low, high = float(numbers[2] or 0), float(numbers[4] or ("inf" if numbers[3] else numbers[2]))
             return lambda values: any(value > low if numbers[1] == ">" else value < low if numbers[1] else low <= value <= high for value in values)
         elif form in ("from", "to") or field == "publication_date":
+            side, text = (text[0], text[1:]) if field == "publication_date" and text[0] in "<>" else ("", text)
             try:
                 wanted = date.fromisoformat(text).isoformat()
             except ValueError as error:
                 raise rejected(f"{field} takes a day, 2026-01-31, not '{clipped(text, 80)}'.") from error
             if form in ("from", "to"):
                 return lambda values: values[0] >= wanted if form == "from" else values[0] <= wanted
+            if side:
+                return lambda values: values[0] > wanted if side == ">" else values[0] < wanted
         elif form == "id":
             wanted = re.sub(r"^https?://openalex\.org/", "", text.lower())
             level = field.split(".")[-2] + "s"
@@ -523,8 +543,8 @@ class Scholar(App):
         work = self.rows["works"][id]
         return [work["title"]] + ([work.get("abstract", "")] if where != "title" else []) + ([work.get("fulltext", "")] if where == "fulltext" else [])
 
-    def search(self, query: str, mode: str, where: str, among: list[str]) -> dict[str, float]:
-        """The works that the query finds, each with its relevance."""
+    def search(self, query: str, mode: str, where: str, among: list[str], closest: bool) -> tuple[dict[str, float], str | None]:
+        """The works that the query finds, each with its relevance, and what to say when none has all its words and these are the ``closest``."""
         tree = parsed(query, mode == "exact")
         looked = list(dict.fromkeys(leaves(tree)))
         if mode == "semantic":
@@ -547,19 +567,22 @@ class Scholar(App):
             kind, inside = tree
             return finds(id, inside) if kind == "term" else not fits(id, inside) if kind == "not" else (all if kind == "and" else any)(fits(id, part) for part in inside)
 
-        found = [id for id in among if fits(id, tree)]
-        if not found and mode != "semantic" and tree[0] == "and" and all(part[0] == "term" for part in tree[1]):
+        found, note = [id for id in among if fits(id, tree)], None
+        if closest and not found and mode != "semantic" and tree[0] == "and" and all(part[0] == "term" for part in tree[1]):
             count = {id: sum(finds(id, term) for term in looked) for id in among if all(finds(id, term) for term in looked if mode != "exact" and term[0] == '"')}
             found = [id for id, number in count.items() if number * 2 >= len(looked) and number == max(count.values())]
+            if found:
+                missing = [term for term in looked if not any(finds(id, term) for id in found)]
+                note = f"No work has all the words of the query. These have {count[found[0]]} of its {len(looked)} words" + (f"; none has {', '.join(missing)}." if missing else ".")
         weight = {term: math.log(1 + len(self.facts) / (1 + sum(finds(id, term) for id in self.facts))) for term in looked}
         scores = {}
         for id in found:
             text = sum(rare * (3 if has(term, self.rows["works"][id]["title"]) else 1) for term, rare in weight.items() if finds(id, term))
             text *= 2 if content(self.rows["works"][id]["title"]) == content(query) else 1
             scores[id] = round(text * (1 + 0.5 * self.counts[id] / (self.counts[id] + 100)), 3)
-        return dict(sorted(scores.items(), key=lambda pair: (-pair[1], -self.counts[pair[0]], pair[0]))[: 50 if mode == "semantic" else None])
+        return dict(sorted(scores.items(), key=lambda pair: (-pair[1], -self.counts[pair[0]], pair[0]))[: 50 if mode == "semantic" else None]), note
 
-    def select(self, given: dict[str, Any], anchor: str | None = None) -> tuple[list[str], dict[str, float], dict[str, Any]]:
+    def select(self, given: dict[str, Any], anchor: str | None = None, closest: bool = True) -> tuple[list[str], dict[str, float], dict[str, Any]]:
         """The works a tool's arguments ask for, the most relevant first, their relevance, and what the answer says of the search."""
         query, mode, where = " ".join((given.get("query") or "").split()), given.get("mode") or "keyword", given.get("search_in") or "title_abstract_keywords"
         if mode == "semantic":
@@ -573,17 +596,18 @@ class Scholar(App):
         filters = ([anchor] if anchor else []) + self.filters(given)
         fits, included = self.tests("works", filters), bool(given.get("include_pulled") or given.get("include_retracted"))
         own = any(re.match(r"\s*is_(retracted|pulled)\s*:", clause) for text in filters for clause in text.split(","))
-        among = [id for id, facts in self.facts.items() if fits(facts) and (included or own or not facts["is_pulled"][0])]
-        scores = self.search(query, mode, where, among) if query else {}
+        by_id = any(re.match(r"\s*(ids\.)?openalex\s*:\s*[^!\s]", clause) for text in filters for clause in text.split(","))
+        among = [id for id, facts in self.facts.items() if fits(facts) and (included or own or by_id or not facts["is_pulled"][0])]
+        scores, note = self.search(query, mode, where, among, closest) if query else ({}, None)
         field = {"title": "title.search", "title_and_abstract": "title_and_abstract.search", "title_abstract_keywords": "title_abstract_keywords.search"}.get(where)
         if query and mode != "semantic" and field:
             filters.insert(0, f"{field}{'.exact' if mode == 'exact' else ''}:{' '.join(query.replace(',', ' ').split())}")
         pulled = (
             "as filtered by the query's own retracted or pulled clause (naming one brings pulled works back, so only that clause filters them)" if own
-            else "included; pulled rows carry is_pulled: true" if included
+            else "included; pulled rows carry is_pulled: true" if included or by_id
             else "excluded by default (retracted, withdrawn or removed works); set include_pulled=true to include them"
         )  # fmt: skip
-        said = {"query": query or None, "mode": mode if query else None, "search_in": where if query and mode != "semantic" else None, "filter": ",".join(filters) or None, "pulled_works": pulled}
+        said = {"note": note, "query": query or None, "mode": mode if query else None, "search_in": where if query and mode != "semantic" else None, "filter": ",".join(filters) or None, "pulled_works": pulled}
         return list(scores) if query else among, scores, said
 
     def ordered(self, works: list[str], sort: str) -> list[str]:
@@ -710,7 +734,7 @@ class Scholar(App):
             raise failure("Not found in OpenAlex. Check the ID or DOI.")
         found, _, said = self.select(given, f"{ {'citing': 'cites', 'references': 'cited_by', 'related': 'related_to'}[direction]}:{anchor}")
         shown, paging = self.page(self.ordered(found, sort), limit, page)
-        return answer(compact(work_id=anchor, direction=direction, pulled_works=said["pulled_works"], **paging, results=[self.brief(id, 400 if include_abstracts else 0) for id in shown]))
+        return answer(compact(work_id=anchor, direction=direction, note=said["note"], pulled_works=said["pulled_works"], **paging, results=[self.brief(id, 400 if include_abstracts else 0) for id in shown]))
 
     def groups(self, works: list[str], field: str, most: int) -> list[dict[str, Any]]:
         """How many of the works have each value of the field, the most first."""
@@ -723,7 +747,7 @@ class Scholar(App):
         return rows
 
     def group_works(self, group_by: str, limit: int = 25, **given: Any) -> str:
-        found, _, said = self.select(given)
+        found, _, said = self.select(given, closest=False)
         groups = self.groups(found, GROUPS[group_by], limit)
         if group_by == "year":
             groups.sort(key=lambda group: int(group["id"]))
@@ -819,12 +843,16 @@ class Scholar(App):
         return answer(compact(summary=summary, note=f"{'; '.join(flags)}; tell the user." if flags else None, results=results))
 
     def resolved(self, reference: str) -> dict[str, Any]:
-        doi = re.search(r"\b10\.\d{4,9}/[^\s\"'<>]+", reference, re.ASCII)
+        doi = re.search(r"\b10\.\d{4,9}/[^\s\"']+", reference, re.ASCII)
         if doi or re.fullmatch(r"W\d+|(pmid:|pmcid:|pmc)?\d{5,9}", short(reference), re.IGNORECASE | re.ASCII) or ARXIV.fullmatch(reference):
-            found = self.work(re.sub(r"[.,;:)\]]+$", "", doi[0]) if doi else reference)
+            # An old DOI may have < and > in it, which may as well stand around one.
+            found = next(filter(None, (self.work(re.sub(r"[.,;:)\]>]+$", "", one)) for one in ((doi[0], doi[0].split("<")[0].split(">")[0]) if doi else (reference,)))), None)
             if not found:
                 return {"input": reference, "match": "none", "note": "No OpenAlex work has this identifier."}
             said = {"match": "exact", "matched_on": "doi" if doi else "id"}
+            title, rest = content(self.rows["works"][found]["title"]), re.sub(r"https?://\S+|\b10\.\S+", " ", reference)
+            if doi and share(content(rest), title) < 0.5 and max(len(content(part)) for part in re.split(r"[.?!]\s|,|[\"“”]", rest)) > 3:
+                said["note"] = "This DOI is of another title than the text gives: the reference may be wrong. Compare the two titles."
         else:
             found, said = self.cited(reference)
         facts = self.facts.get(found)
@@ -840,10 +868,17 @@ class Scholar(App):
         said_years = [int(year) for year in re.findall(r"\b(?:1[89]|20)\d\d\b", reference, re.ASCII)]
         whole, best = content(reference), None
         for id, work in self.rows["works"].items():
-            title = content(work["title"])
-            if (recall := share(whole, title)) < 0.4:
+            title, main = content(work["title"]), content(re.split(r"[:?\u2013\u2014]|\s-\s", work["title"])[0])
+            recall = share(whole, title)
+            if recall < 0.4 and share(whole, main) < 1:
                 continue
-            fit, chunk = max(((self.fit(piece, title), piece) for piece in self.pieces(chunks, work["title"])), key=lambda pair: pair[0], default=(0.0, ""))
+            options = self.pieces(chunks, work["title"])
+            fit, chunk = max(((self.fit(piece, title), piece) for piece in options), key=lambda pair: pair[0], default=(0.0, ""))
+            # Cited without its subtitle.
+            if fit < 0.85 and (own := next((piece for piece in options if content(piece) == main), "")):
+                fit, chunk = 1.0, own
+            if recall < 0.4 and content(chunk) != main:
+                continue
             years = [year for year in said_years if str(year) not in work["title"]]
             year = self.facts[id]["publication_year"][0]
             year_fits = any(abs(one - year) <= 1 for one in years) if years else None
