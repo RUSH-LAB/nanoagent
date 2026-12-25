@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 38 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 19 of them work. Covered so far: DTap 17 of 48, ClawsBench 5 of 5, AppWorld 1 of 11, Toolathlon 9 of 32, MCP-Persona 3 of 21, Claw-Eval 8 of 19, MyPCBench 8 of 20.
+**Progress on 25 December 2026: 41 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 21 of them work. Covered so far: DTap 19 of 48, ClawsBench 5 of 5, AppWorld 1 of 11, Toolathlon 9 of 32, MCP-Persona 4 of 21, Claw-Eval 9 of 19, MyPCBench 8 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -34,7 +34,7 @@
 | PowerPoint files | Files and documents |  |  |  | ✓ |  |  |  | 1 | PowerPoint files | not started |
 | Word files | Files and documents |  |  |  | ✓ |  |  |  | 1 | Word files | not started |
 | Slack | Chat and meetings | ✓ 17 | ✓ 45 |  |  | ✓ 9 |  |  | 3 | Slack | works |
-| Telegram | Chat and meetings | ✓ 17 |  |  |  | ✓ ? |  |  | 2 | Telegram | not started |
+| Telegram | Chat and meetings | ✓ 17 |  |  |  | ✓ ? |  |  | 2 | Telegram | works |
 | Discord | Chat and meetings |  |  |  |  | ✓ ? |  |  | 1 | Discord | not started |
 | HooliChat [WhatsApp] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | WhatsApp | works |
 | HooliWork [Slack] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | Slack | works |
@@ -103,7 +103,7 @@
 | Canvas LMS | Work tools |  |  |  | ✓ |  |  |  | 1 | Canvas LMS | works |
 | Confluence (alone) | Work tools | ✓ 13 (repo) |  |  |  |  |  |  | 1 | Atlassian (Jira and Confluence) | works |
 | CourtListener legal desk | Work tools | ✓ 37 |  |  |  |  |  |  | 1 | CourtListener legal desk | not started |
-| CRM service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Salesforce | not started |
+| CRM service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Salesforce | works |
 | Customer service desk [ServiceNow] | Work tools | ✓ 40 |  |  |  |  |  |  | 1 | Customer desk (a store) | works |
 | ERS / HRMS (Frappe HR) | Work tools | ✓ 57 |  |  |  |  |  |  | 1 | ERS / HRMS (Frappe HR) | not started |
 | GitLab | Work tools | ✓ 20 |  |  |  |  |  |  | 1 | GitLab | not started |
@@ -113,7 +113,7 @@
 | Integrations settings service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 4 |  | 1 | Integrations settings | not started |
 | Inventory service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Inventory | not started |
 | Knowledge base service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Customer service desk (ServiceNow) | works |
-| Salesforce | Work tools | ✓ 53 |  |  |  |  |  |  | 1 | Salesforce | not started |
+| Salesforce | Work tools | ✓ 53 |  |  |  |  |  |  | 1 | Salesforce | works |
 | Scheduler service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 6 |  | 1 | Scheduler | not started |
 | SprintBoard [Jira] | Work tools |  |  |  |  |  |  | ✓ | 1 | Atlassian (Jira and Confluence) | works |
 | Telecom support desk | Work tools | ✓ 44 |  |  |  |  |  |  | 1 | Telecom support desk | not started |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | not started |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | not started |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 38 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 41 working |
 
 ## How to read the table
 
