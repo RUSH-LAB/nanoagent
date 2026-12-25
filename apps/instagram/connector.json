@@ -1,0 +1,678 @@
+{
+  "serverInfo": {
+    "name": "instagram",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "get_user_info",
+      "description": "Read the profile of the connected Instagram account: username, name, bio, website link, how many followers it has, how many accounts it is following, how many posts, and the account's id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Id of the Instagram professional account; the connected account when left out. No other account can be read"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_user_media",
+      "description": "List the connected Instagram account's posts (its feed or grid), newest first: photos, pictures, videos, reels and carousel albums, with caption, link, date, likes and number of comments. There is no search: read page by page to find a post.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Cursor of the next page: paging.cursors.after of the page before"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Id of the Instagram professional account; the connected account when left out. No other account can be read"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Posts in a page, 1 to 100",
+            "default": 25
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_post_comments",
+      "description": "Read the comments on one of the account's Instagram posts or reels, newest first: what people wrote or asked, who wrote it, its likes, whether it is hidden, and the replies and answers under it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Cursor of the next page: paging.cursors.after of the page before"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_post_id": {
+            "type": "string",
+            "description": "Id of the post, from get_user_media"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Comments in a page, 1 to 100; Instagram never gives more than 50 at once",
+            "default": 25
+          }
+        },
+        "required": [
+          "ig_post_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "reply_to_comment",
+      "description": "Reply to a comment on one of the account's Instagram posts: answer a question or respond to someone in public. A reply to a reply goes under the first comment. At most 300 characters, 4 hashtags and 1 link, and not all in capitals. It cannot be edited or deleted here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_comment_id": {
+            "type": "string",
+            "description": "Id of the comment to reply to, from get_post_comments"
+          },
+          "message": {
+            "type": "string",
+            "description": "Text of the reply"
+          }
+        },
+        "required": [
+          "ig_comment_id",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_post_insights",
+      "description": "Get the performance of one Instagram post or reel since it was published: its insights, statistics (stats) or analytics. Engagement and growth: views, reach, likes, comments, saves, shares, total interactions, follows. left_out names what has no number.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_post_id": {
+            "type": "string",
+            "description": "Id of the post, from get_user_media"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Statistics to get; all there are when left out. For every post: views, reach, likes, comments, saved, shares, total_interactions. For posts in the feed also follows, profile_visits, profile_activity, and impressions if published before 2 July 2024. For reels also ig_reels_avg_watch_time and ig_reels_video_view_total_time, both in milliseconds"
+          }
+        },
+        "required": [
+          "ig_post_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_user_insights",
+      "description": "Get the performance of the whole Instagram account over days: its insights, statistics (stats) or analytics. Growth (new followers), engagement (likes, comments, saves, shares, interactions), reach, views, profile visits. reach (accounts reached) and follower_count (new followers) come day by day, each with end_time, the moment its day ended: 2026-02-02T00:00:00+0000 closes 1 February. Every other metric comes as one total for all the days asked for. Days are in UTC, and today has no numbers yet. left_out names what has no number.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Id of the Instagram professional account; the connected account when left out. No other account can be read"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Statistics to get; all there are when left out: reach, follower_count, views, profile_views, website_clicks, profile_links_taps, likes, comments, shares, saves, replies, reposts, total_interactions"
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Only day; Instagram no longer offers week and days_28",
+            "default": "day"
+          },
+          "since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "First day, YYYY-MM-DD, itself included; the last day alone when left out"
+          },
+          "until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Last day, YYYY-MM-DD, itself included; yesterday when left out"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_media_container",
+      "description": "Upload a photo, picture, image, video or reel with its caption for a new Instagram post, from a public web address: the first of two steps to post or share it. This makes a draft, which create_post then publishes. For a carousel, make one draft for each photo and video with content_type carousel_item, then join them with create_carousel_container.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "caption": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Caption of the post: at most 2,200 characters, 30 hashtags and 20 @mentions. Not for a carousel_item"
+          },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "photo",
+                  "video",
+                  "reel",
+                  "carousel_item"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What to post: photo, video, reel, or carousel_item for one part of a carousel. A video is posted as a reel"
+          },
+          "cover_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Public web address of a JPEG to show as the reel's cover"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_user_id": {
+            "type": "string",
+            "description": "Id of the connected Instagram professional account, from get_user_info"
+          },
+          "image_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Public web address of the photo, a JPEG. Give this or video_url"
+          },
+          "is_carousel_item": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "default": null,
+            "description": "True for one part of a carousel, the same as content_type carousel_item"
+          },
+          "media_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "IMAGE, VIDEO or REELS, in place of content_type; seldom needed. Stories are not supported"
+          },
+          "video_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Public web address of the video, MP4 or MOV. Give this or image_url"
+          }
+        },
+        "required": [
+          "ig_user_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_carousel_container",
+      "description": "Join 2 to 20 uploaded photos, pictures and videos, with one caption, into the draft of an Instagram carousel: an album or slideshow, several pictures in one post. create_post then publishes it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "caption": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Caption of the whole carousel: at most 2,200 characters, 30 hashtags and 20 @mentions"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of the drafts, each made by create_media_container as a carousel_item, in the order to show them"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_user_id": {
+            "type": "string",
+            "description": "Id of the connected Instagram professional account, from get_user_info"
+          }
+        },
+        "required": [
+          "children",
+          "ig_user_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_post_status",
+      "description": "Check the status of a draft Instagram photo, video, reel or carousel before publishing: FINISHED (ready to post), PUBLISHED, EXPIRED (a day old and not published) or ERROR (it cannot be published; make a new draft).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "creation_id": {
+            "type": "string",
+            "description": "Id of the draft"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          }
+        },
+        "required": [
+          "creation_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_post",
+      "description": "Publish on Instagram: post or share a photo, picture, video, reel or carousel now, where everyone can see it. This is the last step: first upload the picture or video with its caption in create_media_container (and create_carousel_container), then give the draft's id here. It cannot be edited or deleted here. Answers with the id of the new post.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "creation_id": {
+            "type": "string",
+            "description": "Id of the draft, as create_media_container or create_carousel_container gave it"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_user_id": {
+            "type": "string",
+            "description": "Id of the connected Instagram professional account, from get_user_info"
+          }
+        },
+        "required": [
+          "creation_id",
+          "ig_user_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_all_conversations",
+      "description": "Check the Instagram inbox: list the direct message (DM) conversations or chats, the latest first, with the person each one is with. Whether a conversation is read or unread is not shown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Cursor of the next page: paging.cursors.after of the page before"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Id of the Instagram professional account; the connected account when left out. No other account can be read"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Conversations in a page, 1 to 200",
+            "default": 25
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_conversation",
+      "description": "Look up one Instagram direct message (DM) conversation or chat: who is in it and when its last message was sent. Read its messages with list_all_messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "description": "Id of the conversation, from list_all_conversations"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          }
+        },
+        "required": [
+          "conversation_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_all_messages",
+      "description": "Read the messages of one Instagram direct message (DM) conversation or chat, newest first: what the person wrote and what was answered. Instagram gives the text of only the 20 newest; an older one has only its id and time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Cursor of the next page: paging.cursors.after of the page before"
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "Id of the conversation, from list_all_conversations"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Messages in a page, 1 to 200",
+            "default": 25
+          }
+        },
+        "required": [
+          "conversation_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_text_message",
+      "description": "Send a text as an Instagram direct message (DM): reply, answer or respond to a person who has written to the account. Instagram allows it only within 24 hours of that person's last message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "ig_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Id of the Instagram professional account; the connected account when left out. No other account can be read"
+          },
+          "recipient_id": {
+            "type": "string",
+            "description": "Id (not username) of the person, from list_all_conversations"
+          },
+          "reply_to_message_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Id of the message in this conversation that this one answers"
+          },
+          "text": {
+            "type": "string",
+            "description": "Text to send, at most 1,000 bytes"
+          }
+        },
+        "required": [
+          "recipient_id",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_image",
+      "description": "Send a picture, photo or image as an Instagram direct message (DM) to a person who has written to the account. Instagram allows it only within 24 hours of that person's last message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "caption": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "Leave out: Instagram's messages have no captions. Send the words with send_text_message"
+          },
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "image_url": {
+            "type": "string",
+            "description": "Public web address of the picture: JPEG, PNG or GIF"
+          },
+          "recipient_id": {
+            "type": "string",
+            "description": "Id (not username) of the person, from list_all_conversations"
+          }
+        },
+        "required": [
+          "image_url",
+          "recipient_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "mark_seen",
+      "description": "Mark an Instagram direct message (DM) conversation as read (seen), which the other person can see. No tool shows whether it already was.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "graph_api_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of Instagram's API, v21.0 to v27.0",
+            "default": "v21.0"
+          },
+          "recipient_id": {
+            "type": "string",
+            "description": "Id (not username) of the person the conversation is with, from list_all_conversations"
+          }
+        },
+        "required": [
+          "recipient_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
