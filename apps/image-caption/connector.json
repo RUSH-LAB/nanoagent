@@ -1,0 +1,24 @@
+{
+  "serverInfo": {
+    "name": "image-caption",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "caption_describe_image",
+      "description": "Describe the content of an image. Returns a detailed text caption of what is visible in the image.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image_path": {
+            "type": "string",
+            "description": "Path to the image file to describe"
+          }
+        },
+        "required": [
+          "image_path"
+        ]
+      }
+    }
+  ]
+}
