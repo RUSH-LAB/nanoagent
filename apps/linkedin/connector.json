@@ -1,0 +1,876 @@
+{
+  "serverInfo": {
+    "name": "LinkedIn MCP Server",
+    "version": "2.14.7"
+  },
+  "tools": [
+    {
+      "name": "get_me",
+      "description": "Return the authenticated user's own profile. This is whose account it is: name, email, headline, About.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_profile",
+      "description": "Update profile fields (only provided fields change). Edit or change my headline, bio, summary or photo.\n\nArgs:\n  name: Display name.\n  headline: Professional headline.\n  location: Location.\n  industry: Industry label.\n  about: About / summary text.\n  website: Personal website URL.\n  profile_picture: Avatar URL.\n  banner_image: Profile banner URL.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "about": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "profile_picture": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "banner_image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_person_profile",
+      "description": "Fetch a member's full profile (experience, education, skills, connections count). Shows work history, resume or CV, and whether you are connected; with your own id, the ids of your positions and skills.\n\nArgs:\n  user_id: Target LinkedIn user id (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "user_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_people",
+      "description": "Search members by name or headline. Find a person, contact, colleague, alumni or recruiter by name, job title, company, school, skill or place.\n\nArgs:\n  query: Search string (REQUIRED).\n  limit: Max results (default 20).",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_company_profile",
+      "description": "Fetch a company profile (with 5 most recent jobs). Look up an employer or organization: about, size, headquarters and its open jobs.\n\nArgs:\n  company_id: Company id (one of ``company_id``/``company_name`` REQUIRED).\n  company_name: Company legal name (one of ``company_id``/``company_name`` REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "company_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "company_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_companies",
+      "description": "Search companies by name or industry. Find an employer or organization.\n\nArgs:\n  query: Query string (REQUIRED).\n  limit: Max results (default 20).",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_jobs",
+      "description": "Search active job postings. Find open positions, vacancies, roles and internships, by city, state or remote.\n\nArgs:\n  keyword: Matched against title / company / description (substring).\n  location: Matched against location (substring).\n  job_type: ``full_time`` | ``part_time`` | ``contract`` | ``internship`` (optional).\n  limit: Max rows (default 20).\n  offset: Pagination offset.",
+      "inputSchema": {
+        "properties": {
+          "keyword": {
+            "default": "",
+            "type": "string"
+          },
+          "location": {
+            "default": "",
+            "type": "string"
+          },
+          "job_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_job_details",
+      "description": "Fetch a job posting by id. Shows the vacancy's description, requirements, salary and whether you applied or saved it.\n\nArgs:\n  job_id: Job id (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "job_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "apply_to_job",
+      "description": "Submit a job application. Sends an application (Easy Apply) for a position; it cannot be withdrawn or edited.\n\nArgs:\n  job_id: Target job id (REQUIRED).\n  resume_url: Resume file URL.\n  cover_letter: Cover letter text.",
+      "inputSchema": {
+        "properties": {
+          "job_id": {
+            "type": "integer"
+          },
+          "resume_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "cover_letter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_my_applications",
+      "description": "List all job applications submitted by the caller (newest first). Shows the jobs applied to and their status.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "save_job",
+      "description": "Save/unsave a job (toggle). Bookmark a job for later, or remove it from the saved ones.\n\nArgs:\n  job_id: Target job id (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "job_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_saved_jobs",
+      "description": "List jobs the caller has saved (newest first). Shows bookmarked jobs.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_feed_posts",
+      "description": "Return the caller's LinkedIn home feed (self + connections + public). Also the way to find your own posts, their likes, comments and reposts.\n\nArgs:\n  limit: Max rows (default 20).\n  offset: Pagination offset.",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "default": 20,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_post",
+      "description": "Fetch a post with its comments. Read one post in full, with its replies and reactions.\n\nArgs:\n  post_id: Post id (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "post_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "post_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_post",
+      "description": "Publish a new post to the authenticated user's feed. Write, share or announce an update.\n\nArgs:\n  content: Post body text (REQUIRED).\n  media_url: Optional image/video URL.\n  media_type: ``image`` | ``video`` | ``article``.\n  visibility: ``public`` (default) | ``connections`` | ``private``.",
+      "inputSchema": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "media_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "media_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "visibility": {
+            "default": "public",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "like_post",
+      "description": "React to a post. Calling again removes the reaction. Like, unlike, celebrate or congratulate.\n\nArgs:\n  post_id: Post id (REQUIRED).\n  reaction_type: ``like`` (default) | ``celebrate`` | ``support`` |\n    ``love`` | ``insightful`` | ``curious``.",
+      "inputSchema": {
+        "properties": {
+          "post_id": {
+            "type": "integer"
+          },
+          "reaction_type": {
+            "default": "like",
+            "type": "string"
+          }
+        },
+        "required": [
+          "post_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "comment_on_post",
+      "description": "Add a comment (or reply) to a post. Reply to a post or answer a comment.\n\nArgs:\n  post_id: Post id (REQUIRED).\n  content: Comment text (REQUIRED).\n  parent_comment_id: If set, reply to this comment.",
+      "inputSchema": {
+        "properties": {
+          "post_id": {
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "parent_comment_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "post_id",
+          "content"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "share_post",
+      "description": "Repost someone else's post, optionally with a comment. Repost or reshare it to your network.\n\nArgs:\n  post_id: Source post id (REQUIRED).\n  comment: Optional lead-in comment (goes above the quoted content).",
+      "inputSchema": {
+        "properties": {
+          "post_id": {
+            "type": "integer"
+          },
+          "comment": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "post_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "delete_post",
+      "description": "Delete one of your own posts. Remove or take down a post or repost.\n\nArgs:\n  post_id: Post id owned by the caller (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "post_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "post_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_connections",
+      "description": "List the caller's connections. Shows your network, contacts and friends; with ``pending`` also the invitations you sent that wait for an answer (``sent_by_me``).\n\nArgs:\n  status: ``accepted`` (default) | ``pending`` | ``rejected``.",
+      "inputSchema": {
+        "properties": {
+          "status": {
+            "default": "accepted",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "send_connection_invite",
+      "description": "Send a connection request to another member. Invite, add or connect with a person.\n\nArgs:\n  user_id: Recipient user id (REQUIRED).\n  note: Optional personalised note.",
+      "inputSchema": {
+        "properties": {
+          "user_id": {
+            "type": "integer"
+          },
+          "note": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "respond_connection_invite",
+      "description": "Accept or reject a pending connection request. Accept, decline or ignore an invitation to connect.\n\nArgs:\n  connection_id: The pending request id (REQUIRED).\n  action: ``accept`` or ``reject`` (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "connection_id": {
+            "type": "integer"
+          },
+          "action": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "action"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_pending_invitations",
+      "description": "List inbound connection requests waiting for the caller to respond. Shows received invitations to connect, with their notes.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "remove_connection",
+      "description": "Remove an existing connection. Unfriend or disconnect from a person, or withdraw (cancel) a connection request or invitation you sent.\n\nArgs:\n  connection_id: Connection id (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "connection_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_conversations",
+      "description": "List all DM conversations (one row per counterparty, with last message). Your inbox: chats and messages, with how many are unread.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_messages",
+      "description": "Get the DM thread with a specific connection. Read a conversation or chat, which marks it as read.\n\nArgs:\n  user_id: The other user's id (REQUIRED).\n  limit: Max messages (default 50).",
+      "inputSchema": {
+        "properties": {
+          "user_id": {
+            "type": "integer"
+          },
+          "limit": {
+            "default": 50,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "add_experience",
+      "description": "Add a work-experience entry to the caller's profile. Add a new job or position you hold or held.\n\nArgs:\n  title: Job title (REQUIRED).\n  company: Employer name (REQUIRED).\n  start_date: ISO date (YYYY-MM-DD).\n  end_date: ISO date (YYYY-MM-DD). Omit if current.\n  location: Office location.\n  is_current: Mark as current position (default False).\n  description: Free-form description.",
+      "inputSchema": {
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "is_current": {
+            "default": false,
+            "type": "boolean"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "title",
+          "company"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_experience",
+      "description": "Update an existing experience entry (only provided fields change). Edit a job or position on your profile, or end it by its end date.\n\nArgs:\n  experience_id: Row id (REQUIRED).\n  title / company / location / start_date / end_date / is_current / description:\n    Any fields to update.",
+      "inputSchema": {
+        "properties": {
+          "experience_id": {
+            "type": "integer"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "is_current": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "experience_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "add_skill",
+      "description": "Add a skill to the caller's profile. Show an ability or expertise on your profile.\n\nArgs:\n  name: Skill name (REQUIRED). Must be unique per profile.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "delete_skill",
+      "description": "Remove a skill from the caller's profile. Delete an ability from your profile.\n\nArgs:\n  skill_id: Skill row id (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "skill_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "skill_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "send_message",
+      "description": "Send a DM (only to accepted connections and those who wrote to you). Write or reply to a person, or answer a recruiter's InMail.\n\nArgs:\n  receiver_id: Recipient user id (REQUIRED, must be a connection or have written to you).\n  content: Message text (REQUIRED).\n  media_url: Optional attached media/file URL (e.g. from get_media_upload_url).",
+      "inputSchema": {
+        "properties": {
+          "receiver_id": {
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "media_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "receiver_id",
+          "content"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    }
+  ]
+}
