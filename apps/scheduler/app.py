@@ -23,7 +23,7 @@ Where the service would mislead, or nothing settles it, the choice made here is 
   * status is success, failed or stopped, a job's last (all, too, gives every one); another status, and a tag that no job has, is refused
     with those there are, not answered with an empty list. Neither depends on case;
   * a blank text and an empty list of tags count as not given, so no tool takes a job's last tag away;
-  * a new job's id is one above the highest there is, and its ``created_by`` the data's ``user``: the service leaves it null;
+  * a new job's id is one above the highest there was, and its ``created_by`` the data's ``user``: the service leaves it null;
   * disabling a job drops its last_disable_reason, which was of an earlier time; enabling it does not;
   * a limit of runs below 1 is refused; the total counts all of them.
 
@@ -125,6 +125,8 @@ class Scheduler(App):
             raise ValueError(f"the data: there is no time zone {self.state['time_zone']}") from error
         self.now = datetime(self.today.year, self.today.month, self.today.day, tzinfo=there)
         self.jobs = {job["job_id"]: job for job in self.state["jobs"]}
+        # Kept when a job is deleted, so that no id is used twice.
+        self.highest = max([self.highest if hasattr(self, "highest") else 0, *(int(job_id[4:]) for job_id in self.jobs)])
         if len(self.jobs) < len(self.state["jobs"]):
             raise ValueError("the data: two jobs have the same id")
         for job in self.state["jobs"]:
@@ -202,9 +204,8 @@ class Scheduler(App):
 
     def scheduler_create_job(self, name: str, cron_expression: str, action: str, enabled: bool = True, tags: list[str] | None = None) -> dict:
         fields = self.written(name, action, tags) | {"cron_expression": self.expression(cron_expression)}
-        number = max((int(job_id[4:]) for job_id in self.jobs), default=0) + 1
         job = {
-            "job_id": f"JOB-{number:03}", "enabled": enabled, "created_by": self.state["user"],
+            "job_id": f"JOB-{self.highest + 1:03}", "enabled": enabled, "created_by": self.state["user"],
             "tags": [], "created_at": self.now.isoformat(), "execution_history": [], **fields,
         }
         self.state["jobs"].append(job)
