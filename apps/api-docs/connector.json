@@ -1,0 +1,82 @@
+{
+  "serverInfo": {
+    "name": "api-docs",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "show_app_descriptions",
+      "description": "List the apps that are available and what each is for.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "show_api_descriptions",
+      "description": "List the APIs (tools, functions) of one app, with their descriptions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "Name of the app, as show_app_descriptions gives it"
+          }
+        },
+        "required": [
+          "app_name"
+        ]
+      }
+    },
+    {
+      "name": "show_api_doc",
+      "description": "Show the detailed documentation of one API (tool, function) of an app: its parameters, their types, and which are required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "description": "Name of the app, as show_app_descriptions gives it"
+          },
+          "api_name": {
+            "type": "string",
+            "description": "Name of the API"
+          }
+        },
+        "required": [
+          "app_name",
+          "api_name"
+        ]
+      }
+    },
+    {
+      "name": "search_api_docs",
+      "description": "Search the documentation of all apps for the APIs (tools, functions) that fit some words, best match first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to search for; every API when empty",
+            "default": ""
+          },
+          "page_index": {
+            "type": "integer",
+            "description": "Which page to return, the first is 0",
+            "default": 0,
+            "minimum": 0
+          },
+          "page_limit": {
+            "type": "integer",
+            "description": "The most results on a page",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}
