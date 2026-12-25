@@ -226,7 +226,7 @@ class Context7(App):
         snippets = self.releases[row["id"].casefold()][tag]
         # The library's own name and version say nothing of what is asked about it, unless nothing else is said.
         topic = re.sub(rf"\b(?:version\s+)?{re.escape(asked)}(?!\w)", " ", query, flags=re.IGNORECASE) if asked else query
-        topic = " ".join(word for word in re.sub(re.escape(row["title"]), " ", topic, flags=re.IGNORECASE).split() if plain(word) != plain(row["title"]) and not self.begins(plain(word), row["title"]))
+        topic = " ".join(word for word in re.sub(rf"(?<!\w){re.escape(row['title'])}(?!\w)", " ", topic, flags=re.IGNORECASE).split() if plain(word) != plain(row["title"]))
         words_asked = self.asked(topic if any(term.casefold() not in ASKING for term in terms(topic)) else query)
         note = "" if exact else f"Note: version {asked} of {row['id']} is not indexed. This is the documentation of {'version ' + tag if tag else 'its current version'}.{RULE}"
         rows = [({term for term in words_asked if has(term, one["title"])}, {term for term in words_asked if has(term, one["title"], one["text"])}, one) for one in snippets]
