@@ -24,13 +24,15 @@ Where Amap documents nothing, or the server's answer would mislead here, the cho
   * a point stands for the nearest place of the data within 100 m; reverse geocoding takes one within 1 km;
   * an address must fit one place: after its province, city and district, with or without 省, 市, 区, the rest must be in the
     place's name or address. Several are refused by name, for the answer does not tell a place's name. A city or a district
-    is found only when the data has it as a place, never as a place in it, and so is a number without its street;
+    is found only when the data has it as a place, never as a place in it, and so is a number without its street. A street
+    without a number finds the only POI on it;
   * ``city`` of maps_geo and ``types`` of maps_text_search count, though the real server drops them without a word. A city is
     given in Chinese, by citycode or by adcode; pinyin is refused;
   * a search finds a place by any of its words, those with the most first, in name, alias, type and tag, or in the address
     and the area too, unless one place fits every word. The types have everyday words beside Amap's own (EVERYDAY): 超市 is
     超级市场. 故宫附近的咖啡 (周边, 周围, 旁边) looks for 咖啡 around the place 故宫, and 故宫500米内的咖啡 for none farther away; one that
-    is not one place is refused, and an area is searched for by its words. Around a point only those with the most words stay,
+    is not one place is refused, and an area is searched for by its words. That place itself is left out when it is
+    said by its name, and not when by its address. Around a point only those with the most words stay,
     the nearest first. Generic words without a city are searched for as any other, not answered with a list of cities;
   * the city given for transit must be that of its end;
   * an optional argument given as null or an empty text is as if left out;
@@ -236,6 +238,13 @@ class Amap(App):
     def areas(self, place: dict) -> list[str]:
         return list(dict.fromkeys(area for area in (place["province"], place["city"], place["district"]) if area))
 
+    def rests(self, place: dict, text: str) -> list[str]:
+        """What is left of a text without the place's province, then also its city, then its district; the last may be empty."""
+        left = [squash(text).removeprefix("中国")]
+        for area in self.areas(place):
+            left += [left[-1].removeprefix(form) for form in (squash(area), squash(short(area))) if left[-1].startswith(form)][:1]
+        return left
+
     def whole(self, place: dict) -> str:
         return "".join((*self.areas(place), *((place["address"], place["name"]) if "name" in place else (place["street"], place.get("number", "")))))
 
@@ -265,9 +274,7 @@ class Amap(App):
                 parts = {*exact, name + street}
             else:
                 exact = parts = {squash(place["street"] + place.get("number", ""))}
-            rests = [squash(address).removeprefix("中国")]
-            for area in self.areas(place):
-                rests += [rests[-1].removeprefix(form) for form in (squash(area), squash(short(area))) if rests[-1].startswith(form)][:1]
+            rests = self.rests(place, address)
             areas += [place] * (not rests[-1])
             # 朝阳公园 is itself first, and only then 公园 in 朝阳: exact before a part, and little taken off before more.
             fits += [(rest not in exact, taken, place) for taken, rest in enumerate(rests) if rest and (rest in exact or "name" in place and any(within(rest, text) for text in parts))]
@@ -283,6 +290,14 @@ class Amap(App):
         close = sorted(self.places.values(), key=lambda place: -score(asked, self.whole(place)))[:3]
         hint = "; ".join(self.whole(place) for place in close if score(asked, self.whole(place)))
         return f"ENGINE_RESPONSE_DATA_ERROR: this map has no {address!r}" + (f" in {city}" if city else "") + (f". The nearest to it: {hint}" if hint else ". Give a street with its number, or the name of a place")
+
+    def by_name(self, said: str, place: dict) -> bool:
+        """Whether ``said``, which means the place, says its name, and not only its address."""
+        rests = self.rests(place, said)
+        if "name" not in place:
+            return False
+        left = [rests[0], rests[-1].replace(squash(place["address"]), "")]
+        return any(part and part in squash(name) for part in left for name in (place["name"], *place.get("alias", "").split("|")))
 
     def search(self, keywords: str) -> list[tuple[int, dict]]:
         """The POIs that have a word of the keywords, and how many they have."""
@@ -428,7 +443,7 @@ class Amap(App):
             reach = float(said[2]) * (1 if said[3] == "米" else 1000) if said[2] else reach
         found = [(count, place) for count, place in self.search(keywords) if not types.strip() or any(self.has_type(place, kind) for kind in types.split("|"))]
         away = {place["id"]: apart(self.points[near["id"]], self.points[place["id"]]) if isinstance(near, dict) else 0 for _, place in found}
-        found = [(count, place) for count, place in found if away[place["id"]] <= reach and place is not near]
+        found = [(count, place) for count, place in found if away[place["id"]] <= reach and not (place is near and self.by_name(beside, near))]
         found.sort(key=lambda one: (bool(city.strip()) and not self.in_city(one[1], city), -one[0], away[one[1]["id"]]))
         return pretty({"suggestion": {"keywords": [], "ciytes": []}, "pois": self.listed([place for _, place in found])})
 

@@ -26,12 +26,14 @@ Where Baidu documents nothing, or its answer would mislead here, the choice made
     distances in a straight line are on a sphere of 6,371,000 m;
   * an address must fit one place: after its province, city and district, with or without 省, 市, 区, the rest must be in the
     place's name or address. Several are refused by name, for the answer does not tell a place's name. A city or a district
-    is found only when the data has it as a place, never as a place in it, and so is a number without its street;
+    is found only when the data has it as a place, never as a place in it, and so is a number without its street. A street
+    without a number finds the only POI on it;
   * a POI and a numbered address are ``precise`` with a ``confidence`` of 80, a street without a number is not, with 50;
   * a search finds a place by any of its words, those with the most first, in name, alias, tag, label and brand, or in the
     address and the area too, unless one place fits every word. The tags have everyday words beside Baidu's own (EVERYDAY).
     故宫附近的咖啡 (周边, 周围, 旁边) looks for 咖啡 around the place 故宫, the nearest first, and 故宫500米内的咖啡 for none farther
-    away; one that is not one place is refused, and an area is searched for by its words. A plain address is not found by it;
+    away; one that is not one place is refused, and an area is searched for by its words. That
+    place itself is left out when it is said by its name, and not when by its address. A plain address is not found by it;
   * several keywords have commas between them, as the tool says, though Baidu wants $. A region is one of the data's, by name in
     Chinese or by Baidu's code, or 全国, and is refused when this map has nothing there;
   * only China is on this map: ``is_china`` must be true, though the tool's description of it says the reverse;
@@ -309,6 +311,12 @@ class BaiduMaps(App):
         hint = "; ".join(self.whole(place) for place in close if score(asked, self.whole(place)))
         return f"this map has no {address!r}" + (f". The nearest to it: {hint}" if hint else ". Give a street with its number, or the name of a place")
 
+    def by_name(self, said: str, place: dict) -> bool:
+        """Whether ``said``, which means the place, says its name, and not only its address."""
+        rests = self.rests(place, said)
+        left = [rests[0], rests[-1].replace(squash(self.street(place)), "")]
+        return "name" in place and any(part and part in squash(name) for part in left for name in names(place))
+
     def search(self, keywords: str) -> dict[str, float]:
         """How much of the keywords each POI has, from 0 to 1, for those that have a word of them."""
         asked, own, found = terms(keywords), {}, {}
@@ -382,7 +390,7 @@ class BaiduMaps(App):
 
     def map_search_places(self, query: str, tag: str = "", region: str = "全国", location: str = "", radius: int = AROUND, is_china: str = "true") -> str:
         self.in_china(is_china)
-        center, anchor, reach, whole = None, None, math.inf, any(squash(query) in map(squash, names(place)) for place in self.places.values() if "name" in place)
+        center, anchor, itself, reach, whole = None, None, None, math.inf, any(squash(query) in map(squash, names(place)) for place in self.places.values() if "name" in place)
         if location and (center := point(location)) is None:
             raise refused(f"Parameter Invalid: location must be latitude,longitude (39.915,116.404), not {location!r}")
         if radius <= 0:
@@ -402,6 +410,7 @@ class BaiduMaps(App):
             if isinstance(anchor := self.find(beside), str) and (said[2] or " is an area, " not in anchor):
                 raise refused(anchor)
             if isinstance(anchor, dict):
+                itself = anchor if self.by_name(beside, anchor) else None
                 query, center, reach = rest, anchor["location"], float(said[2]) * (1 if said[3] == "米" else 1000) if said[2] else math.inf
             else:
                 query = f"{beside} {rest}"
@@ -415,7 +424,7 @@ class BaiduMaps(App):
         precise = {uid for uid, place in self.places.items() if "name" in place and any(squash(keyword) in map(squash, names(place)) for keyword in keywords)}
         tags, found = [terms(kind) for kind in re.split("[,，]", tag) if terms(kind)], []
         for place in inside:
-            if (share := fits.get(place["uid"])) and place is not anchor and (not tags or any(score(kind, *kinds(place)) == len(kind) for kind in tags)):
+            if (share := fits.get(place["uid"])) and place is not itself and (not tags or any(score(kind, *kinds(place)) == len(kind) for kind in tags)):
                 away = apart(center, place["location"]) if center else None
                 if away is None or away <= reach or place["uid"] in precise and not anchor:
                     found.append((place["uid"] not in precise, -share, away or 0, len(found), self.listed(place, away)))
