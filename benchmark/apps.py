@@ -13,6 +13,10 @@ harness starts, as an MCP server, RELAY, which only copies bytes between it and 
 folder, so nothing in the sandbox holds the app's data or code. The run's folder gets, for each app,
 apps/<app>/calls.jsonl, every call as it was made (``{"tool", "arguments", "result", "is_error"}``), and
 apps/<app>/state.json, the data as the calls left it, in the form of the case's data file.
+
+Apps a case gives one data file share one ``state``, such as a Drive and the Sheets in it: what one changes the others
+hold too, a failed call puts it back for all, and each writes the same state.json. ``App.apps`` is how they find one
+another. An app with a data file of its own knows of no other.
 """
 
 import copy
@@ -118,6 +122,8 @@ class App:
     # False when the real server passes arguments on as sent, neither checked against the schema nor filled with its
     # defaults: each method then takes them as one dict, and answers for whatever is in it.
     checks_arguments = True
+    # The apps that share its data, itself among them, by name, as :func:`load` fills it.
+    apps: dict[str, "App"]
 
     def __init__(self, state: dict[str, Any], today: date) -> None:
         # The case's data file, as JSON. What the calls leave of it is the run's state.json.
@@ -351,16 +357,28 @@ def method(tool: str) -> str:
     return re.sub(r"\W", "_", tool)
 
 
-def load(name: str, data: dict[str, Any], today: date) -> App:
-    """The app apps/<name>/ holding ``data``, for a run on ``today``: a ValueError when its data is not consistent, or
-    when its methods are not its connector's tools."""
+def load(data: dict[str, dict[str, Any]], today: date) -> dict[str, App]:
+    """Each app of ``data`` {name: its data}, for a run on ``today``; those given one object share it. A ValueError when
+    an app's data is not consistent, or when its methods are not its connector's tools."""
+    apps = {name: made(name, state, today) for name, state in data.items()}
+    for app in apps.values():
+        app.apps = {name: other for name, other in apps.items() if other.state is app.state}
+    for name, app in apps.items():
+        try:
+            app.check_state()
+        except (ValueError, KeyError, TypeError) as error:
+            raise ValueError(f"the data of the app {name}: {type(error).__name__}: {error}") from error
+    return apps
+
+
+def made(name: str, data: dict[str, Any], today: date) -> App:
+    """The app apps/<name>/ holding ``data``, not checked yet."""
     folder = plugins.APPS / name
     spec = importlib.util.spec_from_file_location(f"app_{method(name)}", folder / "app.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     [cls] = [value for value in vars(module).values() if isinstance(value, type) and issubclass(value, App) and value.__module__ == spec.name]
     app = cls(data, today)
-    app.check_state()
     app.connector = connector(folder, data)
     for tool in app.connector["tools"]:
         schema = tool["inputSchema"]
@@ -488,7 +506,8 @@ class Connectors:
                     act = getattr(app, method(tool))
                     output = act(**{key: copy.deepcopy(value["default"]) for key, value in known.items() if "default" in value} | given) if app.checks_arguments else act(given)
                     if not untouched(app.state, before, copies):
-                        app.check_state()
+                        for sharing in app.apps.values():
+                            sharing.check_state()
                     if not isinstance(output, str | dict):
                         raise TypeError(f"it returned {output!r}, neither a text nor an object")
                     text = output if isinstance(output, str) else json.dumps(output, ensure_ascii=False)
@@ -496,9 +515,10 @@ class Connectors:
                     output = text = str(error)
                     failed, flagged = True, error.flagged
                     if not untouched(app.state, before, copies):
-                        if not error.keeps:
-                            app.state = before
-                        app.check_state()
+                        for sharing in app.apps.values() if not error.keeps else ():
+                            sharing.state = before
+                        for sharing in app.apps.values():
+                            sharing.check_state()
             except Exception as error:
                 self.failure = self.failure or f"the app {name} failed on {tool}: {type(error).__name__}: {error}"
                 text, failed, flagged = "Internal error", True, True

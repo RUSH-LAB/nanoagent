@@ -25,10 +25,13 @@ restrictions, {name: true or false}); and ``files``, folders too, each with the 
 only those given on the item itself, never the inherited ones: {type, role} with emailAddress or domain, maybe
 expirationTime and allowFileDiscovery. A file shared from someone else's My Drive has no ``parents``. ``content`` is the
 text a reader gets: a Doc's text, a Sheet's first sheet as CSV (what Drive exports), a PDF's text; a file with none is
-binary, its ``size`` in bytes.
+binary, its ``size`` in bytes. A Doc's or a Sheet's may instead be an object, in the form the app google-docs or
+google-sheets tells, which must then share this data; Drive asks that app for its text. ``approved``, which only those two
+read, are the tools of theirs the person allowed for good.
 """
 
 import base64
+import copy
 import functools
 import hashlib
 import re
@@ -40,6 +43,8 @@ GOOGLE = "application/vnd.google-apps."
 FOLDER, SHORTCUT = GOOGLE + "folder", GOOGLE + "shortcut"
 # The Google types whose content exports as text, and the editor their links open.
 EDITORS = {GOOGLE + "document": "document", GOOGLE + "spreadsheet": "spreadsheets", GOOGLE + "presentation": "presentation"}
+# The apps that read and write the content of a Google type.
+EDITOR_APPS = {GOOGLE + "document": "google-docs", GOOGLE + "spreadsheet": "google-sheets"}
 RANK = {role: rank for rank, role in enumerate(("reader", "commenter", "writer", "fileOrganizer", "organizer", "owner"))}
 # The restrictions of a shared drive that hold here: people of the account's domain only; the drive's members only; no
 # copy or download for readers and commenters; folders shared by organizers only. adminManagedRestrictions is about changing
@@ -73,6 +78,9 @@ QUERY = [re.compile(pattern, re.I) for pattern in (
 )]
 # drive_helpers.DRIVE_V2_TO_V3_QUERY_FIELD_MAP
 V2_FIELDS = {"title": "name", "createddate": "createdTime", "modifieddate": "modifiedTime", "lastviewedbymedate": "viewedByMeTime"}
+
+# What Google's own connectors answer when a client cannot ask the person (mcp-elicitation, "Error handling and parameter binding").
+UNAPPROVED = "Action could not be completed. This action requires user confirmation, which this client does not support. Use a client that supports form elicitation to perform this action."
 
 
 class HttpError(Exception):
@@ -145,11 +153,6 @@ def link(file: dict) -> str:
     return f"https://drive.google.com/file/d/{file['id']}/view?usp=drivesdk"
 
 
-def size(file: dict) -> int | None:
-    """A file's bytes; None for what has none, a folder or a shortcut."""
-    return None if file["mimeType"] in (FOLDER, SHORTCUT) else file.get("size", len(file.get("content", "").encode()))
-
-
 class Drive(App):
     # ------------------------------------------------------------------------------------------------
     # The data.
@@ -167,8 +170,10 @@ class Drive(App):
 
     def check_state(self) -> None:
         state = self.state
-        if set(state) != {"user", "root", "people", "groups", "drives", "files"}:
-            raise ValueError(f"the data must hold exactly user, root, people, groups, drives and files, not {sorted(state)}")
+        if set(state) - {"approved"} != {"user", "root", "people", "groups", "drives", "files"}:
+            raise ValueError(f"the data must hold exactly user, root, people, groups, drives and files, and maybe approved, not {sorted(state)}")
+        if unknown := set(state.get("approved", [])) - {known["name"] for app in self.apps.values() if app is not self for known in app.connector["tools"]}:
+            raise ValueError(f"approved names {sorted(unknown)}, no tools of the apps that share this data")
         texts = {"type": "array", "items": {"type": "string"}}
         if found := problem({"properties": {"user": {"type": "string"}, "people": {"type": "object", "additionalProperties": {"type": "string"}}, "groups": {"type": "object", "additionalProperties": texts}}}, state, "the data", {}):
             raise ValueError(found)
@@ -198,6 +203,8 @@ class Drive(App):
                 raise ValueError(f"file {file['id']} is no folder, which alone has limited access")
             if file["mimeType"] in (FOLDER, SHORTCUT) and {"content", "size"} & set(file):
                 raise ValueError(f"file {file['id']} is a folder or a shortcut, which has no content")
+            if not isinstance(file.get("content", ""), str) and EDITOR_APPS.get(file["mimeType"]) not in self.apps:
+                raise ValueError(f"file {file['id']} has a content that is no text, which only a Doc or a Sheet may have, and only with its app sharing this data")
             for time in ("createdTime", "modifiedTime", "sharedWithMeTime", "viewedByMeTime"):
                 instant(file.get(time, file["createdTime"]))
         for item in self.items.values():
@@ -224,6 +231,15 @@ class Drive(App):
             raise ValueError(f"item {item['id']} names {permission['emailAddress']} a {kind}, which groups contradicts")
         if "expirationTime" in permission:
             instant(permission["expirationTime"])
+
+    def text(self, file: dict) -> str:
+        """The text of a file's content."""
+        content, editor = file.get("content", ""), self.apps.get(EDITOR_APPS.get(file["mimeType"]))
+        return editor.text(content) if editor else content
+
+    def size(self, file: dict) -> int | None:
+        """A file's bytes; None for what has none, a folder or a shortcut."""
+        return None if file["mimeType"] in (FOLDER, SHORTCUT) else file.get("size", len(self.text(file).encode()))
 
     @property
     def now(self) -> str:
@@ -419,7 +435,7 @@ class Drive(App):
         if key == "starred":
             return not file.get("starred", False)
         if key == "quotaBytesUsed":
-            return size(file) or 0
+            return self.size(file) or 0
         time = {"recency": "modifiedTime", "modifiedByMeTime": "modifiedTime"}.get(key, key)
         return instant(file[time]) if time in file and (key != "modifiedByMeTime" or file.get("lastModifyingUser") == self.state["user"]) else datetime.min.replace(tzinfo=UTC)
 
@@ -509,6 +525,28 @@ class Drive(App):
         if item["id"] not in self.drives and item["id"] != self.state["root"]:
             item["version"] = item.get("version", 1) + 1
 
+    def stamp(self, file: dict) -> None:
+        file |= {"modifiedTime": self.now, "lastModifyingUser": self.state["user"]}
+
+    def opened(self, file_id: str, mime_type: str, role: str) -> dict:
+        """The file for the app that edits its type, which needs ``role`` on it. Undocumented: the errors' words."""
+        file = self.items.get(file_id)
+        if file is None:
+            raise ToolError("NOT_FOUND: Requested entity was not found.")
+        if not self.may(file, role):
+            raise ToolError("PERMISSION_DENIED: The caller does not have permission")
+        if file["mimeType"] != mime_type:
+            raise ToolError("FAILED_PRECONDITION: This operation is not supported for this document")
+        return file
+
+    def edited(self, file: dict, tool: str) -> None:
+        """Notes a change by ``tool``, of another app, to the file's content or name. A change to a file others can open needs the person's
+        approval (developers.google.com/workspace/guides/mcp-elicitation), which no agent can ask for here."""
+        if self.shared(file) and tool not in self.state.get("approved", []):
+            raise ToolError(UNAPPROVED)
+        self.stamp(file)
+        self.bump(file)
+
     def check_expiration(self, item: dict, given: dict) -> None:
         """manage-sharing, "Set an expiration date to limit file access"."""
         if "expirationTime" not in given:
@@ -588,7 +626,7 @@ class Drive(App):
         editor = file.get("lastModifyingUser")
         named = f"{self.person(editor)} <{editor}>" if editor and self.person(editor) else editor
         return (
-            f'- Name: "{file["name"]}" (ID: {file["id"]}, Type: {file["mimeType"]}' + (f", Size: {size(file)}" if size(file) is not None else "")
+            f'- Name: "{file["name"]}" (ID: {file["id"]}, Type: {file["mimeType"]}' + (f", Size: {self.size(file)}" if self.size(file) is not None else "")
             + f", Created: {file['createdTime']}, Modified: {file['modifiedTime']}" + (f", Last Edited By: {named}" if named else "") + f"{extra}) Link: {link(file)}"
         )
 
@@ -639,11 +677,11 @@ class Drive(App):
         if self.locked(file):
             raise HttpError(403, "cannotDownloadFile", "This file cannot be downloaded by the user.", f"files/{file['id']}")
         if "content" in file:
-            text = file["content"]
+            text = self.text(file)
         elif mime == "application/pdf":
-            text = f"[Could not extract text from PDF ({size(file)} bytes) - the file may be scanned/image-only. Use get_drive_file_download_url to get a direct download link instead.]"
+            text = f"[Could not extract text from PDF ({self.size(file)} bytes) - the file may be scanned/image-only. Use get_drive_file_download_url to get a direct download link instead.]"
         else:
-            text = f"[Binary or unsupported text encoding for mimeType '{mime}' - {size(file)} bytes]"
+            text = f"[Binary or unsupported text encoding for mimeType '{mime}' - {self.size(file)} bytes]"
         return (
             f'File: "{file["name"]}" (ID: {file["id"]}, Type: {mime}, Version: {file.get("version", 1)})\nLink: {link(file)}\n\n--- CONTENT ---\n'
             + self.content_page(text, offset, None if full_content else PAGE_CHARS)
@@ -761,7 +799,7 @@ class Drive(App):
         permissions, owner, parents = self.visible_permissions(file), self.owner(file), self.shown_parents(file)
         parts = [
             f"File: {file['name']}", f"ID: {file['id']}", f"Type: {file['mimeType']}", f"Parents: {', '.join(parents) or 'None (root or orphaned)'}",
-            f"Owners: {f'{self.person(owner) or owner} ({owner})' if owner else 'None available'}", f"Size: {'N/A' if size(file) is None else size(file)} bytes",
+            f"Owners: {f'{self.person(owner) or owner} ({owner})' if owner else 'None available'}", f"Size: {'N/A' if self.size(file) is None else self.size(file)} bytes",
             f"Created: {file.get('createdTime', 'N/A')}", f"Modified: {file.get('modifiedTime', 'N/A')}", f"Trashed: {self.trashed(file)}",
             *([f"Shared Drive ID: {self.drive(file)}"] if self.drive(file) else []), "", "Sharing Status:", f"  Shared: {self.shared(file)}",
         ]
@@ -852,7 +890,7 @@ class Drive(App):
         self.need(trashed is None or self.may(file, "fileOrganizer"), file)
         self.need(all(value is None for key, value in fields.items() if key not in ("starred", "trashed")) and content is None and mime_type is None or self.may(file, "writer"), file)
         self.need(writers_can_share is None or self.may(file, "owner"), file)
-        before, kind = dict(file), mime_type or file["mimeType"]
+        before, kind = copy.deepcopy(file), mime_type or file["mimeType"]
         google = [mime for mime in (kind, file["mimeType"]) if mime.startswith(GOOGLE)]
         if kind != file["mimeType"] and google and not (content is not None and kind in EDITORS and set(google) <= set(EDITORS)):
             # A Google Doc, Sheet or presentation is made by importing content, never by renaming the type.
@@ -877,10 +915,13 @@ class Drive(App):
         file.update({key: value for key, value in fields.items() if value is not None})
         file["mimeType"] = kind
         if content is not None:
-            file["content"] = content if mode == "replace" else spliced
+            held = file.get("content", "")
+            # A Doc's or a Sheet's comments stay.
+            keeps = not isinstance(held, str) and kind == before["mimeType"]
+            file["content"] = spliced if mode != "replace" else self.apps[EDITOR_APPS[kind]].replaced(held, content) if keeps else content
             file.pop("size", None)
         if content is not None or name is not None or description is not None or mime_type is not None or properties is not None:
-            file |= {"modifiedTime": self.now, "lastModifyingUser": self.state["user"]}
+            self.stamp(file)
         if file != before:
             self.bump(file)
 
@@ -1014,10 +1055,13 @@ class Drive(App):
         file, folder = self.resolve(file_id), self.folder(parent_folder_id)
         if file["mimeType"] == FOLDER or self.locked(file):
             raise HttpError(403, "cannotCopyFile", "This file cannot be copied by the user.", f"files/{file['id']}/copy")
-        copy = self.create(new_name or f"Copy of {file['name']}", file["mimeType"], folder, **{key: file[key] for key in ("content", "size", "description", "properties") if key in file})
+        fields = copy.deepcopy({key: file[key] for key in ("content", "size", "description", "properties") if key in file})
+        if not isinstance(fields.get("content", ""), str) and not copy_comments:
+            fields["content"] = self.apps[EDITOR_APPS[file["mimeType"]]].uncommented(fields["content"])
+        made = self.create(new_name or f"Copy of {file['name']}", file["mimeType"], folder, **fields)
         return "\n".join([
-            f"Successfully copied '{file['name']}'", "", f"Original file ID: {file['id']}", f"New file ID: {copy['id']}", f"New file name: {copy['name']}", f"File type: {copy['mimeType']}",
-            f"Location: {parent_folder_id}", "", f"View copied file: {link(copy)}",
+            f"Successfully copied '{file['name']}'", "", f"Original file ID: {file['id']}", f"New file ID: {made['id']}", f"New file name: {made['name']}", f"File type: {made['mimeType']}",
+            f"Location: {parent_folder_id}", "", f"View copied file: {link(made)}",
         ])
 
     @tool
@@ -1178,7 +1222,7 @@ class Query:
         phrase, wanted = value.startswith('"') and value.endswith('"') and len(value) > 1, words(value)
 
         def matches(file: dict) -> bool:
-            held = words("\n".join((file["name"], file.get("description", ""), file.get("content", ""))))
+            held = words("\n".join((file["name"], file.get("description", ""), self.drive.text(file))))
             if phrase:
                 return any(held[at:at + len(wanted)] == wanted for at in range(len(held)))
             return set(wanted) <= set(held)

@@ -700,7 +700,7 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         plugins.judge(plugins.task_folder(case.plugin) / case.verifier, venv, today if case.relative else None)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
-        connectors = apps.Connectors({app: apps.load(app, data, today) for app, data in case.app_data(today).items()}, home / "apps")
+        connectors = apps.Connectors(apps.load(case.app_data(today), today), home / "apps")
         done = asyncio.run(work(config, config.harness, config.model.value, folder, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons, connectors))
         # A relative case's dates hold only for the day it was rendered for: a run that crossed midnight gave the
         # agent two dates, and has no result.
