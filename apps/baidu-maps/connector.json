@@ -1,0 +1,182 @@
+{
+  "serverInfo": {
+    "name": "mcp-server-baidu-maps",
+    "version": "1.9.0"
+  },
+  "instructions": "This is a MCP server for Baidu Maps.",
+  "tools": [
+    {
+      "name": "map_geocode",
+      "description": "地理编码服务: 将地址解析为对应的位置坐标.地址结构越完整, 地址内容越准确, 解析的坐标精度越高.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "address"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "待解析的地址.最多支持84个字节.可以输入两种样式的值, 分别是：\n1、标准的结构化地址信息, 如北京市海淀区上地十街十号\n2、支持*路与*路交叉口描述方式, 如北一环路和阜阳路的交叉路口\n第二种方式并不总是有返回结果, 只有当地址库中存在该地址描述时才有返回"
+          },
+          "is_china": {
+            "type": "string",
+            "description": "查询地是否在中国大陆以外地区, 可选值为`true`或`false`, 默认为`true`"
+          }
+        }
+      }
+    },
+    {
+      "name": "map_reverse_geocode",
+      "description": "逆地理编码服务: 根据纬经度坐标, 获取对应位置的地址描述, 所在行政区划, 道路以及相关POI等信息",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "description": "纬度 (bd09ll)"
+          },
+          "longitude": {
+            "type": "number",
+            "description": "经度 (bd09ll)"
+          }
+        }
+      }
+    },
+    {
+      "name": "map_search_places",
+      "description": "地点检索服务: 支持检索全球各城市内的地点信息(最小到city级别), 也可支持圆形区域内的周边地点信息检索.\n城市内检索: 检索某一城市内（目前最细到城市级别）的地点信息.\n周边检索: 设置圆心和半径, 检索圆形区域内的地点信息（常用于周边检索场景）.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索关键字, 可直接使用名称或类型, 如'天安门', 且可以至多10个关键字, 用英文逗号隔开"
+          },
+          "tag": {
+            "type": "string",
+            "description": "检索分类, 以中文字符输入, 如'美食', 多个分类用英文逗号隔开, 如'美食,购物'"
+          },
+          "region": {
+            "type": "string",
+            "description": "检索的城市名称, 可为行政区划名或citycode, 格式如'北京市'或'131', 不传默认为'全国', 当is_china为false时, 该参数必传且只能传文本, 如'东京'"
+          },
+          "location": {
+            "type": "string",
+            "description": "圆形区域检索的中心点纬经度坐标, 格式为lat,lng"
+          },
+          "radius": {
+            "type": "integer",
+            "description": "圆形区域检索半径, 单位：米"
+          },
+          "is_china": {
+            "type": "string",
+            "description": "检索地是否在中国大陆以外地区, 可选值为`true`或`false`, 默认为`true`"
+          }
+        }
+      }
+    },
+    {
+      "name": "map_place_details",
+      "description": "地点详情检索服务: 地点详情检索针对指定POI, 检索其相关的详情信息.\n通过地点检索服务获取POI uid.使用地点详情检索功能, 传入uid, 即可检索POI详情信息, 如评分、营业时间等(不同类型POI对应不同类别详情数据).",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "uid"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "POI的唯一标识"
+          },
+          "is_china": {
+            "type": "string",
+            "description": "查询地是否在中国大陆以外地区, 可选值为`true`或`false`, 默认为`true`"
+          }
+        }
+      }
+    },
+    {
+      "name": "map_directions_matrix",
+      "description": "批量算路服务: 根据起点和终点坐标计算路线规划距离和行驶时间.\n批量算路目前支持驾车、骑行、步行.\n步行时任意起终点之间的距离不得超过200KM, 超过此限制会返回参数错误.\n驾车批量算路一次最多计算100条路线, 起终点个数之积不能超过100.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "origins",
+          "destinations"
+        ],
+        "properties": {
+          "origins": {
+            "type": "string",
+            "description": "多个起点纬经度坐标, 纬度在前, 经度在后, 多个起点用|分隔"
+          },
+          "destinations": {
+            "type": "string",
+            "description": "多个终点纬经度坐标, 纬度在前, 经度在后, 多个终点用|分隔"
+          },
+          "model": {
+            "type": "string",
+            "description": "批量算路类型(driving, riding, walking)"
+          }
+        }
+      }
+    },
+    {
+      "name": "map_directions",
+      "description": "路线规划服务: 根据起终点`位置名称`或`纬经度坐标`规划出行路线.\n驾车路线规划: 根据起终点`位置名称`或`纬经度坐标`规划驾车出行路线.\n骑行路线规划: 根据起终点`位置名称`或`纬经度坐标`规划骑行出行路线.\n步行路线规划: 根据起终点`位置名称`或`纬经度坐标`规划步行出行路线.\n公交路线规划: 根据起终点`位置名称`或`纬经度坐标`规划公共交通出行路线.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "路线规划类型(driving, riding, walking, transit)"
+          },
+          "origin": {
+            "type": "string",
+            "description": "起点位置名称或纬经度坐标, 纬度在前, 经度在后"
+          },
+          "destination": {
+            "type": "string",
+            "description": "终点位置名称或纬经度坐标, 纬度在前, 经度在后"
+          },
+          "is_china": {
+            "type": "string",
+            "description": "查询地是否在中国大陆以外地区, 可选值为`true`或`false`, 默认为`true`"
+          }
+        }
+      }
+    },
+    {
+      "name": "map_weather",
+      "description": "天气查询服务: 通过行政区划或是经纬度坐标查询实时天气信息及未来5天天气预报.",
+      "inputSchema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "经纬度坐标, 经度在前纬度在后, 逗号分隔"
+          },
+          "district_id": {
+            "type": "string",
+            "description": "行政区划代码, 需保证为6位无符号整数"
+          },
+          "is_china": {
+            "type": "string",
+            "description": "查询地是否在中国大陆以外地区, 可选值为`true`或`false`, 默认为`true`"
+          }
+        }
+      }
+    }
+  ]
+}
