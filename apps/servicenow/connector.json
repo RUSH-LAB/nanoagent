@@ -1,0 +1,1194 @@
+{
+  "serverInfo": {
+    "name": "ServiceNow",
+    "version": "1.3.0"
+  },
+  "tools": [
+    {
+      "name": "create_incident",
+      "description": "Create a new incident in ServiceNow",
+      "inputSchema": {
+        "description": "Parameters for creating an incident.",
+        "properties": {
+          "short_description": {
+            "description": "Short description of the incident",
+            "title": "Short Description",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Detailed description of the incident",
+            "title": "Description"
+          },
+          "caller_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "User who reported the incident",
+            "title": "Caller Id"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Category of the incident",
+            "title": "Category"
+          },
+          "subcategory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Subcategory of the incident",
+            "title": "Subcategory"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Priority of the incident",
+            "title": "Priority"
+          },
+          "impact": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Impact of the incident",
+            "title": "Impact"
+          },
+          "urgency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Urgency of the incident",
+            "title": "Urgency"
+          },
+          "assigned_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "User assigned to the incident",
+            "title": "Assigned To"
+          },
+          "assignment_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Group assigned to the incident",
+            "title": "Assignment Group"
+          }
+        },
+        "required": [
+          "short_description"
+        ],
+        "title": "CreateIncidentParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_incident",
+      "description": "Update an existing incident in ServiceNow",
+      "inputSchema": {
+        "description": "Parameters for updating an incident.",
+        "properties": {
+          "incident_id": {
+            "description": "Incident ID or sys_id",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "short_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Short description of the incident",
+            "title": "Short Description"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Detailed description of the incident",
+            "title": "Description"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "State of the incident",
+            "title": "State"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Category of the incident",
+            "title": "Category"
+          },
+          "subcategory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Subcategory of the incident",
+            "title": "Subcategory"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Priority of the incident",
+            "title": "Priority"
+          },
+          "impact": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Impact of the incident",
+            "title": "Impact"
+          },
+          "urgency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Urgency of the incident",
+            "title": "Urgency"
+          },
+          "assigned_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "User assigned to the incident",
+            "title": "Assigned To"
+          },
+          "assignment_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Group assigned to the incident",
+            "title": "Assignment Group"
+          },
+          "work_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Work notes to add to the incident",
+            "title": "Work Notes"
+          },
+          "close_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Close notes to add to the incident",
+            "title": "Close Notes"
+          },
+          "close_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Close code for the incident",
+            "title": "Close Code"
+          }
+        },
+        "required": [
+          "incident_id"
+        ],
+        "title": "UpdateIncidentParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "add_comment",
+      "description": "Add a comment to an incident in ServiceNow",
+      "inputSchema": {
+        "description": "Parameters for adding a comment to an incident.",
+        "properties": {
+          "incident_id": {
+            "description": "Incident ID or sys_id",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "comment": {
+            "description": "Comment to add to the incident",
+            "title": "Comment",
+            "type": "string"
+          },
+          "is_work_note": {
+            "default": false,
+            "description": "Whether the comment is a work note",
+            "title": "Is Work Note",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "incident_id",
+          "comment"
+        ],
+        "title": "AddCommentParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "resolve_incident",
+      "description": "Resolve an incident in ServiceNow",
+      "inputSchema": {
+        "description": "Parameters for resolving an incident.",
+        "properties": {
+          "incident_id": {
+            "description": "Incident ID or sys_id",
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "resolution_code": {
+            "description": "Resolution code for the incident",
+            "title": "Resolution Code",
+            "type": "string"
+          },
+          "resolution_notes": {
+            "description": "Resolution notes for the incident",
+            "title": "Resolution Notes",
+            "type": "string"
+          }
+        },
+        "required": [
+          "incident_id",
+          "resolution_code",
+          "resolution_notes"
+        ],
+        "title": "ResolveIncidentParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_incidents",
+      "description": "List incidents from ServiceNow",
+      "inputSchema": {
+        "description": "Parameters for listing incidents.",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of incidents to return",
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Offset for pagination",
+            "title": "Offset",
+            "type": "integer"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by incident state",
+            "title": "State"
+          },
+          "assigned_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by assigned user",
+            "title": "Assigned To"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by category",
+            "title": "Category"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Search query for incidents",
+            "title": "Query"
+          }
+        },
+        "title": "ListIncidentsParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_incident_by_number",
+      "description": "Incident details from ServiceNow",
+      "inputSchema": {
+        "description": "Parameters for fetching an incident by its number.",
+        "properties": {
+          "incident_number": {
+            "description": "The number of the incident to fetch",
+            "title": "Incident Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "incident_number"
+        ],
+        "title": "GetIncidentByNumberParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_catalog_items",
+      "description": "List service catalog items.",
+      "inputSchema": {
+        "description": "Parameters for listing service catalog items.",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of catalog items to return",
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Offset for pagination",
+            "title": "Offset",
+            "type": "integer"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by category",
+            "title": "Category"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Search query for catalog items",
+            "title": "Query"
+          },
+          "active": {
+            "default": true,
+            "description": "Whether to only return active catalog items",
+            "title": "Active",
+            "type": "boolean"
+          }
+        },
+        "title": "ListCatalogItemsParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_catalog_item",
+      "description": "Get a specific service catalog item.",
+      "inputSchema": {
+        "description": "Parameters for getting a specific service catalog item.",
+        "properties": {
+          "item_id": {
+            "description": "Catalog item ID or sys_id",
+            "title": "Item Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id"
+        ],
+        "title": "GetCatalogItemParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_catalog_categories",
+      "description": "List service catalog categories.",
+      "inputSchema": {
+        "description": "Parameters for listing service catalog categories.",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of categories to return",
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Offset for pagination",
+            "title": "Offset",
+            "type": "integer"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Search query for categories",
+            "title": "Query"
+          },
+          "active": {
+            "default": true,
+            "description": "Whether to only return active categories",
+            "title": "Active",
+            "type": "boolean"
+          }
+        },
+        "title": "ListCatalogCategoriesParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_knowledge_bases",
+      "description": "List knowledge bases from ServiceNow",
+      "inputSchema": {
+        "description": "Parameters for listing knowledge bases.",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of knowledge bases to return",
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Offset for pagination",
+            "title": "Offset",
+            "type": "integer"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by active status",
+            "title": "Active"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Search query for knowledge bases",
+            "title": "Query"
+          }
+        },
+        "title": "ListKnowledgeBasesParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_article",
+      "description": "Create a new knowledge article",
+      "inputSchema": {
+        "description": "Parameters for creating a knowledge article.",
+        "properties": {
+          "title": {
+            "description": "Title of the article",
+            "title": "Title",
+            "type": "string"
+          },
+          "text": {
+            "description": "The main body text for the article. Field supports html formatting and wiki markup based on the article_type. HTML is the default.",
+            "title": "Text",
+            "type": "string"
+          },
+          "short_description": {
+            "description": "Short description of the article",
+            "title": "Short Description",
+            "type": "string"
+          },
+          "knowledge_base": {
+            "description": "The knowledge base to create the article in",
+            "title": "Knowledge Base",
+            "type": "string"
+          },
+          "category": {
+            "description": "Category for the article",
+            "title": "Category",
+            "type": "string"
+          },
+          "keywords": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Keywords for search",
+            "title": "Keywords"
+          },
+          "article_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "html",
+            "description": "The type of article. Options are 'text' or 'wiki'. text lets the text field support html formatting. wiki lets the text field support wiki markup.",
+            "title": "Article Type"
+          }
+        },
+        "required": [
+          "title",
+          "text",
+          "short_description",
+          "knowledge_base",
+          "category"
+        ],
+        "title": "CreateArticleParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_article",
+      "description": "Update an existing knowledge article",
+      "inputSchema": {
+        "description": "Parameters for updating a knowledge article.",
+        "properties": {
+          "article_id": {
+            "description": "ID of the article to update",
+            "title": "Article Id",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Updated title of the article",
+            "title": "Title"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Updated main body text for the article. Field supports html formatting and wiki markup based on the article_type. HTML is the default.",
+            "title": "Text"
+          },
+          "short_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Updated short description",
+            "title": "Short Description"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Updated category for the article",
+            "title": "Category"
+          },
+          "keywords": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Updated keywords for search",
+            "title": "Keywords"
+          }
+        },
+        "required": [
+          "article_id"
+        ],
+        "title": "UpdateArticleParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "publish_article",
+      "description": "Publish a knowledge article",
+      "inputSchema": {
+        "description": "Parameters for publishing a knowledge article.",
+        "properties": {
+          "article_id": {
+            "description": "ID of the article to publish",
+            "title": "Article Id",
+            "type": "string"
+          },
+          "workflow_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "published",
+            "description": "The workflow state to set",
+            "title": "Workflow State"
+          },
+          "workflow_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The workflow version to use",
+            "title": "Workflow Version"
+          }
+        },
+        "required": [
+          "article_id"
+        ],
+        "title": "PublishArticleParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_articles",
+      "description": "List knowledge articles",
+      "inputSchema": {
+        "description": "Parameters for listing knowledge articles.",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of articles to return",
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Offset for pagination",
+            "title": "Offset",
+            "type": "integer"
+          },
+          "knowledge_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by knowledge base",
+            "title": "Knowledge Base"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by category",
+            "title": "Category"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Search query for articles",
+            "title": "Query"
+          },
+          "workflow_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by workflow state",
+            "title": "Workflow State"
+          }
+        },
+        "title": "ListArticlesParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_article",
+      "description": "Get a specific knowledge article by ID",
+      "inputSchema": {
+        "description": "Parameters for getting a knowledge article.",
+        "properties": {
+          "article_id": {
+            "description": "ID of the article to get",
+            "title": "Article Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "article_id"
+        ],
+        "title": "GetArticleParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_categories",
+      "description": "List categories in a knowledge base",
+      "inputSchema": {
+        "description": "Parameters for listing categories in a knowledge base.",
+        "properties": {
+          "knowledge_base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by knowledge base ID",
+            "title": "Knowledge Base"
+          },
+          "parent_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by parent category ID",
+            "title": "Parent Category"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of categories to return",
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Offset for pagination",
+            "title": "Offset",
+            "type": "integer"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by active status",
+            "title": "Active"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Search query for categories",
+            "title": "Query"
+          }
+        },
+        "title": "ListCategoriesParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_user",
+      "description": "Get a specific user in ServiceNow",
+      "inputSchema": {
+        "description": "Parameters for getting a user.",
+        "properties": {
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "User ID or sys_id",
+            "title": "User Id"
+          },
+          "user_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Username of the user",
+            "title": "User Name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Email address of the user",
+            "title": "Email"
+          }
+        },
+        "title": "GetUserParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_users",
+      "description": "List users in ServiceNow",
+      "inputSchema": {
+        "description": "Parameters for listing users.",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of users to return",
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Offset for pagination",
+            "title": "Offset",
+            "type": "integer"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by active status",
+            "title": "Active"
+          },
+          "department": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by department",
+            "title": "Department"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Case-insensitive search term that matches against name, username, or email fields. Uses ServiceNow's LIKE operator for partial matching.",
+            "title": "Query"
+          }
+        },
+        "title": "ListUsersParams",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_groups",
+      "description": "List groups from ServiceNow with optional filtering",
+      "inputSchema": {
+        "description": "Parameters for listing groups.",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of groups to return",
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Offset for pagination",
+            "title": "Offset",
+            "type": "integer"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by active status",
+            "title": "Active"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Case-insensitive search term that matches against group name or description fields. Uses ServiceNow's LIKE operator for partial matching.",
+            "title": "Query"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter by group type",
+            "title": "Type"
+          }
+        },
+        "title": "ListGroupsParams",
+        "type": "object"
+      }
+    }
+  ]
+}
