@@ -82,6 +82,8 @@ class HttpError(Exception):
         detail = {"message": message, "domain": "global", "reason": reason, **({"location": location, "locationType": "parameter"} if location else {})}
         super().__init__(f'<HttpError {status} when requesting https://www.googleapis.com/drive/v3/{path}?supportsAllDrives=true&alt=json returned "{message}". Details: "{[detail]}">')
         self.status = status
+        # Whether an earlier request of the same tool went through, and stays.
+        self.keeps = False
 
 
 class Refused(Exception):
@@ -100,7 +102,7 @@ def tool(function):
             return function(self, user_google_email, **arguments)
         except HttpError as error:
             hint = f". You might need to re-authenticate for user '{user_google_email}'. LLM: Try 'start_google_auth' with the user's email and the appropriate service_name."
-            raise ToolError(f"API error in {name}: {error}{hint if error.status in (401, 403) else ''}") from error
+            raise ToolError(f"API error in {name}: {error}{hint if error.status in (401, 403) else ''}", keeps=error.keeps) from error
         except Refused as error:
             raise ToolError(f"Error calling tool '{name}': An unexpected error occurred in {name}: {error}") from error
 
@@ -168,7 +170,7 @@ class Drive(App):
         if set(state) != {"user", "root", "people", "groups", "drives", "files"}:
             raise ValueError(f"the data must hold exactly user, root, people, groups, drives and files, not {sorted(state)}")
         texts = {"type": "array", "items": {"type": "string"}}
-        if found := problem({"properties": {"user": {"type": "string"}, "people": {"additionalProperties": {"type": "string"}}, "groups": {"additionalProperties": texts}}}, state, "the data", {}):
+        if found := problem({"properties": {"user": {"type": "string"}, "people": {"type": "object", "additionalProperties": {"type": "string"}}, "groups": {"type": "object", "additionalProperties": texts}}}, state, "the data", {}):
             raise ValueError(found)
         self.groups = {email.lower(): members for email, members in state["groups"].items()}
         # Every item by its id: the files, and the folders they are in at the top, My Drive's root and each shared
@@ -331,7 +333,9 @@ class Drive(App):
         return given.get("emailAddress", "").lower() not in members
 
     def bar(self, drive: str) -> None:
-        """Takes from the shared drive's items the permissions its restrictions forbid, after an item or a membership changed."""
+        """Takes from the shared drive's items the permissions its restrictions forbid, after an item or a membership changed.
+        Google's API guides say that a restricted drive's items are open to no one else, not what becomes of the permission itself
+        (undocumented)."""
         for file in self.state["files"]:
             if self.drive(file) == drive:
                 file["permissions"] = [given for given in file["permissions"] if not self.barred(file, given)]
@@ -1034,20 +1038,28 @@ class Drive(App):
             file["copyRequiresWriterPermission"] = copy_requires_writer_permission
             changes.append(f"  - Viewers copy/print/download: {'restricted' if copy_requires_writer_permission else 'allowed'}")
         if link_sharing is not None:
-            permissions = self.visible_permissions(file)
-            self.need(permissions is not None, file)
-            anyone = next((given for given in permissions if given["type"] == "anyone"), None)
-            if link_sharing == "off":
-                if anyone:
-                    self.delete_permission(file, anyone["id"])
-                changes.append(f"  - Link sharing: {'disabled (restricted to specific people)' if anyone else 'already off (no change)'}")
-            elif anyone:
-                self.update_permission(file, anyone["id"], link_sharing, discovery=False)
-                changes.append(f"  - Link sharing: updated to '{link_sharing}'")
-            else:
-                self.grant(file, "anyone", link_sharing, None)
-                changes.append(f"  - Link sharing: enabled as '{link_sharing}'")
+            try:
+                changes.append(f"  - Link sharing: {self.share_link(file, link_sharing)}")
+            except HttpError as error:
+                # The connector's second request: the settings above are saved.
+                error.keeps = True
+                raise
         return "\n".join([f"Permission settings updated for '{file['name']}'", "", "Changes:", *changes, "", f"View link: {link(file)}"])
+
+    def share_link(self, file: dict, role: str) -> str:
+        """The file opened to anyone with the link in the role, or closed with "off"; what that changed."""
+        permissions = self.visible_permissions(file)
+        self.need(permissions is not None, file)
+        anyone = next((given for given in permissions if given["type"] == "anyone"), None)
+        if role == "off":
+            if anyone:
+                self.delete_permission(file, anyone["id"])
+            return "disabled (restricted to specific people)" if anyone else "already off (no change)"
+        if anyone:
+            self.update_permission(file, anyone["id"], role, discovery=False)
+            return f"updated to '{role}'"
+        self.grant(file, "anyone", role, None)
+        return f"enabled as '{role}'"
 
 
 class Query:

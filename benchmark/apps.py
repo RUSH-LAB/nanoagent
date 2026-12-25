@@ -62,11 +62,19 @@ app.shutdown(socket.SHUT_WR)
 
 class ToolError(Exception):
     """A tool's failure, in the words the real connector answers with. ``flagged`` false: the real one gives it as an
-    ordinary result, without MCP's isError."""
+    ordinary result, without MCP's isError. ``keeps`` true: what the tool changed before it failed stays, as when the
+    real one makes two requests and the second fails."""
 
-    def __init__(self, text: str, flagged: bool = True) -> None:
+    def __init__(self, text: str, flagged: bool = True, keeps: bool = False) -> None:
         super().__init__(text)
-        self.flagged = flagged
+        self.flagged, self.keeps = flagged, keeps
+
+
+class Server(socketserver.ThreadingUnixStreamServer):
+    """An app's socket. Connections made at once wait their turn: the default, 5, refuses more."""
+
+    daemon_threads = True
+    request_queue_size = 128
 
 
 class App:
@@ -217,8 +225,7 @@ class Connectors:
             for name in self.apps:
                 (self.folder / name).mkdir()
                 (self.folder / name / "calls.jsonl").touch()
-                listening.append(server := socketserver.ThreadingUnixStreamServer(str(sockets / f"{name}.sock"), self.handler(name)))
-                server.daemon_threads = True
+                listening.append(server := Server(str(sockets / f"{name}.sock"), self.handler(name)))
                 threading.Thread(target=server.serve_forever, daemon=True).start()
                 servers[name] = {"command": sys.executable, "args": ["-I", "-c", RELAY, server.server_address]}
             yield servers
@@ -286,7 +293,7 @@ class Connectors:
                 if found := problem({"type": "object", **schema, "additionalProperties": not app.checks_arguments}, given, "arguments", schema.get("$defs", {})):
                     raise ToolError(f"Invalid arguments for tool {tool}: {found}")
                 act = getattr(app, method(tool))
-                output = act(**{key: value["default"] for key, value in known.items() if "default" in value} | given) if app.checks_arguments else act(given)
+                output = act(**{key: copy.deepcopy(value["default"]) for key, value in known.items() if "default" in value} | given) if app.checks_arguments else act(given)
                 app.check_state()
                 if not isinstance(output, str | dict):
                     raise TypeError(f"it returned {output!r}, neither a text nor an object")
@@ -295,7 +302,8 @@ class Connectors:
                     structured = {"result": output} if isinstance(output, str) else output
             except ToolError as error:
                 text, failed, flagged = str(error), True, error.flagged
-                app.state = before
+                if not error.keeps:
+                    app.state = before
                 app.check_state()
             except Exception as error:
                 self.failure = self.failure or f"the app {name} failed on {tool}: {type(error).__name__}: {error}"
