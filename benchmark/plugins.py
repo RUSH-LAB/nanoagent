@@ -182,22 +182,28 @@ def task_names() -> list[str]:
 
 def task_code_hash(plugin: str) -> str:
     """Which task a run was made with: the code hash (code_hash) of tasks/<category>/<plugin>/, its paths relative
-    to that folder (so a category move leaves it unchanged), and of the apps/<app>/ its cases use, so a changed app
-    retires the runs of the tasks that use it and of no other."""
+    to that folder (so a category move leaves it unchanged), and of the apps/<app>/ its cases use with the
+    shared module they import (imported), so a changed app retires the runs of the tasks that use it and of no other."""
     folder = task_folder(plugin)
     paths = tracked(folder)
     if not paths:
         raise ValueError(f"{folder.relative_to(ROOT)} has no git-tracked files to hash")
-    for app in apps_used(folder):
+    used = apps_used(folder)
+    for app in used:
         if not (files := tracked(APPS / app)):
             raise ValueError(f"apps/{app} has no git-tracked files to hash")
         paths += files
-    return digest(paths, f"{folder.relative_to(ROOT).as_posix()}/")
+    return digest(paths + imported(used), f"{folder.relative_to(ROOT).as_posix()}/")
 
 
 def apps_used(folder: Path) -> list[str]:
     """The apps the cases of the task at ``folder`` name, sorted."""
     return sorted({app for path in (folder / "use-cases").glob("*.json") for app in json.loads(path.read_text(encoding="utf-8")).get("apps", {})})
+
+
+def imported(apps: list[str]) -> list[str]:
+    """benchmark/sql.py when one of ``apps`` imports it, in a line of its app.py that begins with ``import sql`` or ``from sql import``."""
+    return ["benchmark/sql.py"] if any(re.search(r"^(import sql|from sql import)\b", (APPS / app / "app.py").read_text(encoding="utf-8"), re.MULTILINE) for app in apps) else []
 
 
 def task_code_hashes() -> dict[str, str]:
@@ -212,7 +218,7 @@ def task_code_hashes() -> dict[str, str]:
     if missing := sorted({app for names in used.values() for app in names} - set(apps)):
         raise ValueError(f"apps/ has no git-tracked files to hash for {', '.join(missing)}, which a task uses")
     return {
-        plugin: digest([*folders[category, plugin], *(name for app in names for name in apps[app])], f"tasks/{category}/{plugin}/")
+        plugin: digest([*folders[category, plugin], *(name for app in names for name in apps[app]), *imported(names)], f"tasks/{category}/{plugin}/")
         for (category, plugin), names in used.items()
     }
 

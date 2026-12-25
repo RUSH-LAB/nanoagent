@@ -79,7 +79,7 @@ Every harness runs in a sandbox (`harnesses.coding_environment`): on macOS `sand
 Each run has its own folder in `outputs/`, named by its attributes:
 `task-<t>--task-code-hash-<8>--benchmark-version-<v>--case-<NNN>--harness-<h>--harness-version-<v>--model-<m>--started-at-<YYYYMMDDTHHMMSSffffff>`
 
-The task code hash covers `tasks/<category>/<t>/`, its paths relative to that folder, and `apps/<app>/` for each app its cases use, so a changed app retires the runs of the tasks that use it and no others; the benchmark version is `pyproject.toml`'s version; bump it when a change can alter a run's result, which retires the runs of the old version. Only runs of the current task code hash and benchmark version count. A run folder holds:
+The task code hash covers `tasks/<category>/<t>/`, its paths relative to that folder, and `apps/<app>/` for each app its cases use (with `benchmark/sql.py` if the app imports it), so a changed app retires the runs of the tasks that use it and no others; the benchmark version is `pyproject.toml`'s version; bump it when a change can alter a run's result, which retires the runs of the old version. Only runs of the current task code hash and benchmark version count. A run folder holds:
 
 ```
 result.json       run, given, result, workspace and efficiency (run.Result)
