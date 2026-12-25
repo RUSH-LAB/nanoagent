@@ -8,7 +8,7 @@ orders, refunds, returns or credits.
 It misreads some of ServiceNow's answers, and so does this: get_article gives an empty workflow_state; list_categories says of
 every category that it is not active; list_articles and list_categories give some values as {display_value, value}. No tool
 shows an incident's caller, group, impact, urgency, comments or resolution. create_article's title replaces its short
-description, and update_article's short description its title.
+description, and update_article's short description its title. So no case should ask which categories are active.
 
 What ServiceNow does follows its documentation, under https://www.servicenow.com/docs/:
 
@@ -33,6 +33,8 @@ Where nothing settles it, the choice made here is this:
   * what the real one might ignore, or store though it means nothing, is refused: a priority that impact and urgency do not
     give, an unknown person, group, category, state or code, an empty text in an update, a workflow_version, a group's type;
   * a person is given by sys_id or user name and a group by sys_id or name, exactly; a new category drops a subcategory it lacks;
+  * an article cannot be made in, or moved to, a category or knowledge base that is not active, but an incident can be given to
+    a person or group that is not;
   * a published article is changed in place, where ServiceNow's own form makes a new version;
   * an error's words, which say what to do instead, where the connector gives only an HTTP status.
 
@@ -83,7 +85,7 @@ TABLES = {
     "groups": record({"sys_id": ID, "name": NAME, "active": FLAG}, description=TEXT, manager=ID, email=TEXT),
     "incidents": record(
         {
-            "sys_id": ID, "number": {"type": "string", "pattern": "^INC[0-9]{7,9}$"}, "short_description": NAME, "description": TEXT, "state": {"type": "integer", "enum": list(STATES)},
+            "sys_id": ID, "number": {"type": "string", "pattern": "^INC[0-9]{7,}$"}, "short_description": NAME, "description": TEXT, "state": {"type": "integer", "enum": list(STATES)},
             "impact": {"type": "integer", "enum": list(LEVELS)}, "urgency": {"type": "integer", "enum": list(LEVELS)}, **TIMES, "journal": listed(JOURNAL),
         },
         category=TEXT, subcategory=TEXT, caller=ID, assigned_to=ID, assignment_group=ID, close_code=TEXT, close_notes=NAME,
@@ -115,7 +117,9 @@ LINKS = {
 EMPTY = {
     **dict.fromkeys(("create_incident", "update_incident", "add_comment", "resolve_incident"), {"incident_id": None, "incident_number": None}),
     **dict.fromkeys(("create_article", "update_article", "publish_article"), {"article_id": None, "article_title": None, "workflow_state": None}),
-    "get_catalog_item": {"data": None},
+    "get_catalog_item": {"data": None}, "list_incidents": {"incidents": []},
+    "list_knowledge_bases": {"knowledge_bases": [], "count": 0}, "list_categories": {"categories": [], "count": 0}, "list_articles": {"articles": [], "count": 0},
+    "list_catalog_items": {"items": [], "total": 0}, "list_catalog_categories": {"categories": [], "total": 0},
 }
 
 
@@ -151,7 +155,7 @@ class ServiceNow(App):
                 for item in (thing, *thing.get("variables", [])):
                     need(item["sys_id"] not in self.things, f"two things have the sys_id {item['sys_id']}")
                     self.things[item["sys_id"]], self.table[item["sys_id"]] = item, table if item is thing else "variables"
-        need(self.table.get(self.state["user"]) == "users", "user is not one of the users")
+        need(self.table.get(self.state["user"]) == "users" and self.things[self.state["user"]]["active"], "user is not one of the active users")
         for table, fields in LINKS.items():
             for thing in self.state[table]:
                 for field, other in fields.items():
@@ -167,11 +171,15 @@ class ServiceNow(App):
                     thing = self.things[thing["parent"]]
                     need(thing["sys_id"] not in seen, f"{thing['sys_id']} is inside itself")
                     seen.add(thing["sys_id"])
+        # The names a call gives, whose ends are cut before they are compared.
+        given = [*self.state["categories"], *(name for names in self.state["categories"].values() for name in names), *self.state["resolution_codes"], *(group["name"] for group in self.state["groups"])]
+        for name in (*given, *(user[field] for user in self.state["users"] for field in ("user_name", "email", "department") if field in user)):
+            need(name == name.strip(), f"{name!r} begins or ends with a space")
         for table, field in (("users", "user_name"), ("users", "email"), ("groups", "name"), ("incidents", "number")):
             values = [plain(thing[field]) for thing in self.state[table] if thing[field]]
             need(len(set(values)) == len(values), f"two {table} have the same {field}")
         for names in (list(self.state["categories"]), *self.state["categories"].values(), self.state["resolution_codes"]):
-            need(all(name.strip() for name in names) and len({plain(name) for name in names}) == len(names), f"a name is empty or there twice in {names}")
+            need(len({plain(name) for name in names}) == len(names), f"a name is there twice in {names}")
         for category in self.state["article_categories"]:
             need("parent" not in category or self.things[category["parent"]]["knowledge_base"] == category["knowledge_base"], f"{category['sys_id']}: its parent is in another knowledge base")
         for article in self.state["articles"]:
@@ -215,7 +223,8 @@ class ServiceNow(App):
 
     def failed(self, tool: str, message: str) -> ToolError:
         """The connector's failure: an ordinary result whose success is false."""
-        return ToolError(dumped({"success": False, "message": message, **EMPTY.get(tool, {})}), flagged=False)
+        empty = EMPTY.get(tool, {})
+        return ToolError(dumped({"success": False, "message": message, **empty, **(self.asked if {"count", "total"} & set(empty) else {})}), flagged=False)
 
     def new_id(self) -> str:
         while (made := hashlib.md5(f"new {self.new_number()}".encode()).hexdigest()) in self.things:
@@ -231,6 +240,7 @@ class ServiceNow(App):
 
     def filters(self, tool: str, limit: int, offset: int, **given: str | None) -> None:
         """Refuses a page that cannot be, and a filter with ServiceNow's sign between conditions."""
+        self.asked = {"limit": limit, "offset": offset}
         if limit < 1 or offset < 0:
             raise self.failed(tool, "limit must be 1 or more and offset 0 or more")
         for name, value in given.items():
@@ -448,9 +458,11 @@ class ServiceNow(App):
         }})
 
     def article_category(self, tool: str, category: str, knowledge_base: str) -> str:
-        found = self.thing(tool, "article_categories", category, "category", "list_categories")
+        base, found = self.things[knowledge_base], self.thing(tool, "article_categories", category, "category", "list_categories")
+        if not base["active"]:
+            raise self.failed(tool, f"knowledge_base: {base['title']} is not active; list_knowledge_bases with active shows those that are")
         if found["knowledge_base"] != knowledge_base or not found["active"]:
-            raise self.failed(tool, f"category: {found['label']} is not an active category of {self.things[knowledge_base]['title']}; list_categories with knowledge_base and active shows those")
+            raise self.failed(tool, f"category: {found['label']} is not an active category of {base['title']}; list_categories with knowledge_base and active shows those")
         return category
 
     def article(self, message: str, article: dict) -> str:
@@ -459,11 +471,9 @@ class ServiceNow(App):
 
     def create_article(self, title: str, text: str, short_description: str, knowledge_base: str, category: str, keywords: str | None, article_type: str | None) -> str:
         tool, title = "create_article", title or short_description
-        base = self.thing(tool, "knowledge_bases", knowledge_base, "knowledge_base", "list_knowledge_bases")
+        self.thing(tool, "knowledge_bases", knowledge_base, "knowledge_base", "list_knowledge_bases")
         if not title.strip() or not text.strip():
             raise self.failed(tool, "Failed to create article: title and text must not be empty")
-        if not base["active"]:
-            raise self.failed(tool, f"Failed to create article: the knowledge base {base['title']} is not active; list_knowledge_bases with active shows those that are")
         article = {
             "sys_id": self.new_id(), "short_description": title, "text": text, "knowledge_base": knowledge_base, "category": self.article_category(tool, category, knowledge_base),
             "article_type": self.one_of(tool, "article_type", article_type or "html", list(ARTICLE_TYPES)), "workflow_state": "draft", "author": self.state["user"], "views": 0,
