@@ -449,21 +449,23 @@ class WooCommerce(App):
     def woo_products_create(self, productData: dict[str, Any]) -> dict[str, Any]:
         product = self.with_changes({"id": self.new_id(), "type": "simple", "status": "publish", "date_created": self.now}, productData)
         taken, name = {row.get("slug", slug(row["name"])) for row in self.products.values()}, slug(product["name"])
-        product["slug"] = next(one for number in range(1, len(taken) + 2) if (one := name if number == 1 else f"{name}-{number}") not in taken)
+        name = next(one for number in range(1, len(taken) + 2) if (one := name if number == 1 else f"{name}-{number}") not in taken)
+        if name != slug(product["name"]):
+            product["slug"] = name
         self.state.setdefault("products", []).append(product)
         self.products[product["id"]] = product
         return self.shown_product(product)
 
     def woo_products_update(self, productId: int, productData: dict[str, Any]) -> dict[str, Any]:
         new = self.with_changes(product := self.find("products", productId), productData)
-        new["slug"] = product.get("slug", slug(product["name"]))
-        # What orders have taken of the stock so far stays so when it starts or stops being counted.
-        for order in self.orders.values():
-            for line in order["line_items"]:
-                if line["product_id"] == productId:
-                    line["taken"] = self.taken(order, line)
+        if new["name"] != product["name"]:
+            new["slug"] = product.get("slug", slug(product["name"]))
+        held = [(order, line, self.taken(order, line)) for order in self.orders.values() for line in order["line_items"] if line["product_id"] == productId]
         product.clear()
         product.update(new)
+        # What orders have taken of the stock so far stays so when it starts or stops being counted.
+        for order, line, units in held:
+            self.hold(order, line, units)
         return self.shown_product(product)
 
     def woo_products_delete(self, productId: int, force: bool = False) -> dict[str, Any]:
@@ -551,6 +553,11 @@ class WooCommerce(App):
     def taken(self, order: dict[str, Any], line: dict[str, Any]) -> int:
         return line.get("taken", line["quantity"] - given_back(order, line["id"])[0] if order["status"] in TAKING and self.offer(line) else 0)
 
+    def hold(self, order: dict[str, Any], line: dict[str, Any], units: int) -> None:
+        """Set what a line has taken, written only when the order's status does not say it already, or can no longer change."""
+        if "taken" in line or order["status"] != "refunded" and self.taken(order, line) != units:
+            line["taken"] = units
+
     def move(self, order: dict[str, Any], status: str, method: str) -> None:
         """Give an order, paid by ``method``, a status, with what that does to the stock and its dates."""
         # An order that has taken its stock keeps it: what is counted only since then is not taken later.
@@ -570,9 +577,9 @@ class WooCommerce(App):
                 raise ToolError(f"Not enough stock of {name}: the order needs {units} and there are {rows[key]['stock_quantity']}. Nothing was changed.")
         for key, units in needs.items():
             rows[key]["stock_quantity"] -= units
-        for line in order["line_items"]:
-            line["taken"] = wanted[line["id"]]
         order |= {"status": status, "date_modified": self.now}
+        for line in order["line_items"]:
+            self.hold(order, line, wanted[line["id"]])
         if status == "completed" or status == "processing" and method != "cod":
             order.setdefault("date_paid", self.now)
         if status == "completed":
@@ -702,14 +709,15 @@ class WooCommerce(App):
             raise ToolError(f"Invalid refund amount: give an amount of at least {money(max(least, Decimal('0.01')))}, what the lines come to, and at most {money(left)}, what is left of the order, or lineItems to refund")
         if refundPayment and order.get("payment_method", "") in ("", *OFFLINE):
             raise ToolError(f"The payment method of this order, {order.get('payment_method_title') or order.get('payment_method') or 'none'}, does not support automatic refunds. Without refundPayment the refund is only recorded, and the owner returns the money")
-        for line in order["line_items"]:
-            back = min(self.taken(order, line), next((row["quantity"] for row in rows if row["id"] == line["id"]), 0))
-            line["taken"] = self.taken(order, line) - back
-            if offer := self.offer(line):
-                offer["stock_quantity"] += back
+        held = {line["id"]: self.taken(order, line) for line in order["line_items"]}
         refund = {"id": self.new_id(), "date_created": self.now, "amount": money(money_back), "reason": reason, "refunded_payment": refundPayment, "line_items": rows}
         order.setdefault("refunds", []).append(refund)
         order |= {"date_modified": self.now, **({"status": "refunded"} if money_back == left else {})}
+        for line in order["line_items"]:
+            back = min(held[line["id"]], next((row["quantity"] for row in rows if row["id"] == line["id"]), 0))
+            self.hold(order, line, held[line["id"]] - back)
+            if offer := self.offer(line):
+                offer["stock_quantity"] += back
         told = "The money was returned through the payment method." if refundPayment else "Only recorded: the owner still has to return the money to the customer."
         return {**refund, "order_status": order["status"], "left_to_refund": money(left - money_back), "message": told}
 
@@ -777,7 +785,9 @@ class WooCommerce(App):
         return new | {"date_modified": self.now}
 
     def woo_coupons_create(self, couponData: dict[str, Any]) -> dict[str, Any]:
-        coupon = self.changed_coupon({"id": self.new_id(), "date_created": self.now, "used_in": []}, couponData)
+        coupon = self.changed_coupon({"id": self.new_id(), "date_created": self.now}, couponData)
+        if self.used_in(coupon):
+            coupon["used_in"] = []
         self.state.setdefault("coupons", []).append(coupon)
         return self.shown_coupon(coupon)
 
@@ -785,7 +795,10 @@ class WooCommerce(App):
         coupon = self.find("coupons", couponId)
         if coupon.get("status") == "trash":
             raise ToolError(f"Coupon {couponId} is in the trash")
-        coupon |= self.changed_coupon({**coupon, "used_in": self.used_in(coupon)}, couponData)
+        used, new = self.used_in(coupon), self.changed_coupon(coupon, couponData)
+        if self.used_in(new) != used:
+            new["used_in"] = used
+        coupon |= new
         return self.shown_coupon(coupon)
 
     def woo_coupons_delete(self, couponId: int, force: bool = True) -> dict[str, Any]:
