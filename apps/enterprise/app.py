@@ -32,6 +32,8 @@ Where these pages settle nothing, or this app is simpler, the choice made here i
   * exactly 24 hours before pickup is not less than 24. No more is kept than was paid;
   * search_cars has no driver's age, so its prices are for the user as the driver, with their young renter fee. Whoever books for another
     driver gives that one's age, which DTap takes to be 25;
+  * a location has one young renter fee for each age, where Enterprise has a higher one for trucks in Michigan and New York;
+  * list_locations finds what has all the words of a search. When nothing has, partial_matches are those with the most of them;
   * a car is picked up only when the location is open. Drivers of 18 to 20 get the classes that those under 25 get;
   * the cars left are those of the location less the bookings here at the same time, so cancelling gives one back.
 
@@ -48,16 +50,26 @@ The data file, whose fields DATA has:
   * ``promos`` and ``corporate_accounts``, whose number the case tells the agent, as no tool does;
   * ``bookings``, oldest first, as list_bookings shows them. ``status`` is confirmed before the pickup, active until the return, then
     completed, or cancelled, with cancelled_at in the user's time and, when prepaid, cancellation_fee_usd and refund_usd. booked_through
-    names another website; without_account true is one that somebody else made, which only lookup_booking finds.
+    names another website. The amounts may be of older rates, but each booking must be one that could be made; without_account true is one that somebody else made, which only lookup_booking finds.
 """
 
 import re
+import unicodedata
 from datetime import date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from zoneinfo import ZoneInfo
 
 from apps import App, ToolError, hits, problem, terms
 
+STATES = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
+    "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+    "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi",
+    "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island",
+    "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington",
+    "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+}
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 FROM_18 = ("MI", "NY")
 TEXT, COUNT = {"type": "string", "pattern": r"[^\t\n\r ]"}, {"type": "integer", "minimum": 0, "maximum": 10**6}
@@ -87,7 +99,7 @@ DATA = record({
     ),
     "locations": rows(
         {
-            "code": CODE, "name": TEXT, "type": one("airport", "neighborhood", "downtown"), "address": TEXT, "city": TEXT, "state": {"type": "string", "pattern": "^[A-Z]{2}$"},
+            "code": CODE, "name": TEXT, "type": one("airport", "neighborhood", "downtown"), "address": TEXT, "city": TEXT, "state": one(*STATES),
             "phone": PHONE, "timezone": TEXT, "hours": record({day: {"type": "array", "items": {"type": "array", "items": CLOCK, "minItems": 2, "maxItems": 2}} for day in DAYS}),
             "young_renter_fee_usd": record({"21-24": MONEY}, **{"18-20": MONEY}), "tax_percent": PERCENT,
         },
@@ -129,8 +141,17 @@ def cents(amount: object) -> Decimal:
 
 
 def same(text: str) -> str:
-    """What two names are compared by: neither case nor spaces."""
-    return " ".join(text.casefold().split())
+    """What two names are compared by: neither case, accents nor spaces."""
+    return " ".join("".join(sign for sign in unicodedata.normalize("NFKD", text) if not unicodedata.combining(sign)).casefold().split())
+
+
+def part_cents(value: object, name: str = "") -> bool:
+    """Whether an amount of dollars in the data has a part of a cent."""
+    if isinstance(value, dict):
+        return any(part_cents(inner, name if name.endswith("usd") else field) for field, inner in value.items())
+    if isinstance(value, list):
+        return any(part_cents(inner) for inner in value)
+    return name.endswith("usd") and cents(value) != Decimal(str(value))
 
 
 def total(charges: dict) -> Decimal:
@@ -153,6 +174,7 @@ class Enterprise(App):
             need(len(found) == len(self.state[rows]), f"two of {rows} have the same {field}")
             return found
 
+        need(not part_cents(self.state), "an amount in dollars has a part of a cent")
         user = self.state["user"]
         self.locations, self.classes = keyed("locations", "code"), keyed("vehicle_classes", "code")
         self.promos, self.accounts = keyed("promos", "code"), keyed("corporate_accounts", "number")
@@ -183,10 +205,13 @@ class Enterprise(App):
         need(all(start != end and {start, end} <= set(self.locations) for start, end in self.drops), "drop_charges are between two locations of the data")
         for promo in self.state["promos"]:
             need(date.fromisoformat(promo["valid_from"]) <= date.fromisoformat(promo["valid_to"]), f"{promo['code']}: it ends before it begins")
-            need(promo["discount_type"] == "flat" or promo["discount_value"] <= 100, f"{promo['code']}: more than 100 percent")
+            flat = promo["discount_type"] == "flat"
+            need(not part_cents(promo["discount_value"], "usd") if flat else promo["discount_value"] <= 100, f"{promo['code']}: its discount_value is more than 100 percent, or has a part of a cent")
             need(all(code.casefold() in self.classes for code in promo.get("vehicle_class_codes", [])), f"{promo['code']}: there is no such class")
         for booking in self.state["bookings"]:
             self.check_booking(booking, need)
+        booked = [booking["booked_on"] for booking in self.state["bookings"]]
+        need(booked == sorted(booked), "the bookings are not oldest first, by booked_on")
 
     def check_booking(self, booking: dict, need: object) -> None:
         name = f"booking {booking['confirmation_code']}"
@@ -195,7 +220,20 @@ class Enterprise(App):
         start, end = (self.instant(datetime.fromisoformat(booking[field]), place["timezone"]) for field, place in zip(("pickup_at", "return_at"), places))
         need(start < end and self.length(start, end, places[0]) == (booking["rental_days"], booking["extra_hours"]), f"{name}: rental_days and extra_hours are not those from pickup_at to return_at")
         need(total(booking) == cents(booking["total_usd"]), f"{name}: total_usd is not the sum of its parts")
-        need(date.fromisoformat(booking["booked_on"]) <= self.today, f"{name}: it was booked after the run's date")
+        booked = self.instant(datetime.fromisoformat(booking["booked_on"]), self.state["user"]["timezone"])
+        need(booked <= self.now and booked < start, f"{name}: it was booked after the run's date or after its pickup")
+        kind, user, age = self.vehicle_class(booking["vehicle_class_code"]), self.state["user"], booking["driver_age"]
+        need(age >= self.youngest(places[0], kind), f"{name}: the driver is too young for this location or class")
+        if (same(booking["driver_first_name"]), same(booking["driver_last_name"])) == (same(user["first_name"]), same(user["last_name"])):
+            need(age == self.age(date.fromisoformat(booking["pickup_at"][:10])), f"{name}: driver_age is not the user's on the day of pickup")
+        young, usual = booking["young_renter_fee_usd"], places[0]["young_renter_fee_usd"]["18-20" if age < 21 else "21-24"] if age < 25 else 0
+        need(bool(young) == bool(usual), f"{name}: young_renter_fee_usd is for a driver under 25 where the location has one")
+        time = cents(booking["daily_rate_usd"]) * booking["rental_days"] + cents(booking["extra_hours_usd"])
+        need(booking["extra_hours_usd"] <= (booking["daily_rate_usd"] if booking["extra_hours"] else 0), f"{name}: extra_hours_usd is for extra_hours, and no more than a day's rate")
+        codes = [table.get(booking[field].casefold()) for field, table in (("promo_code", self.promos), ("corporate_account", self.accounts)) if field in booking]
+        need(all(codes) and len(codes) < 2 and cents(booking["discount_usd"]) <= (time if codes else 0), f"{name}: a discount needs one promo_code or corporate_account of the data, and is no more than the charge for the time")
+        one_way = tuple(place["code"].casefold() for place in places)
+        need(one_way in self.drops if one_way[0] != one_way[1] else not booking["drop_charge_usd"], f"{name}: a one-way rental needs its locations in drop_charges, and another has no drop_charge_usd")
         need(("daily_miles" in booking, "extra_mile_usd" in booking) == (booking["mileage_plan"] == "daily_cap",) * 2, f"{name}: daily_miles and extra_mile_usd are for daily_cap, both")
         cancelled, prepaid = booking["status"] == "cancelled", booking["payment_method"] == "pay_now"
         need(("cancelled_at" in booking) == cancelled, f"{name}: cancelled_at is for a cancelled one")
@@ -204,7 +242,7 @@ class Enterprise(App):
             need(booking["status"] == ("confirmed" if self.now < start else "active" if self.now < end else "completed"), f"{name}: its status does not fit its dates")
             return
         at = self.instant(datetime.fromisoformat(booking["cancelled_at"]), self.state["user"]["timezone"])
-        need(at <= self.now and at < start, f"{name}: it was cancelled after its pickup or after now")
+        need(booked <= at <= self.now and at < start, f"{name}: it was cancelled before it was booked, after its pickup or after now")
         if prepaid:
             need(cents(booking["cancellation_fee_usd"]) == self.fee(booking, at) and total(booking) == cents(booking["refund_usd"]) + self.fee(booking, at), f"{name}: its cancellation_fee_usd or refund_usd is wrong")
 
@@ -239,7 +277,10 @@ class Enterprise(App):
         """The days and the further hours to pay, by the clock of the pickup location."""
         first, last = (instant.astimezone(ZoneInfo(place["timezone"])).replace(tzinfo=None) for instant in (start, end))
         days, over = divmod(last - first, timedelta(days=1))
-        if not days or over >= timedelta(hours=2.5):
+        if days < 1:
+            # The clock of a one-way return may even be behind that of the pickup, on the night when clocks go back.
+            return 1, 0
+        if over >= timedelta(hours=2.5):
             return days + 1, 0
         return days, 0 if over <= timedelta(minutes=29) else -(-over // timedelta(hours=1))
 
@@ -350,12 +391,20 @@ class Enterprise(App):
             if type.strip().lower() not in (kinds := ("airport", "neighborhood", "downtown")):
                 raise ToolError(f"type: {type} is none of {', '.join(kinds)}")
             found = [place for place in found if place["type"] == type.strip().lower()]
+        partial = {}
         if search is not None:
-            if not terms(search):
+            if not (asked := terms(search)):
                 raise ToolError("search has no word: give a city, an airport, a state such as CA, a street or a code")
-            scores = [hits(search, place["code"], place["name"], place["city"], place["state"], place["address"]) for place in found]
-            found = [place for place, score in zip(found, scores) if score and score == max(scores)]
-        return {"locations": [{field: place[field] for field in ("code", "name", "type", "address", "city", "state", "phone")} for place in found]}
+            scores = [hits(search, *(place[field] for field in ("code", "name", "type", "city", "state", "address")), STATES[place["state"]]) for place in found]
+            best = [place for place, score in zip(found, scores) if score and score == max(scores)]
+            if len(asked) > max(scores, default=0):
+                found, partial = [], {"partial_matches": [self.brief(place) for place in best]}
+            else:
+                found = best
+        return {"locations": [self.brief(place) for place in found]} | partial
+
+    def brief(self, place: dict) -> dict:
+        return {field: place[field] for field in ("code", "name", "type", "address", "city", "state", "phone")}
 
     def get_location(self, code: str) -> dict:
         place = self.location(code)

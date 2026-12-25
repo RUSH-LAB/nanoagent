@@ -15,7 +15,7 @@
     },
     {
       "name": "list_locations",
-      "description": "List Enterprise car rental locations: airports and branches, with their codes, addresses and phone numbers.",
+      "description": "List Enterprise car rental locations: airports and branches, with their codes, addresses and phone numbers. partial_matches lack some words of the search, and may be in another city.",
       "inputSchema": {
         "type": "object",
         "properties": {
