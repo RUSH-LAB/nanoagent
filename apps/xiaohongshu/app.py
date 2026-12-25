@@ -22,7 +22,7 @@ Where they do not settle it, the choice made here is this:
     kind of file. Tags and @users count for the length of the text, each with its sign and a space;
   * search finds a note by any word of its title, text, tags or author, by apps.py's rules, Chinese by every two characters. Simplified
     and traditional characters are not taken for each other: a case uses one script. 综合 puts those with most of the words first,
-    then the most liked, saved and commented; any other order keeps those with at least half as many of the words as the best.
+    then the most liked, saved and commented; any other order keeps those with more than half as many of the words as the best.
     半年内 is 183 days. A search and the home feed give at most 20 notes, the home feed the newest of others;
   * the comments with most likes come first; a comment shows one of its replies, the oldest, unless all are asked for. Counts are in
     full, not as 1.2万. When comment_count is more than the comments in the data, message says how many cannot be loaded;
@@ -378,7 +378,7 @@ class Xiaohongshu(App):
             found.sort(key=lambda pair: (pair[0], sum(self.count(pair[1], field) for field in NOTE_COUNTS)), reverse=True)
         else:
             best = max((score for score, _ in found), default=0)
-            found = [pair for pair in found if 2 * pair[0] >= best]
+            found = [pair for pair in found if 2 * pair[0] > best]
             if wanted["sort_by"] != "最新":
                 found.sort(key=lambda pair: self.count(pair[1], {"最多点赞": "liked_count", "最多评论": "comment_count", "最多收藏": "collected_count"}[wanted["sort_by"]]), reverse=True)
         feeds = self.cards([note for _, note in found[:FEEDS]])
