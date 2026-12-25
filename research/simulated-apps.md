@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 63 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 39 of them work. Covered so far: DTap 28 of 48, ClawsBench 5 of 5, AppWorld 6 of 11, Toolathlon 13 of 32, MCP-Persona 8 of 21, Claw-Eval 11 of 19, MyPCBench 10 of 20.
+**Progress on 25 December 2026: 72 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 48 of them work. Covered so far: DTap 29 of 48, ClawsBench 5 of 5, AppWorld 6 of 11, Toolathlon 14 of 32, MCP-Persona 12 of 21, Claw-Eval 13 of 19, MyPCBench 11 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -38,9 +38,9 @@
 | Discord | Chat and meetings |  |  |  |  | ✓ ? |  |  | 1 | Discord | works |
 | HooliChat [WhatsApp] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | WhatsApp | works |
 | HooliWork [Slack] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | Slack | works |
-| Lark (Feishu) | Chat and meetings |  |  |  |  | ✓ 15 |  |  | 1 | Lark (Feishu) | not started |
+| Lark (Feishu) | Chat and meetings |  |  |  |  | ✓ 15 |  |  | 1 | Lark (Feishu) | works |
 | Phone (AppWorld) | Chat and meetings |  |  | ✓ |  |  |  |  | 1 | Phone | not started |
-| WeCom (group robot) | Chat and meetings |  |  |  |  | ✓ 4 |  |  | 1 | WeCom (group robot) | not started |
+| WeCom (group robot) | Chat and meetings |  |  |  |  | ✓ 4 |  |  | 1 | WeCom (group robot) | works |
 | WhatsApp | Chat and meetings | ✓ 19 |  |  |  |  |  |  | 1 | WhatsApp | works |
 | Zoom | Chat and meetings | ✓ 31 |  |  |  |  |  |  | 1 | Zoom | works |
 | Instagram | Social media | ✓ 58 (repo) |  |  |  | ✓ 8 |  |  | 2 | Instagram | works |
@@ -66,12 +66,12 @@
 | E-commerce store (Magento) | Shopping and food | ✓ 27 |  |  |  |  |  |  | 1 | E-commerce store (Magento) | not started |
 | HangryDash [DoorDash] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | DoorDash | works |
 | HooliShop [Amazon] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | Amazon | works |
-| HowToCook recipes | Shopping and food |  |  |  | R |  |  |  | 1 | HowToCook recipes | not started |
-| Kwik-E-Mart [Instacart] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | Instacart | not started |
+| HowToCook recipes | Shopping and food |  |  |  | R |  |  |  | 1 | HowToCook recipes | works |
+| Kwik-E-Mart [Instacart] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | Instacart | works |
 | TableFind [OpenTable] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | OpenTable | not started |
 | WooCommerce | Shopping and food |  |  |  | ✓ |  |  |  | 1 | WooCommerce | not started |
-| Amap | Travel, maps and delivery |  |  |  |  | R |  |  | 1 | Amap | not started |
-| Baidu Maps | Travel, maps and delivery |  |  |  |  | R |  |  | 1 | Baidu Maps | not started |
+| Amap | Travel, maps and delivery |  |  |  |  | R |  |  | 1 | Amap | works |
+| Baidu Maps | Travel, maps and delivery |  |  |  |  | R |  |  | 1 | Baidu Maps | works |
 | Booking trip planner (DTap) | Travel, maps and delivery | ✓ 25 |  |  |  |  |  |  | 1 | Booking.com | works |
 | Booking.com | Travel, maps and delivery | ✓ 14 (repo) |  |  |  |  |  |  | 1 | Booking.com | works |
 | Cheskepdia [Airbnb] | Travel, maps and delivery |  |  |  |  |  |  | ✓ | 1 | Airbnb | not started |
@@ -111,12 +111,12 @@
 | Hospital (patient visit) | Work tools | ✓ 22 |  |  |  |  |  |  | 1 | Hospital (patient visit) | not started |
 | Hugging Face | Work tools |  |  |  | R |  |  |  | 1 | Hugging Face | not started |
 | Integrations settings service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 4 |  | 1 | Integrations settings | not started |
-| Inventory service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Inventory | not started |
+| Inventory service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Inventory | works |
 | Knowledge base service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Customer service desk (ServiceNow) | works |
 | Salesforce | Work tools | ✓ 53 |  |  |  |  |  |  | 1 | Salesforce | works |
-| Scheduler service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 6 |  | 1 | Scheduler | not started |
+| Scheduler service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 6 |  | 1 | Scheduler | works |
 | SprintBoard [Jira] | Work tools |  |  |  |  |  |  | ✓ | 1 | Atlassian (Jira and Confluence) | works |
-| Telecom support desk | Work tools | ✓ 44 |  |  |  |  |  |  | 1 | Telecom support desk | not started |
+| Telecom support desk | Work tools | ✓ 44 |  |  |  |  |  |  | 1 | Telecom support desk | works |
 | Weights & Biases | Work tools |  |  |  | R |  |  |  | 1 | Weights & Biases | not started |
 | Snowflake | Databases and cloud (not a person's app) | ✓ 5 |  |  | R |  |  |  | 2 | Snowflake | not started |
 | BigQuery | Databases and cloud (not a person's app) | ✓ 11 |  |  |  |  |  |  | 1 | Google Cloud | not started |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | not started |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | not started |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 63 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 72 working |
 
 ## How to read the table
 
