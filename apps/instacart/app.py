@@ -12,9 +12,12 @@ and pays in the browser: no tool places an order, and ``navigate_to_checkout`` o
 
 The answers have the plugin's fields but for the pictures. The plugin drops what a shopper needs next, so these also say:
 
-  * search: ``item_id``, store, size, price and stock of each product; a store that is asked for by name is found too, and
-    ``total_matches`` counts all that fits, best first. Any word is enough, in the product's name, brand, size, section or
-    description or the store's name; the products with more of the words come first, then those with them in the name;
+  * search: ``item_id``, store, size, price and stock of each product, and ``total_matches``, all that fit. Any word is enough,
+    in the product's name, brand, size, section or description or the store's name. Those with more of the words come first,
+    then those with them in the name, named just so, ending in them (whole milk is milk, milk chocolate is not) or in a section
+    so named, then in the data's order. A query that has a store's whole name searches in that store only, unless another
+    store sells something so named; one of no product, such as "grocery stores", lists the stores;
+  * where the person is: ``retailers``, the stores and their delivery minimums;
   * a product's price and unit, a cart's prices and the sum of what is in stock, and an order's items and charges.
 
 Not documented, and so ours:
@@ -23,6 +26,7 @@ Not documented, and so ours:
     rounded to the cent, halves up;
   * one call changes the cart of one store, since it answers with one cart; ``quantity`` is what the cart then has, 999 at
     most. What is out of stock cannot be added. Taking out the last item deletes the cart;
+  * a cart's ``item_count`` adds up the quantities, pounds too; an order's counts its different items;
   * an item id that is not sold is named in ``not_found``, and is an error when none of those asked for is;
   * "now" is midnight, at the start of the run's date. Times are the person's own, without a zone.
 
@@ -35,20 +39,28 @@ Instacart now delivers, ``zone_id``, and
   * ``carts``, at most one for a shop: ``id``, ``shop_id``, ``updated_at`` and ``items`` (``product_id``, ``quantity``);
   * ``orders``: ``id``, ``shop_id``, ``retailer_name``, ``status``, ``created_at``, ``items`` as they were charged (``product_id``,
     ``name``, ``quantity``, ``quantity_type``, ``price``), ``charges`` by name, such as a fee, tax, tip or a promotion below zero,
-    and ``total``. A shop or product may since be gone. The person's number of orders is that of these.
+    and ``total``. A shop or product may since be gone. The person's number of orders is that of these. One that is
+    ``scheduled`` or ``in_progress`` was made at most 30 days ago.
 """
 
 import json
+import re
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 from apps import App, ToolError, hits, problem, terms
 
 MOST_OF_ONE = 999
+OPEN_DAYS = 30
 # Words of a search that name no product.
-IDLE = {"a", "an", "and", "at", "for", "from", "in", "me", "near", "of", "on", "or", "some", "the", "to", "with"}
+IDLE = {
+    *("a", "all", "an", "and", "at", "for", "from", "in", "me", "my", "near", "nearby", "of", "on", "or", "some", "the", "to", "with"),
+    *("groceries", "grocery", "retailer", "retailers", "shop", "shops", "store", "stores", "supermarket", "supermarkets"),
+}
+# What a size or a product is also called.
+ALIKE = {"gallon": "gal", "ounce": "oz", "pound": "lb", "quart": "qt", "pint": "pt", "liter": "l", "count": "ct", "barbecue": "bbq", "barbeque": "bbq"}
 
 TEXT, SOME, FLAG = {"type": "string"}, {"type": "string", "pattern": r"\S"}, {"type": "boolean"}
 ID = {"type": "string", "pattern": "^[A-Za-z0-9_]{1,40}$"}
@@ -93,6 +105,10 @@ def dollars(cents: int) -> str:
     return f"{'-' if cents < 0 else ''}${abs(cents) // 100:,}.{abs(cents) % 100:02}"
 
 
+def alike(text: str) -> str:
+    return re.sub(rf"\b({'|'.join(ALIKE)})s?\b", lambda found: ALIKE[found[1].casefold()], text, flags=re.IGNORECASE)
+
+
 def cost(line: dict[str, Any]) -> int:
     """What a line of an order was charged."""
     return int((line["price"] * Decimal(str(line["quantity"]))).quantize(Decimal(1), ROUND_HALF_UP))
@@ -124,10 +140,21 @@ class Instacart(App):
             if datetime.fromisoformat(when := row.get("created_at") or row["updated_at"]).isoformat() > self.now:
                 raise ValueError(f"{row['id']}: {when} is after the start of the run's date")
             by_id(row["items"], f"{row['id']}: items", "product_id")
+        names = {}
+        for shop in state["shops"]:
+            if names.setdefault(shop["retailer_id"], shop["retailer_name"]) != shop["retailer_name"]:
+                raise ValueError(f"shop {shop['id']}: another shop with retailer_id {shop['retailer_id']} has another retailer_name")
         for cart in state.get("carts", []):
             if wrong := [line["product_id"] for line in cart["items"] if self.item_id(cart, line) not in self.products]:
                 raise ValueError(f"cart {cart['id']}: not sold at shop {cart['shop_id']}: {wrong}")
+        oldest = (datetime.fromisoformat(self.now) - timedelta(days=OPEN_DAYS)).isoformat()
         for order in state.get("orders", []):
+            if order["status"] in ("scheduled", "in_progress") and order["created_at"] < oldest:
+                raise ValueError(f"order {order['id']}: it is {order['status']}, but was made more than {OPEN_DAYS} days ago")
+            if order["created_at"] < state["user"].get("customer_since", ""):
+                raise ValueError(f"order {order['id']}: it is older than the user's customer_since")
+            if wrong := [line["product_id"] for line in order["items"] if line["quantity_type"] == "each" and line["quantity"] % 1]:
+                raise ValueError(f"order {order['id']}: a part of an item sold by each: {wrong}")
             if order["total"] != sum(map(cost, order["items"])) + sum(order["charges"].values()):
                 raise ValueError(f"order {order['id']}: total must be the sum of its items' quantity x price and its charges")
             if order["shop_id"] in self.shops and self.shops[order["shop_id"]]["retailer_name"] != order["retailer_name"]:
@@ -146,6 +173,9 @@ class Instacart(App):
         sale = {"on_sale": True, "regular_price": dollars(product["regular_price"])} if "regular_price" in product else {}
         return {"price": dollars(product["price"]), "quantity_type": product["quantity_type"], **sale, "in_stock": product.get("in_stock", True)}
 
+    def shown_shop(self, shop: dict[str, Any]) -> dict[str, Any]:
+        return {**{key: shop[key] for key in ("retailer_name", "retailer_id")}, "shop_id": shop["id"], **({"delivery_minimum": dollars(shop["delivery_minimum"])} if "delivery_minimum" in shop else {})}
+
     # The account.
 
     def instacart__get_current_user(self) -> dict[str, Any]:
@@ -160,30 +190,36 @@ class Instacart(App):
 
     def instacart__get_location_context(self) -> dict[str, Any]:
         address = self.addresses[self.state["address_id"]]
-        return {"location": {"zone_id": self.state["zone_id"], **{key: address[key] for key in ("postal_code", "latitude", "longitude")}, "retailer_count": len(self.shops)}}
+        where = {"zone_id": self.state["zone_id"], **{key: address[key] for key in ("postal_code", "latitude", "longitude")}}
+        return {"location": {**where, "retailer_count": len(self.shops), "retailers": [self.shown_shop(shop) for shop in self.shops.values()]}}
 
     # Products.
 
     def instacart__search_products(self, query: str, limit: int = 10) -> dict[str, Any]:
-        if not (asked := terms(query)):
+        if not terms(query):
             raise ToolError(f"query {json.dumps(query, ensure_ascii=False)} has no letters or digits to search for")
-        asked = " ".join([term for term in asked if term.casefold() not in IDLE] or asked)
+        words = [term for term in terms(alike(query)) if term.casefold() not in IDLE]
         # H-E-B is also asked for as heb.
-        names = {shop["id"]: f"{shop['retailer_name']} {''.join(filter(str.isalnum, shop['retailer_name']))}" for shop in self.shops.values()}
-        found = [
-            {"term": shop["retailer_name"], "type": "retailer", "retailer_id": shop["retailer_id"], "shop_id": shop["id"]}
-            for shop in self.shops.values() if hits(asked, names[shop["id"]]) == len(terms(asked))
-        ]
+        names = {key: f"{shop['retailer_name']} {''.join(filter(str.isalnum, shop['retailer_name']))}" for key, shop in self.shops.items()}
+        named = {key for key, shop in self.shops.items() if any(hits(name, query) == len(terms(name)) > 0 for name in (shop["retailer_name"], names[key].split()[-1]))}
+        asked = " ".join(words)
+        if any(shop["id"] not in named and hits(asked, alike(product["name"]), product.get("brand", "")) == len(words) for shop, product in self.products.values()):
+            named = set()
+        if named:
+            asked = " ".join(term for term in words if not any(hits(term, names[key]) for key in named))
+        found = [{"term": shop["retailer_name"], "type": "retailer", **self.shown_shop(shop)} for key, shop in self.shops.items() if not words or key in named and not asked]
         ranked = []
-        for item_id, (shop, product) in self.products.items():
-            texts = [product["name"], *(product.get(key, "") for key in ("brand", "size", "section", "description")), names[shop["id"]]]
-            if every := hits(asked, *texts):
-                # What a name ends with is what it is: whole milk is milk, milk chocolate is not.
-                kind = hits(asked, *product["name"].partition(",")[0].split()[-1:])
+        for item_id, (shop, product) in self.products.items() if words else ():
+            if named and shop["id"] not in named:
+                continue
+            name, section = alike(product["name"]), product.get("section", "")
+            texts = [name, section, *(alike(product.get(key, "")) for key in ("brand", "size", "description")), names[shop["id"]]]
+            if (every := hits(asked, *texts)) or not asked:
+                last = re.split(r",| (?:on|with|in|for) ", name)[0].split()[-1:]
                 shown = {"term": product["name"], "type": "item", "item_id": item_id, "shop_id": shop["id"], "retailer_name": shop["retailer_name"], "brand": product.get("brand", ""), "size": product["size"], **self.shown_price(product)}
-                ranked.append(((every, hits(asked, product["name"]), kind, shown["in_stock"], -len(product["name"])), shown))
+                ranked.append(((every, hits(asked, name), hits(name, asked) == len(terms(name)), hits(asked, *last), hits(asked, section), shown["in_stock"]), shown))
         found += [shown for _, shown in sorted(ranked, key=lambda row: row[0], reverse=True)]
-        more = {"message": f"The best {limit} of {len(found)} are shown. More words, such as the store's name, narrow it."} if len(found) > limit else {} if found else {"message": "Nothing fits. Try other or fewer words."}
+        more = {"message": f"The best {limit} of {len(found)} are shown. The name of a store searches only there; more words put what has them all first."} if len(found) > limit else {} if found else {"message": "Nothing fits. Try other or fewer words."}
         return {"suggestions": found[:limit], "total_matches": len(found), **more}
 
     def instacart__get_product(self, item_ids: list[str], shop_id: str) -> dict[str, Any]:
