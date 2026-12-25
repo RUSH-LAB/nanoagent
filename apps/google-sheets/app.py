@@ -119,7 +119,7 @@ def pattern_kind(pattern: str) -> str:
     return "SCIENTIFIC" if re.search(r"[0#?]e[+-]", bare) else "TEXT" if bare == "@" else "NUMBER"
 
 
-NO_FORMULAS = "this simulation has no formulas: work the value out and write it"
+NO_FORMULAS = "formulas are not supported by this connector: work the value out and write it"
 
 
 @functools.cache
@@ -679,7 +679,7 @@ def read_format(given, where: str) -> dict:
     return given
 
 
-NO_PATTERN = "the simulation cannot show a number in this pattern, see guides/formats: at most 200 characters and 5 of %, with every quote and bracket closed"
+NO_PATTERN = "this number pattern is not supported by this connector: use one of https://developers.google.com/workspace/sheets/api/guides/formats, with at most 200 characters and 5 of %, and every quote and bracket closed"
 
 
 def a1(row: int, column: int) -> str:
@@ -933,7 +933,7 @@ class Book:
             for item in sheet.items["protectedRanges"]:
                 editors = item.get("editors", {})
                 if unknown := [*(set(editors.get("users", [])) - set(data["people"])), *(set(editors.get("groups", [])) - set(data["groups"]))]:
-                    raise bad(f"the editors of a protected range of {sheet.title} must be people and groups the data knows, not {', '.join(sorted(unknown))}")
+                    raise bad(f"the editors of a protected range of {sheet.title} must be existing accounts and groups, not {', '.join(sorted(unknown))}")
         names = [table.get("name", "").lower() for sheet in self.sheets for table in sheet.items["tables"]]
         if "" in names or len(set(names)) < len(names):
             raise bad("the tables must have different names")
@@ -955,7 +955,7 @@ class Book:
     def check_item(self, sheet: Sheet, name: str, item: dict) -> None:
         """A sheet's table or protected range is on it, and holds nothing the app would pass over."""
         if odd := item.keys() & {"namedRangeId", *(["tableId"] if name != "tables" else [])}:
-            raise bad(f"the simulation takes no {sorted(odd)[0]} in one of the {name}: give a range")
+            raise bad(f"a {sorted(odd)[0]} in one of the {name} is not supported by this connector: give a range")
         if item.get("range", {}).get("sheetId") != sheet.id:
             raise bad(f"one of the {name} of {sheet.title} must have a range on it")
         if name != "tables":
@@ -1101,7 +1101,7 @@ class Book:
                 start, end = table["range"]["startColumnIndex"], table["range"]["endColumnIndex"]
                 after = point.span(start, end)
                 if after and after[1] - after[0] != end - start:
-                    raise bad(f"the simulation cannot add or take away columns of the table {table['name']!r}: change its range with updateTable first")
+                    raise bad(f"adding or taking away columns of the table {table['name']!r} this way is not supported by this connector: change its range with updateTable first")
                 if after:
                     for held in table["columnProperties"]:
                         held["columnIndex"] = point(start + held["columnIndex"]) - after[0]
@@ -1310,7 +1310,7 @@ RULES = FILTERS | {"TEXT_IS_EMAIL": 0, "TEXT_IS_URL": 0, "DATE_IS_VALID": 0, "ON
 def check_condition(condition: dict, kinds: dict) -> None:
     kind, count = condition.get("type"), len(condition.get("values", []))
     if kind in ("CUSTOM_FORMULA", "ONE_OF_RANGE") or any(given.get("userEnteredValue", "")[:1] == "=" for given in condition.get("values", [])):
-        raise bad(f"a condition of type {kind}: {'this simulation has no lists taken from a range: use ONE_OF_LIST' if kind == 'ONE_OF_RANGE' else 'this simulation has no formulas'}")
+        raise bad(f"a condition of type {kind}: {'a list taken from a range is not supported by this connector: use ONE_OF_LIST' if kind == 'ONE_OF_RANGE' else 'formulas are not supported by this connector: use a type that compares with a plain value'}")
     if kind not in kinds or (kinds[kind] != count if kinds[kind] is not None else kind == "ONE_OF_LIST" and not count or kind == "BOOLEAN" and count > 2):
         raise bad(f"a condition of type {kind} with {count} values is not one that can be here")
     for given in condition.get("values", []):
@@ -1327,7 +1327,7 @@ def check_filter(specs: list[dict]) -> None:
     for spec in specs:
         criteria = spec.get("filterCriteria", {})
         if not {"columnIndex", "filterCriteria"} <= spec.keys() or criteria.keys() - {"hiddenValues", "condition"}:
-            raise bad("a filterSpec needs a columnIndex and, as filterCriteria, hiddenValues or a condition: the simulation does not filter by color")
+            raise bad("a filterSpec needs a columnIndex and, as filterCriteria, hiddenValues or a condition: filtering by color is not supported by this connector")
         if "condition" in criteria:
             check_condition(criteria["condition"], FILTERS)
 
@@ -1350,13 +1350,13 @@ def hidden_rows(book: Book, sheet: Sheet, on: date) -> set[int]:
 # The requests of update_spreadsheet (reference/rest/v4/spreadsheets/request).
 
 REFUSED = {
-    **dict.fromkeys(("addDataSource", "updateDataSource", "deleteDataSource", "refreshDataSource", "cancelDataSourceRefresh"), "it needs a Google Cloud project"),
-    "autoFill": "how Sheets continues a series is not documented", **dict.fromkeys(("createDeveloperMetadata", "updateDeveloperMetadata", "deleteDeveloperMetadata"), "it keeps no developer metadata"),
-    **dict.fromkeys(("addChart", "updateChartSpec", "addSlicer", "updateSlicerSpec", "deleteEmbeddedObject", "updateEmbeddedObjectPosition", "updateEmbeddedObjectBorder"), "it has no charts or slicers"),
-    **dict.fromkeys(("addDimensionGroup", "deleteDimensionGroup", "updateDimensionGroup"), "it has no groups of rows or columns"),
-    **dict.fromkeys(("addFilterView", "updateFilterView", "deleteFilterView", "duplicateFilterView"), "it has no filter views: use setBasicFilter"),
-    **dict.fromkeys(("addBanding", "updateBanding", "deleteBanding"), "it has no alternating colors"),
-    "autoResizeDimensions": "it does not measure texts: use updateDimensionProperties", "updateBorders": "use repeatCell with userEnteredFormat.borders", "randomizeRange": "it has nothing random",
+    **dict.fromkeys(("addDataSource", "updateDataSource", "deleteDataSource", "refreshDataSource", "cancelDataSourceRefresh"), "a data source needs a Google Cloud project"),
+    "autoFill": "write the values with update_values", **dict.fromkeys(("createDeveloperMetadata", "updateDeveloperMetadata", "deleteDeveloperMetadata"), "write it in cells"),
+    **dict.fromkeys(("addChart", "updateChartSpec", "addSlicer", "updateSlicerSpec", "deleteEmbeddedObject", "updateEmbeddedObjectPosition", "updateEmbeddedObjectBorder"), "charts and slicers are made in Sheets itself"),
+    **dict.fromkeys(("addDimensionGroup", "deleteDimensionGroup", "updateDimensionGroup"), "hide rows or columns with updateDimensionProperties"),
+    **dict.fromkeys(("addFilterView", "updateFilterView", "deleteFilterView", "duplicateFilterView"), "use setBasicFilter"),
+    **dict.fromkeys(("addBanding", "updateBanding", "deleteBanding"), "use repeatCell with userEnteredFormat.backgroundColorStyle"),
+    "autoResizeDimensions": "use updateDimensionProperties with a pixelSize", "updateBorders": "use repeatCell with userEnteredFormat.borders", "randomizeRange": "write the rows in the order you want with update_values",
 }
 DELIMITERS = {"COMMA": ",", "SEMICOLON": ";", "PERIOD": ".", "SPACE": " "}
 SIZES = {"ROWS": 21, "COLUMNS": 100}
@@ -1512,9 +1512,9 @@ class Edits(Requests):
             cell["userEnteredFormat"] = copy.deepcopy(form)
         named = {path[0] for path in paths}
         if odd := named - {"*", *WRITTEN}:
-            raise bad(f"the simulation cannot write the field {sorted(odd)[0]} of a cell")
+            raise bad(f"writing the field {sorted(odd)[0]} of a cell is not supported by this connector: it writes {', '.join(WRITTEN)}")
         if odd := given.keys() & {"pivotTable", "dataSourceTable", "dataSourceFormula", "chipRuns"}:
-            raise bad(f"the simulation does not have a cell's {sorted(odd)[0]}")
+            raise bad(f"a cell's {sorted(odd)[0]} is not supported by this connector: write plain values")
         value = cell.pop("userEnteredValue", None)
         self.assign(cell, given, [path for path in paths if path[0] != "userEnteredValue"])
         cell = {key: item for key, item in cell.items() if key in WRITTEN and key != "userEnteredValue"}
@@ -1702,7 +1702,7 @@ class Edits(Requests):
         """What a paste of the type takes from each cell of a box, by its place in it."""
         kind = "PASTE_NORMAL" if kind is None else kind
         if kind == "PASTE_CONDITIONAL_FORMATTING":
-            raise bad("the simulation does not paste conditional formats: use addConditionalFormatRule")
+            raise bad("pasting conditional formats is not supported by this connector: use addConditionalFormatRule")
         found = {}
         for row, column in places_in(box):
             cell = copy.deepcopy(sheet.cells.get((row, column), {}))
@@ -1781,7 +1781,7 @@ class Edits(Requests):
     def pasteData(self, given: dict) -> None:
         self.need(given, "coordinate", "data")
         if given.get("html"):
-            raise bad("the simulation does not paste HTML: use a delimiter")
+            raise bad("pasting HTML is not supported by this connector: use a delimiter")
         if given.get("type", "PASTE_NORMAL") not in ("PASTE_NORMAL", "PASTE_VALUES", "PASTE_FORMULA", "PASTE_NO_BORDERS") or len(given.get("delimiter", "")) != 1 or given["delimiter"] in '\r\n"':
             raise bad("it needs a delimiter of one character, and a type that pastes values")
         sheet, top, left = self.book.place(given["coordinate"])
@@ -1795,7 +1795,7 @@ class Edits(Requests):
         kind = given.get("delimiterType")
         delimiter = given.get("delimiter") if kind == "CUSTOM" else DELIMITERS.get(kind)
         if box[3] - box[1] != 1 or not delimiter:
-            raise bad("it needs a source of one column and a delimiterType with its delimiter; the simulation has no AUTODETECT")
+            raise bad("it needs a source of one column and a delimiterType with its delimiter; AUTODETECT is not supported by this connector")
         for row in range(box[0], box[2]):
             value = sheet.cells.get((row, box[1]), {}).get("userEnteredValue", {}).get("stringValue", "")
             if delimiter in value:
@@ -1840,7 +1840,7 @@ class Edits(Requests):
         for spec in given.get("sortSpecs", []):
             column = spec.get("dimensionIndex", 0)
             if spec.keys() - {"dimensionIndex", "sortOrder"} or not box[1] <= column < box[3]:
-                raise bad("a sortSpec takes a dimensionIndex, a column of the range, and a sortOrder: the simulation does not sort by color")
+                raise bad("a sortSpec takes a dimensionIndex, a column of the range, and a sortOrder: sorting by color is not supported by this connector")
             keys.append(([sheet.value(row, column) for row in range(box[0], box[2])], spec.get("sortOrder") != "DESCENDING"))
         if not keys:
             raise bad("sortSpecs is required")
@@ -1913,7 +1913,7 @@ class Edits(Requests):
         sheet, dimension, start, end = self.lines(given)
         paths = [("pixelSize",), ("hiddenByUser",)] if given.get("fields") == "*" else self.paths(given, "DimensionProperties")
         if odd := [path[0] for path in paths if path[0] not in ("pixelSize", "hiddenByUser")]:
-            raise bad(f"the simulation cannot write the field {odd[0]}")
+            raise bad(f"the field {odd[0]} is not supported by this connector: it writes pixelSize and hiddenByUser")
         properties = given.get("properties", {})
         if properties.get("pixelSize", 1) < 0:
             raise bad("pixelSize must not be negative")
@@ -1951,7 +1951,7 @@ class Edits(Requests):
 
     def set_properties(self, sheet: Sheet, properties: dict, paths: list) -> None:
         if properties.get("sheetType", "GRID") != "GRID" or "dataSourceSheetProperties" in properties:
-            raise bad("the simulation has only sheets of the type GRID")
+            raise bad("a sheet of another type than GRID is not supported by this connector")
         now = {"rowCount": sheet.rows, "columnCount": sheet.columns} | {key: sheet.settings[key] for key in GRID if key in sheet.settings}
         whole_now = {key: value for key, value in sheet.settings.items() if key not in GRID} | {"gridProperties": now}
         self.assign(whole_now, properties, [path for path in paths if path[0] not in ("sheetType", "dataSourceSheetProperties")])
@@ -2021,9 +2021,9 @@ class Edits(Requests):
         properties, paths = given.get("properties", {}), self.paths(given, "SpreadsheetProperties")
         fields = set(properties) if paths == [("*",)] else {path[0] for path in paths}
         if odd := fields - {"title", "timeZone", "locale"}:
-            raise bad(f"the simulation cannot change a spreadsheet's {sorted(odd)[0]}")
+            raise bad(f"changing a spreadsheet's {sorted(odd)[0]} is not supported by this connector: it changes title and timeZone")
         if "locale" in fields and properties.get("locale") != "en_US":
-            raise bad("the simulation has only the locale en_US")
+            raise bad("another locale than en_US is not supported by this connector")
         if "title" in fields:
             if not properties.get("title"):
                 raise bad("title must not be empty")
@@ -2077,7 +2077,7 @@ class Edits(Requests):
         self.need(given, "filter")
         made = self.filter(given["filter"])
         if made.keys() - {"range", "filterSpecs"}:
-            raise bad("the simulation's filter takes a range, and filterSpecs or criteria; to sort, use sortRange")
+            raise bad("a filter with more than a range, and filterSpecs or criteria, is not supported by this connector: to sort, use sortRange")
         self.area(made)[0].filter = made
 
     def clearBasicFilter(self, given: dict) -> None:

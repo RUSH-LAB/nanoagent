@@ -373,7 +373,7 @@ def shown_thread(thread: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]
 class Requests:
     """A batch update of Google's Docs or Sheets API. A kind of request is the method of its name, which takes the request
     and returns its reply, if it has one. ``types`` are the API's types, as schemas() gives them, and ``refused`` {a kind the
-    app lacks: why}."""
+    app lacks: what works instead, or why}."""
 
     def __init__(self, app: App, types: dict[str, Any], refused: dict[str, str], comments: list[dict[str, Any]], suggestions: list[dict[str, Any]] | None = None) -> None:
         self.app, self.types, self.refused, self.me = app, types, refused, app.state["user"]
@@ -385,7 +385,7 @@ class Requests:
             raise bad(f"Invalid requests[{at}]: it must have exactly one kind of request, not {', '.join(request) or 'none'}")
         [(kind, given)] = request.items()
         if kind in self.refused:
-            raise bad(f"Invalid requests[{at}]: the simulation does not have {kind}: {self.refused[kind]}")
+            raise bad(f"Invalid requests[{at}]: {kind} is not supported by this connector: {self.refused[kind]}")
         if (name := f"{kind[:1].upper()}{kind[1:]}Request") not in self.types or name == f"{kind}Request":
             raise bad(f"Invalid JSON payload received. Unknown name \"{kind}\" at 'requests[{at}]': Cannot find field.")
         if found := problem({"$ref": f"#/$defs/{name}"}, given, kind, self.types):
@@ -408,7 +408,7 @@ class Requests:
     def finder(self, sought: str, given: dict[str, Any]) -> re.Pattern[str]:
         """What finds a text, given with matchCase or not, in others."""
         if given.get("searchByRegex"):
-            raise bad("searchByRegex: this simulation has no regular expressions: give the text itself, in several requests if need be")
+            raise bad("searchByRegex: regular expressions are not supported by this connector: give the text itself, in several requests if need be")
         return re.compile(re.escape(sought), 0 if given.get("matchCase") else re.IGNORECASE)
 
     def fresh(self, used: set[Any], kind: type) -> Any:

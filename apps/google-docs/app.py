@@ -254,7 +254,7 @@ def line(units: list[Unit], at: int) -> int:
 def blocks(units: list[Unit], at: int = 0, depth: int = 0) -> list[Block]:
     """The blocks from ``at`` to the end of the segment, or of the cell. A ToolError when they are not whole."""
     if depth > DEEPEST:
-        raise bad(f"the simulation has tables in tables {DEEPEST} deep and no more")
+        raise bad(f"tables nested more than {DEEPEST} deep are not supported by this connector")
     found = []
     while at < len(units) and units[at].kind not in ("row", "cell", "end"):
         start, kind = at, units[at].kind
@@ -444,7 +444,7 @@ def paragraph_item(units: list[Unit]):
 def body_units(items: list, depth: int = 0) -> list[Unit]:
     units = []
     if depth > DEEPEST:
-        raise bad(f"the simulation has tables in tables {DEEPEST} deep and no more")
+        raise bad(f"tables nested more than {DEEPEST} deep are not supported by this connector")
     for item in items:
         if not isinstance(item, dict) or not item.keys() & {"table", "section"}:
             units += paragraph_units(item)
@@ -660,7 +660,7 @@ class Doc:
             raise bad(f"{json.dumps(unit.value)}: a person must have an email, and a richLink a uri and a title")
         for link in links(unit):
             if "bookmark" in link or "bookmarkId" in link:
-                raise bad("the simulation has no bookmarks")
+                raise bad("a link to a bookmark is not supported by this connector: link to a tab, or to a heading that has a headingId")
 
     def nowhere(self) -> list[dict]:
         """The tabs, {tabId}, and the headings, {id, tabId}, that links lead to and the document no longer has."""
@@ -708,7 +708,7 @@ def merged_cells(units: list[Unit], table: Block) -> list[tuple[int, int, int, i
 def shown_date(given: dict) -> str:
     """What a date shows."""
     if given.get("locale", "en") != "en":
-        raise bad("the simulation shows dates in the locale en only")
+        raise bad("a date in another locale than en is not supported by this connector")
     try:
         at = datetime.fromisoformat(given["timestamp"])
         if at.tzinfo is None:
@@ -728,11 +728,12 @@ def shown_date(given: dict) -> str:
 
 
 REFUSED = {
-    **dict.fromkeys(("createDropdownDefinition", "deleteDropdownDefinition", "insertDropdown", "updateDropdownDefinitionProperties", "updateDropdownProperties"), "it has no dropdowns"),
-    **dict.fromkeys(("createNamedRange", "deleteNamedRange", "replaceNamedRangeContent"), "it has no named ranges"),
-    **dict.fromkeys(("updateNamedStyle", "updateSectionStyle", "updateTableColumnProperties", "updateTableRowStyle"), "it does not change the look of named styles, sections, columns and rows"),
-    "deletePositionedObject": "it has no drawings and no images",
-    **dict.fromkeys(("insertInlineImage", "replaceImage"), "it has no network to fetch an image from"),
+    **dict.fromkeys(("createDropdownDefinition", "deleteDropdownDefinition", "insertDropdown", "updateDropdownDefinitionProperties", "updateDropdownProperties"), "write the choice as text"),
+    **dict.fromkeys(("createNamedRange", "deleteNamedRange", "replaceNamedRangeContent"), "name a place by its index, or find it by its text with replaceAllText"),
+    "updateNamedStyle": "use updateParagraphStyle and updateTextStyle on the text itself", "updateSectionStyle": "use updateDocumentStyle for the whole document",
+    **dict.fromkeys(("updateTableColumnProperties", "updateTableRowStyle"), "use updateTableCellStyle"),
+    "deletePositionedObject": "drawings and images stay as they are",
+    **dict.fromkeys(("insertInlineImage", "replaceImage"), "insert a text with a link to the image"),
 }
 # What cannot be suggested, as the guide on suggestions says, and what the simulation does not suggest.
 NEVER = {"addDocumentTab", "deleteFooter", "deleteHeader", "deleteTab", "updateDocumentTabProperties"}
@@ -756,7 +757,7 @@ class Edits(Requests):
         sound({"$ref": f"#/$defs/{kind[0].upper()}{kind[1:]}Request"}, given, kind)
         self.id = None
         if self.suggesting and kind in NEVER | NOT_HERE:
-            raise bad("it is not supported in the write mode SUGGEST" if kind in NEVER else "the simulation makes no suggestion of it")
+            raise bad("it is not supported in the write mode SUGGEST" if kind in NEVER else "suggesting it is not supported by this connector: describe the change with insertComment")
         if self.suggesting and kind not in COMMENTING | {"acceptSuggestion"}:
             self.id = f"suggest.{self.thread_id()}"
             self.mine = {thread["id"] for thread in self.doc.suggestions if thread["posts"][0]["author"] == self.me and thread.get("status", "OPEN") == "OPEN"}
@@ -1049,7 +1050,7 @@ class Edits(Requests):
         found = re.search(r"^https://(?:docs|drive)\.google\.com/.*(?:/d/|/folders/|[?&]id=)([\w-]+)", uri)
         file = self.app.drive.items.get(found.group(1)) if found else None
         if file is None or not self.app.drive.may(file, "reader"):
-            raise bad(f"the simulation can only insert a rich link to a file of Drive that the person can open, not {uri!r}")
+            raise bad(f"a rich link to {uri!r} is not supported by this connector, only one to a file of Drive you can open: for another address, link a text with updateTextStyle")
         self.put(given, "richLink", {"uri": uri, "title": file["name"], "mimeType": file["mimeType"]})
 
     def createFootnote(self, given: dict) -> dict:
@@ -1136,7 +1137,7 @@ class Edits(Requests):
         like = at - 1 if after else at
         merged = merged_cells(tab.segments[id], table)
         if self.id and any(one[side] < at < one[side + 2] for one in merged):
-            raise bad("the simulation makes no suggestion that changes merged cells")
+            raise bad("suggesting a change of merged cells is not supported by this connector: describe it with insertComment")
         if side:
             for _, cells in rows:
                 cells.insert(at, self.empty(cells[like][0], [cell[0] for cell in cells]))
@@ -1156,7 +1157,7 @@ class Edits(Requests):
         start, end, merged = box[side], box[side + 2], merged_cells(tab.segments[id], table)
         if self.id:
             if any(one[side] < end and start < one[side + 2] for one in merged):
-                raise bad("the simulation makes no suggestion that changes merged cells")
+                raise bad("suggesting a change of merged cells is not supported by this connector: describe it with insertComment")
             cells = [cell for row, (_, _, held) in enumerate(table.rows) for column, cell in enumerate(held) if start <= (row, column)[side] < end]
             return self.take(tab, id, {at for cell in cells for at in range(cell[0], cell[1])}, True)
         rows, moved = self.grid(tab, id, table), []
