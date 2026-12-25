@@ -15,10 +15,11 @@ c6becae0, MIT: files.stone, sharing.stone), whose words for each error are used 
     folder goes into itself. delete:2: a folder goes with all in it;
   * list_revisions, restore: the versions of a file by its path, deleted ones too, at most 100; any of them can be written
     back. developers.dropbox.com/dbx-file-access-guide: ``rev:`` and a version's rev is a path to read it by;
+  * help.dropbox.com/delete-restore/version-history-overview: a version that was replaced or deleted is kept for the days in KEPT;
   * list_shared_links: the links of a path are its own and those of the folders it is in; without a path, all;
   * help.dropbox.com/share/set-link-permissions: a password or an end for a link needs one of the plans in LINK_PLANS, and a
     link past its end does not work. SharedLinkSettingsError: an end in the past is refused;
-  * help.dropbox.com/view-edit/search: a search looks at names, and, with any plan but Basic, at contents;
+  * help.dropbox.com/view-edit/search: a search looks at names, and, with any plan but Basic, at contents. SearchV2Arg: a query has at most 1,000 characters;
   * dropbox.com/developers/reference/content-hash.
 
 Where Dropbox documents nothing, or the connector would mislead, the choice made here is this:
@@ -30,16 +31,16 @@ Where Dropbox documents nothing, or the connector would mislead, the choice made
     before contents, then the newest. The operators of dropbox.com's search (type:, AND) are refused;
   * the connector gives an existing link back also when other settings are asked for, and drops settings it cannot read: both
     are refused here, and so is an existing link that has expired;
-  * the connector decodes as base64 any text that could be it, such as Done. Here only what decodes to text is, and base64 of a
-    file that is not text is refused;
+  * the connector decodes as base64 any text that could be it, such as Done. Here a text is kept as it was sent, and base64 of
+    200 characters or more is refused;
   * a file the data gives no contents but only a size cannot be downloaded. A path has at most 1,000 characters;
   * an error is marked as one, where the connector sends it in a form MCP does not know;
-  * a folder's id is made from its path. No shared folders, no limit of space, and no end to how long versions are kept.
+  * a folder's id is made from its path. No shared folders and no limit of space.
 
-The data file: ``user``, the account's email; ``plan``, one of PLANS; ``folders``, the path of every folder; ``files``, each
+The data file: ``user``, the account's email; ``plan``, one of those in KEPT; ``folders``, the path of every folder; ``files``, each
 with ``path``, ``rev`` (9 or more hexadecimal digits), ``modified`` (UTC, 2026-02-02T10:14:09Z, not after now) and either
 ``content``, its text, or ``size`` in bytes and maybe ``content_hash``; maybe ``history``, the versions that are no longer
-current, those of files deleted or moved away too, in the same form, the oldest first; and maybe ``shared_links``, each with
+current, those of files deleted or moved away too, in the same form and with ``replaced``, when each ceased to be, the first to go first; and maybe ``shared_links``, each with
 ``url``, ``path`` and maybe ``expires`` and ``password``. A path is written as /Taxes/2025, its folders as they are in ``folders``.
 """
 
@@ -54,7 +55,8 @@ from urllib.parse import quote
 from apps import App, ToolError, hits, problem, terms
 
 LINK_PLANS = ("professional", "essentials", "standard", "business", "business plus", "advanced", "enterprise")
-PLANS = ("basic", "plus", "family", *LINK_PLANS)
+# How many days a version is kept after it was replaced, by plan.
+KEPT = dict.fromkeys(("basic", "plus", "family"), 30) | dict.fromkeys(LINK_PLANS[:4], 180) | dict.fromkeys(LINK_PLANS[4:], 365)
 MOST_PATH = 1000
 BLOCK = 4 * 1024 * 1024  # content-hash
 TEXT, TIME = {"type": "string"}, {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
@@ -64,13 +66,11 @@ def shape(needed: dict, maybe: dict) -> dict:
     return {"type": "object", "properties": needed | maybe, "required": list(needed), "additionalProperties": False}
 
 
-FILES = {"type": "array", "items": shape(
-    {"path": TEXT, "rev": TEXT | {"pattern": "^[0-9a-f]{9,}$"}, "modified": TIME},
-    {"content": TEXT, "size": {"type": "integer", "minimum": 0}, "content_hash": TEXT | {"pattern": "^[0-9a-f]{64}$"}},
-)}
+FILE = {"path": TEXT, "rev": TEXT | {"pattern": "^[0-9a-f]{9,}$"}, "modified": TIME}
+CONTENTS = {"content": TEXT, "size": {"type": "integer", "minimum": 0}, "content_hash": TEXT | {"pattern": "^[0-9a-f]{64}$"}}
 DATA = shape(
-    {"user": TEXT, "plan": TEXT | {"enum": list(PLANS)}, "folders": {"type": "array", "items": TEXT}, "files": FILES},
-    {"history": FILES, "shared_links": {"type": "array", "items": shape({"url": TEXT | {"pattern": "^https://"}, "path": TEXT}, {"expires": TIME, "password": TEXT | {"minLength": 1}})}},
+    {"user": TEXT, "plan": TEXT | {"enum": list(KEPT)}, "folders": {"type": "array", "items": TEXT}, "files": {"type": "array", "items": shape(FILE, CONTENTS)}},
+    {"history": {"type": "array", "items": shape(FILE | {"replaced": TIME}, CONTENTS)}, "shared_links": {"type": "array", "items": shape({"url": TEXT | {"pattern": "^https://"}, "path": TEXT}, {"expires": TIME, "password": TEXT | {"minLength": 1}})}},
 )
 # The API's error summaries, by their last parts, and what its specification says of each; after a semicolon, our advice.
 ERRORS = {
@@ -79,14 +79,14 @@ ERRORS = {
     "not_found": "There is nothing at the given path; dropbox_list and dropbox_search show the paths there are",
     "not_file": "We were expecting a file, but the given path refers to something that isn't a file",
     "not_folder": "We were expecting a folder, but the given path refers to something that isn't a folder",
-    "conflict/file": "There's a file in the way; delete it first or choose another path",
+    "conflict/file": "There's a file in the way; choose another path",
     "conflict/folder": "There's a folder in the way; choose another path",
     "conflict/file_ancestor": "There's a file at an ancestor path, so we couldn't create the required parent folders",
     "cant_move_folder_into_itself": "You cannot move a folder into itself",
     "duplicated_or_nested_paths": "There are duplicated/nested paths among from_path and to_path",
     "invalid_revision": "The revision is invalid. It may not exist or may point to a deleted file; dropbox_get_revisions lists a file's revisions",
     "settings_error/invalid_settings": "The given settings are invalid",
-    "settings_error/not_authorized": "User is not allowed to modify the settings of this link; the account's plan has no passwords and expiration times for links, so create the link without settings",
+    "settings_error/not_authorized": "User is not allowed to modify the settings of this link; the account's plan has no passwords and expiration times for links, and a link without them is open to anyone who has it",
     "shared_link_already_exists": "The shared link already exists",
 }
 
@@ -133,21 +133,12 @@ def folder_id(path: str) -> str:
     return "id:" + base64.urlsafe_b64encode(hashlib.sha256(key(path).encode()).digest())[:22].decode()
 
 
-def uploaded(content: str) -> str:
-    """The text of an upload, which may come as base64."""
+def encoded(content: str) -> bool:
+    """Whether an upload is so long a run of base64 that it is no text."""
     try:
-        data = base64.b64decode(content, validate=True)
+        return len(content) >= 200 and bool(base64.b64decode(content, validate=True))
     except ValueError:
-        return content
-    try:
-        text = data.decode()
-    except UnicodeDecodeError:
-        text = "\0"
-    if not re.search(r"[\0-\x08\x0b\x0c\x0e-\x1f\x7f]", text):
-        return text
-    if len(content) >= 200:
-        raise ToolError("upload failed: the content is base64 of a file that is not text. Only text files can be uploaded here")
-    return content
+        return False
 
 
 def shown(value: dict | list) -> str:
@@ -176,9 +167,17 @@ class Dropbox(App):
         self.versions = {file["rev"]: file for file in versions}
         if len(self.versions) != len(versions):
             raise ValueError("files, history: two have the same rev")
+        gone = {}
+        for file in self.state.get("history", []):
+            replaced = datetime.fromisoformat(file["replaced"])
+            if not max(gone.get(key(file["path"]), file["modified"]), file["modified"]) <= file["replaced"] <= self.now:
+                raise ValueError(f"history: {file['path']} of {file['modified']} was replaced before that or before the version above it, or after the start of the run's date")
+            if (datetime.fromisoformat(self.now) - replaced).days > KEPT[self.state["plan"]]:
+                raise ValueError(f"history: {file['path']} was replaced on {file['replaced']}, and the plan {self.state['plan']} keeps versions for {KEPT[self.state['plan']]} days")
+            gone[key(file["path"])] = file["replaced"]
         links = self.state.get("shared_links", [])
-        if len({link["url"] for link in links}) != len(links):
-            raise ValueError("shared_links: two have the same url")
+        if len({link["url"] for link in links}) != len(links) or len({link["path"] for link in links}) != len(links):
+            raise ValueError("shared_links: two have the same url or path")
         for link in links:
             if link["path"] not in (self.folders.get(key(link["path"])), self.files.get(key(link["path"]), {}).get("path")):
                 raise ValueError(f"shared_links: there is no {link['path']}")
@@ -262,6 +261,7 @@ class Dropbox(App):
     def retire(self, file: dict) -> None:
         """The file is not at its path any more; its versions stay."""
         self.state["files"].remove(file)
+        file["replaced"] = self.now
         self.state.setdefault("history", []).append(file)
         del self.files[key(file["path"])]
 
@@ -319,7 +319,9 @@ class Dropbox(App):
     def dropbox_search(self, query: str, path: str = "") -> str:
         if not query:
             raise ToolError("query parameter is required")
-        if re.search(r"\b(?:AND|OR|NOT)\b|\b(?:before|after|type|title):", query):
+        if len(query) > 1000:
+            raise ToolError("search failed: invalid_argument/: the query has more than 1,000 characters. Search for a few words")
+        if re.search(r"\b(?:before|after|type|title):", query) or query != query.upper() and re.search(r"\b(?:AND|OR|NOT)\b", query):
             raise ToolError("search failed: invalid_argument/: search operators such as type:, before: and AND are not supported. Search for words, or list a folder with dropbox_list")
         if not terms(query):
             raise ToolError("search failed: invalid_argument/: the query has no word to search for")
@@ -345,7 +347,9 @@ class Dropbox(App):
     def dropbox_upload(self, path: str, content: str, mode: str) -> str:
         if not path or not content:
             raise ToolError(f"{'content' if path else 'path'} parameter is required")
-        return self.write(path, {"content": uploaded(content)}, "upload failed: ", "path", mode == "overwrite", True)
+        if encoded(content):
+            raise ToolError("upload failed: the content is base64. Send the text itself; only text files can be uploaded here")
+        return self.write(path, {"content": content}, "upload failed: ", "path", mode == "overwrite", True)
 
     def write(self, path: str, contents: dict, tool: str, target: str, replaces: bool, renames: bool) -> str:
         """A file's contents written to ``path``. The same contents there write nothing; for others, ``replaces``, or ``renames`` it."""
@@ -404,17 +408,16 @@ class Dropbox(App):
         shared, link = found if isinstance(found, str) else found["path"], {}
         if unknown := set(settings or {}) - {"expires", "password"}:
             raise failure(tool, "settings_error/invalid_settings", f"There are only expires and password, not {', '.join(sorted(unknown))}")
+        settings = {field: value for field, value in (settings or {}).items() if value != ""}
         if settings and self.state["plan"] not in LINK_PLANS:
             raise failure(tool, "settings_error/not_authorized")
-        if settings and "expires" in settings:
+        if "expires" in settings:
             link["expires"] = self.end(settings["expires"], tool)
-        if settings and "password" in settings:
-            if not settings["password"]:
-                raise failure(tool, "settings_error/invalid_settings", "The password is empty")
+        if "password" in settings:
             link["password"] = settings["password"]
         if there := next((known for known in self.state.get("shared_links", []) if known["path"] == shared), None):
             if link or there.get("expires", self.now) < self.now:
-                raise failure(tool, "shared_link_already_exists", f"It is {there['url']}{', which has expired' if not link else ''}. To replace it, revoke it with dropbox_revoke_shared_link, then create the new one")
+                raise failure(tool, "shared_link_already_exists", f"It is {there['url']}{', which has expired' if not link else ''}. To replace it, revoke it with dropbox_revoke_shared_link, after which it stops working for everyone who has it, then create the new one")
             return shown({"url": there["url"], "path": path})
         while (url := self.url(shared)) in {known["url"] for known in self.state.get("shared_links", [])}:
             pass
@@ -458,7 +461,7 @@ class Dropbox(App):
         tool = "failed to get revisions: "
         if not path:
             raise ToolError("path parameter is required")
-        if not legal(path):
+        if not legal(path := self.trimmed(path)):
             raise failure(tool, "path/malformed_path")
         old = [file for file in reversed(self.state.get("history", [])) if key(file["path"]) == key(path)]
         versions = [self.files[key(path)], *old] if key(path) in self.files else old
