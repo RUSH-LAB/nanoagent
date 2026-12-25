@@ -1,0 +1,660 @@
+{
+  "serverInfo": {
+    "name": "venmo",
+    "title": "Venmo CLI",
+    "version": "0.0.31"
+  },
+  "instructions": "Unofficial Venmo client. Each tool is one `venmo` CLI command with the same arguments, and returns that command's JSON envelope: {command, ok, data} on success or {command, ok: false, error: {code, category, message, exit_code, outcome}, context, partial_result} on failure.\n\nAuthentication happens only in a terminal. If a tool fails with error.code authentication_required or credential_error, ask the user to run `venmo auth login` in their own terminal. Never ask the user for their login identifier, password, v_id or device ID, bearer token, or SMS verification code.\n\nResolve exact usernames, IDs, amounts, funding sources, and visibility with read tools, and ask the user whenever more than one interpretation remains.\n\nCalling a tool that changes Venmo state performs the change. Each such tool accepts dry_run: dry_run=true validates the call and returns the exact plan without performing it; use it when a preview is wanted.\n\nNever retry a failed mutation blindly. error.outcome is not_performed, partial, completed, or unknown. For unknown, check activity_list, requests_list, and the official Venmo app before doing anything else.\n\nIf Venmo requires SMS verification for a payment or request, the tool fails because it cannot prompt. Ask the user to run the same command in their own terminal.",
+  "tools": [
+    {
+      "name": "pay_options",
+      "title": "venmo pay options",
+      "description": "List payment options and copyable source IDs",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo pay options",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "pay_user",
+      "title": "venmo pay user",
+      "description": "Pay one person\n\nWithout `source`, payment uses a peer-eligible Venmo balance source when the available balance covers the amount; otherwise it selects the unique default or sole eligible external peer method. `source` submits that exact peer-eligible balance, bank, or card ID and never silently substitutes another source. `protect` explicitly tags an eligible personal-profile payment as a purchase; Venmo may deduct a seller fee, the tag generally cannot be removed, and tagging does not guarantee item coverage.\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Positive USD amount with at most two fractional digits",
+            "type": "string"
+          },
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without creating the payment",
+            "type": "boolean"
+          },
+          "note": {
+            "description": "Non-empty payment note",
+            "type": "string"
+          },
+          "protect": {
+            "default": false,
+            "description": "Request Venmo Purchase Protection for an eligible purchase",
+            "type": "boolean"
+          },
+          "recipient": {
+            "description": "Exact username with an optional leading @",
+            "type": "string"
+          },
+          "source": {
+            "description": "Peer-eligible source ID from `pay_options`",
+            "type": "string"
+          },
+          "visibility": {
+            "default": "private",
+            "description": "Visibility of the created payment",
+            "enum": [
+              "private",
+              "friends",
+              "public"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient",
+          "amount",
+          "note"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo pay user",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "friends_list",
+      "title": "venmo friends list",
+      "description": "List visible friends of the active account or another personal profile",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": "10",
+            "description": "Server request page size (maximum 50)",
+            "type": "string"
+          },
+          "offset": {
+            "default": "0",
+            "description": "Zero-based friend-list offset",
+            "type": "string"
+          },
+          "user": {
+            "description": "Exact username whose visible friends should be listed",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo friends list",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "friends_add",
+      "title": "venmo friends add",
+      "description": "Send or accept a friend request according to the current relationship\n\nThis command follows Venmo's native relationship semantics: it sends a request for a nonfriend and accepts an incoming request. It never retries automatically.\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without changing the friendship",
+            "type": "boolean"
+          },
+          "username": {
+            "description": "Exact username with an optional leading @",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo friends add",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "friends_remove",
+      "title": "venmo friends remove",
+      "description": "Remove a friend or cancel an outgoing friend request\n\nThis command follows Venmo's native relationship semantics: it removes an established friend or cancels an outgoing request. It does not decline incoming requests and never retries automatically.\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without changing the friendship",
+            "type": "boolean"
+          },
+          "username": {
+            "description": "Exact username with an optional leading @",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo friends remove",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "users_search",
+      "title": "venmo users search",
+      "description": "Search for Venmo users",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": "10",
+            "description": "Server request page size (maximum 50)",
+            "type": "string"
+          },
+          "offset": {
+            "default": "0",
+            "description": "Zero-based user-search offset",
+            "type": "string"
+          },
+          "query": {
+            "description": "Username (with optional @) or multi-word search text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo users search",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "users_info",
+      "title": "venmo users info",
+      "description": "Show information about one Venmo user",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "username": {
+            "description": "Username with an optional leading @",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo users info",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "balance",
+      "title": "venmo balance",
+      "description": "Show the Venmo wallet balance",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo balance",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "activity_list",
+      "title": "venmo activity list",
+      "description": "List recent activity",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "before_id": {
+            "description": "Fetch activity before this endpoint-native token",
+            "type": "string"
+          },
+          "limit": {
+            "default": "10",
+            "description": "Server request page size (maximum 50)",
+            "type": "string"
+          },
+          "user": {
+            "description": "Exact personal-profile username whose visible activity should be listed",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo activity list",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "activity_info",
+      "title": "venmo activity info",
+      "description": "Show information about one activity record",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "activity_id": {
+            "description": "Canonical activity ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "activity_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo activity info",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "activity_comments_list",
+      "title": "venmo activity comments list",
+      "description": "List activity comments",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "activity_id": {
+            "description": "Canonical activity ID",
+            "type": "string"
+          },
+          "limit": {
+            "default": "10",
+            "description": "Number of comments to display (maximum 50)",
+            "type": "string"
+          },
+          "offset": {
+            "default": "0",
+            "description": "Zero-based offset into the complete embedded comment collection",
+            "type": "string"
+          }
+        },
+        "required": [
+          "activity_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo activity comments list",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "activity_comments_add",
+      "title": "venmo activity comments add",
+      "description": "Add a comment to one activity record\n\nComments must contain non-whitespace text and cannot exceed 2000 characters. The command performs an authoritative activity preflight and never retries automatically.\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "activity_id": {
+            "description": "Canonical activity ID",
+            "type": "string"
+          },
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without adding the comment",
+            "type": "boolean"
+          },
+          "message": {
+            "description": "Comment text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "activity_id",
+          "message"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo activity comments add",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "activity_comments_remove",
+      "title": "venmo activity comments remove",
+      "description": "Remove one comment from an activity record\n\nThe command reads the activity first and fails if the comment is not on it, so `dry_run` reports a missing comment. After the removal it reads the activity again to confirm the comment is gone. It never retries automatically.\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "activity_id": {
+            "description": "Canonical ID of the activity the comment is on",
+            "type": "string"
+          },
+          "comment_id": {
+            "description": "Canonical comment ID shown by `activity_comments_list`",
+            "type": "string"
+          },
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without removing the comment",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "activity_id",
+          "comment_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo activity comments remove",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "requests_list",
+      "title": "venmo requests list",
+      "description": "List pending requests involving the active account",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "before": {
+            "description": "Fetch pending requests before this endpoint-native token",
+            "type": "string"
+          },
+          "direction": {
+            "default": "all",
+            "description": "Filter by the request's direction",
+            "enum": [
+              "all",
+              "incoming",
+              "outgoing"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "default": "10",
+            "description": "Server request page size before local direction filtering (maximum 50)",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo requests list",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "requests_create",
+      "title": "venmo requests create",
+      "description": "Create a request after validation and confirmation\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Positive USD amount with at most two fractional digits",
+            "type": "string"
+          },
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without creating the request",
+            "type": "boolean"
+          },
+          "note": {
+            "description": "Non-empty request note",
+            "type": "string"
+          },
+          "recipient": {
+            "description": "Exact username with an optional leading @",
+            "type": "string"
+          },
+          "visibility": {
+            "default": "private",
+            "description": "Visibility of the created request",
+            "enum": [
+              "private",
+              "friends",
+              "public"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "recipient",
+          "amount",
+          "note"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo requests create",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "requests_accept",
+      "title": "venmo requests accept",
+      "description": "Accept an incoming request after authoritative validation and confirmation\n\nAcceptance is an unprotected personal payment by default. Without `source`, it uses a peer-eligible Venmo balance source when available balance covers the request; otherwise it selects the unique default or sole eligible external peer method. `source` submits that exact peer-eligible balance, bank, or card ID and never silently substitutes another source. Any explicit source or `protect` uses the modern approval route. `protect` turns on Venmo Purchase Protection; Venmo deducts its disclosed seller fee from the amount the recipient receives.\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without accepting the request",
+            "type": "boolean"
+          },
+          "protect": {
+            "default": false,
+            "description": "Turn on Purchase Protection; its seller fee is deducted from recipient proceeds",
+            "type": "boolean"
+          },
+          "request_id": {
+            "description": "Canonical incoming request ID",
+            "type": "string"
+          },
+          "source": {
+            "description": "Peer-eligible source ID from `pay_options`",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo requests accept",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "requests_decline",
+      "title": "venmo requests decline",
+      "description": "Decline an incoming request without sending money\n\nDeclining sends no money.\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without declining the request",
+            "type": "boolean"
+          },
+          "request_id": {
+            "description": "Canonical incoming request ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo requests decline",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "requests_cancel",
+      "title": "venmo requests cancel",
+      "description": "Cancel an outgoing request without sending money\n\nCancellation sends no money and cannot reverse a completed payment.\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without cancelling the request",
+            "type": "boolean"
+          },
+          "request_id": {
+            "description": "Canonical outgoing request ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo requests cancel",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "requests_info",
+      "title": "venmo requests info",
+      "description": "Show information about one open request",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "description": "Canonical request ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo requests info",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "transfer_options",
+      "title": "venmo transfer options",
+      "description": "Show current outbound transfer eligibility without moving money",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo transfer options",
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "transfer_out",
+      "title": "venmo transfer out",
+      "description": "Transfer Venmo balance to the unique selected standard bank destination\n\nExact lowercase `all` resolves once from a fresh available-balance snapshot, excludes on-hold funds, and is not an atomic account drain. This tool supports only standard bank cash-out; instant, debit, manual destination selection, and challenge continuation remain unavailable.\n\nChanges Venmo state: calling this tool performs the change. Set dry_run=true to validate and return the exact plan without performing it. If a call fails, read error.outcome before doing anything else and never retry unless it is not_performed. If it is unknown, check activity_list, requests_list, and the official Venmo app.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Positive USD amount, or `all` to use the fresh available-balance snapshot",
+            "type": "string"
+          },
+          "dry_run": {
+            "default": false,
+            "description": "Complete preflight and show details without creating the transfer",
+            "type": "boolean"
+          },
+          "speed": {
+            "default": "standard",
+            "description": "Transfer speed; defaults to standard, the only currently accepted value",
+            "enum": [
+              "standard"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "venmo transfer out",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
