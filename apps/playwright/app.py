@@ -9,11 +9,12 @@ Left out is what needs a real browser: scripts, screenshots, coordinates, draggi
 by name: a target that is not a ref, a regex, a file to save to, boxes, isolated contexts, other mouse buttons, keys but Enter, and what a page's script does.
 
 What a form sends, and when, follows https://html.spec.whatwg.org/multipage/form-control-infrastructure.html. Checked before are required, min, max,
-maxlength and the form of a number, a date or a time; not step, minlength, pattern or the form of an email or a url: a ``when`` can lead to an error page.
+minlength, maxlength, step and the form of a number, a date, a time or an email; not pattern or the form of a url: a ``when`` can lead to an error page.
 
 Where the real one would differ, or nothing is documented, the choice made here is this:
 * no style sheet is read: hidden is what has ``hidden``, an inline display:none or visibility:hidden, or is in a closed <details> or <dialog>. An element has
-  a ref when it holds a text or a thing such as a field or a picture. Refs count a page's elements in order, with gaps, and stay the same;
+  a ref when it holds a text or a thing such as a field or a picture. Refs are fPeE, element E of the case's page P, and stay the same, where
+  the real ones count anew at each load;
 * a snapshot comes in the answer. The real server writes the one after a click to a file, which the agent could not read;
 * a call that fails changes nothing: the page stays, and of a form filled in part, no field. A form that is not valid is an error with the words Chrome shows
   beside the field, and a text longer than a field takes is refused, not cut;
@@ -24,10 +25,11 @@ Where the real one would differ, or nothing is documented, the choice made here 
 The data: ``pages``, as in apps/web-pages: each {url, title, type, content}, maybe with ``date`` and ``description``, not shown here. A page of an error has
 its HTTP ``status``, 400 or more, and type and content only when the site sends a page with it. ``forms`` says what a POST does: {url, opens, maybe when}. The
 first whose ``url`` is the form's action, and whose ``when``, {field: value}, is all in what was sent, leads to the page at ``opens``; the last of an address
-has no ``when``. ``sent`` then has each POST, {url, page, fields, opens}, ``page`` the one the form is on; a field sent more than once has a list.
-``bookmarks``, each {url, title}, and ``visited``, each {url, title, date}, the oldest first, may be there from the start. ``tabs``, each {history, at}, are
-the open ones, ``current`` the one in front; a page in a history is {url, maybe fields and focus}: each field used, by its ref, with its text, whether it is
-checked (or a <details> open), or the places of its chosen options.
+has no ``when``. With the ``method`` get, it names the page that answers to any query at ``url`` that has no page of its own, as a search without results.
+``sent`` then has each POST, {url, page, fields, opens}, ``page`` the one the form is on; a field sent more than once has a list. ``bookmarks``, each {url,
+title}, and ``visited``, each {url, title, date}, the oldest first, may be there from the start. ``tabs``, each {history, at}, are the open ones, ``current``
+the one in front; a page in a history is {url, maybe fields and focus}: each field used, by its ref, with its text, whether it is checked (or a <details>
+open), or the places of its chosen options.
 
 To store a real page, see apps/web-pages. Before saving it, mark what its style sheets hide, in the browser's console:
 document.querySelectorAll("body *").forEach(e => { if (getComputedStyle(e).display == "none") e.hidden = true })
@@ -38,10 +40,11 @@ import json
 import re
 from contextlib import suppress
 from datetime import date, datetime
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from functools import lru_cache, partial
 from html.parser import HTMLParser
 from http import HTTPStatus
+from string import punctuation
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit
 
 from apps import App, ToolError, hits, problem
@@ -59,11 +62,13 @@ ERRORS = [int(status) for status in HTTPStatus if status >= 400]
 PAGE = {"date": TEXT, "description": TEXT, "type": {"enum": TYPES}, "content": TEXT, "status": {"enum": ERRORS}}
 ENTRY, URL, LINK = record({"url": TEXT}, {"fields": USED, "focus": TEXT}), {"url": TEXT, "opens": TEXT}, {"url": TEXT, "title": TEXT}
 LISTS = {
-    "pages": record(LINK, PAGE), "forms": record(URL, {"when": SENT}), "sent": record(URL | {"page": TEXT, "fields": SENT}), "bookmarks": record(LINK),
-    "visited": record(LINK | {"date": TEXT}), "tabs": record({"history": {"type": "array", "items": ENTRY}, "at": PLACE}),
+    "pages": record(LINK, PAGE), "forms": record(URL, {"when": SENT, "method": {"enum": ["get", "post"]}}),
+    "sent": record(URL | {"page": TEXT, "fields": SENT}), "bookmarks": record(LINK), "visited": record(LINK | {"date": TEXT}),
+    "tabs": record({"history": {"type": "array", "items": ENTRY}, "at": PLACE}),
 }
 DATA = record({"pages": {}}, {name: {"type": "array", "items": item} for name, item in LISTS.items()} | {"current": PLACE})
 BLANK = "about:blank"
+EMAIL = re.compile(r"[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d]([a-z\d-]*[a-z\d])?(\.[a-z\d]([a-z\d-]*[a-z\d])?)*", re.IGNORECASE | re.ASCII)
 # The most levels a page's elements may nest: more than a real page has, and few enough for Python's recursion.
 DEEPEST = 120
 TRACKING = re.compile(r"(utm_\w*|fbclid|gclid)$")
@@ -132,7 +137,7 @@ class Element:
         if tag == "button":
             self.type = asked if asked in ("button", "reset") else "submit"
         elif tag == "input":
-            self.type = asked if asked in {*INPUTS, *TYPED, *FORMS, "hidden"} else "text"
+            self.type = asked if asked in {*INPUTS, *TYPED, *FORMS, "hidden", "color"} else "text"
 
     def elements(self) -> "list[Element]":
         return [child for child in self.children if isinstance(child, Element)]
@@ -159,7 +164,7 @@ class Element:
 class Document(HTMLParser):
     """The HTML page at ``address``: its elements, ``all`` in order, by their ``refs`` and by their ``ids``, and the ``labels`` of each field."""
 
-    def __init__(self, content: str, address: str) -> None:
+    def __init__(self, content: str, address: str, prefix: str) -> None:
         super().__init__()
         self.body = self.last = Element("body", {}, None)
         self.base = address
@@ -167,9 +172,15 @@ class Document(HTMLParser):
         self.close()
         self.all = [self.body, *self.body.all()]
         self.ids = {one.given.get("id", ""): one for one in reversed(self.all)}
-        self.refs = {f"e{at}": one for at, one in enumerate((one for one in self.all if one.tag not in NEVER), 1)}
+        self.refs = {f"{prefix}e{at}": one for at, one in enumerate((one for one in self.all if one.tag not in NEVER), 1)}
         for ref, one in self.refs.items():
             one.ref = ref
+        # Of radio buttons of one name in one form, the last that is checked is.
+        last = {(self.owner(one), one.given.get("name") or one): one for one in self.all if one.type == "radio" and "checked" in one.given}
+        lasts = set(last.values())
+        for one in self.all:
+            if one.type == "radio" and "checked" in one.given and one not in lasts:
+                del one.given["checked"]
         self.labels = [(one, self.labelled(one)) for one in self.all if one.tag == "label"]
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -234,8 +245,21 @@ class View:
         self.gone, self.sizes, self.derived = {}, {}, set()
 
     def value(self, one: Element) -> str:
-        said = one.text().replace("\r\n", "\n").removeprefix("\n") if one.tag == "textarea" else flat(one.text())
-        return self.used.get(one.ref, said if one.tag == "textarea" else one.given.get("value", said))
+        """The text of a field, as a browser cleans it, or the value of an option or a button."""
+        text = one.text().replace("\r\n", "\n").removeprefix("\n") if one.tag == "textarea" else flat(one.text()) if one.tag == "option" else ""
+        text = self.used.get(one.ref, text if one.tag == "textarea" else one.given.get("value", text))
+        if one.type == "color":
+            return text.lower() if re.fullmatch("#[0-9a-f]{6}", text, re.IGNORECASE) else "#000000"
+        if one.type != "range":
+            return text
+        low, high, step = (number(one.given.get(key)) for key in ("min", "max", "step"))
+        low, step = low or Decimal(0), Decimal(1) if step is None or step <= 0 else step
+        high = max(low, Decimal(100) if high is None else high)
+        at = min(max(low + (high - low) / 2 if (at := number(text)) is None else at, low), high)
+        if one.given.get("step") != "any":
+            steps = ((at - low) / step).to_integral_value(ROUND_HALF_UP)
+            at = low + step * (steps if low + step * steps <= high else steps - 1)
+        return format(at.normalize(), "f")
 
     @staticmethod
     def options(select: Element) -> list[Element]:
@@ -271,9 +295,13 @@ class View:
         """Whether ``one`` takes room on the page."""
         if one not in self.sizes:
             select = one.nearest("select") if one.tag in ("option", "optgroup") else None
-            self.sizes[one] = not self.hidden(one) and (select.listbox() if select else one.tag in SIZED or any(
+            self.sizes[one] = not self.hidden(one) and (select.listbox() if select else one.tag in SIZED or self.pressed(one) or any(
                 not child.isspace() if isinstance(child, str) else self.sized(child) for child in one.children))
         return self.sizes[one]
+
+    def pressed(self, one: Element) -> bool:
+        """Whether a click does something to ``one``, by its role or its script."""
+        return one.tag == "summary" or "onclick" in one.given or self.role(one) in PRESSED
 
     def role(self, one: Element) -> str:
         asked = next((role for role in one.given.get("role", "").lower().split() if role in VALID), "")
@@ -311,7 +339,7 @@ class View:
         named, ``within`` it, or as a ``label``, which is all read, and heard also when it is itself ``unseen``."""
         given, tag, role, title = one.given, one.tag, self.role(one), one.given.get("title", "")
         mute = self.hidden(one) or any(holder.given.get("aria-hidden", "").lower() == "true" for holder in one.up())
-        if one in seen or tag != "title" and (tag in NEVER or mute and not unseen):
+        if one in seen or tag != "title" and (tag in NEVER or mute and not unseen) or tag == "img" and role in ("none", "presentation"):
             return ""
         by = [found for name in given.get("aria-labelledby", "").split() if (found := self.page.ids.get(name))] if how != "label" else []
         if by and (said := " ".join(self.reads(label, "label", True, seen) for label in by)).strip():
@@ -328,12 +356,13 @@ class View:
         if tag in ("input", "img", "textarea", "select"):
             usual = {"submit": "Submit", "reset": "Reset", "image": "Submit", "file": "Choose File"}.get(one.type, given.get("placeholder", ""))
             return given.get("alt", "").strip() or one.type in ("button", "submit", "reset") and given.get("value", "").strip() or title or usual
-        said = given.get("label", "") if tag in ("option", "optgroup") else ""
+        said, named = given.get("label", "") if tag in ("option", "optgroup") else "", False
         if not said and (role in FROM_CONTENT or how == "within" and role in WITHIN or how == "label" or tag == "summary"):
             for child in one.children if tag != "details" or self.on(one) else one.elements():
                 part = child if isinstance(child, str) else self.reads(child, "label" if how == "label" else "within", unseen, seen)
                 said += part if isinstance(child, str) or child.tag in INLINE else f" {part} "
-            if how == "self" and said.strip():
+                named = named or not isinstance(child, str) and bool(part.strip()) and not self.unmarked(child)
+            if how == "self" and named:
                 self.derived.add(one)
         return said if said.strip() or how != "self" and said else title
 
@@ -361,14 +390,19 @@ class View:
                 at.children.append(child)
         at.children.append(around)
 
+    def unmarked(self, one: Element) -> bool:
+        """Whether ``one`` is only a text in the line."""
+        return self.role(one) in ("", "generic") and one.tag in INLINE and [type(child) for child in one.children] == [str]
+
     def node(self, one: Element, pointer: bool) -> Node | None:
         role, given = "iframe" if one.tag == "iframe" else self.role(one) or "generic", one.given
-        if role in ("presentation", "none") or role == "generic" and one.tag in INLINE and [type(child) for child in one.children] == [str]:
+        if role in ("presentation", "none") or self.unmarked(one):
             return None
         node = Node(role, self.name(one))
         node.active, node.derived = one.ref == self.entry.get("focus", self.page.body.ref), one in self.derived and role not in ("columnheader", "rowheader")
         if self.sized(one):
-            node.ref, node.pointer = one.ref, pointer
+            # A <summary> of an icon alone is kept, as what a click acts on.
+            node.ref, node.pointer = one.ref, pointer or one.tag == "summary" and not (one.text().strip() or any(map(self.sized, one.elements())))
         states = ("checked", "expanded", "invalid", "pressed", "required", "selected", "hidden", "level")
         aria = {key: given.get(f"aria-{key}", "").strip().lower() for key in states}
         if one.type in ("checkbox", "radio"):
@@ -462,12 +496,15 @@ def number(text: str | None) -> Decimal | None:
 def unfit(one: Element, text: str) -> str:
     """Why the input or textarea ``one`` cannot hold ``text``; empty when it can."""
     if one.type in FORMS and text:
-        with suppress(ValueError):
-            if datetime.strptime(text, FORMS[one.type]).strftime(FORMS[one.type]) == text:
-                return ""
+        for form in (FORMS[one.type], FORMS[one.type] + ":%S" * ("%M" in FORMS[one.type])):
+            with suppress(ValueError):
+                if datetime.strptime(text, form).strftime(form) == text:
+                    return ""
         return f"Malformed value: a {one.type} is written {datetime(2026, 1, 31, 9, 30).strftime(FORMS[one.type])}"
     if one.type in ("number", "range"):
         return f"Cannot type text into input[type={one.type}]" if text and number(text) is None else ""
+    if one.type == "color":
+        return "" if re.fullmatch("#[0-9a-f]{6}", text, re.IGNORECASE) else "Malformed value: a color is written #1a2b3c"
     if one.type not in {*TYPED, *FORMS, "textarea"}:
         return f'Input of type "{one.type}" cannot be filled'
     most = number(one.given.get("maxlength"))
@@ -484,17 +521,29 @@ def flaw(view: View, one: Element, fields: list[Element]) -> str:
     if missing and any("required" in other.given for other in group):
         usual = {"radio": "select one of these options", "checkbox": "check this box if you want to proceed", "select": "select an item in the list"}
         return f"Please {usual.get(one.type, 'fill out this field')}."
-    if one.type in FORMS or one.type in ("number", "range"):
+    if value and one.type == "email" and not all(EMAIL.fullmatch(part.strip()) for part in (value.split(",") if "multiple" in given else [value])):
+        return "Please enter an email address."
+    least = number(given.get("minlength")) if one.type in {*TYPED, "textarea"} - {"number", "range"} and one.ref in view.used and value else None
+    if least is not None and len(value) < least:
+        return f"Please lengthen this text to {least} characters or more (you are currently using {len(value)} characters)."
+    if one.type in FORMS or one.type == "number":
         at, low, high = (number(text) if one.type not in FORMS else text or None for text in (value, given.get("min"), given.get("max")))
         if at is not None and (low is not None and at < low or high is not None and at > high):
             return f"Value must be from {low if low is not None else 'any'} to {high if high is not None else 'any'}."
+        step = number(given.get("step")) or 1
+        if one.type == "number" and at is not None and given.get("step") != "any":
+            between = (at - (low if low is not None else number(given.get("value")) or 0)) / (step if step > 0 else 1)
+            return "" if between == between.to_integral_value() else "Please enter a valid value: it is not a whole number of steps."
+        if len(value.partition(":")[2]) > 2 and "step" not in given:
+            return "Please enter a valid value: it has no seconds."
     return ""
 
 
 def joined(base: str, link: str) -> str:
-    """The whole address of ``link`` on the page at ``base``."""
+    """The whole address of ``link`` on the page at ``base``, as a browser writes it."""
+    link = re.sub(r"[\t\r\n]", "", link.strip())
     try:
-        return urljoin(base, re.sub(r"[\t\r\n]", "", link.strip()))
+        return address(urljoin(base, link) + "#" * link.endswith("#"))[0]
     except ValueError:
         return link
 
@@ -506,9 +555,11 @@ def address(url: str) -> tuple[str, tuple]:
     if parts.scheme not in ("http", "https") or not host or re.search(r"[\s<>\"\\^`{|}%:]", host):
         raise ValueError(f"{url!r} is not the address of a web page")
     host += f":{parts.port}" if parts.port not in (None, 80 if parts.scheme == "http" else 443) else ""
-    path, query, fragment = (quote(part, "%/:=&?~+!$,;'@()*[]") for part in (parts.path or "/", parts.query, parts.fragment))
+    coded = ((parts.path or "/", '"#<>?`{}^'), (parts.query, "\"#<>'"), (parts.fragment, '"<>`'))
+    path, query, fragment = (quote(part, "".join(set(punctuation) - set(those))) for part, those in coded)
     asked = sorted(pair for pair in parse_qsl(parts.query, keep_blank_values=True, max_num_fields=1000) if not TRACKING.match(pair[0]))
-    return parts._replace(netloc=host, path=path, query=query, fragment=fragment).geturl(), (host.removeprefix("www.") + unquote(path).rstrip("/"), *asked)
+    written = parts._replace(netloc=host, path=path, query=query, fragment=fragment).geturl() + "#" * (url.strip().endswith("#") and not fragment)
+    return written, (host.removeprefix("www.") + unquote(path).rstrip("/"), *asked)
 
 
 def js(*texts: str) -> str:
@@ -523,7 +574,7 @@ class Playwright(App):
             raise ValueError(wrong)
         for name in (*LISTS, "current"):
             self.state.setdefault(name, [] if name in LISTS else 0)
-        tabs, self.pages, self.rules = self.state["tabs"], {}, {}
+        tabs, self.pages, self.rules, self.others = self.state["tabs"], {}, {}, {}
         for page in self.state["pages"]:
             url, key, content = page["url"], address(page["url"])[1], page.get("content")
             if key in self.pages or urlsplit(url).fragment or not flat(page["title"]):
@@ -534,8 +585,13 @@ class Playwright(App):
             if content:
                 self.view({"url": url})
         for rule in self.state["forms"]:
-            self.stored(rule["opens"])
-            self.rules.setdefault(address(rule["url"])[1], []).append(rule)
+            page, key = self.stored(rule["opens"]), address(rule["url"])[1]
+            if rule.get("method") != "get":
+                self.rules.setdefault(key, []).append(rule)
+            elif len(key) > 1 or key[0] in self.others or "when" in rule:
+                raise ValueError(f"the get form {rule['url']} is there twice, or has a query or a when")
+            else:
+                self.others[key[0]] = page
         for rules in self.rules.values():
             if [rule for rule in rules if not rule.get("when")] != rules[-1:]:
                 raise ValueError(f"the forms sent to {rules[0]['url']}: the last, and only the last, has no when")
@@ -566,9 +622,13 @@ class Playwright(App):
             if not right:
                 raise ValueError(f"{view.entry['url']}: {ref} is no element, or no field that can hold {used!r}")
 
+    def found(self, key: tuple) -> dict:
+        """The page at the address ``key``, or the one that answers there to what the case has no page for; empty when there is none."""
+        return self.pages.get(key) or (self.others.get(key[0], {}) if len(key) > 1 else {})
+
     def stored(self, url: str) -> dict:
         """The page at ``url``, which a browser can show."""
-        page = self.pages.get(address(url)[1], {})
+        page = self.found(address(url)[1])
         if "content" not in page:
             raise ValueError(f"no page is stored for {url}")
         return page
@@ -576,7 +636,9 @@ class Playwright(App):
     def view(self, entry: dict) -> View:
         page = {"type": "text/html", "content": ""} if entry["url"] == BLANK else self.stored(entry["url"])
         content = page["content"] if page["type"] == "text/html" else f"<pre>{html.escape(page['content'])}</pre>"
-        return View(document(content, entry["url"].partition("#")[0]), entry)
+        # As in a real browser, where each page loaded has refs of its own, one of another page is not found here.
+        prefix = f"f{list(self.pages).index(address(page['url'])[1]) + 1}" if entry["url"] != BLANK else ""
+        return View(document(content, entry["url"].partition("#")[0], prefix), entry)
 
     def rule(self, key: tuple, fields: dict) -> str | None:
         """Where a POST of ``fields`` to the address ``key`` leads; None when the case does not say."""
@@ -607,13 +669,14 @@ class Playwright(App):
         now = tab["history"][tab["at"]]
         if url != BLANK:
             written, key = self.reach(url, call)
-            if "content" not in (page := self.pages.get(key, {})):
+            if "content" not in (page := self.found(key)):
                 why = f"ERR_HTTP_RESPONSE_CODE_FAILURE at {written} (HTTP status {page['status']})" if page else f"ERR_CONNECTION_TIMED_OUT at {written}"
                 raise refused(f"{call}: net::{why}\nCall log:\n  - navigating to {shown(url)}, waiting until \"domcontentloaded\"")
             _, mark, place = written.partition("#")
             # A place on the page that is open already: nothing is loaded.
-            stays = place and now["url"] != BLANK and address(now["url"])[1] == key and "fields" in now
-            entry = {"url": address(page["url"])[0] + mark + place} | ({"fields": dict(now["fields"])} if stays else {})
+            stays = mark and now["url"] != BLANK and address(now["url"])[1] == key and "fields" in now
+            whole = address(page["url"])[0] if key in self.pages else written.partition("#")[0]
+            entry = {"url": whole + mark + place} | ({"fields": dict(now["fields"])} if stays else {})
             self.state["visited"].append({"url": entry["url"], "title": flat(page["title"]), "date": self.today.isoformat()})
         tab["history"] = [*(tab["history"][: tab["at"] + 1] if now["url"] != BLANK else []), entry]
         tab["at"] = len(tab["history"]) - 1
@@ -720,7 +783,7 @@ class Playwright(App):
     def find(view: View, target: str) -> Element:
         """The element whose ref is ``target``."""
         if not re.fullmatch(r"(f\d+)?e\d+", target, re.ASCII):
-            raise refused(f'"{target}" is not a valid target. A selector is not supported by this connector: use a ref from the page snapshot (e.g. "e5").')
+            raise refused(f'"{target}" is not a valid target. A selector is not supported by this connector: use a ref from the page snapshot (e.g. "f1e5").')
         one = view.page.refs.get(target)
         if one is None or not view.sized(one):
             raise refused(f"Ref {target} not found in the current page snapshot. Try capturing new snapshot.")
@@ -752,7 +815,7 @@ class Playwright(App):
             if at.tag == "summary" and at.parent.tag == "details" or at.type in ("checkbox", "radio"):
                 state = at.parent if at.tag == "summary" else at
                 self.use(view, state, at.type == "radio" or view.on(state) == twice)
-            elif at.tag in ("button", "a") or at.type in INPUTS or at.tag not in FIELDS and ("onclick" in at.given or view.role(at) in PRESSED):
+            elif at.tag in ("button", "a") or at.type in INPUTS or at.tag not in FIELDS and view.pressed(at):
                 raise unsupported("Uploading a file" if at.type == "file" else f"Pressing {shown(view.name(at))}, which is not a link and sends no form,")
             elif at.tag not in FIELDS:
                 continue
@@ -782,9 +845,11 @@ class Playwright(App):
         one = self.field(view, target, call)
         if one.tag not in ("input", "textarea"):
             raise refused(f"{call}: Error: Element is not an <input>, <textarea> or [contenteditable] element")
-        text = text.replace("\r\n", "\n") if one.tag == "textarea" else re.sub(r"[\r\n]", "", text)
+        text = text.replace("\r\n", "\n") if one.tag == "textarea" else re.sub(r"\r\n|\r|\n", " ", text)
         text = text.strip() if one.type in ("email", "url", "number", *FORMS) else text
-        text = view.value(one) + text if call != "locator.fill" and one.type in {*TYPED, "textarea"} else text
+        if call != "locator.fill" and one.type in {*TYPED, "textarea"}:
+            # The caret is before what the page came with, and after what was typed.
+            text = view.value(one) + text if one.ref in view.used else text + view.value(one)
         if wrong := unfit(one, text):
             raise refused(f"{call}: Error: {wrong}")
         self.use(view, one, text)
@@ -890,7 +955,7 @@ class Playwright(App):
             found = [page for page in saved if address(page["url"])[1] == key]
             if bool(found) == (action == "add"):
                 raise refused(f"{written} is {'already' if found else 'not'} bookmarked")
-            saved.remove(found[0]) if found else saved.append({"url": written, "title": flat(title) or flat(self.pages.get(key, {}).get("title", written))})
+            saved.remove(found[0]) if found else saved.append({"url": written, "title": flat(title) or flat(self.found(key).get("title", written))})
         return self.answer("\n".join(f"- [{page['title']}]({page['url']})" for page in saved) or "No bookmarks.", snapshot=False)
 
     def browser_history(self, query: str = "") -> str:
