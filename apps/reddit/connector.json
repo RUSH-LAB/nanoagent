@@ -1,0 +1,617 @@
+{
+  "serverInfo": {
+    "name": "Reddit MCP Server",
+    "version": "2.14.7"
+  },
+  "tools": [
+    {
+      "name": "who_am_i",
+      "description": "Return the authenticated user's profile.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_user_info",
+      "description": "Return a Reddit user's profile (karma, cake day, avatar, bio).\n\nArgs:\n  username: Username lookup (optional if ``user_id`` is given).\n  user_id: Numeric user id (optional if ``username`` given).\n\nIf both are omitted and the caller is authenticated, returns the\nauthenticated user's profile.",
+      "inputSchema": {
+        "properties": {
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_user_posts",
+      "description": "List all posts authored by a user, across every subreddit.\n\nUnlike the membership-scoped home feed, this returns the author's posts\nregardless of which subreddits the caller has joined. With both args omitted\nand an authenticated caller, returns the caller's own posts.\n\nArgs:\n  username: Author username (optional if ``user_id`` is given).\n  user_id: Numeric author id (optional if ``username`` is given).\n  limit: Max rows (1-200, default 25).\n  sort: ``new`` (default), ``hot``, ``top`` or ``rising``.",
+      "inputSchema": {
+        "properties": {
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 25,
+            "type": "integer"
+          },
+          "sort": {
+            "default": "new",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_user_comments",
+      "description": "Return comments authored by a user.\n\nArgs:\n  username: Username to inspect. Defaults to authenticated user.\n  limit: Max rows (default 50).",
+      "inputSchema": {
+        "properties": {
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 50,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_frontpage_posts",
+      "description": "Return the personalized home-feed (authenticated) or global front-page.\n\nArgs:\n  limit: Max rows (1-100, default 25).\n  sort: ``hot`` (default), ``new``, ``top`` or ``rising``.",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "default": 25,
+            "type": "integer"
+          },
+          "sort": {
+            "default": "hot",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_subreddit_hot_posts",
+      "description": "Top hot posts in a subreddit.\n\nArgs:\n  subreddit: Name without the ``r/`` prefix, e.g. ``python``.\n  limit: Max rows (default 25).",
+      "inputSchema": {
+        "properties": {
+          "subreddit": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "subreddit"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_subreddit_new_posts",
+      "description": "Newest posts in a subreddit.\n\nArgs:\n  subreddit: Name without the ``r/`` prefix.\n  limit: Max rows (default 25).",
+      "inputSchema": {
+        "properties": {
+          "subreddit": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "subreddit"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_subreddit_top_posts",
+      "description": "Top posts in a subreddit.\n\nArgs:\n  subreddit: Name without the ``r/`` prefix.\n  limit: Max rows (default 25).\n  time: ``hour``, ``day``, ``week``, ``month``, ``year`` or ``all`` (default).",
+      "inputSchema": {
+        "properties": {
+          "subreddit": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "type": "integer"
+          },
+          "time": {
+            "default": "all",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subreddit"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_subreddit_info",
+      "description": "Return subreddit metadata (display name, members, rules).\n\nArgs:\n  name: Subreddit name with or without ``r/`` prefix.",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_joined_subreddits",
+      "description": "List subreddits the authenticated user has joined.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "join_subreddit",
+      "description": "Join a subreddit idempotently.\n\nArgs:\n  subreddit: Name with or without ``r/`` prefix.",
+      "inputSchema": {
+        "properties": {
+          "subreddit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subreddit"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "leave_subreddit",
+      "description": "Leave a subreddit.",
+      "inputSchema": {
+        "properties": {
+          "subreddit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subreddit"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "search",
+      "description": "Search posts, subreddits or users.\n\nArgs:\n  query: Search query string (REQUIRED).\n  type: ``posts`` (default) | ``subreddits`` | ``users``.\n  limit: Max rows (default 25).",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "type": {
+            "default": "posts",
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_posts",
+      "description": "Search Reddit posts, optionally within one subreddit.\n\nArgs:\n  query: Search query string.\n  subreddit: Optional subreddit filter.\n  sort: ``relevance`` (default), ``hot``, ``top``, ``new`` or ``comments``.\n  time_filter: ``hour``, ``day``, ``week``, ``month``, ``year`` or ``all`` (default).\n  limit: Max rows.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "subreddit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "sort": {
+            "default": "relevance",
+            "type": "string"
+          },
+          "time_filter": {
+            "default": "all",
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_post_content",
+      "description": "Fetch a post with its top-level comments.\n\nArgs:\n  post_id: Numeric post id (REQUIRED).",
+      "inputSchema": {
+        "properties": {
+          "post_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "post_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_post_comments",
+      "description": "Fetch all comments for a post.\n\nArgs:\n  post_id: Numeric post id (REQUIRED).\n  sort: ``best`` (default), ``top``, ``new`` or ``old``.",
+      "inputSchema": {
+        "properties": {
+          "post_id": {
+            "type": "integer"
+          },
+          "sort": {
+            "default": "best",
+            "type": "string"
+          }
+        },
+        "required": [
+          "post_id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_post",
+      "description": "Submit a new post (text or link) to a subreddit.\n\nArgs:\n  subreddit: Subreddit name (with or without ``r/`` prefix).\n  title: Post title (REQUIRED).\n  content: Selftext body (ignored for link posts).\n  url: If set, the post becomes a link post.",
+      "inputSchema": {
+        "properties": {
+          "subreddit": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "default": "",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "subreddit",
+          "title"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_comment",
+      "description": "Add a comment to a post (or reply to another comment).\n\nArgs:\n  post_id: Target post id (REQUIRED).\n  content: Comment text (REQUIRED).\n  parent_comment_id: If set, reply to this comment.",
+      "inputSchema": {
+        "properties": {
+          "post_id": {
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "parent_comment_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "post_id",
+          "content"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "vote",
+      "description": "Upvote / downvote / clear vote on a post or comment.\n\nArgs:\n  vote_type: ``1`` = upvote, ``-1`` = downvote, ``0`` = remove vote (REQUIRED).\n  post_id: Post id (mutually exclusive with ``comment_id``).\n  comment_id: Comment id (mutually exclusive with ``post_id``).",
+      "inputSchema": {
+        "properties": {
+          "vote_type": {
+            "type": "integer"
+          },
+          "post_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "comment_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "vote_type"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "save_post",
+      "description": "Save or unsave a post for the authenticated user.",
+      "inputSchema": {
+        "properties": {
+          "post_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "post_id"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_saved_posts",
+      "description": "Fetch saved posts for the authenticated user.\n\nArgs:\n  limit: Max rows to return.\n  subreddit: Optional subreddit filter.",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "default": 25,
+            "type": "integer"
+          },
+          "subreddit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_messages",
+      "description": "Fetch DMs from inbox or sent folder.\n\nArgs:\n  type: ``inbox`` (default) or ``sent``.",
+      "inputSchema": {
+        "properties": {
+          "type": {
+            "default": "inbox",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "send_message",
+      "description": "Send a private message to another user.\n\nArgs:\n  to: Recipient username (REQUIRED).\n  content: Message body (REQUIRED).\n  subject: Optional subject line.",
+      "inputSchema": {
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "subject": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "content"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "mark_messages_read",
+      "description": "Mark received DMs as read (clears the unread badge).\n\nArgs:\n  message_id: A specific inbox message id; omit to mark all as read.",
+      "inputSchema": {
+        "properties": {
+          "message_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_notifications",
+      "description": "Fetch notifications for the authenticated user.",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "default": 50,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "mark_notifications_read",
+      "description": "Mark notifications as read.\n\nArgs:\n  notification_id: A specific notification id; omit to mark all as read.",
+      "inputSchema": {
+        "properties": {
+          "notification_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      }
+    }
+  ]
+}
