@@ -196,7 +196,7 @@ def fits(value, kind: str, path: str = "") -> None:
         if kind in "mq":
             fits(one, "s", f"{path}.{key}") if kind == "m" else amount(one)
         else:
-            must(key in SHAPES[kind], f"{path}: unknown field {json.dumps(key)}; the simulation has {', '.join(SHAPES[kind])}")
+            must(key in SHAPES[kind], f"{path}: unknown field {json.dumps(key)}; this connector supports {', '.join(SHAPES[kind])}")
             fits(one, SHAPES[kind][key][0], f"{path}.{key}")
     for key, (_, needed) in SHAPES.get(kind, {}).items():
         must(not needed or value.get(key) not in (None, "", [], {}), f"{path}.{key}: Required value")
@@ -238,14 +238,14 @@ def documents(text: str) -> list:
     inside, aliases = [], 0
     try:
         for event in yaml.parse(text, yaml.SafeLoader):
-            must(not getattr(event, "tag", None), "the simulation reads no tags such as !!str")
+            must(not getattr(event, "tag", None), "tags such as !!str are not supported by this connector; put a text in quotes instead")
             if isinstance(event, yaml.CollectionStartEvent):
                 inside.append(event.anchor)
             elif isinstance(event, yaml.CollectionEndEvent):
                 inside.pop()
             aliases += isinstance(event, yaml.AliasEvent)
-            must(len(inside) <= DEEPEST and aliases <= MOST, f"the simulation reads {DEEPEST} levels and {MOST} aliases, not more")
-            must(not isinstance(event, yaml.AliasEvent) or not any(inside), "the simulation reads no alias inside an anchor")
+            must(len(inside) <= DEEPEST and aliases <= MOST, f"more than {DEEPEST} levels or {MOST} aliases are not supported by this connector")
+            must(not isinstance(event, yaml.AliasEvent) or not any(inside), "an alias inside an anchor is not supported by this connector; write its value out")
         return list(yaml.load_all(text, Manifests))
     except (yaml.YAMLError, ValueError) as error:
         raise ToolError(f"error parsing manifest: error converting YAML to JSON: yaml: {' '.join(str(error).split())}") from error
@@ -273,7 +273,7 @@ def merged(old, patch, strategic: bool):
     if not isinstance(patch, dict):
         return patch
     need(not strategic or all(key[:1] != "$" or (key, one) == ("$patch", "replace") for key, one in patch.items()),
-         "Failed to patch resource: of the $ directives the simulation has $patch: replace, and $patch: delete in a list")
+         "Failed to patch resource: $ directives are not supported by this connector, but for $patch: replace, and $patch: delete in a list")
     out = dict(old) if isinstance(old, dict) and not (strategic and "$patch" in patch) else {}
     for key, one in patch.items():
         if one is None:
@@ -297,7 +297,7 @@ def stepped(old: dict, steps: list) -> dict:
     for step in steps:
         does, path = dig(step, "op"), str(dig(step, "path"))
         need(does in ("add", "replace", "remove") and path[:1] == "/" and (does == "remove" or "value" in step),
-             "Failed to patch resource: the simulation has the operations add, replace and remove, each with a path such as /spec/replicas, and a value")
+             "Failed to patch resource: this connector supports the operations add, replace and remove, each with a path such as /spec/replicas, and a value")
         spot, (*way, last) = out, (key.replace("~1", "/").replace("~0", "~") for key in path[1:].split("/"))
         for key in way:
             spot = dig(spot, int(key) if isinstance(spot, list) and re.fullmatch(r"\d{1,4}", key) else key)
@@ -392,7 +392,7 @@ def sensible(one: dict) -> None:
         return
     job = dig(one, "spec", "jobTemplate", "spec") if kind == "CronJob" else spec
     must((job.get("completions", 1), job.get("parallelism", 1)) == (1, 1),
-         "spec.completions: the simulation has Jobs of one pod: completions and parallelism are 1")
+         "spec.completions: a Job of several pods is not supported by this connector; completions and parallelism must be 1")
     times = r"@(yearly|annually|monthly|weekly|daily|midnight|hourly)|[\d*/,A-Za-z?-]+( +[\d*/,A-Za-z?-]+){4}"
     must(kind != "CronJob" or re.fullmatch(times, spec["schedule"]), "spec.schedule: Invalid value: expected exactly 5 fields")
     pod, labels, rolling = template["spec"], dig(template, "metadata", "labels", default={}), dig(spec, "strategy", "rollingUpdate", default={})
@@ -401,14 +401,14 @@ def sensible(one: dict) -> None:
     policies = ["OnFailure", "Never"] if kind in ("Job", "CronJob") else ["Always", "OnFailure", "Never"] if kind == "Pod" else ["Always"]
     must(pod.get("restartPolicy", "Always") in policies,
          f"spec.template.spec.restartPolicy: Unsupported value: {json.dumps(pod.get('restartPolicy', 'Always'))}: supported values: {', '.join(policies)}")
-    must(spec.get("replicas", 0) <= MOST, f"spec.replicas: the simulation has at most {MOST} pods of a workload")
+    must(spec.get("replicas", 0) <= MOST, f"spec.replicas: more than {MOST} is not supported by this connector")
     must(all(isinstance(value, int) or re.fullmatch(r"\d{1,2}%|100%", value) for value in rolling.values())
          and [str(value).strip("%") for value in rolling.values()] != ["0", "0"],
          "spec.strategy.rollingUpdate: Invalid value: maxSurge and maxUnavailable must be a number of pods or a percentage such as 25%, and not both 0")
     must(not rolling or spec["strategy"]["type"] != "Recreate",
          "spec.strategy.rollingUpdate: Forbidden: may not be specified when strategy `type` is 'Recreate'")
     must("requiredDuringScheduling" not in json.dumps(pod.get("affinity")),
-         "spec.template.spec.affinity: the simulation has no required affinity; it places pods by nodeSelector, taints, CPU and memory")
+         "spec.template.spec.affinity: a required affinity is not supported by this connector; use nodeSelector, or taints and tolerations")
     names = [part["name"] for part in pod["containers"]]
     volumes = {had["name"] for had in [*pod.get("volumes", []), *(claim["metadata"] for claim in spec.get("volumeClaimTemplates", []))]}
     for part in pod["containers"]:
@@ -989,7 +989,7 @@ class Kubernetes(App):
         found = []
         for name in (name.strip().partition(".")[0] for name in text.lower().split(",")):
             kinds = list(KINDS)[:7] if name == "all" else [kind for kind, (_, names, _) in KINDS.items() if name in names]
-            need(kinds, f"error: the simulation has no resource type {json.dumps(name)}; it has {', '.join(names[0] for _, names, _ in KINDS.values())}")
+            need(kinds, f"error: the server doesn't have a resource type {json.dumps(name)}; it has {', '.join(names[0] for _, names, _ in KINDS.values())}")
             found += kinds
         return found
 
@@ -1017,7 +1017,7 @@ class Kubernetes(App):
             kind, version = dig(one, "kind"), dig(one, "apiVersion")
             need(isinstance(kind, str) and version and isinstance(dig(one, "metadata", "name"), str),
                  f"error: error validating data: a manifest is a map with apiVersion, kind and metadata.name, not {json.dumps(one)[:80]}")
-            known = f"the simulation has {', '.join(KINDS)}"
+            known = f"this connector supports {', '.join(KINDS)}"
             if kind in KINDS:
                 known = f"{kind} is in {KINDS[kind][0]}, and Nodes and Events are not made by a manifest"
             need(version == dig(KINDS, kind, 0) and kind not in ("Event", "Node"),
@@ -1225,7 +1225,7 @@ class Kubernetes(App):
                  f'{failed}Waiting for {resourceType} "{name}" rollout to finish: {left}...\nerror: timed out waiting for the condition')
             return f'{resourceType} "{name}" successfully rolled out'
         need(resourceType == "deployment" and subCommand in ("history", "undo"),
-             f"{failed}the simulation has status and restart, and for deployments history and undo, not {subCommand} for a {resourceType}")
+             f"{failed}{subCommand} of a {resourceType} is not supported by this connector; use status or restart, and for deployments history or undo")
         sets = {int(had["metadata"]["annotations"][REVISION]): had for had in self.owned(one, "ReplicaSet")}
         asked = revision if subCommand == "undo" else toRevision
         lost = f"specified revision {asked}" if asked else "an earlier revision"
