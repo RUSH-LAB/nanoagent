@@ -217,7 +217,7 @@ def failed(value: Any) -> ToolError:
 
 
 def unsupported(what: str) -> Fault:
-    return Fault(f"{what} is not supported by this simulated site")
+    return Fault(f"{what} is not supported by this connector")
 
 
 def put(target: Record, key: str, value: Any) -> None:
