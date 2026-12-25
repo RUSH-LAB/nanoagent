@@ -16,10 +16,11 @@ how many there are; without a code, a day shows every stock (20 of them for indi
 Where the app differs from it, or nothing is documented, the choice made here is this:
 
   * the server gives one number, the change against the row before, as both 同比 and 环比. Here 同比 is against the same period a
-    year earlier, or not there, and 环比 is left out, since statements that count from January cannot be compared so;
+    year earlier, or not there (nor when that was zero or a loss), and 环比 is left out, since statements that count from January cannot be compared so;
+  * the margins of an income statement are shares of revenue, as those of the indicators are, where the server takes total_revenue;
   * the report_type asked for is the one shown, where the server ignores it, and so is ``period``;
-  * search_stocks also finds a stock by the full name, English name and pinyin the data gives, any word of the keyword, best first;
-    a delisted stock is found too, and its status shown;
+  * search_stocks also finds a stock by the full name, English name and pinyin the data gives, any word of the keyword. First come
+    an exact name or code, then those that hold the keyword, names with its characters in order (工行, 工商银行), and the rest; a delisted stock is found too, and its status shown;
   * ETF prices have 3 decimals, which they trade in, not the server's 2; q_profit_yoy is named the single quarter's that it is;
   * a code in lower case is taken; one without data, or a day without trading, is named in an ordinary answer, and a wrong date is an error.
 
@@ -125,44 +126,101 @@ class Tushare(App):
         if len(set(codes)) != len(codes):
             raise ValueError("stocks: two have the same ts_code")
         reports = [*self.state.get("income", []), *self.state.get("fina_indicator", [])]
-        stocks = {*codes}
+        self.names = {row["ts_code"]: row["name"] for row in self.state["stocks"]}
+        lives = {row["ts_code"]: (row["list_date"], row.get("delist_date", self.now)) for row in self.state["stocks"]}
         for kind in ("daily", "index_daily", "etf_daily", "daily_basic"):
             for code, found in self.state.get(kind, {}).items():
-                if kind in ("daily", "daily_basic") and code not in stocks or code != code.upper() or "." not in code:
+                if kind in ("daily", "daily_basic") and code not in self.names or code != code.upper() or "." not in code:
                     raise ValueError(f"{kind}: {code} is not in stocks, or not a code as 600519.SH")
                 days = [row["trade_date"] for row in found]
                 if len(set(days)) != len(days):
                     raise ValueError(f"{kind}: {code} has two rows for one day")
+                first, last = lives.get(code, ("0", self.now)) if kind in ("daily", "daily_basic") else ("0", self.now)
                 for row in found:
+                    if not first <= row["trade_date"] <= last:
+                        raise ValueError(f"{kind}: {code} on {row['trade_date']} was not listed yet, or no longer")
                     if date.fromisoformat(row["trade_date"]).weekday() > 4 or row["trade_date"] >= self.now:
                         raise ValueError(f"{kind}: {code}: {row['trade_date']} is a weekend, or not before the run's date")
                     if kind != "daily_basic" and not row["low"] <= min(row["open"], row["close"]) <= max(row["open"], row["close"]) <= row["high"]:
                         raise ValueError(f"{kind}: {code} on {row['trade_date']}: its open or close is not between low and high")
+                    # Turnover in thousands of yuan by volume in lots of 100; an index's is that of its many stocks.
+                    if kind in ("daily", "etf_daily") and row["vol"] and not 0.99 * row["low"] <= row["amount"] * 10 / row["vol"] <= 1.01 * row["high"]:
+                        raise ValueError(f"{kind}: {code} on {row['trade_date']}: amount (thousands of yuan) / vol (lots of 100) is no price between low and high")
         for code, found in self.state.get("daily_basic", {}).items():
-            closes = {row["trade_date"]: row["close"] for row in self.state.get("daily", {}).get(code, [])}
+            quotes = {row["trade_date"]: row for row in self.state.get("daily", {}).get(code, [])}
+            first, last = min(quotes, default=""), max(quotes, default="")
             for row in found:
-                if closes.get(row["trade_date"], row["close"]) != row["close"]:
-                    raise ValueError(f"daily_basic: {code} on {row['trade_date']}: its close is not that of daily")
+                quote = quotes.get(row["trade_date"])
+                if quote is None and first < row["trade_date"] < last or quote and quote["close"] != row["close"]:
+                    raise ValueError(f"daily_basic: {code} on {row['trade_date']}: daily has no quote, or another close, for the day")
+                for rate, count in (("turnover_rate", "float_share"), ("turnover_rate_f", "free_share")):
+                    if quote and row.get(rate) is not None and row.get(count) and abs(row[rate] - quote["vol"] / row[count]) > 0.01 + 0.02 * row[rate]:
+                        raise ValueError(f"daily_basic: {code} on {row['trade_date']}: {rate} (%) is not vol (lots) / {count} (ten thousands)")
+                if any(row.get(part) is not None and row.get("total_share") is not None and row[part] > row["total_share"] for part in ("float_share", "free_share")):
+                    raise ValueError(f"daily_basic: {code} on {row['trade_date']}: more shares float than there are")
                 for value, count in (("total_mv", "total_share"), ("circ_mv", "float_share")):
-                    if None not in (row.get(value), row.get(count)) and abs(row[value] - row["close"] * row[count]) > 0.001 * row[value]:
+                    if row.get(value) is not None and row.get(count) is None:
+                        raise ValueError(f"daily_basic: {code} on {row['trade_date']}: {value} needs {count} beside it, in ten thousands both")
+                    if row.get(value) is not None and abs(row[value] - row["close"] * row[count]) > 0.001 * row[value]:
                         raise ValueError(f"daily_basic: {code} on {row['trade_date']}: {value} is not close x {count}")
         for row in self.state["stocks"]:
             if ("delist_date" in row) != (row["list_status"] == "D") or not date.fromisoformat(row["list_date"]) <= date.fromisoformat(row.get("delist_date", self.now)) <= self.today:
                 raise ValueError(f"stocks: {row['ts_code']}: its list_date, delist_date, list_status and the run's date do not agree")
         for row in reports:
-            if row["ts_code"] not in stocks or row["end_date"][4:] not in QUARTERS or not date.fromisoformat(row["end_date"]) < date.fromisoformat(row["ann_date"]) <= self.today:
+            if row["ts_code"] not in self.names or row["end_date"][4:] not in QUARTERS or not date.fromisoformat(row["end_date"]) < date.fromisoformat(row["ann_date"]) <= self.today:
                 raise ValueError(f"the report of {row['ts_code']} for {row['end_date']}: an unknown stock, not the end of a quarter, or not announced between then and the run's date")
+        for row in self.state.get("income", []):
+            if None not in (row.get("revenue"), row.get("total_revenue")) and row["revenue"] > row["total_revenue"]:
+                raise ValueError(f"income: {row['ts_code']} for {row['end_date']}: revenue is above total_revenue, which it is a part of")
         for kind in ("income", "fina_indicator"):
             keys = [(row["ts_code"], row["end_date"], row.get("report_type")) for row in self.state.get(kind, [])]
             if len(set(keys)) != len(keys):
                 raise ValueError(f"{kind}: two rows are for the same stock, period and report_type")
 
+        self.check_reports()
+
+    def check_reports(self) -> None:
+        """The consolidated income statements grow from January on, and the indicators agree with them."""
+        whole = {(row["ts_code"], row["end_date"]): row for row in self.state.get("income", []) if row["report_type"] == "1"}
+        for (code, end), row in whole.items():
+            earlier = [other["total_revenue"] for (of, at), other in whole.items() if of == code and at[:4] == end[:4] and at < end and other.get("total_revenue") is not None]
+            if row.get("total_revenue") is not None and earlier and max(earlier) > row["total_revenue"]:
+                raise ValueError(f"income: {code} for {end}: total_revenue counts from January 1, and is less than an earlier quarter's")
+        for row in self.state.get("fina_indicator", []):
+            now, then = (whole.get((row["ts_code"], end), {}) for end in (row["end_date"], f"{int(row['end_date'][:4]) - 1:04}{row['end_date'][4:]}"))
+            revenue, cost = now.get("revenue"), now.get("oper_cost")
+            expected = {
+                "eps": now.get("basic_eps"), "netprofit_margin": self.percent(now.get("n_income"), revenue),
+                "grossprofit_margin": None if None in (revenue, cost) else self.percent(revenue - cost, revenue),
+                "or_yoy": self.growth(revenue, then.get("revenue")), "netprofit_yoy": self.growth(now.get("n_income_attr_p"), then.get("n_income_attr_p")),
+            }
+            for key, value in expected.items():
+                if None not in (value, row.get(key)) and abs(row[key] - value) > (0.02 if key == "eps" else 0.1 + 0.02 * abs(value) * key.endswith("yoy")):
+                    raise ValueError(f"fina_indicator: {row['ts_code']} for {row['end_date']}: {key} is {row[key]}, but {value:.2f} by the income statements; leave the older statement out when it was restated")
+
+    def percent(self, amount: float | None, whole: float | None) -> float | None:
+        return amount / whole * 100 if amount is not None and whole else None
+
+    def growth(self, now: float | None, then: float | None) -> float | None:
+        """In percent, when there was something to grow from."""
+        return self.percent(now - then, then) if None not in (now, then) and then > 0 else None
+
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
-        return {key: value.strip() if isinstance(value, str) else value for key, value in arguments.items()}
+        """An optional argument that is null is not given."""
+        return {key: value.strip() if isinstance(value, str) else value for key, value in arguments.items() if value is not None or key in tool["inputSchema"].get("required", [])}
 
     def nothing(self, text: str) -> ToolError:
         """What says that nothing was found, as in the server an ordinary answer."""
         return ToolError(text, flagged=False)
+
+    def why(self, code: str, kind: str) -> str:
+        """Why ``kind`` of the data has nothing for a code."""
+        if "." not in code:
+            return "代码需带交易所后缀（如 600519.SH）"
+        for other, held, tool in (("daily", self.names, "get_stock_daily"), ("index_daily", self.state.get("index_daily", {}), "get_index_daily"), ("etf_daily", self.state.get("etf_daily", {}), "get_etf_daily")):
+            if code in held and kind != other and not (code in self.names and kind not in ("index_daily", "etf_daily")):
+                return f"该代码不属于此类，请用 {tool}"
+        return "该股票没有此类数据" if code in self.names else "没有该代码"
 
     def codes(self, text: str) -> list[str]:
         return list(dict.fromkeys(code.strip().upper() for code in text.replace("，", ",").split(",") if code.strip()))
@@ -184,9 +242,12 @@ class Tushare(App):
         found = []
         for row in self.state["stocks"]:
             texts = [row["ts_code"], row["name"], *(row[key] for key in ("fullname", "enname", "cnspell") if key in row)]
-            whole = any(keyword.casefold() in text.casefold() for text in texts)
-            if whole or hits(keyword, *texts):
-                found.append(((not whole, -hits(keyword, *texts)), f"{row['ts_code']} - {row['name']}" + ("" if row["list_status"] == "L" else f"（{STATUS[row['list_status']]}）")))
+            asked, (code, name, *others) = keyword.casefold(), [text.casefold() for text in texts]
+            letters = iter(name)
+            ranks = (asked in (code, name), asked in code or asked in name, len(asked) > 1 and not asked.isascii() and all(char in letters for char in asked), any(asked in text for text in others))
+            count = hits(keyword, *texts)
+            if any(ranks) or count:
+                found.append(((ranks.index(True) if any(ranks) else len(ranks), -count), f"{row['ts_code']} - {row['name']}" + ("" if row["list_status"] == "L" else f"（{STATUS[row['list_status']]}）")))
         if not found:
             raise self.nothing("未找到符合条件的股票（仅按股票代码和名称搜索，不含指数和ETF）")
         return "\n".join(line for _, line in sorted(found, key=lambda pair: pair[0]))
@@ -211,7 +272,7 @@ class Tushare(App):
             if here := [row for row in data.get(code, []) if first <= row["trade_date"] <= last]:
                 found[code] = sorted(here, key=lambda row: row["trade_date"], reverse=True)
             elif ts_code:
-                missing.append(f"未找到 {code} 在 {called} 的{what}：" + ("该期间无数据（非交易日、停牌或尚未入库）" if code in data else "没有该代码的数据，代码需带交易所后缀（如 600519.SH）"))
+                missing.append(f"未找到 {code} 在 {called} 的{what}：" + ("该期间无数据（非交易日、停牌或尚未入库）" if code in data else self.why(code, kind)))
         if not found:
             raise self.nothing("\n".join(missing) or f"未找到 {called} 的{what}：该期间无数据（非交易日或尚未入库）")
         return found, missing
@@ -279,22 +340,23 @@ class Tushare(App):
         every = {row["end_date"]: row for row in self.state.get("income", []) if (row["ts_code"], row["report_type"]) == (code, str(int(kind)))}
         found = [row for _, row in sorted(every.items()) if first <= row["ann_date"] <= last]
         if not found:
-            raise self.nothing("未找到符合条件的利润表数据" + (f"：该股票有报告期 {'、'.join(sorted(every))}，日期按公告日期筛选" if every else f"：没有 {code} 的{REPORTS[int(kind)]}"))
-        name = next(row["name"] for row in self.state["stocks"] if row["ts_code"] == code)
+            raise self.nothing("未找到符合条件的利润表数据" + (f"：该股票有报告期 {'、'.join(sorted(every))}，日期按公告日期筛选" if every else f"：{code} 没有{REPORTS[int(kind)]}，{self.why(code, 'income')}"))
         body = [[label, *(number(row.get(key)) if key == "basic_eps" else number(None if row.get(key) is None else row[key] / 10**8, unit="亿") for row in found)] for key, label in INCOME.items()]
         newest = found[-1]
         before = every.get(f"{int(newest['end_date'][:4]) - 1}{newest['end_date'][4:]}", {})
         lines = [
-            f"我查询到了 {name}（{code}）的{REPORTS[int(kind)]}利润数据，如下呈现：", "", *table(["项目", *(row["end_date"][:4] + QUARTERS[row["end_date"][4:]] for row in found)], body),
-            " | ".join(["公告日期", *(shown(row["ann_date"]) for row in found)]), "", "（金额单位：亿元；" + ("各期为单季度数据" if str(int(kind)) in SINGLE_QUARTER else "各期为年初至报告期末的累计数") + "；日期范围按公告日期筛选）",
+            f"我查询到了 {self.names[code]}（{code}）的{REPORTS[int(kind)]}利润数据，如下呈现：", "", *table(["项目", *(row["end_date"][:4] + QUARTERS[row["end_date"][4:]] for row in found)], body),
+            " | ".join(["公告日期", *(shown(row["ann_date"]) for row in found)]), "", "（金额单位：亿元；" + ("各期为单季度数据" if str(int(kind)) in SINGLE_QUARTER else "各期为年初至报告期末的累计数") + "；日期范围按公告日期筛选；利润率以营业收入为分母）",
             "", f"📊 {shown(newest['end_date'])} 报告期分析", LINE,
         ]
         for key in ("total_revenue", "n_income", "n_income_attr_p", "basic_eps"):
             now, then = newest.get(key), before.get(key)
-            lines.append(f"• {INCOME[key]}同比变动：" + (f"{(now - then) / abs(then) * 100:+.2f}%" if now is not None and then else "-（无上年同期数据）"))
-        whole = newest.get("total_revenue")
-        for label, value in (("毛利率", None if None in (whole, newest.get("oper_cost")) else whole - newest["oper_cost"]), ("营业利润率", newest.get("operate_profit")), ("净利润率", newest.get("n_income"))):
-            lines.append(f"• {label}：{number(value / whole * 100 if whole and value is not None else None, unit='%')}")
+            change = self.growth(now, then)
+            reason = "无数据" if now is None else "无上年同期数据" if then is None else "上年同期为 0，无法计算" if then == 0 else "上年同期为负，变动率无意义" + "，本期扭亏为盈" * (now > 0)
+            lines.append(f"• {INCOME[key]}同比变动：" + (f"-（{reason}）" if change is None else f"{change:+.2f}%"))
+        revenue, cost = newest.get("revenue"), newest.get("oper_cost")
+        for label, value in (("毛利率", None if None in (revenue, cost) else revenue - cost), ("营业利润率", newest.get("operate_profit")), ("净利润率", newest.get("n_income"))):
+            lines.append(f"• {label}：{number(self.percent(value, revenue), unit='%')}")
         return "\n".join(lines)
 
     def get_fina_indicator(self, ts_code: str = "", ann_date: str = "", start_date: str = "", end_date: str = "", period: str = "") -> str:
@@ -305,7 +367,7 @@ class Tushare(App):
         asked = [row for row in self.state.get("fina_indicator", []) if not codes or row["ts_code"] in codes]
         found = [row for row in asked if first <= row["end_date"] <= last and announced in ("", row["ann_date"]) and exact in ("", row["end_date"])]
         if not found:
-            raise self.nothing("未找到符合条件的财务指标数据" + (f"：有报告期 {'、'.join(sorted({row['end_date'] for row in asked}))}" if codes and asked else f"：没有 {ts_code} 的数据" if codes else ""))
+            raise self.nothing("未找到符合条件的财务指标数据" + (f"：有报告期 {'、'.join(sorted({row['end_date'] for row in asked}))}" if codes and asked else "：" + "；".join(f"{code} {self.why(code, 'fina_indicator')}" for code in codes) if codes else ""))
         found.sort(key=lambda row: row["end_date"], reverse=True)
         columns = ("eps", "roe", "roa", "grossprofit_margin", "netprofit_margin", "debt_to_assets", "assets_turn")
 
