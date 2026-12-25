@@ -1,0 +1,116 @@
+rh-mcp
+Copyright 2026 Ke Li
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+---
+
+This notice carries two facts about what this software does and does not
+guarantee. Apache-2.0 §4(d) requires them to travel with any redistribution,
+which is why they are here rather than only in the documentation.
+
+1. THE CREDENTIAL THIS SOFTWARE HOLDS CAN TRADE.
+
+   Robinhood advertises a single OAuth scope, `internal`. There is no
+   read-only scope to request. A token obtained by this software is capable of
+   placing, cancelling, and exercising orders, whatever this software chooses
+   to do with it.
+
+   What restrains it is a human-reviewed manifest committed to this package,
+   plus exact digest comparisons made before every call. That boundary is
+   "no trading", not "no writes": the reviewed manifest denies all six order
+   tools and both order simulators, and allows a set of non-trading mutations
+   (watchlist and saved-scan management) alongside its reads. Each capability
+   carries a reviewed `mutates` flag.
+
+   A fork that edits the manifest, weakens the digest checks, or ships its own
+   manifest changes this property. Apache-2.0 §4(b) requires such a fork to
+   carry prominent notice of the modification. For this software that
+   requirement is not a formality — the manifest is the entire security
+   boundary, and a consumer pinning a digest is relying on it.
+
+2. THIS SOFTWARE HAS TWO COMMITTED RELEASED-ARTIFACT REVIEW REPORTS, PLUS TWO
+   PRE-MERGE MANIFEST-CHANGE REVIEWS, PLUS ONE IN-PROJECT SOURCE REVIEW. THE
+   FIRST FOUND BLOCKING DEFECTS IN 0.1.0; THE SECOND APPROVED 0.2.0. PRS 34 AND
+   35 REVIEWED THE 2026.08.09 AND 2026.08.12 MANIFEST CHANGES BEFORE MERGE. THE
+   0.3.3 SOURCE REVIEW IS IN-PROJECT AND IS NOT AN EXTERNAL RELEASED-ARTIFACT
+   REVIEW.
+
+   Its own design document (DESIGN.md §12) lists an independent review as a
+   release-acceptance requirement. That requirement was waived for 0.1.0. It
+   has since been met: an AI-assisted reviewer outside this project examined
+   the exact released 0.1.0 artifacts and returned CHANGES_REQUIRED. The full
+   report and the reviewer's adversarial tests are committed in this
+   repository at `security-review/v0.1.0/`.
+
+   The two blocking findings, both fixed in 0.2.0:
+
+     - A public export in `rh_mcp.transport` accepted an arbitrary provider
+       tool name with no manifest check. The reviewer reached
+       `place_equity_order` through it, while the documentation stated no
+       public surface could do that.
+     - Argument validation ran against a private copy and the result was
+       discarded; the caller's live mapping was sent to the provider, so
+       undeclared keys could be added after validation passed.
+
+   Four earlier review rounds found neither. Those rounds were conducted by
+   agents operating under the same orchestration as the implementation, and
+   they did find real defects — a fail-open argument-validation bypass, a
+   callback-abort bypass, a credential record reaching a public repr, an
+   account identifier reaching consumer-visible JSON — each fixed and covered
+   by tests. They were not independent in the sense §12 means, and the two
+   findings above are the evidence that the distinction is not procedural.
+
+   Version 0.2.0 was then re-reviewed as a fresh artifact and returned
+   APPROVED_FOR_AINVEST_INTEGRATION, bound to commit 46128a62 and to the
+   released wheel and sdist re-hashed from GitHub. That report is at
+   `security-review/v0.2.0/`. Both blocking findings are recorded as resolved
+   on the published surface.
+
+   PR 34 independently reviewed the 2026.08.09 permission-expanded 0.3.0
+   source before merge. PR 35 independently reviewed the 2026.08.12 scanner
+   refresh, including the expanded same-domain `create_scan` write and the
+   exact six dangling provider-prose tool names. Those two reviews are recorded
+   on their pull requests, not as released-artifact reports under
+   `security-review/`, and each approval is bound only to the exact source and
+   locally rebuilt artifacts it names. Released-asset and provenance
+   verification remains a separate pre-release requirement.
+
+   ONE RESIDUAL RISK IS A REQUIREMENT ON YOU, NOT A DEFECT HERE.
+
+   A caller that imports underscore-prefixed internals by name —
+   `_open_provider_session`, together with `StoredTokenProvider` and
+   `open_credential_store` — can still assemble a session that bypasses the
+   manifest entirely and place an order. This is accepted rather than fixed,
+   because DESIGN.md §3 already states that importing this package into a
+   privileged process is not a security boundary: package separation isolates
+   neither memory nor credentials, so a caller able to do that already holds
+   the credential.
+
+   The consequence for a consumer is exact, and the reviewer recorded it as a
+   requirement:
+
+     Use only `open_gateway` / `RobinhoodGateway.invoke` and the `rh-mcp` CLI.
+     A consumer that does cannot bypass the manifest. A consumer that imports
+     underscore-prefixed names can.
+
+   What these reviews are not: human penetration tests, third-party
+   certifications, or live-authenticated assessments. The reviewers disclosed
+   their AI-assisted environments and independence limitations. Each verdict
+   is bound to the exact commit and artifacts it names; a later release is a
+   new artifact and inherits none of them.
+
+   Anyone deploying this against a real brokerage account should read that as
+   what it is.
+
+---
+
+This product includes software developed by third parties:
+
+  mcp     (Model Context Protocol Python SDK)  MIT License
+  httpx2                                       BSD 3-Clause License
+
+Both are private implementation dependencies. No public signature, exception,
+serialized result, or type annotation of this package contains a type from
+either (DESIGN.md §4), so a consumer holding its own version of either does not
+inherit a conflict from this package.
