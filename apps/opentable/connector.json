@@ -1,0 +1,616 @@
+{
+  "serverInfo": {
+    "name": "opentable-mcp",
+    "version": "1.5.1"
+  },
+  "tools": [
+    {
+      "name": "opentable_search_restaurants",
+      "description": "Search OpenTable for restaurants. Returns matching restaurants with cuisine, neighborhood, price band, rating, description, and URL. Does NOT include bookable slot tokens — use opentable_find_slots for a specific venue to check availability. Words of location must be in the restaurant's address, neighborhood or city.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "Free-text query (cuisine or restaurant name)"
+          },
+          "location": {
+            "type": "string",
+            "description": "City / neighborhood / address — appended to the term. Prefer lat/lng when precise."
+          },
+          "date": {
+            "type": "string",
+            "description": "YYYY-MM-DD. Affects search ranking but not returned slots."
+          },
+          "time": {
+            "type": "string",
+            "description": "HH:MM (24h). Default 19:00 when date is set."
+          },
+          "party_size": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Number of guests. Default 2."
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "metro_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "OpenTable metro id (e.g. 8 = SF Bay Area, 31 = Charlotte)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_get_restaurant",
+      "description": "Get full details for a single OpenTable restaurant: cuisine, price band, description, address, hours, phone, payment options, features and rating/review count. Accepts the numeric restaurant_id, a slug, a path, or the full URL from opentable_search_restaurants — passing the search result's \"url\" verbatim always resolves, including legacy venues served at /{slug} instead of /r/{slug}.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            ],
+            "description": "Numeric restaurant_id (as returned by opentable_list_reservations / opentable_list_favorites), slug (\"state-of-confusion-charlotte\"), path, or full URL from opentable_search_restaurants. Passing the search result's \"url\" verbatim resolves both /r/{slug} and legacy /{slug} venues; a numeric id resolves via /restaurant/profile/{id}."
+          }
+        },
+        "required": [
+          "restaurant_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_get_menu",
+      "description": "Large menus return bounded pages of whole items; follow pagination.next_offset with the same filters. Optional section_name selects an exact section; offset/limit paginate items. Get published menus for an OpenTable restaurant, including sections, dishes, prices, variations and currency. Accepts the same numeric id/slug/path/URL as opentable_get_restaurant. Optional menu_name selects an exact title case-insensitively (e.g. Dinner). Returns available_menus and status: available, menu_not_found, external_only or not_available. External menu_url links are returned but never fetched. Prices describe OpenTable's published menu, not a live quote from the restaurant.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            ],
+            "description": "Numeric restaurant id, slug, path, or exact URL from opentable_search_restaurants."
+          },
+          "section_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact section title, case-insensitive (e.g. Appetizers). Returns only that section's items; available_sections lists the titles."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Item offset to resume from: pass the previous page's pagination.next_offset, with the same menu_name/section_name. Default 0."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum whole items per page (1-50, default 20). A page may return fewer to stay within the response budget."
+          },
+          "menu_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact published menu title, case-insensitive. Omit to return all menus; available_menus lists titles when a selection is not found."
+          }
+        },
+        "required": [
+          "restaurant_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_list_favorites",
+      "description": "List the user's saved restaurants from OpenTable (Saved Restaurants list). Returns each entry's numeric restaurant_id (the same id opentable_get_restaurant, opentable_find_slots and opentable_remove_favorite take), name, cuisine, neighborhood, price band, rating, and OpenTable URL.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_add_favorite",
+      "description": "Add a restaurant to the user's Saved Restaurants list.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "restaurant_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_remove_favorite",
+      "description": "Remove a restaurant from the user's Saved Restaurants list.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "restaurant_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_get_profile",
+      "description": "Get the authenticated OpenTable user's profile: name, email, phones, loyalty points and tier, home metro, member-since date. Payment and credit-card details are never exposed.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_list_reservations",
+      "description": "List the authenticated user's OpenTable reservations. Defaults to upcoming; pass scope=\"past\" or scope=\"all\" to broaden. Each entry includes the security_token needed to cancel or modify.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "upcoming",
+              "past",
+              "all"
+            ]
+          },
+          "start_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD; only reservations on or after this date (inclusive)"
+          },
+          "end_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD; only reservations on or before this date (inclusive)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_find_slots",
+      "description": "List available reservation slots at a specific OpenTable restaurant for a date + party size. Returns each slot's reservation_token (use it with opentable_book — tokens expire quickly, book promptly). Slots may be attributes=['default'|'bar'|'highTop'|'outdoor'] and type=Standard|Experience|POP. You can pass a slot's reservation_token + slot_hash straight to opentable_book without a separate opentable_get_restaurant call — book auto-resolves the dining area. (OpenTable's availability response carries only the seating category, not the numeric dining-area id, so that id is resolved at book time from the booking-details page.) Lists the free times of that date from 18.5 hours before the time to 5 hours 25 minutes after it.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "description": "HH:MM (24h) — anchor time; slots come back relative to this"
+          },
+          "party_size": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "restaurant_id",
+          "date",
+          "time",
+          "party_size"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_find_slots_many",
+      "description": "Check availability at up to 20 OpenTable restaurants in ONE RestaurantsAvailability query (the same query OpenTable's own search results page sends for many restaurants at once), for one date, time and party size. Returns one entry per requested restaurant, in the order given: { restaurant_id, slots } where slots has the same shape as opentable_find_slots (reservation_token + slot_hash usable with opentable_book_preview/opentable_book). An empty slots list means OpenTable answered for that restaurant and has nothing in the window. Restaurants OpenTable did not answer for (not on its booking network, e.g. listing-only venues, or a wrong id) come back in not_returned — unverified, not full. Use opentable_search_restaurants for ids. Lists the free times of that date from 18.5 hours before the time to 5 hours 25 minutes after it.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "description": "1-20 OpenTable restaurant ids; duplicates are ignored"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "description": "HH:MM (24h) — anchor time; slots come back relative to this"
+          },
+          "party_size": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "restaurant_ids",
+          "date",
+          "time",
+          "party_size"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_book_preview",
+      "description": "Preview an OpenTable booking BEFORE committing. Fetches the /booking/details SSR page and the slot-lock to surface: the cancellation policy (including any credit-card no-show fee), the saved payment card that would be charged/held, and a short-lived `booking_token` that opentable_book consumes. REQUIRED for CC-required slots — opentable_book refuses to commit without the token. Safe to call for standard slots too (the token skips a redundant re-lock in book). Holds the slot for ~60-90s; preview → book should happen within a minute. For Listing-type restaurants (Le Bernardin, etc.) this tool can't fetch a slot at all — callers should check `opentable_get_restaurant.bookable` first and surface the restaurant's phone/URL instead. For Experience-mandatory slots (find_slots returned booking_type=experience_mandatory), pass `experience_id` from the slot's `experience_ids` to route through the Experience slot-lock. Slots that charge the card at booking (a Deposit policy, or a prepaid/priced Experience) are refused with a link to book on opentable.com directly.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "description": "HH:MM (24h) — must match a slot returned by find_slots"
+          },
+          "party_size": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "reservation_token": {
+            "type": "string",
+            "description": "slot_availability_token from opentable_find_slots"
+          },
+          "slot_hash": {
+            "type": "string",
+            "description": "slot_hash from opentable_find_slots"
+          },
+          "dining_area_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Optional dining-area (room) id. When omitted, auto-resolved to the default dining area from OpenTable's booking-details page — so you can go straight from find_slots to book without calling opentable_get_restaurant. Pass explicitly only to pin a specific room."
+          },
+          "experience_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "For Experience-mandatory slots: which experience to book (from slot.experience_ids). Required when find_slots returned an Experience slot."
+          },
+          "experience_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Pass-through from find_slots.experience_ids. When non-empty, experience_id must also be set."
+          }
+        },
+        "required": [
+          "restaurant_id",
+          "date",
+          "time",
+          "party_size",
+          "reservation_token",
+          "slot_hash"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_book",
+      "description": "Book an OpenTable reservation. Requires a fresh slot_hash + reservation_token from opentable_find_slots (tokens expire within minutes — call find_slots just before book). dining_area_id is OPTIONAL: when omitted it's auto-resolved to the default dining area from OpenTable's booking-details page, so find_slots → book works without a separate opentable_get_restaurant call. For CC-required slots (prime-time at busy restaurants), opentable_book refuses without a `booking_token` from opentable_book_preview — the preview step surfaces the cancellation policy and the saved card that would be held. Auto-fetches the user's profile (name/email/phone) from /user/dining-dashboard. Returns confirmation_number + security_token; save both — they're required to cancel. For Listing-type restaurants there's no slot to lock — callers should check `opentable_get_restaurant.bookable` first and surface the restaurant's phone/URL instead.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "description": "HH:MM (24h) — must match the slot returned by find_slots"
+          },
+          "party_size": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "reservation_token": {
+            "type": "string",
+            "description": "slot_availability_token from opentable_find_slots"
+          },
+          "slot_hash": {
+            "type": "string",
+            "description": "slot_hash from opentable_find_slots"
+          },
+          "dining_area_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Optional dining-area (room) id. When omitted, auto-resolved to the default dining area from the booking-details page — no opentable_get_restaurant call needed. Pass explicitly only to pin a specific room. Ignored on the booking_token path (the token already carries the resolved area)."
+          },
+          "booking_token": {
+            "type": "string",
+            "description": "Opaque token from opentable_book_preview. REQUIRED for CC-required slots (book will refuse otherwise). Optional for standard slots — when present, skips a redundant re-lock."
+          },
+          "experience_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Pass-through from find_slots.experience_ids. When non-empty, book refuses without a booking_token from opentable_book_preview."
+          },
+          "experience_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Tamper-check signal for Experience tokens. When set, must match the experienceId baked into the booking_token by preview — agents that re-state the experience choice here get refused if it drifted from preview."
+          }
+        },
+        "required": [
+          "restaurant_id",
+          "date",
+          "time",
+          "party_size",
+          "reservation_token",
+          "slot_hash"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_modify_preview",
+      "description": "Preview a MODIFICATION to an existing OpenTable reservation. Takes the existing reservation's identity (restaurant_id + confirmation_number + security_token from opentable_list_reservations or the original opentable_book result) plus the NEW slot args (from a fresh opentable_find_slots call) and returns the new cancellation_policy, CC re-hold details, and a `modify_token` that opentable_modify consumes. Mirrors opentable_book_preview, but the /booking/details URL includes confirmationNumber + securityToken + isModify=true so OpenTable's SSR returns the modify state. dining_area_id is OPTIONAL — omitted, it's auto-resolved from the booking-details page like book_preview does. REQUIRED before opentable_modify — no shortcut path. For Listing-type restaurants the modify can't proceed (no slot picker); check opentable_get_restaurant.bookable first.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "confirmation_number": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "security_token": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD (the NEW date)"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "description": "HH:MM (24h) — the NEW time"
+          },
+          "party_size": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "reservation_token": {
+            "type": "string",
+            "description": "slot_availability_token from opentable_find_slots for the NEW slot"
+          },
+          "slot_hash": {
+            "type": "string",
+            "description": "slot_hash from opentable_find_slots for the NEW slot"
+          },
+          "dining_area_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Optional dining-area (room) id for the NEW slot. When omitted, auto-resolved to the default dining area from OpenTable's booking-details page — the same resolution opentable_book_preview uses. Pass explicitly only to pin a specific room."
+          },
+          "experience_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "For Experience-mandatory slots; required when the new slot has experience_ids."
+          },
+          "experience_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Pass-through from find_slots.experience_ids. When non-empty, experience_id must also be set."
+          }
+        },
+        "required": [
+          "restaurant_id",
+          "confirmation_number",
+          "security_token",
+          "date",
+          "time",
+          "party_size",
+          "reservation_token",
+          "slot_hash"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_modify",
+      "description": "Modify an existing OpenTable reservation in place. Requires the existing reservation's identity (restaurant_id + confirmation_number + security_token) plus a fresh modify_token from opentable_modify_preview — preview is mandatory because the new slot's cancellation policy / CC re-hold can differ from the original. Submits /dapi/booking/make-reservation with isModify: true + the existing confirmation_number + security_token; OpenTable preserves confirmation_number across modifies but may regenerate reservation_id and security_token. dining_area_id is OPTIONAL — the modify_token already carries the area opentable_modify_preview resolved; pass it only to restate it (mismatch is refused). Returns the same shape as opentable_book plus was_modified: true so the agent can phrase the user confirmation accurately. For Listing-type restaurants there's no slot to lock — agents should check opentable_get_restaurant.bookable first.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "confirmation_number": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "security_token": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+            "description": "YYYY-MM-DD (the NEW date)"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "description": "HH:MM (24h) — the NEW time"
+          },
+          "party_size": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "reservation_token": {
+            "type": "string",
+            "description": "slot_availability_token from opentable_find_slots for the NEW slot"
+          },
+          "slot_hash": {
+            "type": "string",
+            "description": "slot_hash from opentable_find_slots for the NEW slot"
+          },
+          "dining_area_id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Optional. The modify_token carries the dining area preview resolved; when restated here it must match the token."
+          },
+          "modify_token": {
+            "type": "string",
+            "description": "REQUIRED. From opentable_modify_preview. No no-token path — the new slot's policy + CC re-hold can differ from the original."
+          },
+          "experience_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Optional tamper-check signal. When set, must match the experienceId baked into modify_token."
+          }
+        },
+        "required": [
+          "restaurant_id",
+          "confirmation_number",
+          "security_token",
+          "date",
+          "time",
+          "party_size",
+          "reservation_token",
+          "slot_hash"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "opentable_cancel",
+      "description": "Cancel an OpenTable reservation. Requires restaurant_id, confirmation_number, and security_token — all three come from opentable_list_reservations or opentable_book. Refused when the confirmation_number belongs to a different restaurant.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "confirmation_number": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "security_token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "restaurant_id",
+          "confirmation_number",
+          "security_token"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

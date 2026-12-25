@@ -1,0 +1,1899 @@
+{
+  "serverInfo": {
+    "name": "woocommerce-mcp-server",
+    "version": "1.0.6"
+  },
+  "tools": [
+    {
+      "name": "woo_products_list",
+      "description": "List or search the shop's products with price, stock, sales and categories, by status, category, SKU, price, sale or stock. Shows one page and the number of all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to show on a page, 1 to 100. Default 10"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Which page. Default 1"
+          },
+          "search": {
+            "type": "string",
+            "description": "Words to look for in the name, SKU and description"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "publish",
+              "draft",
+              "private",
+              "pending"
+            ],
+            "description": "Product status. Default: all but the trash"
+          },
+          "category": {
+            "type": "string",
+            "description": "Category ID; the categories in it count too"
+          },
+          "sku": {
+            "type": "string",
+            "description": "Exact SKU"
+          },
+          "featured": {
+            "type": "boolean",
+            "description": "Only featured products, or only others"
+          },
+          "onSale": {
+            "type": "boolean",
+            "description": "Only products on sale today, or only others"
+          },
+          "minPrice": {
+            "type": "string",
+            "description": "Lowest price today"
+          },
+          "maxPrice": {
+            "type": "string",
+            "description": "Highest price today"
+          },
+          "stockStatus": {
+            "type": "string",
+            "enum": [
+              "instock",
+              "outofstock",
+              "onbackorder"
+            ],
+            "description": "Stock status"
+          },
+          "orderby": {
+            "type": "string",
+            "enum": [
+              "date",
+              "id",
+              "title",
+              "price",
+              "popularity",
+              "rating"
+            ],
+            "description": "Sort by. Default date, or the best match of a search"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Default desc: newest or highest first"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_products_get",
+      "description": "Get one product by its ID: prices, sale, stock, description, categories and units sold.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Product ID"
+          }
+        },
+        "required": [
+          "productId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_products_create",
+      "description": "Add a new product to the shop, with its name, price, stock and categories. It is published at once unless status says draft.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productData": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "Product name"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "simple"
+                ],
+                "description": "Only simple products can be made here"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "publish",
+                  "draft",
+                  "private",
+                  "pending"
+                ],
+                "description": "publish: in the shop; draft, pending or private: not for customers"
+              },
+              "regular_price": {
+                "type": "string",
+                "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                "description": "Regular price, e.g. \"24.99\""
+              },
+              "sale_price": {
+                "type": "string",
+                "pattern": "^([0-9]{1,7}(\\.[0-9]{1,2})?)?$",
+                "description": "Sale price, below the regular one. An empty text ends the sale"
+              },
+              "date_on_sale_from": {
+                "type": "string",
+                "description": "When the sale starts, e.g. 2026-03-01 or 2026-03-01T09:00:00, in the shop's time zone"
+              },
+              "date_on_sale_to": {
+                "type": "string",
+                "description": "When the sale ends. A date alone is its midnight, so for a sale through 31 March give 2026-03-31T23:59:59"
+              },
+              "sku": {
+                "type": "string",
+                "description": "Stock keeping unit, unique in the shop"
+              },
+              "manage_stock": {
+                "type": "boolean",
+                "description": "Whether the shop counts the stock"
+              },
+              "stock_quantity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000,
+                "description": "Units in stock; only with manage_stock"
+              },
+              "stock_status": {
+                "type": "string",
+                "enum": [
+                  "instock",
+                  "outofstock",
+                  "onbackorder"
+                ],
+                "description": "For products whose stock is not counted"
+              },
+              "backorders": {
+                "type": "string",
+                "enum": [
+                  "no",
+                  "notify",
+                  "yes"
+                ],
+                "description": "Whether more can be sold than there is"
+              },
+              "low_stock_amount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000,
+                "description": "From how many units on the stock is low"
+              },
+              "description": {
+                "type": "string",
+                "description": "Long description"
+              },
+              "short_description": {
+                "type": "string",
+                "description": "Short description"
+              },
+              "featured": {
+                "type": "boolean",
+                "description": "Featured product"
+              },
+              "catalog_visibility": {
+                "type": "string",
+                "enum": [
+                  "visible",
+                  "catalog",
+                  "search",
+                  "hidden"
+                ],
+                "description": "Where customers see it"
+              },
+              "tax_status": {
+                "type": "string",
+                "enum": [
+                  "taxable",
+                  "none"
+                ],
+                "description": "Whether tax is charged"
+              },
+              "weight": {
+                "type": "string",
+                "description": "Weight"
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000000000,
+                      "description": "Category ID"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "The categories it is in, all of them: those left out are taken away"
+              },
+              "images": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "description": "Image address"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "description": "Text for who cannot see it"
+                    }
+                  },
+                  "required": [
+                    "src"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Pictures"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The product"
+          }
+        },
+        "required": [
+          "productData"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_products_update",
+      "description": "Change a product: price, sale, stock quantity, status, categories or description. The prices and stock of single variations cannot be changed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Product ID"
+          },
+          "productData": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "Product name"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "publish",
+                  "draft",
+                  "private",
+                  "pending"
+                ],
+                "description": "publish: in the shop; draft, pending or private: not for customers"
+              },
+              "regular_price": {
+                "type": "string",
+                "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                "description": "Regular price, e.g. \"24.99\""
+              },
+              "sale_price": {
+                "type": "string",
+                "pattern": "^([0-9]{1,7}(\\.[0-9]{1,2})?)?$",
+                "description": "Sale price, below the regular one. An empty text ends the sale"
+              },
+              "date_on_sale_from": {
+                "type": "string",
+                "description": "When the sale starts, e.g. 2026-03-01 or 2026-03-01T09:00:00, in the shop's time zone"
+              },
+              "date_on_sale_to": {
+                "type": "string",
+                "description": "When the sale ends. A date alone is its midnight, so for a sale through 31 March give 2026-03-31T23:59:59"
+              },
+              "sku": {
+                "type": "string",
+                "description": "Stock keeping unit, unique in the shop"
+              },
+              "manage_stock": {
+                "type": "boolean",
+                "description": "Whether the shop counts the stock"
+              },
+              "stock_quantity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000,
+                "description": "Units in stock; only with manage_stock"
+              },
+              "stock_status": {
+                "type": "string",
+                "enum": [
+                  "instock",
+                  "outofstock",
+                  "onbackorder"
+                ],
+                "description": "For products whose stock is not counted"
+              },
+              "backorders": {
+                "type": "string",
+                "enum": [
+                  "no",
+                  "notify",
+                  "yes"
+                ],
+                "description": "Whether more can be sold than there is"
+              },
+              "low_stock_amount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000,
+                "description": "From how many units on the stock is low"
+              },
+              "description": {
+                "type": "string",
+                "description": "Long description"
+              },
+              "short_description": {
+                "type": "string",
+                "description": "Short description"
+              },
+              "featured": {
+                "type": "boolean",
+                "description": "Featured product"
+              },
+              "catalog_visibility": {
+                "type": "string",
+                "enum": [
+                  "visible",
+                  "catalog",
+                  "search",
+                  "hidden"
+                ],
+                "description": "Where customers see it"
+              },
+              "tax_status": {
+                "type": "string",
+                "enum": [
+                  "taxable",
+                  "none"
+                ],
+                "description": "Whether tax is charged"
+              },
+              "weight": {
+                "type": "string",
+                "description": "Weight"
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000000000,
+                      "description": "Category ID"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "The categories it is in, all of them: those left out are taken away"
+              },
+              "images": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "description": "Image address"
+                    },
+                    "alt": {
+                      "type": "string",
+                      "description": "Text for who cannot see it"
+                    }
+                  },
+                  "required": [
+                    "src"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Pictures"
+              }
+            },
+            "additionalProperties": false,
+            "description": "The fields to change; all others stay as they are"
+          }
+        },
+        "required": [
+          "productId",
+          "productData"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_products_delete",
+      "description": "Delete a product: into the trash, or for good with force.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Product ID"
+          },
+          "force": {
+            "type": "boolean",
+            "description": "True: for good, not into the trash. Default false"
+          }
+        },
+        "required": [
+          "productId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_products_variations_list",
+      "description": "List the variations of a product, such as sizes and colors, with the price, stock and SKU of each. Shows one page and the number of all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Product ID"
+          },
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to show on a page, 1 to 100. Default 10"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Which page. Default 1"
+          }
+        },
+        "required": [
+          "productId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_products_categories_list",
+      "description": "List the product categories with their IDs and how many published products each has. Shows one page and the number of all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to show on a page, 1 to 100. Default 10"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Which page. Default 1"
+          },
+          "search": {
+            "type": "string",
+            "description": "Words in the name"
+          },
+          "parent": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Only those directly in this category; 0 for the top ones"
+          },
+          "hideEmpty": {
+            "type": "boolean",
+            "description": "Leave out categories without products"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_products_categories_create",
+      "description": "Add a product category.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "categoryData": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "Name"
+              },
+              "slug": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$",
+                "description": "Name in addresses; made from the name when left out"
+              },
+              "parent": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000,
+                "description": "ID of the category it goes in"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description"
+              },
+              "display": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "products",
+                  "subcategories",
+                  "both"
+                ],
+                "description": "What its page shows"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The category"
+          }
+        },
+        "required": [
+          "categoryData"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_products_reviews_list",
+      "description": "List customers' reviews and ratings of products, newest first. Shows one page and the number of all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Only reviews of this product"
+          },
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to show on a page, 1 to 100. Default 10"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Which page. Default 1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "all",
+              "hold",
+              "approved",
+              "spam",
+              "trash"
+            ],
+            "description": "Default approved. hold: waiting for approval; all: approved and waiting"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_orders_list",
+      "description": "List the shop's orders, newest first, by status, customer, product or date, with items, addresses, totals and refunds. Shows one page and the number of all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to show on a page, 1 to 100. Default 10"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Which page. Default 1"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "processing",
+                "on-hold",
+                "completed",
+                "cancelled",
+                "refunded",
+                "failed"
+              ]
+            },
+            "description": "Order statuses"
+          },
+          "customer": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Customer ID; 0 for guests"
+          },
+          "product": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Orders with this product or variation ID"
+          },
+          "dateAfter": {
+            "type": "string",
+            "description": "Orders from this time on, e.g. 2026-03-01 or 2026-03-01T12:00:00"
+          },
+          "dateBefore": {
+            "type": "string",
+            "description": "Orders before this time. A date alone is its midnight: for all of March give 2026-04-01"
+          },
+          "orderby": {
+            "type": "string",
+            "enum": [
+              "date",
+              "id"
+            ],
+            "description": "Default date"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Default desc"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_orders_get",
+      "description": "Get one order by its ID: items, addresses, payment, totals, refunds and notes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Order ID"
+          }
+        },
+        "required": [
+          "orderId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_orders_create",
+      "description": "Create an order for a customer, such as one by phone, at today's prices, with tax as the shop charges it. A customer's saved addresses are used when none are given. Coupons cannot be applied.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderData": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "on-hold",
+                  "completed",
+                  "cancelled",
+                  "refunded",
+                  "failed"
+                ],
+                "description": "Order status. processing, on-hold and completed take the items out of the stock; pending, cancelled and failed put them back. refunded pays nobody back: use woo_orders_refunds_create"
+              },
+              "set_paid": {
+                "type": "boolean",
+                "description": "True: the order is paid now, and becomes processing unless a status is given"
+              },
+              "customer_id": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000,
+                "description": "The customer's ID; 0 for a guest"
+              },
+              "customer_note": {
+                "type": "string",
+                "description": "The customer's note"
+              },
+              "payment_method": {
+                "type": "string",
+                "description": "Payment method ID, e.g. stripe, bacs, cheque, cod"
+              },
+              "payment_method_title": {
+                "type": "string",
+                "description": "Payment method name"
+              },
+              "transaction_id": {
+                "type": "string",
+                "description": "Transaction ID"
+              },
+              "billing": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "description": "First name"
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "description": "Last name"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "Company"
+                  },
+                  "address_1": {
+                    "type": "string",
+                    "description": "Street and number"
+                  },
+                  "address_2": {
+                    "type": "string",
+                    "description": "Apartment or suite"
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "City"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State or province code, e.g. TX"
+                  },
+                  "postcode": {
+                    "type": "string",
+                    "description": "Postal code"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Country code, e.g. US"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email address"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone number"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Billing address"
+              },
+              "shipping": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "description": "First name"
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "description": "Last name"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "Company"
+                  },
+                  "address_1": {
+                    "type": "string",
+                    "description": "Street and number"
+                  },
+                  "address_2": {
+                    "type": "string",
+                    "description": "Apartment or suite"
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "City"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State or province code, e.g. TX"
+                  },
+                  "postcode": {
+                    "type": "string",
+                    "description": "Postal code"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Country code, e.g. US"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email address"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone number"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Shipping address"
+              },
+              "line_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "product_id": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000000000,
+                      "description": "Product ID"
+                    },
+                    "variation_id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000,
+                      "description": "Variation ID, for a product with variations"
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000,
+                      "description": "How many"
+                    }
+                  },
+                  "required": [
+                    "product_id",
+                    "quantity"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "description": "What is bought, at today's prices"
+              },
+              "shipping_lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "method_title": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "description": "Name, e.g. Flat rate"
+                    },
+                    "method_id": {
+                      "type": "string",
+                      "description": "Method ID, e.g. flat_rate"
+                    },
+                    "total": {
+                      "type": "string",
+                      "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                      "description": "Price before tax"
+                    }
+                  },
+                  "required": [
+                    "method_title",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Shipping"
+              },
+              "fee_lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "description": "Name"
+                    },
+                    "total": {
+                      "type": "string",
+                      "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                      "description": "Amount before tax"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Fees"
+              }
+            },
+            "required": [
+              "line_items"
+            ],
+            "additionalProperties": false,
+            "description": "The order"
+          }
+        },
+        "required": [
+          "orderData"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_orders_update",
+      "description": "Change an order's status (mark it completed or shipped, put it on hold, cancel it), its addresses, customer or payment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Order ID"
+          },
+          "orderData": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "processing",
+                  "on-hold",
+                  "completed",
+                  "cancelled",
+                  "refunded",
+                  "failed"
+                ],
+                "description": "Order status. processing, on-hold and completed take the items out of the stock; pending, cancelled and failed put them back. refunded pays nobody back: use woo_orders_refunds_create"
+              },
+              "set_paid": {
+                "type": "boolean",
+                "description": "True: the order is paid now, and becomes processing unless a status is given"
+              },
+              "customer_id": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000,
+                "description": "The customer's ID; 0 for a guest"
+              },
+              "customer_note": {
+                "type": "string",
+                "description": "The customer's note"
+              },
+              "payment_method": {
+                "type": "string",
+                "description": "Payment method ID, e.g. stripe, bacs, cheque, cod"
+              },
+              "payment_method_title": {
+                "type": "string",
+                "description": "Payment method name"
+              },
+              "transaction_id": {
+                "type": "string",
+                "description": "Transaction ID"
+              },
+              "billing": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "description": "First name"
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "description": "Last name"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "Company"
+                  },
+                  "address_1": {
+                    "type": "string",
+                    "description": "Street and number"
+                  },
+                  "address_2": {
+                    "type": "string",
+                    "description": "Apartment or suite"
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "City"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State or province code, e.g. TX"
+                  },
+                  "postcode": {
+                    "type": "string",
+                    "description": "Postal code"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Country code, e.g. US"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email address"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone number"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Billing address"
+              },
+              "shipping": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "description": "First name"
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "description": "Last name"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "Company"
+                  },
+                  "address_1": {
+                    "type": "string",
+                    "description": "Street and number"
+                  },
+                  "address_2": {
+                    "type": "string",
+                    "description": "Apartment or suite"
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "City"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State or province code, e.g. TX"
+                  },
+                  "postcode": {
+                    "type": "string",
+                    "description": "Postal code"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Country code, e.g. US"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email address"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone number"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Shipping address"
+              }
+            },
+            "additionalProperties": false,
+            "description": "The fields to change. The items of an order cannot be changed"
+          }
+        },
+        "required": [
+          "orderId",
+          "orderData"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_orders_notes_create",
+      "description": "Add a note to an order, for the shop only or for the customer, who then gets it by email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Order ID"
+          },
+          "note": {
+            "type": "string",
+            "description": "The note"
+          },
+          "customerNote": {
+            "type": "boolean",
+            "description": "True: the customer sees it and is notified. Default false: only the shop sees it"
+          }
+        },
+        "required": [
+          "orderId",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_orders_refunds_create",
+      "description": "Refund an order, all or in part: give lineItems, an amount, or both. Units given by quantity go back to the stock; an amount alone changes no stock. For a whole refund give all the lines with their quantities, shipping and fees too, or, when nothing comes back, the amount that is left. The order then becomes refunded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Order ID"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Amount to refund, e.g. \"12.50\". Default: what lineItems come to"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason"
+          },
+          "refundPayment": {
+            "type": "boolean",
+            "description": "True: return the money through the payment method, if it can. Default false: only record the refund, and the owner returns the money"
+          },
+          "lineItems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000,
+                  "description": "Line ID, from the order"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000,
+                  "description": "Units returned; they are refunded with their tax and go back to the stock. 1 for shipping or a fee"
+                },
+                "refund_total": {
+                  "type": "string",
+                  "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                  "description": "Amount for this line, tax included, instead of the price of the units"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Lines of the order to refund: items, shipping or fees, by the ID of the line, not of the product"
+          }
+        },
+        "required": [
+          "orderId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_customers_list",
+      "description": "List or search the shop's customers by name, email or address. Shows one page and the number of all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to show on a page, 1 to 100. Default 10"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Which page. Default 1"
+          },
+          "search": {
+            "type": "string",
+            "description": "Words in the name, email or address"
+          },
+          "email": {
+            "type": "string",
+            "description": "Exact email address"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "all",
+              "customer",
+              "administrator",
+              "shop_manager"
+            ],
+            "description": "Default customer"
+          },
+          "orderby": {
+            "type": "string",
+            "enum": [
+              "id",
+              "name",
+              "registered_date"
+            ],
+            "description": "Default name"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "description": "Default asc"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_customers_get",
+      "description": "Get one customer by ID: name, email, billing and shipping address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Customer ID"
+          }
+        },
+        "required": [
+          "customerId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_customers_update",
+      "description": "Change a customer's name, email or addresses. Orders already made keep theirs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Customer ID"
+          },
+          "customerData": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string",
+                "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+                "description": "Email address"
+              },
+              "first_name": {
+                "type": "string",
+                "description": "First name"
+              },
+              "last_name": {
+                "type": "string",
+                "description": "Last name"
+              },
+              "billing": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "description": "First name"
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "description": "Last name"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "Company"
+                  },
+                  "address_1": {
+                    "type": "string",
+                    "description": "Street and number"
+                  },
+                  "address_2": {
+                    "type": "string",
+                    "description": "Apartment or suite"
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "City"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State or province code, e.g. TX"
+                  },
+                  "postcode": {
+                    "type": "string",
+                    "description": "Postal code"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Country code, e.g. US"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email address"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone number"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Billing address: the fields to change"
+              },
+              "shipping": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "description": "First name"
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "description": "Last name"
+                  },
+                  "company": {
+                    "type": "string",
+                    "description": "Company"
+                  },
+                  "address_1": {
+                    "type": "string",
+                    "description": "Street and number"
+                  },
+                  "address_2": {
+                    "type": "string",
+                    "description": "Apartment or suite"
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "City"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State or province code, e.g. TX"
+                  },
+                  "postcode": {
+                    "type": "string",
+                    "description": "Postal code"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Country code, e.g. US"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email address"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone number"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Shipping address: the fields to change"
+              }
+            },
+            "additionalProperties": false,
+            "description": "The fields to change"
+          }
+        },
+        "required": [
+          "customerId",
+          "customerData"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_coupons_list",
+      "description": "List the shop's coupons and discount codes, with their limits, expiry and how often each was used. Shows one page and the number of all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to show on a page, 1 to 100. Default 10"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Which page. Default 1"
+          },
+          "search": {
+            "type": "string",
+            "description": "Words in the code or description"
+          },
+          "code": {
+            "type": "string",
+            "description": "Exact code"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_coupons_create",
+      "description": "Create a coupon or discount code: a percentage or an amount off, with an expiry date, limits and the products it is for.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "couponData": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "The code customers enter"
+              },
+              "discount_type": {
+                "type": "string",
+                "enum": [
+                  "percent",
+                  "fixed_cart",
+                  "fixed_product"
+                ],
+                "description": "percent: a percentage; fixed_cart: an amount off the whole cart; fixed_product: an amount off each item"
+              },
+              "amount": {
+                "type": "string",
+                "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                "description": "The percentage or the amount, a number only"
+              },
+              "description": {
+                "type": "string",
+                "description": "For the shop's own use"
+              },
+              "date_expires": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The first day it can no longer be used, e.g. 2026-04-01 for a coupon through 31 March; null for no end"
+              },
+              "individual_use": {
+                "type": "boolean",
+                "description": "Cannot be used with other coupons"
+              },
+              "product_ids": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000,
+                  "description": "ID"
+                },
+                "description": "Only for these products"
+              },
+              "excluded_product_ids": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000,
+                  "description": "ID"
+                },
+                "description": "Not for these products"
+              },
+              "product_categories": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000,
+                  "description": "ID"
+                },
+                "description": "Only for these categories"
+              },
+              "excluded_product_categories": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000,
+                  "description": "ID"
+                },
+                "description": "Not for these categories"
+              },
+              "usage_limit": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 1000000,
+                "description": "How often it can be used in all; null for no limit"
+              },
+              "usage_limit_per_user": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 1000000,
+                "description": "How often one customer can use it; null for no limit"
+              },
+              "limit_usage_to_x_items": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 1000000,
+                "description": "For how many items of a cart it counts; null for no limit"
+              },
+              "free_shipping": {
+                "type": "boolean",
+                "description": "Gives free shipping"
+              },
+              "exclude_sale_items": {
+                "type": "boolean",
+                "description": "Not for items on sale"
+              },
+              "minimum_amount": {
+                "type": "string",
+                "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                "description": "Least a customer must spend"
+              },
+              "maximum_amount": {
+                "type": "string",
+                "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                "description": "Most a customer may spend"
+              },
+              "email_restrictions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "description": "Email address"
+                },
+                "description": "Only for these email addresses; * stands for any text"
+              }
+            },
+            "required": [
+              "code",
+              "discount_type",
+              "amount"
+            ],
+            "additionalProperties": false,
+            "description": "The coupon"
+          }
+        },
+        "required": [
+          "couponData"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_coupons_update",
+      "description": "Change a coupon: its amount, expiry date, limits or products.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "couponId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Coupon ID"
+          },
+          "couponData": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "The code customers enter"
+              },
+              "discount_type": {
+                "type": "string",
+                "enum": [
+                  "percent",
+                  "fixed_cart",
+                  "fixed_product"
+                ],
+                "description": "percent: a percentage; fixed_cart: an amount off the whole cart; fixed_product: an amount off each item"
+              },
+              "amount": {
+                "type": "string",
+                "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                "description": "The percentage or the amount, a number only"
+              },
+              "description": {
+                "type": "string",
+                "description": "For the shop's own use"
+              },
+              "date_expires": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The first day it can no longer be used, e.g. 2026-04-01 for a coupon through 31 March; null for no end"
+              },
+              "individual_use": {
+                "type": "boolean",
+                "description": "Cannot be used with other coupons"
+              },
+              "product_ids": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000,
+                  "description": "ID"
+                },
+                "description": "Only for these products"
+              },
+              "excluded_product_ids": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000,
+                  "description": "ID"
+                },
+                "description": "Not for these products"
+              },
+              "product_categories": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000,
+                  "description": "ID"
+                },
+                "description": "Only for these categories"
+              },
+              "excluded_product_categories": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000000,
+                  "description": "ID"
+                },
+                "description": "Not for these categories"
+              },
+              "usage_limit": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 1000000,
+                "description": "How often it can be used in all; null for no limit"
+              },
+              "usage_limit_per_user": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 1000000,
+                "description": "How often one customer can use it; null for no limit"
+              },
+              "limit_usage_to_x_items": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 1000000,
+                "description": "For how many items of a cart it counts; null for no limit"
+              },
+              "free_shipping": {
+                "type": "boolean",
+                "description": "Gives free shipping"
+              },
+              "exclude_sale_items": {
+                "type": "boolean",
+                "description": "Not for items on sale"
+              },
+              "minimum_amount": {
+                "type": "string",
+                "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                "description": "Least a customer must spend"
+              },
+              "maximum_amount": {
+                "type": "string",
+                "pattern": "^[0-9]{1,7}(\\.[0-9]{1,2})?$",
+                "description": "Most a customer may spend"
+              },
+              "email_restrictions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "description": "Email address"
+                },
+                "description": "Only for these email addresses; * stands for any text"
+              }
+            },
+            "additionalProperties": false,
+            "description": "The fields to change; all others stay as they are"
+          }
+        },
+        "required": [
+          "couponId",
+          "couponData"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_coupons_delete",
+      "description": "Delete a coupon, for good unless force is false.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "couponId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Coupon ID"
+          },
+          "force": {
+            "type": "boolean",
+            "description": "Default true. False: into the trash"
+          }
+        },
+        "required": [
+          "couponId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_reports_sales",
+      "description": "Sales report for a period: revenue, net sales, orders, items, tax, shipping, discounts and refunds, in all and by day or month. Default: today.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "week",
+              "month",
+              "last_month",
+              "year"
+            ],
+            "description": "week: the last 7 days; month: this month until today; last_month; year: this year until today"
+          },
+          "dateMin": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD, instead of a period"
+          },
+          "dateMax": {
+            "type": "string",
+            "description": "Last day, YYYY-MM-DD, counted too"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_reports_top_sellers",
+      "description": "Best-selling products of a period, by units sold. Default: the last 7 days. Shows one page and the number of all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "week",
+              "month",
+              "last_month",
+              "year"
+            ],
+            "description": "week: the last 7 days; month: this month until today; last_month; year: this year until today"
+          },
+          "dateMin": {
+            "type": "string",
+            "description": "First day, YYYY-MM-DD, instead of a period"
+          },
+          "dateMax": {
+            "type": "string",
+            "description": "Last day, YYYY-MM-DD, counted too"
+          },
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to show on a page, 1 to 100. Default 10"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Which page. Default 1"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "woo_reports_low_stock",
+      "description": "Products and variations, of those whose stock is counted, that are low or out of stock, lowest first, to reorder. Shows one page and the number of all.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "perPage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to show on a page, 1 to 100. Default 10"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "Which page. Default 1"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

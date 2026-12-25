@@ -1,0 +1,125 @@
+{
+  "serverInfo": {
+    "name": "howtocook-mcp",
+    "version": "0.2.2"
+  },
+  "tools": [
+    {
+      "name": "mcp_howtocook_getAllRecipes",
+      "description": "List every recipe in the HowToCook cookbook, with its name and description. The list is long: to look for a dish use getRecipeById, for a kind of dish getRecipesByCategory. 列出全部菜谱的名称和简介。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "no_param": {
+            "type": "string",
+            "description": "Not used. 无需填写"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "mcp_howtocook_getRecipesByCategory",
+      "description": "List the recipes of one category of dishes, such as vegetables, meat, fish, breakfast, soup or dessert, with their ingredients. 按分类列出菜谱及其食材。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "素菜",
+              "荤菜",
+              "水产",
+              "早餐",
+              "主食",
+              "半成品加工",
+              "汤",
+              "饮品",
+              "调料",
+              "甜品"
+            ],
+            "description": "素菜 vegetable dishes, 荤菜 meat, 水产 fish and seafood, 早餐 breakfast, 主食 staples such as rice and noodles, 半成品加工 ready-made food, 汤 soup and porridge, 饮品 drinks, 调料 sauces, 甜品 desserts"
+          }
+        },
+        "required": [
+          "category"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "mcp_howtocook_recommendMeals",
+      "description": "Plan a week of meals (breakfast, lunch and dinner, Monday to Sunday) with a grocery shopping list, for a number of people, without the foods they are allergic to or avoid. The recipes are picked at random. A recipe is left out when a given text is anywhere in it, and only then: give every name a food goes by, one by one, such as 花生 and 果仁. The word for a kind of food, such as 海鲜, does not find the foods of that kind. A text that no recipe has is refused. Amounts are as each recipe writes them, not scaled to the people. 一周膳食计划和购物清单，可排除过敏原和忌口。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "allergies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Foods someone is allergic to, in Chinese as recipes write them, e.g. [\"虾\", \"花生\"]. 过敏原"
+          },
+          "avoidItems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Other foods to avoid, in Chinese, e.g. [\"香菜\", \"葱\"]. 忌口"
+          },
+          "peopleCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "How many people eat, 1 to 10. 用餐人数"
+          }
+        },
+        "required": [
+          "peopleCount"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "mcp_howtocook_whatToEat",
+      "description": "What to eat today? Suggests a menu of dishes with and without meat for one meal, picked at random for the number of people. It takes no allergies or foods to avoid: check each dish, or use recommendMeals, which does. 今天吃什么：按人数随机推荐一桌菜，不排除过敏原。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "peopleCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "How many people eat, 1 to 10. 用餐人数"
+          }
+        },
+        "required": [
+          "peopleCount"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "mcp_howtocook_getRecipeById",
+      "description": "Find a recipe and how to cook it: the whole recipe, with ingredients, amounts and steps. Takes the name or id of a recipe, a part of the name, or words such as an ingredient; when several recipes fit it lists the best ones, whose name or id gives the whole recipe. 按菜名、ID 或关键词查询菜谱的食材、用量和步骤。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Name or id of a recipe, or words to look for, in Chinese, e.g. 红烧肉 or 土豆 牛肉. 菜名、ID 或关键词"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ]
+}
