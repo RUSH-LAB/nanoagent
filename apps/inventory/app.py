@@ -18,7 +18,8 @@ Where that service would mislead, the choice made here is this:
 
 The data file: ``company``, whose inventory it is (shown by no tool); ``currency`` (USD); ``products``; and ``orders``, the restock
 orders not yet received, in the form an answer has. PRODUCT and ORDER have the fields. A product's ``unit_cost`` is what its supplier
-charges and its ``selling_price`` what customers pay: the service's data has one ``unit_price``, which may be either.
+charges and its ``selling_price`` what customers pay: the service's data has one ``unit_price``, which may be either. No tool says which
+products are low: a case states whether stock equal to min_stock_threshold is, and whether on_order counts.
 """
 
 import json
@@ -33,7 +34,7 @@ PRICE, DAY = {"type": "number", "minimum": 0, "maximum": 10**9}, {"type": "strin
 PRODUCT = {
     "needed": {"product_id": TEXT, "name": TEXT, "category": TEXT, "unit": TEXT, "current_stock": COUNT, "min_stock_threshold": COUNT},
     "maybe": {
-        "unit_cost": PRICE, "selling_price": PRICE, "supplier": TEXT, "lead_time_days": COUNT, "daily_avg_sales": {"type": "number", "minimum": 0},
+        "unit_cost": PRICE, "selling_price": PRICE, "supplier": TEXT, "lead_time_days": COUNT, "daily_avg_sales": {"type": "number", "minimum": 0, "maximum": 10**9},
         "location": TEXT, "last_restock_date": DAY, "notes": TEXT,
     },
 }
