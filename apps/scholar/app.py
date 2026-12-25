@@ -30,7 +30,7 @@ Where nothing settles it, the choice made here is this:
     that is not one of FILTERS;
   * a reference in free text is compared with every title by rules like the real ones, not the same: ``title_overlap`` is the
     share of the words of its title-like part that the title has. Its answers are exact, likely, uncertain and none, with the
-    real thresholds;
+    real thresholds. A verifier must not rest on likely and uncertain;
   * the top 10% and 1% are a citation_percentile of 0.9 and 0.99; countries and languages are named by their codes; equal
     items go by citations, then id; an empty text or list is an argument not given.
 
