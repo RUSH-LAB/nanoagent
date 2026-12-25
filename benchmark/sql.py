@@ -400,6 +400,8 @@ METHODS = {name: method for method, names in {
     "date_add": "DATE_ADD DATE_SUB", "date_diff": "DATE_DIFF", "date_trunc": "DATE_TRUNC", "last_day": "LAST_DAY", "format_date": "FORMAT_DATE",
 }.items() for name in names.split()}
 COMPARED = {"=": operator.eq, "!=": operator.ne, "<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
+# How many arguments a function has when one is a date part, and which, by whether the dialect is loose.
+PART_PLACES = {"DATE_ADD": {True: (3, 0)}, "DATE_DIFF": {True: (3, 0), False: (3, 2)}, "DATE_TRUNC": {True: (2, 0), False: (2, 1)}, "LAST_DAY": {True: (2, 1), False: (2, 1)}}
 ROUNDS = {"ROUND": ROUND_HALF_UP, "TRUNC": ROUND_DOWN, "CEIL": ROUND_CEILING, "FLOOR": ROUND_FLOOR}
 NO_ZONES = "Time zones are not supported here: every TIMESTAMP is in UTC; add or subtract an INTERVAL for another zone"
 # What to write for a word or a sign that a statement cannot have here.
@@ -468,7 +470,7 @@ class Parser:
         known = {"n": "\n", "t": "\t", "r": "\r", "b": "\b", "f": "\f", "0": "\0", "\\": "\\", "'": "'", '"': '"', "`": "`"}
         while end < len(self.source):
             sign, two = self.source[end], self.source[end:end + 2]
-            if two == quote * 2 and (self.d.name == "snowflake" or plain and self.d.name == "databricks"):
+            if two == quote * 2 and self.d.name != "bigquery" and not raw:
                 out.append(quote)
                 end += 2
             elif sign == quote:
@@ -833,7 +835,7 @@ class Parser:
         return ("cast", value, self.type(), safe)
 
     def extracted(self) -> tuple:
-        part = ("lit", "STR", self.string()) if self.now.kind == "str" else self.expression()
+        part = ("lit", "STR", self.string()) if self.now.kind == "str" else named(self.expression())
         self.need("FROM")
         return ("extract", part, self.expression())
 
@@ -875,10 +877,22 @@ class Parser:
         known = self.d.names.get(name, name)
         if not known:
             raise unknown(name, self.d)
+        count, at = PART_PLACES.get(known, {}).get(self.d.loose, (0, 0))
+        args = tuple(named(value) if len(args) == count and place == at else value for place, value in enumerate(args))
         return ("call", known, args, modifiers if any(modifiers) else ())
 
     def over(self) -> tuple:
         return self.inside(lambda: (self.many(self.expression) if self.takes("PARTITION", "BY") else (), self.order() if self.takes("ORDER", "BY") else ()))
+
+
+def named(node: tuple) -> tuple:
+    """A date part's name, no longer a column's, which an alias could replace."""
+    return ("part", node[1][0].upper()) if node[0] == "col" and len(node[1]) == 1 else node
+
+
+def totals(node: tuple) -> bool:
+    """Whether it is an aggregate's call, and no window function's."""
+    return node[0] == "call" and (node[1] in AGGREGATES or node[1] == "COUNTIF") and not (node[3] and node[3][2])
 
 
 def conditions(node: tuple | None) -> tuple:
@@ -1281,8 +1295,8 @@ class Evaluator:
     def part(self, node: Any, extracting: bool = False) -> str:
         """The date part an argument names, a week with the day it begins on."""
         loose, said, day = self.d.loose, node if isinstance(node, str) else None, "" if self.d.loose else " SUNDAY"
-        if node[0] == "col" or node[0] == "lit" and node[1] == "STR" and loose:
-            said = node[1][-1].upper() if node[0] == "col" else node[2].upper()
+        if node[0] == "part" or node[:2] == ("lit", "STR") and loose:
+            said = node[-1].upper()
         elif node[:2] == ("call", "WEEK") and node[2] and node[2][0][0] == "col" and not loose:  # WEEK(MONDAY)
             said, day = "WEEK", f" {node[2][0][1][-1].upper()}"
         said = SHORT.get(said, said) if loose else said
@@ -1350,7 +1364,7 @@ class Evaluator:
 
     def x_extract(self, node: tuple, scope: Scope) -> E:
         value, whole = self.moment("function EXTRACT", node[2], scope), isinstance(node[1], str)
-        if node[1] == ("col", (Name("DATE"),)) and not self.d.loose:
+        if node[1] == ("part", "DATE") and not self.d.loose:
             return self.cast(value, "DATE")
         part = self.part(node[1], True)
         self.strict(value.type if value.type == "DATE" and part in UNITS else "", part, "A part")
@@ -1517,7 +1531,8 @@ class Evaluator:
     # Queries. A plan has its columns, (name, type), and run(outer environment), its rows.
     def query(self, node: Space, outer: Scope | None) -> Space:
         before, self.ctes = self.ctes, dict(self.ctes)
-        for name, inner in node.ctes:
+        for at, (name, inner) in enumerate(node.ctes):
+            refuse(name in [other for other, _ in node.ctes[:at]], f"WITH defines {name.shown} twice")
             plan, rows = self.subquery(inner, Scope([], None), None)
             self.ctes[name] = Space(columns=plan.columns, run=lambda e, rows=rows: rows(None))
         plan = self.body(node.body, outer, node.order)
@@ -1611,7 +1626,7 @@ class Evaluator:
 
     def renamed(self, node: Any, aliases: dict, scope: Scope, first: bool) -> Any:
         """The expression with SELECT's aliases put in, but inside an aggregate; ``first``: also where a column has the name."""
-        if not isinstance(node, tuple) or not node or node[0] == "call" and node[1] in AGGREGATES and not (node[3] and node[3][2]):
+        if not isinstance(node, tuple) or not node or totals(node):
             return node
         if node[0] == "col":
             if len(node[1]) > 1 or node[1][0] not in aliases or not first and scope.find(node[1]) is not None:
@@ -1624,7 +1639,7 @@ class Evaluator:
         """Whether an expression has an aggregate, in no subquery."""
         if not isinstance(node, tuple) or not node or node[0] == "col":
             return False
-        return node[0] == "call" and (node[1] in AGGREGATES or node[1] == "COUNTIF") and not (node[3] and node[3][2]) or any(map(self.summing, node))
+        return totals(node) or any(map(self.summing, node))
 
     def items(self, node: Space, columns: list[tuple]) -> list[tuple]:
         """What SELECT lists, * written out: (expression, name)."""
@@ -1653,8 +1668,10 @@ class Evaluator:
             aliases[name] = value if name not in aliases or self.canon(aliases[name], scope) == self.canon(value, scope) else None
         exprs = [value for value, _ in items]
         def clause(value: tuple | None, word: str) -> tuple | None:
-            value = self.ordinal(value, exprs, word) if value and word in ("GROUP BY", "ORDER BY") else value
-            return value if value in exprs else self.renamed(value, aliases, scope, word in self.d.alias_first)
+            if value and value[:2] == ("lit", "INT") and word in ("GROUP BY", "ORDER BY"):
+                return self.ordinal(value, exprs, word)
+            # Within an expression a column wins, but in BigQuery's and Databricks's ORDER BY and in BigQuery's HAVING.
+            return self.renamed(value, aliases, scope, word in self.d.alias_first and (value and value[0] == "col" or self.d.name != "snowflake" and word != "GROUP BY"))
         where = self.truth(clause(node.where, "WHERE") if self.d.name == "snowflake" else node.where, scope, "WHERE") if node.where else None
         having, qualify = clause(node.having, "HAVING"), clause(node.qualify, "QUALIFY")
         order = tuple((clause(value, "ORDER BY"), down, first) for value, down, first in order)
