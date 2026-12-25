@@ -1,0 +1,1692 @@
+{
+  "serverInfo": {
+    "name": "PayPal",
+    "version": "1.11.0"
+  },
+  "tools": [
+    {
+      "name": "create_invoice",
+      "description": "\nCreate Invoices on PayPal.\n\nThis function creates a draft invoice, specifying a currency code, the invoicer's business information, one or more recipients to bill, and line items. Once created, the invoice can be sent to the customer for payment.\n\nprimary_recipients and items use PayPal's real nested shape (billing_info/shipping_info for recipients; unit_amount/tax/discount for items); other fields use a simplified flat shape.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "currency_code": {
+            "type": "string",
+            "description": "The three-character ISO-4217 currency code for the invoice (for example, USD). Applies to every monetary amount on the invoice."
+          },
+          "invoice_number": {
+            "type": "string",
+            "description": "The invoice number. If omitted, PayPal auto-increments from the last invoice number used."
+          },
+          "invoice_date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$",
+            "description": "The invoice date in yyyy-MM-DD format."
+          },
+          "reference": {
+            "type": "string",
+            "description": "A reference value, such as a purchase order number."
+          },
+          "note": {
+            "type": "string",
+            "description": "A note to the invoice recipient. Also appears on the invoice notification email."
+          },
+          "invoicer_business_name": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "The business name of the invoicer."
+          },
+          "invoicer_given_name": {
+            "type": "string",
+            "description": "The first name of the invoicer."
+          },
+          "invoicer_surname": {
+            "type": "string",
+            "description": "The last name of the invoicer."
+          },
+          "invoicer_email_address": {
+            "type": "string",
+            "description": "The email address of the invoicer."
+          },
+          "invoicer_tax_id": {
+            "type": "string",
+            "description": "The invoicer's tax ID."
+          },
+          "invoicer_address_line_1": {
+            "type": "string",
+            "description": "The first line of the invoicer's address, for example, number and street."
+          },
+          "invoicer_address_line_2": {
+            "type": "string",
+            "description": "The second line of the invoicer's address, for example, suite or apartment number."
+          },
+          "invoicer_city": {
+            "type": "string",
+            "description": "The city, town, or village of the invoicer's address."
+          },
+          "invoicer_state": {
+            "type": "string",
+            "description": "The state or province of the invoicer's address."
+          },
+          "invoicer_postal_code": {
+            "type": "string",
+            "description": "The postal code of the invoicer's address."
+          },
+          "invoicer_country_code": {
+            "type": "string",
+            "pattern": "^([A-Z]{2}|C2)$",
+            "description": "The two-character ISO 3166-1 country code of the invoicer's address (for example, US or GB)."
+          },
+          "primary_recipients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "billing_info": {
+                  "type": "object",
+                  "properties": {
+                    "business_name": {
+                      "type": "string",
+                      "description": "The business name of the invoice recipient."
+                    },
+                    "name": {
+                      "type": "object",
+                      "properties": {
+                        "given_name": {
+                          "type": "string",
+                          "description": "The first name of the person."
+                        },
+                        "surname": {
+                          "type": "string",
+                          "description": "The last name of the person."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "name of the recipient"
+                    },
+                    "address": {
+                      "type": "object",
+                      "properties": {
+                        "address_line_1": {
+                          "type": "string",
+                          "description": "The first line of the address, for example, number and street."
+                        },
+                        "address_line_2": {
+                          "type": "string",
+                          "description": "The second line of the address, for example, suite or apartment number."
+                        },
+                        "admin_area_2": {
+                          "type": "string",
+                          "description": "A city, town, or village."
+                        },
+                        "admin_area_1": {
+                          "type": "string",
+                          "description": "The highest-level sub-division in a country, such as a state or province."
+                        },
+                        "postal_code": {
+                          "type": "string",
+                          "description": "The postal code, which is the zip code or equivalent."
+                        },
+                        "country_code": {
+                          "type": "string",
+                          "pattern": "^([A-Z]{2}|C2)$",
+                          "description": "The two-character ISO 3166-1 country code (for example, US or GB)."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The address of the invoice recipient."
+                    },
+                    "email_address": {
+                      "type": "string",
+                      "description": "email address of the recipient"
+                    },
+                    "phones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "country_code": {
+                            "type": "string",
+                            "description": "The country calling code, in E.164 format (for example, '1' for the United States)."
+                          },
+                          "national_number": {
+                            "type": "string",
+                            "description": "The national number, in E.164 format."
+                          },
+                          "phone_type": {
+                            "type": "string",
+                            "enum": [
+                              "FAX",
+                              "HOME",
+                              "MOBILE",
+                              "OTHER",
+                              "PAGER"
+                            ],
+                            "description": "The type of phone number."
+                          }
+                        },
+                        "required": [
+                          "country_code",
+                          "national_number",
+                          "phone_type"
+                        ],
+                        "additionalProperties": false,
+                        "description": "phone object"
+                      },
+                      "description": "The invoice recipient's phone numbers."
+                    },
+                    "additional_info": {
+                      "type": "string",
+                      "maxLength": 40,
+                      "description": "Any additional information about the recipient."
+                    },
+                    "language": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$",
+                      "description": "The BCP-47 language tag used for the recipient's email notification (for example, 'en-US'). Only used when the recipient has no PayPal account."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The billing information of the invoice recipient"
+                },
+                "shipping_info": {
+                  "type": "object",
+                  "properties": {
+                    "business_name": {
+                      "type": "string",
+                      "description": "The business name for the shipping destination."
+                    },
+                    "name": {
+                      "type": "object",
+                      "properties": {
+                        "given_name": {
+                          "type": "string",
+                          "description": "The first name of the person."
+                        },
+                        "surname": {
+                          "type": "string",
+                          "description": "The last name of the person."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The name for the shipping destination."
+                    },
+                    "address": {
+                      "type": "object",
+                      "properties": {
+                        "address_line_1": {
+                          "type": "string",
+                          "description": "The first line of the address, for example, number and street."
+                        },
+                        "address_line_2": {
+                          "type": "string",
+                          "description": "The second line of the address, for example, suite or apartment number."
+                        },
+                        "admin_area_2": {
+                          "type": "string",
+                          "description": "A city, town, or village."
+                        },
+                        "admin_area_1": {
+                          "type": "string",
+                          "description": "The highest-level sub-division in a country, such as a state or province."
+                        },
+                        "postal_code": {
+                          "type": "string",
+                          "description": "The postal code, which is the zip code or equivalent."
+                        },
+                        "country_code": {
+                          "type": "string",
+                          "pattern": "^([A-Z]{2}|C2)$",
+                          "description": "The two-character ISO 3166-1 country code (for example, US or GB)."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The shipping address."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The shipping information of the invoice recipient."
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "The recipients who will be billed for this invoice."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name of the item"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "The description of the item."
+                },
+                "quantity": {
+                  "type": "string",
+                  "description": "The quantity of the item that the invoicer provides to the payer. Value is from -1000000 to 1000000. Supports up to five decimal places. Cast to string"
+                },
+                "unit_amount": {
+                  "type": "object",
+                  "properties": {
+                    "currency_code": {
+                      "type": "string",
+                      "description": "The three-character ISO-4217 currency code that identifies the currency."
+                    },
+                    "value": {
+                      "type": "string",
+                      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+                      "description": "The amount, as a signed decimal string with up to 2 decimal places (e.g. '50.00')."
+                    }
+                  },
+                  "required": [
+                    "currency_code",
+                    "value"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The unit price of the item. Does not include tax or discount."
+                },
+                "tax": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "The name of the tax applied on the item, for example 'Sales Tax'."
+                    },
+                    "percent": {
+                      "type": "string",
+                      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+                      "description": "The tax rate, as a percent value from 0 to 100. Supports up to five decimal places."
+                    },
+                    "tax_note": {
+                      "type": "string",
+                      "description": "A note about the tax, used to track tax-related data."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "percent"
+                  ],
+                  "additionalProperties": false,
+                  "description": "tax object"
+                },
+                "discount": {
+                  "type": "object",
+                  "properties": {
+                    "percent": {
+                      "type": "string",
+                      "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+                      "description": "The discount as a percent value, from 0 to 100. Supports up to five decimal places. Mutually exclusive with amount -- set only one."
+                    },
+                    "amount": {
+                      "type": "object",
+                      "properties": {
+                        "currency_code": {
+                          "type": "string",
+                          "description": "The three-character ISO-4217 currency code that identifies the currency."
+                        },
+                        "value": {
+                          "type": "string",
+                          "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+                          "description": "The amount, as a signed decimal string with up to 2 decimal places (e.g. '50.00')."
+                        }
+                      },
+                      "required": [
+                        "currency_code",
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The discount as a fixed amount. Mutually exclusive with percent -- set only one."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The discount for this line item, subtracted from the item total."
+                },
+                "item_date": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$",
+                  "description": "The date, in yyyy-MM-DD format, when the item or service was provided."
+                },
+                "unit_of_measure": {
+                  "type": "string",
+                  "enum": [
+                    "QUANTITY",
+                    "HOURS",
+                    "AMOUNT"
+                  ],
+                  "description": "The unit of measure for the invoiced item"
+                }
+              },
+              "required": [
+                "name",
+                "quantity",
+                "unit_amount"
+              ],
+              "additionalProperties": false,
+              "description": "invoice line item object"
+            },
+            "description": "The line items on the invoice."
+          },
+          "allow_tip": {
+            "type": "boolean",
+            "description": "Whether the payer can add a tip when paying. Not available in Hong Kong, Taiwan, India, or Japan."
+          },
+          "theme_color": {
+            "type": "string",
+            "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+            "description": "The primary color used to render the invoice, as a hex color code (e.g. #000000). If omitted, the default theme is used."
+          },
+          "shipping_cost": {
+            "type": "string",
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+            "description": "The shipping cost for the invoice, in the invoice's currency_code."
+          },
+          "enable_pay_by_bank": {
+            "type": "boolean",
+            "description": "Whether to enable PAY_BY_BANK as a payment method for this invoice, letting the payer pay directly from their bank account. Available only for US-based merchants and invoices with USD currency."
+          },
+          "pay_by_bank_exclusive_above_threshold": {
+            "type": "boolean",
+            "description": "When true, PAY_BY_BANK becomes the only available payment method once the invoice total exceeds PayPal's system-defined threshold ($1000), disabling all other payment methods above that threshold."
+          },
+          "allow_partial_payment": {
+            "type": "boolean",
+            "description": "Whether the invoice allows a partial payment. If false, the invoice must be paid in full. If true, the invoice allows partial payments. Not available for users in India, Brazil, or Israel."
+          },
+          "minimum_partial_payment_amount": {
+            "type": "string",
+            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+            "description": "The minimum amount allowed for a partial payment, in the invoice's currency_code. Valid only when allow_partial_payment is true."
+          }
+        },
+        "required": [
+          "currency_code",
+          "primary_recipients",
+          "items"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "list_invoices",
+      "description": "\nList invoices from PayPal.\n\nThis function retrieves a list of invoices with optional pagination parameters.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 1,
+            "description": "The page number of the result set to fetch."
+          },
+          "page_size": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 100,
+            "description": "The number of records to return per page (maximum 100)."
+          },
+          "total_required": {
+            "type": "boolean",
+            "description": "Indicates whether the response should include the total count of items."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_invoice",
+      "description": "\nGet an invoice from PayPal.\n\nThis function retrieves details of a specific invoice using its ID.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,127}$",
+            "description": "The ID of the invoice to retrieve."
+          }
+        },
+        "required": [
+          "invoice_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "send_invoice",
+      "description": "\nSend an invoice to the recipient(s).\n\nThis function sends a previously created invoice to its intended recipients.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,127}$",
+            "description": "The ID of the invoice to send."
+          },
+          "note": {
+            "type": "string",
+            "description": "A note to the recipient."
+          },
+          "send_to_recipient": {
+            "type": "boolean",
+            "description": "Indicates whether to send the invoice to the recipient."
+          },
+          "additional_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Additional email addresses to which to send the invoice."
+          }
+        },
+        "required": [
+          "invoice_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "send_invoice_reminder",
+      "description": "\nSend a reminder for an invoice.\n\nThis function sends a reminder for an invoice that has already been sent but hasn't been paid yet.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,127}$",
+            "description": "The ID of the invoice for which to send a reminder."
+          },
+          "subject": {
+            "type": "string",
+            "description": "The subject of the reminder email."
+          },
+          "note": {
+            "type": "string",
+            "description": "A note to the recipient."
+          },
+          "additional_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Additional email addresses to which to send the reminder."
+          }
+        },
+        "required": [
+          "invoice_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "cancel_sent_invoice",
+      "description": "\nCancel a sent invoice.\n\nThis function cancels an invoice that has already been sent to the recipient(s).\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,127}$",
+            "description": "The ID of the invoice to cancel."
+          },
+          "note": {
+            "type": "string",
+            "description": "A cancellation note to the recipient."
+          },
+          "send_to_recipient": {
+            "type": "boolean",
+            "description": "Indicates whether to send the cancellation to the recipient."
+          },
+          "additional_recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Additional email addresses to which to send the cancellation."
+          }
+        },
+        "required": [
+          "invoice_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "delete_invoice",
+      "description": "\nDelete a draft or scheduled invoice on PayPal.\n\nThis function permanently deletes an invoice that is in the draft or scheduled state, by ID. It does not work on invoices that have already been sent -- use cancel_sent_invoice for those instead. After deletion, the invoice's details can no longer be retrieved, but its invoice number can be reused.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,127}$",
+            "description": "The ID of the draft or scheduled invoice to delete."
+          }
+        },
+        "required": [
+          "invoice_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "search_invoicing",
+      "description": "\nSearch for invoices or recurring invoice series on PayPal.\n\nUse resource_type \"invoice\" with invoice_filters, or \"recurring_series\" with recurring_series_filters -- only set the matching filters object. Recurring series search covers only the past 3 years.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resource_type": {
+            "type": "string",
+            "enum": [
+              "invoice",
+              "recurring_series"
+            ],
+            "description": "Which resource type to search. 'invoice' searches individual invoices using invoice_filters; 'recurring_series' searches recurring invoice series using recurring_series_filters."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 1,
+            "description": "The page number of the result set to fetch."
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "The number of records to return per page (maximum 100)."
+          },
+          "total_required": {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates whether the response should include the total count of matching invoices. Only applies when resource_type is 'invoice'."
+          },
+          "invoice_filters": {
+            "type": "object",
+            "properties": {
+              "recipient_email": {
+                "type": "string",
+                "maxLength": 254,
+                "description": "Filters invoices by the recipient's email address."
+              },
+              "recipient_first_name": {
+                "type": "string",
+                "maxLength": 140,
+                "description": "Filters invoices by the recipient's first name."
+              },
+              "recipient_last_name": {
+                "type": "string",
+                "maxLength": 140,
+                "description": "Filters invoices by the recipient's last name."
+              },
+              "recipient_business_name": {
+                "type": "string",
+                "maxLength": 300,
+                "description": "Filters invoices by the recipient's business name."
+              },
+              "invoice_number": {
+                "type": "string",
+                "maxLength": 25,
+                "description": "Filters invoices by invoice number."
+              },
+              "status": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "DRAFT",
+                    "SENT",
+                    "SCHEDULED",
+                    "PAID",
+                    "MARKED_AS_PAID",
+                    "CANCELLED",
+                    "REFUNDED",
+                    "PARTIALLY_PAID",
+                    "PARTIALLY_REFUNDED",
+                    "MARKED_AS_REFUNDED",
+                    "UNPAID",
+                    "PAYMENT_PENDING",
+                    "AUTO_CANCELLED",
+                    "PAID_EXTERNAL",
+                    "REFUNDED_EXTERNAL",
+                    "SHARED"
+                  ]
+                },
+                "maxItems": 5,
+                "description": "Filters invoices by one or more statuses (up to 5)."
+              },
+              "reference": {
+                "type": "string",
+                "maxLength": 120,
+                "description": "Filters invoices by reference value, such as a purchase order number."
+              },
+              "currency_code": {
+                "type": "string",
+                "description": "Filters invoices by the three-character ISO-4217 currency code."
+              },
+              "total_amount_range": {
+                "type": "object",
+                "properties": {
+                  "lower_amount": {
+                    "type": "object",
+                    "properties": {
+                      "currency_code": {
+                        "type": "string",
+                        "description": "The three-character ISO-4217 currency code that identifies the currency."
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+                        "description": "The amount, as a signed decimal string with up to 2 decimal places (e.g. '50.00')."
+                      }
+                    },
+                    "required": [
+                      "currency_code",
+                      "value"
+                    ],
+                    "additionalProperties": false,
+                    "description": "The lower bound of the amount range."
+                  },
+                  "upper_amount": {
+                    "type": "object",
+                    "properties": {
+                      "currency_code": {
+                        "type": "string",
+                        "description": "The three-character ISO-4217 currency code that identifies the currency."
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+                        "description": "The amount, as a signed decimal string with up to 2 decimal places (e.g. '50.00')."
+                      }
+                    },
+                    "required": [
+                      "currency_code",
+                      "value"
+                    ],
+                    "additionalProperties": false,
+                    "description": "The upper bound of the amount range."
+                  }
+                },
+                "required": [
+                  "lower_amount",
+                  "upper_amount"
+                ],
+                "additionalProperties": false,
+                "description": "Filters invoices whose total amount falls within this range."
+              },
+              "invoice_date_range": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$",
+                    "description": "The start date, in yyyy-MM-DD format."
+                  },
+                  "end": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$",
+                    "description": "The end date, in yyyy-MM-DD format."
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false,
+                "description": "Filters invoices by the invoice's own date (the date shown on the invoice itself, also called the billing date). Use this for most 'invoices dated/created/issued between X and Y' requests -- creation_date_range is for PayPal's internal record-creation timestamp, not the invoice's date."
+              },
+              "due_date_range": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$",
+                    "description": "The start date, in yyyy-MM-DD format."
+                  },
+                  "end": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$",
+                    "description": "The end date, in yyyy-MM-DD format."
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false,
+                "description": "Filters invoices whose due date falls within this range."
+              },
+              "payment_date_range": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+                    "minLength": 20,
+                    "maxLength": 64,
+                    "description": "The start date and time, in ISO8601 format (for example, 2018-06-01T00:00:00Z). Seconds are required; fractional seconds are optional. A plain date (yyyy-MM-DD) is also accepted and is expanded to the start of that day (00:00:00Z)."
+                  },
+                  "end": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+                    "minLength": 20,
+                    "maxLength": 64,
+                    "description": "The end date and time, in ISO8601 format (for example, 2018-06-21T23:59:59Z). Seconds are required; fractional seconds are optional. A plain date (yyyy-MM-DD) is also accepted and is expanded to the end of that day (23:59:59Z)."
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false,
+                "description": "Filters invoices by the date and time PayPal recorded the invoice as paid (a system timestamp)."
+              },
+              "creation_date_range": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+                    "minLength": 20,
+                    "maxLength": 64,
+                    "description": "The start date and time, in ISO8601 format (for example, 2018-06-01T00:00:00Z). Seconds are required; fractional seconds are optional. A plain date (yyyy-MM-DD) is also accepted and is expanded to the start of that day (00:00:00Z)."
+                  },
+                  "end": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+                    "minLength": 20,
+                    "maxLength": 64,
+                    "description": "The end date and time, in ISO8601 format (for example, 2018-06-21T23:59:59Z). Seconds are required; fractional seconds are optional. A plain date (yyyy-MM-DD) is also accepted and is expanded to the end of that day (23:59:59Z)."
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false,
+                "description": "Filters invoices by the date and time PayPal's system recorded the invoice record as created (an internal system timestamp, NOT the invoice's own date). For 'invoices dated/created between X and Y' requests, prefer invoice_date_range unless the user specifically means when the record was created in PayPal."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Filters to apply when resource_type is 'invoice'. Must not be set when resource_type is 'recurring_series'."
+          },
+          "recurring_series_filters": {
+            "type": "object",
+            "properties": {
+              "search_text": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 800,
+                "description": "Free-text search across the fields listed in search_fields. Cannot be blank."
+              },
+              "search_fields": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "PAYER_REFERENCE_INFO",
+                    "BILLING_EMAIL",
+                    "BILLING_NAME",
+                    "BILLING_BUSINESS_NAME",
+                    "BILLING_PHONE_NUMBER",
+                    "SHIPPING_NAME",
+                    "SHIPPING_BUSINESS_NAME",
+                    "SHIPPING_PHONE_NUMBER",
+                    "ITEM_NAME",
+                    "ITEM_TAX_NAME",
+                    "ITEM_DISCOUNT_NAME",
+                    "INVOICE_DISCOUNT_NAME",
+                    "ALL"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 5,
+                "description": "The fields that search_text searches against (1-5 values, must be unique)."
+              },
+              "search_filters": {
+                "type": "object",
+                "properties": {
+                  "currency_code": {
+                    "type": "string",
+                    "description": "Filters recurring series by the three-character ISO-4217 currency code."
+                  },
+                  "status": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "DRAFT",
+                        "ACTIVE",
+                        "CANCELLED",
+                        "EXPIRED"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "description": "Filters recurring series by one or more statuses (up to 5, must be unique)."
+                  },
+                  "creation_date_range": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+                        "minLength": 20,
+                        "maxLength": 64,
+                        "description": "The start date and time, in ISO8601 format (for example, 2018-06-01T00:00:00Z). Seconds are required; fractional seconds are optional. A plain date (yyyy-MM-DD) is also accepted and is expanded to the start of that day (00:00:00Z)."
+                      },
+                      "end": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+                        "minLength": 20,
+                        "maxLength": 64,
+                        "description": "The end date and time, in ISO8601 format (for example, 2018-06-21T23:59:59Z). Seconds are required; fractional seconds are optional. A plain date (yyyy-MM-DD) is also accepted and is expanded to the end of that day (23:59:59Z)."
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Filters recurring series by the date and time PayPal recorded the series as created (a system timestamp). This endpoint has no separate 'series date' field -- for 'series created/started between X and Y' requests, this is the field to use. Mutually exclusive with next_occurrence_date_range -- PayPal supports only one range criterion per search."
+                  },
+                  "next_occurrence_date_range": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$",
+                        "description": "The start date, in yyyy-MM-DD format."
+                      },
+                      "end": {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$",
+                        "description": "The end date, in yyyy-MM-DD format."
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Filters recurring series whose next occurrence date falls within this range. Mutually exclusive with creation_date_range -- PayPal supports only one range criterion per search."
+                  },
+                  "total_amount_range": {
+                    "type": "object",
+                    "properties": {
+                      "lower_amount": {
+                        "type": "object",
+                        "properties": {
+                          "currency_code": {
+                            "type": "string",
+                            "description": "The three-character ISO-4217 currency code that identifies the currency."
+                          },
+                          "value": {
+                            "type": "string",
+                            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+                            "description": "The amount, as a signed decimal string with up to 2 decimal places (e.g. '50.00')."
+                          }
+                        },
+                        "required": [
+                          "currency_code",
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The lower bound of the amount range."
+                      },
+                      "upper_amount": {
+                        "type": "object",
+                        "properties": {
+                          "currency_code": {
+                            "type": "string",
+                            "description": "The three-character ISO-4217 currency code that identifies the currency."
+                          },
+                          "value": {
+                            "type": "string",
+                            "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+                            "description": "The amount, as a signed decimal string with up to 2 decimal places (e.g. '50.00')."
+                          }
+                        },
+                        "required": [
+                          "currency_code",
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "description": "The upper bound of the amount range."
+                      }
+                    },
+                    "required": [
+                      "lower_amount",
+                      "upper_amount"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Filters recurring series whose total amount falls within this range."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Structured filters for the recurring series search."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Filters to apply when resource_type is 'recurring_series'. Must not be set when resource_type is 'invoice'."
+          }
+        },
+        "required": [
+          "resource_type"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "record_payment_for_invoice",
+      "description": "\nRecord a payment for an invoice on PayPal.\n\nThis function records an external or manual payment (for example, cash, check, bank transfer, or a PayPal transaction) against an invoice, by invoice ID. If the recorded amount covers the full amount due, PayPal marks the invoice PAID; otherwise it is marked PARTIALLY_PAID. This does not process a new payment -- it only logs one that was already collected.\n\nmethod is required. payment_id applies only to PAYPAL-type payments.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,127}$",
+            "description": "The ID of the invoice to record the payment against."
+          },
+          "payment_id": {
+            "type": "string",
+            "maxLength": 22,
+            "description": "The ID for a PayPal payment transaction. Required for the PAYPAL payment type."
+          },
+          "payment_date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$",
+            "description": "The date when the invoicer recorded the payment, in yyyy-MM-dd format."
+          },
+          "payment_date_time": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 64,
+            "description": "The date and time when the invoicer recorded the payment, in Internet date and time format (ISO 8601), for example 2018-05-13T21:20:00Z or 2018-05-13T21:20:00.000-08:00. Seconds are required."
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "BANK_TRANSFER",
+              "CASH",
+              "CHECK",
+              "CREDIT_CARD",
+              "DEBIT_CARD",
+              "PAYPAL",
+              "WIRE_TRANSFER",
+              "OTHER"
+            ],
+            "description": "The payment mode or method through which the invoicer can accept the payments."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "A note associated with an external cash or check payment."
+          },
+          "amount": {
+            "type": "object",
+            "properties": {
+              "currency_code": {
+                "type": "string",
+                "description": "The three-character ISO-4217 currency code that identifies the currency."
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^((-?[0-9]+)|(-?([0-9]+)?[.][0-9]+))$",
+                "description": "The amount, as a signed decimal string with up to 2 decimal places (e.g. '50.00')."
+              }
+            },
+            "required": [
+              "currency_code",
+              "value"
+            ],
+            "additionalProperties": false,
+            "description": "The currency and amount for a financial transaction."
+          },
+          "shipping_info": {
+            "type": "object",
+            "properties": {
+              "business_name": {
+                "type": "string",
+                "description": "The business name for the shipping destination."
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "given_name": {
+                    "type": "string",
+                    "description": "The first name of the person."
+                  },
+                  "surname": {
+                    "type": "string",
+                    "description": "The last name of the person."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The name for the shipping destination."
+              },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "address_line_1": {
+                    "type": "string",
+                    "description": "The first line of the address, for example, number and street."
+                  },
+                  "address_line_2": {
+                    "type": "string",
+                    "description": "The second line of the address, for example, suite or apartment number."
+                  },
+                  "admin_area_2": {
+                    "type": "string",
+                    "description": "A city, town, or village."
+                  },
+                  "admin_area_1": {
+                    "type": "string",
+                    "description": "The highest-level sub-division in a country, such as a state or province."
+                  },
+                  "postal_code": {
+                    "type": "string",
+                    "description": "The postal code, which is the zip code or equivalent."
+                  },
+                  "country_code": {
+                    "type": "string",
+                    "pattern": "^([A-Z]{2}|C2)$",
+                    "description": "The two-character ISO 3166-1 country code (for example, US or GB)."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The shipping address."
+              }
+            },
+            "additionalProperties": false,
+            "description": "The shipping information associated with this payment."
+          }
+        },
+        "required": [
+          "invoice_id",
+          "method"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "list_subscription_plans",
+      "description": "\nList subscription plans from PayPal.\n\nThis function retrieves a list of subscription plans with optional product filtering and pagination parameters.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "The ID of the product for which to get subscription plans."
+          },
+          "page": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100000,
+            "description": "The page number of the result set to fetch."
+          },
+          "page_size": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "The number of records to return per page (maximum 100)."
+          },
+          "total_required": {
+            "type": "boolean",
+            "description": "Indicates whether the response should include the total count of plans."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "show_subscription_plan_details",
+      "description": "\nShow subscription plan details from PayPal.\nThis function retrieves the details of a specific subscription plan using its ID.\nRequired parameters are: plan_id (the ID of the subscription plan).\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{12,32}$",
+            "description": "The ID of the subscription plan to show."
+          }
+        },
+        "required": [
+          "plan_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "show_subscription_details",
+      "description": "\nShow subscription details from PayPal.\nThis function retrieves the details of a specific subscription using its ID.\nRequired parameters are: subscription_id (the ID of the subscription).\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subscription_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{3,50}$",
+            "description": "The ID of the subscription to show details."
+          },
+          "get_additional_details": {
+            "type": "boolean",
+            "description": "Get all detailed information for the subscription."
+          }
+        },
+        "required": [
+          "subscription_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "cancel_subscription",
+      "description": "\nCancel a customer subscription in PayPal.\n\nThis function cancels an active subscription for a customer. It requires the subscription ID and an optional reason for cancellation.\nRequired parameters are: subscription_id (the ID of the subscription to be canceled).\nBelow is the payload request structure:\n{\n    \"reason\": \"Customer requested cancellation\"\n}\nYou MUST ask the user for: \n - subscription_id\n - reason for cancellation.\n\nReturn all of the above as structured JSON in your response.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subscription_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{3,50}$",
+            "description": "The ID of the subscription to show details."
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "description": "The reason for the cancellation of a subscription."
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "additionalProperties": true,
+            "description": "Payload for subscription cancellation."
+          }
+        },
+        "required": [
+          "subscription_id",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "create_shipment_tracking",
+      "description": "\nCreate a shipment for a transaction in PayPal.\nThis function creates a shipment record for a specific transaction, allowing you to track the shipment status and details.\nThe transaction_id can fetch from the captured payment details in the order information.\nRequired parameters are: tracking_number (the tracking number for the shipment), transaction_id (the transaction ID associated with the shipment). \nHigh level: tracking_number, transaction_id, status (optional), carrier (optional) are required json objects.\nBelow is the payload request structure:\n{\n    \"tracking_number\": \"1234567890\",\n    \"transaction_id\": \"9XJ12345ABC67890\",\n    \"status\": \"SHIPPED\", // Required: ON_HOLD, SHIPPED, DELIVERED, CANCELLED\n    \"carrier\": \"UPS\" // Required: The carrier handling the shipment. Link to supported carriers: http://developer.paypal.com/docs/tracking/reference/carriers/\n}\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{17,32}$",
+            "description": "The ID of the order for which to create a shipment"
+          },
+          "tracking_number": {
+            "type": "string",
+            "description": "The tracking number for the shipment. Id is provided by the shipper. This is required to create a shipment."
+          },
+          "transaction_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{12,255}$",
+            "description": "The transaction ID associated with the shipment. Transaction id available after the order is paid or captured. This is required to create a shipment."
+          },
+          "status": {
+            "type": "string",
+            "default": "SHIPPED",
+            "description": "The status of the shipment. It can be \"ON_HOLD\", \"SHIPPED\", \"DELIVERED\", or \"CANCELLED\"."
+          },
+          "carrier": {
+            "type": "string",
+            "description": "The carrier handling the shipment."
+          }
+        },
+        "required": [
+          "tracking_number",
+          "transaction_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_shipment_tracking",
+      "description": "\nGet tracking information for a shipment by ID.\nThis function retrieves tracking information for a specific shipment using the transaction ID and tracking number.\nThe transaction_id can fetch from the captured payment details in the order information.\nBelow is the payload request structure:\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{17,32}$",
+            "description": "The ID of the order for which to create a shipment."
+          },
+          "transaction_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{12,255}$",
+            "description": "The transaction ID associated with the shipment tracking to retrieve."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "update_shipment_tracking",
+      "description": "\nUpdate tracking information for a shipment by ID and status. \n\nThis tool updates tracking information such as the carrier or the tracking number for a specific shipment using the transaction ID and status.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{12,255}$",
+            "description": "The transaction ID associated with the shipment tracking to retrieve."
+          },
+          "tracking_number": {
+            "type": "string",
+            "description": "The tracking number that you want to update."
+          },
+          "new_tracking_number": {
+            "type": "string",
+            "description": "The new tracking number for the shipment if being updated."
+          },
+          "status": {
+            "type": "string",
+            "description": "The status of the item shipment. It can be \"CANCELLED\", \"DELIVERED\", \"LOCAL_PICKUP\", \"ON_HOLD\", or \"SHIPPED\"."
+          },
+          "carrier": {
+            "type": "string",
+            "description": "The carrier handling the shipment."
+          }
+        },
+        "required": [
+          "transaction_id",
+          "tracking_number",
+          "status"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "create_order",
+      "description": "\nCreate an order in PayPal.\n\nThis tool is used to create a new order in PayPal. This is typically the first step in initiating a payment flow. It sets up an order with specified details such as item(s) to be purchased, quantity, amount, currency, and other details.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "currencyCode": {
+            "type": "string",
+            "enum": [
+              "USD"
+            ],
+            "description": "Currency code of the amount."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name of the item."
+                },
+                "quantity": {
+                  "type": "number",
+                  "default": 1,
+                  "description": "The item quantity. Must be a whole number."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "The detailed item description."
+                },
+                "itemCost": {
+                  "type": "number",
+                  "description": "The cost of each item - upto 2 decimal points."
+                },
+                "taxPercent": {
+                  "type": "number",
+                  "default": 0,
+                  "description": "The tax percent for the specific item."
+                },
+                "itemTotal": {
+                  "type": "number",
+                  "description": "The total cost of this line item."
+                }
+              },
+              "required": [
+                "name",
+                "itemCost",
+                "itemTotal"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "discount": {
+            "type": "number",
+            "default": 0,
+            "description": "The discount amount for the order."
+          },
+          "shippingCost": {
+            "type": "number",
+            "default": 0,
+            "description": "The cost of shipping for the order."
+          },
+          "shippingAddress": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "address_line_1": {
+                    "type": "string",
+                    "description": "The first line of the address, such as number and street, for example, `173 Drury Lane`.This field needs to pass the full address."
+                  },
+                  "address_line_2": {
+                    "type": "string",
+                    "description": "The second line of the address, for example, a suite or apartment number."
+                  },
+                  "admin_area_2": {
+                    "type": "string",
+                    "description": "A city, town, or village. Smaller than `admin_area_level_1`."
+                  },
+                  "admin_area_1": {
+                    "type": "string",
+                    "description": "The highest-level sub-division in a country, which is usually a province, state, or ISO-3166-2 subdivision. "
+                  },
+                  "postal_code": {
+                    "type": "string",
+                    "description": "The postal code, which is the ZIP code or equivalent. Typically required for countries with a postal code or an equivalent."
+                  },
+                  "country_code": {
+                    "type": "string",
+                    "description": "The 2-character ISO 3166-1 code that identifies the country or region. Note: The country code for Great Britain is `GB` and not `UK` as used in the top-level domain names for that country.",
+                    "minLength": 2,
+                    "maxLength": 2
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The shipping address for the order."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The shipping address for the order."
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "returnUrl": {
+            "type": "string",
+            "default": "https://example.com/returnUrl"
+          },
+          "cancelUrl": {
+            "type": "string",
+            "default": "https://example.com/cancelUrl"
+          }
+        },
+        "required": [
+          "currencyCode",
+          "items"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "\nRetrieves the order details from PayPal for a given order ID.\n\nThis tool is used to retrieve details of an existing order in PayPal. It provides information about the order, including items, amounts, status, and other relevant details.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{17,32}$",
+            "description": "The order id generated during create call"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "pay_order",
+      "description": "\nCapture a payment for an order.\n\nThis tool is used to capture a payment for an order. It allows you to capture funds that have been authorized for a specific order but not yet captured.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{17,32}$",
+            "description": "The order id generated during create call"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "list_disputes",
+      "description": "\nList disputes from PayPal.\n\nThis function retrieves a list of disputes with optional pagination and filtering parameters.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "disputed_transaction_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{12,255}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "dispute_state": {
+            "type": "string",
+            "enum": [
+              "REQUIRED_ACTION",
+              "REQUIRED_OTHER_PARTY_ACTION",
+              "UNDER_PAYPAL_REVIEW",
+              "RESOLVED",
+              "OPEN_INQUIRIES",
+              "APPEALABLE"
+            ],
+            "description": "OPEN_INQUIRIES"
+          },
+          "page_size": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          },
+          "page": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_dispute",
+      "description": "\nGet details for a specific dispute from PayPal.\n\nThis tool is used to lists disputes with a summary set of details, which shows the dispute_id, reason, status, dispute_state, dispute_life_cycle_stage, dispute_channel, dispute_amount, create_time and update_time fields.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dispute_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,255}$",
+            "description": "The order id generated during create call"
+          }
+        },
+        "required": [
+          "dispute_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "accept_dispute_claim",
+      "description": "\nAccept liability for a dispute claim.\n\nThis tool is used to accept liability for a dispute claim. When you accept liability for a dispute claim, the dispute closes in the customer's favor and PayPal automatically refunds money to the customer from the merchant's account.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dispute_id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,255}$",
+            "description": "A note about why the seller is accepting the claim"
+          }
+        },
+        "required": [
+          "dispute_id",
+          "note"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "list_transactions",
+      "description": "\nList transactions from PayPal.\n\nThis tool is used to list transactions with optional filtering parameters within a date range of 31 days. This tool can also be used to list details of a transaction given the transaction ID.\n\n- The start_date and end_date should be specified in ISO8601 date and time format. Example dates: 1996-12-19T16:39:57-08:00, 1985-04-12T23:20:50.52Z, 1990-12-31T23:59:60Z\n- The transaction_status accepts the following 4 values:\n    1. \"D\" - represents denied transactions.\n    2. \"P\" - represents pending transactions.\n    3. \"S\" - represents successful transactions.\n    4. \"V\" - represents transactions that were reversed.\n- The transaction_id is the unique identifier for the transaction.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "transaction_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{12,255}$",
+                "description": "The ID of the transaction to retrieve."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "transaction_status": {
+            "type": "string",
+            "enum": [
+              "D",
+              "P",
+              "S",
+              "V"
+            ],
+            "default": "S"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Filters the transactions in the response by a start date and time, in ISO8601 date and time format. Seconds are required. Fractional seconds are optional."
+          },
+          "end_date": {
+            "type": "string",
+            "description": "Filters the transactions in the response by an end date and time, in ISO8601 date and time format. Seconds are required. Fractional seconds are optional. The maximum supported range is 31 days."
+          },
+          "search_months": {
+            "type": "number",
+            "default": 12,
+            "description": "Number of months to search back for a transaction by ID. Default is 12 months."
+          },
+          "page_size": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 100
+          },
+          "page": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "create_refund",
+      "description": "\nInitiate a refund for a PayPal payment capture.\nIf you have an order ID instead of a capture ID, first use the get order tool to obtain the capture ID from the order details.\nThis function allows you to return funds to a customer by refunding a previously captured payment. You can issue a full refund or specify a partial amount. If multiple captures exist for an order, request clarification on which specific capture to refund.\nRequired parameters:\n- Capture ID: The ID of the capture to refund\n- Amount (optional): For partial refunds, specify the amount to refund (must be less than or equal to the captured amount)\n- Note to Payer (optional): Additional explanation visible to the customer\nResponse details include:\n- Refund ID and status\n- Refunded amount and currency\n\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "capture_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{15,32}$",
+            "description": "The ID of the capture to refund."
+          },
+          "amount": {
+            "type": "object",
+            "properties": {
+              "currency_code": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "currency_code",
+              "value"
+            ],
+            "additionalProperties": false,
+            "description": "The amount to refund. If not specified, the full captured amount is refunded."
+          },
+          "invoice_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,127}$",
+            "description": "The invoice ID that is used to track this payment."
+          },
+          "note_to_payer": {
+            "type": "string",
+            "description": "A note to the payer."
+          }
+        },
+        "required": [
+          "capture_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ]
+}
