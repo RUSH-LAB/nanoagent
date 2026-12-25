@@ -19,6 +19,9 @@ What Drive itself does follows Google's documentation, under https://developers.
   * ref-search-terms, search-files: the query language. ``and`` and ``or`` are taken left to right;
   * handle-errors: the errors. Its reasons are used where it lists one.
 
+Undocumented, so our choice: ``fullText`` finds a file with any of the words, whatever their case, accents and plural; the files with most of the words come first, then those with most of them in the name,
+then the latest changed. The words Google and form fit every form, document and doc every Doc, and so on (FILE_TYPES).
+
 The data file: ``user``, the account's email; ``root``, the id of its My Drive; ``people`` {email: name}; ``groups``
 {email: [member emails, groups too]}; ``drives``, the shared drives (id, name, createdTime, permissions, maybe hidden and
 restrictions, {name: true or false}); and ``files``, folders too, each with the fields of the API's file resource in FILE. ``permissions`` holds
@@ -37,7 +40,7 @@ import hashlib
 import re
 from datetime import UTC, datetime, timedelta
 
-from apps import App, ToolError, problem
+from apps import App, ToolError, hits, problem, terms
 
 GOOGLE = "application/vnd.google-apps."
 FOLDER, SHORTCUT = GOOGLE + "folder", GOOGLE + "shortcut"
@@ -406,7 +409,7 @@ class Drive(App):
             raise HttpError(400, "invalid", "The specified corpora, driveId and includeItemsFromAllDrives do not go together.", location="corpora")
         if drive_id and (drive_id not in self.drives or self.role(self.drives[drive_id]) is None):
             raise HttpError(404, "notFound", f"Shared drive not found: {drive_id}", location="driveId")
-        matches = Query(query, self).matches
+        asked = Query(query, self)
         keys = [key.split() for key in (order_by or "").split(",") if key.strip()]
         if any(key[0] not in ORDER_KEYS or key[1:] not in ([], ["desc"]) for key in keys):
             raise HttpError(400, "invalid", "Invalid Value", location="orderBy")
@@ -421,10 +424,12 @@ class Drive(App):
                 return any(given["type"] == "domain" for given in self.permissions(file))
             return corpora == "allDrives" or self.drive(file) == drive_id
 
-        found = [file for file in self.state["files"] if held(file) and matches(file)]
+        found = [file for file in self.state["files"] if held(file) and asked.matches(file)]
         # With no order asked for, Drive promises none: the latest changed first.
         for key, *desc in reversed(keys or [["modifiedTime", "desc"]]):
             found.sort(key=functools.partial(self.sort_key, key), reverse=bool(desc))
+        if asked.sought:
+            found.sort(key=asked.score, reverse=True)
         return self.page(found, page_size, page_token, f"{query}|{corpora}|{drive_id}|{order_by}", 1000)
 
     def sort_key(self, key: str, file: dict):
@@ -1114,6 +1119,8 @@ class Query:
 
     def __init__(self, text: str, drive: Drive, shared_drives: bool = False) -> None:
         self.drive, self.shared_drives, self.tokens, at = drive, shared_drives, [], 0
+        # What each fullText looks for.
+        self.sought: list[str] = []
         while at < len(text.rstrip()):
             if (found := self.TOKEN.match(text, at)) is None:
                 self.wrong()
@@ -1218,16 +1225,18 @@ class Query:
         return lambda file: ((values[field](file) or "").lower() == value.lower()) == (sign == "=")
 
     def full_text(self, value: str):
-        """Every whole word, or with "double quotes" the phrase, in the name, the description or the content."""
-        phrase, wanted = value.startswith('"') and value.endswith('"') and len(value) > 1, words(value)
+        """Any of the whole words, or of the phrases in "double quotes", in the name, the description, the content or the type."""
+        self.sought.append(value)
+        return lambda file: not terms(value) or hits(value, *self.texts(file)) > 0
 
-        def matches(file: dict) -> bool:
-            held = words("\n".join((file["name"], file.get("description", ""), self.drive.text(file))))
-            if phrase:
-                return any(held[at:at + len(wanted)] == wanted for at in range(len(held)))
-            return set(wanted) <= set(held)
+    def texts(self, file: dict) -> list[str]:
+        kinds = [name for name, mime in FILE_TYPES.items() if mime == file["mimeType"]]
+        return [file["name"], file.get("description", ""), self.drive.text(file), *kinds, *(["Google"] if file["mimeType"].startswith(GOOGLE) else [])]
 
-        return matches
+    def score(self, file: dict) -> tuple[int, int]:
+        """How many of the words looked for the file has, and how many its name."""
+        texts = self.texts(file)
+        return sum(hits(value, *texts) for value in self.sought), sum(hits(value, file["name"]) for value in self.sought)
 
     def visibility(self, file: dict) -> str:
         """The widest the file is open."""
