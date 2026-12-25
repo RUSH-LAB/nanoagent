@@ -23,12 +23,14 @@ Not documented, and so ours:
 
   * "now" is midnight, at the start of the run's date, at every restaurant; all times are the restaurant's. Since the clock stands
     still, no token expires, and a preview holds no table;
-  * exactly 2.5 hours apart is allowed. A reservation without a card can be changed or cancelled until its time, and one with a card
+  * the 2.5 hours are between the restaurants' own clocks, and exactly 2.5 hours apart is allowed. A reservation without a card can be changed or cancelled until its time, and one with a card
     until its policy's hours before. No fee is ever charged here;
-  * slots are those of the date asked for only. A table is given back by a cancellation or a change;
-  * a search wants a word of ``term`` in the name, cuisine, style, description or place, and of ``location`` in the place; those with
-    more words come first, then those with them in the name or cuisine, then the nearest to ``latitude`` and ``longitude``, then
-    in the data's order. A state alone is no place unless nothing else is asked. The first 25 are shown;
+  * slots are those of the date asked for only. A table is given back by a cancellation or a change. The table of a reservation of
+    the person's own stays among the slots, marked ``held_by_reservation``, so that the number of people can be changed;
+  * a search wants a word of ``term`` in the name, cuisine, style, description, dining areas, neighborhood or city, and all words of
+    ``location`` in the neighborhood, city or metro, or, when no place has them there, with the state, with the address, or with both;
+    those with more words come first, then those with them in the name or cuisine, then the nearest to ``latitude`` and ``longitude``, then in the
+    data's order. The first 25 are shown;
   * a new reservation is CONFIRMED at once, where the connector says Pending; upcoming are the CONFIRMED ones from now on, and past
     all others. An experience is booked at the time of its slot, whose policy holds;
   * a reservation also shows its policy and dining area, and a restaurant its dining areas and experiences. What a case does not say
@@ -42,19 +44,17 @@ true when OpenTable takes no reservations there. For the others:
   * ``dining_areas``: ``dining_area_id``, ``name`` and ``table_category``: default, bar, highTop or outdoor;
   * ``policies`` by name: ``type`` Hold or Deposit, ``amount_usd``, ``per_person``, ``notice_hours``;
   * ``experiences``: ``experience_id``, ``name``, ``type_enum``, ``description``, ``price_per_cover``, null when nothing is paid ahead;
-  * ``availability``, the tables still free, the data's ``reservations`` taken off already: ``date``, ``times`` and ``party``, the
-    smallest and largest; maybe ``tables`` at each time (1), ``seating`` (default), ``points`` (100), ``policy``, a name, and
-    ``experience_ids``, one of which must be booked;
+  * ``availability``, the tables the person can have: ``date``, ``times`` and ``party``, the smallest and largest; maybe ``tables`` at each
+    time (1), ``seating`` (default), ``points`` (100), ``policy``, a name, and ``experience_ids``, one of which must be booked. A CONFIRMED
+    reservation holds one of the tables of its date, time, dining area (else a default one) and number of people, so count its
+    table in; when there are none such, its table is not given back;
   * ``menus``: ``title`` and ``sections`` of ``items``, their ``price`` text, such as "18.00"; or only ``menu_url``.
-
-A reservation made here has its ``slot_hash``, by which its table is counted as taken.
 """
 
 import hashlib
 import json
 import math
 import re
-from collections import Counter
 from datetime import date, datetime, timedelta
 from typing import Any
 
@@ -67,8 +67,16 @@ SITE = "https://www.opentable.com"
 # Words of a search that name no kind of restaurant.
 IDLE = {
     *("a", "an", "and", "at", "best", "by", "dining", "dinner", "eat", "food", "for", "good", "in", "me", "near", "nearby", "of", "or"),
-    *("place", "places", "restaurant", "restaurants", "table", "the", "to", "with"),
+    *("place", "places", "restaurant", "restaurants", "table", "the", "to", "with", "area", "city", "usa"),
 }
+ALIKE = {"barbecue": "bbq", "barbeque": "bbq", "steakhouse": "steak"}
+STATES = dict(pair.split(":") for pair in (
+    "AL:Alabama AK:Alaska AZ:Arizona AR:Arkansas CA:California CO:Colorado CT:Connecticut DE:Delaware DC:District_of_Columbia FL:Florida GA:Georgia HI:Hawaii "
+    "ID:Idaho IL:Illinois IN:Indiana IA:Iowa KS:Kansas KY:Kentucky LA:Louisiana ME:Maine MD:Maryland MA:Massachusetts MI:Michigan MN:Minnesota MS:Mississippi "
+    "MO:Missouri MT:Montana NE:Nebraska NV:Nevada NH:New_Hampshire NJ:New_Jersey NM:New_Mexico NY:New_York NC:North_Carolina ND:North_Dakota OH:Ohio OK:Oklahoma "
+    "OR:Oregon PA:Pennsylvania RI:Rhode_Island SC:South_Carolina SD:South_Dakota TN:Tennessee TX:Texas UT:Utah VT:Vermont VA:Virginia WA:Washington "
+    "WV:West_Virginia WI:Wisconsin WY:Wyoming"
+).replace("_", "\u00a0").split(" "))
 
 TEXT, SOME, FLAG = {"type": "string"}, {"type": "string", "pattern": r"\S"}, {"type": "boolean"}
 COUNT, NUMBER = {"type": "integer", "minimum": 0, "maximum": 10**9}, {"type": "integer", "minimum": 1, "maximum": 10**9}
@@ -116,7 +124,7 @@ RESERVATION = shape(
         **{"confirmation_number": NUMBER, "security_token": SOME, "restaurant_id": NUMBER, "date": DAY, "time": CLOCK, "party_size": NUMBER},
         "status": {"type": "string", "enum": ["CONFIRMED", "COMPLETED", "CANCELLED", "NO_SHOW"]},
     },
-    {"points": COUNT, "dining_area_id": NUMBER, "policy": SOME, "experience_id": NUMBER, "slot_hash": SOME},
+    {"points": COUNT, "dining_area_id": NUMBER, "policy": SOME, "experience_id": NUMBER},
 )
 USER = shape({"first_name": SOME, "last_name": SOME, "email": SOME}, {"mobile_phone": SOME, "home_phone": SOME, "points": COUNT, "metro": SOME, "country_id": SOME, "member_since": DAY, "is_vip": FLAG})
 CARD = shape({"brand": SOME, "last4": {"type": "string", "pattern": "^[0-9]{4}$"}, "expiry_month": {"type": "integer", "minimum": 1, "maximum": 12}, "expiry_year": {"type": "integer", "minimum": 2000, "maximum": 2100}}, {"is_default": FLAG})
@@ -150,10 +158,15 @@ def by_id(rows: list[dict[str, Any]], what: str, key: str) -> dict[Any, dict[str
     return table
 
 
-def told(policy: dict[str, Any]) -> str:
-    """A policy in words."""
+def alike(text: str) -> str:
+    return re.sub(rf"\b({'|'.join(ALIKE)})s?\b", lambda found: ALIKE[found[1].casefold()], text, flags=re.IGNORECASE)
+
+
+def told(policy: dict[str, Any], late: bool = False) -> str:
+    """A policy in words; ``late`` when its hours have begun already."""
     amount, hours = f"${policy['amount_usd']}{' per person' if policy['per_person'] else ''}", policy["notice_hours"]
     until = f"until {hours} hours before the reservation" if hours else "until the time of the reservation"
+    until += ", which has passed already: this reservation cannot be changed or cancelled online at all" if late else ""
     if policy["type"] == "Deposit":
         return f"A deposit of {amount} is charged at booking. The reservation can be changed or cancelled online {until}."
     return f"A credit card is required to hold this reservation. It can be changed or cancelled online {until}. A later cancellation or a no-show is charged {amount}."
@@ -186,8 +199,13 @@ class OpenTable(App):
         self.slots: dict[int, dict[str, dict[str, Any]]] = {}
         for restaurant in state["restaurants"]:
             self.slots[restaurant["restaurant_id"]] = self.read_slots(restaurant)
+        by_id(state.get("reservations", []), "reservations", "security_token")
         for one in self.reservations.values():
             self.check_reservation(one)
+            if self.upcoming(one) and (slot := self.slot_of(one)):
+                slot["held_by"].append(one["confirmation_number"])
+                if len(slot["held_by"]) > slot["tables"]:
+                    raise ValueError(f"reservation {one['confirmation_number']}: the availability of its restaurant has no table left for it on {one['date']} at {one['time']}")
         ahead = sorted((moment(one["date"], one["time"]), one["confirmation_number"]) for one in self.reservations.values() if self.upcoming(one))
         for (before, first), (after, second) in zip(ahead, ahead[1:]):
             if after - before < APART:
@@ -217,13 +235,9 @@ class OpenTable(App):
                 raise ValueError(f"{row_is}: {row['date']} is before the run's date, or farther ahead than max_advance_days")
             for clock in row["times"]:
                 key = str(int(mark(restaurant["restaurant_id"], number, row["date"], clock)[:8], 16))
-                if key in slots:
-                    raise ValueError(f"{row_is}: {clock} is there twice")
-                slots[key] = {**row, "time": clock, "seating": seating, "rooms": rooms, "slot_hash": key, "reservation_token": "sat_" + mark("slot", restaurant["restaurant_id"], key)[:32], "tables": row.get("tables", 1)}
-        for key, taken in Counter(one["slot_hash"] for one in self.reservations.values() if one["restaurant_id"] == restaurant["restaurant_id"] and one["status"] != "CANCELLED" and "slot_hash" in one).items():
-            if key not in slots or slots[key]["tables"] < taken:
-                raise ValueError(f"{what}: more reservations have the slot_hash {key} than it has tables")
-            slots[key]["tables"] -= taken
+                if any(slot["date"] == row["date"] and slot["time"] == clock and slot["seating"] == seating and slot["party"][0] <= most and least <= slot["party"][1] for slot in slots.values()):
+                    raise ValueError(f"{row_is}: {clock} is there twice for the same number of people and seating")
+                slots[key] = {**row, "time": clock, "seating": seating, "rooms": rooms, "slot_hash": key, "reservation_token": "sat_" + mark("slot", restaurant["restaurant_id"], key)[:32], "tables": row.get("tables", 1), "held_by": []}
         return slots
 
     def check_reservation(self, one: dict[str, Any]) -> None:
@@ -238,10 +252,18 @@ class OpenTable(App):
         when = moment(one["date"], one["time"])
         if (one["status"] == "CONFIRMED" and when < self.now) or (one["status"] in ("COMPLETED", "NO_SHOW") and when >= self.now):
             raise ValueError(f"{what}: it cannot be {one['status']} on {one['date']} at {one['time']}, the run starting at {self.now}")
-        if "slot_hash" in one:
-            slot = self.slots[one["restaurant_id"]].get(one["slot_hash"])
-            if slot is None or (slot["date"], slot["time"]) != (one["date"], one["time"]) or not slot["party"][0] <= one["party_size"] <= slot["party"][1]:
-                raise ValueError(f"{what}: its slot_hash is no slot's, or of one that has another time or takes another number of people")
+        if one["status"] == "CONFIRMED":
+            if restaurant.get("listing_only") or one["party_size"] > restaurant.get("max_party_size", one["party_size"]) or (when.date() - self.today).days > restaurant.get("max_advance_days", 10**6):
+                raise ValueError(f"{what}: its restaurant is only listed, or takes no reservation for so many people or so far ahead")
+
+    def slot_of(self, one: dict[str, Any]) -> dict[str, Any] | None:
+        """The slot whose table a reservation holds."""
+        rooms = {area["dining_area_id"]: area["table_category"] for area in self.restaurants[one["restaurant_id"]].get("dining_areas", [])}
+        seating = rooms.get(one.get("dining_area_id"), "default")
+        return next((
+            slot for slot in self.slots[one["restaurant_id"]].values()
+            if (slot["date"], slot["time"], slot["seating"]) == (one["date"], one["time"], seating) and slot["party"][0] <= one["party_size"] <= slot["party"][1]
+        ), None)
 
     def normalize_arguments(self, tool: dict[str, Any], arguments: dict[str, Any]) -> dict[str, Any]:
         """An optional argument left empty counts as not given."""
@@ -267,19 +289,23 @@ class OpenTable(App):
             raise ToolError("latitude and longitude go together: give both or neither")
         if [text for text in (term, location) if text and not terms(text)]:
             raise ToolError("term and location must be words to search for")
-        asked, where = (" ".join(word for word in terms(text) if word.casefold() not in IDLE) for text in (term, location))
+        asked, where = (" ".join(word for word in terms(alike(text)) if word.casefold() not in IDLE) for text in (term, location))
+        places, states = {}, {}
+        for key, row in self.restaurants.items():
+            places[key] = [row["city"], *(row.get(name, "") for name in ("neighborhood", "metro"))]
+            states[key] = [row["address"], row["postal_code"], row["state"], STATES.get(row["state"], "")]
+        tries = ({key: [*places[key], *states[key][first:last]] for key in places} for first, last in ((0, 0), (2, 4), (0, 2), (0, 4)))
+        near = next((found for texts in tries if (found := {key for key, row in texts.items() if hits(where, *row) == len(terms(where))})), set())
         found = []
         for restaurant in self.restaurants.values():
-            if metro_id is not None and restaurant.get("metro_id") != metro_id:
-                continue
-            name, kinds = restaurant["name"], [restaurant["cuisine"], *restaurant.get("cuisines", [])]
-            place = [restaurant["city"], restaurant["address"], restaurant["postal_code"], *(restaurant.get(key, "") for key in ("neighborhood", "metro"))]
-            about = [*place, restaurant["state"], *(restaurant.get(key, "") for key in ("dining_style", "description")), *restaurant.get("additional_details", [])]
-            fit, there = hits(asked, name, *kinds, *about), hits(where, *place)
-            if (asked and not fit) or (where and not there and hits(where, restaurant["state"]) < len(terms(where))):
+            key, name, kinds = restaurant["restaurant_id"], alike(restaurant["name"]), [alike(kind) for kind in (restaurant["cuisine"], *restaurant.get("cuisines", []))]
+            about = [*places[key], *(alike(restaurant.get(word, "")) for word in ("dining_style", "description")), *restaurant.get("additional_details", [])]
+            about += [word for area in restaurant.get("dining_areas", []) for word in (area["name"], area["table_category"])]
+            fit = hits(asked, name, *kinds, *about)
+            if key not in near or metro_id not in (None, restaurant.get("metro_id")) or asked and not fit:
                 continue
             away = 0.0 if latitude is None else distance(restaurant, latitude, longitude)
-            found.append(((-fit, -there, -hits(asked, name, *kinds), away), restaurant))
+            found.append(((-fit, -hits(asked, name, *kinds), away), restaurant))
         ranked = [restaurant for _, restaurant in sorted(found, key=lambda row: row[0])]
         shown = [
             {
@@ -351,6 +377,10 @@ class OpenTable(App):
     def upcoming(self, one: dict[str, Any]) -> bool:
         return one["status"] == "CONFIRMED"
 
+    def told(self, policy: dict[str, Any], day: str, clock: str) -> str:
+        """A policy in words, for a reservation at that time."""
+        return told(policy, moment(day, clock) - self.now < timedelta(hours=policy["notice_hours"]))
+
     def shown_reservation(self, one: dict[str, Any]) -> dict[str, Any]:
         restaurant = self.restaurants[one["restaurant_id"]]
         area = next((area["name"] for area in restaurant.get("dining_areas", []) if area["dining_area_id"] == one.get("dining_area_id")), None)
@@ -361,7 +391,7 @@ class OpenTable(App):
             **{"reservation_type": "Experience" if "experience_id" in one else "Standard", "points": one.get("points", 0), "security_token": one["security_token"]},
             **({"dining_area": area} if area else {}),
             **({"experience": event} if event else {}),
-            **({"cancellation_policy": told(restaurant["policies"][one["policy"]])} if "policy" in one else {}),
+            **({"cancellation_policy": self.told(restaurant["policies"][one["policy"]], one["date"], one["time"])} if "policy" in one else {}),
         }
 
     def opentable_list_reservations(self, scope: str = "upcoming", start_date: str = "", end_date: str = "") -> str:
@@ -388,6 +418,7 @@ class OpenTable(App):
                 **{"restaurant_id": restaurant["restaurant_id"], "reservation_token": slot["reservation_token"], "date": day, "time": slot["time"], "party_size": party_size},
                 **{"type": "Experience" if "experience_ids" in slot else "Standard", "attributes": [slot["seating"]], "points": slot.get("points", 100), "slot_hash": slot["slot_hash"]},
                 **{"booking_type": "experience_mandatory" if "experience_ids" in slot else "instant", "experience_ids": slot.get("experience_ids", [])},
+                **({"held_by_reservation": slot["held_by"][0]} if slot["held_by"] else {}),
             }
             for slot in sorted(slots, key=lambda slot: slot["time"]) if -BEFORE <= moment(day, slot["time"]) - asked <= AFTER
         ]
@@ -417,13 +448,12 @@ class OpenTable(App):
             raise ToolError("OpenTable failed to lock slot: no slot of this restaurant has this slot_hash, reservation_token, date and time. Take all four from one slot of opentable_find_slots.")
         if not slot["party"][0] <= party_size <= slot["party"][1]:
             raise ToolError(f"This slot takes {slot['party'][0]} to {slot['party'][1]} people, not {party_size}. Call opentable_find_slots with the party_size.")
-        own = moved is not None and self.reservations[moved].get("slot_hash") == slot_hash
-        if not slot["tables"] and not own:
-            raise ToolError("OpenTable failed to lock slot: it is no longer available. Call opentable_find_slots for a fresh slot.")
         near = [one for one in self.reservations.values() if self.upcoming(one) and one["confirmation_number"] != moved and abs(moment(one["date"], one["time"]) - moment(day, clock)) < APART]
         if near:
             lines = [f"  • {one['date']} {one['time']} at {self.restaurants[one['restaurant_id']]['name']} (confirmation {one['confirmation_number']} party {one['party_size']})" for one in near]
             raise ToolError("\n".join(["OpenTable won't let you book within 2.5 hours of another reservation of yours. You already have:", *lines, "Choose another time, or ask the user whether to change or cancel that one."]))
+        if len(slot["held_by"]) >= slot["tables"] and moved not in slot["held_by"]:
+            raise ToolError("OpenTable failed to lock slot: it is no longer available. Call opentable_find_slots for a fresh slot.")
         return slot
 
     def terms_of(self, restaurant: dict[str, Any], slot: dict[str, Any], dining_area_id: int | None, experience_id: int | None) -> dict[str, Any]:
@@ -437,7 +467,7 @@ class OpenTable(App):
             raise ToolError(f"Experience {experience_id} is not offered on this slot's booking page. Pick an experience_id from the slot's experience_ids{'' if offered else ', which has none'}.")
         experience = next((row for row in restaurant.get("experiences", []) if row["experience_id"] == experience_id), None)
         if policy and policy["type"] == "Deposit":
-            raise ToolError(f"This slot charges a deposit to your card at booking, which this server can't preview or book. Book it on OpenTable directly: {link(restaurant)} Restaurant policy: {told(policy)}")
+            raise ToolError(f"This slot charges a deposit to your card at booking, which this server can't preview or book. Book it on OpenTable directly: {link(restaurant)} Restaurant policy: {self.told(policy, slot['date'], slot['time'])}")
         if experience and experience["price_per_cover"]:
             raise ToolError(f"The \"{experience['name']}\" experience is prepaid (${experience['price_per_cover']:g} per person, charged at booking), which this server can't preview or book. Book it on OpenTable directly: {link(restaurant)}")
         if dining_area_id is not None and dining_area_id not in slot["rooms"]:
@@ -450,7 +480,7 @@ class OpenTable(App):
 
     def preview(self, name: str, restaurant: dict[str, Any], slot: dict[str, Any], party_size: int, said: dict[str, Any], moved: dict[str, Any] | None = None) -> dict[str, Any]:
         policy, card, experience = said["policy"], said["card"], said["experience"]
-        hours = policy["notice_hours"] if policy else None
+        hours, words = policy["notice_hours"] if policy else None, self.told(policy, slot["date"], slot["time"]) if policy else "No cancellation policy — book freely."
         return {
             name: self.token(name, slot, party_size, said["area"], experience["experience_id"] if experience else None, moved),
             **{"booking_type": "experience_mandatory" if experience else "instant", "restaurant_name": restaurant["name"], "experience": experience},
@@ -458,10 +488,10 @@ class OpenTable(App):
             "reservation": {"date": slot["date"], "time": slot["time"], "party_size": party_size, "restaurant_id": restaurant["restaurant_id"], "dining_area_id": said["area"]},
             "cancellation_policy": {
                 **{"type": "no_show_fee" if policy else "none", "amount_usd": policy["amount_usd"] if policy else None, "per_person": bool(policy and policy["per_person"])},
-                **{"free_cancel_days": hours // 24 if hours is not None and hours % 24 == 0 else None, "description": told(policy) if policy else "No cancellation policy — book freely."},
+                **{"free_cancel_days": hours // 24 if hours is not None and hours % 24 == 0 else None, "description": words},
             },
             "payment_method": {key: card[key] for key in ("brand", "last4")} if card else None,
-            "charges_at_booking": {"amount_usd": 0, "description": f"Nothing charged now — {card['brand']} •••• {card['last4']} held only. {told(policy)}" if card else "Nothing charged now — no card required."},
+            "charges_at_booking": {"amount_usd": 0, "description": f"Nothing charged now — {card['brand']} •••• {card['last4']} held only. {words}" if card else "Nothing charged now — no card required."},
             **{"cc_required": policy is not None, "policy_type": "hold" if policy else "none", "terms": restaurant.get("terms")},
         }
 
@@ -481,7 +511,7 @@ class OpenTable(App):
         """The reservation ``one`` as it is in ``slot``, and the answer that says so."""
         for key in ("policy", "experience_id"):
             one.pop(key, None)
-        one |= {"date": slot["date"], "time": slot["time"], "party_size": party_size, "status": "CONFIRMED", "points": slot.get("points", 100), "dining_area_id": said["area"], "slot_hash": slot["slot_hash"]}
+        one |= {"date": slot["date"], "time": slot["time"], "party_size": party_size, "status": "CONFIRMED", "points": slot.get("points", 100), "dining_area_id": said["area"]}
         one |= ({"policy": slot["policy"]} if "policy" in slot else {}) | ({"experience_id": said["experience"]["experience_id"]} if said["experience"] else {})
         shown = {key: one[key] for key in ("restaurant_id", "date", "time", "party_size", "points", "status")}
         return {
