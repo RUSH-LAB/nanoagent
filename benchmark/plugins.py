@@ -284,14 +284,19 @@ class UseCase:
     apps: tuple[tuple[str, Path], ...] = ()
 
     def app_stored(self, today: date | None) -> dict[str, dict[str, Any]]:
-        """Each app's data file, read afresh, a relative case's rendered for a run on ``today``."""
+        """Each app's data file, read afresh, a relative case's rendered for a run on ``today``: one object for the apps
+        that name one file."""
         folder = task_folder(self.plugin)
-        stored = {app: json.loads((folder / path).read_text(encoding="utf-8")) for app, path in self.apps}
-        return rundate.render_json(stored, today) if self.relative else stored
+        stored = {path: json.loads((folder / path).read_text(encoding="utf-8")) for _, path in self.apps}
+        data = {path: rundate.render_json(value, today) if self.relative else value for path, value in stored.items()}
+        return {app: data[path] for app, path in self.apps}
 
     def app_data(self, today: date | None) -> dict[str, dict[str, Any]]:
-        """The data each app starts with on a run on ``today``: app_stored, with the text of each file it names (filled)."""
-        return filled(self.app_stored(today), self.app_text)
+        """The data each app starts with on a run on ``today``: app_stored, with the text of each file it names (filled),
+        still one object for the apps that share it (apps.load)."""
+        stored = self.app_stored(today)
+        data = {id(value): filled(value, self.app_text) for value in stored.values()}
+        return {app: data[id(value)] for app, value in stored.items()}
 
     def app_text(self, name: str) -> str:
         """The text of a file an app's data names, by its path in use-cases/apps/, exactly as stored."""
@@ -340,7 +345,7 @@ def use_cases(plugin: str) -> list[UseCase]:
     """A task's cases, each with exactly the keys prompt and verifier, and maybe files: {workspace path: a
     stored file under use-cases/files/}, both relative and inside the workspace and the task, hosts:
     the hostnames its run may reach, each a name (no wildcard, no IP address), dates: "relative", when its
-    dates move with the run (rundate.py), and apps: {app: its data, a JSON file under use-cases/apps/}, each app a folder of
+    dates move with the run (rundate.py), and apps: {app: its data, a JSON file under use-cases/apps/, one for apps that share it}, each app a folder of
     apps/ (apps.py)."""
     folder = task_folder(plugin)
     cases = []

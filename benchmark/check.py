@@ -109,6 +109,11 @@ def undone(start, end, where: str) -> Iterator[tuple[object, str]]:
         yield start, where
 
 
+def left(started: dict[str, dict], states: dict[str, dict]) -> dict[str, dict]:
+    """Every app's state when the agent leaves ``states`` {app: state}: the apps that share an app's data share its state."""
+    return {app: next((state for name, state in states.items() if started[name] is data), data) for app, data in started.items()}
+
+
 def runs(expected, started: dict[str, dict]) -> tuple[Left, list[tuple[Left, str | None, str]]]:
     """The right run EXPECTED makes, and the wrong ones, each with the word changed in it and what it is: one with a value
     changed and, when the agent must change an app, one that left every app as it ``started`` and one with each change
@@ -119,14 +124,16 @@ def runs(expected, started: dict[str, dict]) -> tuple[Left, list[tuple[Left, str
             raise ValueError(f"EXPECTED's apps must be {{app: the state it leaves}}, not {states!r}")
         if unknown := set(states) - set(started):
             raise ValueError(f"EXPECTED's apps names {sorted(unknown)}, which the case does not come with")
+        if len({id(started[app]) for app in states}) < len(states):
+            raise ValueError(f"EXPECTED's apps names apps that share their data, which must be named once: {sorted(states)}")
         (answer, files, _), wrongs = ((None, {}, {}), []) if not rest else runs(next(iter(rest.values())) if len(rest) == 1 and set(rest) <= {"answer", "files"} else rest, started)
-        wrongs = [((lines, left, states), word, what) for (lines, left, _), word, what in wrongs]
+        wrongs = [((lines, texts, states), word, what) for (lines, texts, _), word, what in wrongs]
         wrongs.append(((answer, files, {}), None, "that left every app as it started"))
         for app, state in states.items():
             changes = list(undone(started[app], state, app))
             if not changes:
                 raise ValueError(f"EXPECTED's apps holds {app} as it started: leave out an app the agent must not change")
-            wrongs += [((answer, files, {**states, app: left}), None, f"whose {where} is as it started") for left, where in changes]
+            wrongs += [((answer, files, {**states, app: part}), None, f"whose {where} is as it started") for part, where in changes]
         return (answer, files, states), wrongs
     if isinstance(expected, list) and expected and all(isinstance(line, str) for line in expected):
         wrong, word = changed("\n".join(expected))
@@ -164,7 +171,7 @@ def made_up(case: plugins.UseCase, today: date | None, reply: str, files: dict[s
     for name, text in files.items():
         (workspace / name).parent.mkdir(parents=True, exist_ok=True)
         (workspace / name).write_text(text, encoding="utf-8")
-    for app, state in (case.app_data(today) | states).items():
+    for app, state in left(case.app_data(today), states).items():
         (folder / "apps" / app).mkdir(parents=True)
         (folder / "apps" / app / "state.json").write_text(json.dumps(state), encoding="utf-8")
         (folder / "apps" / app / "calls.jsonl").touch()
@@ -184,9 +191,9 @@ def check_verifier(case: plugins.UseCase, dates: list[date | None], verifier: Pa
         for today, result in zip(dates, judged):
             if result["seconds"] > LIMIT:
                 raise ValueError(f"takes {result['seconds']:.1f} seconds to compute EXPECTED{on(today)}, over {LIMIT}")
-            (answer, files, states), wrongs = runs(result["expected"], case.app_data(today))
-            for app, state in states.items():
-                apps.load(app, state, today or date.today())
+            started = case.app_data(today)
+            (answer, files, states), wrongs = runs(result["expected"], started)
+            apps.load(left(started, states), today or date.today())
             folder = Path(scratch) / str(today)
             given = "the files the agent leaves" if files else "the answer's lines" if answer else "the apps' states"
             for index, reply in enumerate(replies(answer)):
@@ -318,10 +325,9 @@ def check(task: str) -> list[str]:
             problems.append(f"case {case.id}: its dates are relative, but neither its prompt, its files nor its apps' data hold a placeholder")
         try:
             for today in (DATES if case.relative else [date.today()]) if case.apps else []:
-                for app, given in case.app_data(today).items():
-                    apps.load(app, given, today)
+                apps.load(case.app_data(today), today)
         except (ValueError, KeyError, TypeError) as error:
-            problems.append(f"case {case.id}: the data of its app {app}{on(today)}: {type(error).__name__}: {error}")
+            problems.append(f"case {case.id}{on(today)}: {error}")
             continue
         prompt = prompts[0]
         if name.lower() in prompt.lower():
