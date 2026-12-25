@@ -9,7 +9,8 @@ that holds an ``error``.
 
 The service submits whatever it is sent. Our choices, where a report would contradict the records:
 
-  * a report needs a title and at least one transaction, each known, only once, and in no other report yet;
+  * a report needs a title and at least one transaction, each known, only once, and in no other report yet, so a submitted
+    report is final: the service would take a corrected second one;
   * its transactions must have one currency. Its total_amount is taken as given, as the service does, right or wrong;
   * a transaction that is in a report says so, with the report's title as ``report``, so that nobody reports it again unawares;
   * two transactions that look alike, one that is pending or cancelled, or a private one are the agent's to notice: the app
@@ -84,6 +85,8 @@ class Expenses(App):
                 if time.isoformat() != row["timestamp"] or time.utcoffset() is None or time.utcoffset() or time > self.now:
                     raise ToolError("its timestamp is not as 2026-02-20T09:30:00+00:00, or after the start of the run's date")
                 self.check_report(row["transactions"], row["total_amount"])
+                if any(self.known[name]["date"] > row["timestamp"][:10] for name in row["transactions"]):
+                    raise ToolError("its timestamp is before one of its transactions")
                 self.reported |= dict.fromkeys(row["transactions"], row["title"])
         except (ToolError, ValueError) as error:
             raise ValueError(f"{row.get('transaction_id', row.get('title'))}: {error}") from error

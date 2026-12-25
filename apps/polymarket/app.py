@@ -3,9 +3,9 @@
 Of the 23 tools (connector.json) 21, of its 45, are those of https://github.com/caiovicentino/polymarket-mcp-server at c81ac999,
 version 0.3.0 (MIT, see LICENSE), 786 stars; Polymarket has no connector of its own. Left out: those that say themselves
 they have no data (price history, holders), advice (analyze_, suggest_, compare_), live subscriptions, the activity log,
-batch and smart orders, and what other tools here show too (featured, sports and crypto markets, spread, volume, liquidity, one
-order's status). A market has the fields of Polymarket's own Gamma API, as it gave them on 2026-12-25, without pictures. get_watchlist and update_watchlist are
-our own: a person saves markets on Polymarket's site, and no connector found does; a case may ask for it.
+batch and smart orders, and what other tools here show too (featured, sports and crypto markets, spread, volume, liquidity,
+one order's status). get_watchlist and update_watchlist are our own: MyPCBench's prediction market has a watchlist, and no
+connector found does. A market has the fields of Polymarket's own Gamma API, as it gave them on 2026-12-25, without pictures.
 
 What Polymarket does follows its documentation, docs.polymarket.com, read on 2026-12-25:
 
