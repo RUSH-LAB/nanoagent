@@ -1,0 +1,357 @@
+{
+  "serverInfo": {
+    "name": "Snowflake MCP Server",
+    "version": "2.14.7"
+  },
+  "tools": [
+    {
+      "name": "run_snowflake_query",
+      "description": "\nRun a SQL query in Snowflake.\nDML queries are supported.\nTool should only be used if other tools do not suffice.",
+      "inputSchema": {
+        "properties": {
+          "statement": {
+            "description": "SQL query to execute",
+            "type": "string"
+          }
+        },
+        "required": [
+          "statement"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_objects",
+      "description": "Generic tool to list a Snowflake object including database, schema, table.",
+      "inputSchema": {
+        "properties": {
+          "object_type": {
+            "description": "Type of Snowflake object. One of database, schema, table",
+            "enum": [
+              "database",
+              "schema",
+              "table"
+            ],
+            "type": "string"
+          },
+          "database_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "schema_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "like": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter objects by keyword in name. Uses case-insensitive pattern matching, with support for SQL wildcard characters (% and _)."
+          },
+          "starts_with": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Filter objects by start of name. Case sensitive. Ignored for warehouses."
+          }
+        },
+        "required": [
+          "object_type"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "describe_object",
+      "description": "Generic tool to describe a Snowflake object including database, schema, table.",
+      "inputSchema": {
+        "properties": {
+          "object_type": {
+            "description": "Type of Snowflake object. One of database, schema, table",
+            "enum": [
+              "database",
+              "schema",
+              "table"
+            ],
+            "type": "string"
+          },
+          "target_object": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The name of the object"
+                  },
+                  "comment": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The description of the object"
+                  },
+                  "kind": {
+                    "default": "PERMANENT",
+                    "description": "The kind of database",
+                    "enum": [
+                      "PERMANENT",
+                      "TRANSIENT"
+                    ],
+                    "type": "string"
+                  },
+                  "data_retention_time_in_days": {
+                    "default": null,
+                    "description": "Specifies the number of days for which Time Travel actions (CLONE and UNDROP)can be performed on the database, as well as specifying the defaultTime Travel retention time for all schemas created in the database.",
+                    "exclusiveMaximum": 89,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The name of the object"
+                  },
+                  "comment": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The description of the object"
+                  },
+                  "database_name": {
+                    "description": "The database the schema belongs to",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "default": "PERMANENT",
+                    "description": "The kind of database",
+                    "enum": [
+                      "PERMANENT",
+                      "TRANSIENT"
+                    ],
+                    "type": "string"
+                  },
+                  "data_retention_time_in_days": {
+                    "default": null,
+                    "description": "Specifies the number of days for which Time Travel actions (CLONE and UNDROP)can be performed on the schema, as well as specifying the defaultTime Travel retention time for all tables created in the schema.",
+                    "exclusiveMaximum": 89,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "database_name"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The name of the object"
+                  },
+                  "comment": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The description of the object"
+                  },
+                  "database_name": {
+                    "description": "The database the table belongs to",
+                    "type": "string"
+                  },
+                  "schema_name": {
+                    "description": "The schema the table belongs to",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "default": "PERMANENT",
+                    "description": "The kind of table",
+                    "enum": [
+                      "PERMANENT",
+                      "TRANSIENT"
+                    ],
+                    "type": "string"
+                  },
+                  "columns": {
+                    "default": null,
+                    "description": "The columns of the table. Should be a list of SnowflakeTableColumn objects.",
+                    "items": {
+                      "properties": {
+                        "name": {
+                          "description": "The name of the column",
+                          "type": "string"
+                        },
+                        "datatype": {
+                          "description": "The data type of the column",
+                          "type": "string"
+                        },
+                        "comment": {
+                          "default": null,
+                          "description": "The comment for the column",
+                          "type": "string"
+                        },
+                        "nullable": {
+                          "default": null,
+                          "description": "Whether the column can be null",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "datatype"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "data_retention_time_in_days": {
+                    "default": null,
+                    "description": "Specifies the retention period for the table so that Time Travel actions SELECT, CLONE, UNDROP can be performed on historical data in the table.",
+                    "exclusiveMaximum": 89,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "database_name",
+                  "schema_name"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "Always pass properties of target_object as an object, not a string"
+          }
+        },
+        "required": [
+          "object_type",
+          "target_object"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "cortex_search",
+      "description": "Search tool that performs semantic search against a configured Cortex Search service using Snowflake's REST API.\n    Supports filtering, column selection, and limit for refined search results.\n\n    Each service service can be identified by its database_name, schema_name, and service_name.\n    Columns and filters are optional.\n    The  user's query string is passed to the search service as the query parameter.\n    ",
+      "inputSchema": {
+        "properties": {
+          "service_name": {
+            "description": "Name of the Cortex Search Service",
+            "type": "string"
+          },
+          "database_name": {
+            "description": "Target database containing the search service",
+            "type": "string"
+          },
+          "schema_name": {
+            "description": "Target schema containing the search service",
+            "type": "string"
+          },
+          "query": {
+            "description": "User query to search in search service",
+            "type": "string"
+          },
+          "columns": {
+            "default": [],
+            "description": "Optional list of columns to return for each relevant result in the response",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "filter_query": {
+            "additionalProperties": true,
+            "default": {},
+            "description": "Optional filter query dictionary.\nCortex Search supports filtering on the ATTRIBUTES columns.\n\nCortex Search supports four matching operators:\n\n1. TEXT or NUMERIC equality: @eq\n2. ARRAY contains: @contains\n3. NUMERIC or DATE/TIMESTAMP greater than or equal to: @gte\n4. NUMERIC or DATE/TIMESTAMP less than or equal to: @lte\n\nThese matching operators can be composed with various logical operators:\n\n- @and\n- @or\n- @not\n\nThe following usage notes apply:\n\nMatching against NaN ('not a number') values in the source query are handled as\ndescribed in Special values. Fixed-point numeric values with more than 19 digits (not\nincluding leading zeroes) do not work with @eq, @gte, or @lte and will not be returned\nby these operators (although they could still be returned by the overall query with the\nuse of @not).\n\nTIMESTAMP and DATE filters accept values of the form: YYYY-MM-DD and, for timezone\naware dates: YYYY-MM-DD+HH:MM. If the timezone offset is not specified, the date is\ninterpreted in UTC.\n\nThese operators can be combined into a single filter object.\n\nExample:\nFiltering on rows where NUMERIC column numeric_col is between 10.5 and 12.5 (inclusive):\n\n{ \"@and\": [\n  { \"@gte\": { \"numeric_col\": 10.5 } },\n  { \"@lte\": { \"numeric_col\": 12.5 } }\n]}\n",
+            "type": "object"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Optional limit on the number of results to return",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "service_name",
+          "database_name",
+          "schema_name",
+          "query"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

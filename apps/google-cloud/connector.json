@@ -1,0 +1,817 @@
+{
+  "serverInfo": {
+    "name": "google-cloud",
+    "version": "ESF"
+  },
+  "instructions": "BigQuery MCP server provides tools to interact with BigQuery\nStorage MCP Service provides tools to interact with Cloud Storage.\nMCP for Logging API\nThis is an MCP server which provides tools to manage Google Compute Engine resources.",
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Run a read-only SQL query in the project and return the result. Prefer this tool over\n`execute_sql` if possible.\n\nThis tool is restricted to only `SELECT` statements. `INSERT`, `UPDATE`, and `DELETE`\nstatements and stored procedures aren't allowed. If the query doesn't include a `SELECT`\nstatement, an error is returned. For information on creating queries, see the [GoogleSQL\ndocumentation](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax).\n\nExample Queries:\n\n```sql\n-- Count the number of penguins in each island.\nSELECT island, COUNT(*) AS population\nFROM bigquery-public-data.ml_datasets.penguins GROUP BY island\n```\n\nQueries executed using the `execute_sql_readonly` tool will always have the job label\n`goog-mcp-server: true` automatically set in addition to any custom `labels` provided in\nthe request. Queries are charged to the project specified in the `projectId` field.\n\nQuery Execution Behavior:\n* If the query completes within the synchronous timeout (default 20 seconds or custom `timeoutMs`),\n  the tool returns `jobComplete: true` and the initial result rows directly. For fast queries, `jobId` may\n  be omitted as no persistent background job is created; no polling is needed.\n* If the query takes longer than `timeoutMs`, the tool returns `jobComplete: false` and a `jobId` and `location`.\n  In this case, use the `get_query_results` tool with `jobId` and `location` to poll until `jobComplete: true`.\n* The tool returns at most 3,000 rows, and `totalRows` gives the full count. If the response has a\n  `pageToken`, more rows are available: to read the next page, call the `get_query_results` tool with\n  the returned `jobId`, `location`, and `pageToken`.\n* You can optionally specify `timeoutMs` to configure the maximum synchronous wait time in milliseconds\n  (defaults to 20,000 ms), and `jobTimeoutMs` to enforce a hard server-side timeout after which\n  BigQuery automatically terminates the job.\n",
+      "inputSchema": {
+        "description": "Runs a BigQuery SQL query synchronously and returns query results if the query completes within a specified timeout.",
+        "properties": {
+          "dryRun": {
+            "description": "Optional. If set to true, BigQuery doesn't run the job. Instead, if the query is valid, BigQuery returns statistics about the job such as how many bytes would be processed. If the query is invalid, an error returns. The default value is false.",
+            "type": "boolean"
+          },
+          "jobTimeoutMs": {
+            "description": "Optional. Optional: Job timeout in milliseconds. If this time limit is exceeded, BigQuery will attempt to stop the query job.",
+            "format": "int64",
+            "type": "string"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Optional. The labels associated with this query. Labels can be used to organize and group query jobs. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label keys must start with a letter and each label in the map must have a different key.",
+            "type": "object"
+          },
+          "projectId": {
+            "description": "Required. Project that will be used for query execution and billing.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Required. The query to execute in the form of a GoogleSQL query.",
+            "type": "string"
+          },
+          "timeoutMs": {
+            "description": "Optional. Optional: Specifies the maximum amount of time, in milliseconds, that the client is willing to wait for the query to complete. By default, this limit is 20 seconds (20,000 milliseconds).",
+            "format": "int64",
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "execute_sql_readonly"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "description": "Run a SQL query in the project and return the result. Prefer the `execute_sql_readonly`\ntool if possible.\n\nThis tool can execute SQL queries: `SELECT`, `INSERT`, `UPDATE` and `DELETE`.\n\nExample Queries:\n\n```sql\n-- Insert data into a table.\nINSERT INTO `my_project.my_dataset`.my_table (name, age)\nVALUES ('Alice', 30);\n\n-- DELETE data from a table.\nDELETE FROM `my_project.my_dataset`.my_table WHERE name = 'Alice';\n```\n\nQueries executed using the `execute_sql` tool will always have the default job label\n`goog-mcp-server: true` automatically set in addition to any custom `labels` provided in the\nrequest. Queries are charged to the project specified in the `projectId` field.\n\nQuery Execution Behavior:\n* If the query completes within the synchronous timeout (default 20 seconds or custom `timeoutMs`),\n  the tool returns `jobComplete: true` and the initial result rows directly. For fast queries, `jobId` may\n  be omitted as no persistent background job is created; no polling is needed.\n* If the query takes longer than `timeoutMs`, the tool returns `jobComplete: false` and a `jobId` and `location`.\n  In this case, use the `get_query_results` tool with `jobId` and `location` to poll until `jobComplete: true`.\n* The tool returns at most 3,000 rows, and `totalRows` gives the full count. If the response has a\n  `pageToken`, more rows are available: to read the next page, call the `get_query_results` tool with\n  the returned `jobId`, `location`, and `pageToken`.\n* You can optionally specify `timeoutMs` to configure the maximum synchronous wait time in milliseconds\n  (defaults to 20,000 ms), and `jobTimeoutMs` to enforce a hard server-side timeout after which\n  BigQuery automatically terminates the job.\n",
+      "inputSchema": {
+        "description": "Runs a BigQuery SQL query synchronously and returns query results if the query completes within a specified timeout.",
+        "properties": {
+          "dryRun": {
+            "description": "Optional. If set to true, BigQuery doesn't run the job. Instead, if the query is valid, BigQuery returns statistics about the job such as how many bytes would be processed. If the query is invalid, an error returns. The default value is false.",
+            "type": "boolean"
+          },
+          "jobTimeoutMs": {
+            "description": "Optional. Optional: Job timeout in milliseconds. If this time limit is exceeded, BigQuery will attempt to stop the query job.",
+            "format": "int64",
+            "type": "string"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Optional. The labels associated with this query. Labels can be used to organize and group query jobs. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label keys must start with a letter and each label in the map must have a different key.",
+            "type": "object"
+          },
+          "projectId": {
+            "description": "Required. Project that will be used for query execution and billing.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Required. The query to execute in the form of a GoogleSQL query.",
+            "type": "string"
+          },
+          "timeoutMs": {
+            "description": "Optional. Optional: Specifies the maximum amount of time, in milliseconds, that the client is willing to wait for the query to complete. By default, this limit is 20 seconds (20,000 milliseconds).",
+            "format": "int64",
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "execute_sql"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Get the results of a BigQuery SQL query job.\n\nUse this tool ONLY when:\n1. A previous `execute_sql` or `execute_sql_readonly` call returned `jobComplete: false` with a `jobId`\n   (poll with this tool until `jobComplete: true`), OR\n2. You need to paginate through additional rows using `pageToken` or `startIndex` for a previously completed job.\n\nDo NOT call this tool if the query already returned `jobComplete: true` with all rows (no `pageToken`).\n\nSupports pagination. Use `maxResults` to limit results (3,000 by default) and `pageToken` to retrieve the next page of results.\nA response has a `pageToken` only when more rows are available.\n",
+      "inputSchema": {
+        "description": "Request for getting query results of a job.",
+        "properties": {
+          "jobId": {
+            "description": "Required. Job ID of the query job.",
+            "type": "string"
+          },
+          "location": {
+            "description": "Required. The geographic location of the job.",
+            "type": "string"
+          },
+          "maxResults": {
+            "description": "Optional. Maximum number of results to read. Defaults to 3,000.",
+            "format": "int64",
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "pageToken": {
+            "description": "Optional. Page token, returned by a previous call, to request the next page of results.",
+            "type": "string"
+          },
+          "projectId": {
+            "description": "Required. Project ID of the query job.",
+            "type": "string"
+          },
+          "startIndex": {
+            "description": "Optional. Zero-based index of the starting row.",
+            "format": "uint64",
+            "type": "string"
+          },
+          "timeoutMs": {
+            "description": "Optional. Specifies the maximum amount of time, in milliseconds, that the client is willing to wait for the query to complete.",
+            "format": "int64",
+            "maximum": 4294967295,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "jobId",
+          "location"
+        ],
+        "type": "object"
+      },
+      "name": "get_query_results"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List BigQuery dataset IDs and BigLake namespaces in a Google Cloud project.\nSupports pagination. Use `pageSize` to limit results and `pageToken` to retrieve next page.\n",
+      "inputSchema": {
+        "description": "Request for a list of datasets in a project.",
+        "properties": {
+          "pageSize": {
+            "description": "Optional. The maximum number of results to return in a single response page. If unset, the default page size of 5000 is used.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageToken": {
+            "description": "Optional. Page token, returned by a previous call, to request the next page of results.",
+            "type": "string"
+          },
+          "projectId": {
+            "description": "Required. Project ID of the dataset request.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "type": "object"
+      },
+      "name": "list_dataset_ids"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Get metadata information about a BigQuery dataset or BigLake namespace.",
+      "inputSchema": {
+        "description": "Request for a dataset.",
+        "properties": {
+          "datasetId": {
+            "description": "Required. Dataset ID of the dataset request.",
+            "type": "string"
+          },
+          "projectId": {
+            "description": "Required. Project ID of the dataset request.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "datasetId"
+        ],
+        "type": "object"
+      },
+      "name": "get_dataset_info"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List table ids in a BigQuery dataset or BigLake namespace.\nSupports pagination. Use `pageSize` to limit results and `pageToken` to retrieve next page.\n",
+      "inputSchema": {
+        "description": "Request for a list of tables in a dataset.",
+        "properties": {
+          "datasetId": {
+            "description": "Required. Dataset ID of the table request.",
+            "type": "string"
+          },
+          "pageSize": {
+            "description": "Optional. The maximum number of results to return in a single response page. If unset, the default page size of 5000 is used.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageToken": {
+            "description": "Optional. Page token, returned by a previous call, to request the next page of results.",
+            "type": "string"
+          },
+          "projectId": {
+            "description": "Required. Project ID of the table request.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "datasetId"
+        ],
+        "type": "object"
+      },
+      "name": "list_table_ids"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Get metadata information about a BigQuery table or BigLake table.",
+      "inputSchema": {
+        "description": "Request for a table.",
+        "properties": {
+          "datasetId": {
+            "description": "Required. Dataset ID of the table request.",
+            "type": "string"
+          },
+          "projectId": {
+            "description": "Required. Project ID of the table request.",
+            "type": "string"
+          },
+          "tableId": {
+            "description": "Required. Table ID of the table request.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "datasetId",
+          "tableId"
+        ],
+        "type": "object"
+      },
+      "name": "get_table_info"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Buckets"
+      },
+      "description": "Lists the buckets of a project.",
+      "inputSchema": {
+        "properties": {
+          "pageSize": {
+            "description": "Optional. The maximum number of buckets to return. The service may return fewer than this value. If unspecified, at most 1000 buckets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageToken": {
+            "description": "Optional. A page token, received from a previous `ListBuckets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListBuckets` must match the call that provided the page token (except `page_size`, which may differ).",
+            "type": "string"
+          },
+          "prefix": {
+            "description": "Optional. Filter results to buckets whose names begin with this prefix.",
+            "type": "string"
+          },
+          "projectId": {
+            "description": "Required. ",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "type": "object"
+      },
+      "name": "list_buckets"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Bucket"
+      },
+      "description": "Creates a bucket in a project.",
+      "inputSchema": {
+        "properties": {
+          "bucketName": {
+            "description": "Required.",
+            "type": "string"
+          },
+          "location": {
+            "description": "Optional. The location of the bucket. Object data for objects in the bucket resides in physical storage within this region. Region names are case-insensitive (e.g., 'us-central1', 'us'). Defaults to 'us' if not specified.",
+            "type": "string"
+          },
+          "projectId": {
+            "description": "Required. ",
+            "type": "string"
+          },
+          "uniformBucketLevelAccess": {
+            "description": "Optional. If true, enables uniform bucket-level access on the bucket. When enabled, access checks only use bucket-level IAM policies, and Access Control Lists (ACLs) on individual objects are ignored.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "projectId",
+          "bucketName"
+        ],
+        "type": "object"
+      },
+      "name": "create_bucket"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Objects"
+      },
+      "description": "Lists the objects in a bucket.",
+      "inputSchema": {
+        "properties": {
+          "bucketName": {
+            "description": "Required. The name of the bucket to list objects in. Format: {bucket_id}",
+            "type": "string"
+          },
+          "pageSize": {
+            "description": "Optional. The maximum number of objects to return. The service may return fewer than this value. If unspecified, at most 1000 objects will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageToken": {
+            "description": "Optional. A page token, received from a previous `ListObjects` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListObjects` must match the call that provided the page token (except `page_size`, which may differ).",
+            "type": "string"
+          },
+          "prefix": {
+            "description": "Optional. The prefix to filter objects by. If not specified, all objects are matched. If `recursive` is `false`, only objects at the same level as the prefix are matched. For instance, if `recursive` is `false`, `\"documents\"` will match `\"documents.txt\"` but not `\"documents/my-file.txt\"`.",
+            "type": "string"
+          },
+          "recursive": {
+            "description": "Optional. Indicates whether the list operation should be recursive, including objects in subdirectories. If false (default), only objects directly within the specified prefix are listed.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "bucketName"
+        ],
+        "type": "object"
+      },
+      "name": "list_objects"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read Object"
+      },
+      "description": "Reads an object from Cloud Storage. Supports both text and binary content (it will output text for text content and binary for binary content).\n\nConstraints & Behavior:\n* Size Limit: The maximum supported file size is 8MiB. Requests for larger objects will fail with an OutOfRange error.\n",
+      "inputSchema": {
+        "description": "Request message for ReadObject.",
+        "properties": {
+          "bucketName": {
+            "description": "Required. Cloud Storage bucket name.",
+            "type": "string"
+          },
+          "contentType": {
+            "description": "Optional. The IANA media type of the object (e.g., `application/pdf`, `image/png`). See https://www.iana.org/assignments/media-types/media-types.xhtml. Only provide `content_type` if the object name or context strongly suggests a specific format. If unknown, leave this blank.",
+            "type": "string"
+          },
+          "generation": {
+            "description": "Optional. The generation of the object to read. If omitted or set to 0, the latest generation is read.",
+            "format": "int64",
+            "type": "string"
+          },
+          "objectName": {
+            "description": "Required. Cloud Storage object name.",
+            "type": "string"
+          },
+          "readLimit": {
+            "description": "Optional. The maximum number of bytes to read. If not specified, the read starts from the beginning of the object and continues until the end of the object. Zero means no limit. Negative values are not allowed.",
+            "format": "int64",
+            "type": "string"
+          },
+          "readOffset": {
+            "description": "Optional. The offset from the beginning of the object at which the data should be read. If not specified, the read starts from the beginning of the object. Negative values are allowed and are interpreted as an offset from the end of the object.",
+            "format": "int64",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bucketName",
+          "objectName"
+        ],
+        "type": "object"
+      },
+      "name": "read_object"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Write Text"
+      },
+      "description": "Writes text content to an object, overwriting any existing content.",
+      "inputSchema": {
+        "description": "Request message for WriteText.",
+        "properties": {
+          "bucketName": {
+            "type": "string"
+          },
+          "contentType": {
+            "description": "Optional. The content type of the object (e.g., \"text/plain\").",
+            "type": "string"
+          },
+          "objectName": {
+            "type": "string"
+          },
+          "textContent": {
+            "description": "Required. The text content to write. An empty string can be used to create a zero-byte object.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bucketName",
+          "objectName",
+          "textContent"
+        ],
+        "type": "object"
+      },
+      "name": "write_text"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Delete Object"
+      },
+      "description": "Deletes an object from Cloud Storage.",
+      "inputSchema": {
+        "description": "Request message for DeleteObject.",
+        "properties": {
+          "bucketName": {
+            "description": "Required.",
+            "type": "string"
+          },
+          "objectName": {
+            "description": "Required.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bucketName",
+          "objectName"
+        ],
+        "type": "object"
+      },
+      "name": "delete_object"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Use this as the primary tool to search and retrieve log entries from Google Cloud Logging. It's essential for debugging application behavior, finding specific error messages, or auditing events. The 'filter' is powerful and can be used to select logs by severity, resource type, text content, and more. IMPORTANT: This tool will only work with a single resource project at a time. Calls with multiple resource projects will fail.",
+      "inputSchema": {
+        "description": "The parameters to `ListLogEntries`.",
+        "properties": {
+          "filter": {
+            "description": "Optional. A filter that chooses which log entries to return. For more information, see [Logging query language] (https://docs.cloud.google.com/logging/docs/view/logging-query-language). Only log entries that match the filter are returned. An empty filter matches all log entries in the resources listed in `resource_names`. Referencing a parent resource that is not listed in `resource_names` will cause the filter to return no results. The maximum length of a filter is 20,000 characters. To make queries faster, you can make the filter more selective by using restrictions on [indexed fields] (https://docs.cloud.google.com/logging/docs/view/logging-query-language#indexed-fields) as well as limit the time range of the query by adding range restrictions on the `timestamp` field.",
+            "type": "string"
+          },
+          "orderBy": {
+            "description": "Optional. How the results should be sorted. Presently, the only permitted values are `\"timestamp asc\"` (default) and `\"timestamp desc\"`. The first option returns entries in order of increasing values of `LogEntry.timestamp` (oldest first), and the second option returns entries in order of decreasing timestamps (newest first). Entries with equal timestamps are returned in order of their `insert_id` values. We recommend setting the `order_by` field to `\"timestamp desc\"` when listing recently ingested log entries. If not set, the default value of `\"timestamp asc\"` may take a long time to fetch matching logs that are only recently ingested.",
+            "type": "string"
+          },
+          "pageSize": {
+            "description": "Optional. The maximum number of results to return from this request. Default is 50. If the value is negative, the request is rejected. The presence of `next_page_token` in the response indicates that more results might be available.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageToken": {
+            "description": "Optional. If present, then retrieve the next batch of results from the preceding call to this method. `page_token` must be the value of `next_page_token` from the previous response. The values of other method parameters should be identical to those in the previous call.",
+            "type": "string"
+          },
+          "projectIds": {
+            "deprecated": true,
+            "description": "Optional. Deprecated. Use `resource_names` instead. One or more project identifiers or project numbers from which to retrieve log entries. Example: `\"my-project-1A\"`.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "resourceNames": {
+            "description": "Required. Names of one or more parent resources from which to retrieve log entries. Resources may either be resource containers or specific `LogViews`. For the case of resource containers, all logs ingested into that container will be returned regardless of which `LogBuckets` they are actually stored in - i.e. these queries may fan out to multiple regions. In the event of region unavailability, specify a specific set of `LogViews` that do not include the unavailable region. * `projects/[PROJECT_ID]` * `organizations/[ORGANIZATION_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]` * `folders/[FOLDER_ID]` * `projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]` Projects listed in the `project_ids` field are added to this list. A maximum of 100 resources may be specified in a single request.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "resourceNames"
+        ],
+        "type": "object"
+      },
+      "name": "list_log_entries"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Use this as the primary tool to list the log names in a Google Cloud project. This is useful for discovering what logs are available for a project. Only logs which have log entries will be listed.",
+      "inputSchema": {
+        "description": "The parameters to ListLogs.",
+        "properties": {
+          "pageSize": {
+            "description": "Optional. The maximum number of results to return from this request. Non-positive values are ignored. The presence of `nextPageToken` in the response indicates that more results might be available.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageToken": {
+            "description": "Optional. If present, then retrieve the next batch of results from the preceding call to this method. `pageToken` must be the value of `nextPageToken` from the previous response. The values of other method parameters should be identical to those in the previous call.",
+            "type": "string"
+          },
+          "parent": {
+            "description": "Required. The resource name to list logs for: * `projects/[PROJECT_ID]` * `organizations/[ORGANIZATION_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]` * `folders/[FOLDER_ID]`",
+            "type": "string"
+          },
+          "resourceNames": {
+            "description": "Optional. List of resource names to list logs for: * `projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]` * `organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]` * `folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]` To support legacy queries, it could also be: * `projects/[PROJECT_ID]` * `organizations/[ORGANIZATION_ID]` * `billingAccounts/[BILLING_ACCOUNT_ID]` * `folders/[FOLDER_ID]` The resource name in the `parent` field is added to this list.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "parent"
+        ],
+        "type": "object"
+      },
+      "name": "list_log_names"
+    },
+    {
+      "name": "logging_write_log",
+      "description": "Write a log entry to Cloud Logging\n    \n    Args:\n        log_name: Name of the log\n        message: Log message\n        severity: Log severity (DEBUG, INFO, WARNING, ERROR, CRITICAL)\n    \n    Returns:\n        Success message or error\n    ",
+      "inputSchema": {
+        "properties": {
+          "log_name": {
+            "title": "Log Name",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "severity": {
+            "default": "INFO",
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "log_name",
+          "message"
+        ],
+        "title": "logging_write_logArguments",
+        "type": "object"
+      }
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List VM Instances Basic Info"
+      },
+      "description": "Lists Compute Engine virtual machine (VM) instances. Details for each instance include name, ID, status, machine type, creation timestamp, and attached guest accelerators. Use other tools to get more details about each instance. Requires project and zone as input.\n",
+      "inputSchema": {
+        "description": "Request message for listing instances basic info.",
+        "properties": {
+          "pageSize": {
+            "description": "Optional. The maximum number of instances to return.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageToken": {
+            "description": "Optional. A page token received from a previous call to list instances.",
+            "type": "string"
+          },
+          "project": {
+            "description": "Required. Project ID for this request.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Required. The zone of the instances.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "zone"
+        ],
+        "type": "object"
+      },
+      "name": "list_instances"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get VM Instance Basic Info"
+      },
+      "description": "Get basic information about a Compute Engine VM instance, including its name, ID, status, machine type, creation timestamp, and attached guest accelerators. Requires project, zone, and instance name as input.\n",
+      "inputSchema": {
+        "description": "Request message for getting instance basic info.",
+        "properties": {
+          "name": {
+            "description": "Required. Identifier. The instance name.",
+            "type": "string",
+            "x-google-identifier": true
+          },
+          "project": {
+            "description": "Required. Project ID for this request.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Required. The zone of the instance.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "zone",
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "get_instance_basic_info"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Start Google Compute Engine virtual machine (VM) Instance"
+      },
+      "description": "Starts a Google Compute Engine virtual machine (VM) instance. Requires project, zone, and instance name as input. Proceed only if there is no error in response and the status of the operation is `DONE` without any errors. To get details of the operation, use the `get_zone_operation` tool.\n",
+      "inputSchema": {
+        "description": "Request message for starting an instance.",
+        "properties": {
+          "name": {
+            "description": "Required. Identifier. The instance name.",
+            "type": "string",
+            "x-google-identifier": true
+          },
+          "project": {
+            "description": "Required. Project ID for this request.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Required. The zone of the instance.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "zone",
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "start_instance"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Stop Google Compute Engine virtual machine (VM) instance"
+      },
+      "description": "Stops a Google Compute Engine virtual machine (VM) instance. Requires project, zone, and instance name as input. Proceed only if there is no error in response and the status of the operation is `DONE` without any errors. To get details of the operation, use the `get_zone_operation` tool.\n",
+      "inputSchema": {
+        "description": "Request message for stopping an instance.",
+        "properties": {
+          "name": {
+            "description": "Required. Identifier. The instance name.",
+            "type": "string",
+            "x-google-identifier": true
+          },
+          "project": {
+            "description": "Required. Project ID for this request.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Required. The zone of the instance.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "zone",
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "stop_instance"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Zone Operation"
+      },
+      "description": "Get details of a zone operation, including its id, name, status, creation timestamp, error, warning, HTTP error message and HTTP error status code. Requires project, zone, and operation name as input.\n",
+      "inputSchema": {
+        "description": "Request message for getting zone operation.",
+        "properties": {
+          "name": {
+            "description": "Required. Identifier. The operation name.",
+            "type": "string",
+            "x-google-identifier": true
+          },
+          "project": {
+            "description": "Required. Project ID for this request.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Required. The zone of the operation.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "zone",
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "get_zone_operation"
+    }
+  ]
+}
