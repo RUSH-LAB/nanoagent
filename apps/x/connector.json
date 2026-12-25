@@ -1,0 +1,1792 @@
+{
+  "serverInfo": {
+    "name": "X API MCP",
+    "version": "2.175"
+  },
+  "tools": [
+    {
+      "name": "getUsersMe",
+      "description": "Get your own X (Twitter) account, the signed-in user. Most other tools need its id. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pinned_post_id"
+              ]
+            },
+            "description": "Adds the user's pinned post, under includes."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          }
+        }
+      }
+    },
+    {
+      "name": "getUsersByUsername",
+      "description": "Look up an X (Twitter) user's profile by handle (@username). Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]{1,20}$",
+            "description": "The handle, without @."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pinned_post_id"
+              ]
+            },
+            "description": "Adds the user's pinned post, under includes."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          }
+        },
+        "required": [
+          "username"
+        ]
+      }
+    },
+    {
+      "name": "searchUsers",
+      "description": "Search X (Twitter) for people and accounts by name, handle or words of their bio, best match first. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "A name, a handle or words of a bio."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "format": "int32",
+            "default": 100,
+            "description": "How many to return on one page."
+          },
+          "next_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pinned_post_id"
+              ]
+            },
+            "description": "Adds the user's pinned post, under includes."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "getUsersFollowers",
+      "description": "List the followers of an X (Twitter) user: the accounts that follow them. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the user."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "format": "int32",
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 16,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pinned_post_id"
+              ]
+            },
+            "description": "Adds the user's pinned post, under includes."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "getUsersFollowing",
+      "description": "List the accounts an X (Twitter) user is following. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the user."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "format": "int32",
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 16,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pinned_post_id"
+              ]
+            },
+            "description": "Adds the user's pinned post, under includes."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "followUser",
+      "description": "Follow an account on X (Twitter). A protected account must first approve it: the answer then says pending_follow.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "target_user_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the other user. getUsersByUsername and searchUsers give it."
+          }
+        },
+        "required": [
+          "id",
+          "target_user_id"
+        ]
+      }
+    },
+    {
+      "name": "unfollowUser",
+      "description": "Stop following (unfollow) an account on X (Twitter), or take back a follow request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source_user_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "target_user_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the other user. getUsersByUsername and searchUsers give it."
+          }
+        },
+        "required": [
+          "source_user_id",
+          "target_user_id"
+        ]
+      }
+    },
+    {
+      "name": "muteUser",
+      "description": "Mute an account on X (Twitter): its posts disappear from your home timeline. You still follow it, and it is not told.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "target_user_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the other user. getUsersByUsername and searchUsers give it."
+          }
+        },
+        "required": [
+          "id",
+          "target_user_id"
+        ]
+      }
+    },
+    {
+      "name": "unmuteUser",
+      "description": "Unmute an account you muted on X (Twitter).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source_user_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "target_user_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the other user. getUsersByUsername and searchUsers give it."
+          }
+        },
+        "required": [
+          "source_user_id",
+          "target_user_id"
+        ]
+      }
+    },
+    {
+      "name": "getUsersMuting",
+      "description": "List the accounts you muted on X (Twitter), the last muted first. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "format": "int32",
+            "default": 100,
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pinned_post_id"
+              ]
+            },
+            "description": "Adds the user's pinned post, under includes."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "usersIdBlock",
+      "description": "Block an account on X (Twitter). Neither of you follows the other any more, which unblocking does not bring back, and you cannot see each other's posts or send messages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "target_user_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the other user. getUsersByUsername and searchUsers give it."
+          }
+        },
+        "required": [
+          "id",
+          "target_user_id"
+        ]
+      }
+    },
+    {
+      "name": "usersIdUnblock",
+      "description": "Unblock an account you blocked on X (Twitter). It does not follow it again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source_user_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "target_user_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the other user. getUsersByUsername and searchUsers give it."
+          }
+        },
+        "required": [
+          "source_user_id",
+          "target_user_id"
+        ]
+      }
+    },
+    {
+      "name": "getUsersBlocking",
+      "description": "List the accounts you blocked on X (Twitter), the last blocked first. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "format": "int32",
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 16,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pinned_post_id"
+              ]
+            },
+            "description": "Adds the user's pinned post, under includes."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "getPostsById",
+      "description": "Read one post (tweet) on X (Twitter) by its id, the number at the end of its link. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the post."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments.media_keys",
+                "author_id",
+                "entities.mentions.username",
+                "in_reply_to_user_id",
+                "referenced_posts"
+              ]
+            },
+            "description": "Adds who wrote the post (author_id), the post it replies to, quotes or reposts (referenced_posts), whom it answers, whom it mentions, or its pictures: their ids to each post, and the users, posts and media themselves under includes."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "media.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alt_text",
+                "media_key",
+                "type",
+                "url"
+              ]
+            },
+            "description": "What to return of each picture or video. Needs the expansion attachments.media_keys."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "searchPostsAll",
+      "description": "Search posts (tweets) on X (Twitter) by words, #hashtag, from:user and other operators. Every word must be in the post: if nothing is found, use fewer words. It looks at the last 30 days: for older posts send an earlier start_time. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Words that must all be there, in any order; \"a phrase in quotes\"; OR between alternatives, which binds closer than a space, and parentheses; - before what must not be there. Also #hashtag, @user, $cashtag, from:user, to:user (replies), url:, lang:en, conversation_id:, in_reply_to_tweet_id:, quotes_of_tweet_id:, retweets_of_tweet_id:, retweets_of:user, min_likes:, min_replies:, min_reposts:, and, beside one of the above, is:reply, is:quote, is:retweet, is:verified, has:media, has:images, has:video_link, has:links, has:hashtags, has:cashtags, has:mentions. Example: (budget OR tax) from:cityhall -is:retweet"
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only posts from this time on, such as 2026-01-31T00:00:00Z (UTC). Without it, and without since_id, only the last 30 days are searched."
+          },
+          "end_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only posts before this time, such as 2026-01-31T00:00:00Z (UTC)."
+          },
+          "since_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Only posts newer than the post with this id."
+          },
+          "until_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Only posts older than the post with this id."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 500,
+            "format": "int32",
+            "default": 10,
+            "description": "How many to return on one page."
+          },
+          "next_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": [
+              "recency",
+              "relevancy"
+            ],
+            "description": "recency, the newest first, which is the default, or relevancy."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments.media_keys",
+                "author_id",
+                "entities.mentions.username",
+                "in_reply_to_user_id",
+                "referenced_posts"
+              ]
+            },
+            "description": "Adds who wrote the post (author_id), the post it replies to, quotes or reposts (referenced_posts), whom it answers, whom it mentions, or its pictures: their ids to each post, and the users, posts and media themselves under includes."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "media.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alt_text",
+                "media_key",
+                "type",
+                "url"
+              ]
+            },
+            "description": "What to return of each picture or video. Needs the expansion attachments.media_keys."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "getUsersPosts",
+      "description": "List the posts (tweets) one X (Twitter) user wrote, newest first, with their replies and reposts. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the user."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 100,
+            "format": "int32",
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only posts from this time on, such as 2026-01-31T00:00:00Z (UTC)."
+          },
+          "end_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only posts before this time, such as 2026-01-31T00:00:00Z (UTC)."
+          },
+          "since_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Only posts newer than the post with this id."
+          },
+          "until_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Only posts older than the post with this id."
+          },
+          "exclude": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "replies",
+                "retweets"
+              ]
+            },
+            "description": "Leaves out replies, reposts (retweets), or both."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments.media_keys",
+                "author_id",
+                "entities.mentions.username",
+                "in_reply_to_user_id",
+                "referenced_posts"
+              ]
+            },
+            "description": "Adds who wrote the post (author_id), the post it replies to, quotes or reposts (referenced_posts), whom it answers, whom it mentions, or its pictures: their ids to each post, and the users, posts and media themselves under includes."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "media.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alt_text",
+                "media_key",
+                "type",
+                "url"
+              ]
+            },
+            "description": "What to return of each picture or video. Needs the expansion attachments.media_keys."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "getUsersTimeline",
+      "description": "Read your home timeline (feed) on X (Twitter): the latest posts of the accounts you follow and your own, newest first. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "format": "int32",
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only posts from this time on, such as 2026-01-31T00:00:00Z (UTC)."
+          },
+          "end_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only posts before this time, such as 2026-01-31T00:00:00Z (UTC)."
+          },
+          "since_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Only posts newer than the post with this id."
+          },
+          "until_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Only posts older than the post with this id."
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "replies",
+                "retweets"
+              ]
+            },
+            "description": "Leaves out replies, reposts (retweets), or both."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments.media_keys",
+                "author_id",
+                "entities.mentions.username",
+                "in_reply_to_user_id",
+                "referenced_posts"
+              ]
+            },
+            "description": "Adds who wrote the post (author_id), the post it replies to, quotes or reposts (referenced_posts), whom it answers, whom it mentions, or its pictures: their ids to each post, and the users, posts and media themselves under includes."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "media.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alt_text",
+                "media_key",
+                "type",
+                "url"
+              ]
+            },
+            "description": "What to return of each picture or video. Needs the expansion attachments.media_keys."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "getUsersMentions",
+      "description": "List the mentions of an X (Twitter) user, newest first: the posts that name them with @, reply to them or quote them. With your own id, who replied to you or mentioned you. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the user."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 100,
+            "format": "int32",
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only posts from this time on, such as 2026-01-31T00:00:00Z (UTC)."
+          },
+          "end_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only posts before this time, such as 2026-01-31T00:00:00Z (UTC)."
+          },
+          "since_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Only posts newer than the post with this id."
+          },
+          "until_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Only posts older than the post with this id."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments.media_keys",
+                "author_id",
+                "entities.mentions.username",
+                "in_reply_to_user_id",
+                "referenced_posts"
+              ]
+            },
+            "description": "Adds who wrote the post (author_id), the post it replies to, quotes or reposts (referenced_posts), whom it answers, whom it mentions, or its pictures: their ids to each post, and the users, posts and media themselves under includes."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "media.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alt_text",
+                "media_key",
+                "type",
+                "url"
+              ]
+            },
+            "description": "What to return of each picture or video. Needs the expansion attachments.media_keys."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "createPosts",
+      "description": "Publish a post (tweet) on X (Twitter), reply to a post, or quote one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "default": "",
+            "description": "The text of the post. At most 280 characters, where a link counts 23 and an emoji 2, unless the account has X Premium."
+          },
+          "reply": {
+            "type": "object",
+            "properties": {
+              "in_reply_to_tweet_id": {
+                "type": "string",
+                "pattern": "^[0-9]{1,19}$",
+                "description": "The id of the post to reply to."
+              }
+            },
+            "required": [
+              "in_reply_to_tweet_id"
+            ],
+            "additionalProperties": false,
+            "description": "Makes it a reply to another post."
+          },
+          "quote_tweet_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of a post to quote."
+          }
+        }
+      }
+    },
+    {
+      "name": "deletePosts",
+      "description": "Delete one of your own posts (tweets) or replies on X (Twitter) for good, with its reposts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of your post."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "likePost",
+      "description": "Like a post (tweet) on X (Twitter).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "tweet_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the post."
+          }
+        },
+        "required": [
+          "id",
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "unlikePost",
+      "description": "Take back your like of a post (tweet) on X (Twitter).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "tweet_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the post."
+          }
+        },
+        "required": [
+          "id",
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "getUsersLikedPosts",
+      "description": "List the posts (tweets) you liked on X (Twitter), the last liked first. Others' likes are private. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 100,
+            "format": "int32",
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments.media_keys",
+                "author_id",
+                "entities.mentions.username",
+                "in_reply_to_user_id",
+                "referenced_posts"
+              ]
+            },
+            "description": "Adds who wrote the post (author_id), the post it replies to, quotes or reposts (referenced_posts), whom it answers, whom it mentions, or its pictures: their ids to each post, and the users, posts and media themselves under includes."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "media.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alt_text",
+                "media_key",
+                "type",
+                "url"
+              ]
+            },
+            "description": "What to return of each picture or video. Needs the expansion attachments.media_keys."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "repostPost",
+      "description": "Repost (retweet) a post on X (Twitter) to your followers. To add words of your own, quote it with createPosts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "tweet_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the post."
+          }
+        },
+        "required": [
+          "id",
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "unrepostPost",
+      "description": "Undo your repost (retweet) of a post on X (Twitter).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "source_tweet_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the original post, not of your repost."
+          }
+        },
+        "required": [
+          "id",
+          "source_tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "getUsersBookmarks",
+      "description": "List the posts (tweets) you bookmarked (saved) on X (Twitter), the last saved first. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "format": "int32",
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "post.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments",
+                "conversation_id",
+                "created_at",
+                "entities",
+                "id",
+                "lang",
+                "note_post",
+                "public_metrics",
+                "text"
+              ]
+            },
+            "description": "What to return of each post besides id and text. created_at is its time, public_metrics its counts of likes, reposts, replies, quotes and views, note_post the full text of a long post (text is cut after 280 characters), conversation_id the first post of its thread."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "attachments.media_keys",
+                "author_id",
+                "entities.mentions.username",
+                "in_reply_to_user_id",
+                "referenced_posts"
+              ]
+            },
+            "description": "Adds who wrote the post (author_id), the post it replies to, quotes or reposts (referenced_posts), whom it answers, whom it mentions, or its pictures: their ids to each post, and the users, posts and media themselves under includes."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          },
+          "media.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "alt_text",
+                "media_key",
+                "type",
+                "url"
+              ]
+            },
+            "description": "What to return of each picture or video. Needs the expansion attachments.media_keys."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "createUsersBookmark",
+      "description": "Bookmark (save) one or several posts (tweets) on X (Twitter). Bookmarks are private. Give either tweet_id or tweet_ids.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "tweet_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the post."
+          },
+          "tweet_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 25,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9]{1,19}$"
+            },
+            "description": "The ids of several posts."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "deleteUsersBookmark",
+      "description": "Remove a post (tweet) from your bookmarks on X (Twitter).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "Your own user id, which getUsersMe gives."
+          },
+          "tweet_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the post."
+          }
+        },
+        "required": [
+          "id",
+          "tweet_id"
+        ]
+      }
+    },
+    {
+      "name": "getDirectMessagesEvents",
+      "description": "Read your direct messages (DMs) on X (Twitter) of the last 30 days, from all conversations, newest first. Gives only the id and text of a message, unless you ask for more: expansions sender_id for who wrote it, dm_event.fields created_at for when.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "format": "int32",
+            "default": 100,
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 16,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "dm_event.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "dm_conversation_id",
+                "event_type",
+                "id",
+                "text"
+              ]
+            },
+            "description": "What to return of each message besides id, text and event_type. created_at is when it was sent."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "participant_ids",
+                "sender_id"
+              ]
+            },
+            "description": "Adds who sent each message (sender_id) and between whom it is, and those users under includes."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          }
+        }
+      }
+    },
+    {
+      "name": "getDirectMessagesEventsByParticipantId",
+      "description": "Read the direct messages (DMs) between you and one X (Twitter) user of the last 30 days, newest first. Gives only the id and text of a message, unless you ask for more: expansions sender_id for who wrote it, dm_event.fields created_at for when.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "participant_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the other user."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "format": "int32",
+            "default": 100,
+            "description": "How many to return on one page."
+          },
+          "pagination_token": {
+            "type": "string",
+            "minLength": 16,
+            "description": "The next_token of the answer before, to get the next page."
+          },
+          "dm_event.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "dm_conversation_id",
+                "event_type",
+                "id",
+                "text"
+              ]
+            },
+            "description": "What to return of each message besides id, text and event_type. created_at is when it was sent."
+          },
+          "expansions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "participant_ids",
+                "sender_id"
+              ]
+            },
+            "description": "Adds who sent each message (sender_id) and between whom it is, and those users under includes."
+          },
+          "user.fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "connection_status",
+                "created_at",
+                "description",
+                "id",
+                "location",
+                "name",
+                "protected",
+                "public_metrics",
+                "receives_your_dm",
+                "url",
+                "username",
+                "verified"
+              ]
+            },
+            "description": "What to return of each user besides id, name and username. description is the bio, public_metrics the counts of followers, following and posts, connection_status how you and this user are connected (following, followed_by, muting, blocking, follow_request_sent)."
+          }
+        },
+        "required": [
+          "participant_id"
+        ]
+      }
+    },
+    {
+      "name": "createDirectMessagesByParticipantId",
+      "description": "Send a direct message (DM) to an X (Twitter) user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "participant_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,19}$",
+            "description": "The id of the other user."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The text of the message."
+          }
+        },
+        "required": [
+          "participant_id",
+          "text"
+        ]
+      }
+    }
+  ]
+}

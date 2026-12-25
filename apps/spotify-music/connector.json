@@ -1,0 +1,716 @@
+{
+  "serverInfo": {
+    "name": "spotify-controller",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "searchSpotify",
+      "description": "Search for tracks, albums, artists, playlists, podcast episodes, or shows on Spotify. For episodes and shows, the query matches against title, description, and publisher. Use type \"episode\" to find individual podcast episodes by topic or guest name, and type \"show\" to find podcast series.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The search query. Matches title, description, and publisher for podcasts."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "track",
+              "album",
+              "artist",
+              "playlist",
+              "episode",
+              "show"
+            ],
+            "description": "The type of item to search for: track, album, artist, playlist, episode (podcast episode), or show (podcast series)"
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Maximum number of results to return (default: 10, max: 10)"
+          },
+          "offset": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Index of the first result to return (default: 0). Combine with limit to page past the first 10 results."
+          }
+        },
+        "required": [
+          "query",
+          "type"
+        ]
+      }
+    },
+    {
+      "name": "getNowPlaying",
+      "description": "Get information about the currently playing track on Spotify, including device and volume info",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "getMyPlaylists",
+      "description": "Get a list of the current user's playlists on Spotify",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of playlists to return (1-50)"
+          },
+          "offset": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Offset for pagination (0-based index)"
+          }
+        }
+      }
+    },
+    {
+      "name": "getPlaylistTracks",
+      "description": "Get a list of tracks in a Spotify playlist",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlistId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$",
+            "description": "The Spotify ID of the playlist"
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of tracks to return (1-50)"
+          },
+          "offset": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Offset for pagination (0-based index)"
+          }
+        },
+        "required": [
+          "playlistId"
+        ]
+      }
+    },
+    {
+      "name": "getRecentlyPlayed",
+      "description": "Get a list of recently played tracks on Spotify",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of tracks to return (1-50)"
+          }
+        }
+      }
+    },
+    {
+      "name": "getUsersSavedTracks",
+      "description": "Get a list of tracks saved in the user's \"Liked Songs\" library",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of tracks to return (1-50)"
+          },
+          "offset": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Offset for pagination (0-based index)"
+          }
+        }
+      }
+    },
+    {
+      "name": "removeUsersSavedTracks",
+      "description": "Remove one or more tracks from the user's \"Liked Songs\" library (max 40 per request)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trackIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 40,
+            "description": "Array of Spotify track IDs to remove (max 40)"
+          }
+        },
+        "required": [
+          "trackIds"
+        ]
+      }
+    },
+    {
+      "name": "getQueue",
+      "description": "Get a list of the currently playing track and the next items in your Spotify queue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of upcoming items to show (1-50)"
+          }
+        }
+      }
+    },
+    {
+      "name": "getAvailableDevices",
+      "description": "Get information about the user's available Spotify Connect devices",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "getFollowedArtists",
+      "description": "Get the artists the current user follows. Unlike getTopArtists, this reflects artists the user chose to follow rather than listening history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of artists to return (1-50)"
+          },
+          "after": {
+            "type": "string",
+            "description": "Cursor from a previous call (the last artist ID) to fetch the next page"
+          }
+        }
+      }
+    },
+    {
+      "name": "playMusic",
+      "description": "Start playing a Spotify track, album, artist, or playlist. Pass a Spotify URI (e.g. spotify:track:xxx, spotify:album:xxx) via \"uri\". For albums/playlists you can also use \"context_uri\". Device is selected automatically — \"deviceId\" or \"device_id\" are optional.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string",
+            "description": "Spotify URI to play (e.g. spotify:track:xxx, spotify:album:xxx)"
+          },
+          "context_uri": {
+            "type": "string",
+            "description": "Alias for uri — Spotify context URI for albums/playlists"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "track",
+              "album",
+              "artist",
+              "playlist"
+            ],
+            "description": "Type of item (only needed with id)"
+          },
+          "id": {
+            "type": "string",
+            "description": "Spotify ID of the item (use with type)"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "Spotify device ID to play on (auto-selected if omitted)"
+          },
+          "device_id": {
+            "type": "string",
+            "description": "Alias for deviceId"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Track offset within album/playlist (0-based)"
+          }
+        }
+      }
+    },
+    {
+      "name": "pausePlayback",
+      "description": "Pause Spotify playback on the active device",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "description": "The Spotify device ID to pause playback on"
+          }
+        }
+      }
+    },
+    {
+      "name": "skipToNext",
+      "description": "Skip to the next track in the current Spotify playback queue",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "description": "The Spotify device ID to skip on"
+          }
+        }
+      }
+    },
+    {
+      "name": "createPlaylist",
+      "description": "Create a new playlist on Spotify",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the playlist"
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of the playlist"
+          },
+          "public": {
+            "type": "boolean",
+            "description": "Whether the playlist should be public"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "addTracksToPlaylist",
+      "description": "Add tracks or podcast episodes to a Spotify playlist. Accepts Spotify track IDs, episode IDs, or full Spotify URIs (e.g. spotify:episode:xxx).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlistId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$",
+            "description": "The Spotify ID of the playlist"
+          },
+          "trackIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of Spotify IDs or URIs to add. Plain IDs are assumed to be tracks. To add podcast episodes, pass full URIs: spotify:episode:{id}."
+          },
+          "position": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Position to insert the items (0-based index)"
+          }
+        },
+        "required": [
+          "playlistId",
+          "trackIds"
+        ]
+      }
+    },
+    {
+      "name": "resumePlayback",
+      "description": "Resume Spotify playback on the active device",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "description": "The Spotify device ID to resume playback on"
+          }
+        }
+      }
+    },
+    {
+      "name": "addToQueue",
+      "description": "Add items to the end of the playback queue, in order, without interrupting what is playing. Pass \"trackIds\" to queue several tracks or episodes in one call, or \"type\" + \"id\" (or \"uri\") for a single track/episode or a whole album or playlist, which is expanded into its tracks. Queues at most 100 items per call; use `offset` to continue through a longer album or playlist.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trackIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(spotify:(track|episode):)?[A-Za-z0-9]+$"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "description": "Spotify IDs or URIs to queue in order (max 100). Plain IDs are assumed to be tracks; pass spotify:episode:{id} for podcast episodes."
+          },
+          "uri": {
+            "type": "string",
+            "description": "Spotify URI of a single track, episode, album or playlist (overrides type and id)"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "track",
+              "episode",
+              "album",
+              "playlist"
+            ],
+            "description": "The type of item to queue"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$",
+            "description": "The Spotify ID of the item to queue"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Album/playlist only: index of the first track to queue (default: 0)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Album/playlist only: maximum number of tracks to queue (default and max: 100)"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "The Spotify device ID to add the items to"
+          }
+        }
+      }
+    },
+    {
+      "name": "setVolume",
+      "description": "Set the playback volume to a specific percentage (0-100). Requires Spotify Premium.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "volumePercent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "The volume to set (0-100)"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "The Spotify device ID to set volume on"
+          }
+        },
+        "required": [
+          "volumePercent"
+        ]
+      }
+    },
+    {
+      "name": "setShuffle",
+      "description": "Turn shuffle on or off for the current playback. Smart Shuffle is not available via the Spotify Web API. Requires Spotify Premium.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "boolean",
+            "description": "true to enable shuffle, false to disable"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "The Spotify device ID to target (defaults to the active device)"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      }
+    },
+    {
+      "name": "transferPlayback",
+      "description": "Transfer playback to another device (IDs from getAvailableDevices). Requires Spotify Premium.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "description": "The Spotify device ID to transfer playback to"
+          },
+          "play": {
+            "type": "boolean",
+            "description": "true to start playing on the new device, false/omitted keeps the current play state"
+          }
+        },
+        "required": [
+          "deviceId"
+        ]
+      }
+    },
+    {
+      "name": "getAlbums",
+      "description": "Get detailed information about one or more albums by their Spotify IDs",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "albumIds": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            ],
+            "description": "A single album ID or array of album IDs (max 20)"
+          },
+          "ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              }
+            ],
+            "description": "Alias for albumIds"
+          }
+        }
+      }
+    },
+    {
+      "name": "getAlbumTracks",
+      "description": "Get tracks from a specific album with pagination support",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "albumId": {
+            "type": "string",
+            "description": "The Spotify ID of the album"
+          },
+          "album_id": {
+            "type": "string",
+            "description": "Alias for albumId"
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of tracks to return (1-50)"
+          },
+          "offset": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Offset for pagination (0-based index)"
+          }
+        },
+        "required": [
+          "albumId"
+        ]
+      }
+    },
+    {
+      "name": "saveOrRemoveAlbumForUser",
+      "description": "Save or remove albums from the user's \"Your Music\" library",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "albumIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Array of Spotify album IDs (max 20)"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "save",
+              "remove"
+            ],
+            "description": "Action to perform: save or remove albums"
+          }
+        },
+        "required": [
+          "albumIds",
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "checkUsersSavedAlbums",
+      "description": "Check if albums are saved in the user's \"Your Music\" library",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "albumIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "description": "Array of Spotify album IDs to check (max 20)"
+          }
+        },
+        "required": [
+          "albumIds"
+        ]
+      }
+    },
+    {
+      "name": "getPlaylist",
+      "description": "Get details of a specific Spotify playlist including tracks count, description and owner",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlistId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$",
+            "description": "The Spotify ID of the playlist"
+          }
+        },
+        "required": [
+          "playlistId"
+        ]
+      }
+    },
+    {
+      "name": "updatePlaylist",
+      "description": "Update the details of a Spotify playlist (name, description, public/private, collaborative)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlistId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$",
+            "description": "The Spotify ID of the playlist"
+          },
+          "name": {
+            "type": "string",
+            "description": "New name for the playlist"
+          },
+          "description": {
+            "type": "string",
+            "description": "New description for the playlist"
+          },
+          "public": {
+            "type": "boolean",
+            "description": "Whether the playlist should be public"
+          },
+          "collaborative": {
+            "type": "boolean",
+            "description": "Whether the playlist should be collaborative (requires public to be false)"
+          }
+        },
+        "required": [
+          "playlistId"
+        ]
+      }
+    },
+    {
+      "name": "removeTracksFromPlaylist",
+      "description": "Remove one or more tracks from a Spotify playlist (max 100 tracks per request)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlistId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$",
+            "description": "The Spotify ID of the playlist"
+          },
+          "trackIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "description": "Array of Spotify track IDs to remove (max 100)"
+          },
+          "snapshotId": {
+            "type": "string",
+            "description": "The playlist snapshot ID to target a specific version (optional)"
+          }
+        },
+        "required": [
+          "playlistId",
+          "trackIds"
+        ]
+      }
+    },
+    {
+      "name": "replacePlaylistItems",
+      "description": "Replace all items in a playlist with the given tracks (max 100), keeping the same playlist ID, followers and share link",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlistId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$",
+            "description": "The Spotify ID of the playlist"
+          },
+          "trackIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "description": "Spotify track IDs or URIs, in the order the playlist should have them (max 100; an empty array clears the playlist)"
+          }
+        },
+        "required": [
+          "playlistId",
+          "trackIds"
+        ]
+      }
+    },
+    {
+      "name": "unfollowPlaylist",
+      "description": "Remove a playlist from the current user's library (unfollow). Note: Spotify does not allow permanent deletion of playlists via the API.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "playlistId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+$",
+            "description": "The Spotify ID of the playlist to unfollow"
+          }
+        },
+        "required": [
+          "playlistId"
+        ]
+      }
+    },
+    {
+      "name": "saveTracksToLibrary",
+      "description": "Save one or more tracks to the user's \"Liked Songs\" library by track ID (max 40 per request)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "trackIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 40,
+            "description": "Array of Spotify track IDs (1-40)"
+          }
+        },
+        "required": [
+          "trackIds"
+        ]
+      }
+    }
+  ]
+}

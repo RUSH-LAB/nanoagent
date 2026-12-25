@@ -1,0 +1,416 @@
+{
+  "serverInfo": {
+    "name": "phone",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "show_profile",
+      "description": "Show whose phone this is: the user's name and own phone number.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_contacts",
+      "description": "Search or list the contacts in the phone's address book: name, phone number, email, relationship (friend, family, roommate, coworker) and address. Without a query or relationship it lists everybody.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words of a name, email, address or relationship, any of which is enough, also only the beginning of a word; or a phone number"
+          },
+          "relationship": {
+            "type": "string",
+            "description": "Only people with this relationship to the user, such as friend or coworker. friend also finds best friend, and wife also ex-wife, after the exact ones"
+          },
+          "page_index": {
+            "type": "integer",
+            "description": "Which page of the results, 0 for the first",
+            "minimum": 0,
+            "default": 0
+          },
+          "page_limit": {
+            "type": "integer",
+            "description": "How many contacts on a page",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_contact",
+      "description": "Add a new contact, a person with a phone number, to the phone's address book.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Full name"
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "Phone number, with + and the country code, or as it is dialled inside the user's own country"
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address"
+          },
+          "relationships": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What this person is to the user, such as friend, roommate, coworker or mother"
+          },
+          "address": {
+            "type": "string",
+            "description": "Home or postal address"
+          }
+        },
+        "required": [
+          "name",
+          "phone_number"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_contact",
+      "description": "Change a contact in the address book: name, phone number, email, relationships or address. What is left out or empty stays as it is.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer",
+            "description": "The id search_contacts shows"
+          },
+          "name": {
+            "type": "string",
+            "description": "Full name"
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "Phone number, with + and the country code, or as it is dialled inside the user's own country"
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address"
+          },
+          "relationships": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What this person is to the user, such as friend, roommate, coworker or mother. The whole new list, in place of the old one"
+          },
+          "address": {
+            "type": "string",
+            "description": "Home or postal address"
+          }
+        },
+        "required": [
+          "contact_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_contact",
+      "description": "Delete a contact from the phone's address book. Messages with that number stay.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer",
+            "description": "The id search_contacts shows"
+          }
+        },
+        "required": [
+          "contact_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "show_messages",
+      "description": "Show or search the text messages (SMS) on the phone, received and sent, of one conversation or all of them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to look for in the texts and in the name of the contact"
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "Only the conversation with this phone number"
+          },
+          "page_index": {
+            "type": "integer",
+            "description": "Which page of the results, 0 for the first",
+            "minimum": 0,
+            "default": 0
+          },
+          "page_limit": {
+            "type": "integer",
+            "description": "How many messages on a page",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "description": "Order by time",
+            "default": "newest"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_text_message",
+      "description": "Send a text message (SMS) to a phone number. It is sent at once and cannot be taken back, also to a number that is not in the contacts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "phone_number": {
+            "type": "string",
+            "description": "Phone number, with + and the country code, or as it is dialled inside the user's own country"
+          },
+          "message": {
+            "type": "string",
+            "description": "What to write"
+          }
+        },
+        "required": [
+          "phone_number",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "show_voice_messages",
+      "description": "Show or search the voice messages on the phone, received and sent, each with a transcript of what is said.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to look for in the transcripts and in the name of the contact"
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "Only the conversation with this phone number"
+          },
+          "page_index": {
+            "type": "integer",
+            "description": "Which page of the results, 0 for the first",
+            "minimum": 0,
+            "default": 0
+          },
+          "page_limit": {
+            "type": "integer",
+            "description": "How many messages on a page",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "newest",
+              "oldest"
+            ],
+            "description": "Order by time",
+            "default": "newest"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_voice_message",
+      "description": "Send a voice message, spoken from the text given, to a phone number. It is sent at once and cannot be taken back, also to a number that is not in the contacts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "phone_number": {
+            "type": "string",
+            "description": "Phone number, with + and the country code, or as it is dialled inside the user's own country"
+          },
+          "message": {
+            "type": "string",
+            "description": "What to say"
+          }
+        },
+        "required": [
+          "phone_number",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_message",
+      "description": "Delete a text message or a voice message from this phone. The other person keeps it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "integer",
+            "description": "The id show_messages or show_voice_messages shows"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "show_alarms",
+      "description": "List the alarms of the phone's alarm clock, on and off, with their time, label, days and when each rings next.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_alarm",
+      "description": "Set a new alarm on the phone's alarm clock. It rings once, the next time it is that time of day or on the date given, or repeats on the days of the week given. If the same alarm is there already, it is switched on instead of added again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hour": {
+            "type": "integer",
+            "description": "Hour, 0 to 23",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "minute": {
+            "type": "integer",
+            "description": "Minute, 0 to 59",
+            "minimum": 0,
+            "maximum": 59
+          },
+          "label": {
+            "type": "string",
+            "description": "Name of the alarm"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday",
+                "sunday"
+              ]
+            },
+            "description": "Days of the week on which it repeats, every week"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date on which it rings once, as YYYY-MM-DD"
+          }
+        },
+        "required": [
+          "hour",
+          "minute"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_alarm",
+      "description": "Turn an alarm on or off (enable, disable, cancel), or change its time, label, days or date. What is left out or empty stays as it is. An alarm that is off stays off when its time or days change. One switched on after its date has passed rings the next time it is that time of day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alarm_id": {
+            "type": "integer",
+            "description": "The id show_alarms shows"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "true turns it on, false turns it off, with all its repeats"
+          },
+          "hour": {
+            "type": "integer",
+            "description": "Hour, 0 to 23",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "minute": {
+            "type": "integer",
+            "description": "Minute, 0 to 59",
+            "minimum": 0,
+            "maximum": 59
+          },
+          "label": {
+            "type": "string",
+            "description": "Name of the alarm"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday",
+                "sunday"
+              ]
+            },
+            "description": "Days of the week on which it repeats, every week. The whole new list; the alarm then no longer rings on a date"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date on which it rings once, as YYYY-MM-DD; it then no longer repeats"
+          }
+        },
+        "required": [
+          "alarm_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_alarm",
+      "description": "Delete an alarm from the phone's alarm clock for good.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alarm_id": {
+            "type": "integer",
+            "description": "The id show_alarms shows"
+          }
+        },
+        "required": [
+          "alarm_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

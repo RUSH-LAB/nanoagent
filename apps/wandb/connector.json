@@ -1,0 +1,587 @@
+{
+  "serverInfo": {
+    "name": "weave-mcp-server",
+    "version": "0.4.6"
+  },
+  "tools": [
+    {
+      "name": "list_entities_tool",
+      "description": "List W&B entities (username + teams) the current API key has access to.\n\nReturns entity names and types WITHOUT listing projects (fast, lightweight).\n\n<when_to_use>\nCall this FIRST when:\n- The user hasn't specified which entity (username or team) to use\n- You need to discover available entities before querying projects or data\n- The user asks \"what teams do I have?\" or \"what's my entity?\"\n\nAfter getting entity names, call list_entity_projects with a SPECIFIC entity\nto get that entity's projects.\n</when_to_use>\n\n<critical_info>\nThis is a discovery-only tool. It does NOT list projects.\nUse list_entity_projects(entity=\"<name>\") to get projects for a specific entity.\n</critical_info>\n\nReturns\n-------\nJSON with:\n  - entities: list of {name, type} where type is \"user\" or \"team\"\n  - count: total number of entities\n",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_entities_toolArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "query_wandb_entity_projects",
+      "description": "List projects for a W&B entity (username or team).\n\n<when_to_use>\nCall this when the user has specified an entity but needs to find a project name,\nor when queries fail due to \"project not found\" errors.\n\nPreferred workflow:\n1. Call list_entities first to discover available entity names\n2. Call this tool with entity=\"<specific name>\" to list that entity's projects\n</when_to_use>\n\n<critical_info>\nAlways pass a specific entity name when possible. If entity is omitted, only\nthe first 5 entities are listed with up to max_projects each to avoid\noverwhelming the response. Use list_entities for full entity discovery.\n</critical_info>\n\nParameters\n----------\nentity : str, optional\n    W&B entity (username or team name). If omitted, lists projects for\n    the current user + up to 5 teams (bounded).\nmax_projects : int, optional\n    Maximum projects to return per entity. Default: 50, max: 200.\n\nReturns\n-------\nJSON with:\n  - projects: dict mapping entity name -> list of project objects\n  - truncated: whether any entity's project list was capped\n",
+      "inputSchema": {
+        "properties": {
+          "entity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Entity"
+          },
+          "max_projects": {
+            "default": 50,
+            "title": "Max Projects",
+            "type": "integer"
+          }
+        },
+        "title": "query_wandb_entity_projectsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "probe_project_tool",
+      "description": "Probe a W&B project before issuing detailed queries.\n\nUse this read-only tool first for an unfamiliar or large project. It returns\nexact run/state counts, indexed config and summary field names, and bounded\nrecent/oldest run samples without loading every run summary.\n\nTypical workflow:\n1. probe_project_tool to discover field names and project scale\n2. query_wandb_tool with summary_keys/config_keys for projected run rows\n3. get_run_history_tool with explicit keys and x_axis for time-series values\n\nParameters\n----------\nentity_name : str\n    W&B entity or team.\nproject_name : str\n    W&B project.\nsample_runs : int, optional\n    Total recent/oldest metadata rows to sample. The active workload profile\n    applies a protective cap.\nfield_pattern : str, optional\n    Server-side field-name pattern for narrowing very wide schemas.\ninclude_artifacts : bool, optional\n    Include a compact project artifact type/collection inventory.\n\nReturns\n-------\nJSON containing exact counts, bounded field inventory, run samples,\nsample_scope, exhaustiveness metadata, and compact recommended next calls.\n",
+      "inputSchema": {
+        "properties": {
+          "entity_name": {
+            "title": "Entity Name",
+            "type": "string"
+          },
+          "project_name": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "sample_runs": {
+            "default": 6,
+            "title": "Sample Runs",
+            "type": "integer"
+          },
+          "field_pattern": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Field Pattern"
+          },
+          "include_artifacts": {
+            "default": false,
+            "title": "Include Artifacts",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entity_name",
+          "project_name"
+        ],
+        "title": "probe_project_toolArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "query_wandb_tool",
+      "description": "Query W&B Models data through bounded, read-only W&B APIs.\n\n<when_to_use>\nUse for project metadata, run lookup, filtered/sorted runs, sweeps, and reports.\nFor an unfamiliar project, use probe_project_tool first, then select only the\nsummary_keys/config_keys needed to avoid loading wide metrics.\n</when_to_use>\n\nChoose ONE input form; never mix forms, even a structured field's default:\n1. Structured: entity_name + project_name + resource (preferred for new calls).\n2. Legacy GraphQL: query + optional variables, max_items=100, items_per_page=20.\n   One bounded read-only query with aliases/fragments; mutations, subscriptions,\n   multiple operations, and nested/multiple paginated connections are rejected.\n   Deployment limits, deadlines, and response budgets still apply.\n\nStructured inputs:\n- resource: \"project\", \"run\", \"runs\", \"sweep\", \"sweeps\", or \"reports\".\n- run_id: required for \"run\"; the 8-char internal run ID, not the display\n  name. Display names (words) are not unique; filter displayName to find the ID.\n- sweep_id: required for \"sweep\".\n- report_name: exact internal report name or visible title filter for \"reports\".\n- filters: Mongo-style run filters for \"runs\". Fields: createdAt, displayName,\n  duration, group, host, jobType, name (= run ID), state, tags, username,\n  config.<key>, summary_metrics.<key>. Operators: $and, $or, $eq, $ne, $gt,\n  $gte, $lt, $lte, $in, $nin, $exists, $contains, $regex. Use $contains for\n  substrings (indexed); $regex scans every run and ignores ^/$ anchors.\n- order: run ordering, default \"-created_at\". Prefix - (desc) or + (asc) on\n  created_at, heartbeat_at, a run field above, summary_metrics.<key>, or\n  config.<key>; \"summary.<key>\" is not a sort field and is rejected. For the\n  best/worst run, order by the metric with limit=1 instead of fetching all\n  runs and sorting client-side.\n- limit: collection size, default 50; deployment caps apply. Full include\n  details on collections may be capped lower (local: limit<=25);\n  summary_keys/config_keys projections work at the full limit.\n- include: run/runs accept summary, config, system_metrics, sweep;\n  sweep/sweeps accept config; reports accepts spec. Individual runs include\n  summary by default; collections return metadata by default.\n- summary_keys/config_keys: targeted run projections with server-side field\n  selection; the cheap way to read metrics or hyperparameters across runs.\n- response_mode: \"items\" (default) or \"count\"; count is only for runs and\n  returns the exact server-side matching count. Use it for \"how many runs\".\n- cursor: opaque continuation; reuse with the same resource, scope, filters,\n  order, selector, and projection. The next page may use a different limit.\n\nLegacy inputs: variables requires query and bounded finite JSON; max_items and\nitems_per_page are capped by workload. Legacy results keep GraphQL field/alias\nstructure and pagination metadata; a nonempty errors envelope is a tool failure\neven with partial data.\n\nStructured returns: collections include returned_count, total_count, has_more,\nlimit, project_exhaustive; single resources use item. Summary values are final\n(or define_metric best) values; use get_run_history_tool for curves.\n\nPrefer dedicated tools for:\n- discovery: list_entities_tool, query_wandb_entity_projects\n- history: get_run_history_tool\n- artifacts: list_artifact_versions_tool, get_artifact_details_tool\n- registries: list_registries_tool, list_registry_collections_tool\n- automation/integration: list_wandb_automations_tool, list_wandb_integrations_tool\n\nFor introspection, unmodeled fields, aliases, cross-resource nesting, or exact\nGraphQL shape, a local operator may select models-weave-graphql-compat and use\nquery_wandb_graphql_tool.\nDetailed query guidance:\nhttps://github.com/wandb/wandb-mcp-server/blob/main/docs/tool-guidance.md#query-wandb\n",
+      "inputSchema": {
+        "properties": {
+          "entity_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Entity Name"
+          },
+          "project_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Project Name"
+          },
+          "resource": {
+            "anyOf": [
+              {
+                "enum": [
+                  "project",
+                  "run",
+                  "runs",
+                  "sweep",
+                  "sweeps",
+                  "reports"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Resource"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Run Id"
+          },
+          "sweep_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sweep Id"
+          },
+          "report_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Report Name"
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Filters"
+          },
+          "order": {
+            "default": "-created_at",
+            "title": "Order",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "include": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Include"
+          },
+          "summary_keys": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Summary Keys"
+          },
+          "config_keys": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Config Keys"
+          },
+          "response_mode": {
+            "default": "items",
+            "enum": [
+              "items",
+              "count"
+            ],
+            "title": "Response Mode",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cursor"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "variables": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Variables"
+          },
+          "max_items": {
+            "default": 100,
+            "title": "Max Items",
+            "type": "integer"
+          },
+          "items_per_page": {
+            "default": 20,
+            "title": "Items Per Page",
+            "type": "integer"
+          }
+        },
+        "title": "query_wandb_toolArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_run_history_tool",
+      "description": "Retrieve bounded time-series metric data from a W&B run.\n\n<when_to_use>\nUse for training curves, metric trends, loss plots, and step-by-step history.\nquery_wandb_tool provides summary metrics, not full history. Discover indexed\nkeys with probe_project_tool, select runs with query_wandb_tool, then request\nexplicit keys/x_axis here. Use create_wandb_report_tool to visualize results.\n</when_to_use>\n\nInputs:\n- entity_name, project_name, run_id: required. Use the internal run ID, not the\n  display name; custom run IDs are also accepted.\n- keys: requested metrics, e.g. [\"loss\",\"val_loss\"]. Shared hosted workloads\n  require explicit keys (default cap 20; Dedicated cap 50).\n- samples: total merged-row budget across keys; default 500.\n- min_step/max_step: inclusive non-negative bounds; default stream only.\n  Managed workloads require both bounds for ranges. Omit both for an overview.\n  Ranges and key counts have deployment limits; invalid_input reports the limit.\n- x_axis: default \"_step\"; use a logged monotonic metric for custom projection.\n  Custom-axis collection reads require axis and metric on the same row.\n- target_x: exact logged x_axis value, default stream only. If absent, returns\n  target_not_logged rather than interpolating.\n- tolerance: allows bounded nearest-value refinement when target_x is not exact.\n- stream: \"default\" (default) or \"system\" metrics.\n\nExplicit multi-key default-history overviews/ranges use bounded independent\nseries sampling, outer-unioned by step for different logging cadences. A row may\ncontain only metrics logged at that step. Single-key ranges use SDK scans.\ntarget_x is a point lookup, not a collection join.\n\nReturns JSON:\n- rows, run_id, run_name, total_steps, sampled_points, keys_returned.\n- requested_keys, optional join, matching_rows, per-key counts, and\n  unobserved/missing/omitted keys. Unobserved means no usable finite/non-null\n  value in a bounded result; missing is emitted only for exact counts.\n- non_finite_counts: NaN/Infinity observations are counted, not returned as\n  invalid JSON numbers; exhaustive only when key_counts_exact is true.\n- retrieval_method, exact, sampled, rows_scanned, coverage, truncation.\n- source_truncated: source step-window/row cap reached.\n- source_values_truncated: oversized source values replaced by bounded sentinels.\nEvery successful response states sampling/exactness, coverage, and truncation;\ndo not present bounded or sampled results as exhaustive.\nInvalid inputs return invalid_input with a message and field to correct. Change\nthe request before retrying; retrying the same invalid request will not help.\n\nDifferences from the raw SDK:\n- Multi-key reads are outer-unioned by step; the SDK's history(keys=) is an AND\n  filter. A row carrying only some requested keys is normal, not missing data.\n- samples >= logged rows returns every row unsampled; otherwise rows are\n  server-side min/max bucketed samples. Say \"sampled\" when exact is false.\n- stream=\"system\" reads GPU/CPU/memory metrics (system.gpu.0.gpu,\n  system.memory, ...). Absence from the default stream does not mean the data\n  does not exist.\n- Summary metrics from query_wandb_tool give final values without a history\n  read; use this tool for trajectories or a specific step.\n\nExamples:\nget_run_history_tool(\"team\",\"project\",\"run-id\",keys=[\"loss\",\"val_loss\"])\nget_run_history_tool(\"team\",\"project\",\"run-id\",keys=[\"validation/loss\"],\n                     x_axis=\"validation/step\",target_x=1000)\n\nDetailed sampling and coverage guidance:\nhttps://github.com/wandb/wandb-mcp-server/blob/main/docs/tool-guidance.md#get-run-history\n\nEffective local limits: at most 100 metric keys; inclusive step windows span at most 100000 steps. For a larger range, request consecutive bounded windows.",
+      "inputSchema": {
+        "properties": {
+          "entity_name": {
+            "title": "Entity Name",
+            "type": "string"
+          },
+          "project_name": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "keys": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Explicit metric keys; required in managed workloads; at most 100.",
+            "maxItems": 100,
+            "title": "Keys"
+          },
+          "samples": {
+            "default": 500,
+            "title": "Samples",
+            "type": "integer"
+          },
+          "min_step": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive non-negative lower step; managed ranges require max_step too.",
+            "minimum": 0,
+            "title": "Min Step"
+          },
+          "max_step": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Inclusive non-negative upper step; managed ranges require min_step too. max_step - min_step + 1 must be <= 100000; split larger ranges.",
+            "minimum": 0,
+            "title": "Max Step"
+          },
+          "x_axis": {
+            "default": "_step",
+            "title": "X Axis",
+            "type": "string"
+          },
+          "target_x": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Target X"
+          },
+          "tolerance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tolerance"
+          },
+          "stream": {
+            "default": "default",
+            "enum": [
+              "default",
+              "system"
+            ],
+            "title": "Stream",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_name",
+          "project_name",
+          "run_id"
+        ],
+        "title": "get_run_history_toolArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "compare_runs_tool",
+      "description": "Compare two W&B runs side-by-side.\n\nReturns projected config differences, summary metric deltas, metadata, and\noptional sampled history overlap. It never loads complete wide summaries simply\nto discover comparison fields.\n\n<when_to_use>\nCall when the user asks \"what changed between run A and B?\", \"which run is better?\",\nor wants to understand why two runs have different performance.\n\nTypical workflow:\n1. probe_project_tool for indexed fields when the project is unfamiliar\n2. query_wandb_tool with projected keys to identify the two runs\n3. compare_runs_tool to see what differs\n4. get_run_history_tool for targeted custom-axis detail when needed\n</when_to_use>\n\nParameters\n----------\nentity_name : str\n    W&B entity (username or team).\nproject_name : str\n    W&B project name.\nrun_id_a : str\n    First run ID.\nrun_id_b : str\n    Second run ID.\ninclude_history_overlap : bool, optional\n    If True, sample both runs' history and return aligned rows. Default: False.\nhistory_keys : list of str, optional\n    Specific metric keys to compare in history. If None, uses common keys.\nhistory_samples : int, optional\n    Number of history samples per run. Default: 50.\nconfig_keys : list of str, optional\n    Exact config fields to compare. When omitted, a bounded set is selected from\n    the project field index and disclosed in the response.\nsummary_keys : list of str, optional\n    Exact summary fields to compare. When omitted, a bounded numeric set is\n    selected from the project field index and disclosed in the response.\nx_axis : str, optional\n    X-axis used for optional history sampling. Defaults to \"_step\".\n\nReturns\n-------\nJSON with config_diff, summary_diff, metadata_diff, and optional history_comparison.\n",
+      "inputSchema": {
+        "properties": {
+          "entity_name": {
+            "title": "Entity Name",
+            "type": "string"
+          },
+          "project_name": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "run_id_a": {
+            "title": "Run Id A",
+            "type": "string"
+          },
+          "run_id_b": {
+            "title": "Run Id B",
+            "type": "string"
+          },
+          "include_history_overlap": {
+            "default": false,
+            "title": "Include History Overlap",
+            "type": "boolean"
+          },
+          "history_keys": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "History Keys"
+          },
+          "history_samples": {
+            "default": 50,
+            "title": "History Samples",
+            "type": "integer"
+          },
+          "config_keys": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Config Keys"
+          },
+          "summary_keys": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Summary Keys"
+          },
+          "x_axis": {
+            "default": "_step",
+            "title": "X Axis",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity_name",
+          "project_name",
+          "run_id_a",
+          "run_id_b"
+        ],
+        "title": "compare_runs_toolArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_wandb_report_tool",
+      "description": "Create a new Weights & Biases Report documenting analysis and findings.\n\nOnly call if the user explicitly asks to create a report or save to W&B.\nAlways provide the returned report link to the user.\n\n<when_to_use>\nCall AFTER analysis to create a shareable report. Combine markdown narrative,\ntables, and findings with optional native, custom Vega, or W&B Table-backed\npanels. Use native panels for metric history and custom_chart_table for chart\ndata already stored in a summary table.\n</when_to_use>\n\nInputs:\n- entity_name, project_name, title: required.\n- description: optional brief report description.\n- markdown_report_text: report body; use headings, paragraphs, lists, tables,\n  links, code fences, and [TOC] on its own line for navigation.\n- panels: optional list of chart specs or ordered layout blocks. Omit for a\n  markdown-only report. Chart-only lists get an automatic Charts heading;\n  heading/markdown/panel_grid blocks preserve order without that heading.\n- plots_html: optional string or label-to-content dict. SVG becomes an image;\n  other nonempty content becomes a MarkdownBlock. Prefer panels for charts.\n\nPanel examples:\n- {\"type\":\"line\",\"x\":\"_step\",\"y\":[\"loss\",\"val_loss\"],\"title\":\"Loss\"}\n- {\"type\":\"bar\",\"metrics\":[\"accuracy\",\"f1\"],\"title\":\"Metrics\"}\n- {\"type\":\"scatter\",\"x\":\"config.learning_rate\",\"y\":\"accuracy\"}\n- {\"type\":\"run_comparison\",\"metrics\":[\"loss\"],\"run_ids\":[\"run_a\",\"run_b\"]}\n- {\"type\":\"heading\",\"level\":2,\"text\":\"Results\"}\n- {\"type\":\"markdown\",\"text\":\"These charts share a filtered runset.\"}\n- {\"type\":\"panel_grid\",\"run_ids\":[\"run_a\"],\"panels\":[...chart specs...]}\n  Child charts share one Runset.\n- {\"type\":\"custom_chart_table\",\"table_name\":\"pr_curve_table\",\n   \"chart_name\":\"wandb/line/v0\",\"chart_fields\":{\"x\":\"recall\",\"y\":\"precision\"},\n   \"chart_strings\":{\"title\":\"PR Curve\"},\"hide_run_sets\":true}\n  For a W&B Table saved in run summary.\n- {\"type\":\"custom_chart\",\"query\":{\"historyTable\":{\"tableKey\":\"pr_curve\"}},\n   \"chart_name\":\"wandb/line/v0\",\"chart_fields\":{\"x\":\"r\",\"y\":\"p\",\"color\":\"c\"},\n   \"chart_strings\":{\"title\":\"PR Curve\"},\"run_ids\":[\"run_a\"]}\n  For a table logged through run history. tableKey is the run.log() key, not a\n  column name. Use {\"summaryTable\":{\"tableKey\":\"key\"}} for an explicit summary\n  table query. Only use custom_chart when the exact query shape is known.\n\nRunset scoping:\n- run_ids are internal W&B run keys (SDK run.id), NOT display names.\n- run_ids are converted to deterministic Reports v2 filters.\n- filters may be passed as a Reports v2 expression string; this overrides run_ids.\n- runset_query controls explicit search. Do not use custom_chart query for filtering.\n- chart_name selects the Vega panelDefId; use chart_strings for visible titles.\n- hide_run_sets hides the run selector UI.\nIf data is computed in MCP rather than already stored as a W&B Table, use\nlog_analysis_to_wandb first and reference its logged run/table.\n\nRules:\n- title must not contain \"/\" (it breaks the report URL); use \" - \" or \":\".\n- The report publishes immediately at full width; the URL is returned once W&B\n  confirms the save. Rendering is not verified: native line/bar/scatter panels\n  are reliable, while a custom_chart whose table or fields do not resolve saves\n  fine but renders blank. Prefer native panels; verify table keys and\n  chart_fields against the logged columns if a custom chart is empty.\n- Markdown (tables, bold, links) belongs in markdown_report_text; panel titles\n  are plain text.\n- For \"top N by metric\" charts, get run IDs from query_wandb_tool (order +\n  limit) and pass them as run_ids.\n\nReturns the created report URL.\nDetailed chart and layout recipes:\nhttps://github.com/wandb/wandb-mcp-server/blob/main/docs/tool-guidance.md#create-wandb-report\n",
+      "inputSchema": {
+        "properties": {
+          "entity_name": {
+            "title": "Entity Name",
+            "type": "string"
+          },
+          "project_name": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "markdown_report_text": {
+            "default": "",
+            "title": "Markdown Report Text",
+            "type": "string"
+          },
+          "plots_html": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Plots Html"
+          },
+          "panels": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Panels"
+          }
+        },
+        "required": [
+          "entity_name",
+          "project_name",
+          "title"
+        ],
+        "title": "create_wandb_report_toolArguments",
+        "type": "object"
+      }
+    }
+  ]
+}

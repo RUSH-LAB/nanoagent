@@ -1,0 +1,730 @@
+{
+  "serverInfo": {
+    "name": "Zoom MCP Server",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "search_meetings",
+      "title": "Search meetings",
+      "description": "Find Zoom meetings, both past and upcoming, by words and by date: topic, agenda, host, attendees, summary and transcript are searched. Without q, lists the meetings in the order of time: use it for the user's schedule, upcoming meetings or recent meetings. A recurring meeting is one result per occurrence. Gives the meeting number, UUID, times in UTC, host, attendees, join link, and whether there is a summary, transcript or recording.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Words to search for; the meetings that have most of them come first."
+          },
+          "from": {
+            "type": "string",
+            "description": "Only meetings that start at this UTC time or later, such as 2026-03-01T06:00:00Z; a date is its beginning in UTC."
+          },
+          "to": {
+            "type": "string",
+            "description": "Only meetings that start at this UTC time or earlier; a date is its end in UTC."
+          },
+          "page_size": {
+            "type": "integer",
+            "description": "Results per page.",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 300
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The next_page_token of the page before, sent with the same other arguments."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "search",
+      "title": "Search Zoom",
+      "description": "Search across Zoom: meetings (zoom_meeting), the user's My Notes (zoom_my_notes) and Zoom Canvas docs, sheets and slides (zoom_canvas). Finds the note_id of a note and the file_id of a document. Results of all sources are one list, the best match first; without a query, all there is, the nearest to now first and further occurrences of a recurring meeting last.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to search for in titles and contents."
+          },
+          "datasource_filters": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The sources to search. All of them if left out.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "datasource": {
+                  "type": "string",
+                  "description": "The source.",
+                  "enum": [
+                    "zoom_meeting",
+                    "zoom_my_notes",
+                    "zoom_canvas"
+                  ]
+                }
+              },
+              "required": [
+                "datasource"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "page_size": {
+            "type": "integer",
+            "description": "Results per page.",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The next_page_token of the page before, sent with the same other arguments."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "get_meeting_assets",
+      "title": "Get meeting assets",
+      "description": "Get everything there is of one meeting: details, participants, AI summary, next steps, cloud recording, notes and documents; for a scheduled meeting also its settings, invitees, passcode, join link and occurrences.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "meetingId": {
+            "type": "string",
+            "description": "The meeting's UUID, for one past meeting, or its number, which gives the latest one held under that number, and what is scheduled under it."
+          }
+        },
+        "required": [
+          "meetingId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "meeting_create",
+      "title": "Create a meeting",
+      "description": "Schedule a new Zoom meeting for the user, one-time or recurring, with its topic, time, duration, agenda, passcode, waiting room and invitees. Returns the meeting ID, passcode and join link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The host: me, the connected user.",
+            "default": "me"
+          },
+          "topic": {
+            "type": "string",
+            "description": "The meeting's topic, its title.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "type": {
+            "type": "integer",
+            "description": "2 a scheduled meeting, 3 a recurring meeting with no fixed time, 8 a recurring meeting with a fixed time. 2 if left out.",
+            "enum": [
+              2,
+              3,
+              8
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "When it starts: local time as 2026-03-31T15:00:00 together with timezone, or UTC as 2026-03-31T20:00:00Z. Without it, or with a time in the past, a one-time meeting starts now; a recurring one of type 8 needs a time in the future."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The IANA time zone of start_time, such as America/New_York. The account's if left out."
+          },
+          "duration": {
+            "type": "integer",
+            "description": "How long it is planned to last, in minutes. 60 if left out.",
+            "minimum": 1,
+            "maximum": 1440
+          },
+          "agenda": {
+            "type": "string",
+            "description": "The meeting's agenda or description.",
+            "maxLength": 2000
+          },
+          "password": {
+            "type": "string",
+            "description": "The passcode to join: letters, digits, @, -, _ and *, at most 10.",
+            "pattern": "^[A-Za-z0-9@_*-]{1,10}$"
+          },
+          "recurrence": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "description": "1 daily, 2 weekly, 3 monthly.",
+                "enum": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "repeat_interval": {
+                "type": "integer",
+                "description": "Every how many days (at most 99), weeks (50) or months (10). 1 if left out.",
+                "minimum": 1,
+                "maximum": 99
+              },
+              "weekly_days": {
+                "type": "string",
+                "description": "Weekly, required: the days, comma-separated, 1 Sunday to 7 Saturday: 2,4 is Monday and Wednesday.",
+                "pattern": "^[1-7](,[1-7]){0,6}$"
+              },
+              "monthly_day": {
+                "type": "integer",
+                "description": "Monthly: the day of the month. 1 if left out.",
+                "minimum": 1,
+                "maximum": 31
+              },
+              "monthly_week": {
+                "type": "integer",
+                "description": "Monthly, with monthly_week_day instead of monthly_day: the week of the month, -1 the last.",
+                "enum": [
+                  -1,
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "monthly_week_day": {
+                "type": "integer",
+                "description": "Monthly, with monthly_week: the day of that week, 1 Sunday to 7 Saturday.",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              },
+              "end_times": {
+                "type": "integer",
+                "description": "How many times the meeting takes place, at most 60. 1 if neither this nor end_date_time is given.",
+                "minimum": 1,
+                "maximum": 60
+              },
+              "end_date_time": {
+                "type": "string",
+                "description": "Instead of end_times: the last moment it may take place, in UTC, such as 2026-11-25T12:00:00Z."
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false,
+            "description": "How a meeting of type 8 repeats."
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "host_video": {
+                "type": "boolean",
+                "description": "Start with the host's video on."
+              },
+              "participant_video": {
+                "type": "boolean",
+                "description": "Start with participants' video on."
+              },
+              "join_before_host": {
+                "type": "boolean",
+                "description": "Let participants join before the host. Not possible with a waiting room."
+              },
+              "jbh_time": {
+                "type": "integer",
+                "description": "With join_before_host: how many minutes before the start they may join; 0 is any time.",
+                "enum": [
+                  0,
+                  5,
+                  10,
+                  15
+                ]
+              },
+              "mute_upon_entry": {
+                "type": "boolean",
+                "description": "Mute participants when they enter."
+              },
+              "waiting_room": {
+                "type": "boolean",
+                "description": "Hold participants in a waiting room until the host lets them in. Turns join_before_host off."
+              },
+              "auto_recording": {
+                "type": "string",
+                "description": "Record the meeting automatically: on the computer, in the cloud, or not.",
+                "enum": [
+                  "local",
+                  "cloud",
+                  "none"
+                ]
+              },
+              "meeting_authentication": {
+                "type": "boolean",
+                "description": "Only signed-in users can join."
+              },
+              "alternative_hosts": {
+                "type": "string",
+                "description": "Email addresses of the alternative hosts, separated by semicolons."
+              },
+              "meeting_invitees": {
+                "type": "array",
+                "maxItems": 1000,
+                "description": "The people invited to the meeting. In meeting_update this list replaces the whole list there is: send everyone who stays, too.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "description": "The invitee's email address.",
+                      "pattern": "^[^\\s@;,]+@[^\\s@;,]+\\.[^\\s@;,]+$"
+                    }
+                  },
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "description": "The meeting's settings: waiting room, invitees, recording and so on."
+          },
+          "default_password": {
+            "type": "boolean",
+            "description": "Make up a passcode when none is given.",
+            "default": true
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "meeting_update",
+      "title": "Update a meeting",
+      "description": "Change or reschedule a Zoom meeting the user hosts: topic, time, duration, agenda, passcode, settings, invitees. Only what is sent changes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "meetingId": {
+            "type": "integer",
+            "description": "The meeting's number."
+          },
+          "occurrence_id": {
+            "type": "string",
+            "description": "The occurrence of a recurring meeting to change, by its occurrence_id. Without it the whole series is changed. One occurrence can change only its start_time, duration, agenda, and the settings host_video, participant_video, join_before_host, mute_upon_entry, waiting_room and auto_recording."
+          },
+          "topic": {
+            "type": "string",
+            "description": "The meeting's topic, its title.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "type": {
+            "type": "integer",
+            "description": "2 a scheduled meeting, 3 a recurring meeting with no fixed time, 8 a recurring meeting with a fixed time.",
+            "enum": [
+              2,
+              3,
+              8
+            ]
+          },
+          "start_time": {
+            "type": "string",
+            "description": "When it starts: local time as 2026-03-31T15:00:00 together with timezone, or UTC as 2026-03-31T20:00:00Z. It must be in the future. A recurring meeting is moved as a whole only with its full recurrence."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The IANA time zone of start_time, such as America/New_York. The meeting's own if left out."
+          },
+          "duration": {
+            "type": "integer",
+            "description": "How long it is planned to last, in minutes.",
+            "minimum": 1,
+            "maximum": 1440
+          },
+          "agenda": {
+            "type": "string",
+            "description": "The meeting's agenda or description.",
+            "maxLength": 2000
+          },
+          "password": {
+            "type": "string",
+            "description": "The passcode to join: letters, digits, @, -, _ and *, at most 10. It can be changed, not removed.",
+            "pattern": "^[A-Za-z0-9@_*-]{1,10}$"
+          },
+          "recurrence": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "integer",
+                "description": "1 daily, 2 weekly, 3 monthly.",
+                "enum": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "repeat_interval": {
+                "type": "integer",
+                "description": "Every how many days (at most 99), weeks (50) or months (10). 1 if left out.",
+                "minimum": 1,
+                "maximum": 99
+              },
+              "weekly_days": {
+                "type": "string",
+                "description": "Weekly, required: the days, comma-separated, 1 Sunday to 7 Saturday: 2,4 is Monday and Wednesday.",
+                "pattern": "^[1-7](,[1-7]){0,6}$"
+              },
+              "monthly_day": {
+                "type": "integer",
+                "description": "Monthly: the day of the month. 1 if left out.",
+                "minimum": 1,
+                "maximum": 31
+              },
+              "monthly_week": {
+                "type": "integer",
+                "description": "Monthly, with monthly_week_day instead of monthly_day: the week of the month, -1 the last.",
+                "enum": [
+                  -1,
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "monthly_week_day": {
+                "type": "integer",
+                "description": "Monthly, with monthly_week: the day of that week, 1 Sunday to 7 Saturday.",
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              },
+              "end_times": {
+                "type": "integer",
+                "description": "How many times the meeting takes place, at most 60. 1 if neither this nor end_date_time is given.",
+                "minimum": 1,
+                "maximum": 60
+              },
+              "end_date_time": {
+                "type": "string",
+                "description": "Instead of end_times: the last moment it may take place, in UTC, such as 2026-11-25T12:00:00Z."
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false,
+            "description": "How a meeting of type 8 repeats. It makes all occurrences anew: single ones that were moved, changed or cancelled no longer are."
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "host_video": {
+                "type": "boolean",
+                "description": "Start with the host's video on."
+              },
+              "participant_video": {
+                "type": "boolean",
+                "description": "Start with participants' video on."
+              },
+              "join_before_host": {
+                "type": "boolean",
+                "description": "Let participants join before the host. Not possible with a waiting room."
+              },
+              "jbh_time": {
+                "type": "integer",
+                "description": "With join_before_host: how many minutes before the start they may join; 0 is any time.",
+                "enum": [
+                  0,
+                  5,
+                  10,
+                  15
+                ]
+              },
+              "mute_upon_entry": {
+                "type": "boolean",
+                "description": "Mute participants when they enter."
+              },
+              "waiting_room": {
+                "type": "boolean",
+                "description": "Hold participants in a waiting room until the host lets them in. Turns join_before_host off."
+              },
+              "auto_recording": {
+                "type": "string",
+                "description": "Record the meeting automatically: on the computer, in the cloud, or not.",
+                "enum": [
+                  "local",
+                  "cloud",
+                  "none"
+                ]
+              },
+              "meeting_authentication": {
+                "type": "boolean",
+                "description": "Only signed-in users can join."
+              },
+              "alternative_hosts": {
+                "type": "string",
+                "description": "Email addresses of the alternative hosts, separated by semicolons."
+              },
+              "meeting_invitees": {
+                "type": "array",
+                "maxItems": 1000,
+                "description": "The people invited to the meeting. In meeting_update this list replaces the whole list there is: send everyone who stays, too.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "description": "The invitee's email address.",
+                      "pattern": "^[^\\s@;,]+@[^\\s@;,]+\\.[^\\s@;,]+$"
+                    }
+                  },
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "description": "The meeting's settings: waiting room, invitees, recording and so on. Those left out stay as they are."
+          }
+        },
+        "required": [
+          "meetingId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "meeting_delete",
+      "title": "Delete a meeting",
+      "description": "Cancel a Zoom meeting the user hosts, or one occurrence of a recurring meeting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "meetingId": {
+            "type": "integer",
+            "description": "The meeting's number."
+          },
+          "occurrence_id": {
+            "type": "string",
+            "description": "The occurrence of a recurring meeting to delete, by its occurrence_id. Without it the whole series is deleted."
+          }
+        },
+        "required": [
+          "meetingId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    {
+      "name": "recordings_list",
+      "title": "List cloud recordings",
+      "description": "List the cloud recordings of the meetings the user hosted, by date. Without from, only today's.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "The first day, a UTC date as 2026-02-01. The range is at most a month: of a longer one only the last month before to is listed."
+          },
+          "to": {
+            "type": "string",
+            "description": "The last day, a UTC date."
+          },
+          "meeting_id": {
+            "type": "integer",
+            "description": "Only recordings of this meeting number."
+          },
+          "page_size": {
+            "type": "integer",
+            "description": "Results per page.",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 300
+          },
+          "next_page_token": {
+            "type": "string",
+            "description": "The next_page_token of the page before, sent with the same other arguments."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "get_recording_resource",
+      "title": "Get a recording's transcript or summary",
+      "description": "Get what a recorded Zoom meeting holds: the transcript with speakers and times, the summary, the next steps and the link to play it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "meetingId": {
+            "type": "string",
+            "description": "The meeting's UUID, or its number, which gives the latest recording under it."
+          },
+          "types": {
+            "type": "string",
+            "description": "Which to get, comma-separated: transcript, summary, nextStep, playUrl. All if left out.",
+            "pattern": "^(transcript|summary|nextStep|playUrl)(, ?(transcript|summary|nextStep|playUrl))*$"
+          }
+        },
+        "required": [
+          "meetingId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "my_notes_get_note_content",
+      "title": "Get a note",
+      "description": "Read one of the user's notes from My Notes: what the user wrote and what Zoom's AI added, and maybe the transcript.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "noteId": {
+            "type": "string",
+            "description": "The note's ID, from search."
+          },
+          "include": {
+            "type": "string",
+            "description": "transcript adds the note's transcript.",
+            "enum": [
+              "transcript"
+            ]
+          }
+        },
+        "required": [
+          "noteId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "hub_get_file_content",
+      "title": "Read a document",
+      "description": "Read a Zoom document, spreadsheet or presentation in full.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "The file's ID, from search or get_meeting_assets."
+          },
+          "format": {
+            "type": "string",
+            "description": "markdown for a doc, a paper_doc or a presentation, csv for a spreadsheet.",
+            "enum": [
+              "markdown",
+              "csv"
+            ]
+          }
+        },
+        "required": [
+          "fileId",
+          "format"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "hub_create_file_from_content",
+      "title": "Create a document",
+      "description": "Create a Zoom document from Markdown or a spreadsheet from CSV, such as meeting minutes, in the user's own files. At most 100 KB.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file_type": {
+            "type": "string",
+            "description": "doc or paper_doc, written in Markdown, or spreadsheet, in CSV.",
+            "enum": [
+              "doc",
+              "paper_doc",
+              "spreadsheet"
+            ]
+          },
+          "file_name": {
+            "type": "string",
+            "description": "The file's name. Without it the title is empty."
+          },
+          "content": {
+            "type": "string",
+            "description": "The file's text."
+          }
+        },
+        "required": [
+          "file_type"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    }
+  ]
+}
