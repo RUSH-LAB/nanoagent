@@ -13,9 +13,11 @@ import json
 import os
 import re
 import select
+import shutil
 import socket
 import socketserver
 import subprocess
+import sys
 import tempfile
 import threading
 import tomllib
@@ -54,9 +56,28 @@ def env_sync(project: Path, environment: Path, offline: bool, timeout: float = 1
         raise RuntimeError(f"the environment {project} could not be {'built offline' if offline else 'fetched'}: {(completed.stderr or completed.stdout).strip()[-1000:]}")
 
 
+def needs_libreoffice(project: Path) -> bool:
+    """Whether a task's env/ (``project``) names LibreOffice, the one program of the machine it can ask for beside its
+    packages: ``programs = ["libreoffice"]`` in pyproject.toml's table tool.benchmark."""
+    table = tomllib.loads((project / "pyproject.toml").read_text(encoding="utf-8")).get("tool", {}).get("benchmark")
+    if table not in (None, {"programs": ["libreoffice"]}):
+        raise ValueError(f"{project}/pyproject.toml: [tool.benchmark] must be exactly programs = [\"libreoffice\"], not {table!r}")
+    return table is not None
+
+
+def libreoffice() -> Path:
+    """This machine's LibreOffice, its program soffice; a clear failure where it is not installed."""
+    found = "/Applications/LibreOffice.app/Contents/MacOS/soffice" if sys.platform == "darwin" else shutil.which("soffice")
+    if found is None or not Path(found).is_file():
+        raise RuntimeError("the task needs LibreOffice, which this machine does not have: brew install --cask libreoffice (macOS) or sudo apt install libreoffice (Linux)")
+    return Path(found)
+
+
 def env_fetch(project: Path) -> None:
-    """The packages of the uv project at ``project`` fetched online into ENV_CACHE, so a run builds it offline; with
+    """The LibreOffice of a task that needs it found, and the packages of the uv project at ``project`` fetched online into ENV_CACHE, so a run builds it offline; with
     them all there already, this is only uv's check of its lock. Run, outside any sandbox, before a run starts."""
+    if needs_libreoffice(project):
+        libreoffice()
     with tempfile.TemporaryDirectory() as scratch:
         env_sync(project, Path(scratch) / "venv", offline=False)
 

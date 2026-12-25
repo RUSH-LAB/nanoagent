@@ -73,6 +73,8 @@ from proxy import Proxy, spent
 
 HERE = Path(__file__).resolve().parent
 OUTPUTS = plugins.ROOT / "outputs"
+# The seconds every harness waits for one call of an MCP server's tool. Their own limits differ, from 30 s to hours.
+TOOL_TIMEOUT = 600
 # The harnesses made from a provided one, each harnesses/<name>/harness.yaml (variant).
 HARNESSES = plugins.ROOT / "harnesses"
 # Every run's sandbox folder is ~/.cache/agents/<8 random characters>/, which holds the agent's workspace while it works: no
@@ -409,7 +411,7 @@ def finished_steps(timeline: list[dict[str, Any]], seconds: float) -> dict[str, 
     }
 
 
-async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, workspace: Path, time_zone: str, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], venv: Path, pythons: tuple[Path, ...], connectors: apps.Connectors) -> dict[str, Any]:
+async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, workspace: Path, time_zone: str, prompt: str, skill: tuple[str, str, Path], hosts: tuple[str, ...], venv: Path, pythons: tuple[Path, ...], office: Path | None, connectors: apps.Connectors) -> dict[str, Any]:
     """The harness given the prompt in its sandbox, in ``workspace`` and on ``time_zone``'s clock, its model calls through the proxy and the internet
     only at the case's ``hosts`` (plugins.egress), with the case's apps (``connectors``), timed: what it did, before it is put in the standard's terms."""
     route, settings = config.openrouter, config.models[Model(model)]
@@ -417,7 +419,7 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, w
         Proxy(route.base_url, os.environ[route.api_key_env], model, settings.provider, config.reasoning_effort, settings.max_output_tokens, folder.raw / "model", route.max_uploads, plugins.CACHE / "upload-slots") as proxy,
         plugins.egress(hosts) as egress,
     ):
-        done = await harnessed(config, harness, model, folder.raw.resolve(), workspace, time_zone, prompt, skill, proxy.base_url, proxy.token, f"http://127.0.0.1:{egress}", venv, pythons, connectors)
+        done = await harnessed(config, harness, model, folder.raw.resolve(), workspace, time_zone, prompt, skill, proxy.base_url, proxy.token, f"http://127.0.0.1:{egress}", venv, pythons, office, connectors)
     # A request OpenRouter refused (or the proxy did), or a bug in an app, fails the run, whatever the harness made of it.
     done["error"] = proxy.failure or connectors.failure or done["error"]
     done["clocks"] = list(proxy.clocks)
@@ -436,9 +438,10 @@ async def work(config: RunConfig, harness: str, model: str, folder: RunFolder, w
     return done
 
 
-async def harnessed(config: RunConfig, harness: str, model: str, raw: Path, workspace: Path, time_zone: str, prompt: str, skill: tuple[str, str, Path], base_url: str, token: str, egress: str, venv: Path, pythons: tuple[Path, ...], connectors: apps.Connectors) -> dict[str, Any]:
+async def harnessed(config: RunConfig, harness: str, model: str, raw: Path, workspace: Path, time_zone: str, prompt: str, skill: tuple[str, str, Path], base_url: str, token: str, egress: str, venv: Path, pythons: tuple[Path, ...], office: Path | None, connectors: apps.Connectors) -> dict[str, Any]:
     """``skill`` is the skill's name, its SKILL.md and its folder, installed whole (subfolders and
-    file modes kept); ``venv``, the task's Python environment, active and first on PATH, and ``pythons``, the Python install it runs on, which the harness reads."""
+    file modes kept); ``venv``, the task's Python environment, active and first on PATH, and ``pythons``, the Python install it runs on, which the harness reads;
+    ``office``, the machine's LibreOffice, for a task that needs it."""
     key = config.openrouter.api_key_env
     # A variant runs on its base's runner and options, with its system prompt and MCP servers.
     runner_name = base(harness)
@@ -460,7 +463,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, raw: Path, work
         # The run's sandbox folder, which holds the venv (work_use_case), gets the harness's home, temp and bin.
         # A variant's folder is read too: its MCP servers' files, which the harness starts in the sandbox.
         reads = (*pythons, *([HARNESSES / harness] if runner_name != harness else []))
-        prefix, env = coding_environment(workspace, venv.parent, time_zone=time_zone, credentials={key: token}, proxy=base_url, egress=egress, venv=venv, reads=reads, raw=raw)
+        prefix, env = coding_environment(workspace, venv.parent, time_zone=time_zone, credentials={key: token}, proxy=base_url, egress=egress, venv=venv, reads=reads, raw=raw, office=office)
         name, _, source = skill
         shutil.copytree(source, Path(env["HOME"]) / given["skills"] / name, copy_function=shutil.copy2)
         own = mcp_servers(harness)
@@ -469,7 +472,7 @@ async def harnessed(config: RunConfig, harness: str, model: str, raw: Path, work
         # The case's apps are MCP servers beside the variant's: each a relay in the sandbox to the app, outside it.
         with connectors.served(Path(env["TMPDIR"])) as served:
             if servers := own | served:
-                options["mcp_servers"] = json.dumps(servers)
+                options |= {"mcp_servers": json.dumps(servers), "tool_timeout": str(TOOL_TIMEOUT)}
             runner = SubprocessRunner(runner_name, command, cwd=workspace, options=options, prefix=prefix, env=env, )
             started, wall, used = time.monotonic(), time.time(), cpu()
             try:
@@ -701,9 +704,10 @@ def work_use_case(config: RunConfig, task_code_hash: str, benchmark_version: str
         plugins.judge(plugins.task_folder(case.plugin) / case.verifier, venv, today if case.relative else None)
         lines = (venv / "pyvenv.cfg").read_text(encoding="utf-8").splitlines()
         pythons = (Path(next(line.partition("=")[2].strip() for line in lines if line.partition("=")[0].strip() == "home")).parent,)
-        connectors = apps.Connectors(apps.load(case.app_data(today), today), home / "apps")
+        office = plugins.libreoffice() if plugins.needs_libreoffice(case.env) else None
+        connectors = apps.Connectors(apps.load(case.app_data(today), today), home / "apps", workspace)
         try:
-            done = asyncio.run(work(config, config.harness, config.model.value, folder, workspace, case.time_zone, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons, connectors))
+            done = asyncio.run(work(config, config.harness, config.model.value, folder, workspace, case.time_zone, prompt, (case.skill.parent.name, skill, case.skill.parent), case.hosts, venv, pythons, office, connectors))
         finally:
             # The workspace as the harness left it joins the run's folder, where the verifier reads it.
             folder.workspace.rmdir()

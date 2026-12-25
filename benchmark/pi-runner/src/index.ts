@@ -59,6 +59,8 @@ export interface PiOptions {
   tools?: "coding";
   // A variant's MCP servers (the benchmark's run.mcp_servers), whose tools PI gets besides its own.
   mcpServers: Record<string, {command: string; args: string[]}>;
+  // The seconds one call of their tools may take (the benchmark's run.TOOL_TIMEOUT), given with them.
+  toolTimeout?: number;
   // The run's folder of raw records, where the runner keeps PI's events and messages as PI gives them.
   raw: string;
   // pi-repl ("stateful"): the python tool (repl.ts), its interpreter kept for the run, in place of PI's coding tools.
@@ -92,6 +94,8 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
   }
   const tools = value.tools;
   const mcpServers = value.mcp_servers === undefined ? {} : JSON.parse(String(value.mcp_servers));
+  const toolTimeout = value.tool_timeout === undefined ? undefined : Number(value.tool_timeout);
+  if (value.mcp_servers !== undefined && !(toolTimeout! > 0)) throw new Error("PI option 'mcp_servers' needs 'tool_timeout', a positive number");
   const raw = value.raw;
   const python = value.python;
   if (python !== undefined && python !== "stateful") throw new Error("PI option 'python' must be 'stateful' when set");
@@ -137,6 +141,7 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
     input: input as ("text" | "image")[],
     tools,
     mcpServers,
+    toolTimeout,
     raw,
     python: python as PiOptions["python"],
   };
@@ -216,7 +221,7 @@ async function mcpTools(options: PiOptions, request: RunnerRequest): Promise<{to
         description: tool.description?.trim() || `MCP tool ${tool.name} from server ${server}`,
         parameters: normalizeMcpInputSchema(tool.inputSchema),
         execute: async (_id, params, signal) => {
-          const result = await client.callTool(tool.name, params as Record<string, unknown>, {signal});
+          const result = await client.callTool(tool.name, params as Record<string, unknown>, {signal, timeoutMs: options.toolTimeout! * 1000});
           return {content: toLlmContent(result), details: undefined, ...(result.isError ? {isError: true} : {})};
         },
       });

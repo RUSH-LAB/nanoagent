@@ -69,7 +69,8 @@ NPM = HERE / "harnesses-npm/node_modules"
 NPM_PACKAGES = {"claude": "@anthropic-ai/claude-code", "codex": "@openai/codex", "dsh": "@deepseek-ai/dsh"}
 PROTOCOL = "taskbench.runner.v1"
 STDERR_LIMIT = 64 * 1024
-STREAM_LIMIT = 1024 * 1024
+# The longest line a runner may print: an event with a picture the agent looked at is several MB.
+STREAM_LIMIT = 64 * 1024 * 1024
 OPENROUTER_HOST = "openrouter.ai"
 # The kinds of note a runner reports (see the module header).
 NOTES = {"injected", "error", "retry", "compaction"}
@@ -241,7 +242,20 @@ def _spellings(path: Path) -> set[Path]:
     return spellings
 
 
-def coding_environment(workspace: Path, private: Path, *, time_zone: str, credentials: dict[str, str], proxy: str, egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None) -> tuple[list[str], dict[str, str]]:
+# LibreOffice in a run: always without a window, with its profile in the run's own home and its Unix socket, which it
+# would bind in /tmp, in the run's temp folder. The folder is given relative to where it is called: with its whole path
+# the socket's name is over macOS's 103 bytes, and LibreOffice then ends without a word.
+LIBREOFFICE = """#!/bin/sh
+up=. at=$(pwd -P)
+while [ "$at" != "{private}" ]; do
+    [ -n "$at" ] || {{ echo "soffice: call it from the working folder or one in it" >&2; exit 1; }}
+    up=$up/.. at=${{at%/*}}
+done
+exec "{office}" "-env:UserInstallation=file://{private}/home/.config/libreoffice" "-env:OSL_SOCKET_PATH=$up/tmp" --headless "$@"
+"""
+
+
+def coding_environment(workspace: Path, private: Path, *, time_zone: str, credentials: dict[str, str], proxy: str, egress: str, venv: Path | None = None, reads: Sequence[Path] = (), raw: Path | None = None, office: Path | None = None) -> tuple[list[str], dict[str, str]]:
     """The sandbox prefix and environment for a harness: it writes its workspace, the home, temp and bin
     folders it gets in ``private`` (the run's own short folder, run.work_use_case) and the run's ``raw``
     folder (where its runner keeps the harness's own records), reads the runtimes, ``reads`` and this
@@ -250,7 +264,7 @@ def coding_environment(workspace: Path, private: Path, *, time_zone: str, creden
     not, answers that it is missing, whatever is asked of it (read, list, stat, test). Of the folders above
     the ones it reads only each one's own metadata is seen, so a path through it resolves, and only "/" is
     listed: dyld opens it to find the system's shared library cache, and no process starts without it.
-    It can list no process and read no process's arguments, its own included. It connects only to two ports of localhost: ``proxy``'s, its
+    It can list no process and read no process's arguments, its own included, and on macOS it can have the system open nothing (`open`). It connects only to two ports of localhost: ``proxy``'s, its
     model proxy, and ``egress``'s, the HTTPS proxy (plugins.egress) that is its only way to the internet, given as HTTPS_PROXY (Node too, with NODE_USE_ENV_PROXY); plain
     HTTP, never let through, fails to resolve. ``venv``, the task's Python environment, is readable, active
     and first on PATH, so its python and tools are the ones run. This is macOS's profile; Linux's sandbox (:func:`bubblewrap`) keeps the same
@@ -275,6 +289,12 @@ def coding_environment(workspace: Path, private: Path, *, time_zone: str, creden
         search.insert(1, node_bin)
         # A user-installed Node distribution (e.g. nvm) carries npm alongside Node.
         readable |= {Path(node), node_bin.parent if node_bin.name == "bin" and (node_bin.parent / "lib/node_modules/npm").is_dir() else Path(node).resolve()}
+    if office is not None:
+        # LibreOffice, as soffice and libreoffice (LIBREOFFICE), its files readable.
+        readable.add(office.parents[2] if sys.platform == "darwin" else office)
+        for name in ("soffice", "libreoffice"):
+            (bin_folder / name).write_text(LIBREOFFICE.format(private=private, office=office), encoding="utf-8")
+            (bin_folder / name).chmod(0o755)
     env = dict(credentials)
     if sys.platform == "darwin":
         # macOS's developer tools in /usr/bin (git, make, cc) are xcrun shims, which write a lookup cache in the
@@ -332,6 +352,8 @@ def coding_environment(workspace: Path, private: Path, *, time_zone: str, creden
         # kern.procargs2, which no process-info rule covers) and sysmond, which pgrep asks for every process.
         '(deny sysctl-read (sysctl-name-prefix "kern.proc"))',
         '(deny mach-lookup (global-name "com.apple.sysmond"))',
+        # No program or window opened on the desktop: `open` asks the system to start it, outside this sandbox.
+        "(deny lsopen)",
         "(allow signal (target same-sandbox))",
         # "/" whole, its entries' names (the system's top folders): dyld aborts every process it cannot open it in.
         '(allow file-read* file-test-existence (literal "/") ' + " ".join(f"(subpath {_quoted(path)})" for path in reads) + ")",
@@ -865,7 +887,7 @@ def run_claude(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[st
     # A variant's MCP servers, and no other (no user, project or plugin server).
     servers = mcp_servers(options)
     if servers:
-        command += ["--mcp-config", json.dumps({"mcpServers": {name: {"type": "stdio", **server} for name, server in servers.items()}}), "--strict-mcp-config"]
+        command += ["--mcp-config", json.dumps({"mcpServers": {name: {"type": "stdio", **server, "timeout": int(required(options, "tool_timeout")) * 1000} for name, server in servers.items()}}), "--strict-mcp-config"]
     relay = ClaudeRelay()
     window = required(options, "context_window")
     env = {
@@ -1196,7 +1218,7 @@ def run_codex(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str
     ]
     # A variant's MCP servers, each required: Codex fails when one does not start.
     for name, server in mcp_servers(options).items():
-        command += ["-c", f"mcp_servers.{name}.command={json.dumps(server['command'])}", "-c", f"mcp_servers.{name}.args={json.dumps(server['args'])}", "-c", f"mcp_servers.{name}.required=true"]
+        command += ["-c", f"mcp_servers.{name}.command={json.dumps(server['command'])}", "-c", f"mcp_servers.{name}.args={json.dumps(server['args'])}", "-c", f"mcp_servers.{name}.required=true", "-c", f"mcp_servers.{name}.tool_timeout_sec={required(options, 'tool_timeout')}"]
     relay = CodexRelay()
     try:
         with tempfile.TemporaryDirectory(prefix="codex-") as home:
@@ -1556,7 +1578,7 @@ def run_hermes(workspace: Path, prompt: str, options: dict[str, Any], lean: bool
     # that shell before taking the environment (terminal.shell_init_files) gives PATH back as Hermes got it.
     path = soul.parent / "path.sh"
     path.write_text(f"export PATH={shlex.quote(os.environ['PATH'])}\n", encoding="utf-8")
-    servers = mcp_servers(options)
+    servers = {name: {**server, "timeout": int(required(options, "tool_timeout"))} for name, server in mcp_servers(options).items()}
     (soul.parent / "config.yaml").write_text(
         f"model:\n  context_length: {int(required(options, 'context_window'))}\n  supports_vision: {vision}\nagent:\n  disabled_toolsets: [{', '.join(['delegation', *(HERMES_LEAN_OFF if lean else [])])}]\n"
         f"terminal:\n  shell_init_files: [{json.dumps(str(path))}]\n"
@@ -1960,7 +1982,7 @@ def run_dsh(workspace: Path, prompt: str, options: dict[str, Any]) -> dict[str, 
         # A variant's MCP servers, one mcp-client plugin each, which fails dsh's start when its server does not start.
         + "".join(
             f"- insert:\n    - id: {json.dumps(f'mcp-{name}')}\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: "
-            + json.dumps({"serverName": name, "transport": "stdio", **server, "failOnStartupError": True}) + "\n"
+            + json.dumps({"serverName": name, "transport": "stdio", **server, "toolCallTimeoutMs": int(required(options, "tool_timeout")) * 1000, "failOnStartupError": True}) + "\n"
             for name, server in mcp_servers(options).items()
         )
     )
