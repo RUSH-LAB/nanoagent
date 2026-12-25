@@ -2,18 +2,19 @@
 
 The tools (connector.json, 4 of 18) are those of github.com/Snowflake-Labs/mcp at 662cb486, version 1.4.2 (Apache-2.0, see LICENSE), in the form its
 locked FastMCP 2.14.7 lists them. Changed here: the object tools take databases, schemas and tables, three of ten kinds, so their descriptions, made
-from the list of kinds, name these; cortex_search's description does not list the services, which SHOW CORTEX SEARCH SERVICES
-does; and that of run_snowflake_query no longer says that DDL is supported.
-Left out: Cortex Analyst and Cortex Agent, in which a model answers; semantic views; and creating, altering and dropping objects: a table that the agent is to fill is there, empty, from the start.
+from the list of kinds, name these; cortex_search's description does not list the services, which SHOW CORTEX SEARCH SERVICES does; and that of
+run_snowflake_query no longer says that DDL is supported. Left out: Cortex Analyst and Cortex Agent, in which a model answers; semantic views; and
+creating, altering and dropping objects: a table that the agent is to fill is there, empty, from the start.
 
 SQL is benchmark/sql.py's: SELECT, INSERT, UPDATE and DELETE. Beside them run_snowflake_query takes SHOW DATABASES, SCHEMAS, TABLES and CORTEX
 SEARCH SERVICES, DESCRIBE TABLE, USE, COMMENT ON and ALTER TABLE for a comment. The rules, read on 2026-12-25 at
-docs.snowflake.com/en/sql-reference (sql/show-tables, desc-table, comment, alter-table-column, insert, update, delete, identifiers-syntax)
+docs.snowflake.com/en/sql-reference (sql/show-tables, desc-table, use-database, use-schema, comment, alter-table-column, insert, update, delete, identifiers-syntax)
 and docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/query-cortex-search-service:
 
   * a name without double quotes is read in capitals; one in quotes as it is written;
   * SHOW and list_objects match LIKE without case, and STARTS WITH with it. SHOW looks in the current database when there is one, list_objects in
     the account unless it is told where;
+  * without ``columns``, or with none, cortex_search returns the search column alone; a filter's time is UTC unless it has an offset;
   * a text longer than its VARCHAR(n) is refused, and so is a NULL in a column that is NOT NULL.
 
 Where Snowflake documents nothing, the choice made here is this:
@@ -21,8 +22,7 @@ Where Snowflake documents nothing, the choice made here is this:
   * an answer is the server's list of rows, each an object by column name, a NUMBER with decimals and every date as a text. Two columns of one name,
     of which that would drop one, are refused;
   * SHOW, DESCRIBE and describe_object give the columns that the data has: no owner, no creation time;
-  * cortex_search finds by words, not by meaning: rows with any word of the query in the service's search column, those with most first. Without
-    ``columns`` it returns the search column and the attributes;
+  * cortex_search finds by words, not by meaning: rows with any word of the query in the service's search column, those with most first;
   * every change is there at once: no transaction, no Time Travel, no warehouse;
   * the errors' words are partly our own.
 
@@ -104,7 +104,10 @@ def cell(value: Any, column: sql.Column) -> Any:
     if kind == "FLOAT" and type(value) in (int, float):
         return sql.floating(value)
     if kind == "DEC" and (type(value) in (int, float) or isinstance(value, str) and re.fullmatch(rf"-?[0-9]{{1,38}}(\.[0-9]{{1,{column.type[2]}}})?", value)):
-        return sql.dec(sql.exact(sql.floating(value) if isinstance(value, float) else value), column.type)
+        made = sql.dec(sql.exact(sql.floating(value) if isinstance(value, float) else value), column.type)
+        if made != sql.exact(value):
+            raise ValueError(f"{value} has more than {column.type[2]} decimals")
+        return made
     if kind in sql.DATES and isinstance(value, str) and (kind != "DATE" or len(value) == 10):
         return sql.read_date(value, kind, sql.SNOWFLAKE)
     raise ValueError(f"{value!r} is not a {kind}")
@@ -168,9 +171,10 @@ class Snowflake(App):
         services = self.state.get("search_services", [])
         unique("search_services", [(service["database_name"], service["schema_name"], service["service_name"]) for service in services])
         for service in services:
-            table = self.tables.get((service["database_name"], service["schema_name"], service["table_name"]))
-            if not table or not {service["search_column"], *service["attributes"]} <= {column["name"] for column in table["columns"]}:
-                raise ValueError(f"search_services: {service['service_name']}: there is no such table, or not all of its columns")
+            table = self.read.get((service["database_name"], service["schema_name"], service["table_name"]), sql.Table([], []))
+            types = {column.name.shown: column.type for column in table.columns}
+            if types.get(service["search_column"]) != "STR" or not set(service["attributes"]) <= set(types):
+                raise ValueError(f"search_services: {service['service_name']}: there is no such table, not all of its columns, or the search column is no text")
 
     def rows(self, name: str, table: dict) -> sql.Table:
         """A table of the data as sql.py takes it."""
@@ -223,6 +227,7 @@ class Snowflake(App):
             near = same or [other for other in known if other[:-1] == path[:-1]]
             shown = ", ".join(".".join(part if re.fullmatch("[A-Z_][A-Z0-9_$]*", part) else f'"{part}"' for part in other) for other in sorted(near)[:20])
             hint = f"There is: {shown}" if near else f"SHOW {KINDS[kind].upper()} IN ACCOUNT lists all"
+            hint += f". {path[-1]} is a database: name it with IN DATABASE" if kind == "schema" and path[-1:] in self.databases else ""
             raise ToolError(f"SQL compilation error:\n{kind.capitalize()} '{'.'.join(path)}' does not exist or not authorized. {hint}")
         return known[path]
 
@@ -257,7 +262,7 @@ class Snowflake(App):
                          "DATA_TYPE": re.sub(r"\(.*", "", type_name(column["type"])).replace("VARCHAR", "TEXT"), "COMMENT": column.get("comment")}
                         for path, table in sorted(self.tables.items()) if path[0] == database for at, column in enumerate(table["columns"], 1)]
                 return virtual(rows, "TABLE_CATALOG TABLE_SCHEMA TABLE_NAME COLUMN_NAME ORDINAL_POSITION IS_NULLABLE DATA_TYPE COMMENT")
-            raise ToolError(f"INFORMATION_SCHEMA.{names[-1]} is not supported here; INFORMATION_SCHEMA has TABLES and COLUMNS")
+            raise ToolError(f"INFORMATION_SCHEMA.{names[-1]} is not supported here; INFORMATION_SCHEMA has TABLES and COLUMNS, and SHOW lists DATABASES and SCHEMAS")
         full = self.full(path, 3)
         self.find("table", full)
         return self.read[full]
@@ -270,7 +275,7 @@ class Snowflake(App):
                     return answer(act(reader))
             if verb := reader.one_of("CREATE", "DROP"):
                 raise ToolError(f"{verb} is not supported here; use the tables that are there, which SHOW TABLES IN ACCOUNT lists")
-            done = sql.run(statement, sql.SNOWFLAKE, self.catalog, datetime.combine(self.today, datetime.min.time()), self.state["user"])
+            done = sql.run(statement, sql.SNOWFLAKE, self.catalog, datetime.combine(self.today, datetime.min.time()), self.state["user"], tuple(self.current))
         except sql.SqlError as error:
             raise ToolError(f"Error executing query: SQL compilation error: {error}") from None
         names = [column.name.shown for column in done.columns]
@@ -308,12 +313,13 @@ class Snowflake(App):
             where = reader.one_of("ACCOUNT", "DATABASE", "SCHEMA") or ("DATABASE" if kind == "SCHEMAS" else "SCHEMA")
             reader.takes(where)
             length = {"ACCOUNT": 0, "DATABASE": 1, "SCHEMA": 2}[where]
-            named = length and not (reader.now.kind == "end" or reader.sees(";") or reader.sees("STARTS"))
+            named = length and not (reader.now.kind == "end" or reader.sees(";") or reader.sees("STARTS") or reader.sees("LIMIT"))
             scope = self.full(reader.path() if named else (), length)
             self.find(where.lower(), scope) if scope else None
         start = reader.string() if reader.takes("STARTS", "WITH") else ""
+        most = reader.whole() if reader.takes("LIMIT") else None
         self.ended(reader)
-        return self.matching(self.services(scope) if kind == "CORTEX" else self.listed(kind.lower(), scope), like, start)
+        return self.matching(self.services(scope) if kind == "CORTEX" else self.listed(kind.lower(), scope), like, start)[:most]
 
     def matching(self, rows: list[dict], like: str, start: str) -> list[dict]:
         return [row for row in rows if sql.like(row["name"].casefold(), like.casefold(), "\\") and row["name"].startswith(start)]
@@ -326,16 +332,21 @@ class Snowflake(App):
     def describe(self, reader: sql.Parser) -> list[dict]:
         reader.need("TABLE")
         path = self.full(reader.path(), 3)
+        if reader.takes("TYPE"):
+            reader.need("=")
+            reader.need("COLUMNS")
         self.ended(reader)
         return [{"name": column["name"], "type": type_name(column["type"]), "kind": "COLUMN", "null?": "Y" if column.get("nullable", True) else "N", "comment": column.get("comment")}
                 for column in self.find("table", path)["columns"]]
 
     def use(self, reader: sql.Parser) -> list[dict]:
-        if not reader.one_of("DATABASE", "SCHEMA"):
+        if reader.one_of("ROLE", "WAREHOUSE", "SECONDARY"):
             raise ToolError("Only USE DATABASE and USE SCHEMA are supported here: there is one role, and no warehouse is needed")
-        length = 1 if reader.takes("DATABASE") else 2
-        reader.takes("SCHEMA")
-        path = self.full(reader.path(), length)
+        kind = reader.one_of("DATABASE", "SCHEMA")
+        reader.takes(kind) if kind else None
+        path = reader.path()
+        length = 1 if kind == "DATABASE" or not kind and len(path) == 1 else 2  # without a keyword, a name alone is a database's
+        path = self.full(path, length)
         self.ended(reader)
         self.find("database" if length == 1 else "schema", path)
         self.current = [*path, "PUBLIC" if (*path, "PUBLIC") in self.schemas else None][:2]
@@ -419,12 +430,12 @@ class Snowflake(App):
             raise ToolError("Cortex Search Error: Limit must be between 0 and 1,000")
         service, table = services[path], self.read[(*path[:2], services[path]["table_name"])]
         names, known = [column.name.shown for column in table.columns], [service["search_column"], *service["attributes"]]
-        chosen = [self.resolved(name) if name not in known else name for name in columns or dict.fromkeys(known)]
+        chosen = [self.resolved(name) if name not in known else name for name in columns or known[:1]]
         if odd := [name for name in chosen if name not in known]:
             raise ToolError(f"Cortex Search Error: the service has no column {', '.join(odd)}; it has {', '.join(known)}")
         test = self.filter(filter_query, service["attributes"], {column.name.shown: column for column in table.columns}) if filter_query else lambda row: True
         rows = [dict(zip(names, row, strict=True)) for row in table.rows]
-        found = [(hits(query, str(plain(row[service["search_column"]]) or "")), row) for row in rows if test(row)]
+        found = [(hits(query, row[service["search_column"]] or ""), row) for row in rows if test(row)]
         best = sorted((pair for pair in found if pair[0]), key=lambda pair: -pair[0])[:limit]
         return {"results": [{name: plain(row[name]) for name in chosen} for _, row in best]}
 
@@ -452,6 +463,8 @@ class Snowflake(App):
             raise ToolError(f"Cortex Search Error: {sign} does not take {json.dumps(value)} for {name}, {columns[name].type}")
         value = value[:10] if kind == "DATE" and isinstance(value, str) else value  # a time after the date is allowed there
         try:
+            if kind == "DATETIME" and isinstance(value, str):
+                value = sql.naive(sql.read_date(value, "TIMESTAMP", sql.SNOWFLAKE)).isoformat()
             bound = Decimal(str(value)) if kind in sql.NUMBERS and type(value) in (int, float) else cell(value, columns[name])
         except (ValueError, sql.SqlError) as error:
             raise ToolError(f"Cortex Search Error: {name}: {error}") from None
