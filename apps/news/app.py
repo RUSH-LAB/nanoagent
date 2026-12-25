@@ -20,8 +20,7 @@ What Miniflux does follows its API's reference, github.com/miniflux/v2 at 094737
 
 Where nothing settles it, the choice made here is this:
 
-  * when no entry has all the words of a search without operators, those with the most of them, at least half, are the answer; Miniflux
-    would find nothing. Common words are passed over;
+  * common words of a search (the, of) are passed over;
   * a feed and the user are shown without their settings (scraper rules, notifications, theme), and texts are written as they
     are, not with \\u003c for <;
   * ``reading_time`` is the words by 265 a minute, Miniflux's own default, the characters by 500 in Chinese and its like.
@@ -175,8 +174,6 @@ class News(App):
         asked = " ".join(term for group in either for no, term in group if not no)
         count = {entry["id"]: hits(asked, *self.texts[entry["id"]]) for entry in entries}
         kept = [id for id in count if any(all(all(has(one, *self.texts[id]) for one in terms(term)) != no for no, term in group) for group in either)]
-        if not kept and len(either) == 1 and not any(no or term[0] == '"' for no, term in either[0]):
-            kept = [id for id, number in count.items() if number and number == max(count.values()) and number * 2 >= len(either[0])]
         return {id: count[id] + 3 * hits(asked, self.texts[id][0]) for id in kept}
 
     def entries(self, what: str, feed_id: int | None = None, category_id: int | None = None, status: str | None = None, statuses: list[str] | None = None, limit: float | None = None, offset: float = 0, search: str = "",
