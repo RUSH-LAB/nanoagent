@@ -24,7 +24,8 @@ Where neither settles it, the choice made here is this:
   * cancelling a ride that has no driver yet is free; for one that has, the data gives the fee; one under way cannot be cancelled;
   * a text must have every word it says in the place's name, address, other names or kind, and one of them outside the city, the
     state and the postcode; the places of that name come first, then the nearest: to the rider for a pickup, to the pickup for the
-    rest. A city, a state or a postcode alone is no place. A search lists a place when any word fits, the best first, 10 at most;
+    rest. A city, a state or a postcode alone is no place;
+    an address in the United States may be said with the country or without. A search lists a place when any word fits, the best first, 10 at most;
   * a point is the place or the terminal within 100 m of it; there are prices only between places the data has a route for, the
     same both ways unless it says ``one_way``, and the same at each terminal;
   * a cancelled ride or reservation is in the history, with the fee as its fare and "Canceled" beside it; a time in another year than
@@ -85,6 +86,7 @@ SHORT = {
     "street": "st", "avenue": "ave", "av": "ave", "boulevard": "blvd", "road": "rd", "drive": "dr", "lane": "ln", "place": "pl", "square": "sq", "court": "ct",
     "highway": "hwy", "parkway": "pkwy", "saint": "st", "mount": "mt", "north": "n", "south": "s", "east": "e", "west": "w", "suite": "ste",
 }
+US_STATES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split())
 
 TEXT = {"type": "string", "pattern": r"\S"}
 MONEY = {"type": "number", "minimum": 0, "maximum": 10_000}
@@ -193,7 +195,7 @@ def plain(text: str) -> str:
 
 def terms(text: str) -> list[str]:
     """The words ``text`` is looked for by, without the small ones."""
-    found = apps.terms(plain(text))
+    found = apps.terms(plain(re.sub(r"\bU\.\s?S\.(?:\s?A\.)?", "USA", text)))
     return [term for term in found if term.casefold() not in apps.SMALL] or found
 
 
@@ -395,6 +397,11 @@ class Uber(App):
         first, *rest = place["address"].split(",")
         return first if rest and re.match(r"\s*\d", first) else ""
 
+    def full(self, place: dict) -> str:
+        """A place's address with its country, which one in the United States leaves out as often as not."""
+        state = re.search(r"\b([A-Z]{2})(?: \d{5}(?:-\d{4})?)?(?:,? (?:USA|US|United States))?$", place["address"].strip())
+        return plain(place["address"]) + (", USA, US, United States of America" if state and state[1] in US_STATES else "")
+
     def labels(self, place: dict) -> list[str]:
         return [saved["label"] for saved in self.state.get("saved", []) if saved["place"] == place["id"]]
 
@@ -430,7 +437,7 @@ class Uber(App):
         else:
             asked, found = terms(text), []
             for place in self.state["places"]:
-                every = [*self.own(place), plain(place["address"])]
+                every = [*self.own(place), self.full(place)]
                 for one in place.get("terminals", []):
                     if f" {' '.join(apps.words(one['name']))} " in f" {' '.join(apps.words(text))} " and asked and all(apps.has(term, *every, plain(one["name"])) for term in asked):
                         found.append((len(asked) + 1, f"{place['id']}#{one['name']}"))
@@ -438,7 +445,7 @@ class Uber(App):
                     found.append((len(asked), place["id"]))
             # Scranton is a city, though the airport's name has it too.
             called = {tuple(apps.words(plain(name))) for place in self.state["places"] for name in (place["name"], *place.get("aliases", []))}
-            if asked and tuple(apps.words(plain(text))) not in called and any(all(apps.has(term, plain(place["address"].removeprefix(self.street(place)))) for term in asked) for place in self.state["places"]):
+            if asked and tuple(apps.words(plain(text))) not in called and any(all(apps.has(term, self.full(place).removeprefix(plain(self.street(place)))) for term in asked) for place in self.state["places"]):
                 raise refuse("place_not_found", f"{text.strip()!r} is an area, not a place to be picked up or set down")
             if not found:
                 close = [self.line(end) for end in self.search(text, near)[:3]]
@@ -465,7 +472,7 @@ class Uber(App):
     def search(self, query: str, near: dict) -> list[str]:
         asked, found = terms(query), []
         for place in self.state["places"]:
-            if score := sum(apps.has(term, *self.own(place), plain(place["address"])) for term in asked):
+            if score := sum(apps.has(term, *self.own(place), self.full(place)) for term in asked):
                 found.append((score, place["id"]))
         return self.ranked(query, found, near)
 
