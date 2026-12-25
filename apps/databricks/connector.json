@@ -1,0 +1,101 @@
+{
+  "serverInfo": {
+    "name": "databricks",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "execute_sql",
+      "description": "Run a SQL statement on a Databricks SQL warehouse, over the tables of Unity Catalog. It may write data: INSERT, UPDATE and DELETE take effect at once. To only read, use execute_sql_read_only. The answer is JSON with statement_id and status.state. When the state is SUCCEEDED, manifest.schema.columns names the columns and result.data_typed_array has the rows; when it is FAILED, status.error tells why; while it is PENDING or RUNNING, call poll_sql_result with the statement_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The SQL statement, in Databricks SQL. One statement, tables named as catalog.schema.table."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "execute_sql_read_only",
+      "description": "Run a read-only SQL statement, such as SELECT, SHOW or DESCRIBE, on a Databricks SQL warehouse, over the tables of Unity Catalog. A statement that writes is refused. The answer is JSON with statement_id and status.state. When the state is SUCCEEDED, manifest.schema.columns names the columns and result.data_typed_array has the rows; when it is FAILED, status.error tells why; while it is PENDING or RUNNING, call poll_sql_result with the statement_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The SQL statement, in Databricks SQL. One statement, tables named as catalog.schema.table."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "poll_sql_result",
+      "description": "Get the current state, and the rows once there are any, of a SQL statement that execute_sql or execute_sql_read_only started.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "statement_id": {
+            "type": "string",
+            "description": "The statement_id in the answer of execute_sql or execute_sql_read_only."
+          }
+        },
+        "required": [
+          "statement_id"
+        ]
+      }
+    },
+    {
+      "name": "databricks-vector-search",
+      "description": "Vector/text search over the rows of the workspace's search index, a table of Unity Catalog such as a product catalog.\n\nArgs:\n  query: Search query (REQUIRED).\n  columns: Specific columns to include in each result (optional).\n  filter: Equality filter {column: value} applied before scoring (optional).\n  limit: Max results (default 10, max 200).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "columns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "filter": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}
