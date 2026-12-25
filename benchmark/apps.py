@@ -20,9 +20,11 @@ another. An app with a data file of its own knows of no other.
 """
 
 import copy
+import html
 import importlib.util
 import inspect
 import json
+import math
 import re
 import socketserver
 import sys
@@ -30,7 +32,7 @@ import threading
 import unicodedata
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import date
+from datetime import date, datetime
 from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
@@ -172,9 +174,11 @@ def regex(pattern: str) -> re.Pattern[str]:
 
 def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any]) -> str | None:
     """What is wrong with ``value`` by ``schema``, or None. ``defs`` is the tool's schema's $defs, which $ref names.
-    A text that cannot be written as UTF-8 (half an emoji) is always wrong."""
+    A text that cannot be written as UTF-8 (half an emoji) and an infinite number are always wrong."""
     if isinstance(value, str) and re.search(r"[\ud800-\udfff]", value):
         return f"{name}: is not valid Unicode text"
+    if isinstance(value, float) and not math.isfinite(value):
+        return f"{name}: {value} is not a number JSON has"
     if "$ref" in schema and (found := problem(defs[schema["$ref"].removeprefix("#/$defs/")], value, name, defs)):
         return found
     if "anyOf" in schema and all(problem(option, value, name, defs) for option in schema["anyOf"]):
@@ -240,6 +244,243 @@ def cut(line: bytes) -> tuple[bytes, bool]:
             if level == DEEPEST + 2:
                 end = token.end()
     return b"".join([*kept, line[end:]]), bool(kept)
+
+
+def schemas(text: str) -> dict[str, dict[str, Any]]:
+    """The JSON Schemas, for problem()'s ``defs``, of the types ``text`` lists, one a line: ``Name: field type, field type``.
+    A type is string, boolean, int32, number, object, any, a listed Name, ``[type]`` a list, ``{type}`` a map to it, or
+    ``ONE|TWO`` one of these words. An object takes no field its type does not name."""
+
+    def schema(kind: str) -> dict[str, Any]:
+        if kind[0] in "[{":
+            return {"type": "array", "items": schema(kind[1:-1])} if kind[0] == "[" else {"type": "object", "additionalProperties": schema(kind[1:-1])}
+        if "|" in kind:
+            return {"type": "string", "enum": kind.split("|")}
+        return {} if kind == "any" else {"type": "integer", "format": "int32"} if kind == "int32" else {"type": kind} if kind in TYPES else {"$ref": f"#/$defs/{kind}"}
+
+    named = {}
+    for line in text.strip().splitlines():
+        name, _, fields = line.partition(":")
+        named[name] = {"type": "object", "properties": {field.split()[0]: schema(field.split()[1]) for field in fields.split(",") if field.strip()}, "additionalProperties": False}
+    return named
+
+
+def field_paths(mask: str, name: str, defs: dict[str, Any]) -> list[tuple[str, ...]]:
+    """The fields a Google field mask names in an object of the type ``name`` of ``defs``: ``a.b,c(d,e)`` and ``*``, in
+    camelCase or snake_case. A ValueError for a field the type does not have."""
+    paths: list[tuple[str, ...]] = []
+    prefix: list[tuple[str, ...]] = [()]
+    path: tuple[str, ...] = ()
+    tokens = re.findall(r"[\w*]+|\S", mask)
+    for at, token in enumerate(tokens):
+        if token == "(":
+            prefix.append(path)
+        elif token == ")" and len(prefix) > 1:
+            prefix.pop()
+        elif re.fullmatch(r"[\w*]+", token):
+            path = (path if at and tokens[at - 1] in "./" else prefix[-1]) + (re.sub(r"_(\w)", lambda found: found.group(1).upper(), token),)
+            if tokens[at + 1:at + 2] not in (["."], ["/"], ["("]):
+                paths.append(path)
+        elif token not in ",./":
+            raise ValueError(f"Invalid field mask: {mask!r}")
+    if len(prefix) > 1:
+        raise ValueError(f"Invalid field mask: {mask!r}")
+    for path in paths:
+        schema: dict[str, Any] = {"$ref": f"#/$defs/{name}"}
+        for field in path:
+            while "$ref" in schema or "items" in schema:
+                schema = defs[schema["$ref"].removeprefix("#/$defs/")] if "$ref" in schema else schema["items"]
+            known = schema.get("properties", {})
+            if field != "*" and field not in known and (known or schema.get("type") != "object"):
+                raise ValueError(f"Invalid field: {'.'.join(path)}")
+            schema = known.get(field, schema.get("additionalProperties") or {"type": "object"} if field != "*" else {"type": "object"})
+    if not paths:
+        raise ValueError("At least one field must be listed in 'fields'. (Use '*' to indicate all fields.)")
+    return paths
+
+
+def assign(target: dict[str, Any], source: dict[str, Any], paths: list[tuple[str, ...]]) -> None:
+    """Makes the fields of ``target`` that ``paths`` name those of ``source``, taking away the ones it does not have."""
+    for path in paths:
+        *way, last = path[:-1] if path[-1] == "*" and len(path) > 1 else path
+        to, given = target, source
+        for field in way:
+            to, given = to.setdefault(field, {}), given.get(field, {})
+            if not isinstance(to, dict) or not isinstance(given, dict):
+                raise ValueError(f"Invalid field: {'.'.join(path)}: {field} is a list, which is changed whole")
+        if last == "*":
+            to.clear()
+            to.update(copy.deepcopy(given))
+        elif last in given:
+            to[last] = copy.deepcopy(given[last])
+        else:
+            to.pop(last, None)
+
+
+def bad(message: str) -> ToolError:
+    """How Google's APIs fail on a request that is not valid."""
+    return ToolError(f"INVALID_ARGUMENT: {message}")
+
+
+def same(one: Any, other: Any) -> bool:
+    return json.dumps(one, sort_keys=True) == json.dumps(other, sort_keys=True)
+
+
+def difference(given: Any, kept: Any, where: str) -> str:
+    """The first place where a case's data is not written as the app writes it."""
+    if isinstance(given, dict) and isinstance(kept, dict):
+        for key in [*given, *kept]:
+            if key not in given or key not in kept or not same(given[key], kept[key]):
+                return difference(given.get(key), kept.get(key), f"{where}.{key}")
+    if isinstance(given, list) and isinstance(kept, list):
+        for at in range(max(len(given), len(kept))):
+            if at >= len(given) or at >= len(kept) or not same(given[at], kept[at]):
+                return difference(given[at] if at < len(given) else None, kept[at] if at < len(kept) else None, f"{where}[{at}]")
+    return f"{where} is {json.dumps(given)[:200]}; " + ("leave it out" if kept is None else f"write it as {json.dumps(kept)[:200]}")
+
+
+# The kinds of request on comments, which Google's Docs and Sheets have alike.
+THREADS = {"insertComment", "addCommentReply", "updateCommentPost", "deleteComment", "deleteCommentReply"}
+
+
+def check_threads(threads: list[dict[str, Any]], people: dict[str, str]) -> None:
+    """The comments of a document: {id, posts [{id, author, text, time, maybe action and assignee}], maybe resolved}."""
+    if len({thread.get("id") for thread in threads}) < len(threads):
+        raise bad("two comments have the same id")
+    for thread in threads:
+        if not thread.get("id") or not thread.get("posts"):
+            raise bad("a comment must have an id and posts")
+        for post in thread["posts"]:
+            if not {"id", "author", "text", "time"} <= set(post) or post["author"] not in people:
+                raise bad(f"a post of comment {thread['id']} must have an id, an author among the data's people, a text and a time")
+            datetime.fromisoformat(post["time"])
+
+
+def shown_post(post: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
+    """A post as Google's APIs answer it, to the person of ``data``."""
+    out = {"postId": post["id"], "content": post["text"], "contentHtml": html.escape(post["text"], quote=False), "createTime": post["time"], "updateTime": post["time"]}
+    out["author"] = {"displayName": data["people"][post["author"]], "me": post["author"] == data["user"]}
+    action = {"suggestionAction" if post["action"] in ("ACCEPT", "REJECT") else "commentAction": post["action"]} if "action" in post else {}
+    return out | action | ({"assigneeEmail": post["assignee"]} if "assignee" in post else {})
+
+
+def shown_thread(thread: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
+    head, *replies = [shown_post(post, data) for post in thread["posts"]]
+    out = {"commentId": thread["id"], "headPost": head, "status": "RESOLVED" if thread.get("resolved") else "OPEN", "anchorId": thread["id"]}
+    return out | ({"replies": replies} if replies else {}) | ({"plainTextQuote": thread["quote"]} if "quote" in thread else {})
+
+
+class Requests:
+    """A batch update of Google's Docs or Sheets API. A kind of request is the method of its name, which takes the request
+    and returns its reply, if it has one. ``types`` are the API's types, as schemas() gives them, and ``refused`` {a kind the
+    app lacks: why}."""
+
+    def __init__(self, app: App, types: dict[str, Any], refused: dict[str, str], comments: list[dict[str, Any]], suggestions: list[dict[str, Any]] | None = None) -> None:
+        self.app, self.types, self.refused, self.me = app, types, refused, app.state["user"]
+        self.threads = {"commentId": comments, "suggestionId": [] if suggestions is None else suggestions}
+
+    def make(self, request: dict[str, Any], at: int) -> dict[str, Any]:
+        """The reply to the request at ``at`` in the batch."""
+        if len(request) != 1:
+            raise bad(f"Invalid requests[{at}]: it must have exactly one kind of request, not {', '.join(request) or 'none'}")
+        [(kind, given)] = request.items()
+        if kind in self.refused:
+            raise bad(f"Invalid requests[{at}]: the simulation does not have {kind}: {self.refused[kind]}")
+        if (name := f"{kind[:1].upper()}{kind[1:]}Request") not in self.types or name == f"{kind}Request":
+            raise bad(f"Invalid JSON payload received. Unknown name \"{kind}\" at 'requests[{at}]': Cannot find field.")
+        if found := problem({"$ref": f"#/$defs/{name}"}, given, kind, self.types):
+            raise bad(f"Invalid requests[{at}].{kind}: {found}")
+        try:
+            reply = self.act(kind, given)
+        except ToolError as error:
+            status, _, words = str(error).partition(": ")
+            raise ToolError(f"{status}: Invalid requests[{at}].{kind}: {words}") from None
+        return {kind: reply} if reply else {}
+
+    def act(self, kind: str, given: dict[str, Any]) -> dict[str, Any] | None:
+        return getattr(self, kind)(given)
+
+    def need(self, given: dict[str, Any], *fields: str) -> None:
+        for field in fields:
+            if field not in given:
+                raise bad(f"{field} is required")
+
+    def finder(self, sought: str, given: dict[str, Any]) -> re.Pattern[str]:
+        """What finds a text, given with matchCase or not, in others."""
+        if given.get("searchByRegex"):
+            raise bad("searchByRegex: this simulation has no regular expressions: give the text itself, in several requests if need be")
+        return re.compile(re.escape(sought), 0 if given.get("matchCase") else re.IGNORECASE)
+
+    def fresh(self, used: set[Any], kind: type) -> Any:
+        """An id of the type ``kind`` that is not in ``used``."""
+        while (made := kind(1_000_000 + self.app.new_number())) in used:
+            pass
+        return made
+
+    def thread_id(self) -> str:
+        return self.fresh({held["id"] for threads in self.threads.values() for thread in threads for held in (thread, *thread["posts"])}, str)
+
+    def post(self, given: str, **more: Any) -> dict[str, Any]:
+        """A new post of the person's."""
+        if len(given.encode()) > 2048:
+            raise bad("content must not exceed 2048 UTF-8 code units")
+        if more.get("assignee") and more["assignee"] not in self.app.state["people"]:
+            raise bad(f"{more['assignee']} is not someone the file can be shared with")
+        return {"id": self.thread_id(), "author": self.me, "text": given, "time": f"{self.app.today}T00:00:00.000Z"} | {key: value for key, value in more.items() if value}
+
+    def thread(self, given: dict[str, Any]) -> dict[str, Any]:
+        """The one comment, or suggestion, that a request names."""
+        if len(named := [key for key in self.threads if key in given]) != 1:
+            raise bad("it must name exactly one thread")
+        found = next((thread for thread in self.threads[named[0]] if thread["id"] == given[named[0]]), None)
+        if found is None:
+            raise bad(f"No {named[0].removesuffix('Id')} with id: {given[named[0]]}")
+        return found
+
+    def addCommentReply(self, given: dict[str, Any]) -> dict[str, Any]:
+        thread, post = self.thread(given), given.get("post", {})
+        action = post.get("commentAction") if post.get("commentAction") in ("RESOLVE", "REOPEN") else None
+        if odd := post.keys() - {"content", "commentAction", "assigneeEmail"}:
+            raise bad(f"a post's {sorted(odd)[0]} cannot be set")
+        if action and "suggestionId" in given:
+            raise bad("a suggestion is accepted or rejected, not resolved or reopened")
+        if not action and not post.get("content"):
+            raise bad("content is required when commentAction is not RESOLVE or REOPEN")
+        if post.get("assigneeEmail") and (action or "assignee" not in thread["posts"][0]):
+            raise bad("assigneeEmail is only for a thread whose first post has an assignee, and not with RESOLVE or REOPEN")
+        thread["posts"].append(made := self.post(post.get("content", ""), action=action, assignee=post.get("assigneeEmail")))
+        if action:
+            thread["resolved"] = action == "RESOLVE"
+        return {"post": shown_post(made, self.app.state)}
+
+    def own_post(self, given: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        thread = self.thread(given)
+        post = next((post for post in thread["posts"] if post["id"] == given.get("postId")), None)
+        if post is None:
+            raise bad(f"No post with id: {given.get('postId')}")
+        if post["author"] != self.me:
+            raise bad("The requesting user is not the author of the post")
+        return thread, post
+
+    def updateCommentPost(self, given: dict[str, Any]) -> None:
+        thread, post = self.own_post(given)
+        if "suggestionId" in given and post is thread["posts"][0]:
+            raise bad("the first post of a suggestion cannot be changed")
+        if not given.get("content") or len(given["content"].encode()) > 2048:
+            raise bad("content must not be empty, nor exceed 2048 UTF-8 code units")
+        post["text"] = given["content"]
+
+    def deleteComment(self, given: dict[str, Any]) -> None:
+        thread = self.thread(given)
+        if thread["posts"][0]["author"] != self.me:
+            raise bad("The requesting user is not the author of the head post")
+        self.threads["commentId"].remove(thread)
+
+    def deleteCommentReply(self, given: dict[str, Any]) -> None:
+        thread, post = self.own_post(given)
+        if post is thread["posts"][0] or post.keys() & {"action", "assignee"}:
+            raise bad("the first post, or one with an action or an assignee, cannot be deleted this way")
+        thread["posts"].remove(post)
 
 
 def unchecked(schema: dict[str, Any], defs: dict[str, Any]) -> set[str]:
