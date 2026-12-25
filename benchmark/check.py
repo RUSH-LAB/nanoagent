@@ -44,6 +44,7 @@ from slimconfig import Config, load_config
 import apps
 import plugins
 import rundate
+import toolsets
 
 HERE = Path(__file__).resolve().parent
 # Seconds a verifier may take to load, computing EXPECTED (README.md).
@@ -295,7 +296,12 @@ def check(task: str) -> list[str]:
     if extra := sorted(path.name for path in (folder / "use-cases").iterdir() if path.name not in {f"{case}.json" for case in CASES} | {"files", "apps"}):
         problems.append(f"use-cases/ holds more than the cases, files/ and apps/: {extra}")
     data = {path.relative_to(folder) for path in (folder / "use-cases" / "apps").rglob("*") if path.is_file()}
-    if extra := sorted(map(str, data - {stored for case in cases for _, stored in case.apps})):
+    if taken := sorted({app for case in cases for app, _ in case.apps} & set(toolsets.TOOLSETS)):
+        problems.append(f"apps named as a toolset of Hermes, which would offer its own tools instead: {taken}")
+    named = {stored for case in cases for _, stored in case.apps}
+    for stored in list(named):
+        plugins.filled(json.loads((folder / stored).read_text(encoding="utf-8")), lambda path: named.add(Path("use-cases/apps") / path))
+    if extra := sorted(map(str, data - named)):
         problems.append(f"use-cases/apps/ holds data no case names: {extra}")
     files = folder / "use-cases" / "files"
     if files.is_dir() and (extra := sorted(path.name for path in files.iterdir() if path.name not in CASES or not path.is_dir())):

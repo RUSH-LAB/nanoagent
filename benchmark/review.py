@@ -184,9 +184,10 @@ def main(config: ReviewConfig) -> int:
             if files:
                 body.append(f'<p class="muted">{len(files)} attachment{"s" if len(files) != 1 else ""}</p>')
                 body += [render_file(site, task, case.id, name, data) for name, data in sorted(files.items())]
-            for app, data in case.app_data(today).items():
+            for app, data in case.app_stored(today).items():
                 body.append(f'<p class="muted">The app {html.escape(app)} starts with</p>')
                 body.append(render_file(site, task, case.id, f"{app}.json", json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8")))
+                plugins.filled(data, lambda path, case=case: body.append(render_file(site, task, case.id, path, case.app_text(path).encode("utf-8"))))
             inner = f'<pre class="err">{html.escape(error)}</pre>' if error else render_expected(value)
             body.append(f"<details><summary>Expected answer</summary>{inner}</details></section>")
         body.append(nav)

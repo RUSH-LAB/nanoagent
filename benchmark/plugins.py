@@ -19,7 +19,7 @@ import subprocess
 import tempfile
 import threading
 import tomllib
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date
@@ -277,11 +277,25 @@ class UseCase:
     # The simulated apps its run comes with (apps.py): each app and its data file, relative to the task's folder.
     apps: tuple[tuple[str, Path], ...] = ()
 
-    def app_data(self, today: date | None) -> dict[str, dict[str, Any]]:
-        """The data each app starts with on a run on ``today``, read afresh, a relative case's rendered."""
+    def app_stored(self, today: date | None) -> dict[str, dict[str, Any]]:
+        """Each app's data file, read afresh, a relative case's rendered for a run on ``today``."""
         folder = task_folder(self.plugin)
         stored = {app: json.loads((folder / path).read_text(encoding="utf-8")) for app, path in self.apps}
         return rundate.render_json(stored, today) if self.relative else stored
+
+    def app_data(self, today: date | None) -> dict[str, dict[str, Any]]:
+        """The data each app starts with on a run on ``today``: app_stored, with the text of each file it names (filled)."""
+        return filled(self.app_stored(today), self.app_text)
+
+    def app_text(self, name: str) -> str:
+        """The text of a file an app's data names, by its path in use-cases/apps/, exactly as stored."""
+        folder = task_folder(self.plugin) / "use-cases" / "apps"
+        if ".." in Path(name).parts or not (folder / name).resolve().is_relative_to(folder.resolve()) or not (folder / name).is_file():
+            raise ValueError(f"{name!r} is no file under use-cases/apps/")
+        try:
+            return (folder / name).read_bytes().decode("utf-8")
+        except UnicodeDecodeError:
+            raise ValueError(f"{name!r} is not UTF-8 text") from None
 
     def inputs(self, today: date | None) -> tuple[str, dict[str, bytes]]:
         """What the agent is given on a run on ``today``: the prompt and each workspace file's bytes, a relative
@@ -299,6 +313,13 @@ class UseCase:
                 raise ValueError(f"{self.plugin} case {self.id}: {name} is not UTF-8 text, so it cannot hold relative dates") from None
             rendered[name] = rundate.render(text, today).encode("utf-8")
         return rundate.render(self.prompt, today), rendered
+
+
+def filled(value: Any, text: Callable[[str], Any]) -> Any:
+    """An app's data with ``text(path)`` in the place of each {"file": path} in it."""
+    if isinstance(value, dict):
+        return text(value["file"]) if set(value) == {"file"} and isinstance(value["file"], str) else {key: filled(item, text) for key, item in value.items()}
+    return [filled(item, text) for item in value] if isinstance(value, list) else value
 
 
 # A hostname: dot-separated labels of lowercase letters, digits and inner hyphens, its last one not all digits (no IPv4 address).
@@ -343,6 +364,11 @@ def use_cases(plugin: str) -> list[UseCase]:
             if not isinstance(stored, str) or Path(stored).parts[:2] != ("use-cases", "apps") or ".." in Path(stored).parts or not (folder / stored).is_file():
                 raise ValueError(f"{path}: {app}'s data must be a file under use-cases/apps/, not {stored!r}")
         cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items())), tuple(hosts), "dates" in value, tuple((app, Path(stored)) for app, stored in sorted(apps.items()))))
+        for app, stored in apps.items():
+            try:
+                filled(json.loads((folder / stored).read_text(encoding="utf-8")), cases[-1].app_text)
+            except ValueError as error:
+                raise ValueError(f"{path}: {app}'s data {stored}: {error}") from error
     return cases
 
 
