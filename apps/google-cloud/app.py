@@ -4,20 +4,21 @@ The tools (connector.json, 20 of 54, and one more) are copied from what these se
 2026-12-25: bigquery.googleapis.com/mcp, storage.googleapis.com/storage/mcp, logging.googleapis.com/mcp and
 compute.googleapis.com/mcp. Google's reference pages publish the same text under CC BY 4.0 (docs.cloud.google.com/bigquery/docs/reference/mcp
 and those of the other three). Changed here: the four servers are one, with their instructions joined, and no tool declares its output
-schema or the scopes a sign-in needs. None of them can write a log entry, so ``logging_write_log`` is that of github.com/lockon-n/google-cloud-mcp at 7df9ca22 (MIT,
-see LICENSE). Left out are, among others: Storage's read_text (read_object reads the same), its two metadata tools (the lists give all of it)
-and delete_bucket; Logging's buckets and views; BigQuery's get_job and cancel_job (every query is done at once); creating, resizing and
-deleting virtual machines.
+schema or the scopes a sign-in needs; and the descriptions of execute_sql and execute_sql_readonly no longer send the agent after what is not
+here: CREATE, DROP, models, the AI and ML functions, which are refused by name, and cancel_job. None of Google's tools writes a log entry, so
+``logging_write_log`` is that of github.com/lockon-n/google-cloud-mcp at 7df9ca22 (MIT, see LICENSE). Left out are, among others: Storage's
+read_text (read_object reads the same), its two metadata tools (the lists give all of it) and delete_bucket; Logging's buckets and views;
+BigQuery's get_job and cancel_job (every query is done at once); creating, resizing and deleting virtual machines.
 
-BigQuery's SQL is benchmark/sql.py's: SELECT, INSERT, UPDATE and DELETE. What Google's description of execute_sql names beyond that
-(CREATE, DROP, models, the AI and ML functions) is refused by name. The rules, read on 2026-12-25 at docs.cloud.google.com:
+BigQuery's SQL is benchmark/sql.py's: SELECT, INSERT, UPDATE and DELETE. The rules, read on 2026-12-25 at docs.cloud.google.com:
 
   * bigquery/docs: a query is in one location; datasets and tables are named in their exact case, columns in any (lexical); INFORMATION_SCHEMA
-    has TABLES and COLUMNS (information-schema-tables, -columns); schemas: the names and types of columns; the result of a query cannot have
-    two columns of one name;
+    has TABLES and COLUMNS, of a dataset or, as `region-us`.INFORMATION_SCHEMA, of all datasets of a location (information-schema-tables,
+    -columns); schemas: the names and types of columns; the result of a query cannot have two columns of one name;
   * storage/docs: buckets (names), objects (names), locations; a list is by name and, unless recursive, gives what lies deeper as prefixes;
   * logging/docs/view/logging-query-language: NOT binds first, then OR, then AND; texts are compared without case; a missing field of a
-    payload or label matches nothing, != too, and any other missing field has its default, "" or 0;
+    payload or label matches nothing, != too, and any other missing field has its default, "" or 0; of a list, one item that matches is enough;
+    names of fields keep their case in jsonPayload and labels, not in protoPayload;
   * compute/docs/instances: a stopped machine is TERMINATED.
 
 Where Google documents nothing, the choice made here is this:
@@ -37,10 +38,10 @@ Where Google documents nothing, the choice made here is this:
 The data file: ``user``, the account's email; ``project``, its id; and maybe the lists below. Times are UTC, as 2025-08-19T11:30:00Z, and
 none is after now.
 
-  * ``datasets``: ``datasetId``, ``location`` (US, us-central1), ``tables``, maybe ``description``. A table has ``tableId``, ``schema``, a list
+  * ``datasets``: ``datasetId``, ``location`` (US, EU or as us-central1), ``tables``, maybe ``description``. A table has ``tableId``, ``schema``, a list
     of columns {name, type, maybe mode (NULLABLE, REQUIRED) and description}, and ``rows``; maybe ``description``, ``created``, ``modified``.
     A type is STRING, INTEGER, FLOAT, NUMERIC, BOOLEAN, DATE, DATETIME or TIMESTAMP. ``rows`` is a list of objects by column, a missing one NULL, or
-    CSV text with a header, so maybe {"file": "001/orders.csv"}, where an empty cell is NULL. NUMERIC may be a number or a text. A table
+    CSV text with a header, so maybe {"file": "001/orders.csv"}, where an empty cell is NULL and an empty line is refused. NUMERIC may be a number or a text. A table
     that a statement changed has a list of objects, every column in each, NUMERIC, dates and times as BigQuery casts them to text.
   * ``buckets``: ``bucketName``, ``location``, ``timeCreated``, ``objects``, maybe ``uniformBucketLevelAccess``. An object has ``objectName``,
     ``contentType``, ``text``, ``timeCreated``, and one written here ``generation``.
@@ -98,13 +99,13 @@ def many(needed: dict, maybe: dict) -> dict:
 
 
 DATA = shape({"user": FILLED, "project": TEXT | {"pattern": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$"}}, {
-    "datasets": many({"datasetId": TEXT | {"pattern": "^[A-Za-z0-9_]{1,1024}$"}, "location": TEXT | {"pattern": "^[A-Za-z0-9-]+$"}, "tables": many(
+    "datasets": many({"datasetId": TEXT | {"pattern": "^[A-Za-z0-9_]{1,1024}$"}, "location": TEXT | {"pattern": "^(US|EU|[a-z]+-[a-z]+[0-9]+)$"}, "tables": many(
         {"tableId": TEXT | {"pattern": r"^[^.`/\\*\n]{1,1024}$"},
          "schema": many({"name": TEXT | {"pattern": "^[A-Za-z_][A-Za-z0-9_]{0,299}$"}, "type": one(*COLUMN_TYPES)}, {"mode": one("NULLABLE", "REQUIRED"), "description": TEXT}) | {"minItems": 1},
          "rows": {"type": ["array", "string"], "items": {"type": "object"}}}, {"description": TEXT, "created": TIME, "modified": TIME},
     )}, {"description": TEXT}),
     "buckets": many({"bucketName": TEXT, "location": one(*LOCATIONS), "timeCreated": TIME, "objects": many(
-        {"objectName": TEXT, "contentType": FILLED, "text": TEXT, "timeCreated": TIME}, {"generation": TEXT | {"pattern": "^[1-9][0-9]{0,17}$"}},
+        {"objectName": TEXT, "contentType": FILLED, "text": TEXT, "timeCreated": TIME}, {"generation": TEXT | {"pattern": "^[1-9][0-9]*$"}},
     )}, {"uniformBucketLevelAccess": FLAG}),
     "logs": many({"logName": TEXT, "timestamp": TIME, "severity": one(*SEVERITIES), "insertId": FILLED, "resource": shape({"type": FILLED, "labels": LABELS}, {})},
                  {"textPayload": TEXT, "jsonPayload": {"type": "object"}, "protoPayload": {"type": "object"}, "labels": LABELS, "httpRequest": shape({}, REQUEST), "trace": TEXT}),
@@ -146,9 +147,9 @@ def object_problem(name: str) -> str | None:
 
 
 def integer(name: str, said: str) -> int:
-    if not re.fullmatch(r"-?[0-9]{1,18}", said):
+    if not re.fullmatch(r"(-?[0-9]{1,99})?", said):
         raise ToolError(f"Invalid value for {name}: {said!r} is not a whole number")
-    return int(said)
+    return int(said or 0)
 
 
 def page(items: list, key: Callable, size: int | None, most: int, token: str, down: bool = False) -> tuple[list, dict]:
@@ -192,7 +193,11 @@ def from_csv(value: str, column: sql.Column) -> Any:
     kind = sql.kind(column.type)
     if not value or kind not in ("INT", "FLOAT", "BOOL"):
         return value or None
-    return {"true": True, "false": False}[value.lower()] if kind == "BOOL" else int(value) if kind == "INT" else float(value)
+    if kind == "BOOL":
+        return {"true": True, "false": False}[value.lower()]
+    if not re.fullmatch(r"-?[0-9]{1,19}" if kind == "INT" else r"-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?", value):
+        raise ValueError(f"{value!r} is not a number")
+    return int(value) if kind == "INT" else float(value)
 
 
 def stored(value: Any) -> Any:
@@ -206,7 +211,8 @@ def fields(columns: list[sql.Column]) -> list[dict]:
 
 
 def virtual(columns: list[str], rows: list[tuple]) -> sql.Table:
-    return sql.Table([sql.Column(sql.Name(name), "INT" if name == "ordinal_position" else "STR") for name in columns], rows)
+    types = {"ordinal_position": "INT", "creation_time": "TIMESTAMP"}
+    return sql.Table([sql.Column(sql.Name(name), types.get(name, "STR")) for name in columns], rows)
 
 
 # Logging's filters: each part becomes a function from an entry to whether it matches.
@@ -360,13 +366,19 @@ class Filter:
     def compare(self, path: list[str], kind: Any, op: str) -> Callable:
         said, quoted = self.value()
 
-        def found(entry: dict) -> Any:
+        if self.now == ":" and not quoted:
+            raise ToolError(f"Unparseable filter: a value with a colon, such as a time, must be in double quotes: {'.'.join(path)}{op}\"{said}:...\"")
+
+        def found(entry: dict) -> list:
+            """The values at the path, more than one when a list is on the way."""
+            values = [entry]
             for part in path:
-                entry = entry.get(part) if isinstance(entry, dict) and part in entry else ()
-            return entry
+                objects = [item for value in values for item in (value if isinstance(value, list) else [value]) if isinstance(item, dict)]
+                values = [value for item in objects for key, value in item.items() if key == part or path[0] == "protoPayload" and key.lower() == part.lower()]
+            return [item for value in values for item in (value if isinstance(value, list) else [value])]
 
         if said == "*" and op == ":" and not quoted:
-            return lambda entry: found(entry) != ()
+            return lambda entry: bool(found(entry))
         if kind == "map" or isinstance(kind, dict) and not isinstance(kind.get("type"), str):
             raise ToolError(f"{'.'.join(path)} holds fields of its own: name one, as in {'.'.join(path)}.name = \"value\", or use {'.'.join(path)}:* to test that it is there")
         if kind == FIELDS["severity"]:
@@ -384,9 +396,8 @@ class Filter:
         default = "" if kind == TEXT else 0
 
         def test(entry: dict) -> bool:
-            value = found(entry)
-            value = default if value == () and kind is not None else value
-            return any(compared(item, op, said) and not (item is None and quoted) for item in (value if isinstance(value, list | tuple) else [value]) if not isinstance(item, dict | list))
+            values = found(entry) or ([default] if kind is not None else [])
+            return any(compared(item, op, said) and not (item is None and quoted) for item in values if not isinstance(item, dict | list))
 
         return test
 
@@ -410,18 +421,20 @@ class GoogleCloud(App):
         unique("logs", [(entry["logName"], entry["insertId"]) for entry in self.logs])
         for field in (("zone", "name"), ("id",)):
             unique("instances", [tuple(machine[part] for part in field) for machine in self.state.get("instances", [])])
-        times = [entry["timestamp"] for entry in self.logs] + [machine["createTime"] for machine in self.instances.values()]
+        spans, times = [], [entry["timestamp"] for entry in self.logs] + [machine["createTime"] for machine in self.instances.values()]
         self.tables: dict[tuple[str, str], sql.Table] = {}
         for name, dataset in self.datasets.items():
             unique(f"the tables of {name}", [table["tableId"] for table in dataset["tables"]])
             for table in dataset["tables"]:
                 self.tables[name, table["tableId"]] = self.read(f"{name}.{table['tableId']}", table)
-                times += [table[field] for field in ("created", "modified") if field in table]
+                times += (made := [table[field] for field in ("created", "modified") if field in table])
+                spans += [made] if len(made) == 2 else []
         for name, bucket in self.buckets.items():
             unique(f"the objects of {name}", [item["objectName"] for item in bucket["objects"]])
             if wrong := bucket_problem(name) or next(filter(None, (object_problem(item["objectName"]) for item in bucket["objects"])), None):
                 raise ValueError(f"buckets: {name}: {wrong}")
             times += [bucket["timeCreated"], *(item["timeCreated"] for item in bucket["objects"])]
+            spans += [(bucket["timeCreated"], item["timeCreated"]) for item in bucket["objects"]]
         for entry in self.logs:
             prefix, _, log = entry["logName"].partition("/logs/")
             if prefix != f"projects/{self.state['project']}" or not re.fullmatch(r"[A-Za-z0-9/_.-]{1,511}", unquote(log)) or quote(unquote(log), safe="") != log:
@@ -431,6 +444,9 @@ class GoogleCloud(App):
         for time in times:
             if moment(time) > moment(self.now):
                 raise ValueError(f"{time} is after the start of the run's date")
+        for before, after in spans:
+            if moment(before) > moment(after):
+                raise ValueError(f"A table is modified, or a bucket's object made, at {after}, before it or the bucket was made, at {before}")
 
     def read(self, name: str, table: dict) -> sql.Table:
         """A table of the data as sql.py takes it."""
@@ -440,7 +456,7 @@ class GoogleCloud(App):
         if from_text:
             reader = csv.reader(io.StringIO(rows.removeprefix("\ufeff"), newline=""), strict=True)
             try:
-                header, *lines = [line for line in reader if line]
+                header, *lines = reader
                 rows = [dict(zip(header, line, strict=True)) for line in lines]
             except (ValueError, csv.Error) as error:
                 raise ValueError(f"{name}: its CSV has no header, or a line of another length: {error}") from error
@@ -485,7 +501,7 @@ class GoogleCloud(App):
 
     def get_dataset_info(self, projectId: str, datasetId: str) -> dict:
         shown = {key: value for key, value in self.dataset(projectId, datasetId).items() if key in ("location", "description")}
-        return {"id": f"{projectId}:{datasetId}", "datasetReference": {"datasetId": datasetId, "projectId": projectId}, **shown}
+        return {"id": f"{self.state['project']}:{datasetId}", "datasetReference": {"datasetId": datasetId, "projectId": self.state["project"]}, **shown}
 
     def list_table_ids(self, projectId: str, datasetId: str, pageSize: int = 0, pageToken: str = "") -> dict:
         found, more = page(self.dataset(projectId, datasetId)["tables"], lambda table: table["tableId"], pageSize, PAGE, pageToken)
@@ -495,7 +511,7 @@ class GoogleCloud(App):
         found = self.table(projectId, datasetId, tableId)
         times = {name: str(int(moment(found[key]).timestamp() * 1000)) for key, name in (("created", "creationTime"), ("modified", "lastModifiedTime")) if key in found}
         return {
-            "id": f"{projectId}:{datasetId}.{tableId}", "tableReference": {"projectId": projectId, "datasetId": datasetId, "tableId": tableId}, "type": "TABLE",
+            "id": f"{self.state['project']}:{datasetId}.{tableId}", "tableReference": {"projectId": self.state["project"], "datasetId": datasetId, "tableId": tableId}, "type": "TABLE",
             **({"description": found["description"]} if "description" in found else {}), "schema": {"fields": [{"mode": "NULLABLE"} | column for column in found["schema"]]},
             "numRows": str(len(self.tables[datasetId, tableId].rows)), "location": self.datasets[datasetId]["location"], **times,
         }
@@ -513,16 +529,22 @@ class GoogleCloud(App):
 
     def catalog(self, parts: tuple) -> sql.Table:
         dataset, name = self.path(parts)
-        project, found = self.state["project"], self.dataset(self.state["project"], dataset)
-        self.locations.add(found["location"])
-        head = ("table_catalog", "table_schema", "table_name")
-        if name.upper() == "INFORMATION_SCHEMA.TABLES":
-            return virtual([*head, "table_type"], [(project, dataset, table["tableId"], "BASE TABLE") for table in found["tables"]])
-        if name.upper() == "INFORMATION_SCHEMA.COLUMNS":
-            rows = [(project, dataset, table["tableId"], column.name.shown, at, "NO" if column.required else "YES", sql.BIGQUERY.shown[sql.kind(column.type)])
-                    for table in found["tables"] for at, column in enumerate(self.tables[dataset, table["tableId"]].columns, 1)]
+        project, view = self.state["project"], name.upper()
+        if view.startswith("INFORMATION_SCHEMA") and dataset.lower().startswith("region-"):
+            found = [item for item in self.datasets.values() if item["location"].lower() == dataset.lower().removeprefix("region-")]
+            if not found:
+                raise ToolError(f"{project} has no dataset in {dataset}. Its datasets are in: {listed({item['location'] for item in self.datasets.values()})}")
+        else:
+            found = [self.dataset(project, dataset)]
+        self.locations.add(found[0]["location"])
+        head, tables = ("table_catalog", "table_schema", "table_name"), [((project, item["datasetId"], table["tableId"]), table) for item in found for table in item["tables"]]
+        if view == "INFORMATION_SCHEMA.TABLES":
+            return virtual([*head, "table_type", "creation_time"], [(*path, "BASE TABLE", moment(table["created"]) if "created" in table else None) for path, table in tables])
+        if view == "INFORMATION_SCHEMA.COLUMNS":
+            rows = [(*path, column.name.shown, at, "NO" if column.required else "YES", sql.BIGQUERY.shown[sql.kind(column.type)])
+                    for path, _ in tables for at, column in enumerate(self.tables[path[1:]].columns, 1)]
             return virtual([*head, "column_name", "ordinal_position", "is_nullable", "data_type"], rows)
-        if name.upper().startswith("INFORMATION_SCHEMA"):
+        if view.startswith("INFORMATION_SCHEMA"):
             raise ToolError(f"{name} is not supported here; INFORMATION_SCHEMA has TABLES and COLUMNS")
         self.table(project, dataset, name)
         return self.tables[dataset, name]
@@ -575,7 +597,7 @@ class GoogleCloud(App):
     def execute_sql(self, projectId: str, query: str, dryRun: bool = False, jobTimeoutMs: str = "", labels: dict | None = None, timeoutMs: int = 0) -> dict:
         return self.query(projectId, query, dryRun, False)
 
-    def get_query_results(self, projectId: str, jobId: str, location: str, maxResults: int = MOST_ROWS, pageToken: str = "", startIndex: str = "0", timeoutMs: int = 0) -> dict:
+    def get_query_results(self, projectId: str, jobId: str, location: str, maxResults: int = MOST_ROWS, pageToken: str = "", startIndex: str = "", timeoutMs: int = 0) -> dict:
         self.own(projectId)
         columns, rows, where = self.jobs.get(jobId, ([], [], ""))
         if where.lower() != location.lower() or not where:
@@ -587,7 +609,7 @@ class GoogleCloud(App):
             start = int(found[1])
         if start < 0:
             raise ToolError("startIndex must not be negative")
-        return self.answer(columns, rows, start, min(maxResults, MOST_ROWS), jobId, where)
+        return self.answer(columns, rows, start, min(maxResults or MOST_ROWS, MOST_ROWS), jobId, where)
 
     # Cloud Storage.
 
@@ -605,7 +627,7 @@ class GoogleCloud(App):
         self.own(projectId)
         found, more = page([bucket for name, bucket in self.buckets.items() if name.startswith(prefix)], lambda bucket: bucket["bucketName"], pageSize, 1000, pageToken)
         return {"bucketNames": [bucket["bucketName"] for bucket in found], "buckets": [{
-            "bucketName": bucket["bucketName"], "project": projectId, "location": bucket["location"], "locationType": LOCATIONS[bucket["location"]], "storageClass": "STANDARD",
+            "bucketName": bucket["bucketName"], "project": self.state["project"], "location": bucket["location"], "locationType": LOCATIONS[bucket["location"]], "storageClass": "STANDARD",
             "timeCreated": bucket["timeCreated"], "ubla": {"enabled": bucket.get("uniformBucketLevelAccess", False)},
         } for bucket in found], **more}
 
@@ -615,6 +637,7 @@ class GoogleCloud(App):
             raise ToolError(f"Invalid bucket name: '{bucketName}': {wrong}")
         if bucketName in self.buckets:
             raise ToolError(f"Your previous request to create the named bucket succeeded and you already own it: {bucketName}")
+        location = location or "US"
         if location.upper() not in LOCATIONS:
             raise ToolError(f"The specified location constraint is not valid: {location}. It is one of {', '.join(LOCATIONS)}")
         self.state.setdefault("buckets", []).append({
@@ -639,9 +662,9 @@ class GoogleCloud(App):
     def generation(self, item: dict) -> str:
         return item.get("generation", str(int(moment(item["timeCreated"]).timestamp()) * 10**6))
 
-    def read_object(self, bucketName: str, objectName: str, contentType: str = "", generation: str = "0", readLimit: str = "0", readOffset: str = "0") -> str:
+    def read_object(self, bucketName: str, objectName: str, contentType: str = "", generation: str = "", readLimit: str = "", readOffset: str = "") -> str:
         found = self.item(bucketName, objectName)
-        if integer("generation", generation) and int(generation) != int(self.generation(found)):
+        if integer("generation", generation) not in (0, int(self.generation(found))):
             raise ToolError(f"No such object: {bucketName}/{objectName}#{generation}. The bucket keeps only the latest, {self.generation(found)}")
         content, start, limit = found["text"].encode(), integer("readOffset", readOffset), integer("readLimit", readLimit)
         if limit < 0 or start > len(content):
@@ -654,8 +677,8 @@ class GoogleCloud(App):
         except UnicodeDecodeError:
             raise ToolError("readOffset or readLimit cuts a letter of more than one byte in two; move it by 1 to 3 bytes") from None
 
-    def write_text(self, bucketName: str, objectName: str, textContent: str, contentType: str = "text/plain") -> dict:
-        bucket = self.bucket(bucketName)
+    def write_text(self, bucketName: str, objectName: str, textContent: str, contentType: str = "") -> dict:
+        bucket, contentType = self.bucket(bucketName), contentType or "text/plain"
         if wrong := object_problem(objectName):
             raise ToolError(f"Invalid object name: {wrong}")
         if not re.fullmatch(r"[\w.+-]+/[\w.+-]+(\s*;[^\r\n]*)?", contentType, re.ASCII):
@@ -699,6 +722,7 @@ class GoogleCloud(App):
     def logging_write_log(self, log_name: str, message: str, severity: str = "INFO") -> str:
         if not re.fullmatch(r"[A-Za-z0-9/_.-]{1,511}", log_name) or log_name.startswith("projects/"):
             raise ToolError("Error writing log: log_name is the log's id alone, letters, digits and / _ - ., without projects/", flagged=False)
+        severity = severity or "INFO"
         if severity.upper() not in SEVERITIES:
             raise ToolError(f"Error writing log: severity is one of {', '.join(SEVERITIES)}, not {severity!r}", flagged=False)
         name, taken = f"projects/{self.state['project']}/logs/{quote(log_name, safe='')}", {entry["insertId"] for entry in self.logs}
