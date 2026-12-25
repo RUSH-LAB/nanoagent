@@ -41,6 +41,9 @@ DESCRIBES = {"description", "title", "default", "examples", "deprecated", "readO
 # The formats that bound an integer, by their bits; any other format (date-time, byte) only describes a text, which the
 # app reads.
 INTEGERS = {"int32": 32, "int64": 64}
+# The most levels a call's arguments may nest, themselves the first: far more than a real tool takes, and few enough for
+# Python, which fails on a few hundred (copying them) and on some thousands (reading them).
+DEEPEST = 100
 
 # What the harness starts in the sandbox: its stdin and stdout, copied to and from the app's socket.
 RELAY = """
@@ -150,6 +153,22 @@ def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any])
     return None
 
 
+def cut(line: bytes) -> tuple[bytes, bool]:
+    """A JSON-RPC message with null for each list and object nested deeper than DEEPEST in its params' arguments, so that
+    what is left can be read, and whether there were any."""
+    kept, end, level = [], 0, 0
+    for token in re.finditer(rb'"[^"\\]*(?:\\.[^"\\]*)*"?|[][{}]', line):
+        if token[0] in (b"[", b"{"):
+            level += 1
+            if level == DEEPEST + 3:  # the message and its params are two levels of their own
+                kept += [line[end:token.start()], b"null"]
+        elif token[0] in (b"]", b"}"):
+            level -= 1
+            if level == DEEPEST + 2:
+                end = token.end()
+    return b"".join([*kept, line[end:]]), bool(kept)
+
+
 def unchecked(schema: dict[str, Any], defs: dict[str, Any]) -> set[str]:
     """What in ``schema`` problem() would pass over or fail on: its unknown keywords, and the known ones in a form it does not take."""
     odd = set(schema) - CHECKED - DESCRIBES
@@ -251,6 +270,7 @@ class Connectors:
 
     def answer(self, name: str, line: bytes) -> dict[str, Any] | None:
         """The answer to one message; None for a notification, which has none."""
+        line, deep = cut(line)
         try:
             message = json.loads(line)
         except ValueError:
@@ -268,14 +288,15 @@ class Connectors:
         elif message["method"] == "tools/list":
             result = {"tools": known["tools"]}
         elif message["method"] == "tools/call":
-            result = self.call(name, params.get("name"), params.get("arguments", {}))
+            result = self.call(name, params.get("name"), params.get("arguments", {}), deep)
         else:
             return {"jsonrpc": "2.0", "id": message["id"], "error": {"code": -32601, "message": f"Method not found: {message['method']}"}}
         return {"jsonrpc": "2.0", "id": message["id"], "result": result}
 
-    def call(self, name: str, tool: Any, arguments: Any) -> dict[str, Any]:
+    def call(self, name: str, tool: Any, arguments: Any, deep: bool = False) -> dict[str, Any]:
         """One tool call, made and logged: MCP's result, an object also as structuredContent, and a text so when the
-        tool declares an output schema, as FastMCP wraps it."""
+        tool declares an output schema, as FastMCP wraps it. ``deep`` when :func:`cut` shortened the arguments, which are
+        then refused."""
         with self.lock:
             if self.closed:
                 return {"content": [{"type": "text", "text": "The run has ended"}], "isError": True}
@@ -286,6 +307,8 @@ class Connectors:
             try:
                 if definition is None:
                     raise ToolError(f"Unknown tool: {tool!r}")
+                if deep:
+                    raise ToolError(f"Invalid arguments for tool {tool}: arguments: nested more than {DEEPEST} levels deep")
                 schema = definition["inputSchema"] if app.checks_arguments else {}
                 known = schema.get("properties", {})
                 given = app.normalize_arguments(definition, copy.deepcopy(arguments)) if isinstance(arguments, dict) else arguments
