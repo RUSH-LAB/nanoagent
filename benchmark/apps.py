@@ -276,15 +276,15 @@ def forms(word: str) -> frozenset[str]:
 
 
 @lru_cache(2**16)
-def known(text: str) -> tuple[list[str], frozenset[str]]:
-    """The words of ``text``, and all it is found by: their forms, its email addresses, and two neighbours as one word, so that
-    Wi-Fi and live stream are also wifi and livestream."""
+def known(text: str) -> tuple[str, frozenset[str]]:
+    """The words of ``text``, a NUL before and after each, and all it is found by: their forms, its email addresses, and two
+    neighbours as one word, so that Wi-Fi and live stream are also wifi and livestream."""
     plain, found = spans(text)
     pairs = [
         one + other for (_, end, one), (start, _, other) in pairwise(found)
         if re.fullmatch(r"[-_\u2010-\u2013'\u2019.&/]", gap := plain[end:start]) and not (one + other).isdigit() or gap == " " and not {one, other} & SMALL and (one + other).isalpha()
     ]
-    return [word for *_, word in found], frozenset(re.findall(EMAIL, plain)).union(*map(forms, [word for *_, word in found] + pairs))
+    return "\0".join(["", *(word for *_, word in found), ""]), frozenset(re.findall(EMAIL, plain)).union(*map(forms, [word for *_, word in found] + pairs))
 
 
 def terms(query: str) -> list[str]:
@@ -304,16 +304,20 @@ def has(term: str, *texts: str, start: bool = False) -> bool:
     """Whether one of ``texts`` has ``term``, one of :func:`terms`: a phrase in quotes word for word, an email address whole, any
     other whatever its plural, -ing, -ed, hyphens or apostrophes. ``start``: a word that begins with it is enough."""
     said, plain = words(term), spans(term)[0].strip(".,;:!?()<>[]")
+    if not said:
+        return False
+    quoted, whole = term[0] == '"', "\0".join(["", *said, ""])
     for sequence, every in map(known, texts):
         if re.fullmatch(EMAIL, plain):
             if plain in every:
                 return True
-        elif len(said) > 1:
-            runs = (sequence[at:at + len(said)] for at in range(len(sequence) - len(said) + 1))
-            if any(run == said if term[0] == '"' else all(forms(one) & forms(other) for one, other in zip(run, said)) for run in runs) or term[0] != '"' and forms("".join(said)) & every:
-                return True
-        elif said and (said[0] in sequence if term[0] == '"' else forms(said[0]) & every) or start and said and any(word.startswith(said[0]) for word in sequence):
+        elif whole in sequence or start and len(said) == 1 and whole[:-1] in sequence or not quoted and forms("".join(said)) & every:
             return True
+        # Words in a row by their forms, looked for only when each is there and one can have another form.
+        elif not quoted and len(said) > 1 and any(map(str.isascii, said)) and all(forms(word) & every for word in said):
+            among = sequence[1:-1].split("\0")
+            if any(all(forms(one) & forms(other) for one, other in zip(among[at:at + len(said)], said)) for at in range(len(among) - len(said) + 1)):
+                return True
     return False
 
 
@@ -326,8 +330,11 @@ def present(query: str, *texts: str, start: bool = False) -> list[str]:
 
 
 def hits(query: str, *texts: str, start: bool = False) -> int:
-    """How many of the query's terms the texts have."""
-    return len(present(query, *texts, start=start))
+    """How many of the query's terms the texts have. Small words, such as is and the, count only when the texts have every term
+    or the query has no other: a text is no answer to "what is the wifi password" for its is and the."""
+    asked, found = terms(query), present(query, *texts, start=start)
+    telling = [term for term in found if term.casefold() not in SMALL]
+    return len(found if len(found) == len(asked) or all(term.casefold() in SMALL for term in asked) else telling)
 
 
 def untouched(now: Any, before: Any, copies: dict[int, Any]) -> bool:
