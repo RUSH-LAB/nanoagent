@@ -400,7 +400,8 @@ AGGREGATES = {"COUNT", "SUM", "AVG", "MIN", "MAX", "ANY_VALUE", "STRING_AGG", "L
 RANKINGS = {"ROW_NUMBER", "RANK", "DENSE_RANK", "LAG", "LEAD", "FIRST_VALUE", "LAST_VALUE"}
 # The functions with a method of their own, which gets the name, the arguments and the scope.
 METHODS = {name: method for method, names in {
-    "rounded": "ROUND TRUNC CEIL FLOOR", "chosen": "COALESCE GREATEST LEAST", "made": "DATE DATETIME TIMESTAMP", "current": "CURRENT_DATE CURRENT_DATETIME CURRENT_TIMESTAMP CURRENT_USER",
+    "rounded": "ROUND TRUNC CEIL FLOOR", "chosen": "COALESCE GREATEST LEAST", "made": "DATE DATETIME TIMESTAMP",
+    "current": "CURRENT_DATE CURRENT_DATETIME CURRENT_TIMESTAMP CURRENT_USER CURRENT_CATALOG CURRENT_SCHEMA",
     "date_add": "DATE_ADD DATE_SUB", "date_diff": "DATE_DIFF", "date_trunc": "DATE_TRUNC", "last_day": "LAST_DAY", "format_date": "FORMAT_DATE",
 }.items() for name in names.split()}
 COMPARED = {"=": operator.eq, "!=": operator.ne, "<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
@@ -931,8 +932,8 @@ class Scope:
 
 
 class Evaluator:
-    def __init__(self, d: Dialect, catalog: Callable, now: datetime, user: str) -> None:
-        self.d, self.catalog, self.today, self.user = d, catalog, now, user
+    def __init__(self, d: Dialect, catalog: Callable, now: datetime, session: dict) -> None:
+        self.d, self.catalog, self.today, self.session = d, catalog, now, session
         self.steps, self.level = 0, 0  # level: the outermost scope an expression reached out to
         self.ctes, self.seen = {}, ()  # seen: the names in the last FROM, for a hint
 
@@ -1251,8 +1252,8 @@ class Evaluator:
     def current(self, name: str, args: tuple, scope: Scope) -> E:
         refuse(args, NO_ZONES)
         type_ = "DATETIME" if name == "CURRENT_TIMESTAMP" and self.d.name == "snowflake" else name.removeprefix("CURRENT_")
-        value = self.user if type_ == "USER" else fitted(self.today, type_)
-        return E(lambda e: value, "STR" if type_ == "USER" else type_)
+        value = self.session[type_] if type_ in self.session else fitted(self.today, type_)
+        return E(lambda e: value, "STR" if type_ in self.session else type_)
 
     def argument(self, what: str, sign: str, node: tuple, scope: Scope) -> E:
         """An argument as its letter in FUNCTIONS says."""
@@ -1773,11 +1774,11 @@ class Evaluator:
         return Result(node.kind, table.columns, table.rows + fresh, node.path, len(fresh))
 
 
-def run(source: str, d: Dialect, catalog: Callable[[tuple[Name, ...]], Table], now: datetime, user: str = "") -> Result:
-    """The statement's result; a SqlError when it is wrong or not supported. ``now`` is UTC, without a zone."""
+def run(source: str, d: Dialect, catalog: Callable[[tuple[Name, ...]], Table], now: datetime, user: str = "", here: tuple = (None, None)) -> Result:
+    """The statement's result; a SqlError when it is wrong or not supported. ``now`` is UTC, without a zone; ``here`` the current database or catalog, and schema."""
     with decimal.localcontext(prec=100):
         try:
-            return Evaluator(d, catalog, now, user).statement(Parser(source, d).statement())
+            return Evaluator(d, catalog, now, {"USER": user, "CATALOG": here[0], "SCHEMA": here[1]}).statement(Parser(source, d).statement())
         except RecursionError:
             raise SqlError("The statement is nested too deeply; use WITH for its parts") from None
         except (decimal.InvalidOperation, OverflowError):
@@ -1799,7 +1800,8 @@ BIGQUERY = Dialect(
     types=words({"INT": "INT64 INTEGER INT", "FLOAT": "FLOAT64", ("DEC", 38, 9): "NUMERIC", "STR": "STRING", "BOOL": "BOOL BOOLEAN", **{type_: type_ for type_ in DATES}}),
     shown={"INT": "INT64", "FLOAT": "FLOAT64", "DEC": "NUMERIC", "STR": "STRING", "BOOL": "BOOL", "DATE": "DATE", "DATETIME": "DATETIME", "TIMESTAMP": "TIMESTAMP", "NULL": "NULL"},
     nulls_low=True, loose=False, alias_first=("GROUP BY", "ORDER BY", "HAVING", "QUALIFY"), decimals=False, widest=38, divide="SAFE_DIVIDE",
-    names=SHARED | dict.fromkeys(("TRUNCATE", "LEN", "CURRENT_USER", "CONTAINS", "DAYNAME", "MONTHNAME", "NVL2", "DIV0", "DIV0NULL", "ZEROIFNULL", "SPLIT_PART"), "") | {"INSTR": "STRPOS"}
+    names=SHARED | dict.fromkeys(("TRUNCATE", "LEN", "CURRENT_USER", "CURRENT_CATALOG", "CURRENT_SCHEMA", "CONTAINS", "DAYNAME", "MONTHNAME", "NVL2",
+                                  "DIV0", "DIV0NULL", "ZEROIFNULL", "SPLIT_PART"), "") | {"INSTR": "STRPOS"}
     | {f"{type_}_{verb}": f"DATE_{verb}" for type_ in ("DATETIME", "TIMESTAMP") for verb in ("ADD", "SUB", "DIFF", "TRUNC")} | {"FORMAT_DATETIME": "FORMAT_DATE", "FORMAT_TIMESTAMP": "FORMAT_DATE"},
     casts={}, formats=percent_format,
 )
@@ -1809,7 +1811,8 @@ SNOWFLAKE = Dialect(
                  "BOOL": "BOOLEAN", "DATE": "DATE", "DATETIME": "TIMESTAMP_NTZ TIMESTAMP DATETIME"}),
     shown={"INT": "NUMBER(38,0)", "FLOAT": "FLOAT", "DEC": "NUMBER", "STR": "VARCHAR", "BOOL": "BOOLEAN", "DATE": "DATE", "DATETIME": "TIMESTAMP_NTZ", "TIMESTAMP": "TIMESTAMP_LTZ", "NULL": "NULL"},
     nulls_low=False, loose=True, alias_first=("ORDER BY",), decimals=True, widest=38, divide="DIV0",
-    names=LOOSE | {"IFF": "IF", "IF": "", "TO_CHAR": "FORMAT_DATE", "TO_VARCHAR": "FORMAT_DATE", "GETDATE": "CURRENT_TIMESTAMP", "BOOLAND_AGG": "LOGICAL_AND", "BOOLOR_AGG": "LOGICAL_OR"},
+    names=LOOSE | {"CURRENT_DATABASE": "CURRENT_CATALOG", "CURRENT_CATALOG": "", "IFF": "IF", "IF": "", "TO_CHAR": "FORMAT_DATE", "TO_VARCHAR": "FORMAT_DATE",
+                   "GETDATE": "CURRENT_TIMESTAMP", "BOOLAND_AGG": "LOGICAL_AND", "BOOLOR_AGG": "LOGICAL_OR"},
     casts={way + name: type_ for way in ("TO_", "TRY_TO_") for name, type_ in
            words({"DATE": "DATE", "DATETIME": "TIMESTAMP TIMESTAMP_NTZ", "FLOAT": "DOUBLE", "BOOL": "BOOLEAN", ("DEC", 38, 0): "NUMBER DECIMAL NUMERIC"}).items()},
     formats=lambda pattern: letter_format(SNOWFLAKE_FORMAT, pattern, '"'),
@@ -1820,6 +1823,7 @@ DATABRICKS = Dialect(
                  "BOOL": "BOOLEAN", "DATE": "DATE", "TIMESTAMP": "TIMESTAMP", "DATETIME": "TIMESTAMP_NTZ"}),
     shown={"INT": "BIGINT", "FLOAT": "DOUBLE", "DEC": "DECIMAL", "STR": "STRING", "BOOL": "BOOLEAN", "DATE": "DATE", "DATETIME": "TIMESTAMP_NTZ", "TIMESTAMP": "TIMESTAMP", "NULL": "VOID"},
     nulls_low=True, loose=True, alias_first=("ORDER BY",), decimals=True, widest=20, divide="try_divide",
-    names=LOOSE | {"DATE_FORMAT": "FORMAT_DATE", "TRY_DIVIDE": "SAFE_DIVIDE", "INSTR": "STRPOS", "IFF": "IF", "NOW": "CURRENT_TIMESTAMP", "MEAN": "AVG", "DIV0": "", "DIV0NULL": ""},
+    names=LOOSE | {"CURRENT_DATABASE": "CURRENT_SCHEMA", "DATE_FORMAT": "FORMAT_DATE", "TRY_DIVIDE": "SAFE_DIVIDE", "INSTR": "STRPOS", "IFF": "IF", "NOW": "CURRENT_TIMESTAMP", "MEAN": "AVG",
+                   "DIV0": "", "DIV0NULL": ""},
     casts=words({"DATE": "TO_DATE TRY_TO_DATE", "TIMESTAMP": "TO_TIMESTAMP TRY_TO_TIMESTAMP"}), formats=lambda pattern: letter_format(JAVA_FORMAT, pattern, "'"),
 )
