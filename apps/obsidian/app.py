@@ -19,18 +19,22 @@ deleting is for files. Periodic notes have the names obsidian-daily-notes-interf
 
 Where they document nothing, or the connector would mislead, the choice made here is this:
 
-  * a search gives the notes that have the most of the query's words in their name or text, the newest first, ``score`` being how
-    many. Obsidian's own search asks for all the words, and its ranking is not public;
+  * a search gives the notes that have any of the query's words but the smallest (the, is), those with the most first, then the
+    newest; ``score`` is how many a note has, one in its name counted twice. Obsidian's own search asks for all the words, and its ranking is not public. A query has at most 1,000 characters;
   * obsidian_get_recent_periodic_notes fails in reality, since the plugin has no such request. Here it does what it says, for
     notes up to now, with each note's path, period and text;
-  * a patch puts its text on lines of its own, where the library can join it to the next heading; of two headings with one path, or
-    two blocks with one id, where the library takes the last, none is taken. A changed property is written anew, the others stay;
+  * a patch of a section puts its text on lines of its own, where the library can join it to the next heading; one of a block joins
+    it to the block's first or last character, as the library does. Of two headings with one path, or two blocks with one id, where
+    the library takes the last, none is taken;
+  * a patch of a property always writes a text, as the connector sends no other: tags replaced with lunch is then no list, and
+    the note has no tag, and done replaced with true is the text "true". The other properties stay as they are written;
   * properties are read by a small reader of YAML: texts, numbers, true, false, nothing and lists of them. A note with anything
     else is refused, in the data and from the agent, and so nothing here has properties that cannot be read;
   * headings are the lines that begin with #; those underlined are not seen;
-  * a name differs from another in more than its case, has none of the characters in NOT_IN_NAMES and, for a new file, an ending:
-    Obsidian does not show a file without one. A tag is found in any case, with or without #;
-  * weeks begin on Sunday, as in Obsidian's American English; times are in UTC; a file that is not text cannot be read;
+  * a file's or folder's name differs from another in more than its case and has none of the characters in NOT_IN_NAMES, and a
+    file's has an ending, letters and digits after a dot: Obsidian does not show a file without one. A tag is found in any case, with or without #;
+  * weeks begin on Sunday, as in Obsidian's American English; times are in UTC; of two notes for one day the
+    one in fewer folders is taken; a file that is not text cannot be read;
   * an error also says what to do.
 
 The data file: ``vault``, its name; ``files``; and maybe ``periodic``, the folder of each kind of periodic note that is on
@@ -42,7 +46,7 @@ import json
 import re
 from datetime import date, datetime, timedelta
 
-from apps import App, ToolError, has, hits, problem, terms
+from apps import SMALL, App, ToolError, has, hits, problem, terms
 
 TEXT, TIME = {"type": "string"}, {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
 # How a period's notes are named.
@@ -136,19 +140,24 @@ def properties(text: str) -> tuple[dict[str, object], dict[str, tuple[int, int]]
     return known, places, found.end()
 
 
-def lines(text: str, begin: int) -> list[tuple[int, str]]:
-    """Each line from ``begin`` on that is not in a block of code, and where it starts."""
-    found, fence = [], ""
+def every(text: str, begin: int) -> list[tuple[int, str, int]]:
+    """Each line from ``begin`` on: where it starts, and the number of the block of code it is in, or 0."""
+    found, fence, number = [], "", 0
     for line in text[begin:].split("\n"):
         mark = re.match(r" {0,3}(`{3,}|~{3,})", line)
-        if not fence and not mark:
-            found.append((begin, line.rstrip("\r")))
-        elif not fence:
-            fence = mark[1]
+        number += bool(mark and not fence)
+        found.append((begin, line.rstrip("\r"), number if fence or mark else 0))
+        if not fence:
+            fence = mark[1] if mark else ""
         elif mark and mark[1].startswith(fence) and line.strip() == mark[1]:
             fence = ""
         begin += len(line) + 1
     return found
+
+
+def lines(text: str) -> list[tuple[int, str]]:
+    """Each line of the note's text that is not in a block of code, and where it starts."""
+    return [(at, line) for at, line, code in every(text, properties(text)[2]) if not code]
 
 
 def heading(line: str) -> tuple[int, str] | None:
@@ -163,7 +172,7 @@ def heading(line: str) -> tuple[int, str] | None:
 
 def sections(text: str) -> list[tuple[str, int, int]]:
     """Each heading's path (Outer::Inner), and where its section begins, after its line, and ends."""
-    marks = [(at, line, *found) for at, line in lines(text, properties(text)[2]) if (found := heading(line))]
+    marks = [(at, line, *found) for at, line in lines(text) if (found := heading(line))]
     found, above = [], []
     for index, (at, _, level, title) in enumerate(marks):
         above = [(over, name) for over, name in above if over < level] + [(level, title)]
@@ -174,21 +183,25 @@ def sections(text: str) -> list[tuple[str, int, int]]:
 
 def block(text: str, name: str) -> list[tuple[int, int]]:
     """Where each block with the id begins and ends, the id left out."""
-    known, found = lines(text, properties(text)[2]), []
-    for index, (at, line) in enumerate(known):
-        if not re.search(rf"(?:^|\s)\^{re.escape(name)}$", line.rstrip()):
+    known, found = every(text, properties(text)[2]), []
+
+    def joined(index: int) -> bool:
+        """Whether the line above is of the same block."""
+        above = known[index - 1] if index else (0, "", 0)
+        return above[2] == known[index][2] and (above[2] > 0 or bool(above[1].strip()) and not heading(above[1]) and not heading(known[index][1]))
+
+    for index, (at, line, code) in enumerate(known):
+        if code or not re.search(rf"(?:^|\s)\^{re.escape(name)}$", line.rstrip()):
             continue
         end = at + len(line.rstrip()[:-len(name) - 1].rstrip())
-        if alone := not line.strip().removeprefix(f"^{name}"):  # below its block
-            while index and not known[index - 1][1].strip():
+        if alone := line.strip() == f"^{name}":  # below its block
+            while index and not known[index - 1][1].strip() and not known[index - 1][2]:
                 index -= 1
             index -= 1
             if index < 0:
                 continue
             end = known[index][0] + len(known[index][1].rstrip())
-        while not (item := re.match(r"\s*(?:[-*+]|[0-9]+[.)])\s", known[index][1])) and index and known[index - 1][1].strip() and not heading(known[index][1]) and not heading(known[index - 1][1]):
-            index -= 1
-        while alone and item and index and known[index - 1][1].strip() and not heading(known[index - 1][1]):  # a whole list
+        while joined(index) and (known[index][2] or alone or not re.match(r"\s*(?:[-*+]|[0-9]+[.)])\s", known[index][1])):
             index -= 1
         found.append((known[index][0], end))
     return found
@@ -197,12 +210,17 @@ def block(text: str, name: str) -> list[tuple[int, int]]:
 def tags(text: str) -> list[str]:
     """The note's tags: those of its property and those in its text, without the #."""
     listed = properties(text)[0].get("tags")
-    inline = [tag for _, line in lines(text, properties(text)[2]) for tag in TAG.findall(re.sub(r"`[^`]*`", " ", line)) if not re.fullmatch("[0-9]+", tag)]
+    inline = [tag for _, line in lines(text) for tag in TAG.findall(re.sub(r"`[^`]*`", " ", line)) if not re.fullmatch("[0-9]+", tag)]
     return list(dict.fromkeys([str(tag).removeprefix("#") for tag in (listed if isinstance(listed, list) else []) if tag] + inline))
 
 
 def legal(path: str) -> bool:
     return len(path) <= MOST_PATH and not re.search(f"[{re.escape(NOT_IN_NAMES)}\\0-\\x1f\\x7f]", path) and all(part and part[0] != "." and part == part.strip() for part in path.split("/"))
+
+
+def ending(path: str) -> bool:
+    """Whether the file's name has one: Meeting v1.2 and Dr. Smith have none."""
+    return re.search(r"[^/]\.(?![0-9]+$)[A-Za-z0-9]+$", path) is not None
 
 
 def stem(path: str) -> str:
@@ -216,11 +234,15 @@ class Obsidian(App):
         self.now = datetime.fromisoformat(f"{self.today}T00:00:00Z")
         self.files = {file["path"]: file for file in self.state["files"]}
         folded = [path.lower() for path in self.files]
+        spelled = {path[:at] for path in self.files for at in range(len(path)) if path[at] == "/"}
+        self.folders = {folder.lower(): folder for folder in spelled}
         if len(set(folded)) != len(self.state["files"]):
             raise ValueError("files: two have the same path, or differ only in its case")
+        if len(self.folders) != len(spelled):
+            raise ValueError("files: a folder is written in two ways, which differ only in their case")
         for path, file in self.files.items():
-            if not legal(path) or any(f"{path[:at]}".lower() in folded for at in range(len(path)) if path[at] == "/"):
-                raise ValueError(f"{path}: is no path for a file, or one of its folders is a file")
+            if not legal(path) or not ending(path) or path.lower() in self.folders:
+                raise ValueError(f"{path}: is no path for a file, has no ending such as .md, or is a folder too")
             if ("content" in file) == ("size" in file) or self.note(file) and "content" not in file:
                 raise ValueError(f"{path}: must have either content or size, a note content")
             if any(datetime.fromisoformat(file[field]) > self.now for field in ("modified", "created") if field in file) or file.get("created", file["modified"]) > file["modified"]:
@@ -235,7 +257,7 @@ class Obsidian(App):
 
     @staticmethod
     def note(file: dict) -> bool:
-        return file["path"].endswith(".md")
+        return file["path"].lower().endswith(".md")
 
     def file(self, path: str, reads: bool = True) -> dict:
         path = path.removeprefix("/")
@@ -249,7 +271,7 @@ class Obsidian(App):
     def write(self, path: str, content: str) -> None:
         """The file's new contents, and the file, when it is not there."""
         stamp = f"{self.today}T00:00:00Z"
-        if path.endswith(".md"):
+        if self.note({"path": path}):
             try:
                 properties(content)
             except ValueError as error:
@@ -267,11 +289,15 @@ class Obsidian(App):
         if path not in self.files:
             if not legal(path):
                 raise failure(f"{path[:200]} cannot be a file's path: none of its names may be empty, begin with a dot, begin or end with a space, or have one of {' '.join(NOT_IN_NAMES)}")
-            if not stem(path):
-                raise failure(f"{path} has no ending, and Obsidian would not show it: for a note, write {path}.md")
-            parts = path.lower().split("/")
-            if near := [other for other in self.files if other.lower() == path.lower() or other.lower() in {"/".join(parts[:at]) for at in range(1, len(parts))}]:
-                raise failure(f"{path} cannot be made: there is a file {near[0]}")
+            if not ending(path):
+                raise failure(f"{path} has no ending, and Obsidian would not show it: {'the note is' if f'{path}.md' in self.files else 'for a note, write'} {path}.md")
+            names, there = path.split("/"), {other.lower(): other for other in self.files}
+            for at in range(1, len(names) + 1):
+                part = "/".join(names[:at])
+                if other := there.get(part.lower()):
+                    raise failure(f"{path} cannot be made: there is a file {other}")
+                if (other := self.folders.get(part.lower(), part)) != part or at == len(names) and part.lower() in self.folders:
+                    raise failure(f"{path} cannot be made: there is a folder {other}. Write it so")
         return path
 
     def under(self, folder: str) -> list[str]:
@@ -315,35 +341,43 @@ class Obsidian(App):
     def obsidian_simple_search(self, query: str, context_length: int) -> str:
         if not terms(query):
             raise failure("the query has no word to search for")
+        if len(query) > 1000:
+            raise failure("the query has more than 1,000 characters: search for a few words")
         if context_length < 0:
             raise failure("context_length must be 0 or more")
+        query = " ".join(dict.fromkeys([term for term in terms(query) if term.lower() not in SMALL] or terms(query)))
         notes = [file for file in self.files.values() if self.note(file)]
-        for start in (False, True):  # whole words, or else the beginnings of words
-            scores = {file["path"]: hits(query, stem(file["path"]), file["content"], start=start) for file in notes}
-            if best := max(scores.values(), default=0):
+        for start in (False, True):  # whole words, or else the beginnings of words, which a name is always found by
+            scores = {}
+            for file in notes:
+                named = hits(query, stem(file["path"]), start=True)
+                scores[file["path"]] = named + max(named, hits(query, stem(file["path"]), file["content"], start=start))
+            if any(scores.values()):
                 break
         found = []
-        for file in sorted((file for file in notes if best and scores[file["path"]] == best), key=lambda file: file["modified"], reverse=True):
+        for file in sorted((file for file in notes if scores[file["path"]]), key=lambda file: (scores[file["path"]], file["modified"]), reverse=True):
             name, content = stem(file["path"]), file["content"]
-            matches = [{"context": name, "match_position": {"start": begin, "end": end}} for begin, end in self.places(query, name, start)]
+            matches = [{"context": name, "match_position": {"start": begin, "end": end}} for begin, end in self.places(query, name, True)]
             matches += [
                 {"context": content[max(begin - context_length, 0):end + context_length], "match_position": {"start": begin, "end": end}}
                 for begin, end in self.places(query, content, start)
             ]
-            found.append({"filename": file["path"], "score": best, "matches": matches})
+            found.append({"filename": file["path"], "score": scores[file["path"]], "matches": matches})
         return json.dumps(found, indent=2)
 
     @staticmethod
     def places(query: str, text: str, start: bool) -> list[tuple[int, int]]:
         """Where the query's words are in the text."""
-        found = set()
+        found, tokens = set(), {}
+        for token in re.finditer(r"\S+", text):
+            tokens.setdefault(token[0], []).append(token.start())
         for term in terms(query):
             exact = [match.span() for match in re.finditer(re.escape(term.strip('"')), text, re.I)] if term[0] == '"' or not term.isascii() else []
-            for token in () if exact else re.finditer(r"\S+", text):
-                if has(term, token[0], start=start):
-                    words = [(token.start() + word.start(), token.start() + word.end()) for word in re.finditer(r"[^\W_]+", token[0]) if has(term, word[0], start=start)]
-                    found.update(words or [token.span()])
             found.update(exact)
+            for token, places in tokens.items() if not exact else ():
+                if has(term, token, start=start):
+                    words = [word.span() for word in re.finditer(r"[^\W_]+", token) if has(term, word[0], start=start)] or [(0, len(token))]
+                    found.update((at + begin, at + end) for at in places for begin, end in words)
         return sorted(found)
 
     def obsidian_search_by_tag(self, tag: str, dirpath: str = "") -> str:
@@ -383,14 +417,17 @@ class Obsidian(App):
         file = self.file(filepath)
         if not self.note(file):
             raise failure(f"{file['path']} is not a note: obsidian_put_content replaces its contents")
-        patched = {"heading": self.patch_section, "block": self.patch_block, "frontmatter": self.patch_property}[target_type](file["content"], operation, target, content)
-        self.write(file["path"], patched)
+        text = file["content"]
+        if windows := "\r\n" in text and text.count("\r\n") == text.count("\n"):  # the patch's lines then end so too
+            text, content = text.replace("\r\n", "\n"), content.replace("\r\n", "\n")
+        patched = {"heading": self.patch_section, "block": self.patch_block, "frontmatter": self.patch_property}[target_type](text, operation, target, content)
+        self.write(file["path"], patched.replace("\n", "\r\n") if windows else patched)
         return f"Successfully patched content in {filepath}"
 
     @staticmethod
     def fresh(old: str, content: str) -> None:
         if content.strip() in old:
-            raise refusal(40080, "content-already-preexists-in-target: the target already has this text" if content.strip() else "content-already-preexists-in-target: the content is empty. obsidian_put_content writes the note anew, without what is to go")
+            raise refusal(40080, "content-already-preexists-in-target: nothing was changed, since the target already has all of this text. To take text away, write the whole note with obsidian_put_content")
 
     def patch_section(self, text: str, operation: str, target: str, content: str) -> str:
         known = sections(text)
@@ -398,9 +435,9 @@ class Obsidian(App):
         if not found and "::" not in target:
             found = [place for place in known if place[0].rpartition("::")[2].lower() == target.strip().lower()]
             if len({place[0] for place in found}) > 1:
-                raise failure(f"Ambiguous heading '{target}'. Candidates: {', '.join(place[0] for place in found)}. Specify the qualified path with '::' delimiter.")
+                raise failure(f"Ambiguous heading '{target}'. Candidates: {', '.join(place[0] for place in found[:50])}. Specify the qualified path with '::' delimiter.")
         if not found or not target:
-            raise refusal(40080, f"invalid-target: the note has no heading {target!r}. Its headings are: {', '.join(place[0] for place in known) or 'none'}")
+            raise refusal(40080, f"invalid-target: the note has no heading {target!r}. Its headings are: {', '.join(place[0] for place in known[:50]) or 'none'}")
         if len(found) > 1:
             raise failure(f"Ambiguous heading '{target}': the note has {len(found)} with this path. obsidian_put_content can write the whole note")
         _, begin, end = found[0]
@@ -468,8 +505,8 @@ class Obsidian(App):
 
     def periodic(self, period: str) -> list[dict]:
         """The period's notes up to now, the newest first."""
-        paths = [path for path in self.under(self.period(period)) if path.endswith(".md") and re.fullmatch(PERIODS[period], stem(path)) and stem(path) <= self.current(period)]
-        return [self.files[path] for path in sorted(paths, key=stem, reverse=True)]
+        paths = [path for path in self.under(self.period(period)) if self.note(self.files[path]) and re.fullmatch(PERIODS[period], stem(path)) and stem(path) <= self.current(period)]
+        return [self.files[path] for path in sorted(paths, key=lambda path: (stem(path), -path.count("/"), path), reverse=True)]
 
     def obsidian_get_periodic_note(self, period: str, type: str) -> str:
         if not (notes := self.periodic(period)) or stem(notes[0]["path"]) != self.current(period):
