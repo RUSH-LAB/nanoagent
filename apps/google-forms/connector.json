@@ -1,0 +1,326 @@
+{
+  "serverInfo": {
+    "name": "google_workspace",
+    "version": "4.2.11"
+  },
+  "instructions": "Connected Google account: {{user}}\n\nWhen using Google Workspace tools, always use `{{user}}` as the `user_google_email` parameter. Do not ask the user for their email address.",
+  "tools": [
+    {
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "description": "Create a new form using the title given in the provided form message in the request.",
+      "inputSchema": {
+        "properties": {
+          "user_google_email": {
+            "type": "string",
+            "description": "Optional. Defaults to {{user}}; omit it.",
+            "default": "{{user}}"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the form."
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of the form."
+          },
+          "document_title": {
+            "type": "string",
+            "description": "The document title (shown in browser tab)."
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "name": "create_form",
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Create Form"
+    },
+    {
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Get a form.",
+      "inputSchema": {
+        "properties": {
+          "user_google_email": {
+            "type": "string",
+            "description": "Optional. Defaults to {{user}}; omit it.",
+            "default": "{{user}}"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "The ID of the form to retrieve."
+          }
+        },
+        "required": [
+          "form_id"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "name": "get_form",
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Get Form"
+    },
+    {
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "description": "Updates the publish settings of a form.",
+      "inputSchema": {
+        "properties": {
+          "user_google_email": {
+            "type": "string",
+            "description": "Optional. Defaults to {{user}}; omit it.",
+            "default": "{{user}}"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "The ID of the form to update publish settings for."
+          },
+          "is_published": {
+            "default": true,
+            "type": "boolean",
+            "description": "Whether the form is published and visible to responders. Defaults to True."
+          },
+          "is_accepting_responses": {
+            "default": true,
+            "type": "boolean",
+            "description": "Whether the form accepts responses. Only takes effect when the form is published. Defaults to True."
+          }
+        },
+        "required": [
+          "form_id"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "name": "set_publish_settings",
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Set Publish Settings"
+    },
+    {
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Get one response from the form.",
+      "inputSchema": {
+        "properties": {
+          "user_google_email": {
+            "type": "string",
+            "description": "Optional. Defaults to {{user}}; omit it.",
+            "default": "{{user}}"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "The ID of the form."
+          },
+          "response_id": {
+            "type": "string",
+            "description": "The ID of the response to retrieve."
+          }
+        },
+        "required": [
+          "form_id",
+          "response_id"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "name": "get_form_response",
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Get Form Response"
+    },
+    {
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "List a form's responses.",
+      "inputSchema": {
+        "properties": {
+          "user_google_email": {
+            "type": "string",
+            "description": "Optional. Defaults to {{user}}; omit it.",
+            "default": "{{user}}"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "The ID of the form."
+          },
+          "page_size": {
+            "default": 10,
+            "type": "integer",
+            "description": "Maximum number of responses to return. Defaults to 10."
+          },
+          "page_token": {
+            "type": "string",
+            "description": "Token for retrieving next page of results."
+          }
+        },
+        "required": [
+          "form_id"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "name": "list_form_responses",
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "List Form Responses"
+    },
+    {
+      "_meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "description": "Apply batch updates to a Google Form.\n\nSupports adding, updating, and deleting form items, as well as updating\nform metadata and settings. This is the primary method for modifying form\ncontent after creation.",
+      "inputSchema": {
+        "properties": {
+          "user_google_email": {
+            "type": "string",
+            "description": "Optional. Defaults to {{user}}; omit it.",
+            "default": "{{user}}"
+          },
+          "form_id": {
+            "type": "string",
+            "description": "The ID of the form to update."
+          },
+          "requests": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "description": "List of update requests to apply.\nSupported request types:\n- createItem: Add a new question or content item\n- updateItem: Modify an existing item\n- deleteItem: Remove an item\n- moveItem: Reorder an item\n- updateFormInfo: Update form title/description\n- updateSettings: Modify form settings (e.g., quiz mode)"
+          }
+        },
+        "required": [
+          "form_id",
+          "requests"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "name": "batch_update_form",
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Batch Update Form"
+    }
+  ]
+}
