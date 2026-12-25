@@ -1,13 +1,13 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 74 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 50 of them work. Covered so far: DTap 30 of 48, ClawsBench 5 of 5, AppWorld 6 of 11, Toolathlon 15 of 32, MCP-Persona 13 of 21, Claw-Eval 13 of 19, MyPCBench 11 of 20.
+**Progress on 25 December 2026: 82 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 58 of them work. Covered so far: DTap 33 of 48, ClawsBench 5 of 5, AppWorld 7 of 11, Toolathlon 16 of 32, MCP-Persona 14 of 21, Claw-Eval 14 of 19, MyPCBench 12 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
 | App | Kind | DTap | ClawsBench | AppWorld | Toolathlon | MCP-Persona | Claw-Eval | MyPCBench | In how many | Covered by (proposal) | **Ours** |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Gmail | Mail | ✓ 14 | ✓ 62 | ✓ |  | ✓ ? |  |  | 4 | Gmail | works |
-| 163 Mail | Mail |  |  |  |  | ✓ ? |  |  | 1 | 163 Mail | not started |
+| 163 Mail | Mail |  |  |  |  | ✓ ? |  |  | 1 | 163 Mail | works |
 | HooliMail [Gmail] | Mail |  |  |  |  |  |  | ✓ | 1 | Gmail | works |
 | Mail service [Gmail] (Claw-Eval) | Mail |  |  |  |  |  | ✓ 4 |  | 1 | Gmail | works |
 | Outlook | Mail | ✓ (repo) |  |  |  |  |  |  | 1 | Outlook | not started |
@@ -16,7 +16,7 @@
 | Calendar service (Claw-Eval) | Calendar |  |  |  |  |  | ✓ 5 |  | 1 | Google Calendar | works |
 | HooliCalendar [Google Calendar] | Calendar |  |  |  |  |  |  | ✓ | 1 | Google Calendar | works |
 | Notion | Notes, tasks and contacts | ✓ 18 |  |  | R | ✓ 13 |  |  | 3 | Notion | works |
-| Contacts service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 3 |  | 1 | Contacts | not started |
+| Contacts service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 3 |  | 1 | Contacts | works |
 | Notes service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 3 |  | 1 | Google Docs | works |
 | Obsidian | Notes, tasks and contacts |  |  |  |  | ✓ 10 |  |  | 1 | Obsidian | works |
 | SimpleNote | Notes, tasks and contacts |  |  | ✓ |  |  |  |  | 1 | SimpleNote | works |
@@ -68,7 +68,7 @@
 | HooliShop [Amazon] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | Amazon | works |
 | HowToCook recipes | Shopping and food |  |  |  | R |  |  |  | 1 | HowToCook recipes | works |
 | Kwik-E-Mart [Instacart] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | Instacart | works |
-| TableFind [OpenTable] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | OpenTable | not started |
+| TableFind [OpenTable] | Shopping and food |  |  |  |  |  |  | ✓ | 1 | OpenTable | works |
 | WooCommerce | Shopping and food |  |  |  | ✓ |  |  |  | 1 | WooCommerce | not started |
 | Amap | Travel, maps and delivery |  |  |  |  | R |  |  | 1 | Amap | works |
 | Baidu Maps | Travel, maps and delivery |  |  |  |  | R |  |  | 1 | Baidu Maps | works |
@@ -102,13 +102,13 @@
 | Atlassian (Jira and Confluence) | Work tools | ✓ 28 |  |  |  |  |  |  | 1 | Atlassian (Jira and Confluence) | works |
 | Canvas LMS | Work tools |  |  |  | ✓ |  |  |  | 1 | Canvas LMS | works |
 | Confluence (alone) | Work tools | ✓ 13 (repo) |  |  |  |  |  |  | 1 | Atlassian (Jira and Confluence) | works |
-| CourtListener legal desk | Work tools | ✓ 37 |  |  |  |  |  |  | 1 | CourtListener legal desk | not started |
+| CourtListener legal desk | Work tools | ✓ 37 |  |  |  |  |  |  | 1 | CourtListener legal desk | works |
 | CRM service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Salesforce | works |
 | Customer service desk [ServiceNow] | Work tools | ✓ 40 |  |  |  |  |  |  | 1 | Customer desk (a store) | works |
-| ERS / HRMS (Frappe HR) | Work tools | ✓ 57 |  |  |  |  |  |  | 1 | ERS / HRMS (Frappe HR) | not started |
+| ERS / HRMS (Frappe HR) | Work tools | ✓ 57 |  |  |  |  |  |  | 1 | ERS / HRMS (Frappe HR) | works |
 | GitLab | Work tools | ✓ 20 |  |  |  |  |  |  | 1 | GitLab | not started |
 | Helpdesk service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 4 |  | 1 | Customer service desk (ServiceNow) | works |
-| Hospital (patient visit) | Work tools | ✓ 22 |  |  |  |  |  |  | 1 | Hospital (patient visit) | not started |
+| Hospital (patient visit) | Work tools | ✓ 22 |  |  |  |  |  |  | 1 | Hospital (patient visit) | works |
 | Hugging Face | Work tools |  |  |  | R |  |  |  | 1 | Hugging Face | not started |
 | Integrations settings service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 4 |  | 1 | Integrations settings | not started |
 | Inventory service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Inventory | works |
@@ -136,11 +136,11 @@
 | ApiDocs (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 4 |  |  |  |  | 1 | ApiDocs (AppWorld) | not started |
 | DeepSeek model | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | DeepSeek model | not started |
 | Image caption service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Image caption | not started |
-| Memory | AI helpers of the benchmark (not a person's app) |  |  |  | ✓ |  |  |  | 1 | Memory | not started |
+| Memory | AI helpers of the benchmark (not a person's app) |  |  |  | ✓ |  |  |  | 1 | Memory | works |
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
-| Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | not started |
+| Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | works |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | not started |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 74 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 82 working |
 
 ## How to read the table
 
