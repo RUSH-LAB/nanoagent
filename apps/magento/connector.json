@@ -727,7 +727,7 @@
     {
       "name": "c_place_order",
       "title": "Place Order",
-      "description": "Submit the cart as a confirmed order. All prerequisites must be complete: items added, guest email set, shipping address set, shipping method selected, billing address set, payment method set. Returns order_number (the customer-facing increment ID, e.g. '000000042'). This is irreversible.",
+      "description": "Submit the cart as a confirmed order. All prerequisites must be complete: items added, guest email set, shipping address set, shipping method selected, billing address set, payment method set. Returns order_number (the customer-facing increment ID, e.g. '000000042'). c_cancel_order cancels an order before it ships, if the store allows it.",
       "inputSchema": {
         "properties": {
           "cart_id": {
@@ -1087,6 +1087,27 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "c_get_my_cart",
+      "title": "Get My Cart",
+      "description": "Get the signed-in customer's own open shopping cart, with what is in it already: its id (the cart_id that the other c_* cart tools take), items with quantity and price, coupon, addresses, shipping and payment method, totals, and what is still missing to place the order. Use this, and not c_create_cart, when the customer speaks of their cart or basket. If they have none, an empty one is made.",
+      "inputSchema": {
+        "properties": {},
+        "title": "c_get_my_cartArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "c_get_my_cartDictOutput",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
         "openWorldHint": true
       }
     }

@@ -2,9 +2,9 @@
 
 The first 16 tools (connector.json) are those of MageMCP for customers, https://github.com/magendooro/magemcp at a701402 (MIT, see
 LICENSE), names, arguments and descriptions, but for what four descriptions say of tools that are not here: its c_resolve_url,
-c_get_store_config and admin_* tools are left out. DTap's store has no tools, only a browser, and Adobe's own Shopper MCP Server publishes no
-arguments. MageMCP shows no orders and reviews to a shopper, so the last five tools are OURS, no real connector's: c_search_orders,
-c_get_order, c_cancel_order, c_get_product_reviews and c_create_product_review. MageMCP's results are kept and have more: a product its
+c_get_store_config and admin_* tools are left out. That of c_place_order names our c_cancel_order instead. DTap's store has no tools, only a browser, and Adobe's own Shopper MCP Server publishes no
+arguments. MageMCP shows a shopper no cart of their own, orders or reviews, so the last six tools are OURS, no real connector's:
+c_search_orders, c_get_order, c_cancel_order, c_get_product_reviews, c_create_product_review and c_get_my_cart. MageMCP's results are kept and have more: a product its
 variants with their SKUs, which c_add_to_cart needs, a cart its whole price and what is still missing to place the order.
 
 What the store does follows Adobe's pages, read on 2026-12-25, those of https://experienceleague.adobe.com/en/docs/commerce-admin/:
@@ -22,15 +22,16 @@ What the store does follows Adobe's pages, read on 2026-12-25, those of https://
   * marketing/merchandising/product-reviews/: a review is Pending, and seen by nobody, until the store approves it.
 
 Magento 2.4's source (github.com/magento/magento2, branch 2.4-develop) settles that a cart takes one coupon and an empty cart none
-(ApplyCouponToCart), how many are free with X bought (BuyXGetY), and that cancelling an order gives its coupon back unless it was
+(ApplyCouponToCart), how many are free with X bought (BuyXGetY), that an amount off the cart that also holds for the shipping is one
+amount, shared by the products and the shipping (Validator, CartFixedDiscount), where Adobe's page says "separately", and that cancelling an order gives its coupon back unless it was
 paid (CouponUsagesDecrement).
 
 Where nothing is documented, the choice made here is this:
 
   * now is midnight at the start of the run's date in the store's own time zone, in which all times are;
-  * the shopper is signed in. Carts are guest carts, as in MageMCP, but an order placed with the account's email is one of its orders;
-    another's is shown once, when it is placed;
-  * search finds products with any of the words, in the name first, and says how many have every word; in another order than relevance
+  * the shopper is signed in and has one open cart (c_get_my_cart), whose email is the account's and cannot be set. Those of c_create_cart
+    are guest carts, as in MageMCP. An order placed with the account's email from any cart is one of its orders; another's is shown once;
+  * search leaves out SMALL_WORDS and prices ("under $100"), finds products with any of the other words, in the name first, and says how many have every word; in another order than relevance
     only those with the most words. A price or option filter holds when a variant fits, a category has its subcategories' products;
   * a coupon that no longer fits the cart takes nothing off, which the cart says; uses per customer do not count for guests, says Adobe;
   * tax on shipping only if the store says so; an address without a tax rate has none. Every order placed here is Pending and unpaid;
@@ -52,7 +53,9 @@ include_in_menu; ``products``; maybe ``pages`` {identifier, title, content}, ``c
     category_ids say what it takes something off.
   * An order: ``number``, ``placed_at`` ("2026-02-03 14:05:00"), ``email``, ``status`` (STATUSES), ``items`` {sku, name, quantity, price each}, maybe
     with options, shipped and refunded (units), then shipping, discount, tax, paid, addresses, the methods' titles, coupon_code,
-    refunded (money) and tracking. Its totals are counted, not given. ``returns`` name the order and the ``line`` of it, from 1.
+    refunded (money) and tracking. A coupon_code may be of a coupon that is no more. Its totals are counted, not given. ``returns`` name the order and the ``line`` of it, from 1.
+  * A cart: id, ``items`` {uid, sku, quantity}, maybe what was chosen at checkout. The shopper's own has ``mine`` true, at most one. No tool
+    lists another, and nobody could tell the agent its id.
 """
 
 import base64
@@ -76,6 +79,7 @@ STATES = {
 }
 STATUSES = ("Pending", "Processing", "Complete", "Closed", "Canceled", "On Hold")
 RETURNS = ("Pending", "Authorized", "Partially Authorized", "Denied", "Return Received", "Return Partially Received", "Approved", "Rejected", "Processed and Closed", "Closed")
+SMALL_WORDS = set("a an and any at below by for from i in is me my of on or our over some that the these this to under with your".split())
 PAYMENTS = ("checkmo", "banktransfer", "cashondelivery")
 MOST = 10_000
 TEXT, FLAG, SKU = {"type": "string", "pattern": r"[^\s]"}, {"type": "boolean"}, {"type": "string", "pattern": r"^\S(.{0,62}\S)?$"}
@@ -145,7 +149,7 @@ DATA = shape(
         "carts": many(
             shape(
                 {"id": SKU, "items": many(shape({"uid": SKU, "sku": SKU, "quantity": whole(1, MOST)}))},
-                {"email": EMAIL, "coupon_code": TEXT, "shipping_address": ADDRESS, "billing_address": ADDRESS, "shipping_method": many(CODE), "payment_method": one(*PAYMENTS)},
+                {"mine": FLAG, "email": EMAIL, "coupon_code": TEXT, "shipping_address": ADDRESS, "billing_address": ADDRESS, "shipping_method": many(CODE), "payment_method": one(*PAYMENTS)},
             )
         ),
     },
@@ -161,6 +165,17 @@ def cents(amount: float) -> int:
 def part(amount: int, percent: float) -> int:
     """So many percent of an amount, rounded to the cent, halves up."""
     return int((Decimal(amount) * Decimal(str(percent)) / 100).quantize(Decimal(1), ROUND_HALF_UP))
+
+
+def share(amount: int, of: int, whole: int) -> int:
+    """The share of an amount that falls on ``of``, as it is to the whole, rounded to the cent, halves up."""
+    return (2 * amount * of + whole) // (2 * whole)
+
+
+def asked_words(search: str | None) -> str:
+    """A search without its small words and prices. When nothing is left, all is found, as without a search."""
+    text = re.sub(r"(?i)\b(under|over|below|above|than|around|about)\s+\$?\d[\d,.]*|\$\d[\d,.]*", " ", search or "")
+    return " ".join(term for term in terms(text) if term.casefold() not in SMALL_WORDS)
 
 
 def uid(*parts: object) -> str:
@@ -196,7 +211,8 @@ class Magento(App):
         skus = [thing["sku"].casefold() for product in state["products"] for thing in (product, *product.get("variants", []))]
         for what, ids in (
             *(("products", skus), ("products", [product["url_key"] for product in state["products"]]), ("categories", [category["id"] for category in state["categories"]])),
-            *((name, [thing[key].casefold() for thing in state.get(name, [])]) for name, key in (("coupons", "code"), ("orders", "number"), ("returns", "number"), ("pages", "identifier"), ("carts", "id"))),
+            *((name, [thing[key].casefold() for thing in state.get(name, [])]) for name, key in (("coupons", "code"), ("returns", "number"), ("pages", "identifier"), ("carts", "id"))),
+            ("orders", [int(order["number"]) for order in self.orders]),
             ("shipping_methods", [(method["carrier_code"], method["method_code"]) for method in store["shipping_methods"]]),
             ("tax_rates", [(rate["country"], rate.get("region")) for rate in store.get("tax_rates", [])]),
             ("returns", [request["idempotency_key"] for request in self.returns if "idempotency_key" in request]),
@@ -218,8 +234,11 @@ class Magento(App):
             self.check_order(order)
         for request in self.returns:
             order = next((order for order in self.orders if order["number"] == request["order_number"]), None)
-            if order is None or not request["items"] or any(item["line"] > len(order["items"]) for item in request["items"]) or not order["placed_at"][:10] <= date.fromisoformat(request["requested_on"]).isoformat() <= self.now:
-                raise ValueError(f"returns: {request['number']} has no such order or line, or not a day between the order and the run's date")
+            lines = [item["line"] for item in request["items"]]
+            if order is None or not lines or len(set(lines)) != len(lines) or any(item["line"] > len(order["items"]) for item in request["items"]) or not order["placed_at"][:10] <= date.fromisoformat(request["requested_on"]).isoformat() <= self.now:
+                raise ValueError(f"returns: {request['number']} has no such order or line, one twice, or not a day between the order and the run's date")
+            if any(self.excluded(order["items"][line - 1]) for line in lines):
+                raise ValueError(f"returns: {request['number']} is of a product or in a store that takes no returns")
             if any(self.returnable(order, line) < 0 for line in range(len(order["items"]))):
                 raise ValueError(f"returns: more of order {order['number']} is sent back than was shipped")
         for review in self.reviews:
@@ -228,10 +247,15 @@ class Magento(App):
         for thing in (*self.carts, *self.orders):
             if any(thing[key]["country_code"] == "US" and thing[key]["region"] not in STATES for key in ("shipping_address", "billing_address") if key in thing):
                 raise ValueError("carts and orders: the region of an address in the US is a state's code, as TX")
+        if sum(cart.get("mine", False) for cart in self.carts) > 1 or any(cart.get("mine") and cart.get("email") != state["user"]["email"] for cart in self.carts):
+            raise ValueError("carts: one at most is the shopper's own, and its email is the account's")
         for cart in self.carts:
-            uids = [item["uid"] for item in cart["items"]]
-            if any(item["sku"].casefold() not in self.sold for item in cart["items"]) or len(set(uids)) != len(uids) or cart.get("coupon_code", "").casefold() not in ("", *self.coupons) or len(cart.get("shipping_method", "12")) != 2:
-                raise ValueError(f"carts: {cart['id']} has an unknown SKU, coupon or shipping method, or a uid twice")
+            uids, own = [item["uid"] for item in cart["items"]], [item["sku"].casefold() for item in cart["items"]]
+            if not set(own) <= set(self.sold) or len({*uids}) != len(uids) or len({*own}) != len(own) or cart.get("coupon_code", "").casefold() not in ("", *self.coupons):
+                raise ValueError(f"carts: {cart['id']} has an unknown SKU or coupon, or a SKU or uid twice")
+            methods = [[method["carrier_code"], method["method_code"]] for method in store["shipping_methods"]]
+            if cart.get("payment_method") not in (None, *store["payment_methods"]) or cart.get("shipping_method") not in (None, *methods) or any(cart[key]["country_code"] not in store["countries"] for key in ("shipping_address", "billing_address") if key in cart):
+                raise ValueError(f"carts: {cart['id']} has a payment method, shipping method or country that the store does not")
 
     def check_product(self, product: dict) -> None:
         name, things = f"products: {product['sku']}", product.get("variants", [product])
@@ -267,10 +291,13 @@ class Magento(App):
 
     def check_order(self, order: dict) -> None:
         name, status, cost, items = f"orders: {order['number']}", order["status"], self.cost(order), order["items"]
-        if datetime.fromisoformat(order["placed_at"]).date() > self.today or not items or cost["discount"] > cost["subtotal"] + cost["shipping"] or cost["refunded"] > cost["total"]:
-            raise ValueError(f"{name} is from after the run's date, has no items, or more discount or refund than there is to pay")
+        new = sum(other["placed_at"][:10] == self.now for other in self.orders)
+        if str(datetime.fromisoformat(order["placed_at"])) > f"{self.now} 00:00:00" or int(order["number"]) > 10**12 + new or not items or cost["discount"] > cost["subtotal"] + cost["shipping"] or cost["refunded"] > cost["total"]:
+            raise ValueError(f"{name} is from after the start of the run's date, has a number above 10**12 or no items, or more discount or refund than there is to pay")
         if any(max(item.get("shipped", 0), item.get("refunded", 0)) > item["quantity"] for item in items) or (cost["refunded"] or any(item.get("refunded") for item in items)) and not order["paid"]:
             raise ValueError(f"{name}: more is shipped or refunded than was ordered, or refunded without being paid")
+        if cost["total"] and not cost["refunded"] and any(item.get("refunded") and item["price"] for item in items) or order.get("tracking") and not any(item.get("shipped") for item in items):
+            raise ValueError(f"{name}: units are refunded without money, or tracked without being shipped")
         shipped, refunded = any(item.get("shipped") for item in items), all(item.get("refunded", 0) == item["quantity"] for item in items)
         done = all(item.get("shipped", 0) + item.get("refunded", 0) >= item["quantity"] for item in items)
         fits = {
@@ -348,7 +375,7 @@ class Magento(App):
         return product.get("attributes", {}) | thing.get("options", {})
 
     def c_search_products(self, search: str | None, category_id: str | None, price_from: float | None, price_to: float | None, attributes: dict | None, in_stock_only: bool, store_scope: str, page_size: int, current_page: int, sort_field: str, sort_direction: str) -> dict:
-        search, sort_field, sort_direction = re.sub(r"^https?://\S*/|\.html\S*$", "", search or ""), sort_field.lower(), sort_direction.upper()
+        search, sort_field, sort_direction = asked_words(re.sub(r"^https?://\S*/|\.html\S*$", "", search or "")), sort_field.lower(), sort_direction.upper()
         low, high = 0 if price_from is None else price_from, 10**9 if price_to is None else price_to
         if not 0 <= low <= high <= 10**9:
             raise ToolError("price_from and price_to must be amounts from 0 up, the first not above the second")
@@ -478,9 +505,14 @@ class Magento(App):
                 methods.append((method, price))
         chosen = next((row for row in methods if [row[0]["carrier_code"], row[0]["method_code"]] == cart.get("shipping_method")), None)
         shipping = chosen[1] if chosen else 0
-        if coupon and coupon.get("apply_to_shipping"):
-            discount += part(shipping, coupon["amount"]) if coupon["type"] == "percent" else min(shipping, cents(coupon["amount"]))
-        goods = subtotal - (self.off(coupon, lines) if coupon else 0)
+        goods = subtotal - discount
+        if shipping and coupon and coupon.get("apply_to_shipping"):
+            amount = cents(coupon["amount"])
+            if coupon["type"] == "cart_fixed":
+                fits = sum(self.final(thing) * quantity for product, thing, quantity in lines if self.matches(coupon, product, thing))
+                goods = subtotal - min(fits, share(amount, fits, fits + shipping))
+                amount = min(amount - subtotal + goods, share(amount, shipping, subtotal + shipping))
+            discount = subtotal - goods + (part(shipping, coupon["amount"]) if coupon["type"] == "percent" else min(shipping, amount))
         rates = {rate.get("region"): rate["percent"] for rate in store.get("tax_rates", []) if address and rate["country"] == address["country_code"]}
         percent = rates.get(address["region"], rates.get(None, 0)) if address else 0
         tax = part(goods + (subtotal + shipping - discount - goods if store.get("tax_on_shipping") else 0), percent)
@@ -516,13 +548,20 @@ class Magento(App):
             "available_payment_methods": [{"code": code, "title": title} for code, title in self.state["store"]["payment_methods"].items()], "missing_to_place_order": self.missing(cart, cost),
         }
 
-    def c_create_cart(self, store_scope: str) -> dict:
+    def new_cart(self, **own: str | bool) -> dict:
         ids = {cart["id"] for cart in self.carts}
         while (cart_id := f"cart{self.new_number():08}") in ids:
             pass
         self.carts = self.state.setdefault("carts", [])
-        self.carts.append({"id": cart_id, "items": []})
-        return {"cart_id": cart_id}
+        self.carts.append({"id": cart_id, "items": [], **own})
+        return self.carts[-1]
+
+    def c_create_cart(self, store_scope: str) -> dict:
+        return {"cart_id": self.new_cart()["id"]}
+
+    def c_get_my_cart(self) -> dict:
+        """As customerCart (developer.adobe.com/commerce/webapi/graphql/schema/customer/queries/cart), it makes an empty one when there is none."""
+        return self.shown(next((cart for cart in self.carts if cart.get("mine")), None) or self.new_cart(mine=True, email=self.state["user"]["email"]))
 
     def c_get_cart(self, cart_id: str, store_scope: str) -> dict:
         return self.shown(self.cart(cart_id))
@@ -579,8 +618,11 @@ class Magento(App):
         return email
 
     def c_set_guest_email(self, cart_id: str, email: str, store_scope: str) -> dict:
-        self.cart(cart_id)["email"] = self.email(email)
-        return {"email": email}
+        cart = self.cart(cart_id)
+        if cart.get("mine") and email.casefold() != cart["email"].casefold():
+            raise ToolError(f"The request is not allowed for logged in customers: this is the customer's own cart, and its email is the account's, {cart['email']}")
+        cart["email"] = cart["email"] if cart.get("mine") else self.email(email)
+        return {"email": cart["email"]}
 
     def address(self, given: dict) -> dict:
         country, region = given["country_code"].upper(), given["region"]
@@ -707,6 +749,7 @@ class Magento(App):
                 raise ToolError(f"{name} must be a date, as 2026-02-28") from None
         if date_from and date_to and date_from > date_to:
             raise ToolError("date_from is after date_to")
+        search = asked_words(search)
         named = {known.casefold(): known for known in STATUSES} | {"cancelled": "Canceled", "completed": "Complete", "onhold": "On Hold", "holded": "On Hold"}
         if status is not None and status.casefold() not in named:
             raise ToolError(f"status must be one of {', '.join(STATUSES)}")
@@ -714,9 +757,9 @@ class Magento(App):
         for order in self.mine():
             texts = [order["number"], order["number"].lstrip("0"), *(text for item in order["items"] for text in (item["sku"], item["name"], *item.get("options", {}).values()))]
             if (date_from or "") <= order["placed_at"][:10] <= (date_to or "9") and (status is None or order["status"] == named[status.casefold()]):
-                found.append((hits(search or "", *texts), order))
+                found.append((hits(search, *texts), order))
         most = max((count for count, _ in found), default=0)
-        found = [order for count, order in found if count == most and (count or not terms(search or ""))]
+        found = [order for count, order in found if count == most and (count or not terms(search))]
         shown, info = page(found, page_size, current_page)
         rows = []
         for order in shown:
@@ -789,10 +832,10 @@ class Magento(App):
     # Reviews.
 
     def c_get_product_reviews(self, sku: str, search: str | None, page_size: int, current_page: int) -> dict:
-        product = self.product(sku)
+        product, search = self.product(sku), asked_words(search)
         own = [review for review in reversed(self.reviews) if review["sku"].casefold() == product["sku"].casefold()]
         published = sorted((review for review in own if review["status"] == "Approved"), key=lambda review: review["date"], reverse=True)
-        found = [review for review in published if not terms(search or "") or hits(search, review["summary"], review["text"], review["nickname"])]
+        found = [review for review in published if not terms(search) or hits(search, review["summary"], review["text"], review["nickname"])]
         shown, info = page(found, page_size, current_page)
         waiting = sum(review["status"] == "Pending" and review.get("by_user", False) for review in own)
         return {
