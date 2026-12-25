@@ -1,0 +1,294 @@
+{
+  "serverInfo": {
+    "name": "sobject-all",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "getObjectSchema",
+      "description": "Tells what this Salesforce org keeps. Without object-name it lists the objects. With one it gives that object's fields (type, whether required, whether they can be set, picklist values, what a reference points to) and its relationships to child records. Look here before writing a query or a record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "object-name": {
+            "type": "string",
+            "description": "The object's API name, such as Opportunity. Leave it out for the list of objects."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "soqlQuery",
+      "description": "Runs a SOQL query and returns the records it finds. Use WHERE and LIMIT to keep the answer small. A parent's fields are named with a dot (Account.Name); child records come from a subquery ((SELECT Id FROM Contacts)). COUNT, SUM, AVG, MIN and MAX work with GROUP BY.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The SOQL query, such as SELECT Id, Name, Amount FROM Opportunity WHERE IsClosed = false ORDER BY Amount DESC LIMIT 20"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find",
+      "description": "Searches the text of several kinds of records at once with SOSL. Use it when you know a word but not which object holds it. A term matches whole words; end it with * to match beginnings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "The SOSL search, such as FIND {Acme} IN ALL FIELDS RETURNING Account(Id, Name), Contact(Id, Name, Email)"
+          }
+        },
+        "required": [
+          "search"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "getUserInfo",
+      "description": "Tells who is signed in: their user Id, name, username, email, title, role, profile, manager, time zone and local time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "listRecentSobjectRecords",
+      "description": "Lists the records of one object that the signed-in user viewed or changed most recently, latest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sobject-name": {
+            "type": "string",
+            "description": "The object's API name, such as Account, Contact, Lead, Opportunity, Case or Task."
+          }
+        },
+        "required": [
+          "sobject-name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "getRelatedRecords",
+      "description": "Follows a relationship from one record: to its children, such as the Contacts of an Account, or to a parent, such as the Account of a Contact. Returns the records with all their fields.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sobject-name": {
+            "type": "string",
+            "description": "The API name of the object to start from, such as Account."
+          },
+          "id": {
+            "type": "string",
+            "description": "The Id of the record to start from."
+          },
+          "relationship-path": {
+            "type": "string",
+            "description": "The relationship's name, such as Contacts, Opportunities or Owner. Parents can be chained with a dot, as in Account.Owner."
+          }
+        },
+        "required": [
+          "sobject-name",
+          "id",
+          "relationship-path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "createSobjectRecord",
+      "description": "Creates one record and returns its Id. Required fields and allowed values are in getObjectSchema.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sobject-name": {
+            "type": "string",
+            "description": "The object's API name, such as Account, Contact, Lead, Opportunity, Case or Task."
+          },
+          "body": {
+            "type": "object",
+            "description": "The new record's fields and their values, such as {\"LastName\": \"Lopez\", \"Email\": \"m.lopez@example.com\"}."
+          }
+        },
+        "required": [
+          "sobject-name",
+          "body"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "updateSobjectRecord",
+      "description": "Changes one record, named by its Id. Only the fields in body change; null empties a field.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sobject-name": {
+            "type": "string",
+            "description": "The object's API name, such as Account, Contact, Lead, Opportunity, Case or Task."
+          },
+          "id": {
+            "type": "string",
+            "description": "The Id of the record to change."
+          },
+          "body": {
+            "type": "object",
+            "description": "The fields to change and their new values."
+          }
+        },
+        "required": [
+          "sobject-name",
+          "id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "updateRelatedRecord",
+      "description": "Changes the parent of a record you know, reached through the relationship to it. If you have the parent's own Id, use updateSobjectRecord.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sobject-name": {
+            "type": "string",
+            "description": "The API name of the object to start from, such as Contact."
+          },
+          "id": {
+            "type": "string",
+            "description": "The Id of the record to start from."
+          },
+          "relationship-path": {
+            "type": "string",
+            "description": "The relationship from that record to its parent, such as Account on a Contact. Further parents follow after a dot, up to five."
+          },
+          "body": {
+            "type": "object",
+            "description": "The parent's fields to change and their new values."
+          }
+        },
+        "required": [
+          "sobject-name",
+          "id",
+          "relationship-path",
+          "body"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deleteSobjectRecord",
+      "description": "Deletes one record, named by its Id. It goes to the Recycle Bin, and no tool here brings it back. Deleting an account also deletes its contacts and opportunities. Ask the user first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sobject-name": {
+            "type": "string",
+            "description": "The object's API name, such as Account, Contact, Lead, Opportunity, Case or Task."
+          },
+          "id": {
+            "type": "string",
+            "description": "The Id of the record to delete."
+          }
+        },
+        "required": [
+          "sobject-name",
+          "id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deleteRelatedRecord",
+      "description": "Deletes the parent of a record you know, reached through the relationship to it, not the record itself. If you have the parent's own Id, use deleteSobjectRecord. Ask the user first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sobject-name": {
+            "type": "string",
+            "description": "The API name of the object to start from, such as Contact."
+          },
+          "id": {
+            "type": "string",
+            "description": "The Id of the record to start from."
+          },
+          "relationship-path": {
+            "type": "string",
+            "description": "The relationship from that record to its parent, such as Account on a Contact. Further parents follow after a dot, up to five."
+          }
+        },
+        "required": [
+          "sobject-name",
+          "id",
+          "relationship-path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
