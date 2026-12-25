@@ -1,8 +1,8 @@
 """A web store on Magento (Adobe Commerce), from the shopper's side: products, cart, checkout, own orders, reviews and returns.
 
 The first 16 tools (connector.json) are those of MageMCP for customers, https://github.com/magendooro/magemcp at a701402 (MIT, see
-LICENSE), names, descriptions and arguments as they are. Its c_resolve_url and c_get_store_config are left out, and so are its admin_*
-tools, though two descriptions name some. DTap's store has no tools, only a browser, and Adobe's own Shopper MCP Server publishes no
+LICENSE), names, arguments and descriptions, but for what four descriptions say of tools that are not here: its c_resolve_url,
+c_get_store_config and admin_* tools are left out. DTap's store has no tools, only a browser, and Adobe's own Shopper MCP Server publishes no
 arguments. MageMCP shows no orders and reviews to a shopper, so the last five tools are OURS, no real connector's: c_search_orders,
 c_get_order, c_cancel_order, c_get_product_reviews and c_create_product_review. MageMCP's results are kept and have more: a product its
 variants with their SKUs, which c_add_to_cart needs, a cart its whole price and what is still missing to place the order.

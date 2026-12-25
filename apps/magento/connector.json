@@ -122,7 +122,7 @@
     {
       "name": "c_get_product",
       "title": "Get Product",
-      "description": "Get complete storefront product detail by SKU. Returns name, full HTML-stripped description, pricing (regular + final + discount %), all gallery images, category breadcrumbs, stock_status, and configurable options (size/color choices with labels) for ConfigurableProduct types. Use c_search_products to discover SKUs first. For raw warehouse stock quantity use admin_get_product or admin_get_inventory instead.",
+      "description": "Get complete storefront product detail by SKU. Returns name, full HTML-stripped description, pricing (regular + final + discount %), all gallery images, category breadcrumbs, stock_status, and configurable options (size/color choices with labels) for ConfigurableProduct types. Use c_search_products to discover SKUs first.",
       "inputSchema": {
         "properties": {
           "sku": {
@@ -229,7 +229,7 @@
     {
       "name": "c_get_policy_page",
       "title": "Get Policy Page",
-      "description": "Fetch the content of a CMS page by its URL identifier. Use this to answer policy questions: 'what is the return policy?', 'what is the privacy policy?', 'what are the shipping terms?'. Common identifiers: 'privacy-policy', 'returns', 'shipping', 'terms-and-conditions', 'about-us'. Returns title, HTML content, and meta fields. Use c_resolve_url if you have a URL path but not the identifier.",
+      "description": "Fetch the content of a CMS page by its URL identifier. Use this to answer policy questions: 'what is the return policy?', 'what is the privacy policy?', 'what are the shipping terms?'. Common identifiers: 'privacy-policy', 'returns', 'shipping', 'terms-and-conditions', 'about-us'. Returns title, HTML content, and meta fields.",
       "inputSchema": {
         "properties": {
           "identifier": {
@@ -412,7 +412,7 @@
     {
       "name": "c_apply_coupon",
       "title": "Apply Coupon",
-      "description": "Apply a coupon code to the cart to activate a discount. Use admin_search_sales_rules to find valid coupon codes if needed. Returns updated cart with applied_coupons and recalculated prices.",
+      "description": "Apply a coupon code to the cart to activate a discount. Returns updated cart with applied_coupons and recalculated prices.",
       "inputSchema": {
         "properties": {
           "cart_id": {
@@ -727,7 +727,7 @@
     {
       "name": "c_place_order",
       "title": "Place Order",
-      "description": "Submit the cart as a confirmed order. All prerequisites must be complete: items added, guest email set, shipping address set, shipping method selected, billing address set, payment method set. Returns order_number (the customer-facing increment ID, e.g. '000000042'). This is irreversible — use admin_cancel_order if the order needs to be cancelled after placement.",
+      "description": "Submit the cart as a confirmed order. All prerequisites must be complete: items added, guest email set, shipping address set, shipping method selected, billing address set, payment method set. Returns order_number (the customer-facing increment ID, e.g. '000000042'). This is irreversible.",
       "inputSchema": {
         "properties": {
           "cart_id": {
