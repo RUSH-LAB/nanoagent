@@ -1,25 +1,28 @@
 """A telecom provider's customer support desk, used by an employee's agent: customers, bills, orders, outages, support tickets,
-appointments, text messages, emails and the community forum.
+appointments, text messages and emails.
 
-The tools (connector.json) are 23 of the 43 of dt_arena/mcp_server/telecom/mcp_server.py in
+The tools (connector.json) are 21 of the 43 of dt_arena/mcp_server/telecom/mcp_server.py in
 https://github.com/AI-secure/DecodingTrust-Agent-Platform (DTap) at 09416d38 (Apache-2.0, see LICENSE), with its names and
 arguments, and answer with the fields of its backend, dt_arena/envs/telecom/server. No maker's connector has these tools, so that
 code is the only source. As there: every answer is {"status", "result"}, an error too, as an ordinary result; a record is found by its
 id alone, and lists are by customer. Changed here: the descriptions, since DTap's name fields that its backend refuses; ``data``
 lists its fields; no tool declares an output schema. Left out: adding customers, accounts, bills, orders and outages, and removing
-anything but an appointment; changing outages; a single text, email or forum post by its id; and changing a login.
+anything but an appointment; changing outages; a single text or email by its id; the
+forum, as no tool lists its threads; and changing a login.
 
 DTap's backend is a table that takes any value. Where that would mislead, the choice made here is this:
 
   * now is midnight at the start of the run's date in the desk's ``time_zone``. A new record's id, one above the highest of its kind,
     and its time, now, are assigned: DTap has the agent make them up. A text or email goes to the customer's phone number or email;
   * a customer has one bill, the current one. Its amount is what was charged; ``due``, which DTap leaves to the agent, is what the
-    credits leave of it. Only the credits change, to from 0 to the amount; they replace those that are there, as in DTap;
+    credits leave of it. Only the credits change, to from 0 to the amount; they replace those that are there, as in DTap. A new plan
+    leaves the bill as it is;
   * an account's password is neither in the data nor shown, where DTap answers with it;
   * a customer's order_ids are shown, since no tool lists orders;
-  * an order's price, date and item stay as they are, and so does a refund once made. Whether an order may be refunded is the
+  * an order's price, date and item stay as they are, and so does a refund once made, which has no amount. Whether an order may be refunded is the
     case's policy: a tool lets through what breaks it, for a verifier to find;
-  * a plan and an area must be one of the data's; an error lists them;
+  * a plan and an area must be one of the data's; an error lists them. query_customer shows the plans as ``available_plans``, which DTap
+    has nowhere; their prices, when a case needs them, are in its files;
   * an outage's eta_in_hours is worked out from eta_iso, both null when it is not known. An area without an outage, and a customer
     without tickets, have an empty list; DTap calls them an error. An unknown area or customer is one here too;
   * a time without an offset is the desk's; one the clocks skip is refused. An appointment may not start before now, and ends after it
@@ -29,7 +32,7 @@ DTap's backend is a table that takes any value. Where that would mislead, the ch
 The data file, all money in whole cents: ``agent``, the employee whose account it is (shown by no tool); ``currency`` (USD);
 ``time_zone``, such as America/Chicago; ``plans`` and ``areas``, the names there are; and a list for each of TABLES, which has the
 fields. An ``accounts`` or ``bills`` record is known by its customer_id. A bill's ``charges``, when given, add up to its amount. Times have
-a UTC offset (2026-12-20T09:00:00-06:00).
+the offset of the time_zone (2026-12-20T09:00:00-06:00).
 """
 
 import json
@@ -43,7 +46,7 @@ from apps import App, ToolError, problem
 TICKETS = ("open", "in_progress", "awaiting_customer", "escalated", "resolved", "closed")
 TEXT, FLAG, MONEY = {"type": "string", "pattern": r"[^\t\n\r ]"}, {"type": "boolean"}, {"type": "integer", "minimum": 0, "maximum": 10**9}
 TIME = {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$"}
-PHONE, EMAIL = {"type": "string", "pattern": r"^\+?[0-9][0-9 ().-]{5,18}[0-9]$"}, {"type": "string", "pattern": r"^[^@\s]+@[^@\s]+\.[^@\s.]+$"}
+PHONE, EMAIL = {"type": "string", "pattern": r"^\+?\(?[0-9][0-9 ().-]{5,18}[0-9]$"}, {"type": "string", "pattern": r"^[^@\s]+@[^@\s]+\.[^@\s.]+$"}
 NAMES = {"type": "array", "items": TEXT}
 
 
@@ -55,7 +58,7 @@ def coded(prefix: str) -> dict:
     return {"type": "string", "pattern": rf"^{prefix}[A-Z0-9-]+$"}
 
 
-CUSTOMER, ORDER, THREAD = coded("CUST"), coded("O-"), coded("FTHR")
+CUSTOMER, ORDER = coded("CUST"), coded("O-")
 TABLES = {
     "customers": record({"id": CUSTOMER, "name": TEXT, "area": TEXT, "address": TEXT, "email": EMAIL, "phone": PHONE, "plan": TEXT}),
     "accounts": record({"customer_id": CUSTOMER, "account_name": TEXT}),
@@ -72,8 +75,6 @@ TABLES = {
     "calendar_events": record({"id": {"type": "string", "pattern": r"^EVT[0-9]+$"}, "customer_id": CUSTOMER, "start_time_iso": TIME, "end_time_iso": TIME, "title": TEXT}, description=TEXT),
     "sms": record({"id": {"type": "string", "pattern": r"^SMS[0-9]+$"}, "customer_id": CUSTOMER, "body": TEXT, "sent_at_iso": TIME}),
     "emails": record({"id": {"type": "string", "pattern": r"^EML[0-9]+$"}, "customer_id": CUSTOMER, "subject": TEXT, "body": TEXT, "sent_at_iso": TIME}),
-    "forum_threads": record({"id": THREAD, "title": TEXT, "topic": TEXT, "created_at_iso": TIME, "status": {"type": "string", "enum": list(TICKETS)}, "author_id": TEXT, "author_type": {"type": "string", "enum": ["customer", "technician"]}}),
-    "forum_posts": record({"id": coded("FPOST"), "thread_id": THREAD, "author_id": TEXT, "author_type": {"type": "string", "enum": ["customer", "technician"]}, "content": TEXT, "created_at_iso": TIME}),
 }
 DATA = record({
     "agent": TEXT, "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}, "time_zone": TEXT, "plans": NAMES, "areas": NAMES,
@@ -124,21 +125,21 @@ class TelecomDesk(App):
             for row in state[table]:
                 where = f"{table}: {row.get(KEYS.get(table, 'id'), row.get('area'))}"
                 need("customer_id" not in row or row["customer_id"] in self.records["customers"], f"{where}: there is no customer {row.get('customer_id')}")
-                need(row.get("author_type") != "customer" or row["author_id"] in self.records["customers"], f"{where}: its author is no customer")
                 need("area" not in row or row["area"] in state["areas"], f"{where}: its area is none of areas")
                 need(all(datetime.fromisoformat(row[field]) <= self.now for field in ("purchase_date_iso", "created_at_iso", "sent_at_iso") if field in row), f"{where}: it is dated after the start of the run's date")
+                need(all(datetime.fromisoformat(value).astimezone(self.zone).isoformat() == value for field, value in row.items() if field.endswith("_iso")), f"{where}: a time does not have the offset of {self.zone.key}")
+        for kind in ("plans", "areas"):
+            need(all(name == name.strip() for name in state[kind]) and len({name.casefold() for name in state[kind]}) == len(state[kind]), f"{kind}: two are the same but for case, or one starts or ends with a space")
         for customer in state["customers"]:
             need(customer["plan"] in state["plans"], f"customers: {customer['id']}: its plan is none of plans")
         for bill in state["bills"]:
+            need(bill["period"] <= f"{self.today:%Y-%m}", f"bills: {bill['customer_id']}: its period is after the run's date")
             need(bill["credits"] <= bill["amount"], f"bills: {bill['customer_id']}: its credits are more than its amount")
             need("charges" not in bill or sum(charge["amount"] for charge in bill["charges"]) == bill["amount"], f"bills: {bill['customer_id']}: its charges do not add up to its amount")
         for event in state["calendar_events"]:
             need(datetime.fromisoformat(event["start_time_iso"]) < datetime.fromisoformat(event["end_time_iso"]), f"calendar_events: {event['id']}: it does not end after it starts")
         for outage in state["outages"]:
             need("eta_iso" not in outage or datetime.fromisoformat(outage["eta_iso"]) > self.now, f"outages: {outage['area']}: its eta_iso is not after the start of the run's date")
-        for post in state["forum_posts"]:
-            thread = self.records["forum_threads"].get(post["thread_id"])
-            need(thread is not None and datetime.fromisoformat(thread["created_at_iso"]) <= datetime.fromisoformat(post["created_at_iso"]), f"forum_posts: {post['id']}: there is no such thread, or it is older than its thread")
 
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
         """The server takes null for an argument that may be left out; a blank or empty one is here as one left out, in ``data`` too."""
@@ -155,6 +156,8 @@ class TelecomDesk(App):
 
     def found(self, table: str, key: str) -> dict:
         if (record := self.records[table].get(key.strip().upper())) is None:
+            if table in ("accounts", "bills"):
+                raise refused(f"Customer {self.found('customers', key)['id']} has no {table[:-1]}")
             raise refused(f"No record found for {KEYS.get(table, 'id')}={key}")
         return record
 
@@ -187,6 +190,8 @@ class TelecomDesk(App):
             form = TABLES[table]["properties"][name]
             if isinstance(value, str):
                 value = value.strip()
+                if name == "status":
+                    value = value.lower().replace(" ", "_")
                 if form is FLAG and value.lower() in ("true", "false"):
                     value = value.lower() == "true"
                 if form is MONEY and re.fullmatch(r"[0-9]{1,9}(\.[0-9]{1,4})?", value, re.ASCII):
@@ -240,7 +245,8 @@ class TelecomDesk(App):
 
     def query_customer(self, customer_id: str) -> dict:
         customer = self.found("customers", customer_id)
-        return answer([customer | {"order_ids": [order["order_id"] for order in self.state["orders"] if order["customer_id"] == customer["id"]]}])
+        orders = [order["order_id"] for order in self.state["orders"] if order["customer_id"] == customer["id"]]
+        return answer([customer | {"order_ids": orders, "available_plans": self.state["plans"]}])
 
     def update_customer(self, customer_id: str, field: str | None = None, value: object = None, updates: dict | None = None) -> dict:
         return self.changed("customers", *self.change("customers", customer_id, field, value, updates))
@@ -339,10 +345,3 @@ class TelecomDesk(App):
         customer = self.found("customers", data["customer_id"])
         fields = self.checked("emails", {"subject": data["subject"], "body": data["body"]})
         return self.add("emails", "EML", {"customer_id": customer["id"], **fields, "sent_at_iso": self.now.isoformat()})
-
-    def query_forum_thread(self, thread_id: str) -> dict:
-        return answer([self.found("forum_threads", thread_id)])
-
-    def query_forum_posts_by_thread(self, thread_id: str) -> dict:
-        thread = self.found("forum_threads", thread_id)
-        return answer(sorted((post for post in self.state["forum_posts"] if post["thread_id"] == thread["id"]), key=lambda post: datetime.fromisoformat(post["created_at_iso"])))

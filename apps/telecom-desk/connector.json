@@ -6,7 +6,7 @@
   "tools": [
     {
       "name": "query_customer",
-      "description": "Look up a customer by customer ID: name, service area, address, email, phone number, current plan, and the IDs of the customer's orders.",
+      "description": "Look up a customer by customer ID: name, service area, address, email, phone number, current plan, the plans available to switch to, and the IDs of the customer's orders.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -22,7 +22,7 @@
     },
     {
       "name": "update_customer",
-      "description": "Change a customer's record by customer ID: move service to a new address, switch or upgrade the plan, correct the name, email, phone number or area.",
+      "description": "Change a customer's record by customer ID: move service to a new address, switch or upgrade the plan, correct the name, email, phone number or area. A new plan does not change the current bill.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -475,38 +475,6 @@
         },
         "required": [
           "data"
-        ]
-      }
-    },
-    {
-      "name": "query_forum_thread",
-      "description": "Look up a thread of the customer community forum by thread ID: title, topic, status, author and creation time.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "thread_id": {
-            "type": "string",
-            "description": "The forum thread ID, such as FTHR001"
-          }
-        },
-        "required": [
-          "thread_id"
-        ]
-      }
-    },
-    {
-      "name": "query_forum_posts_by_thread",
-      "description": "List all posts in a forum thread, sorted by creation time.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "thread_id": {
-            "type": "string",
-            "description": "The forum thread ID, such as FTHR001"
-          }
-        },
-        "required": [
-          "thread_id"
         ]
       }
     }
