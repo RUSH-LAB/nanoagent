@@ -27,8 +27,8 @@ What PayPal does follows its own API descriptions, https://github.com/paypal/pay
     fee, and the fees of the payment are not returned;
   * customer_disputes_v1: accepting a claim closes the dispute in the customer's favor and refunds the disputed amount;
   * reporting_transactions_v1: at most 31 days at once, the last 3 years; S successful, P pending, D denied, V fully refunded.
-    developer.paypal.com/docs/transaction-search/transaction-event-codes: T0006 is a checkout payment, T0007 one of an invoice or button, T0002
-    of a subscription, T1107 a refund. Who paid is not in the list, since the toolkit does not ask PayPal for it;
+    developer.paypal.com/docs/transaction-search/transaction-event-codes: T0006 is a checkout payment, T0007 one of an
+    invoice or button, T0002 of a subscription, T1107 a refund. Who paid is not in the list, since the toolkit does not ask;
   * shipping_shipment_tracking_v1: the statuses; a tracking number needs its carrier, by PayPal's code;
   * billing_subscriptions_v1: only an ACTIVE or SUSPENDED subscription can be cancelled, with a reason of 128 characters;
   * developer.paypal.com/api/rest/reference/currency-codes: the currencies, of which HUF, JPY and TWD have no decimals.
@@ -41,11 +41,13 @@ Where PayPal documents nothing, or its descriptions disagree, the choice made he
     search for only such statuses is refused with those there are. It has one recipient, though the tool speaks of several,
     a total above zero, and no due date when made here, since the tool takes none. A number may not be used twice; the first
     is 0001. Each line is rounded to the cent, half up. PAY_BY_BANK is not offered;
-  * recording a PAYPAL payment ties the invoice to a payment received, which has to be of the same amount; refunding that
-    payment makes the invoice REFUNDED or PARTIALLY_REFUNDED, and nothing becomes due again;
+  * recording a PAYPAL payment ties the invoice to a payment received, which has to be of the same amount and not
+    refunded, even in part; refunding it later makes the invoice REFUNDED or PARTIALLY_REFUNDED, and nothing becomes due
+    again. A payment may be dated before its invoice, as a deposit is;
   * searching an invoice by names, email, number or reference finds a part, whatever its case, accents and punctuation; dates
-    and amounts include both ends, and a range with one end is refused, where the toolkit drops it in silence; a payment's time is the start of its day. Invoices, plans and disputes are listed newest
-    first, transactions oldest first. Disputes are listed however old, and their pages work, which PayPal's API numbers not;
+    and amounts include both ends, and a range with one end is refused, where the toolkit drops it in silence;
+    a payment's time is the start of its day. Invoices, plans and disputes are listed newest first, transactions oldest
+    first. Disputes are listed however old, and their pages work, which PayPal's API numbers not;
   * an order's itemTotal must be its cost times quantity, with or without tax, and its notes are refused, for the toolkit
     drops them. Capturing takes the fee the data gives;
   * any payment received can be refunded by its transaction ID, whatever the balance, which no tool shows. A refund of all that
@@ -54,6 +56,7 @@ Where PayPal documents nothing, or its descriptions disagree, the choice made he
   * a range over 31 days is refused, where the toolkit moves its start in silence, and one end alone asks for the 31 days beside
     it. A search by ID ignores the status, whose default would hide a refunded payment;
   * a second shipment with the same number, an order that is not the transaction's, and carriers not in CARRIERS are refused;
+  * an empty note_to_payer or new_tracking_number is one not given;
   * a cancelled subscription has no next billing; its cycles are not shown.
 
 The data file. Money is a whole number of the currency's smallest unit (cents, yen), below zero only in transactions; times are
@@ -68,8 +71,10 @@ merchant_id}, and maybe these lists, as DATA names their fields:
   * ``invoices``: ``primary_recipients`` and ``invoicer`` as the API has them. ``payments`` are those recorded, {payment_id, method,
     date, amount}; a PAYPAL one's payment_id is its transaction, of the same amount and day, no other invoice's. ``status`` must be
     what the payments and refunds make it. ``notices`` are the emails sent: a verifier finds there the note and subject given.
-  * ``disputes``: of a payment received; a resolved one has ``outcome``, and one RESOLVED_BUYER_FAVOUR ``refund_id``.
-  * ``shipments`` of payments received, ``plans`` with their price in ``cycles``, and ``subscriptions``, whose payments are the T0002s.
+  * ``disputes``: of a payment received; a resolved one has ``outcome``, and one RESOLVED_BUYER_FAVOUR ``refund_id``, of a
+    refund of its amount or more, made while it was open.
+  * ``shipments`` of payments received, ``plans`` with their price in ``cycles``, and ``subscriptions``, whose payments are the T0002s:
+    each is a cycle's price, with tax, times the quantity, and may have the setup fee added, or be only that.
 """
 
 import json
@@ -396,12 +401,14 @@ class PayPal(App):
         payments = [payment["payment_id"] for invoice in self.state.get("invoices", []) for payment in invoice.get("payments", [])]
         parcels = [(parcel["transaction_id"], parcel["tracking_number"]) for parcel in self.state.get("shipments", [])]
         argued = [dispute["transaction_id"] for dispute in self.state.get("disputes", []) if dispute["status"] != "RESOLVED"]
+        settled = [dispute["refund_id"] for dispute in self.state.get("disputes", []) if "refund_id" in dispute]
         for what, those in (("two invoices have the same number", numbers), ("a payment is recorded twice", payments), ("a shipment is there twice", parcels),
-                ("two open disputes are of one transaction", argued)):
+                ("two open disputes are of one transaction", argued), ("two disputes have the same refund", settled)):
             if len(set(those)) != len(those):
                 raise ValueError(what)
-        if strange := [transaction for transaction, _ in parcels if not self.arrived(transaction)]:
-            raise ValueError(f"shipments: not a payment received: {strange}")
+        for parcel in self.state.get("shipments", []):
+            if not (payment := self.arrived(parcel["transaction_id"])) or parcel["update_time"] < payment["time"]:
+                raise ValueError(f"shipments: {parcel['tracking_number']}: it is not of a payment received, or was updated before the payment")
         if not re.fullmatch(EMAIL, self.state["user"]["email"]):
             raise ValueError("user: email is not an email address")
 
@@ -418,6 +425,8 @@ class PayPal(App):
             return "amount is zero, or it has one of reference_id and reference_type without the other"
         if kind and reference not in self.tables[{"ODR": "orders", "TXN": "transactions", "SUB": "subscriptions"}[kind]]:
             return f"reference_id: there is no {reference}"
+        if row.get("fee", 0) > abs(row["amount"]):
+            return "its fee is more than its amount"
         if kind == "ODR" and self.tables["orders"][reference].get("capture_id") != row["id"]:
             return "its order's capture_id is another"
         if row.get("invoice_id") in self.tables["invoices"] and self.tied.get(reference if row["event_code"] == "T1107" else row["id"], {}).get("id") != row["invoice_id"]:
@@ -463,15 +472,25 @@ class PayPal(App):
                 return "a PAYPAL payment is a transaction received, with its amount, currency and day"
         if self.due(row) < 0 or status != self.settled(row):
             return f"its status, {status}, and payments do not agree: {self.settled(row)} is what they make it"
+        notices = row.get("notices", [])
+        days = Counter(notice["time"][:10] for notice in notices if notice["type"] == "REMIND")
+        # When each kind can have been sent, the first and the last time; none of a kind that is not here.
+        spans = {"SEND": (row["create_time"], sent or self.now)} if status != "DRAFT" else {}
+        spans |= {"REMIND": (sent, cancelled or self.now)} if sent and status != "SHARED" else {}
+        spans |= {"CANCEL": (cancelled, cancelled)} if cancelled else {}
+        if any(notice["type"] not in spans or not spans[notice["type"]][0] <= notice["time"] <= spans[notice["type"]][1] for notice in notices) or max(days.values(), default=0) > REMINDERS_A_DAY:
+            return f"its notices do not fit its status and times, or are more than {REMINDERS_A_DAY} reminders in a day"
         return None
 
     def wrong_dispute(self, row: dict) -> str | None:
         payment, resolved = self.arrived(row["transaction_id"]), row["status"] == "RESOLVED"
         if not payment or not payment["time"] <= row["create_time"] <= row["update_time"] or row["amount"] > payment["amount"] or not resolved and row["amount"] > self.left(payment):
             return "it must be of an earlier payment received, and an open one of no more than is left of it"
-        refunds = {refund["id"] for refund in self.refunds.get(payment["id"], [])}
+        refunds = {refund["id"] for refund in self.refunds.get(payment["id"], []) if -refund["amount"] >= row["amount"] and row["create_time"] <= refund["time"] <= row["update_time"]}
         if resolved != ("outcome" in row) or (row.get("outcome") == "RESOLVED_BUYER_FAVOUR") != ("refund_id" in row) or "refund_id" in row and row["refund_id"] not in refunds:
-            return "a RESOLVED one has outcome, and one RESOLVED_BUYER_FAVOUR refund_id, a refund of its payment"
+            return "a RESOLVED one has outcome, and one RESOLVED_BUYER_FAVOUR refund_id, a refund of its payment, of its amount or more, made while it was open"
+        if any(not payment["time"] <= said["time"] <= row["update_time"] for said in row.get("messages", [])):
+            return "a message is from before the payment, or after update_time"
         due = {"WAITING_FOR_SELLER_RESPONSE": "seller_response_due", "WAITING_FOR_BUYER_RESPONSE": "buyer_response_due"}.get(row["status"])
         return "the answer it waits for is overdue" if due and row.get(due, self.now) < self.now else None
 
@@ -487,6 +506,20 @@ class PayPal(App):
         if (row["status"] == "ACTIVE") != ("next_billing" in row) or row.get("next_billing", self.now) < self.now \
                 or row["status_time"] < row["create_time"] or len(row.get("status_change_note", "")) > 128:
             return "an ACTIVE one, and no other, has next_billing, not before now; status_time is not before create_time; the note has at most 128 characters"
+        plan, ended = self.tables["plans"][row["plan_id"]], row["status"] in ("SUSPENDED", "CANCELLED", "EXPIRED")
+        if plan["status"] == "CREATED" or not plan["create_time"] <= row["create_time"] <= row["start_time"] or ended and row["status_time"] < row["start_time"]:
+            return "it is after its plan, which is not only CREATED, and starts after it was made and before it was suspended or ended"
+        longest = max({"DAY": 1, "WEEK": 7, "MONTH": 31, "YEAR": 366}[cycle["interval_unit"]] * cycle["interval_count"] for cycle in plan["cycles"])
+        if "next_billing" in row and moment(row["next_billing"]) > moment(self.now) + timedelta(longest):
+            return "next_billing is more than one cycle of its plan away"
+        rate, setup = Fraction(0) if plan.get("tax", {"inclusive": True})["inclusive"] else percent(plan["tax"]["percent"]), plan.get("setup_fee", 0)
+        prices = {line + rounded(line * rate) for cycle in plan["cycles"] if (line := cycle["price"] * row.get("quantity", 1))}
+        for paid in self.state.get("transactions", []):
+            if paid.get("reference_id") == row["id"] and paid["amount"] > 0:
+                if paid["event_code"] != "T0002" or paid["currency_code"] != plan["currency_code"] or paid["amount"] not in prices | {price + setup for price in prices} | {setup}:
+                    return f"its payment {paid['id']} is not a T0002 of a cycle's price, with tax, times the quantity, with or without the setup fee"
+                if row["status"] in ("APPROVAL_PENDING", "APPROVED") or paid["time"] < row["create_time"] or row["status"] in ("CANCELLED", "EXPIRED") and paid["time"] > row["status_time"]:
+                    return f"its payment {paid['id']} is from before it was made and approved, or after it ended"
         return None
 
     # What is derived from the state.
@@ -664,6 +697,8 @@ class PayPal(App):
         def land(party: Any) -> Any:
             return party | {"address": unblanked(party["address"], "country_code")} if isinstance(party, dict) and "address" in party else party
 
+        if tool["name"] in ("create_refund", "update_shipment_tracking"):
+            return unblanked(arguments, "note_to_payer", "new_tracking_number")  # ours, not the toolkit's
         if tool["name"] == "record_payment_for_invoice":
             arguments = unblanked(arguments, "payment_id", "payment_date", "payment_date_time")
             return arguments | {"shipping_info": land(arguments["shipping_info"])} if "shipping_info" in arguments else arguments
@@ -807,6 +842,8 @@ class PayPal(App):
             paid = self.arrived(payment_id)
             if not paid or payment_id in self.tied:
                 raise fail(422, f"{payment_id} is not a completed payment to this account that no invoice has yet. list_transactions gives the payments")
+            if self.refunded(paid):
+                raise fail(422, f"the PayPal payment {payment_id} was refunded, {value(self.refunded(paid), paid['currency_code'])} {paid['currency_code']} of it, and cannot pay an invoice")
             if (paid["amount"], paid["currency_code"]) != (units, currency):
                 raise fail(422, f"the PayPal payment {payment_id} is of {value(paid['amount'], paid['currency_code'])} {paid['currency_code']}, not of {value(units, currency)} {currency}")
             if given not in (None, paid["time"][:10]):
@@ -894,7 +931,7 @@ class PayPal(App):
         if sums["tax"] != rounded(taxes):
             raise fail(422, "Should equal sum of (tax * quantity) across all items for a given purchase_unit. "
                        "The tax of one unit, rounded to the cent, times the quantity is not the rounded tax of the order: "
-                       "give the taxed goods as one item of quantity 1, with their count in its name")
+                       f"give the goods with taxPercent 0, and the tax as an item of its own, such as 'Sales tax', with quantity 1 and itemCost {value(rounded(taxes), 'USD')}")
         if sums["discount"] > sums["items"] or not 0 < sums["total"] <= MOST:
             raise fail(422, "the discount cannot be more than the items' total, and the order's total must be greater than zero, and not too large")
         return self.show_order(self.add("orders", order))
@@ -1017,7 +1054,7 @@ class PayPal(App):
     def parcel_fields(self, tracking_number: str, status: str, carrier: str | None) -> dict:
         """What a shipment is given, once it is checked."""
         if not 1 <= len(number := tracking_number.strip()) <= 64:
-            raise fail(400, "tracking_number has 1 to 64 characters")
+            raise fail(400, "a tracking number has 1 to 64 characters")
         if status not in SHIPPED:
             raise fail(400, f"status must be one of {', '.join(SHIPPED)}")
         if carrier not in (None, *CARRIERS):
