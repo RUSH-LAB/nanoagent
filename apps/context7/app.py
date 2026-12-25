@@ -16,10 +16,11 @@ Context7 ranks with models of its own, so these are ours:
     comes the same name, without a js at its end, an npm scope or a version, then a title that begins with it (postgres), then those
     with the most words, then with the most words of ``query``, then in the data's order;
   * a snippet is a part of a page under one heading. Those with any word of the question count, best first: a word is worth more the
-    fewer snippets have it, and double in the title; code in ``language`` makes a snippet count three times. At most 10 are given,
-    equals in the data's order. When none has a word of it, the answer lists the headings;
-  * the name beside a version may be written as nextjs, Next or next.js@14; "in v14" counts like "version 14". Limits such as >=14 <16 or
-    14 || 15 get the newest release within them;
+    fewer snippets have it, and double in the title, and the library's own name and version count only when nothing else is asked;
+    code in ``language`` makes a snippet count three times. At most 10 are given, equals in the data's order. When none has a word of
+    it, the answer lists the headings;
+  * the name beside a version may be written as nextjs, Next or next.js@14; "in v14" counts like "version 14", and the next 15
+    minutes are no version. Limits such as >=14 <16 or 14 || 15 get the newest release within them;
   * a line is the releases with the same first number, and a pre-release (15.0.0-rc.1) is served only when asked for by name;
   * the version note's words; an id in capitals or not is the same.
 
@@ -59,6 +60,8 @@ def numbers(version: str) -> tuple[int, ...]:
     return tuple(map(int, found[1].split("."))) if found else ()
 
 
+# What the next 15 of something may be, which are no version of Next.js.
+UNITS = r"\s*-?\s*(?:(?:milli)?seconds?|secs?|ms|minutes?|mins?|hours?|days?|weeks?|months?|years?|requests?|calls?|times|items?|entries|rows|users?|steps?|pages?(?!\s+(?:router|dir)))\b"
 COMPARED = r"(\^|~[>=]?|[<>]=?|={1,3}|!=)?\s*v?([0-9]{1,9}(?:\.[0-9]{1,9})*)(?:\.[x*])*"
 
 
@@ -182,9 +185,11 @@ class Context7(App):
             before = query[:number.start()].rstrip(" @([")
             said = re.sub(r"\bversion$", "", before, flags=re.IGNORECASE).split()
             beside = next((said[at:] for at in range(max(len(said) - 4, 0), len(said)) if plain("".join(said[at:])) in names or self.begins(plain(said[at]), row["title"]) and at == len(said) - 1), None)
+            if beside and "".join(words("".join(beside))) != "".join(words(row["title"])) and re.match(UNITS, query[number.end():], re.IGNORECASE):
+                continue
             if beside or not said or before != before.removesuffix("version") or number[0][0] in "vV" and said[-1].casefold() in ASKING:
                 source = said[:len(said) - len(beside or ())][-1:]
-                follows = re.match(r"\s*(?:to|->|\u2192)\s*v?[0-9]|\s*(?:and|or|vs\.?|/|,)\s*v?[0-9][0-9.]*\s*(?:$|[^\w\s])", query[number.end():], re.IGNORECASE)
+                follows = re.match(r"\s*(?:to|->|/|\u2192)\s*v?[0-9]|\s*(?:and|or|vs\.?|,)\s*v?[0-9][0-9.]*\s*(?:$|[^\w\s])", query[number.end():], re.IGNORECASE)
                 if follows or source and (source[0].casefold() == "between" or source[0].casefold() == "from" and re.search(r"\b(?:upgrad|migrat|updat|mov|port|switch)|\bto\b", query, re.IGNORECASE)):
                     return "", False
                 found.append((number[0], bool(beside) and not number[0].isdecimal()))
@@ -218,7 +223,11 @@ class Context7(App):
         tag, exact = self.release(row, asked) if asked else (row.get("version", ""), True)
         if not exact and not sure:
             tag, exact = row.get("version", ""), True
-        snippets, words_asked = self.releases[row["id"].casefold()][tag], self.asked(query)
+        snippets = self.releases[row["id"].casefold()][tag]
+        # The library's own name and version say nothing of what is asked about it, unless nothing else is said.
+        topic = re.sub(rf"\b(?:version\s+)?{re.escape(asked)}(?!\w)", " ", query, flags=re.IGNORECASE) if asked else query
+        topic = " ".join(word for word in re.sub(re.escape(row["title"]), " ", topic, flags=re.IGNORECASE).split() if plain(word) != plain(row["title"]) and not self.begins(plain(word), row["title"]))
+        words_asked = self.asked(topic if any(term.casefold() not in ASKING for term in terms(topic)) else query)
         note = "" if exact else f"Note: version {asked} of {row['id']} is not indexed. This is the documentation of {'version ' + tag if tag else 'its current version'}.{RULE}"
         rows = [({term for term in words_asked if has(term, one["title"])}, {term for term in words_asked if has(term, one["title"], one["text"])}, one) for one in snippets]
         worth = {term: math.log(1 + len(rows) / count) for term in words_asked if (count := sum(term in every for _, every, _ in rows))}
