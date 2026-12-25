@@ -149,8 +149,9 @@ def half_up(value: Any, scale: int, mode: str = ROUND_HALF_UP) -> Decimal:
 
 
 def dec(value: Decimal, type_: tuple) -> Decimal:
-    value = half_up(value, type_[2])
-    refuse(value and value.adjusted() + 1 > type_[1] - type_[2], f"Numeric value {value} is out of range for a decimal of precision {type_[1]} and scale {type_[2]}")
+    with decimal.localcontext(prec=100):  # an app calls it outside run()
+        value = half_up(value, type_[2]) if value.adjusted() < 50 else value
+    refuse(value and value.adjusted() + 1 > type_[1] - type_[2], f"Numeric value {str(value)[:50]} is out of range for a decimal of precision {type_[1]} and scale {type_[2]}")
     return value
 
 
@@ -1076,7 +1077,7 @@ class Evaluator:
         while scope is not None and (at := scope.find(names)) is None:
             scope, up = scope.outer, up + 1
         if scope is None:
-            if len(names) == 1 and METHODS.get(word := names[0].upper()) == "current":
+            if len(names) == 1 and METHODS.get(word := names[0].upper()) == "current" and self.d.names.get(word, word) and word not in ("CURRENT_CATALOG", "CURRENT_SCHEMA"):
                 return self.x_call(call(word), Scope([], None))
             near = difflib.get_close_matches(names[-1], self.seen, 1)
             raise SqlError(f"Unrecognized name: {shown(names)}" + (f"; did you mean {near[0].shown}?" if near else f"; the columns are {shown(dict.fromkeys(self.seen), ', ')}" if self.seen else ""))
