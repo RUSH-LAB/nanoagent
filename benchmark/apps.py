@@ -67,7 +67,8 @@ WORD = re.compile(rf"\d+\.\d+(?![\w.])|[{UNSPACED}][{SIGNS}]*|[^\W_{UNSPACED}][^
 # Letters that Unicode does not take apart into a plain one and an accent; what is not seen, and vowel points, are dropped.
 LETTERS = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ð": "d", "ı": "i", "æ": "ae", "œ": "oe", "þ": "th"} | dict.fromkeys(map(chr, (0xAD, *range(0x300, 0x370), *range(0x591, 0x5BE), *range(0x64B, 0x653), *range(0x200B, 0x2010), 0x2060, 0xFEFF))))
 # Words that are not one with a neighbour (no table is not notable), and those whose ending is not a plural's or a verb's.
-SMALL = set("a an and as at be but by do for he i if in is it me my no not now of off on one or our out over so the they this to up us we you".split())
+# Not us, for the US; it, me, no, one and or are more often a text's plain words than IT, Maine, Norway, a name or Oregon.
+SMALL = set("a an and as at be but by do for he i if in is it me my no not now of off on one or our out over so the they this to up we you".split())
 WHOLE = set("news canvas lens during evening morning outing wedding earring herring pudding ceiling united rugged ragged wicked crooked naked".split())
 ENDINGS = [(re.compile(ending), instead) for ending, instead in (
     (r"(..+(?:[sxz]|[cs]h)|...+o)es", r"\1"), (r"(.+z)zes", r"\1"), (r"(..+)ies", r"\1y"), (r"(.*(?:l|ar|ea|oa|ie))ves", r"\1f"), (r"(.+i)ves", r"\1fe"),
@@ -172,18 +173,29 @@ def regex(pattern: str) -> re.Pattern[str]:
     return re.compile(re.sub(r"\\.|\[(?:\\.|[^\]\\])*\]|[$.]", python, pattern), re.ASCII)
 
 
-def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any]) -> str | None:
+def too_deep(value: Any) -> bool:
+    """Whether the lists and objects of ``value`` nest more than DEEPEST levels, itself the first."""
+    level = [value]
+    for _ in range(DEEPEST):
+        level = [item for held in level if isinstance(held, list | dict) for item in (held.values() if isinstance(held, dict) else held)]
+    return any(isinstance(held, list | dict) for held in level)
+
+
+def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any], inside: bool = False) -> str | None:
     """What is wrong with ``value`` by ``schema``, or None. ``defs`` is the tool's schema's $defs, which $ref names.
-    A text that cannot be written as UTF-8 (half an emoji) and an infinite number are always wrong."""
+    A text that cannot be written as UTF-8 (half an emoji), an infinite number and what nests more than DEEPEST levels are
+    always wrong. ``inside`` a value whose levels were counted already."""
+    if not inside and too_deep(value):
+        return f"{name}: nested more than {DEEPEST} levels deep"
     if isinstance(value, str) and re.search(r"[\ud800-\udfff]", value):
         return f"{name}: is not valid Unicode text"
     if isinstance(value, float) and not math.isfinite(value):
         return f"{name}: {value} is not a number JSON has"
-    if "$ref" in schema and (found := problem(defs[schema["$ref"].removeprefix("#/$defs/")], value, name, defs)):
+    if "$ref" in schema and (found := problem(defs[schema["$ref"].removeprefix("#/$defs/")], value, name, defs, True)):
         return found
-    if "anyOf" in schema and all(problem(option, value, name, defs) for option in schema["anyOf"]):
+    if "anyOf" in schema and all(problem(option, value, name, defs, True) for option in schema["anyOf"]):
         return f"{name}: {json.dumps(value)} matches none of the forms it may take"
-    if "oneOf" in schema and sum(not problem(option, value, name, defs) for option in schema["oneOf"]) != 1:
+    if "oneOf" in schema and sum(not problem(option, value, name, defs, True) for option in schema["oneOf"]) != 1:
         return f"{name}: {json.dumps(value)} does not match exactly one of the forms it may take"
     if "type" in schema and not any(isinstance(value, TYPES[kind]) and (kind == "boolean" or not isinstance(value, bool)) for kind in types(schema)):
         return f"{name}: must be of type {' or '.join(types(schema))}, not {json.dumps(value)}"
@@ -214,18 +226,18 @@ def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any])
             return f"{name}: must have at least {schema['minItems']} items, not {len(value)}"
         if len(value) > schema.get("maxItems", len(value)):
             return f"{name}: must have at most {schema['maxItems']} items, not {len(value)}"
-        return next(filter(None, (problem(schema.get("items", {}), item, f"{name}[{index}]", defs) for index, item in enumerate(value))), None)
+        return next(filter(None, (problem(schema.get("items", {}), item, f"{name}[{index}]", defs, True) for index, item in enumerate(value))), None)
     if isinstance(value, dict):
         known, extra = schema.get("properties", {}), schema.get("additionalProperties", True)
         for key in schema.get("required", []):
             if key not in value:
                 return f"{name}: {key} is required"
         for key, item in value.items():
-            if found := problem({}, key, f"a key of {name}", defs):
+            if found := problem({}, key, f"a key of {name}", defs, True):
                 return found
             if key not in known and extra is False:
                 return f"{name}: there is no {key}; it takes {', '.join(known) or 'nothing'}"
-            if found := problem(known.get(key, extra if isinstance(extra, dict) else {}), item, key, defs):
+            if found := problem(known.get(key, extra if isinstance(extra, dict) else {}), item, key, defs, True):
                 return found
     return None
 
@@ -736,7 +748,7 @@ class Connectors:
                 try:
                     if definition is None:
                         raise ToolError(f"Unknown tool: {tool!r}")
-                    if deep:
+                    if deep or too_deep(arguments):
                         raise ToolError(f"Invalid arguments for tool {tool}: arguments: nested more than {DEEPEST} levels deep")
                     schema = definition["inputSchema"] if app.checks_arguments else {}
                     known = schema.get("properties", {})
