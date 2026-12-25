@@ -6,11 +6,9 @@ uber_status, the server's own upkeep; the sentence of its instructions that name
 errors have the connector's form, the errors a ``next_step`` of ours where its own speaks of another moment or of its operator.
 Uber's own server shows its tools only to who signs in. This one is read and book: it cannot save a place, rate, tip or pay.
 
-As the connector has it: a ride is requested, reserved or cancelled in two calls, a preview with a confirm_token and then the
-same call with it (uber_reserve_ride with nothing else); a token used again answers as the first time; one ride at a time;
-no two reservations within an hour of each other; a fare above the caps is refused, and what was booked counts towards the
-24 hours' cap though cancelled; an airport with several terminals needs one, by name or by its point; a text is Uber's best match,
-told with what else it may be; stops, at most 4, are for a ride now only; the hour that daylight saving repeats cannot be reserved.
+As the connector has it, beside what its tools' descriptions say: a token used again answers as the first time; no two reservations
+within an hour of each other; what was booked counts towards the 24 hours' cap though cancelled; stops, at most 4, are for a ride now
+only; the hour that daylight saving repeats cannot be reserved.
 
 What Uber itself says, read on 2026-12-25:
 
@@ -29,18 +27,16 @@ Where neither settles it, the choice made here is this:
     rest. A city, a state or a postcode alone is no place. A search lists a place when any word fits, the best first, 10 at most;
   * a point is the place or the terminal within 100 m of it; there are prices only between places the data has a route for, the
     same both ways unless it says ``one_way``, and the same at each terminal;
-  * a cancelled ride or reservation is in the history, with the fee as its fare; a time in another year than the run's says the
-    year; money owed from an earlier trip stops a ride at its confirmation, as Uber's ARREARS.
+  * a cancelled ride or reservation is in the history, with the fee as its fare and "Canceled" beside it; a time in another year than
+    the run's says the year;
+  * a confirmation is refused when money is owed from an earlier trip (ARREARS), and when the ride is to be paid with Uber Cash, the
+    type stored_value, and that holds less than the fare (INSUFFICIENT_FUNDS); a booking does not lower the balance.
 
-The data file, in US dollars and miles: ``user`` {first_name}, maybe rating, country, uber_one, uber_cash, completed_trips (when more
-than ``trips`` holds) and owes {amount, trip}; ``zone``, an IANA zone; ``here`` {city, latitude, longitude}, where Uber thinks the rider is;
-``caps`` {per_ride, per_24h}, maybe spent_24h; ``payment_methods`` [{id, name, type}], the first the app's choice; ``options`` [{name, tier,
-seats}], maybe description and reserve_cancel_fee; ``places`` [{id (ChIJ...), name, address, latitude, longitude}], maybe kind ("airport"),
-zone, aliases and terminals [{name, latitude, longitude, airlines}]; and maybe ``saved`` [{label, place}], ``routes``, ``trips``,
-``reservations`` and ``current_ride``. A plain address has the street as its name and the city as its address. A route is {from, to, miles,
-minutes, options}, maybe with ``stops``, and an option of it {option}, maybe with price and pickup_minutes (a ride now), low (then price is the
-high end of a taxi's range), reserve_price and badges. Ends are place ids, or "<id>#<terminal>". What each record has is in TRIP,
-RESERVATION and CURRENT. Times are ISO with their offset.
+The data file, in US dollars and miles, has what STATE names. ``zone`` is an IANA zone; ``here`` is where Uber thinks the rider is;
+``caps`` are the connector's; the first of ``payment_methods`` is the app's choice; ``completed_trips`` is for when there were more than ``trips``
+holds. A place is {id (ChIJ...), name, address, latitude, longitude}, a plain address with the street as its name and the city as its
+address. A route is {from, to, miles, minutes, options}, and an option of it has a price with pickup_minutes (a ride now), a
+reserve_price, or both. Ends are place ids, or "<id>#<terminal>". Times are ISO with their offset.
 
 What calls leave in it: ``current_ride``, ``reservations`` and their status, ``trips`` for a ride cancelled, and ``caps.spent_24h``.
 """
@@ -79,7 +75,7 @@ NEXT = {
     "trip_active": "A ride is already active on this account. Check uber_ride_status; it must end or be cancelled before another one is requested.",
     "no_active_trip": "There is no active ride on this account. uber_trips lists reservations and past rides.",
     "uber_refused": "Uber did not accept the request; nothing was booked.",
-    "reservation_unavailable": "Uber Reserve is not offered for this trip and option. uber_ride_options with pickup_at and timezone lists what can be reserved.",
+    "reservation_unavailable": "uber_ride_options with pickup_at and timezone lists what can be reserved.",
     "pickup_time_unavailable": "The pickup is outside Uber's current booking window. Choose another time and preview again.",
     "reservation_not_found": "There is no active reservation with this id on the account. uber_trips lists the upcoming ones.",
     "reservation_conflict": "A reservation already exists within an hour of this pickup time. Review upcoming trips before booking another.",
@@ -120,13 +116,13 @@ PLACE = shape(
     {"kind": TEXT, "zone": TEXT, "aliases": some(TEXT), "terminals": some(shape({"name": TEXT, **POINT, "airlines": some(TEXT)}), minItems=1)},
 )
 ROUTE = shape(
-    {"from": TEXT, "to": TEXT, "miles": PRICE, "minutes": count(1), "options": some(shape({"option": TEXT}, {"price": PRICE, "low": PRICE, "pickup_minutes": count(0, 600), "reserve_price": PRICE, "badges": some(TEXT)}), minItems=1)},
+    {"from": TEXT, "to": TEXT, "miles": PRICE, "minutes": count(1), "options": some(shape({"option": TEXT}, {"price": PRICE, "pickup_minutes": count(0, 600), "reserve_price": PRICE}), minItems=1)},
     {"stops": STOPS, "one_way": FLAG},
 )
 TRIP = shape(
     {"id": UUID, "status": {"enum": ["COMPLETED", "CANCELED"]}, "option": TEXT, **ENDS, "begin_at": WHEN, "fare": MONEY, "payment": TEXT},
     {
-        **{"stops": STOPS, "end_at": WHEN, "miles": PRICE, "driver": TEXT, "vehicle": shape({"description": TEXT}, {"year": count(1980, 2100)}), "rating_given": count(1, 5), "surge": FLAG, "scheduled": FLAG},
+        **{"stops": STOPS, "end_at": WHEN, "miles": PRICE, "driver": TEXT, "vehicle": shape({"description": TEXT}, {"year": count(1980, 2100)}), "rating_given": count(1, 5), "scheduled": FLAG},
         "items": some(shape({"label": TEXT, "amount": {"type": "number", "minimum": -10_000, "maximum": 10_000}}), minItems=1),
     },
 )
@@ -137,7 +133,7 @@ RESERVATION = shape(
 CURRENT = shape(
     {"id": UUID, "state": {"enum": list(STATES)}, "option": TEXT, **ENDS, "price": PRICE, "payment": TEXT},
     {
-        **{"low": PRICE, "stops": STOPS, "driver": DRIVER, "pin": {"type": "string", "pattern": r"^\d{4}$"}, "eta_minutes": count(0, 600), "minutes_left": count(0, 6000), "cancel_fee": MONEY},
+        **{"stops": STOPS, "driver": DRIVER, "pin": {"type": "string", "pattern": r"^\d{4}$"}, "eta_minutes": count(0, 600), "minutes_left": count(0, 6000), "cancel_fee": MONEY},
         "vehicle": shape({"color": TEXT, "make": TEXT, "model": TEXT, "plate": TEXT}),
     },
 )
@@ -175,12 +171,8 @@ def money(amount: int) -> dict:
     return {"cents": amount, "currency": "USD", "display": f"USD {amount / 100:,.2f}"}
 
 
-def priced(fare: dict) -> dict:
-    """What an option costs; a taxi's is a range, and its amount the high end."""
-    high, low = cents(fare["price"]), cents(fare["low"]) if "low" in fare else None
-    if low is None:
-        return {"display": usd(high), "cents": high, "currency": "USD", "kind": "fixed"}
-    return {"display": f"{usd(low)}-{high / 100:,.2f}", "cents": high, "currency": "USD", "kind": "range", "low_cents": low}
+def priced(dollars: float) -> dict:
+    return {"display": usd(cents(dollars)), "cents": cents(dollars), "currency": "USD", "kind": "fixed"}
 
 
 def filled(answer: dict) -> dict:
@@ -258,7 +250,8 @@ class Uber(App):
         for zone in (state["zone"], *(place["zone"] for place in state["places"] if "zone" in place)):
             if zone not in zones():
                 raise ValueError(f"{zone} is not an IANA time zone")
-        self.now = datetime.combine(self.today, time(), zoneinfo.ZoneInfo(state["zone"]))
+        # In UTC, since two times of one zone are subtracted by the clock on the wall.
+        self.now = datetime.combine(self.today, time(), zoneinfo.ZoneInfo(state["zone"])).astimezone(UTC)
         for place in state["places"]:
             terminals = place.get("terminals", [])
             if len({terminal["name"] for terminal in terminals}) != len(terminals) or any("#" in terminal["name"] or apart(place, terminal) > 20_000 for terminal in terminals):
@@ -279,8 +272,8 @@ class Uber(App):
         done = sum(trip["status"] == "COMPLETED" for trip in self.trips)
         if state["user"].get("completed_trips", done) < done:
             raise ValueError("user: completed_trips is less than the completed trips of the data")
-        if (owes := state["user"].get("owes")) and (cents(owes["amount"]) and owes["trip"] not in {trip["id"] for trip in self.trips}):
-            raise ValueError("user: owes names a trip that is not in the data")
+        if (owes := state["user"].get("owes")) and cents(owes["amount"]) > max((cents(trip["fare"]) for trip in self.trips if trip["id"] == owes["trip"]), default=0):
+            raise ValueError("user: owes is of no trip in the data, or of more than its fare")
 
     def check_routes(self) -> None:
         self.routes = {}
@@ -298,8 +291,6 @@ class Uber(App):
             for fare in route["options"]:
                 if "price" not in fare and "reserve_price" not in fare or ("price" in fare) != ("pickup_minutes" in fare):
                     raise ValueError(f"{where}: {fare['option']} needs a price with its pickup_minutes, or a reserve_price, or both")
-                if "low" in fare and ("price" not in fare or not cents(fare["low"]) < cents(fare["price"])):
-                    raise ValueError(f"{where}: {fare['option']}'s low is not below its price")
                 if "reserve_price" in fare and ("reserve_cancel_fee" not in self.options[fare["option"]] or "stops" in route):
                     raise ValueError(f"{where}: {fare['option']} has a reserve_price, which needs the option's reserve_cancel_fee, and a route without stops")
                 cents(fare.get("price", 0)), cents(fare.get("reserve_price", 0))
@@ -316,6 +307,9 @@ class Uber(App):
             place, _, terminal = end.partition("#")
             if place not in self.places or "#" in end and terminal not in [one["name"] for one in self.places[place].get("terminals", [])]:
                 raise ValueError(f"{where}: {end} is not one of the places, or not a terminal of it")
+        way = [end.partition("#")[0] for end in (record["pickup"], *record.get("stops", []), record["dropoff"])]
+        if any(one == other for one, other in zip(way, way[1:], strict=False)):
+            raise ValueError(f"{where}: it goes from a place to the same place")
         if record["option"] not in self.options:
             raise ValueError(f"{where}: {record['option']} is not one of the options")
 
@@ -354,20 +348,21 @@ class Uber(App):
         if active and any(other is not one and other["status"] == "ACTIVE" and abs((datetime.fromisoformat(other["pickup_at"]) - pickup).total_seconds()) < APART for other in self.reservations):
             raise ValueError(f"{where}: another is within an hour of it")
         cents(one["price"]), cents(one.get("cancel_fee", 0))
-        self.check_payment(one, where)
+        self.check_booked(one, where)
 
     def check_current(self, ride: dict) -> None:
         self.check_ends(ride, "current_ride")
-        self.check_payment(ride, "current_ride")
+        self.check_booked(ride, "current_ride")
         needs = {"finding_driver": (), "on_the_way": ("eta_minutes",), "arriving": ("eta_minutes",), "arrived": (), "on_trip": ("minutes_left",)}[ride["state"]]
         found, driver = {field for field in ("eta_minutes", "minutes_left") if field in ride}, ride["state"] != "finding_driver"
         if found != set(needs) or any((field in ride) != driver for field in ("driver", "vehicle")) or ("cancel_fee" in ride) != (driver and ride["state"] != "on_trip") or "pin" in ride and not driver:
             raise ValueError(f"current_ride: {ride['state']} needs {', '.join((*needs, 'driver', 'vehicle')) if driver else 'no driver or vehicle'}, with a cancel_fee once it has a driver and until it is under way")
-        if "low" in ride and not cents(ride["low"]) < cents(ride["price"]):
-            raise ValueError("current_ride: its low is not below its price")
         cents(ride["price"]), cents(ride.get("cancel_fee", 0))
 
-    def check_payment(self, record: dict, where: str) -> None:
+    def check_booked(self, record: dict, where: str) -> None:
+        saved = [one["place"] for one in self.saved.values()]
+        if any(len(self.places[end]["terminals"]) > 1 for end in (record["pickup"], *record.get("stops", []), record["dropoff"]) if end in self.places and end not in saved and "terminals" in self.places[end]):
+            raise ValueError(f"{where}: an airport of several terminals needs one, as <id>#<terminal>")
         if record["payment"] not in [method["name"] for method in self.methods]:
             raise ValueError(f"{where}: {record['payment']} is not the name of a payment method")
 
@@ -400,12 +395,12 @@ class Uber(App):
         first, *rest = place["address"].split(",")
         return first if rest and re.match(r"\s*\d", first) else ""
 
-    def area(self, place: dict) -> str:
-        return plain(place["address"].removeprefix(self.street(place)))
+    def labels(self, place: dict) -> list[str]:
+        return [saved["label"] for saved in self.state.get("saved", []) if saved["place"] == place["id"]]
 
     def own(self, place: dict) -> list[str]:
         """What a place is known by, but for its city, its state and its postcode."""
-        return [plain(text) for text in (place["name"], *place.get("aliases", []), place.get("kind", ""), self.street(place))]
+        return [plain(text) for text in (place["name"], *place.get("aliases", []), place.get("kind", ""), self.street(place), *self.labels(place), "terminal" if "terminals" in place else "")]
 
     def ranked(self, text: str, found: list[tuple[int, str]], near: dict) -> list[str]:
         """The ends found, those called ``text`` first, then by how many words fit, then the nearest."""
@@ -413,7 +408,7 @@ class Uber(App):
 
         def key(one: tuple[int, str]) -> tuple:
             place = self.places[one[1].partition("#")[0]]
-            called = [place["name"], re.sub(r"\s*\([A-Z]{3}\)$", "", place["name"]), *place.get("aliases", [])]
+            called = [place["name"], re.sub(r"\s*\([A-Z]{3}\)$", "", place["name"]), *place.get("aliases", []), *self.labels(place)]
             return said not in [apps.words(plain(name)) for name in called], -one[0], apart(near, self.spot(one[1])), one[1]
 
         return [end for _, end in sorted(found, key=key)]
@@ -437,13 +432,13 @@ class Uber(App):
             for place in self.state["places"]:
                 every = [*self.own(place), plain(place["address"])]
                 for one in place.get("terminals", []):
-                    if all(apps.has(term, plain(text)) for term in terms(one["name"])) and asked and all(apps.has(term, *every, plain(one["name"])) for term in asked):
+                    if f" {' '.join(apps.words(one['name']))} " in f" {' '.join(apps.words(text))} " and asked and all(apps.has(term, *every, plain(one["name"])) for term in asked):
                         found.append((len(asked) + 1, f"{place['id']}#{one['name']}"))
                 if asked and all(apps.has(term, *every) for term in asked) and any(apps.has(term, *self.own(place)) for term in asked):
                     found.append((len(asked), place["id"]))
             # Scranton is a city, though the airport's name has it too.
             called = {tuple(apps.words(plain(name))) for place in self.state["places"] for name in (place["name"], *place.get("aliases", []))}
-            if asked and tuple(apps.words(plain(text))) not in called and any(all(apps.has(term, self.area(place)) for term in asked) for place in self.state["places"]):
+            if asked and tuple(apps.words(plain(text))) not in called and any(all(apps.has(term, plain(place["address"].removeprefix(self.street(place)))) for term in asked) for place in self.state["places"]):
                 raise refuse("place_not_found", f"{text.strip()!r} is an area, not a place to be picked up or set down")
             if not found:
                 close = [self.line(end) for end in self.search(text, near)[:3]]
@@ -514,15 +509,15 @@ class Uber(App):
             option = self.options[fare["option"]]
             shown = {"id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"uber:{option['name']}")), "name": option["name"], "tier": option["tier"], "description": option.get("description"), "seats": option["seats"]}
             if reserve and "reserve_price" in fare:
-                found.append(filled(shown | {"price": priced({"price": fare["reserve_price"]}), "badges": fare.get("badges"), "bookable": True}))
+                found.append(filled(shown | {"price": priced(fare["reserve_price"]), "bookable": True}))
             elif not reserve and "price" in fare:
                 arrive = self.now + timedelta(minutes=fare["pickup_minutes"] + route["minutes"])
-                found.append(filled(shown | {"price": priced(fare), "pickup_in_min": fare["pickup_minutes"], "arrive_at": utc(arrive), "badges": fare.get("badges")}))
+                found.append(filled(shown | {"price": priced(fare["price"]), "pickup_in_min": fare["pickup_minutes"], "arrive_at": utc(arrive)}))
             elif not reserve:
-                found.append(filled(shown | {"reserve_only": True, "badges": fare.get("badges")}))
+                found.append(filled(shown | {"reserve_only": True}))
         return found
 
-    def pick(self, found: list[dict], choice: str) -> dict:
+    def pick(self, found: list[dict], choice: str, code: str = "option_not_found") -> dict:
         """An option by its id, or by its name, or by the start of only one's name."""
         said = "".join(apps.words(choice))
         names = {option["name"]: "".join(apps.words(option["name"])) for option in found}
@@ -530,7 +525,9 @@ class Uber(App):
         for fits in ([option for option in found if option["id"] == choice.strip()], [option for option in found if said and names[option["name"]] == said], starts):
             if len(fits) == 1:
                 return fits[0]
-        raise refuse("option_not_found", f"{choice!r} fits {' and '.join(option['name'] for option in starts)}" if starts else f"Uber does not offer {choice!r} for this trip")
+        if starts:
+            raise refuse("option_not_found", f"{choice!r} fits {' and '.join(option['name'] for option in starts)}")
+        raise refuse(code, f"{choice!r} cannot be {'reserved' if code == 'reservation_unavailable' else 'requested'} for this trip")
 
     def pickup_time(self, text: str, timezone: str, end: str) -> datetime:
         """When a reserved ride begins: the time and its zone must agree, and be the pickup's."""
@@ -553,21 +550,33 @@ class Uber(App):
     def reserve_quote(self, ends: list[str], when: datetime) -> tuple[list[dict], dict]:
         """What can be reserved for a trip, and the terms and times beside it."""
         if not (found := self.offers(ends, True)):
-            raise refuse("reservation_unavailable")
+            raise refuse("reservation_unavailable", "Uber Reserve is not offered for this trip")
         fees = "; ".join(f"{option['name']} {usd(cents(self.options[option['name']]['reserve_cancel_fee']))}" for option in found)
         terms = f"You can cancel at no charge up to an hour before the start of the ride. If you cancel later and a driver has already accepted the reservation, you are charged a cancellation fee: {fees}. A reservation does not guarantee a driver."
         return found, {
             "terms": {"title": "Reservation terms", "content": terms}, "pickup_at": when.isoformat(timespec="seconds"), "timezone": when.tzinfo.key, "pickup_at_utc": utc(when),
-            "quoted_at": utc(self.now), "quote_expires_at": utc(self.now + timedelta(seconds=HELD)), "minimum_notice_s": SOONEST, "maximum_notice_s": LATEST,
+            **self.held(), "minimum_notice_s": SOONEST, "maximum_notice_s": LATEST,
         }
+
+    def held(self) -> dict:
+        return {"quoted_at": utc(self.now), "quote_expires_at": utc(self.now + timedelta(seconds=HELD))}
+
+    def notice(self, thing: str, fee: float, why: str = "") -> dict:
+        """What cancelling costs, as Uber asks before it."""
+        charged = f"{why}You will be charged {usd(cents(fee))}." if fee else "You will not be charged for cancelling now."
+        return {"title": f"Cancel this {thing}?", "fee": usd(cents(fee)) if fee else False, "messages": [charged]}
 
     def free_hour(self, when: datetime) -> None:
         if any(one["status"] == "ACTIVE" and abs((datetime.fromisoformat(one["pickup_at"]) - when).total_seconds()) < APART for one in self.reservations):
             raise refuse("reservation_conflict")
 
-    def refuse_arrears(self) -> None:
+    def refuse_unpaid(self, ride: dict) -> None:
+        """What Uber refuses at the confirmation: money owed, and a fare above the Uber Cash it is to be paid with."""
         if owes := self.state["user"].get("owes"):
             raise refuse("uber_refused", f"Money from an earlier trip is owed ({usd(cents(owes['amount']))}): the person can pay it in the Uber app", uber_error="ARREARS")
+        cash = cents(self.state["user"].get("uber_cash", 0))
+        if self.method(ride["payment"])["type"] == "stored_value" and cents(ride["price"]) > cash:
+            raise refuse("uber_refused", f"{ride['payment']} holds {usd(cash)}, less than the fare: use another payment method", uber_error="INSUFFICIENT_FUNDS")
 
     def made(self, what: str) -> str:
         """A new id or token, the same in each run of the same calls."""
@@ -613,7 +622,7 @@ class Uber(App):
             if near.strip().casefold() not in self.saved:
                 raise refuse("invalid_argument", "near must be 'lat,lng' or a saved place's label")
             around = self.spot(self.saved[near.strip().casefold()]["place"])
-        return {"results": [self.view(end, airlines=True) for end in self.search(query, around)[:MOST_FOUND]]}
+        return {"results": [self.view(end, next(iter(self.labels(self.places[end])), None), airlines=True) for end in self.search(query, around)[:MOST_FOUND]]}
 
     def uber_ride_options(self, pickup: str, dropoff: str, payment: str | None = None, pickup_at: str | None = None, timezone: str | None = None, stops: list[str] | None = None) -> dict:
         if stops and pickup_at is not None:
@@ -622,11 +631,11 @@ class Uber(App):
             raise refuse("invalid_argument", "pickup_at and timezone go together")
         ends, how, sides = self.resolve_way(pickup, stops or [], dropoff)
         method = self.method(payment)
-        after = {"payment": method["name"], "booking": self.caps(), **how, **({"terminal_needed": sides} if sides else {})}
         if pickup_at is not None:
             found, quote = self.reserve_quote(ends, self.pickup_time(pickup_at, timezone, ends[0]))
-            return {**self.shown_way(ends), **quote, "options": found, **after}
-        return {**self.shown_way(ends), "options": self.offers(ends, False), "quoted_at": utc(self.now), "quote_expires_at": utc(self.now + timedelta(seconds=HELD)), **after}
+        else:
+            found, quote = self.offers(ends, False), self.held()
+        return {**self.shown_way(ends), "options": found, **quote, "payment": method["name"], "booking": self.caps(), **how, **({"terminal_needed": sides} if sides else {})}
 
     def uber_request_ride(self, pickup: str, dropoff: str, option: str, payment: str | None = None, confirm: str | None = None, stops: list[str] | None = None) -> dict:
         binding = [text.strip() for text in (pickup, dropoff, option, payment or "", *(stops or []))]
@@ -637,7 +646,7 @@ class Uber(App):
         if "current_ride" in self.state:
             raise refuse("trip_active")
         if confirm is not None:
-            self.refuse_arrears()
+            self.refuse_unpaid(record["ride"])
             self.within_caps(cents(record["ride"]["price"]))
             ride = {"id": self.new_id(), "state": "finding_driver", **record["ride"]}
             self.state["current_ride"] = ride
@@ -651,11 +660,8 @@ class Uber(App):
         if "price" not in shown:
             raise refuse("option_not_found", f"{shown['name']} can only be reserved for this trip")
         self.within_caps(shown["price"]["cents"])
-        fare = next(fare for fare in self.route(ends)["options"] if fare["option"] == shown["name"])
-        ride = {"option": shown["name"], "pickup": ends[0], "dropoff": ends[-1], "price": fare["price"], "payment": method["name"], **({"low": fare["low"]} if "low" in fare else {}), **({"stops": ends[1:-1]} if stops else {})}
+        ride = {"option": shown["name"], "pickup": ends[0], "dropoff": ends[-1], "price": shown["price"]["cents"] / 100, "payment": method["name"], **({"stops": ends[1:-1]} if stops else {})}
         step = "Nothing is booked yet. Show the person the ride, price, pickup, drop-off and payment above and ask them. Only after they say yes, call uber_request_ride again with the same arguments and confirm=<confirm_token>. Never confirm on your own."
-        if "low" in fare:
-            step += " This is a metered taxi: the meter decides the fare; the range's high end is the ceiling."
         way = self.shown_way(ends)
         answer = {"token_expires_in_s": TOKEN_LASTS, "ride": shown, **way, "payment": method["name"], "caps": self.caps(), "next_step": step, **how}
         return self.preview("rq", binding, {"ride": ride, "shown": shown, "way": way}, answer)
@@ -675,7 +681,7 @@ class Uber(App):
             record, answered = self.approved("rs", None, confirm)
             if answered:
                 return answered
-            self.refuse_arrears()
+            self.refuse_unpaid(record["ride"])
             self.within_caps(record["shown"]["price"]["cents"])
             when = datetime.fromisoformat(record["ride"]["pickup_at"])
             self.free_hour(when)
@@ -693,7 +699,7 @@ class Uber(App):
         self.name_terminals(ends, sides)
         method, when = self.method(payment), self.pickup_time(pickup_at, timezone, ends[0])
         found, quote = self.reserve_quote(ends, when)
-        shown = self.pick(found, option)
+        shown = self.pick(found, option, "reservation_unavailable")
         self.within_caps(shown["price"]["cents"])
         self.free_hour(when)
         ride = {"option": shown["name"], "pickup": ends[0], "dropoff": ends[-1], "pickup_at": when.isoformat(timespec="seconds"), "price": shown["price"]["cents"] / 100, "payment": method["name"]}
@@ -738,8 +744,7 @@ class Uber(App):
             one.pop("driver", None)
             self.answers[confirm] = {"cancellation_accepted": True, "reservation_id": one["id"], "reservation": self.reserved(one)}
             return self.answers[confirm]
-        why = f"A driver has accepted, and the pickup is less than an hour away: you will be charged {usd(cents(fee))}." if fee else "You will not be charged for cancelling now."
-        notice = {"title": "Cancel this reservation?", "fee": usd(cents(fee)) if fee else False, "messages": [why]}
+        notice = self.notice("reservation", fee, "A driver has accepted, and the pickup is less than an hour away. ")
         return self.preview("rc", one["id"], {}, {"reservation": self.reserved(one), "cancellation": notice, "next_step": "Nothing is cancelled. Show the fee and obtain approval before confirming."})
 
     def live(self) -> tuple[str, dict]:
@@ -754,12 +759,11 @@ class Uber(App):
             going |= {"eta_seconds": ride["minutes_left"] * 60, "estimated_at": utc(arrive), "display": f"{arrive.astimezone(self.zone(ride['dropoff'])):%-I:%M %p}"}
         car = ride.get("vehicle")
         shown = {
-            "id": ride["id"], "status": status, "fare": priced(ride)["display"], "checked_at": utc(self.now), "pickup_arrival": coming, "destination_arrival": going, "pickup_eta": coming.get("display"), "arrive_at": going.get("estimated_at"),
+            "id": ride["id"], "status": status, "fare": usd(cents(ride["price"])), "checked_at": utc(self.now), "pickup_arrival": coming, "destination_arrival": going, "pickup_eta": coming.get("display"), "arrive_at": going.get("estimated_at"),
             "cancelable": ride["state"] != "on_trip", "pin": ride.get("pin"), "driver": ride.get("driver"), "vehicle": {"description": f"{car['color']} {car['make']} {car['model']}", "plate": car["plate"]} if car else None,
             "stops": [{"title": self.spot(end)["name"], "type": kind} for end, kind in ((ride["pickup"], "PICKUP"), *((stop, "STOP") for stop in ride.get("stops", [])), (ride["dropoff"], "DROPOFF"))],
         }
-        who = hashlib.sha256(json.dumps([ride["id"], ride.get("driver"), car]).encode()).hexdigest()[:8]
-        return f"{status}.{pickup}.{who}", filled(shown)
+        return f"{status}.{pickup}", filled(shown)
 
     def uber_ride_status(self, wait_seconds: int = 0, last_phase: str | None = None) -> dict:
         phase, out = None, {"active": False, "state": "Looking"}
@@ -787,8 +791,7 @@ class Uber(App):
             del self.state["current_ride"]
             self.answers[confirm] = {"cancelled": True, "trip_id": ride["id"]}
             return self.answers[confirm]
-        notice = {"fee": usd(cents(fee)) if fee else False, "title": "Cancel this ride?", "messages": [f"You will be charged {usd(cents(fee))}." if fee else "You will not be charged for cancelling now."]}
-        return self.preview("cx", None, {"trip": ride["id"]}, {"trip": self.live()[1], "cancellation": notice, "next_step": "Nothing is cancelled. Show the fee, ask for approval, then confirm this token."})
+        return self.preview("cx", None, {"trip": ride["id"]}, {"trip": self.live()[1], "cancellation": self.notice("ride", fee), "next_step": "Nothing is cancelled. Show the fee, ask for approval, then confirm this token."})
 
     def history(self) -> list[dict]:
         """The past rides, and the reservations that were cancelled, newest first."""
@@ -803,7 +806,7 @@ class Uber(App):
         begin = datetime.fromisoformat(trip["begin_at"])
         day = f"{begin:%b} {begin.day}" + (f", {begin.year}" if begin.year != self.today.year else "")
         url = f"https://m.uber.com/go/reserved/{reservation}" if reservation else f"https://riders.uber.com/trips/{trip['id']}"
-        return filled({"id": trip["id"], "reservation_id": reservation, "to": self.spot(trip["dropoff"])["name"], "when": f"{day} • {begin:%-I:%M %p}", "fare": usd(cents(trip["fare"])), "url": url})
+        return filled({"id": trip["id"], "reservation_id": reservation, "to": self.spot(trip["dropoff"])["name"], "when": f"{day} • {begin:%-I:%M %p}", "fare": usd(cents(trip["fare"])) + " • Canceled" * (trip["status"] == "CANCELED"), "url": url})
 
     def uber_trips(self, limit: int = 5, cursor: str | None = None, include_details: bool = False, timezone: str | None = None) -> dict:
         zone, past, start = zone_of(timezone), self.history(), 0
@@ -834,7 +837,7 @@ class Uber(App):
             "id": trip["id"], "status": trip["status"], "fare": usd(fare), "receipt": bill if receipt else None, "product": trip["option"], "vehicle": trip.get("vehicle"), "times": times, "driver": trip.get("driver"),
             "pickup": self.line(trip["pickup"]), "dropoff": self.line(trip["dropoff"]), "stops": [self.line(stop) for stop in trip.get("stops", [])], "started_at": begin.strftime(text), "ended_at": end and end.strftime(text),
             "distance": f"{trip['miles']:g} miles" if "miles" in trip else None, "duration": lasted(round((end - begin).total_seconds() / 60)) if end else None,
-            "surge": trip.get("surge") or None, "scheduled": trip.get("scheduled") or None, "rating_given": trip.get("rating_given"),
+            "scheduled": trip.get("scheduled") or None, "rating_given": trip.get("rating_given"),
         })
 
     def uber_trip(self, id: str, timezone: str | None = None, include_receipt: bool = False, include_map: bool = False) -> dict:
