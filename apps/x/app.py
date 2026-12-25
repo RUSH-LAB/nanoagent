@@ -31,11 +31,13 @@ Where neither settles it, the choice made here is this:
     reposts, quotes and replies. An operator the data cannot answer, and an unknown one, is refused by name;
   * searchUsers finds an account by any of the words, the one with most of them first, a word inside a handle too;
   * the home timeline has one's own posts too, and none by, or reposted from, a muted or blocked account. Mentions by a muted one stay;
-  * without max_results a list of posts gives 10, any other list 100. Followers and following are ordered by user id, newest account first;
+  * without max_results a list of posts gives 10, any other list 100. Followers and following go from the last follow to the first;
   * a cut text is 279 characters and an ellipsis; a repost's text is RT @user: and the original's, cut to 140. Only http(s) links count 23;
   * the author of a post under includes is there too when both referenced_posts and author_id are asked for;
   * in a query AND in capitals is a space. To like, bookmark, repost or follow again, or to undo what is not there, answers as if it had just been done. What is done to a
     repost is done to the original. The same text posted twice within a day is refused, as X does without documenting it;
+  * a protected post cannot be quoted. One's own likes, bookmarks and reposts can be taken back also when the author is now blocked
+    or hidden, and one's own repost stays in one's own posts. A search with only an end before the last 30 days is refused;
   * liked posts are shown only to who liked them. A message has at most 10,000 characters. The errors' details are our own.
 
 The data file: ``user``, the account's username; ``users``; ``posts``; and maybe the other lists of SHAPES below, which names every
@@ -123,6 +125,11 @@ def cut(text: str, most: int) -> str:
     return text if len(text) <= most else text[:most - 1] + "…"
 
 
+def blank(text: str) -> bool:
+    """Whether the text shows nothing: spaces, characters without a shape, fillers."""
+    return all(char.isspace() or char in "\u115f\u1160\u2800\u3164\uffa0" or unicodedata.category(char) in ("Cc", "Cf") for char in text)
+
+
 def moment(name: str, text: str) -> datetime:
     """A time the agent gave."""
     if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,6})?(Z|[+-]\d\d:\d\d)", text, re.ASCII):
@@ -170,6 +177,10 @@ class X(App):
         self.check_own()
         self.derive()
 
+    def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
+        """Without the optional arguments an agent filled in with nothing."""
+        return {key: value for key, value in arguments.items() if value not in ("", {}, []) or key in tool["inputSchema"].get("required", [])}
+
     def time(self, name: str, text: str) -> datetime:
         if (time := datetime.fromisoformat(text)) > self.now:
             raise ValueError(f"{name}: {text} is after the start of the run's date")
@@ -188,15 +199,17 @@ class X(App):
                 if set(post) != {"id", "author", "created_at", "reposts"} or original is None or "reposts" in original or self.users[original["author"]].get("protected") or (post["author"], original["id"]) in reposted:
                     raise ValueError(f"posts: {number} must have only id, author, created_at and reposts, an original of an account that is not protected, reposted once by each")
                 reposted.add((post["author"], original["id"]))
-            elif "text" not in post or not post["text"].strip() and not post.get("media"):
+            elif "text" not in post or blank(post["text"]) and not post.get("media"):
                 raise ValueError(f"posts: {number} needs a text, or media, or reposts")
             elif any("reposts" in self.posts.get(link, {}) for link in links):
                 raise ValueError(f"posts: {number} replies to or quotes a repost: name the original")
         for user in self.users.values():
             if "created_at" in user:
-                self.time("users", user["created_at"])
-            if "pinned_post_id" in user and self.posts.get(user["pinned_post_id"], {}).get("author") != user["username"]:
-                raise ValueError(f"users: {user['username']}'s pinned_post_id is not a post of theirs")
+                made = self.time("users", user["created_at"])
+                if early := [post["id"] for post in self.posts.values() if post["author"] == user["username"] and datetime.fromisoformat(post["created_at"]) < made]:
+                    raise ValueError(f"posts: older than the account of {user['username']}, their author: {early}")
+            if "pinned_post_id" in user and ((pinned := self.posts.get(user["pinned_post_id"], {})).get("author") != user["username"] or "reposts" in pinned):
+                raise ValueError(f"users: {user['username']}'s pinned_post_id is not a post of their own")
 
     def check_own(self) -> None:
         me = self.me["username"]
@@ -278,20 +291,27 @@ class X(App):
             raise fail(403, "Forbidden", f"You are not authorized to see this: {why}", "not-authorized-for-resource")
 
     def sees(self, post: dict) -> bool:
-        """Whether the account can see the post, and what it reposts."""
-        return not self.hidden(self.users[post["author"]]) and ("reposts" not in post or self.sees(self.posts[post["reposts"]]))
+        """Whether the account can see the post, and what it reposts; its own always."""
+        return post["author"] == self.me["username"] or not self.hidden(self.users[post["author"]]) and ("reposts" not in post or self.sees(self.posts[post["reposts"]]))
 
     def post(self, post_id: str) -> dict:
         if (found := self.posts.get(post_id)) is None:
             raise fail(404, "Not Found", f"Could not find post with id: [{post_id}]. searchPostsAll and the lists of posts give the ids of posts", "resource-not-found")
-        for post in (found, self.posts.get(found.get("reposts"), found)):
-            self.open_to_me(self.users[post["author"]])
+        if not self.sees(found):
+            for post in (found, self.posts.get(found.get("reposts"), found)):
+                self.open_to_me(self.users[post["author"]])
         return found
 
     def original(self, post_id: str) -> dict:
         """The post, or what it reposts."""
         found = self.post(post_id)
-        return self.posts[found["reposts"]] if "reposts" in found else found
+        return self.post(found["reposts"]) if "reposts" in found else found
+
+    def undone(self, post_id: str, name: str) -> dict:
+        """The post whose like, bookmark or repost the account takes back, which it may do without seeing the post any more."""
+        found = self.posts.get(post_id, {})
+        found = self.posts.get(found.get("reposts"), found)
+        return found if found and (found["id"] in self.state.get(name, []) or name == "reposts" and self.own_repost(found)) else self.original(post_id)
 
     def text(self, post: dict) -> str:
         if "reposts" in post:
@@ -453,8 +473,8 @@ class X(App):
     def related(self, user_id: str, wanted: int, options: dict) -> dict:
         user = self.find_user(user_id)
         self.open_to_me(user)
-        found = [self.users[pair[wanted]] for pair in self.follows if pair[1 - wanted] == user["username"]]
-        return self.many_users(sorted(found, key=lambda other: int(other["id"]), reverse=True), f"follows {wanted} {user_id}", options)
+        found = [self.users[follow[("follower", "followed")[wanted]]] for follow in reversed(self.state.get("follows", [])) if follow[("followed", "follower")[wanted]] == user["username"]]
+        return self.many_users(found, f"follows {wanted} {user_id}", options)
 
     def getUsersFollowers(self, id: str, **options) -> dict:
         return self.related(id, 0, options)
@@ -525,10 +545,10 @@ class X(App):
         return self.answer_posts(self.within([post for post in self.posts.values() if post["author"] == user["username"]], options), options, f"posts {id}")
 
     def getUsersTimeline(self, id: str, **options) -> dict:
-        me, muted = self.mine(id), self.state.get("muted", [])
+        me, unwanted = self.mine(id), {*self.state.get("muted", []), *self.state.get("blocked", [])}
         feed = [
             post for post in self.posts.values()
-            if (post["author"] == me or (me, post["author"]) in self.follows) and not {post["author"], self.posts[post["reposts"]]["author"] if "reposts" in post else ""} & set(muted)
+            if (post["author"] == me or (me, post["author"]) in self.follows) and not {post["author"], self.posts[post["reposts"]]["author"] if "reposts" in post else ""} & unwanted
         ]
         return self.answer_posts(self.within(feed, options), options, "timeline")
 
@@ -554,13 +574,15 @@ class X(App):
         return self.now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def createPosts(self, text: str, reply: dict | None = None, quote_tweet_id: str | None = None) -> dict:
-        if not re.search(r"[^\s\ufeff\u200b]", text):
+        if blank(text):
             raise bad("text must not be empty")
         most = LONG if self.me.get("premium") else SHORT
         if (long := weight(text)) > most or len(text) > LONG:
             raise forbidden(f"The text is too long: X counts {long:,} characters, and this account may post {most:,}")
         above = {} if reply is None else {"reply_to": self.original(reply["in_reply_to_tweet_id"])["id"]}
         about = {} if quote_tweet_id is None else {"quotes": self.original(quote_tweet_id)["id"]}
+        if quote_tweet_id is not None and self.users[self.posts[about["quotes"]]["author"]].get("protected"):
+            raise forbidden(f"@{self.posts[about['quotes']]['author']} is protected, and protected posts cannot be quoted")
         same = {"text": text, **above, **about}
         for post in self.posts.values():
             if post["author"] == self.me["username"] and {field: post[field] for field in ("text", "reply_to", "quotes") if field in post} == same and datetime.fromisoformat(post["created_at"]) >= self.now - timedelta(1):
@@ -604,7 +626,7 @@ class X(App):
 
     def unlikePost(self, id: str, tweet_id: str) -> dict:
         self.mine(id)
-        self.mark("likes", "like_count", self.original(tweet_id), False)
+        self.mark("likes", "like_count", self.undone(tweet_id, "likes"), False)
         return {"data": {"liked": False}}
 
     def kept(self, name: str, options: dict) -> dict:
@@ -629,7 +651,7 @@ class X(App):
 
     def deleteUsersBookmark(self, id: str, tweet_id: str) -> dict:
         self.mine(id)
-        self.mark("bookmarks", "bookmark_count", self.original(tweet_id), False)
+        self.mark("bookmarks", "bookmark_count", self.undone(tweet_id, "bookmarks"), False)
         return {"data": {"bookmarked": False}}
 
     def own_repost(self, post: dict) -> dict | None:
@@ -647,7 +669,7 @@ class X(App):
 
     def unrepostPost(self, id: str, source_tweet_id: str) -> dict:
         self.mine(id)
-        if (repost := self.own_repost(self.original(source_tweet_id))) is not None:
+        if (repost := self.own_repost(self.undone(source_tweet_id, "reposts"))) is not None:
             self.drop(repost)
         return {"data": {"retweeted": False}}
 
@@ -665,7 +687,11 @@ class X(App):
             raise bad("The query needs at least one word, #hashtag, @user or operator such as from: that is not left out with -. is:, has: and lang: only narrow such a query")
         if "start_time" in options and "since_id" in options or "end_time" in options and "until_id" in options:
             raise bad("At most one of start_time and since_id, and one of end_time and until_id, may be given")
-        found = [post for post in self.within(list(self.posts.values()), options, None if "since_id" in options else self.now - timedelta(30)) if self.fits(post, wanted)]
+        start = None if {"start_time", "since_id"} & set(options) else self.now - timedelta(30)
+        before = max((post["created_at"] for post in self.posts.values() if int(post["id"]) < int(options["until_id"])), default="") if "until_id" in options else ""
+        if start and ("end_time" in options and moment("end_time", options["end_time"]) <= start or before and datetime.fromisoformat(before) < start):
+            raise bad(f"Without start_time the search begins 30 days ago, at {start:%Y-%m-%dT%H:%M:%SZ}, after the end you gave. Send an earlier start_time too")
+        found = [post for post in self.within(list(self.posts.values()), options, start) if self.fits(post, wanted)]
         if options.get("sort_order") == "relevancy":
             found.sort(key=lambda post: sum(post.get(field, self.held[field][post["id"]]) for field in POST_COUNTS[:4]), reverse=True)
         return self.answer_posts(found, options, f"search {query}")
@@ -682,6 +708,8 @@ class X(App):
                     raise bad("OR must stand between two alternatives")
                 joined = True
                 continue
+            if token == "NOT":
+                raise bad("NOT is no operator: put a dash right before the word to leave out, as in -word. To search for the word itself, write it in lowercase or in quotes")
             if token == "(":
                 part, tokens, stands = self.read(tokens, depth + 1)
                 if not tokens:
@@ -711,7 +739,8 @@ class X(App):
         if named := re.match(r"([A-Za-z_]+):(?=[^\s/])", text):
             name, value = named[1].lower(), text[named.end():].strip('"')
             if name not in (*ALONE, *BESIDE) or BESIDE.get(name) and value.lower() not in BESIDE[name]:
-                raise bad(f"The operator {named[1]}:{value} is not supported here. Supported: {', '.join(f'{one}:' for one in ALONE)}, lang:, {', '.join(f'{one}:{kind}' for one in ('is', 'has') for kind in BESIDE[one])}. To search for the words themselves, put them in quotes")
+                instead = {"since": "the argument start_time", "until": "the argument end_time", "min_faves": "min_likes:", "min_retweets": "min_reposts:", "filter": "has:links, has:media or is:reply"}.get(name)
+                raise bad(f"The operator {named[1]}:{value} is not supported here. {f'Use {instead} instead. ' if instead else ''}Supported: {', '.join(f'{one}:' for one in ALONE)}, lang:, {', '.join(f'{one}:{kind}' for one in ('is', 'has') for kind in BESIDE[one])}. To search for the words themselves, put them in quotes")
             if (name.startswith("min_") or name.endswith("_id")) and not re.fullmatch("[0-9]{1,19}", value) or not value:
                 raise bad(f"{name}: needs {'a whole number' if name.startswith('min_') else 'an id' if name.endswith('_id') else 'a value'}, not {value!r}")
             return ("is", name, value.casefold(), out)
@@ -783,7 +812,7 @@ class X(App):
 
     def createDirectMessagesByParticipantId(self, participant_id: str, text: str) -> dict:
         user = self.other(participant_id, "send a message to")
-        if not re.search(r"[^\s\ufeff\u200b]", text) or len(text) > MESSAGE:
+        if blank(text) or len(text) > MESSAGE:
             raise bad(f"text must not be empty, and have at most {MESSAGE:,} characters, not {len(text):,}")
         if not self.takes_messages(user):
             raise fail(403, "Forbidden", f"@{user['username']} " + ("is blocked by you: unblock it to send messages" if user["username"] in self.state.get("blocked", []) else "does not accept your direct messages"), "dm-recipient-not-accepting")

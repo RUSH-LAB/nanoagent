@@ -6,7 +6,7 @@
   "tools": [
     {
       "name": "getUsersMe",
-      "description": "Get your own X (Twitter) account: the profile of the signed-in user, with its id, name, handle, bio and follower counts. Most other tools need this id.",
+      "description": "Get your own X (Twitter) account, the signed-in user. Most other tools need its id. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -64,7 +64,7 @@
     },
     {
       "name": "getUsersByUsername",
-      "description": "Look up an X (Twitter) user's profile by handle (@username): id, name, bio, follower count, and whether you follow, mute or block them.",
+      "description": "Look up an X (Twitter) user's profile by handle (@username). Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -130,7 +130,7 @@
     },
     {
       "name": "getUsersById",
-      "description": "Look up an X (Twitter) user's profile by user id: name, handle, bio, follower count.",
+      "description": "Look up an X (Twitter) user's profile by user id. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -196,7 +196,7 @@
     },
     {
       "name": "searchUsers",
-      "description": "Search X (Twitter) for people and accounts by name, handle or words of their bio, best match first.",
+      "description": "Search X (Twitter) for people and accounts by name, handle or words of their bio, best match first. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -275,7 +275,7 @@
     },
     {
       "name": "getUsersFollowers",
-      "description": "List the followers of an X (Twitter) user: the accounts that follow them.",
+      "description": "List the followers of an X (Twitter) user: the accounts that follow them. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -353,7 +353,7 @@
     },
     {
       "name": "getUsersFollowing",
-      "description": "List the accounts an X (Twitter) user is following.",
+      "description": "List the accounts an X (Twitter) user is following. Gives only id, name and username, unless you ask for more in user.fields: verified, description, public_metrics (followers), connection_status.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -569,7 +569,7 @@
     },
     {
       "name": "getPostsById",
-      "description": "Read one post (tweet) on X (Twitter) by its id, the number at the end of its link, with its text, author, time, likes and other counts.",
+      "description": "Read one post (tweet) on X (Twitter) by its id, the number at the end of its link. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -652,7 +652,7 @@
     },
     {
       "name": "searchPostsAll",
-      "description": "Search posts (tweets) on X (Twitter) by words, #hashtag, from:user and other operators. It looks at the last 30 days unless start_time says otherwise.",
+      "description": "Search posts (tweets) on X (Twitter) by words, #hashtag, from:user and other operators. Every word must be in the post: if nothing is found, use fewer words. It looks at the last 30 days: for older posts send an earlier start_time. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -777,7 +777,7 @@
     },
     {
       "name": "getUsersPosts",
-      "description": "List the posts (tweets) one X (Twitter) user wrote, newest first, with their replies and reposts.",
+      "description": "List the posts (tweets) one X (Twitter) user wrote, newest first, with their replies and reposts. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -904,7 +904,7 @@
     },
     {
       "name": "getUsersTimeline",
-      "description": "Read your home timeline (feed) on X (Twitter): the latest posts of the accounts you follow and your own, newest first.",
+      "description": "Read your home timeline (feed) on X (Twitter): the latest posts of the accounts you follow and your own, newest first. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1030,7 +1030,7 @@
     },
     {
       "name": "getUsersMentions",
-      "description": "List the mentions of an X (Twitter) user, newest first: the posts that name them with @, reply to them or quote them. With your own id, who replied to you or mentioned you.",
+      "description": "List the mentions of an X (Twitter) user, newest first: the posts that name them with @, reply to them or quote them. With your own id, who replied to you or mentioned you. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1242,7 +1242,7 @@
     },
     {
       "name": "getUsersLikedPosts",
-      "description": "List the posts (tweets) you liked on X (Twitter), the last liked first. Others' likes are private.",
+      "description": "List the posts (tweets) you liked on X (Twitter), the last liked first. Others' likes are private. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1383,7 +1383,7 @@
     },
     {
       "name": "getUsersBookmarks",
-      "description": "List the posts (tweets) you bookmarked (saved) on X (Twitter), the last saved first.",
+      "description": "List the posts (tweets) you bookmarked (saved) on X (Twitter), the last saved first. Gives only the id and text of a post, unless you ask for more: expansions author_id for who wrote it, post.fields created_at for when, public_metrics for likes and other counts, note_post for the whole of a long text, which ends in … here.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1541,7 +1541,7 @@
     },
     {
       "name": "getDirectMessagesEvents",
-      "description": "Read your direct messages (DMs) on X (Twitter) of the last 30 days, from all conversations, newest first.",
+      "description": "Read your direct messages (DMs) on X (Twitter) of the last 30 days, from all conversations, newest first. Gives only the id and text of a message, unless you ask for more: expansions sender_id for who wrote it, dm_event.fields created_at for when.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1609,7 +1609,7 @@
     },
     {
       "name": "getDirectMessagesEventsByParticipantId",
-      "description": "Read the direct messages (DMs) between you and one X (Twitter) user of the last 30 days, newest first.",
+      "description": "Read the direct messages (DMs) between you and one X (Twitter) user of the last 30 days, newest first. Gives only the id and text of a message, unless you ask for more: expansions sender_id for who wrote it, dm_event.fields created_at for when.",
       "inputSchema": {
         "type": "object",
         "properties": {
