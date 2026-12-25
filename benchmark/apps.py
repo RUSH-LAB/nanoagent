@@ -62,12 +62,13 @@ WORD = re.compile(rf"\d+\.\d+(?![\w.])|[{UNSPACED}][{SIGNS}]*|[^\W_{UNSPACED}][^
 LETTERS = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ð": "d", "ı": "i", "æ": "ae", "œ": "oe", "þ": "th"} | dict.fromkeys(map(chr, (0xAD, *range(0x300, 0x370), *range(0x591, 0x5BE), *range(0x64B, 0x653), *range(0x200B, 0x2010), 0x2060, 0xFEFF))))
 # Words that are not one with a neighbour (no table is not notable), and those whose ending is not a plural's or a verb's.
 SMALL = set("a an and as at be but by do for he i if in is it me my no not now of off on one or our out over so the they this to up us we you".split())
-WHOLE = set("news canvas lens during evening morning outing wedding earring herring pudding ceiling".split())
+WHOLE = set("news canvas lens during evening morning outing wedding earring herring pudding ceiling united rugged ragged wicked crooked naked".split())
 ENDINGS = [(re.compile(ending), instead) for ending, instead in (
     (r"(..+(?:[sxz]|[cs]h)|...+o)es", r"\1"), (r"(.+z)zes", r"\1"), (r"(..+)ies", r"\1y"), (r"(.*(?:l|ar|ea|oa|ie))ves", r"\1f"), (r"(.+i)ves", r"\1fe"),
-    # taping is of tape, not tap; tapping of tap; cooking of cook, housing of house.
-    (r"([^aeiou]*[aeiouy][^aeiouwxy])ing", r"\1e"), (r"(?![^aeiou]*[aeiouy][^aeiouwxy]ing)(?=.*[aeiouy].*ing)(...+)ing", r"\1"),
-    (r"(?=.*[aeiouy].*ing)(...+)ing", r"\1e"), (r"(.*[aeiouy].*([^aeiouy]))\2ing", r"\1"),
+    (r"(..+)ied", r"\1y"), (r"(.)ied", r"\1ie"),
+    # taping and taped are of tape, not tap; tapping of tap; cooking of cook, housing of house.
+    (r"([^aeiou]*[aeiouy][^aeiouwxy])(?:ing|ed)", r"\1e"), (r"(?![^aeiou]*[aeiouy][^aeiouwxy](?:ing|ed)$)(?=.*[aeiouy].*(?:ing|ed))(...+)(?:ing|ed)", r"\1"),
+    (r"(?=.*[aeiouy].*(?:ing|ed))(...+)(?:ing|ed)", r"\1e"), (r"(.*[aeiouy].*([^aeiouy]))\2(?:ing|ed)", r"\1"),
 )]
 
 # What the harness starts in the sandbox: its stdin and stdout, copied to and from the app's socket.
@@ -267,7 +268,7 @@ def spans(text: str) -> tuple[str, list[tuple[int, int, str]]]:
 
 @lru_cache(2**16)
 def forms(word: str) -> frozenset[str]:
-    """What a word is compared by: itself, and what it may be the plural or the -ing form of. Some are no words."""
+    """What a word is compared by: itself, and what it may be the plural, the -ing or the -ed form of. Some are no words."""
     if not word.isascii() or word in WHOLE or len(word) > 40:
         return frozenset({word})
     single = forms(word[:-1]) if re.fullmatch(r"\w{2,}[^\Ws]s|[^aeiouy\W]{2}s", word) and (len(word) > 3 or not re.search("[aeiouy]", word)) else ()
@@ -281,7 +282,7 @@ def known(text: str) -> tuple[list[str], frozenset[str]]:
     plain, found = spans(text)
     pairs = [
         one + other for (_, end, one), (start, _, other) in pairwise(found)
-        if re.fullmatch(r"[-\u2010-\u2013'\u2019.&/]", gap := plain[end:start]) and not (one + other).isdigit() or gap == " " and not {one, other} & SMALL and (one + other).isalpha()
+        if re.fullmatch(r"[-_\u2010-\u2013'\u2019.&/]", gap := plain[end:start]) and not (one + other).isdigit() or gap == " " and not {one, other} & SMALL and (one + other).isalpha()
     ]
     return [word for *_, word in found], frozenset(re.findall(EMAIL, plain)).union(*map(forms, [word for *_, word in found] + pairs))
 
@@ -301,7 +302,7 @@ def terms(query: str) -> list[str]:
 
 def has(term: str, *texts: str, start: bool = False) -> bool:
     """Whether one of ``texts`` has ``term``, one of :func:`terms`: a phrase in quotes word for word, an email address whole, any
-    other whatever its plural, -ing, hyphens or apostrophes. ``start``: a word that begins with it is enough."""
+    other whatever its plural, -ing, -ed, hyphens or apostrophes. ``start``: a word that begins with it is enough."""
     said, plain = words(term), spans(term)[0].strip(".,;:!?()<>[]")
     for sequence, every in map(known, texts):
         if re.fullmatch(EMAIL, plain):
@@ -316,12 +317,17 @@ def has(term: str, *texts: str, start: bool = False) -> bool:
     return False
 
 
-def hits(query: str, *texts: str, start: bool = False) -> int:
-    """How many of the query's terms the texts have, a word also as one with its neighbour: live stream is in livestream."""
+def present(query: str, *texts: str, start: bool = False) -> list[str]:
+    """The query's terms that the texts have, a word also as one with its neighbour: live stream is in livestream."""
     asked = terms(query)
     whole = [not any(sign in term for sign in '"@') for term in asked]
     pairs = [whole[at] and whole[at + 1] and not {one.casefold(), other.casefold()} & SMALL and has(one + other, *texts) for at, (one, other) in enumerate(pairwise(asked))]
-    return sum(has(term, *texts, start=start) or any(pairs[max(at - 1, 0):at + 1]) for at, term in enumerate(asked))
+    return [term for at, term in enumerate(asked) if has(term, *texts, start=start) or any(pairs[max(at - 1, 0):at + 1])]
+
+
+def hits(query: str, *texts: str, start: bool = False) -> int:
+    """How many of the query's terms the texts have."""
+    return len(present(query, *texts, start=start))
 
 
 def untouched(now: Any, before: Any, copies: dict[int, Any]) -> bool:
