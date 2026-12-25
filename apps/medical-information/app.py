@@ -28,7 +28,8 @@ Where nothing settles it, the choice made here is this:
   * a list that ``limit`` cuts says so ("Recalls: 10 of 15. Raise limit for more"), where the connector gives the cut number as the
     whole;
   * a drug's name must be there with all its words, but for strengths and forms (500 mg, tablet), which only search-drug-nomenclature
-    looks at; HCl is hydrochloride, ER and XR are extended release. That Ozempic is semaglutide is known in trials, from the
+    looks at; a number without its unit is a part of the name, as in Tylenol 3, so "metformin 500" finds nothing. HCl is hydrochloride,
+    and ER, XR and XL are extended release. That Ozempic is semaglutide is known in trials, from the
     connector's list of 12 drugs, and elsewhere only from the data: a product's ingredients. A recall is found by its product's text alone;
   * a status in a question for trials (recruiting) puts the trials that have it first;
   * a guideline is a paper of such a publication type, or with such a word in its title; its organization is looked for in the data's
@@ -90,7 +91,7 @@ OF_GUIDELINES = COMMON | set("adult adults clinical practice guideline guideline
 OF_TRIALS = COMMON | {"clinical", "trial", "trials", "study", "studies"}
 # A strength such as 500 mg or 100 units/mL, and a form: they name no drug, but the G of penicillin G and the 3 of Tylenol 3 do.
 STRENGTH = re.compile(r"\d[\d.,]*\s*(?:(?:mg|mcg|g|ml|iu|units?)\b|%)(?:\s*/\s*(?:\d[\d.,]*\s*)?(?:mg|g|ml|h|hr|day)\b)?|\b(?:tablets?|capsules?|pills?|injections?|oral|drugs?|medications?|medicines?)\b", re.I)
-SPELLINGS = {r"\bhcl\b": "hydrochloride", r"\b(?:er|xr)\b|\bextended[- ]release\b": "extended release"}
+SPELLINGS = {r"\bhcl\b": "hydrochloride", r"\b(?:er|xr|xl)\b|\bextended[- ]release\b": "extended release"}
 # The connector's names of one drug, which it knows in trials alone, its other names of a health indicator, and its organizations.
 NAMES = [names.split() for names in (
     "semaglutide ozempic wegovy rybelsus", "tirzepatide mounjaro zepbound", "liraglutide victoza saxenda", "nirsevimab beyfortus", "palivizumab synagis", "metformin glucophage", "atorvastatin lipitor",
