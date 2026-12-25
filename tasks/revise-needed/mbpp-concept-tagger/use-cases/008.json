@@ -1,6 +1,7 @@
 {
   "prompt": "What concepts do these four use?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "find_rect_num.py": "use-cases/files/008/find_rect_num.py",
     "parallelogram_area.py": "use-cases/files/008/parallelogram_area.py",

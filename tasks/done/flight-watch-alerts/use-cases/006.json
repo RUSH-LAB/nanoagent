@@ -1,6 +1,7 @@
 {
   "prompt": "Since early January I've had a $189 alert on Houston to Denver for our spring break ski trip, and I'm pretty sure the app has been flaky the whole time. I exported everything it logged, which is attached. Which of those checks should actually have sent me an alert?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fare_history.csv": "use-cases/files/006/fare_history.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Our auditors pulled a sample of group health claims and want to know which coverage terms applied on each loss date, meaning the policy version with its endorsements applied. The three exports from the admin system are attached.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "policy_versions.csv": "use-cases/files/003/policy_versions.csv",
     "endorsements.csv": "use-cases/files/003/endorsements.csv",

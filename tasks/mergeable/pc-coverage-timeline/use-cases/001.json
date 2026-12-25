@@ -1,6 +1,7 @@
 {
   "prompt": "I'm closing out the Q3 auto claims. Attached are the policy admin exports: the policy versions, the endorsements and the claims. For each claim, which version applies, and what were the deductible, coinsurance and limit on the loss date?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "policy_versions.csv": "use-cases/files/001/policy_versions.csv",
     "endorsements.csv": "use-cases/files/001/endorsements.csv",

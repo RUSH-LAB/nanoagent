@@ -1,6 +1,7 @@
 {
   "prompt": "I'm putting in my notice this week and my last day will be {{+1m+14d>work|%A, %B %o}}. Before I go, do I catch any more RSU vests? If so, how much would it be worth at today's price of 88.40, after the 25% they withhold? My equity export is attached.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "my_equity.csv": "use-cases/files/005/my_equity.csv"
   },

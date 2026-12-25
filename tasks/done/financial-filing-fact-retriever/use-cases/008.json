@@ -1,6 +1,7 @@
 {
   "prompt": "Our EV coverage sheet has a blank for Rivian's 2023 revenue. Can you find the group figure in the annual report pages from the two companies I’m comparing?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "rivian-10k-2025.txt": "use-cases/files/008/rivian-10k-2025.txt",
     "rivian-10k-2024.txt": "use-cases/files/008/rivian-10k-2024.txt",

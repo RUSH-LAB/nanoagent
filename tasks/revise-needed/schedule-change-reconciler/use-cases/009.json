@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding this from Priya on the Adelaide ag-tech day: the room shuffles are finally done and the full log of changes is attached, along with the original export. Can you work out where and when each session ends up, whether anything got cancelled, and where rooms or people are double-booked now?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/009/schedule.csv",
     "changes.csv": "use-cases/files/009/changes.csv"

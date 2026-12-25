@@ -1,6 +1,7 @@
 {
   "prompt": "I need to book Daniel Kim (Professor of Physics) to Tokyo for the neutrino physics workshop, which runs {{+44d>work|%B %-d}} to {{+44d>work+2d|%B %-d}}. He'd fly O'Hare to Narita on {{+44d>work-2d|%B %o}}. Our chair, Alan Wu, signed off on business class for him, and Dean Carla Ruiz approved the trip in workflow. Daniel's email: \"Business has been approved for this one, so please book it. If it turns out it isn't allowed, coach is fine, I just have to be there.\" The booking tool's results are attached. What should I book?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"

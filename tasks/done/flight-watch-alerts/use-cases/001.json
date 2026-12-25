@@ -1,6 +1,7 @@
 {
   "prompt": "I put a $250 alert on Houston to New York for my December trip. I want to see if the tracker's actually been working: going by its history (attached), which of those checks should have sent me an alert?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fare_history.csv": "use-cases/files/001/fare_history.csv"
   }

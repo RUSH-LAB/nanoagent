@@ -1,6 +1,7 @@
 {
   "prompt": "This week's flight requests are in. I've exported the request log and put all the searches from the booking tool in one file, both attached. What should I do with each one?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "Europe/London",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv",
     "travel_requests.csv": "use-cases/files/001/travel_requests.csv"

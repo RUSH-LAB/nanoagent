@@ -1,4 +1,5 @@
 {
   "prompt": "I'm 40 and finally getting serious about retirement. My salary is $140,000 but after taxes and everything I take home about $98,000. I've got $310,000 invested and we spend about $70,000 a year. I'd rather assume 7% returns than anything rosier. When can I retire under the 4% rule?",
-  "verifier": "verifiers/verifier_007.py"
+  "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago"
 }

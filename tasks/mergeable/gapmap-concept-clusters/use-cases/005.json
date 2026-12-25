@@ -1,6 +1,7 @@
 {
   "prompt": "For our scoping review my supervisor wants the topics grouped by GapMap's similarity, keeping any pair at 60 or more. The topics are air pollution, asthma, covid, health literacy, loneliness, long covid, mental health, misinformation, post viral fatigue, rural access, social media, telehealth, trust in science and vaccine hesitancy, and the export is attached. How do they cluster?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "similar_pairs.csv": "use-cases/files/005/similar_pairs.csv"
   }

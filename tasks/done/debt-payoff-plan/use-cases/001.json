@@ -1,6 +1,7 @@
 {
   "prompt": "I finally put all my debts in a spreadsheet, it's in this folder. I can put $900 a month toward them in total. If I stick to that, when will I be debt free and how much interest will I end up paying along the way?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Debts - Sheet1.csv": "use-cases/files/001/Debts - Sheet1.csv"
   }

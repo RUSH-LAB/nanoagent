@@ -1,4 +1,5 @@
 {
   "prompt": "balance 312,500.00, rate 4.25%, payment 1,600/mo (principal and interest only). no extra payments. when's it paid off and total interest?",
-  "verifier": "verifiers/verifier_002.py"
+  "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago"
 }

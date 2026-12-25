@@ -1,6 +1,7 @@
 {
   "prompt": "metrics for the token-LSH run please (threshold 0.3, top 5), per-query output attached",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "results.jsonl": "use-cases/files/003/results.jsonl"
   }

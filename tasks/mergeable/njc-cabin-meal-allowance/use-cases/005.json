@@ -1,6 +1,7 @@
 {
   "prompt": "Heading to Honolulu for the fisheries science meeting in June, hotel's booked. I figure it's just the US, so economy and the regular US allowances, even though it's over twelve hours from Ottawa with the change in Vancouver. Can you confirm and work out what I get? I leave home at 6:30 am on June 14 and I'm back at 3 pm on the 18th. Lunch is provided the first day, and breakfast on the 16th and the 18th. Itinerary attached.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Toronto",
   "files": {
     "itinerary.csv": "use-cases/files/005/itinerary.csv"
   }

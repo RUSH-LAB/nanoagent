@@ -1,6 +1,7 @@
 {
   "prompt": "Our balance export comes straight from the bench PC, and the lab server writes its own copy. They look identical in a spreadsheet. Can you leave a checksum manifest with the handoff so I can tell which file I got back?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "balance-transfer/archive-rules": "use-cases/files/010/balance-transfer/archive-rules",
     "balance-transfer/bench/readings.csv": "use-cases/files/010/balance-transfer/bench/readings.csv",

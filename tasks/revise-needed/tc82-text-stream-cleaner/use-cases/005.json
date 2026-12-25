@@ -1,6 +1,7 @@
 {
   "prompt": "Quick one. Clean the New Orleans shards per my config and tell me the token reduction for each plus the total.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "nola_protected.txt": "use-cases/files/005/nola_protected.txt",
     "pipeline_config.json": "use-cases/files/005/pipeline_config.json",

@@ -1,6 +1,7 @@
 {
   "prompt": "I've got the last three days of our Pittsburgh capture in this folder along with my lexicon. Before I feed anything into the sketch I want to eyeball the actual posts. Which ones hit our Pittsburgh terms?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lexicon.csv": "use-cases/files/001/lexicon.csv",
     "stream-2026-11-02.txt": "use-cases/files/001/stream-2026-11-02.txt",

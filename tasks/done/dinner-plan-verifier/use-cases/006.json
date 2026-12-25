@@ -1,4 +1,5 @@
 {
   "prompt": "Pizza night for my daughter's sleepover, and the girls want to eat at 6:30. The dough is already made. I'm doing two pizzas on my baking stone in my one oven, and only one fits at a time. Each takes me about 8 minutes to stretch and top, then 10 minutes in the oven at 500°F. The first one can sit under foil for up to 15 minutes, but the second goes straight to the table, within 5 minutes. I'm also tossing a Caesar salad, 12 minutes, and that's fine made up to half an hour early. With the stone in, the oven needs a good 45 minutes to get to 500 from cold. I'm home from 4. What's the latest I can get going?",
-  "verifier": "verifiers/verifier_006.py"
+  "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago"
 }

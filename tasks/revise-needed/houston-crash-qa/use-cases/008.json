@@ -1,6 +1,7 @@
 {
   "prompt": "Quick stat for the Loop 610 review: what's the median number of vehicles involved in a serious crash on I-610? The export from April through September is attached.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "loop_610_review_export.csv": "use-cases/files/008/loop_610_review_export.csv"
   }

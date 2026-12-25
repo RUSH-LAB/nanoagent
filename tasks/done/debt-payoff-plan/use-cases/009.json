@@ -1,6 +1,7 @@
 {
   "prompt": "This is the debts tab from my budget spreadsheet. With $750 a month going to debt, how long until I'm completely free, and what will the interest come to?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Budget 2026 - Debts.csv": "use-cases/files/009/Budget 2026 - Debts.csv"
   }

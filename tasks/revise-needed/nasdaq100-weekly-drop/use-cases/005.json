@@ -1,6 +1,7 @@
 {
   "prompt": "as of wednesday october 28 2026 before the bell, which nasdaq-100 stocks were down 5% or more on the week, and by how much?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "SODWeightings_20261020_NDX.xlsx": "use-cases/files/005/SODWeightings_20261020_NDX.xlsx",
     "prices/AAPL.csv": "use-cases/files/005/prices/AAPL.csv",

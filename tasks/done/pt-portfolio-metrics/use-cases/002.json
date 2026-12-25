@@ -1,4 +1,5 @@
 {
   "prompt": "The money market fund I park cash in closed at $1.00 a share on January 2nd, 3rd, 6th and 7th, the first four trading days of the year. For a spreadsheet I'm filling in for every holding, what are its cumulative return, annualized volatility, Sharpe ratio and max drawdown? Take the risk-free rate as zero.",
-  "verifier": "verifiers/verifier_002.py"
+  "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago"
 }

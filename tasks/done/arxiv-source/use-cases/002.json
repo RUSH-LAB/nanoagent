@@ -1,6 +1,7 @@
 {
   "prompt": "I need the tex source of the Adam paper for our reading group, https://arxiv.org/abs/1412.6980v9. Save it under papers please.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "api.datacite.org",
     "api.openalex.org",

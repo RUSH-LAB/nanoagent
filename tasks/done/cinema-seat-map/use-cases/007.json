@@ -1,6 +1,7 @@
 {
   "prompt": "Got the go ahead for IMAX on Saturday night, tickets for three. This is what's left according to the app. Which seats would you pick?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "cinema.png": "use-cases/files/007/cinema.png"
   }

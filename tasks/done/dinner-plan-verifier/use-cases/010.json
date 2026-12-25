@@ -1,4 +1,5 @@
 {
   "prompt": "Date night dinner at 8, and I'm home all afternoon from 1. Dessert is panna cotta: 10 minutes heating the cream and gelatin on the stove, then it needs 4 hours in the fridge to set, then about 10 minutes to turn them out of the molds and plate them. Once they're out they start to slump, so no more than 15 minutes before we eat. The steak is 8 minutes searing in the pan and should rest 5 to 10 minutes. Asparagus is 6 minutes sauteing, and that goes straight out, within 5. Baked potatoes need 5 minutes to scrub and an hour at 400°F, and they hold wrapped in foil for 15 minutes. My oven takes 15 minutes to heat to 400, and I have two burners. What's the latest I can start?",
-  "verifier": "verifiers/verifier_010.py"
+  "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago"
 }

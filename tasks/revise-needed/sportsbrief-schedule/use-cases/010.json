@@ -1,6 +1,7 @@
 {
   "prompt": "The ice show takes over the Pines' arena for most of January 2027, so I hear the team barely plays at home. Can you go through the attached schedule and tell me the game count for January, the back-to-backs, the longest road trip and the longest homestand?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pines_schedule_export.ics": "use-cases/files/010/pines_schedule_export.ics"
   }

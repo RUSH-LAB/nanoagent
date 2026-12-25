@@ -1,6 +1,7 @@
 {
   "prompt": "We ran a hard math reasoning evaluation where voters frequently marked both answers bad, and our rapid-eval board uses a K factor of 40 with the usual starting rating. Can you produce the standings from the attached file?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "bothbad_session.csv": "use-cases/files/007/bothbad_session.csv"
   }

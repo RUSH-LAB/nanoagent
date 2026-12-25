@@ -1,4 +1,5 @@
 {
   "prompt": "I typed the number under the barcode on this week's Economist into the library system, 9 770013 061108, and it says that's not a valid ISBN-13. Did I mistype it, or is it just not an ISBN?",
-  "verifier": "verifiers/verifier_004.py"
+  "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago"
 }

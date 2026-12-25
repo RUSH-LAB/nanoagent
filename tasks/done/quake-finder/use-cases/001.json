@@ -1,6 +1,7 @@
 {
   "prompt": "I'm giving a talk at our ward's community centre about living with earthquakes in Tokyo, and I want to open with 1995, the year of Kobe. Kobe is too far away to count, I know, but what did Tokyo itself get that year? Every quake of magnitude 5 or bigger within 200 km of the city, from the USGS catalogue, and point out the biggest and the nearest.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "Asia/Tokyo",
   "hosts": [
     "earthquake.usgs.gov"
   ]

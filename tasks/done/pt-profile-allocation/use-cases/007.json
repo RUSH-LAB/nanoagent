@@ -1,6 +1,7 @@
 {
   "prompt": "Two energy stocks came out tied in the latest run. Give me one optimal basket with a 30% position ceiling, 40% sector ceiling and a quarter of the account reserved in cash.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/007/screen.csv"
   }

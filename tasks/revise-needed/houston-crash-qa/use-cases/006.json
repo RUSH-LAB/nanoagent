@@ -1,6 +1,7 @@
 {
   "prompt": "We're putting together the case for more weekend night patrols. Using the attached export for all of 2025, on which freeway is a weekend crash at night most likely to injure someone?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "crashes_2025_full_year.csv": "use-cases/files/006/crashes_2025_full_year.csv"
   }

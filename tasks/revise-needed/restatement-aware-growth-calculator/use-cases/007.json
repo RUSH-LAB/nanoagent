@@ -1,6 +1,7 @@
 {
   "prompt": "Can you fill the FY2024 sales growth cell for Fjordlight Marine using FY2023 as the base? Our research cut was June 1, 2025, during the reporting currency transition.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "filings.csv": "use-cases/files/007/filings.csv"
   }

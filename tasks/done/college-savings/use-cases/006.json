@@ -1,4 +1,5 @@
 {
   "prompt": "I just became a grandmother and want to start a fund for my granddaughter's college. She won't go for fifteen years. I can put $2,500 in to start. Her parents are thinking of a five year program, figure $18,000 a year in today's money. I'm conservative but I think 7% a year is fair for an index fund. I was hoping to put in $400 a month. Will that do it?",
-  "verifier": "verifiers/verifier_006.py"
+  "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago"
 }

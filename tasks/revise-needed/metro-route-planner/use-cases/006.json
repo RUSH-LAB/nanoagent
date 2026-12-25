@@ -1,6 +1,7 @@
 {
   "prompt": "I just started a job near Pleasant Hill BART and for now I'm staying with my cousin near Berryessa. No closures that I know of. What's the fastest way between the two, and how many minutes is it on the train? I downloaded BART's GTFS feed and attached it.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/006/google_transit.zip"
   }

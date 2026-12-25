@@ -1,6 +1,7 @@
 {
   "prompt": "I cleaned up the Appalachian section of the lexicon in Excel over the weekend and saved it back into this folder alongside the eastern Kentucky capture. Could you tell me which posts use our Appalachian terms?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "eky-2026-12-09.txt": "use-cases/files/010/eky-2026-12-09.txt",
     "eky-2026-12-10.txt": "use-cases/files/010/eky-2026-12-10.txt",

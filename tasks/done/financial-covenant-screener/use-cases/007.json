@@ -1,6 +1,7 @@
 {
   "prompt": "I'm waiting for the final spreads on a couple of the nursery loans. Where does the FY2025 portfolio stand on a 4x maximum leverage test and 2x minimum interest coverage with what’s in the system now?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Credit spreads.csv": "use-cases/files/007/Credit spreads.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Just bought Rattlers season tickets for 2027! I'm going through the whole calendar from the team site, attached. How many games are there in all, how many back-to-backs, and what are the longest road trip and the longest homestand of the season?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "rattlers-2027.ics": "use-cases/files/005/rattlers-2027.ics"
   }

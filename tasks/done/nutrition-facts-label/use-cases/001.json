@@ -1,6 +1,7 @@
 {
   "prompt": "I'm putting my silver dollar pancakes on the cafe menu and need the per-serving Nutrition Facts. The recipe and our ingredient sheet with the nutrient values are attached.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "ingredients.csv": "use-cases/files/001/ingredients.csv",
     "pancakes.txt": "use-cases/files/001/pancakes.txt"

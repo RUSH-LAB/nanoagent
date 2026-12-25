@@ -1,6 +1,7 @@
 {
   "prompt": "can you check these four against the box? it's from Friday's Otters and Wolves game\n\n1. Rosa Quintero scored 31 points.\n2. The Delta Otters topped 100 points.\n3. Dmitri Achebe pulled down at least 10 rebounds.\n4. The Ridge Wolves were held under 100 points.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "box_score.json": "use-cases/files/010/box_score.json"
   }

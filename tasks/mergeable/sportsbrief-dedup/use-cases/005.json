@@ -1,6 +1,7 @@
 {
   "prompt": "Our editor is convinced too many rewrites slipped through last week. Could you rerun the check on the attached export with 3-word shingles but the threshold dropped to 50%, and tell me which stories count as duplicates and which earlier story each one copies?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stories.csv": "use-cases/files/005/stories.csv"
   }

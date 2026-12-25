@@ -1,6 +1,7 @@
 {
   "prompt": "Hi, can you sort out these Expo flights for me? The request log export has the four people who put in requests this week, and the other file is everything I found when I searched. Tell me what to book, or not, for each.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "Europe/London",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv",
     "travel_requests.csv": "use-cases/files/002/travel_requests.csv"

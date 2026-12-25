@@ -1,6 +1,7 @@
 {
   "prompt": "Attached is the reference list for our methods paper. Which of these can't be matched to a PubMed record?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "references.txt": "use-cases/files/002/references.txt"
   },

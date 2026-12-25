@@ -1,6 +1,7 @@
 {
   "prompt": "Dana updated the lexicon last night and I dropped it in here with the Atlanta capture from Thanksgiving week. Can you go through it and tell me which posts use any of our Southern terms?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "atl-2026-11-23.txt": "use-cases/files/005/atl-2026-11-23.txt",
     "atl-2026-11-24.txt": "use-cases/files/005/atl-2026-11-24.txt",

@@ -1,6 +1,7 @@
 {
   "prompt": "Rough week for the model, a lot of the scores went negative (screen attached). The limits haven't changed though, still my moderate ones: at most 20% in a name, 40% in a sector, and never less than 10% cash. What should I be holding to get the best total score?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screen.csv": "use-cases/files/004/screen.csv"
   }

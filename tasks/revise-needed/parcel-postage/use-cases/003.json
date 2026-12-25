@@ -1,6 +1,7 @@
 {
   "prompt": "Can you price this week's outgoing parcels? We ship from Seattle, 98103, Ground Advantage at retail. The list, the USPS retail prices and the zone chart for our ZIP are attached.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "prices.csv": "use-cases/files/003/prices.csv",
     "zone_chart.csv": "use-cases/files/003/zone_chart.csv",

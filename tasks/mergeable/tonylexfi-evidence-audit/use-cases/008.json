@@ -1,6 +1,7 @@
 {
   "prompt": "I'm the faculty adviser for our campus paper and one of my reporters filed this dining hall story. Our rule is that every quoted source has to match the archived page exactly, so could you check each footnote against the capture log? Both files are attached.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "dining-hall-story.md": "use-cases/files/008/dining-hall-story.md",
     "captures.jsonl": "use-cases/files/008/captures.jsonl"

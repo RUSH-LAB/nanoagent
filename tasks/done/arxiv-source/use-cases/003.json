@@ -1,6 +1,7 @@
 {
   "prompt": "Could you download the source of \"Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift\" from arXiv into refs? I want to copy their algorithm box.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "api.datacite.org",
     "api.openalex.org",

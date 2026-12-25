@@ -1,6 +1,7 @@
 {
   "prompt": "I've packed a folder for each hall on the workshop tour. The venues get copies of the same arrival sheet. Would you make a manifest for the tour pack so the coordinator can check that each hall's copy made it across?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "tour-pack/archive-rules": "use-cases/files/008/tour-pack/archive-rules",
     "tour-pack/halls/cedar/arrival.txt": "use-cases/files/008/tour-pack/halls/cedar/arrival.txt",

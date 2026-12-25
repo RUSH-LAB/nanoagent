@@ -1,6 +1,7 @@
 {
   "prompt": "Right now I can only pay the minimums on my two student loans, $403 a month total. If I keep doing just that, when will they be paid off? The loan details are in the file.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "loans.csv": "use-cases/files/006/loans.csv"
   }

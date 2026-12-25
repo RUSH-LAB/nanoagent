@@ -1,6 +1,7 @@
 {
   "prompt": "Hannah from the Panhandle center (extension educator) wants to go to a soil health workshop in Chicago, {{+8d>work|%B %-d}}. She'd drive down and fly out of Denver that morning. She told me she doesn't need a new request because her blanket travel authorization for the year covers it, the one Craig and Lori signed. I've attached the search, which one should I get her?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"

@@ -1,6 +1,7 @@
 {
   "prompt": "Alpenrand Medical, a supplier we're vetting, closes its books at the end of June. What was their current ratio for fiscal 2024, and for fiscal 2023? Their statements are attached.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "alpenrand-statements.csv": "use-cases/files/005/alpenrand-statements.csv"
   }

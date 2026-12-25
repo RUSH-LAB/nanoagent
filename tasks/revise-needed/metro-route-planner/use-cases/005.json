@@ -1,6 +1,7 @@
 {
   "prompt": "What's the quickest way from Union City to Milpitas, and how long does it take? I've attached the GTFS feed BART publishes.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/005/google_transit.zip"
   }

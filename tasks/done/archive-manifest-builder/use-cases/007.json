@@ -1,6 +1,7 @@
 {
   "prompt": "I'm returning the tape logs to the donor who lent us reel twelve. Both sides are logged now. Could you make the checksum manifest for that handoff? The other reels on the desk belong to someone else.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "tape-desk/archive-rules": "use-cases/files/007/tape-desk/archive-rules",
     "tape-desk/logs/Reel [12] side A.txt": "use-cases/files/007/tape-desk/logs/Reel [12] side A.txt",

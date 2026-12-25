@@ -1,6 +1,7 @@
 {
   "prompt": "Lynx season ticket holder here. December 2026 got shuffled after the ice storm postponement, and the team pushed an updated calendar, attached. Can you give me the December picture now, games, back-to-backs, the longest road trip and the longest homestand?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lynx-schedule-updated.ics": "use-cases/files/003/lynx-schedule-updated.ics"
   }

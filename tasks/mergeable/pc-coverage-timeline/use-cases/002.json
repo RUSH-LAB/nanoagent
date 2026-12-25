@@ -1,6 +1,7 @@
 {
   "prompt": "Some of our customers carry auto and health on one package policy, and those are the claims that keep getting adjudicated against the wrong terms. Could you work out the terms for every claim in the attached claims export, from the policy versions and endorsements exports? Flag anything the records don't settle cleanly.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "policy_versions.csv": "use-cases/files/002/policy_versions.csv",
     "endorsements.csv": "use-cases/files/002/endorsements.csv",

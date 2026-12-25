@@ -1,6 +1,7 @@
 {
   "prompt": "I pulled weekly NAVs across a fund migration. Could you check this file and send the performance stats if the data holds up? The cash benchmark was 2%.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "balances.csv": "use-cases/files/010/balances.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "I'm the sports editor at the Ridgemont student paper. Saturday's women's game ended Ridgemont Owls 68, Coastal Tech Mariners 61, in our gym. A freshman wrote the recap and I don't trust the numbers, so here are its claims, one per line. The box score from the athletics site is attached.\n\n1. Amara Okonkwo scored 17 points.\n2. Nneka Okonkwo scored 17 points.\n3. Delaney Brooks pulled down 10 or more rebounds.\n4. Renee Achebe poured in more than 21 points.\n5. Dana Whitfield scored 12 points.\n6. Paige Morrow played under 5 minutes.\n7. Paige Morrow scored at least 2 points.\n8. Kaya Whitehorse handed out 7 assists.\n9. The Coastal Tech Mariners were held to 61 points or fewer.\n10. The Ridgemont Owls grabbed 40 rebounds.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "owls_mariners_box.csv": "use-cases/files/006/owls_mariners_box.csv"
   }

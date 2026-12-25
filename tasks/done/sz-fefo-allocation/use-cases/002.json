@@ -1,6 +1,7 @@
 {
   "prompt": "Store 14 wants 30 cases of the Greek yogurt 500 g on the February 3, 2027 truck. What do we pick? Lot export from the WMS is attached.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lot_inventory.csv": "use-cases/files/002/lot_inventory.csv"
   }

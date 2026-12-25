@@ -1,6 +1,7 @@
 {
   "prompt": "Six more people are flying for the Expo over the coming months. Their requests are in the request log export, and the search results from the booking tool are attached too. Could you go through them and tell me what I can book for each?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "Europe/London",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv",
     "travel_requests.csv": "use-cases/files/004/travel_requests.csv"

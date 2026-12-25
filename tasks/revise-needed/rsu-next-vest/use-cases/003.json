@@ -1,6 +1,7 @@
 {
   "prompt": "Found the RSU email from when I joined, it's in here. Trying to figure out if I can swing the deposit on a new apartment once my first shares come in... what would that first vest be worth? Stock's at 41.07.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "rsu_award_notice.txt": "use-cases/files/003/rsu_award_notice.txt"
   },

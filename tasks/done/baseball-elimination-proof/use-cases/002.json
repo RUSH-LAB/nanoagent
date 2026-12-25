@@ -1,6 +1,7 @@
 {
   "prompt": "who's eliminated in the South at this point? the team list and schedule are straight off the league site",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/002/schedule.csv",
     "teams.csv": "use-cases/files/002/teams.csv"

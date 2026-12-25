@@ -1,6 +1,7 @@
 {
   "prompt": "Just habitual be for now please. I've got the West Baltimore rowhouse visits transcribed. How many times does each person use it in each visit and overall? Anybody at four or more I want to look at more closely.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "bmore-rowhouse-1.txt": "use-cases/files/007/bmore-rowhouse-1.txt",
     "bmore-rowhouse-2.txt": "use-cases/files/007/bmore-rowhouse-2.txt",

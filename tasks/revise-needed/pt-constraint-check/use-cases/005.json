@@ -1,6 +1,7 @@
 {
   "prompt": "Same proposal as last time, attached again, but this is for a different client: an aggressive one who allows COIN on top of the usual NVDA, AAPL, MSFT, UNH, JNJ, XOM and CVX. Their limits are 30% max per position, 45% max per sector and only 2% minimum cash. Which constraints, if any, does the allocation break for them?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "proposal.csv": "use-cases/files/005/proposal.csv"
   }

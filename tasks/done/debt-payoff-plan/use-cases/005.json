@@ -1,6 +1,7 @@
 {
   "prompt": "My two credit cards and the money I owe my mom are in the sheet. She isn't charging me interest. I can do $600 a month across all of it. When does each get paid off and how much interest will this cost me?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "cards.csv": "use-cases/files/005/cards.csv"
   }

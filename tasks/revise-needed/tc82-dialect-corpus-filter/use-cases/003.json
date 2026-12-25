@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding this from my advisor, the folder she means is attached.\n\n\"Hi Marcus, before Thursday's meeting could you pull every post from last week's Philly capture that uses one of our Philadelphia lexicon terms? I'd like to read them in context, so tell me where each one sits in the files. Thanks, Renee\"",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lexicon.csv": "use-cases/files/003/lexicon.csv",
     "philly-2026-11-10.txt": "use-cases/files/003/philly-2026-11-10.txt",

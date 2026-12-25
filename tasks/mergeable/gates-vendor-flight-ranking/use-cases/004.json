@@ -1,6 +1,7 @@
 {
   "prompt": "Re: Tampa expo booth\n\nSure, I'll take Rosa's booking. What she sent me: she's flying out of Seattle on February 23 and a flight around 9am would suit her best. She's bringing two checked bags of display banners and asked if we'd cover both. She's also a Marriott member and asked for the Water Street Marriott, since it's right next to the convention center. Flights and Tampa hotels are attached. What should I book?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "flight_search.csv": "use-cases/files/004/flight_search.csv",
     "hotels.csv": "use-cases/files/004/hotels.csv"

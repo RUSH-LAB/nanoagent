@@ -1,6 +1,7 @@
 {
   "prompt": "Can you put together my arXiv digest for March 19, 2024? I follow Sergey Levine, Chelsea Finn, Noah A. Smith, Percy Liang and Weiyao Wang for their computer science papers, Wei Wang only for computer vision, Jun Zhu for statistical machine learning and Faming Liang for machine learning. Please save the papers too.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "export.arxiv.org",
     "arxiv.org"

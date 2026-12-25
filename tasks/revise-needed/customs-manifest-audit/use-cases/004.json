@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding this from Irina at Matryoshka Gifts in Brighton Beach: \"Our shipment from Riga came in through Newark on January 9, 2025, and the duty on the broker's invoice looks far too high to me. Can somebody double check it?\" Her manifest is attached. Can you go through it, tell me what duty she really owes and whether any line is a problem?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/New_York",
   "files": {
     "manifest.csv": "use-cases/files/004/manifest.csv"
   }

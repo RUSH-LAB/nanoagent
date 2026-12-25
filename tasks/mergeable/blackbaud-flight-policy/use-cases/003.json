@@ -1,6 +1,7 @@
 {
   "prompt": "Simone Achebe, who runs Customer Advocacy out of our Boston office, is flying Boston to Honolulu on {{+29d>work|%B %-d}} for the customer conference. She's asked for business since it's most of a day in the air, and her VP, Paul Brennan, has approved business class for this trip. I can see his approval in Concur. Search results attached. What should I book?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"

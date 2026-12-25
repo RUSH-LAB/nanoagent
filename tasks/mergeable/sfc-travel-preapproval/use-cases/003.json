@@ -1,6 +1,7 @@
 {
   "prompt": "Booked today for the Tinderbox school outreach week in San Juan: American's 6:30 out of O'Hare connecting in Miami, AA 1912 and AA 2471, economy, with one checked bag of workshop kits. The traveler wrote: \"Puerto Rico is part of the US, so I figure the $750 domestic rule applies and my $810 fare via Miami needs a sign-off. Can you route it?\" Search results attached. What pre-approvals does it actually need?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"

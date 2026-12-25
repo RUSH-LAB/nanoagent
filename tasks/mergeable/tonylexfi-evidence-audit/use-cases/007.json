@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding from our standards editor, who is out today: \"Please run the footnote audit on the dredging story against the archive captures before it publishes. I need a verdict on every footnote, not just the problems.\" The draft and the capture log are attached.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "harbor-dredging-draft.md": "use-cases/files/007/harbor-dredging-draft.md",
     "captures.jsonl": "use-cases/files/007/captures.jsonl"

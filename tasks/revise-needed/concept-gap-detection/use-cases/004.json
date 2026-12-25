@@ -1,6 +1,7 @@
 {
   "prompt": "Reviewer 2 thinks our gap analysis only works on the big venues' newest year, so I'm rerunning it on ACL 2023: keywords on 12 or more papers, cosine 0.65 and up, and a Jaccard of at most 0.05. The OpenAlex export with keywords is attached. What do I get?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "openalex-acl-2023.jsonl": "use-cases/files/004/openalex-acl-2023.jsonl"
   }

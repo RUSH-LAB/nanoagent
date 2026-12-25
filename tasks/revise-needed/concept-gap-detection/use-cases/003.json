@@ -1,6 +1,7 @@
 {
   "prompt": "For the related work of our survey my advisor wants us to point at gaps in recent EMNLP work. I exported the EMNLP proceedings from OpenAlex, one file for 2023 and one for 2024, both attached. Her settings: keywords that appear on at least 20 papers, embeddings at cosine 0.75 or higher, and a paper overlap of at most 0.02 Jaccard. Could you list the pairs that qualify?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "openalex-emnlp-2023.jsonl": "use-cases/files/003/openalex-emnlp-2023.jsonl",
     "openalex-emnlp-2024.jsonl": "use-cases/files/003/openalex-emnlp-2024.jsonl"

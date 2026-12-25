@@ -1,4 +1,5 @@
 {
   "prompt": "Grace Lindqvist volunteers on a State Parks trail crew. On December 31, 2024 she drove her own car from Shelton to Millersylvania State Park and back, 87 miles round trip, to clear storm debris, and was home the same day after 5 hours in travel status. No flight, no lodging. She's asking, \"The new mileage rate starts tomorrow, can I have that one?\" What can we pay her, and is she owed a meal?",
-  "verifier": "verifiers/verifier_005.py"
+  "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Los_Angeles"
 }

@@ -1,6 +1,7 @@
 {
   "prompt": "Ops stitched together our US, EU, and APAC arena exports into one CSV without re-sorting. This league starts every model at 1600 with a K of 20. Please build the final leaderboard.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "regional_merge.csv": "use-cases/files/008/regional_merge.csv"
   }

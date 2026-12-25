@@ -1,6 +1,7 @@
 {
   "prompt": "Tomás Reyes, Seattle to Boston, {{+58d>work|%A, %B %-d}}. His profile has aisle seat at 45 points, daytime departure 40, nonstop 15. What do I put him on, and which seat?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"

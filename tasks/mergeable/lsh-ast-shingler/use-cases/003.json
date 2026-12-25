@@ -1,6 +1,7 @@
 {
   "prompt": "Please compute 4-shingles over the AST node types of the attached script and write them to shingles.csv. It's one of the submissions in our plagiarism batch.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "grades.py": "use-cases/files/003/grades.py"
   }

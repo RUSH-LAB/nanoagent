@@ -1,6 +1,7 @@
 {
   "prompt": "hey, quick sanity check before I file my graduation application. I'm an econ major, I took intermediate macro pass/fail the semester my dad was sick, and I barely scraped through a couple of the math classes. my transcript and the econ requirements are in here. am I good to graduate?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "transcript.txt": "use-cases/files/007/transcript.txt",
     "requirements.txt": "use-cases/files/007/requirements.txt"

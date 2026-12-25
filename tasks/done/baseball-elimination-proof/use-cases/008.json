@@ -1,6 +1,7 @@
 {
   "prompt": "Two weekends left in the regular season. Which South teams can still win the division? I need to know who to keep the trophy presentation open for. Schedule export and team list attached.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/008/schedule.csv",
     "teams.csv": "use-cases/files/008/teams.csv"

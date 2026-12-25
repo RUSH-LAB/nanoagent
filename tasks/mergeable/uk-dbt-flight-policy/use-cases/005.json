@@ -1,6 +1,7 @@
 {
   "prompt": "Rory's request came in late, just him on his own. His row from the request log is attached with the fares I pulled from the booking tool. What should I book for him?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "Europe/London",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv",
     "travel_requests.csv": "use-cases/files/005/travel_requests.csv"

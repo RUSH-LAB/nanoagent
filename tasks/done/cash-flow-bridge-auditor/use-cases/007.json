@@ -1,6 +1,7 @@
 {
   "prompt": "The FX line is giving me trouble on Grindrod Shipping. Can you review the full 2022 bridge? In USD millions I've got 104.243 opening, 186.029 from operations, 0.098 investing, -243.142 financing, -0.171 FX and 46.561 at close.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "grindrod_cfs_2023.csv": "use-cases/files/007/grindrod_cfs_2023.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Could you find a slot for the Northbank handover on February 18, 2027? The project lead and the training room both have to be free, so I've attached their calendars. We can book from 8:10 in the morning until 5:10 in the afternoon. The handover takes 45 minutes and the booking desk offers a start every 20 minutes from opening.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lead-calendar.csv": "use-cases/files/006/lead-calendar.csv",
     "training-room.csv": "use-cases/files/006/training-room.csv"

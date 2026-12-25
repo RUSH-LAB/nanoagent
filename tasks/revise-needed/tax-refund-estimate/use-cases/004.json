@@ -1,4 +1,5 @@
 {
   "prompt": "Quick tax question for 2025. Single. W-2 wages $72,000 with $7,800 federal withheld. My brokerage 1099 shows $3,400 of ordinary dividends, $2,900 of which are qualified, and I sold some stock I'd held for years for a $8,500 long-term gain. Am I going to owe?",
-  "verifier": "verifiers/verifier_004.py"
+  "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago"
 }

@@ -1,6 +1,7 @@
 {
   "prompt": "After the AD migration we somehow ended up with both a Finance group and a finance group, and honestly I can't tell anymore which one our document library permissions point at. The export is attached. Can you work out which groups everybody is really in and who can view, edit and share each library?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "policy.json": "use-cases/files/006/policy.json"
   }

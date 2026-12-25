@@ -1,6 +1,7 @@
 {
   "prompt": "Was there enough information on February 27, 2025 to show Plover Instruments’ year-over-year revenue growth for FY2024 against FY2023? If so, what should the slide have shown?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "filings.csv": "use-cases/files/010/filings.csv"
   }

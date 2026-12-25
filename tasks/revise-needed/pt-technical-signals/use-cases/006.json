@@ -1,6 +1,7 @@
 {
   "prompt": "Pull the KO readings for the weekend of March 15, 2025 from this export. I need the 12 and 60 session averages, RSI over 9 and the signal for my notes.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "KO.csv": "use-cases/files/006/KO.csv"
   }

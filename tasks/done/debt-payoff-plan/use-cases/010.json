@@ -1,6 +1,7 @@
 {
   "prompt": "cleaning up the last of my cards. sheet's in the folder. $400/mo. when's everything paid off?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "leftover balances.csv": "use-cases/files/010/leftover balances.csv"
   }

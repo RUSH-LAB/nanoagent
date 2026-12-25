@@ -1,6 +1,7 @@
 {
   "prompt": "Weekly shop for the flat: 3 litres of milk, 2 litres of oat milk for Priya since she's vegan, and 750 g of granola. The search results are in the file. What's the cheapest combo?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "weekly-shop.txt": "use-cases/files/007/weekly-shop.txt"
   }

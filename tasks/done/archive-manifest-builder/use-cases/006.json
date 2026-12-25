@@ -1,6 +1,7 @@
 {
   "prompt": "The oral history team hasn't cleared this week's interviews yet. Could you prepare the usual deposit manifest from our handoff folder anyway? The library wants one for its records even on weeks when there's nothing to send.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "handoff/archive-rules": "use-cases/files/006/handoff/archive-rules",
     "handoff/deposit/hold/pier-interview.txt": "use-cases/files/006/handoff/deposit/hold/pier-interview.txt",

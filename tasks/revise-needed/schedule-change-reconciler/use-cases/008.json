@@ -1,6 +1,7 @@
 {
   "prompt": "Our online security summit runs three tracks, led from New York, Berlin and Singapore, and each track lead entered their own sessions into the conference tool. The export is attached, together with the changes the leads have posted since, in posting order. Could you give me the final schedule, the cancellations, and any stage or speaker clashes we still need to sort out?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/008/schedule.csv",
     "changes.csv": "use-cases/files/008/changes.csv"

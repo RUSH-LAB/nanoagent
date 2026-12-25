@@ -1,6 +1,7 @@
 {
   "prompt": "I'm finally sitting down with the Brandt and Kessler oral histories. The two evening Zoom calls, the morning we spent at the sale barn café in Sterling, and our little WhatsApp group are all in this folder with the roster. I'd love one merged timeline with everyone under their codes so I can start tagging. The WhatsApp export came off my phone, which is on Denver time.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Denver",
   "files": {
     "GMT20260916-013005_Recording.transcript.vtt": "use-cases/files/008/GMT20260916-013005_Recording.transcript.vtt",
     "GMT20260923-013112_Recording.transcript.vtt": "use-cases/files/008/GMT20260923-013112_Recording.transcript.vtt",

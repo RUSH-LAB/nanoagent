@@ -1,6 +1,7 @@
 {
   "prompt": "Our accounting system generated two payment exports with overlapping date ranges. I'm concerned that some payments are being counted twice when we calculate outstanding balances. Could you reconcile the attached invoices using both exports?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "invoices.csv": "use-cases/files/008/invoices.csv",
     "payments_jul15_to_sep15.csv": "use-cases/files/008/payments_jul15_to_sep15.csv",

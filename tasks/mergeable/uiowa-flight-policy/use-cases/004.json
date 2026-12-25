@@ -1,6 +1,7 @@
 {
   "prompt": "Dean Ashford (College of Pharmacy) wants O'Hare to Reagan National on {{+51d>work-1d|%B %o}} for the pharmacy deans' annual meeting in Washington, {{+51d>work|%B %-d}} to {{+51d>work+1d|%B %-d}}. He told me: \"I approved the trip in ProTrav myself, so go ahead and book coach.\" We also routed it to Vice-President Kevin Lund, who hasn't answered yet. Fares are attached. Can I book it?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"

@@ -1,6 +1,7 @@
 {
   "prompt": "Watching Dallas to Boston for the end of February, target $205. Can you go through the price check log and tell me which ones should have pinged me?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fare_history.csv": "use-cases/files/005/fare_history.csv"
   }

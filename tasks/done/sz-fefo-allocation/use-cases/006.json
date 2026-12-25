@@ -1,6 +1,7 @@
 {
   "prompt": "Cedar Market needs 48 cases of the 250 g roast almonds on February 12, 2027. I've attached the warehouse lot snapshot. Can you give the picking team the lots to pull and flag any shortage?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lot_inventory.csv": "use-cases/files/006/lot_inventory.csv"
   }

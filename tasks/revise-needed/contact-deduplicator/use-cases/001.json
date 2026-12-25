@@ -1,6 +1,7 @@
 {
   "prompt": "I'm switching from my iPhone to a Pixel and want to clean up my contacts first, so I exported them, the file's attached. I've lived in Denver forever and I'm pretty sure some people are in there two or three times. Which ones are duplicates?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Denver",
   "files": {
     "contacts.vcf": "use-cases/files/001/contacts.vcf"
   }

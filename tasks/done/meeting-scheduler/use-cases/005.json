@@ -1,6 +1,7 @@
 {
   "prompt": "Two of this week's meetings are pinned: Architecture has to be Thursday (Felix and Ruth, an hour, 3 seats) and the Customer demo has to be Friday (Nadia and Omar, 2 hours, 2 seats). Around those, fit in as many of the rest as you can. Client kickoff is Nadia, Ruth and Ines for an hour, 3 seats. Code review is Zoe, Felix and Ines, an hour, 3 seats. Standup deep dive is Felix, Nadia and Omar, an hour, 3 seats. QA triage is Zoe and Omar for 2 hours, 3 seats. Release planning is Ruth and Callum for 2 hours, 3 seats. Ops review is Zoe, Felix, Omar and Ines for 2 hours, and it needs 7 seats because the client's ops people come. Our rooms are the Snug (4 seats), the Studio (5) and the Boardroom (8), and everyone's calendar export is attached. Save the plan as schedule.csv.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "zoe.ics": "use-cases/files/005/zoe.ics",
     "felix.ics": "use-cases/files/005/felix.ics",

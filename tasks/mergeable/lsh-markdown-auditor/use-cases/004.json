@@ -1,6 +1,7 @@
 {
   "prompt": "A student reported that one of the examples in lesson7.md doesn't run. Can you check every Python block in it and tell me which ones are broken and where?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lesson7.md": "use-cases/files/004/lesson7.md"
   }

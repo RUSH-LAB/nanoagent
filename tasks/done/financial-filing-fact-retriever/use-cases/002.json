@@ -1,6 +1,7 @@
 {
   "prompt": "quick one: how much revenue did Intuitive Surgical do in Q2 2025? their filings are attached, i pasted the statements into text files",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "intuitive-surgical-10k-2024.txt": "use-cases/files/002/intuitive-surgical-10k-2024.txt",
     "intuitive-surgical-10k-2025.txt": "use-cases/files/002/intuitive-surgical-10k-2025.txt",

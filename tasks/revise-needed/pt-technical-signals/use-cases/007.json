@@ -1,6 +1,7 @@
 {
   "prompt": "My Intel dashboard looks off on Presidents Day. Can you reconstruct the Feb 17 2025 signal from the Nasdaq download with SMA 5, SMA 20 and RSI 21?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "HistoricalData_INTC.csv": "use-cases/files/007/HistoricalData_INTC.csv"
   }

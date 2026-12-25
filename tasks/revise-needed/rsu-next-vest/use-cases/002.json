@@ -1,6 +1,7 @@
 {
   "prompt": "Trying to figure out what's landing in my brokerage account next. The summary I downloaded from our equity site is attached, it has my new hire grant, a couple of refreshers and my options too. Shares closed at 214.06 today and the company withholds 37% on every release. What does my next vest look like?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "equity_summary.csv": "use-cases/files/002/equity_summary.csv"
   },

@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding this from my co-author: \"The reference list for our review on coastal and alpine ecosystems was drafted by an AI assistant and saved as generated.bib. Our verified bibliography is library.bib. Could someone check every generated entry against it before we submit on Friday? I don't trust a single one of them until it's been checked.\" Could you do that for us?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "library.bib": "use-cases/files/005/library.bib",
     "generated.bib": "use-cases/files/005/generated.bib"

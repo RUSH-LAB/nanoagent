@@ -1,6 +1,7 @@
 {
   "prompt": "I need Monday's executive summary standings from our weekend model bakeoff attached here. Note that our bakeoff ladder initializes models at 1400 with a conservative K of 12.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "weekend_bakeoff.csv": "use-cases/files/010/weekend_bakeoff.csv"
   }

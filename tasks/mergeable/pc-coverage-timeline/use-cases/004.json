@@ -1,6 +1,7 @@
 {
   "prompt": "New batch to adjudicate, same drill as last month. The claims export is attached along with the current policy versions and endorsements. Resolve each one, please.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "policy_versions.csv": "use-cases/files/004/policy_versions.csv",
     "endorsements.csv": "use-cases/files/004/endorsements.csv",

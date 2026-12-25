@@ -1,6 +1,7 @@
 {
   "prompt": "I'm on episode 5 of Copper Line and it leaves next Thursday at 10pm. Episodes 5, 6 and 7 are 50 minutes each and the finale, episode 8, is 55. I only watch on weeknights between 8 and 10, if my calendar's clear, and I've exported it for you. How far do I get next week?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "calendar.ics": "use-cases/files/002/calendar.ics"

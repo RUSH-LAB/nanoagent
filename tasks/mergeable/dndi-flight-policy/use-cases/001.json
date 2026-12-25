@@ -1,6 +1,7 @@
 {
   "prompt": "Can you sort out Esther Chebet's ticket? She's our Clinical Trial Manager here in Nairobi and needs to be in Johannesburg for the investigators' meeting on {{+65d>work|%-d %B}}, flying down the day before. Joseph, Mercy, Peter, Lucy and Daniel from her team are already ticketed on the Kenya Airways morning flight, KQ 1460, and she assumed she'd just go with them, but she told me she's happy with whatever the handbook wants. The search is attached.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "Africa/Nairobi",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"

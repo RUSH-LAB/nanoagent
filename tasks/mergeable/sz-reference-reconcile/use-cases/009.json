@@ -1,6 +1,7 @@
 {
   "prompt": "Before I close {{-1m|%B}}, can you compare our cash ledger and bank statement by payment reference? The last card deposit and the check to Morrow Press are the ones I'm most concerned about. Please show the difference for each reference.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "bank_statement.csv": "use-cases/files/009/bank_statement.csv",

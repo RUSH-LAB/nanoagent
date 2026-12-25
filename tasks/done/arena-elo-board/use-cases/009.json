@@ -1,6 +1,7 @@
 {
   "prompt": "My SQL dump forgot an ORDER BY clause and a few duplicate vote rows slipped in from a flaky webhook. Can you rank these models from the attached CSV?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "upset_chain.csv": "use-cases/files/009/upset_chain.csv"
   }

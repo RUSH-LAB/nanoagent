@@ -1,6 +1,7 @@
 {
   "prompt": "The Orlando fare has been sliding down a dollar at a time for weeks, below my $160 target, but the app only pinged me a handful of times. Is that right? The log is attached. Tell me which checks should have alerted.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fare_history.csv": "use-cases/files/008/fare_history.csv"
   }

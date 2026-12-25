@@ -1,6 +1,7 @@
 {
   "prompt": "Checking the May 6, 2027 dispatch for the café group. They ordered 80 cases of the 750 ml apple cider vinegar. Please work out the lot picks and whether I need to call them about a short shipment. The lot export is attached.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "lot_inventory.csv": "use-cases/files/008/lot_inventory.csv"
   }

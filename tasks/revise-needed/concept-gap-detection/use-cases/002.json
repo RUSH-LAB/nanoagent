@@ -1,6 +1,7 @@
 {
   "prompt": "Here's the OpenAlex export of EMNLP 2023 with keywords. Which gaps do I get with keywords on 10 or more papers, cosine at least 0.7, and Jaccard no higher than 0.025?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "openalex-emnlp-2023.jsonl": "use-cases/files/002/openalex-emnlp-2023.jsonl"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "My mum in Brisbane keeps saying her address book has doubles in it. I've exported her contacts and attached them, can you check whether any of the entries are actually duplicates?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Contacts.vcf": "use-cases/files/004/Contacts.vcf"
   }

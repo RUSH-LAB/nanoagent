@@ -1,6 +1,7 @@
 {
   "prompt": "The shop at East Pier had no bank activity in {{-1m|%B}}, but there are ledger entries attached. Can you reconcile the two exports by reference for the close and quantify what hasn't cleared?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "bank_statement.csv": "use-cases/files/010/bank_statement.csv",

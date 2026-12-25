@@ -1,4 +1,5 @@
 {
   "prompt": "I have about 150 words for the sports notes column in the winter alumni magazine. These are the candidates, with the importance our editor assigned in brackets. Which ones make it in?\n\n1. (7) The men's rowing eight won the Head of the Harbor for the first time since 1998.\n2. (6) Field hockey reached the conference final and lost 2-1 in overtime.\n3. (5) Distance runner Tomas Reyes broke the school record in the 5,000 meters by four seconds.\n4. (4) The new turf field opened in September.\n5. (3) Former swim captain Dee Larkin was named an assistant coach.\n6. (2) Homecoming drew the largest football crowd in a decade.",
-  "verifier": "verifiers/verifier_009.py"
+  "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago"
 }

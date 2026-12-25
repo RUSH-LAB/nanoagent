@@ -1,6 +1,7 @@
 {
   "prompt": "Three of us are going to the late showing on Friday. Can you pick our seats from this screenshot?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "screenshot.png": "use-cases/files/003/screenshot.png"
   }

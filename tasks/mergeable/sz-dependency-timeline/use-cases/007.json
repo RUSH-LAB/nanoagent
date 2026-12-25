@@ -1,6 +1,7 @@
 {
   "prompt": "For the maritime gallery refresh, can you work out where Lighting Focus, Collection Signoff and Public Opening land in days from kickoff, and how long the full job takes? The build and collections sheets are attached. The freight company also confirmed that Crate Arrival is now fourteen days, so please use that estimate.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "gallery-build.csv": "use-cases/files/007/gallery-build.csv",
     "collections-register.csv": "use-cases/files/007/collections-register.csv"

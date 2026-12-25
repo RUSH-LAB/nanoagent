@@ -1,6 +1,7 @@
 {
   "prompt": "hey, can you do the bank rec for {{-1m|%B}}? statement and ledger exports attached. go by the reference on each line",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "bank_statement.csv": "use-cases/files/003/bank_statement.csv",

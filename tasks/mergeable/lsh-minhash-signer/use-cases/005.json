@@ -1,6 +1,7 @@
 {
   "prompt": "Can you compute the MinHash signature for the attached shingles? Production config: 8 hashes, seed 13.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "shingles.json": "use-cases/files/005/shingles.json"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "How big is Sealed Air's food packaging business these days? I need the Food segment's net sales for fiscal 2025, not the whole company. Their report pages are attached as text.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "sealed-air-10k-2024.txt": "use-cases/files/004/sealed-air-10k-2024.txt",
     "sealed-air-10k-2025.txt": "use-cases/files/004/sealed-air-10k-2025.txt",

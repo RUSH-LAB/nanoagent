@@ -1,6 +1,7 @@
 {
   "prompt": "Our executive director left me this before going on leave, and I'm the one booking rooms now:\n\n\"Next week's meetings, all one hour unless noted. Board prep with Walter, Samuel and Noor, room for 3. Grant report, Samuel and Noor plus the program officer on the line, so 3 seats, and it has to be Wednesday. Volunteer training, Grace and Samuel, 3 seats. Donor call, Walter and Samuel on Friday, 2 seats. Newsletter, Deborah, Irene and Patrick for two hours, and four volunteers join, so 7 seats. Events sync, Deborah, Grace, Irene and Patrick, 5 seats. Finance review, Walter, Grace, Samuel and Patrick, 4 seats. Partner meeting, Grace, Samuel, Irene and Patrick plus a partner rep, 5 seats. Staff 1:1s, Walter and Irene, Tuesday, book 5 seats because the coaches sit in.\"\n\nThe rooms are the Library (3 seats), the Garden Room (5) and the Main Hall (10), and everyone's calendars are attached. I doubt it all fits, so get in as many as you can and give me schedule.csv.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "deborah.ics": "use-cases/files/002/deborah.ics",
     "walter.ics": "use-cases/files/002/walter.ics",

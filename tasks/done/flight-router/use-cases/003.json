@@ -1,6 +1,7 @@
 {
   "prompt": "A friend of mine just started teaching in Newcastle, South Africa (not the one down the road from me!). Going by the OpenFlights files I've put here, what's the fewest flights from Edinburgh to get to her, and which way?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "Europe/London",
   "files": {
     "airports.dat": "use-cases/files/001/airports.dat",
     "routes.dat": "use-cases/files/001/routes.dat"

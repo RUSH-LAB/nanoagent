@@ -1,6 +1,7 @@
 {
   "prompt": "I'm working on a long read for the anniversary of the Pisco earthquake and want the full picture for Lima that year: every magnitude 6 or larger quake within 400 km of the city in 2007 according to USGS, plus which one was biggest and which was nearest to Lima.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "earthquake.usgs.gov"
   ]

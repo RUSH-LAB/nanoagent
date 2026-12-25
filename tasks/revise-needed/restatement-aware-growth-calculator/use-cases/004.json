@@ -1,6 +1,7 @@
 {
   "prompt": "can you get me Madrigal's FY2023 to FY2024 revenue growth as of 1 July 2025? it's for a slide on recent drug launches. csv attached",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "filings.csv": "use-cases/files/004/filings.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "The wholesaler scribbled our delivery on the back of a form and I've scanned it, delivery_note.png. Top line is how many pallets came, then how many cartons on each pallet, then how many tins in each carton. How many tins did we get in total?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "delivery_note.png": "use-cases/files/006/delivery_note.png"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding from my sister: \"The Honolulu fare alert I set at $320 for our trip went off a bunch at the end of February and I don't trust it.\" She sent me the tracker's log, it's attached. Which of those checks were real alerts?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fare_history.csv": "use-cases/files/007/fare_history.csv"
   }

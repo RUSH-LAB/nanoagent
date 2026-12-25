@@ -1,6 +1,7 @@
 {
   "prompt": "Need the Chicago shards from Saturday through Monday cleaned with my usual config before I run frequencies tonight. Heads up, the capture got rate limited most of Saturday so at least one of them is going to be pretty thin. Save the cleaned files and tell me the before and after token counts per shard and in total.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pipeline_config.json": "use-cases/files/004/pipeline_config.json",
     "protected_terms.txt": "use-cases/files/004/protected_terms.txt",

@@ -1,4 +1,5 @@
 {
   "prompt": "Our son starts college a year from now and we're behind. We have $12k saved. State school is $15,000 a year today for four years. We could do maybe $1,500 a month. What monthly amount actually gets us there?",
-  "verifier": "verifiers/verifier_007.py"
+  "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago"
 }

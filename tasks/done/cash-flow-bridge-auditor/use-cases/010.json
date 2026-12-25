@@ -1,6 +1,7 @@
 {
   "prompt": "The DHT cash tab still ties after I moved some vessel proceeds between sections. Can you audit what’s there for 2022? It reads opening 60.658, operating 137.9060, investing 100.518, financing -173.343, FX 0.209, closing 125.948 in USD millions.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "DHT statement of cash flow FY23.csv": "use-cases/files/010/DHT statement of cash flow FY23.csv"
   }

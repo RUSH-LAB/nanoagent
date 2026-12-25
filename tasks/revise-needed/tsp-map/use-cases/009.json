@@ -1,4 +1,5 @@
 {
   "prompt": "Forwarding this from our site manager: \"Can someone work out the shortest patrol for the night guard? He starts and finishes at the gatehouse. The checkpoints, measured from the gatehouse, are the fuel store 120 m east and 35 m north, the loading bay 60 m west and 90 m north, the skip area 200 m east and 150 m north, the substation 15 m east and 210 m north, and the back fence camera 140 m west and 160 m north.\" What route should he walk, and how long is it?",
-  "verifier": "verifiers/verifier_009.py"
+  "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago"
 }

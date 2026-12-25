@@ -1,6 +1,7 @@
 {
   "prompt": "I'm about to wipe my laptop and I'm backing up the book first. Could you make the manifest for my field-notes folder so I can check the copy on the external drive afterwards? Thanks!",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "field-notes/.DS_Store": "use-cases/files/002/field-notes/.DS_Store",
     "field-notes/.editorconfig": "use-cases/files/002/field-notes/.editorconfig",

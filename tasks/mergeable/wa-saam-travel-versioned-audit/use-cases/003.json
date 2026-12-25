@@ -1,4 +1,5 @@
 {
   "prompt": "Next one is Marcus Tran, also State Auditor's Office. His office required him to present at the national state-auditors meeting in Boston, October 12 to 15, 2026, and there's no flight or mileage on the voucher. He stayed 3 nights at the Boston Marriott Copley Place, the conference hotel, at $720 a night, against Boston's $365 maximum lodging rate and $92 M&IE. The deputy approved the above-150% exception on September 15, 2026, citing the conference venue, and the hotel's lowest advertised rate that week, $705, is documented on the voucher. His explanation is \"I took the $720 room because it had a proper desk.\" What's reimbursable?",
-  "verifier": "verifiers/verifier_003.py"
+  "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Los_Angeles"
 }

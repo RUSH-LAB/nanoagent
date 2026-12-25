@@ -22,9 +22,10 @@ import tomllib
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo, available_timezones
 
 import yaml
 
@@ -138,7 +139,7 @@ def egress(hosts: Sequence[str]) -> Iterator[int]:
 # ---------------------------------------------------------------------------------------------------
 # A task: tasks/<category>/<plugin>/ (<category> its review's folder in feedback/; the task is named by <plugin> alone), self-contained, and all a run reads. skill/<name>/SKILL.md the general how-to; env/ the Python environment every run gets, its .python-version, pyproject.toml and uv.lock;
 # use-cases/NNN.json each case, {"prompt": the whole message the agent gets, "verifier":
-# "verifiers/verifier_NNN.py"}, maybe with "dates": "relative" (rundate.py) and "apps" (apps.py); and that verifier, Python defining EXPECTED and check(run).
+# "verifiers/verifier_NNN.py", "time_zone": <IANA name>}, maybe with "dates": "relative" (rundate.py) and "apps" (apps.py); and that verifier, Python defining EXPECTED and check(run).
 
 
 def skill_frontmatter(text: str) -> dict[str, str]:
@@ -260,6 +261,11 @@ class UseCase:
     id: str
     prompt: str
     verifier: Path  # relative to the task's folder
+    time_zone: str  # where its person is (IANA): the time zone of the run's clock, and so of its date
+
+    def today(self) -> date:
+        """The date now where the case's person is."""
+        return datetime.now(ZoneInfo(self.time_zone)).date()
 
     @property
     def skill(self) -> Path:
@@ -337,12 +343,15 @@ def filled(value: Any, text: Callable[[str], Any]) -> Any:
 HOSTNAME = re.compile(r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
 
+TIME_ZONES = available_timezones()
+
+
 # An app's name, also its MCP server's: what every harness takes (dsh's mcp-client allows the fewest).
 APP_NAME = re.compile(r"[A-Za-z0-9_-]{1,32}")
 
 
 def use_cases(plugin: str) -> list[UseCase]:
-    """A task's cases, each with exactly the keys prompt and verifier, and maybe files: {workspace path: a
+    """A task's cases, each with exactly the keys prompt, verifier and time_zone (where its person is, an IANA name), and maybe files: {workspace path: a
     stored file under use-cases/files/}, both relative and inside the workspace and the task, hosts:
     the hostnames its run may reach, each a name (no wildcard, no IP address), dates: "relative", when its
     dates move with the run (rundate.py), and apps: {app: its data, a JSON file under use-cases/apps/, one for apps that share it}, each app a folder of
@@ -351,8 +360,10 @@ def use_cases(plugin: str) -> list[UseCase]:
     cases = []
     for path in sorted((folder / "use-cases").glob("*.json")):
         value = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict) or set(value) - {"files", "hosts", "dates", "apps"} != {"prompt", "verifier"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier")):
-            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>}}, maybe with \"files\", \"hosts\", \"dates\" and \"apps\"")
+        if not isinstance(value, dict) or set(value) - {"files", "hosts", "dates", "apps"} != {"prompt", "verifier", "time_zone"} or not all(isinstance(value[key], str) for key in ("prompt", "verifier", "time_zone")):
+            raise ValueError(f"{path} must be exactly {{\"prompt\": <text>, \"verifier\": <path>, \"time_zone\": <IANA name>}}, maybe with \"files\", \"hosts\", \"dates\" and \"apps\"")
+        if value["time_zone"] not in TIME_ZONES:
+            raise ValueError(f"{path}: time_zone must be an IANA time zone such as America/Chicago, not {value['time_zone']!r}")
         if value.get("dates", "relative") != "relative":
             raise ValueError(f"{path}: dates, when given, is \"relative\", not {value['dates']!r}")
         files = value.get("files", {})
@@ -374,7 +385,7 @@ def use_cases(plugin: str) -> list[UseCase]:
                 raise ValueError(f"{path}: there is no app {app}: apps/{app}/ holds no app.py")
             if not isinstance(stored, str) or Path(stored).parts[:2] != ("use-cases", "apps") or ".." in Path(stored).parts or not (folder / stored).is_file():
                 raise ValueError(f"{path}: {app}'s data must be a file under use-cases/apps/, not {stored!r}")
-        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), tuple((name, Path(stored)) for name, stored in sorted(files.items())), tuple(hosts), "dates" in value, tuple((app, Path(stored)) for app, stored in sorted(apps.items()))))
+        cases.append(UseCase(plugin, path.stem, value["prompt"], Path(value["verifier"]), value["time_zone"], tuple((name, Path(stored)) for name, stored in sorted(files.items())), tuple(hosts), "dates" in value, tuple((app, Path(stored)) for app, stored in sorted(apps.items()))))
         for app, stored in apps.items():
             try:
                 filled(json.loads((folder / stored).read_text(encoding="utf-8")), cases[-1].app_text)

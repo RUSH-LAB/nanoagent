@@ -1,6 +1,7 @@
 {
   "prompt": "I'm running the stats for our charity five-a-side tournament and we use the UEFA tiebreak rules for the group stage. Group A is Riverside Rovers, Hillcrest United, Old Mill Athletic and Canal Street FC, seeded in that order in the draw, and every result is in the attached results sheet. What's the final group table?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "results.csv": "use-cases/files/001/results.csv"
   }

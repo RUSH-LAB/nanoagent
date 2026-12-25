@@ -1,6 +1,7 @@
 {
   "prompt": "How did the account do during the first trading week of June 2025? The daily closing balances are attached. I need all four figures for my dashboard.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "balances.csv": "use-cases/files/008/balances.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Tomorrow's newsletter leads with the bus network feature and I'd like a last look at the sourcing before it goes out to 40,000 subscribers. The piece and the archiver's captures of every page it cites are attached. Do all the footnotes hold up?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "transit-newsletter-feature.md": "use-cases/files/006/transit-newsletter-feature.md",
     "captures.jsonl": "use-cases/files/006/captures.jsonl"

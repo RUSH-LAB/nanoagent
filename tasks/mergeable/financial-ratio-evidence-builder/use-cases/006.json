@@ -1,6 +1,7 @@
 {
   "prompt": "Can you settle a disagreement about Orchid Dockworks' FY2025 ROA? The owners' letter says the parent made money but the group accounts look different. I need the group return for our scorecard.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Orchid group extracts.csv": "use-cases/files/006/Orchid group extracts.csv"
   }

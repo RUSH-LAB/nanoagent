@@ -1,6 +1,7 @@
 {
   "prompt": "Nathan Cho just called me. He's our inventory control manager at the support center, and the count at the Denver distribution center came up short, so he has to lead the recount there on {{+4d>work|%A}}. He needs Seattle to Denver on {{+4d>work-1d|%A %B %o}}, cheapest economy. His senior manager Olivia Grant has already approved the trip. I know it's last minute. The fares are attached, can I just book it now?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"

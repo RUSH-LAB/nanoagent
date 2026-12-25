@@ -1,4 +1,5 @@
 {
   "prompt": "baked mac and cheese for my son's birthday, dinner at 6 and I'm home at 4:15. macaroni boils 9 min on its own, the cheese sauce is 12 min of whisking on a burner, then I stir them together and top with breadcrumbs (5 min) and it bakes 25 min at 375 and should sit 5 to 15 min. steamed broccoli on the side, 8 min to cut up and 6 min in the steamer on the stove, don't need to watch it, and it should hit the table within 5 min of coming off. oven takes 14 min to get to 375, two burners. when do i start?",
-  "verifier": "verifiers/verifier_008.py"
+  "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago"
 }

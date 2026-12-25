@@ -1,6 +1,7 @@
 {
   "prompt": "We're doing omelettes for 3 people and a custard for 4. The fridge has 50 g of cheese, 2 cups of milk and 6 eggs, and there's 100 g of sugar in the cupboard. Recipes attached, what should go on the shopping list?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "recipes.txt": "use-cases/files/005/recipes.txt"
   }

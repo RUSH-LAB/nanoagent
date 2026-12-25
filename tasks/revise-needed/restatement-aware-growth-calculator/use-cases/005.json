@@ -1,6 +1,7 @@
 {
   "prompt": "Hims & Hers revenue growth, FY2023 to FY2024, as of July 1, 2025, to two decimals please. Our tracker export is attached.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "filings.csv": "use-cases/files/005/filings.csv"
   }

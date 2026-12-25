@@ -1,4 +1,5 @@
 {
   "prompt": "Head of household, two kids ages 8 and 14. 2025 wages were $88,000 with $6,000 federal withheld. I flipped some crypto in under a year for a $4,000 gain but took a $1,500 loss on a stock I'd held a long time, and got $600 in qualified dividends. Will I get a refund this year?",
-  "verifier": "verifiers/verifier_009.py"
+  "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago"
 }

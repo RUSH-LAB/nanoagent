@@ -1,6 +1,7 @@
 {
   "prompt": "A founder friend asked how our fund would see Benchling right now, so I said I'd run it through the rubric for 2026. The YC export is attached. Who's in its competitive set there, and what score and recommendation does it get?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "companies.csv": "use-cases/files/001/companies.csv"
   }

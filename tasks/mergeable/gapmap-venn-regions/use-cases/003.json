@@ -1,6 +1,7 @@
 {
   "prompt": "I'd like to see where the gaps are in our survey's coverage. Could you place each paper from the attached list in a Venn diagram of instruction tuning, reinforcement learning and large language model?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "papers.csv": "use-cases/files/003/papers.csv"
   }

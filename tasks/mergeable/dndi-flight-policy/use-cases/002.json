@@ -1,6 +1,7 @@
 {
   "prompt": "Brian Mwangi's travel request came through approved, it's for the workshop with our Dutch research partners on {{+54d>work|%B %o}}. He'll leave Nairobi on the {{+54d>work-2d|%o}}. He asked if he could have the KLM nonstop to Amsterdam, but said he'd go however we book him. I've attached the flight search.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "Africa/Nairobi",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"

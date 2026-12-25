@@ -1,6 +1,7 @@
 {
   "prompt": "The adviser replaced a utility with a bank. Check the attached weights for violations before we sign. We can own NEE, DUK, V and JNJ, at most 25% each and 45% per sector. Keep 10% liquid.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "proposal.csv": "use-cases/files/007/proposal.csv"
   }

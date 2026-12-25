@@ -1,6 +1,7 @@
 {
   "prompt": "This sleeve ended the year right where it started. What does the monthly series say about performance and risk using a 4.25% annual hurdle as the risk-free rate?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "balances.csv": "use-cases/files/009/balances.csv"
   }

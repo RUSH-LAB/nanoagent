@@ -1,4 +1,5 @@
 {
   "prompt": "Can you split Rosa's birthday dinner from last night? She's not paying, obviously, the rest of us are covering her share.\n\nAna had the steak, $32. Hannah had the risotto, $24. Ana, Hannah and Rosa shared a bottle of red, $48. Rosa and Kenji split a tiramisu, $9. Mei came straight from work and didn't eat anything.\n\nFood tax is 8.25%, alcohol is taxed at 10%, and we tipped 18%.",
-  "verifier": "verifiers/verifier_004.py"
+  "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago"
 }

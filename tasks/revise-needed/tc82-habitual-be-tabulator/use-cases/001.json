@@ -1,6 +1,7 @@
 {
   "prompt": "I finished transcribing the three Atlanta oral history sessions and they're in this folder with my marker sheet. Can you tally every marker on the sheet for each speaker, session by session and overall, and flag anybody who hits 8 or more? Those are the folks I want to bring back for longer follow-up interviews.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "atl-oh-session1.txt": "use-cases/files/001/atl-oh-session1.txt",
     "atl-oh-session2.txt": "use-cases/files/001/atl-oh-session2.txt",

@@ -1,6 +1,7 @@
 {
   "prompt": "Our CRM vendor pushed their new sync format yesterday and the first contacts file from it is attached. In our contacts table, contact_id is a required whole number and full_name is required text, while email (text), opted_in (true or false) and lifetime_value (a decimal amount) can all be empty. What should the loader do with each field?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "contacts_sync_20261213.jsonl": "use-cases/files/007/contacts_sync_20261213.jsonl"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "We discontinued the Bracken Devices line and returns outstripped sales. Can you check its revenue growth from FY2023 to FY2024 for the May 15, 2025 wind-down memo? The tracker also covers its parent.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "filings.csv": "use-cases/files/009/filings.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "The sound crew offered the studio and the stage manager for a 50 minute rehearsal on May 14, 2027. The studio takes starts every half hour from 11:20am and closes at 6:20pm. I've sent both calendars. What times should I offer the band?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "studio.csv": "use-cases/files/009/studio.csv",
     "stage-manager.csv": "use-cases/files/009/stage-manager.csv"

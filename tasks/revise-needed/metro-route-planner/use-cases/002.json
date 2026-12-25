@@ -1,6 +1,7 @@
 {
   "prompt": "Just landed at OAK. What's the fastest way to Powell Street on BART, and how long is the ride? Their schedule feed is attached.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/002/google_transit.zip"
   }

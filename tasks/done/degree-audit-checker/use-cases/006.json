@@ -1,6 +1,7 @@
 {
   "prompt": "I retook linear algebra this past spring to try to pull my GPA up and ended up doing worse than the first time. Ugh. Does that mess anything up for graduating with my CS degree? My transcript and the requirements page are attached.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "transcript.txt": "use-cases/files/006/transcript.txt",
     "requirements.txt": "use-cases/files/006/requirements.txt"

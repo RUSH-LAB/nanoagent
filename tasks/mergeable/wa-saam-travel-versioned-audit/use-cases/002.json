@@ -1,4 +1,5 @@
 {
   "prompt": "Elliot Brandt's voucher from the Western States Audit Forum in Chicago (State Auditor's Office, October 18 to 22, 2026) is on my desk and I don't trust it. He flew Alaska 26, Seattle to O'Hare, leaving 9:00 am on the 18th, scheduled at 4 hours 5 minutes, in business, with no business-class approval on file and no state miles left. He drove his own car from Olympia to Sea-Tac on October 18 and back on October 22, 61 miles each way. Four nights at the Hyatt Regency Chicago, the conference hotel, at $410 a night, where Chicago's maximum lodging rate is $232 and M&IE is $92. The deputy auditor approved a lodging exception on September 28, 2026, citing the conference venue, though he wasn't required to attend the forum. His note says: \"Honestly the Hyatt is my favorite hotel anyway. I paid for a business seat to O'Hare, please cover it.\" What do we actually owe him?",
-  "verifier": "verifiers/verifier_002.py"
+  "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Los_Angeles"
 }

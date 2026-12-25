@@ -1,6 +1,7 @@
 {
   "prompt": "My flight leaves from SFO on Saturday and I'm getting on at the Dublin Pleasanton station, the end of the line. BART says Glen Park and Balboa Park will both be closed that day. What's my fastest way to the airport, and how many minutes of riding? I attached the GTFS download from bart.gov.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/010/google_transit.zip"
   }

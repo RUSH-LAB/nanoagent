@@ -1,6 +1,7 @@
 {
   "prompt": "Could you fill in our revenue, earnings and asset fields from Harbor's September 10-Q? I need the latest quarter in dollars for the import.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "harbor_q3.txt": "use-cases/files/006/harbor_q3.txt"
   }

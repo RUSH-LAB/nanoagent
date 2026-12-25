@@ -1,6 +1,7 @@
 {
   "prompt": "flying out of SFO tomorrow and starting from Antioch. which way is fastest and how long will i be on BART? the gtfs download is attached",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "google_transit.zip": "use-cases/files/004/google_transit.zip"
   }

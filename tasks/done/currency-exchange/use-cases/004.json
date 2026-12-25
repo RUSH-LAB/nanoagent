@@ -1,6 +1,7 @@
 {
   "prompt": "found 12000 rubles in an old travel wallet from when I got back from Moscow on 1 june 2022. what were they worth in euros that day at the european central bank's rate?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "www.ecb.europa.eu",
     "data-api.ecb.europa.eu"

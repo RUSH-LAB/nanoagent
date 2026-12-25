@@ -1,6 +1,7 @@
 {
   "prompt": "I'm building a co-author network from PubMed and the 2012 ENCODE paper in Nature, the integrated encyclopedia of DNA elements one, looks odd in my data. How many authors does PubMed actually list on it?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "eutils.ncbi.nlm.nih.gov"
   ]

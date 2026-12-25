@@ -1,6 +1,7 @@
 {
   "prompt": "Maren Olsen from Statistics (Blacksburg) is going to Dublin for manuscript study at Trinity College, flying {{+91d>work|%B %o}}. Economy, one bag, department funds. She says Aer Lingus economy is fine and asked me to \"lock the fare in now before it climbs.\" The fares are attached, can you tell me what to book?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/005/search_results.csv"

@@ -1,6 +1,7 @@
 {
   "prompt": "Next one in my queue, Dr. Elena Hart's keynote trip to Boston. From her travel request: departed Tuesday August 18 at 9:30 pm, returned Friday August 21 at 7:45 pm, combined federal per diem for Boston $395 a day. Her comment on the claim reads:\n\n\"My keynote started at 8:30 a.m. the morning I landed off the red-eye, so I booked a lie-flat seat to get some sleep. That is documented on the claim. Coming home I booked business too: it is a six-hour flight and coach across the country is brutal, so really it is the same justification. Elena\"\n\nWhat gets cut under G-28, and what do we actually reimburse?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "expense_report_TR-26-0818.csv": "use-cases/files/002/expense_report_TR-26-0818.csv"
   }

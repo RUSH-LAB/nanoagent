@@ -1,6 +1,7 @@
 {
   "prompt": "Can you work out where the Thursday league stood after the November 12, 2026 games? I'm writing the halfway newsletter. The attached sheet is the one I keep the scores in. Two games got bumped when the gym flooded, so I changed their dates.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/008/schedule.csv"
   }

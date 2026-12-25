@@ -1,6 +1,7 @@
 {
   "prompt": "Pricing the Ground Advantage retail labels for the attached orders before I drive to the post office. We're in Denver, 80205. The retail table I copied from USPS and the zone chart for our ZIP are attached too. A couple of rows were typed in a hurry, so tell me if one can't be priced.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Denver",
   "files": {
     "prices.csv": "use-cases/files/005/prices.csv",
     "zone_chart.csv": "use-cases/files/005/zone_chart.csv",

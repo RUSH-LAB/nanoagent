@@ -1,6 +1,7 @@
 {
   "prompt": "Going to the Tuesday late film on my own for once. Where should I sit? Seat map attached.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "seats.png": "use-cases/files/008/seats.png"
   }

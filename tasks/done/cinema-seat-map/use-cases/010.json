@@ -1,6 +1,7 @@
 {
   "prompt": "I'm booking our book club's cinema trip for Sunday afternoon, there are four of us coming. The seat plan is in the screenshot. Which four seats should I choose?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "seat_plan.png": "use-cases/files/010/seat_plan.png"
   }

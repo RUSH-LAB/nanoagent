@@ -1,6 +1,7 @@
 {
   "prompt": "My friend who has coeliac disease is staying with us next week, so everything I buy for the house has to be gluten free. I need a kilo of pasta, 250 ml of soy sauce and a kilo and a half of plain flour for baking. I copied the shop's search results into the attached file. What's the cheapest order?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "gluten-free.txt": "use-cases/files/006/gluten-free.txt"
   }

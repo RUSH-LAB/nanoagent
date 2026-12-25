@@ -1,4 +1,5 @@
 {
   "prompt": "We're setting up a new project space and security wants the baseline access files before anything goes in. There are no folders and no rules yet, only people and groups. The accounts are hannah, ravi, sofia and theo, and the two actions will be read and write. The everyone group has sofia in it plus the whole design-team group. design-team has ravi plus the Leads group (capital L, that's how it got created). Leads is just hannah. reviewers has theo, and somebody also added reviewers as a member of itself. Can you produce the files anyway?",
-  "verifier": "verifiers/verifier_005.py"
+  "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago"
 }

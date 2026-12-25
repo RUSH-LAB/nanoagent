@@ -1,6 +1,7 @@
 {
   "prompt": "I'm level 44 and just caught a wild Larvitar, no weather boost. 757 CP, 108 HP. Can you list the IV combos that work?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "raw.githubusercontent.com"
   ]

@@ -1,6 +1,7 @@
 {
   "prompt": "Someone in our local raid group chat wants to trade me a Dragonite he says he got from a field research task, and he swears it's a hundo. His screenshot shows 1619 CP, 115 HP and the pink stamp on the appraisal. Does that check out? What IVs would actually fit?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "raw.githubusercontent.com"
   ]

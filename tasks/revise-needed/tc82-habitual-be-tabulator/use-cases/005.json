@@ -1,6 +1,7 @@
 {
   "prompt": "These are the first three Bronzeville interviews from our community interviewers. For the grant report I need how many times each person used habitual be and completive done, per interview and in total, and who's at four or more.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "chi-bronzeville-01.txt": "use-cases/files/005/chi-bronzeville-01.txt",
     "chi-bronzeville-02.txt": "use-cases/files/005/chi-bronzeville-02.txt",

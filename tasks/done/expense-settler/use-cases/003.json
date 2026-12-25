@@ -1,6 +1,7 @@
 {
   "prompt": "Our concert weekend spreadsheet is attached. A couple of things got refunded afterwards, and Nadia and Ines put those in as negative amounts. What does everyone owe, and to whom?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "expenses.csv": "use-cases/files/003/expenses.csv"
   }

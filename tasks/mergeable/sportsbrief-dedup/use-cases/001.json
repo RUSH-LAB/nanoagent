@@ -1,6 +1,7 @@
 {
   "prompt": "This week's league stories from every outlet we syndicate are attached. A lot of it is the same wire copy lightly reworded. Which ones are just copies of something that ran earlier, and of what? We dedupe on 3-word shingles at 70%.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stories.csv": "use-cases/files/001/stories.csv"
   }

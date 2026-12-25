@@ -1,6 +1,7 @@
 {
   "prompt": "The physio clinic sent the statement for my claim (PT-20931), attached. Plan is $250 deductible (nothing used yet this year), 15% coinsurance, and therapy is capped at $3,000 per claim. What's my share?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "statement.pdf": "use-cases/files/004/statement.pdf"
   }

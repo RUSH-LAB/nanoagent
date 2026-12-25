@@ -1,6 +1,7 @@
 {
   "prompt": "Someone in the reading group asked whether we've ever read anything on quantum computing. Using our tagged list (attached), can you give me the Venn regions for llm, transformer and quantum computing? My guess is the quantum circle will be empty.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "papers.csv": "use-cases/files/005/papers.csv"
   }

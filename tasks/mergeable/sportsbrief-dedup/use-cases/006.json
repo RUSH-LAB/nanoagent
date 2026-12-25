@@ -1,6 +1,7 @@
 {
   "prompt": "Export for Tuesday through Thursday is attached. Same question as every week: which of these stories are copies of something that already ran, and what is each one a copy of? Our usual check, 3-word shingles at 70%.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stories.csv": "use-cases/files/006/stories.csv"
   }

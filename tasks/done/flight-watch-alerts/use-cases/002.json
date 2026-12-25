@@ -1,6 +1,7 @@
 {
   "prompt": "My Hobby to LAX watch has a $200 target and I swear it pinged me way too often last week. Here's the export. Which checks were actually supposed to alert?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fare_history.csv": "use-cases/files/002/fare_history.csv"
   }

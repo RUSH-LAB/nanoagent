@@ -1,6 +1,7 @@
 {
   "prompt": "Lucia Ferrante is off to Bogotá for the implementation workshop with the customer, leaving Boston on {{+29d>work|%B %-d}}. She's one of our principal consultants here in Boston. She'd like business, and Alan Prescott, her VP, signed off on the trip and on business class ahead of time. I've attached the fares. Which one do I book for her?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/004/search_results.csv"

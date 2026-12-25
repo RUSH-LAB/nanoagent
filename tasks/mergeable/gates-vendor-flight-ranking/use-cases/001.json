@@ -1,6 +1,7 @@
 {
   "prompt": "Here's Dana's note. She's the facilitator from Northbeam running the grantee board retreat:\n\n\"Hi! The retreat in Boston kicks off the morning of December 8, so I'll fly out of Seattle overnight on the 7th, ideally on something leaving around 9:30pm. Any chance of business on the red-eye? I'd love to actually sleep. A lounge pass would be lovely too, and the Four Seasons is right by the venue if that works.\"\n\nFlights and Boston hotels attached. What do we book?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "flight_search.csv": "use-cases/files/001/flight_search.csv",
     "hotels.csv": "use-cases/files/001/hotels.csv"

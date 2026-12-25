@@ -1,4 +1,5 @@
 {
   "prompt": "Trying to estimate our 2025 federal refund. Married filing jointly, one kid who's 6. Combined W-2 wages $198,000, federal withheld $24,500. We paid $18,400 of mortgage interest, $9,200 in property tax and $14,600 in state income tax, and gave $3,100 to charity. Should we itemize, and what's the refund?",
-  "verifier": "verifiers/verifier_006.py"
+  "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago"
 }

@@ -1,6 +1,7 @@
 {
   "prompt": "Digest goes out at 6. Before it does, can you flag any of these stories that are basically something we already ran? For the digest we use 3-word shingles and a 60% bar.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stories.csv": "use-cases/files/002/stories.csv"
   }

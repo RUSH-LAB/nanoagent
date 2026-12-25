@@ -1,6 +1,7 @@
 {
   "prompt": "Third Ward Stories is ready to process: the Zoom transcript, the WhatsApp group, and the Discord channel we used as a side chat are all here with the roster. Merge them into one timeline please. My phone is on Houston time.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "GMT20260221-183000_Recording.transcript.vtt": "use-cases/files/005/GMT20260221-183000_Recording.transcript.vtt",
     "Third Ward Stories - zoom-chat [1196640832118980608].csv": "use-cases/files/005/Third Ward Stories - zoom-chat [1196640832118980608].csv",

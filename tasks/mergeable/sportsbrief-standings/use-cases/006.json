@@ -1,6 +1,7 @@
 {
   "prompt": "Our winter league tips off on {{+5d>sat|%A, %B %-d}}. I'm setting up the standings page ahead of time and need the table as it stands through {{-1d|%B %-d}}. The full schedule is attached.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "schedule.csv": "use-cases/files/006/schedule.csv"

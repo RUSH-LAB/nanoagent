@@ -1,6 +1,7 @@
 {
   "prompt": "As of noon on Tuesday, November 17, 2026, which Nasdaq-100 stocks were down 5% or more over the past week, and how much did each lose? Everything is in the folder.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "SODWeightings_20261109_NDX.xlsx": "use-cases/files/004/SODWeightings_20261109_NDX.xlsx",
     "prices/AAPL.csv": "use-cases/files/004/prices/AAPL.csv",

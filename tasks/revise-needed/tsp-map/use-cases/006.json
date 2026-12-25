@@ -1,4 +1,5 @@
 {
   "prompt": "Valentine's morning and I'm doing the flower deliveries myself on the bike, leaving from the shop and coming back to it after. Our street map is in metres from the station clock, east then north. The shop is at 410, 260. The drops are the dental surgery at 520, 180, Mrs Okafor at 300, 410, the care home at 610, 330, the school office at 190, 250, the library at 470, 470 and the vet at 360, 120. Which order saves me the most pedalling, and how far is it altogether?",
-  "verifier": "verifiers/verifier_006.py"
+  "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago"
 }

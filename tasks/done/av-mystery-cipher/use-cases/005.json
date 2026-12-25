@@ -1,4 +1,5 @@
 {
   "prompt": "my friend texted me this and says I'll never figure it out lol\n\nNvvg nv zg gsv yrpv hsvw zugvi ofmxs zmw yirmt gsv xlnrx blf kilnrhvw.",
-  "verifier": "verifiers/verifier_005.py"
+  "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago"
 }

@@ -1,6 +1,7 @@
 {
   "prompt": "Keiko Sato is off to Tokyo for the trade talks and wants to know her cabin before I book anything. She thinks that because Sakura Pacific has no business class on the Toronto to Tokyo leg she's stuck in economy all the way, and she asked whether we could just put her in business on another airline instead. She also wants the dinner allowance on the 14th even though the reception that night is a full dinner. Itinerary attached. She's in a hotel, in travel status from 7:00 on April 12 until 18:30 on April 15, and gets dinner on the flight out on the 12th, breakfast and lunch on the 13th, the reception dinner on the 14th and dinner on the 15th. What cabin does each leg get, and what are her meal and incidental allowances?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Toronto",
   "files": {
     "itinerary.csv": "use-cases/files/001/itinerary.csv"
   }

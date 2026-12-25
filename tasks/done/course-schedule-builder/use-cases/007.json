@@ -1,6 +1,7 @@
 {
   "prompt": "can you build my spring schedule? I want DSCI 301, STAT 405, COMP 440 and Introduction to Philosophy. I've done DSCI 101, STAT 310, COMP 140 and COMP 182. the registrar's spring listing is attached",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "spring_2028_schedule.csv": "use-cases/files/007/spring_2028_schedule.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "how rough is December 2026 for the Pines? schedule's attached. I want the number of games, all the back-to-backs, and the longest road trip and homestand",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pines.ics": "use-cases/files/009/pines.ics"
   }

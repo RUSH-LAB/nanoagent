@@ -1,6 +1,7 @@
 {
   "prompt": "Which Nasdaq-100 names were down at least 5% on the week as of 2 pm New York time on Friday, November 27, 2026, and by how much? The data is in the folder.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "SODWeightings_20261119_NDX.xlsx": "use-cases/files/002/SODWeightings_20261119_NDX.xlsx",
     "notices.txt": "use-cases/files/002/notices.txt",

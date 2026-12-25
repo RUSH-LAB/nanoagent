@@ -1,6 +1,7 @@
 {
   "prompt": "I need the first year Meta has a nonzero scheduled note payment and the cumulative amount due from the start of 2025 through the end of 2028. Please give First year and Cumulative, with the amount in millions.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "meta-maturities.csv": "use-cases/files/007/meta-maturities.csv"
   }

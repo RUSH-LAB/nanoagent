@@ -1,6 +1,7 @@
 {
   "prompt": "I'm preparing a three-year cash plan using Apple's September 2024 filing. How much principal on Apple's notes comes due in each of fiscal 2025, 2026, and 2027, and how much is that altogether? Please give the amounts in millions of dollars.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "apple-2024-filing-extracts.csv": "use-cases/files/001/apple-2024-filing-extracts.csv"
   }

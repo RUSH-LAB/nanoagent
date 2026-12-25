@@ -1,6 +1,7 @@
 {
   "prompt": "I'm finally writing up the costs of my Japan trip for my blog. I changed 1000 US dollars into yen on March 14, 2015. How many yen was that worth at the ECB reference rate?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "www.ecb.europa.eu",
     "data-api.ecb.europa.eu"

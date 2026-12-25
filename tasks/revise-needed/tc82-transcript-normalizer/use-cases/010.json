@@ -1,6 +1,7 @@
 {
   "prompt": "Kayla emailed me her export of the Fifth Ward Stories group chat. I exported mine Saturday morning before the recording, so hers has the end of it, but she only joined on the 5th. With both of those and her transcript of the fellowship hall recording, can you build the merged timeline under the project IDs? Both our phones are on Houston time.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "WhatsApp Chat with Fifth Ward Stories (1).txt": "use-cases/files/010/WhatsApp Chat with Fifth Ward Stories (1).txt",
     "WhatsApp Chat with Fifth Ward Stories.txt": "use-cases/files/010/WhatsApp Chat with Fifth Ward Stories.txt",

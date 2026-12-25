@@ -1,6 +1,7 @@
 {
   "prompt": "Our season wrapped up on the Fourth of July and we're sitting on 13 wins, tied with the Badgers for the most in the North. Everyone else still has a few games to go. Can the Ferrets still win the division, even if it's a shared title? And where does that leave the rest of the North? The schedule and team list from the league site are attached.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/010/schedule.csv",
     "teams.csv": "use-cases/files/010/teams.csv"

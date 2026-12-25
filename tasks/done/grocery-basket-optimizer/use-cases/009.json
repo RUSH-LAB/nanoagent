@@ -1,6 +1,7 @@
 {
   "prompt": "We're doing a big pantry stock-up this month. On the list: 5 kg of jasmine rice, a litre and a half of extra virgin olive oil, ten cans of chickpeas and 2 kg of brown sugar. The app's search results are attached, which combination costs the least overall?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pantry.txt": "use-cases/files/009/pantry.txt"
   }

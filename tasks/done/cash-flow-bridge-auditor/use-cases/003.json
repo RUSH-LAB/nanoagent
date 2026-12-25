@@ -1,6 +1,7 @@
 {
   "prompt": "Our intern drafted the FY2023 cash bridge for Grindrod Shipping, in USD millions: opening cash 46.561, operating cash flow 172.448, investing 1.200, financing -147.450, FX effect -0.205, closing cash 55.229. I've attached the cash flow statement from their annual report. Is anything off?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "grindrod_cfs_2023.csv": "use-cases/files/003/grindrod_cfs_2023.csv"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "Pre-med fall plan, please! I need General Chemistry II, Introductory Biology II, Electricity and Magnetism, Statistical Programming and Elementary Spanish I. Finished: CHEM 121, BIOS 201, PHYS 101 and MATH 102. Our registrar's export for the fall is attached. Can you find me sections that all fit?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fall_2027_schedule.csv": "use-cases/files/010/fall_2027_schedule.csv"
   }

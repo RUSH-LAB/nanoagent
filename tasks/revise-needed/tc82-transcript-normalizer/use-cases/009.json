@@ -1,6 +1,7 @@
 {
   "prompt": "Hannah pulled the Discord export from London before she flew home, and our transcribers typed up both Seventh Ward recordings. Could you merge all three into a single timeline under the study IDs?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Seventh Ward Project - follow-ups [1235560711040487424].csv": "use-cases/files/009/Seventh Ward Project - follow-ups [1235560711040487424].csv",
     "seventh-ward-kitchen-0516.txt": "use-cases/files/009/seventh-ward-kitchen-0516.txt",

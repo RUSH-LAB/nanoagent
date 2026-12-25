@@ -1,6 +1,7 @@
 {
   "prompt": "Batch cooking this weekend: lentil stew for 4 and tomato soup for 2. I already have 3 onions, a litre of stock, 200 g of lentils and 2 tablespoons of oil. Going by the recipes attached, what's left to buy?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "recipes.txt": "use-cases/files/003/recipes.txt"
   }

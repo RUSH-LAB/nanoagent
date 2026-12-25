@@ -1,6 +1,7 @@
 {
   "prompt": "Our event venue collects deposits before issuing final invoices. We've also issued refunds and transferred existing customer credits between bookings. Could you reconcile the attached invoices and payment records so I can send updated statements to our customers?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "invoices.csv": "use-cases/files/010/invoices.csv",
     "payments.csv": "use-cases/files/010/payments.csv"

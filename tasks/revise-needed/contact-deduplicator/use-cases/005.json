@@ -1,6 +1,7 @@
 {
   "prompt": "Cleaning up my contacts before I switch phones. The export is attached, it's from my UK phone but a few friends abroad are in there too. Can you tell me which contacts are duplicates of each other so I can merge them?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "Europe/London",
   "files": {
     "export.vcf": "use-cases/files/005/export.vcf"
   }

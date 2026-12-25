@@ -1,6 +1,7 @@
 {
   "prompt": "I'm seeing a small residual after importing the attached basket. What would fail review with a 35% cap per investment, 55% sector cap and 10% cash reserve? Approved names are CAT, DE and T.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "proposal.csv": "use-cases/files/009/proposal.csv"
   }

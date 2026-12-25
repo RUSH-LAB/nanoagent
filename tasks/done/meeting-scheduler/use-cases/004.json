@@ -1,6 +1,7 @@
 {
   "prompt": "week plan for the office please, calendars attached. Rooms are the Back Office (3 seats), the Test Kitchen (5) and the Private Dining Room (8). Everything's an hour except Training and the Owners meeting.\n\nmenu tasting, Jamal and Aiko, 2 seats\nSupplier call, Marco, Sandra and Jamal, 4 seats\nShift planning, Jamal, Rosa, Pete and Aiko, 5 seats\nHealth inspection prep, Jamal, Pete and Bernard, 3 seats\nMarketing sync, Marco, Rosa, Pete and Aiko, 5 seats, Wednesday\nCatering review, Sandra, Jamal, Rosa and Pete, 4 seats, Wednesday too\nInventory, Jamal, Rosa and Bernard, 7 seats because the kitchen leads sit in\nTraining, Sandra and Bernard, 2 hours, 2 seats\nOwners meeting, Rosa and Bernard, 2 hours, 6 seats\n\nas many as will fit, saved to schedule.csv",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "marco.ics": "use-cases/files/004/marco.ics",
     "sandra.ics": "use-cases/files/004/sandra.ics",

@@ -1,6 +1,7 @@
 {
   "prompt": "Suppose we set aside ten billion dollars at the start of 2025 for scheduled principal and never replenish the reserve. In which year do we first run short, and how much additional cash would we need by the end of that year? Give Year and Shortfall, with the shortfall in millions.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "amazon-maturities.csv": "use-cases/files/006/amazon-maturities.csv"
   }

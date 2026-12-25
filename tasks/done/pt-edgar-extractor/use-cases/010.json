@@ -1,6 +1,7 @@
 {
   "prompt": "Can you read the latest year's top line, bottom line and total assets from the North Pier 10-K? The financial pages are attached.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "north_pier.txt": "use-cases/files/010/north_pier.txt"
   }

@@ -1,6 +1,7 @@
 {
   "prompt": "hi! quick one before I send the room sheets to the AV crew. I've attached the original session list from our conference tool and the change log from the organisers' Slack, oldest post first. There was a fair bit of back and forth today, a couple of things got cancelled and then un-cancelled. What's the final line-up, what's actually cancelled, and are any rooms or speakers double-booked?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/007/schedule.csv",
     "changes.csv": "use-cases/files/007/changes.csv"

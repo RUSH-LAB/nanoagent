@@ -1,6 +1,7 @@
 {
   "prompt": "Can you allocate this morning's batch? The claims export and the line-item export are attached. I need the insurer and member share for each claim.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "claims.csv": "use-cases/files/003/claims.csv",
     "lines.csv": "use-cases/files/003/lines.csv"

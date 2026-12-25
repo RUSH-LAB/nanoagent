@@ -1,6 +1,7 @@
 {
   "prompt": "Can you tell me which North teams are mathematically out of first place now? I want to put it in this week's league newsletter. I've attached the team list and the schedule export from the league site.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/001/schedule.csv",
     "teams.csv": "use-cases/files/001/teams.csv"

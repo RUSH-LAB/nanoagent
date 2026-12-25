@@ -1,6 +1,7 @@
 {
   "prompt": "The night desk kept updating the Otters and Wolves gamer on Friday, and I have a feeling the feed double-posted a few versions. Could you run the duplicate check on Friday night's export and tell me what should come down? Three-word shingles, 60%.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stories.csv": "use-cases/files/007/stories.csv"
   }

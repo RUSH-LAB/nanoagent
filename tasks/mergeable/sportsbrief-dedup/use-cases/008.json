@@ -1,6 +1,7 @@
 {
   "prompt": "This is Saturday night's ticker brief log. Marketing wants to know how much of it is repeats. I know the check was built for full stories, but run it as is, 5-word shingles and a 60% threshold, and list what it would flag.",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "stories.csv": "use-cases/files/008/stories.csv"
   }

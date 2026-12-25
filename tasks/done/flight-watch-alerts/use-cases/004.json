@@ -1,6 +1,7 @@
 {
   "prompt": "Is my fare alert even on? It's $180 for Houston to Chicago in January and I haven't heard a peep from it. The tracker's log is attached. Should any of those checks have alerted me?",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "files": {
     "fare_history.csv": "use-cases/files/004/fare_history.csv"
   }

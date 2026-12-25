@@ -1,6 +1,7 @@
 {
   "prompt": "Spire Global: revenue growth from fiscal 2023 to fiscal 2024, as things stood on July 1, 2025. The export from our filings tracker is attached.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "filings.csv": "use-cases/files/001/filings.csv"
   }

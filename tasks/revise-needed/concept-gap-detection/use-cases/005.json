@@ -1,6 +1,7 @@
 {
   "prompt": "I want to check a hunch before our workshop talk that EMNLP 2024 had no real blind spots among its popular topics. In the attached OpenAlex export of the EMNLP 2024 papers, are there pairs of keywords, each on 20 or more papers, with an embedding cosine of at least 0.7 and a Jaccard of 0.02 or less?",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "openalex-emnlp-2024.jsonl": "use-cases/files/005/openalex-emnlp-2024.jsonl"
   }

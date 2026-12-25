@@ -1,6 +1,7 @@
 {
   "prompt": "Need the conference boys basketball standings through Friday, January 16, 2026 for Sunday's prep page. Schedule and scores attached. A couple of games from the snow day still haven't been made up.",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "schedule.csv": "use-cases/files/009/schedule.csv"
   }

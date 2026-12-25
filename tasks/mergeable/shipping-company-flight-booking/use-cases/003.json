@@ -1,6 +1,7 @@
 {
   "prompt": "Grant Kowalski (our VP of logistics) wants business or better, O'Hare to LAX on {{+7d>work|%A, %B %-d}} for the Long Beach customer review. What do I book for him? Search attached.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/003/search_results.csv"

@@ -1,6 +1,7 @@
 {
   "prompt": "Expense audit question. Dana Okafor on our security team booked the 9:40 United nonstop from San Francisco to Honolulu today, UA 1158, economy with one checked bag, for the Ironbark crypto security workshop. Dana's note: \"Hawaii is five hours out over the Pacific, so it's international and the $1,500 limit applies. My $825 fare is well under it.\" The same-day options from the booking tool are attached. Which pre-approvals, if any, does this booking need?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"

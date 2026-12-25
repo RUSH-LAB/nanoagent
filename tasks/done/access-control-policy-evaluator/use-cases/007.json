@@ -1,6 +1,7 @@
 {
   "prompt": "Sanity check before the release freeze, please. We have a CI account called deploy and also a deploy group for the people allowed to ship, which in hindsight was a terrible naming choice. The access policy export is attached. I need the full picture of who can read, deploy and restart each service, plus everyone's group memberships.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "access-policy.json": "use-cases/files/007/policy.json"
   }

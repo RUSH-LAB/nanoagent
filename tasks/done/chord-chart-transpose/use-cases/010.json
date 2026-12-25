@@ -1,6 +1,7 @@
 {
   "prompt": "Our trumpet player needs her own part for Saint Clair Street. She plays a B flat trumpet, so it has to be written a whole step up, in F. Could you make that from the band chart?",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "files": {
     "saint_clair_street.txt": "use-cases/files/010/saint_clair_street.txt"
   }

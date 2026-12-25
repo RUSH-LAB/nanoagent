@@ -1,6 +1,7 @@
 {
   "prompt": "box score attached\n\nclaims to verify:\n1. Paolo Banchero poured in over 20 points.\n2. Paolo Banchero handed out 7 or more assists.\n3. Taj Gibson grabbed 12 rebounds.\n4. The Charlotte Hornets scored 86 points.\n5. The Charlotte Hornets topped 86 points.\n6. Elfrid Payton played under 32 minutes.\n7. RJ Barrett scored 20-plus points.\n8. Anthony Black scored no more than 18 points.\n9. Franz Wagner logged 32 minutes.\n10. The Orlando Magic grabbed 30 or more rebounds.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "hornets_magic.json": "use-cases/files/002/hornets_magic.json"
   }

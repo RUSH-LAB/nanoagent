@@ -1,6 +1,7 @@
 {
   "prompt": "Quick check before I file this one. Wren Takahashi, our documentation lead in the Boston office, booked the 7:05 United through O'Hare this morning, UA 2411 and then UA 1938, in economy, for the Larkspur docs sprint in Portland. One checked bag. Wren added: \"I took the 7:05 via Chicago so I'm in Portland before the kickoff dinner. And yes, Delta has a $410 fare, but it stops in Denver and again in Salt Lake City, and I'm not spending the whole day in airports.\" I've attached what the booking tool showed for that day. Does it need any written pre-approval?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/New_York",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"

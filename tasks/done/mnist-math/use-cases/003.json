@@ -1,6 +1,7 @@
 {
   "prompt": "here are the year 9 quiz marks, my 9B and then Jo's 9A (marks_9b.png and marks_9a.png). whats the year group average for the report?",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "marks_9b.png": "use-cases/files/003/marks_9b.png",
     "marks_9a.png": "use-cases/files/003/marks_9a.png"

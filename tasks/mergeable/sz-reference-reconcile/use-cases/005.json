@@ -1,6 +1,7 @@
 {
   "prompt": "Our new accountant takes over the books on Monday and I'd like {{-1m|%B}} clean before then. Can you reconcile the attached bank statement against the ledger export by reference? For each one I want both sides and the difference, then the total that's out.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "bank_statement.csv": "use-cases/files/005/bank_statement.csv",

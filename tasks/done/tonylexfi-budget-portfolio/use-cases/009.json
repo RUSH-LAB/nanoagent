@@ -1,6 +1,7 @@
 {
   "prompt": "Hi, I'm putting together the market data budget for the energy trading desk for next year. Attached is the vendor evaluation export from our tracker, with each vendor's cost, the desk's score, what it covers and where legal stands. We need power prices, gas prices, weather, outages and emissions all covered. Finance approved $40,000 for the year, and we don't want more than four data contracts to manage. Which vendors should I put in the request?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "energy_desk_vendor_evaluation.csv": "use-cases/files/009/energy_desk_vendor_evaluation.csv"
   }

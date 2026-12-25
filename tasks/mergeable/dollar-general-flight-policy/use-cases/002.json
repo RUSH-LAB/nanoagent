@@ -1,6 +1,7 @@
 {
   "prompt": "Rachel Kim, pricing manager here at the support center, is going to the Northeast pricing workshop in Boston on {{+35d>work|%B %o}}, out of Denver. Monica Hale (her senior manager) approved it. Rachel's only ask was \"nonstop please, economy is fine\". I've attached the search. What do I book?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/002/search_results.csv"

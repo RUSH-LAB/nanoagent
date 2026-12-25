@@ -1,6 +1,7 @@
 {
   "prompt": "I'm looking at B&G Foods for the food sector screen and want their return on assets for fiscal 2024. I copied the income statement and balance sheet out of their 10-K into the attached CSV.",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "bgs-fy2024-statements.csv": "use-cases/files/001/bgs-fy2024-statements.csv"
   }

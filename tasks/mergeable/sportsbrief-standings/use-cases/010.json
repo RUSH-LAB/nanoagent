@@ -1,6 +1,7 @@
 {
   "prompt": "opening weekend is in the books!! can you do the standings through {{-8d>sat+1d|%A %B %-d}} for the group chat? schedule with the scores so far is attached. Juniper Flats had the bye.",
   "verifier": "verifiers/verifier_010.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "schedule.csv": "use-cases/files/010/schedule.csv"

@@ -1,4 +1,5 @@
 {
   "prompt": "We just ran our garden club's vote for which tree to plant by the entrance, ranked choice. Options were maple, oak, pine and willow. Nine members voted:\n\n1. oak, pine\n2. oak, maple\n3. oak\n4. pine, maple\n5. pine, oak\n6. maple, pine\n7. maple, willow, pine\n8. willow, maple\n9. pine, willow\n\nCould you do the instant-runoff count and tell me which tree won and who got knocked out along the way?",
-  "verifier": "verifiers/verifier_001.py"
+  "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago"
 }

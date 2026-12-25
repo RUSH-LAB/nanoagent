@@ -1,6 +1,7 @@
 {
   "prompt": "Our insurer's renewal questionnaire for the Jakarta office asks for \"the number of earthquakes of magnitude 5.0 or greater within 200 km of the insured site during calendar year 2017, with the largest and the nearest event.\" Can you fill that in from the USGS catalog? Please include the event IDs so I can attach them.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "earthquake.usgs.gov"
   ]

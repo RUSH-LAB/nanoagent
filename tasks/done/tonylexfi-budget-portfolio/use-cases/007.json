@@ -1,6 +1,7 @@
 {
   "prompt": "Forwarding this from our CMO: \"For the 2027 attribution model we need search, social and email engagement data. Hard cap of $12,000 a year and no more than three vendors.\" The shortlist from the marketing ops sheet is attached. Which vendors should we go with?",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "marketing_data_vendors.csv": "use-cases/files/007/marketing_data_vendors.csv"
   }

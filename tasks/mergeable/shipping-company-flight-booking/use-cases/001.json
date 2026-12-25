@@ -1,6 +1,7 @@
 {
   "prompt": "Daniel Okafor on the chartering desk is flying to Reykjavik for the handover of the reefer vessel we just bought, out of JFK on {{+14d>work|%A, %B %-d}}. He's asked for business. The search is attached. Which one do I book?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "dates": "relative",
   "files": {
     "search_results.csv": "use-cases/files/001/search_results.csv"

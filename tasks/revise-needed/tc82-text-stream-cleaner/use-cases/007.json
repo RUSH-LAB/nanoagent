@@ -1,6 +1,7 @@
 {
   "prompt": "Morning! Can you clean the two Texas shards from the weekend with the config that's in there and save them where it says? Then give me before and after tokens for each shard and the total.",
   "verifier": "verifiers/verifier_007.py",
+  "time_zone": "America/Chicago",
   "files": {
     "pipeline_config.json": "use-cases/files/007/pipeline_config.json",
     "protected_terms.txt": "use-cases/files/007/protected_terms.txt",

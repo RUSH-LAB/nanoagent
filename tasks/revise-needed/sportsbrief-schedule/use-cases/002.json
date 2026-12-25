@@ -1,6 +1,7 @@
 {
   "prompt": "My daughter plays for the Ridgemont Owls and we try to get to as many matches as we can. Looking at October 2026 on the attached calendar, how many matches are there, which ones come on back-to-back days, and how long are the longest stretches at home and on the road?",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Chicago",
   "files": {
     "owls_volleyball.ics": "use-cases/files/002/owls_volleyball.ics"
   }

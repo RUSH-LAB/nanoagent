@@ -1,6 +1,7 @@
 {
   "prompt": "Our data vendor sent Vester Quay’s local balance sheet and the euro earnings extract. Can you fill in FY2024 current ratio followed by ROA from what we have?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "Vester Quay - vendor export.csv": "use-cases/files/008/Vester Quay - vendor export.csv"
   }

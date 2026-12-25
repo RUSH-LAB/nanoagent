@@ -1,6 +1,7 @@
 {
   "prompt": "How many people are on the author list of Polack's 2020 NEJM paper on the Pfizer BNT162b2 vaccine, as PubMed has it? A reviewer asked us to report it.",
   "verifier": "verifiers/verifier_004.py",
+  "time_zone": "America/Chicago",
   "hosts": [
     "eutils.ncbi.nlm.nih.gov"
   ]

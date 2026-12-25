@@ -1,6 +1,7 @@
 {
   "prompt": "Our Thursday evening meetup in Seattle got reshuffled a lot this week. Both the venue team and the program team posted changes, and they all went into one announcements log, which I've attached along with the original export from the conference tool. Can you tell me what the night looks like now, with each talk's room and time, anything that's cancelled, and whether any room or speaker is still double-booked?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "schedule.csv": "use-cases/files/006/schedule.csv",
     "changes.csv": "use-cases/files/006/changes.csv"

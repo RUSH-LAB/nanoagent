@@ -1,6 +1,7 @@
 {
   "prompt": "My co-TA and I are splitting the marking of last week's logic quiz and I took question 1, the lab door one. The answer key and the quiz site's export of everyone's answers are attached. How did each student do on it?",
   "verifier": "verifiers/verifier_001.py",
+  "time_zone": "America/Chicago",
   "files": {
     "quiz_key.txt": "use-cases/files/001/quiz_key.txt",
     "responses.csv": "use-cases/files/001/responses.csv"

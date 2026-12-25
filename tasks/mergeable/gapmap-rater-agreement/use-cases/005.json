@@ -1,6 +1,7 @@
 {
   "prompt": "My co-author wants to know how much R2 and R5 agree with each other on the pilot gap ratings (sheet attached, labels novel, partly_novel, not_novel). Could you work out kappa for just the two of them? The other columns are from the earlier round.",
   "verifier": "verifiers/verifier_005.py",
+  "time_zone": "America/Chicago",
   "files": {
     "ratings.csv": "use-cases/files/005/ratings.csv"
   }

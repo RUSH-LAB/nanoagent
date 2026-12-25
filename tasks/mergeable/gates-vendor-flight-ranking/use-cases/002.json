@@ -1,6 +1,7 @@
 {
   "prompt": "Booking for Noor Haddad, the filmmaker who's screening our maternal-health documentary for the media partners in LA on February 11. She flies out of JFK that morning and has her heart set on the 4:45am Alaska nonstop so she's in LA by breakfast. Her producer swears by the Beverly Wilshire, and if that's a no she's fine anywhere on the west side. The search and the hotel list are attached.",
   "verifier": "verifiers/verifier_002.py",
+  "time_zone": "America/Los_Angeles",
   "files": {
     "flight_search.csv": "use-cases/files/002/flight_search.csv",
     "hotels.csv": "use-cases/files/002/hotels.csv"

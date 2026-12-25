@@ -1,6 +1,7 @@
 {
   "prompt": "Could you put together the lab's schedule for the coming week? Calendars for all seven of us are attached, and we can book B204 (3 seats), B210 (5) or the Seminar Room (8). Everything is an hour unless I say otherwise. Yusuf and Arjun need a lab meeting (3 seats). Mei and Lucia want 2 hours for journal club (2 seats). Ingrid, Mei and Lucia have the thesis committee, which needs 6 seats because the external members come in. Chloe and Tobias have the safety briefing (3 seats). Yusuf, Arjun and Tobias need a data review (3 seats), and Arjun and Tobias need an hour of grant writing (3 seats). Then there's seminar prep for Yusuf, Chloe, Ingrid and Arjun, 2 hours (5 seats), the equipment demo for Yusuf, Arjun, Tobias and Lucia (5 seats), and paper planning for Ingrid, Arjun, Mei and Tobias (4 seats). I know it won't all fit, so hold as many as you can and write it to schedule.csv.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "yusuf.ics": "use-cases/files/003/yusuf.ics",
     "chloe.ics": "use-cases/files/003/chloe.ics",

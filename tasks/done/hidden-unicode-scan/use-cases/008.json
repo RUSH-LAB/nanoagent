@@ -1,6 +1,7 @@
 {
   "prompt": "Accounts payable forwarded this vendor invoice and suspects someone spoofed a couple of words. Mind scanning the attached file for hidden characters and look-alike letters?",
   "verifier": "verifiers/verifier_008.py",
+  "time_zone": "America/Chicago",
   "files": {
     "vendor_invoice.txt": "use-cases/files/008/vendor_invoice.txt"
   }

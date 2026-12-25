@@ -1,6 +1,7 @@
 {
   "prompt": "I'm a CS major about halfway through and I'm seriously thinking about switching to economics. I've attached my transcript and the econ department's degree requirements. If I switched, what would I still have to do?",
   "verifier": "verifiers/verifier_009.py",
+  "time_zone": "America/Chicago",
   "files": {
     "transcript.txt": "use-cases/files/009/transcript.txt",
     "requirements.txt": "use-cases/files/009/requirements.txt"

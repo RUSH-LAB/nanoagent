@@ -1,6 +1,7 @@
 {
   "prompt": "What was Advanced Energy's revenue growth from FY2024 to FY2025? Work it as of June 30, 2026, from the attached CSV.",
   "verifier": "verifiers/verifier_003.py",
+  "time_zone": "America/Chicago",
   "files": {
     "filings.csv": "use-cases/files/003/filings.csv"
   }

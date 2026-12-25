@@ -1,6 +1,7 @@
 {
   "prompt": "We're trying to lock in the data for the flu season dashboard before the steering committee meets, and I want to be sure we can actually buy what we need. The vendor tracker export is attached. We need hospital admissions, pharmacy sales and mobility data, the budget is $18,000 for the year, and IT says it can only support two vendor integrations. What should we sign?",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "vendor_tracker_export.csv": "use-cases/files/006/vendor_tracker_export.csv"
   }

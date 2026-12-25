@@ -1,6 +1,7 @@
 {
   "prompt": "I keep running out of voice on Porch Light by the end of the night. Could you drop the chart half a step to G flat? Our keys player reads off it.",
   "verifier": "verifiers/verifier_006.py",
+  "time_zone": "America/Chicago",
   "files": {
     "porch_light.txt": "use-cases/files/006/porch_light.txt"
   }
