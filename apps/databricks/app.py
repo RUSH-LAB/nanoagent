@@ -188,12 +188,15 @@ class Databricks(App):
         given = tuple(part.shown.lower() for part in path)
         here = self.current[:max(length - len(given), 0)]
         if None in here:
-            raise sql.SqlError("There is no current catalog and schema here; name the table as catalog.schema.table")
+            what, form = "catalog" if here[0] is None else "schema", ("a_catalog", "a_catalog.a_schema", "a_catalog.a_schema.a_table")[length - 1]
+            raise sql.SqlError(f"There is no current {what} here; write the whole name, {form}")
         if len(given) > length:
             raise sql.SqlError(f"[REQUIRES_SINGLE_PART_NAMESPACE] {'.'.join(given)} has too many parts")
         return (*here, *given)
 
     def find(self, path: tuple[str, ...]) -> dict:
+        if path not in self.items and (path[0] == "system" or path[1:2] == ("information_schema",)):
+            raise sql.SqlError(f"{'.'.join(path)} is not supported here. SELECT from schemata, tables or columns of a_catalog.information_schema, or of system.information_schema for all")
         if path not in self.items:
             kind, more = (("CATALOG", "SHOW CATALOGS"), ("SCHEMA", "SHOW SCHEMAS IN a_catalog"), ("TABLE_OR_VIEW", "system.information_schema.tables"))[len(path) - 1]
             near = sorted(".".join(other) for other in self.items if len(other) == len(path) and other[:-1] == path[:-1])
@@ -222,7 +225,7 @@ class Databricks(App):
             rows = [(*path, column["name"], at, "YES" if column.get("nullable", True) else "NO", column["type"].lower(), column["type"].partition("(")[0], column.get("comment"))
                     for path, item in self.under(catalog, 3) for at, column in enumerate(item["columns"])]
             return sql.Table(*texts("table_catalog table_schema table_name column_name ordinal_position is_nullable full_data_type data_type comment", rows))
-        raise sql.SqlError(f"information_schema.{names[-1]} is not supported here; information_schema has schemata, tables and columns")
+        raise sql.SqlError(f"information_schema.{names[-1]} is not supported here; information_schema has schemata, tables and columns, and SHOW CATALOGS lists the catalogs")
 
     # Statements.
 
@@ -297,8 +300,12 @@ class Databricks(App):
         there = length and (reader.takes("IN") or reader.takes("FROM"))
         if kind == "COLUMNS" and not there:
             raise reader.expected("IN and a table")
-        path = self.full(reader.path() if there else (), length)
+        path = self.full(given := reader.path() if there else (), length)
         if kind == "COLUMNS":
+            if reader.takes("IN") or reader.takes("FROM"):
+                path = self.full((*reader.path(), given[-1]), 3)
+                if len(given) > 1 and self.full(given, 3) != path:
+                    raise sql.SqlError(f"The table is named in another schema than {'.'.join(path[:2])}")
             self.ended(reader)
             return texts("col_name", [(column["name"],) for column in self.find(path)["columns"]])
         reader.takes("LIKE")
@@ -314,9 +321,19 @@ class Databricks(App):
         return texts("catalog" if kind == "CATALOGS" else "databaseName", [(name,) for name in names])
 
     def describe(self, reader: sql.Parser) -> tuple[list[sql.Column], list[tuple]]:
+        other = reader.one_of("SCHEMA", "DATABASE", "CATALOG", "DETAIL", "HISTORY", "FUNCTION", "QUERY", "VOLUME")
+        if other and reader.tokens[reader.at + 1].kind in ("id", "qid"):
+            raise sql.SqlError(f"DESCRIBE {other} is not supported here, only DESCRIBE TABLE; SELECT from information_schema.schemata tells of the schemas, and SHOW CATALOGS of the catalogs")
         reader.takes("TABLE")
         more = reader.takes("EXTENDED") or reader.takes("FORMATTED")
-        table = self.find(path := self.full(reader.path(), 3))
+        table = self.find(path := self.full(given := reader.path(), 3))
+        if reader.now.kind in ("id", "qid") and not more:
+            *there, name = reader.path()  # price, or shop.products.price
+            if there and self.full(tuple(there), 3) != path:
+                raise sql.SqlError(f"The column is named in another table than {'.'.join(path)}")
+            column = self.column(given, name)
+            self.ended(reader)
+            return texts("info_name info_value", [("col_name", column["name"]), ("data_type", column["type"].lower()), ("comment", column.get("comment") or "NULL")])
         self.ended(reader)
         rows = [(column["name"], column["type"].lower(), column.get("comment")) for column in table["columns"]]
         if more:
@@ -331,10 +348,18 @@ class Databricks(App):
             raise reader.expected("CATALOG, SCHEMA, TABLE or COLUMN after COMMENT ON")
         reader.takes(kind)
         path = reader.path()
+        if kind == "TABLE" and reader.takes("COLUMN"):
+            def one() -> tuple[dict, str | None]:
+                column = self.column(path, reader.ident("a column"))
+                reader.need("IS")
+                return column, self.said(reader)
+            return self.commented(reader, reader.listed(one))
         reader.need("IS")
-        if kind == "COLUMN":
-            return self.commented(reader, self.column(path[:-1], path[-1]))
-        return self.commented(reader, self.find(self.full(path, {"CATALOG": 1, "TABLE": 3}.get(kind, 2))))
+        item = self.column(path[:-1], path[-1]) if kind == "COLUMN" else self.find(self.full(path, {"CATALOG": 1, "TABLE": 3}.get(kind, 2)))
+        return self.commented(reader, [(item, self.said(reader))])
+
+    def said(self, reader: sql.Parser) -> str | None:
+        return None if reader.takes("NULL") else reader.string()
 
     def alter(self, reader: sql.Parser) -> tuple[list[sql.Column], list[tuple]]:
         reader.need("TABLE")
@@ -342,9 +367,12 @@ class Databricks(App):
         if not (reader.takes("ALTER") or reader.takes("CHANGE")):
             raise sql.SqlError("ALTER TABLE only sets a column's comment here: ALTER TABLE t ALTER COLUMN c COMMENT 'text'")
         reader.takes("COLUMN")
-        column = self.column(path, reader.ident("a column"))
-        reader.need("COMMENT")
-        return self.commented(reader, column)
+
+        def one() -> tuple[dict, str]:
+            column = self.column(path, reader.ident("a column"))
+            reader.need("COMMENT")
+            return column, reader.string()
+        return self.commented(reader, reader.many(one))
 
     def column(self, path: tuple, name: sql.Name) -> dict:
         if not path:
@@ -354,11 +382,13 @@ class Databricks(App):
             raise sql.SqlError(f"[UNRESOLVED_COLUMN] {name.shown} cannot be resolved. The columns are {', '.join(column['name'] for column in columns)}")
         return found
 
-    def commented(self, reader: sql.Parser, item: dict) -> tuple[list[sql.Column], list[tuple]]:
-        said = None if reader.takes("NULL") else reader.string()
+    def commented(self, reader: sql.Parser, items: list[tuple[dict, str | None]]) -> tuple[list[sql.Column], list[tuple]]:
         self.ended(reader)
-        item.pop("comment", None)
-        item |= {} if said is None else {"comment": said}
+        if len({id(item) for item, _ in items}) != len(items):
+            raise sql.SqlError("[NOT_SUPPORTED_CHANGE_SAME_COLUMN] One column is there twice")
+        for item, said in items:
+            item.pop("comment", None)
+            item |= {} if said is None else {"comment": said}
         return [], []
 
     # Search.

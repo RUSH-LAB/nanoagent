@@ -6,7 +6,7 @@
   "tools": [
     {
       "name": "execute_sql",
-      "description": "Run a SQL statement on a Databricks SQL warehouse, over the tables of Unity Catalog. It may write data: INSERT, UPDATE and DELETE take effect at once. To only read, use execute_sql_read_only. The answer is JSON with statement_id and status.state. When the state is SUCCEEDED, manifest.schema.columns names the columns and result.data_typed_array has the rows; when it is FAILED, status.error tells why; while it is PENDING or RUNNING, call poll_sql_result with the statement_id.",
+      "description": "Run a SQL statement on a Databricks SQL warehouse, over the tables of Unity Catalog. It may write data: INSERT, UPDATE and DELETE take effect at once. To only read, use execute_sql_read_only. The answer is JSON with statement_id and status.state. When the state is SUCCEEDED, manifest.schema.columns names the columns and result.data_typed_array has the rows; when it is FAILED, status.error tells why; while it is PENDING or RUNNING, call poll_sql_result with the statement_id. At most 1,000 rows come back: manifest.truncated tells when there are more, and manifest.total_row_count how many. Then aggregate in SQL, or read on with ORDER BY, LIMIT and OFFSET.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -22,7 +22,7 @@
     },
     {
       "name": "execute_sql_read_only",
-      "description": "Run a read-only SQL statement, such as SELECT, SHOW or DESCRIBE, on a Databricks SQL warehouse, over the tables of Unity Catalog. A statement that writes is refused. The answer is JSON with statement_id and status.state. When the state is SUCCEEDED, manifest.schema.columns names the columns and result.data_typed_array has the rows; when it is FAILED, status.error tells why; while it is PENDING or RUNNING, call poll_sql_result with the statement_id.",
+      "description": "Run a read-only SQL statement, such as SELECT, SHOW or DESCRIBE, on a Databricks SQL warehouse, over the tables of Unity Catalog. A statement that writes is refused. The answer is JSON with statement_id and status.state. When the state is SUCCEEDED, manifest.schema.columns names the columns and result.data_typed_array has the rows; when it is FAILED, status.error tells why; while it is PENDING or RUNNING, call poll_sql_result with the statement_id. At most 1,000 rows come back: manifest.truncated tells when there are more, and manifest.total_row_count how many. Then aggregate in SQL, or read on with ORDER BY, LIMIT and OFFSET.",
       "inputSchema": {
         "type": "object",
         "properties": {
