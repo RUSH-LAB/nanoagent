@@ -23,8 +23,9 @@ What YouTube answers follows Google's pages, read on 2026-12-25, developers.goog
 Where the pages settle nothing, the choice made here is this:
 
   * a search finds what holds any word of the query, in a video's title, tags, description or channel, or in a channel's
-    name, handle or description. By relevance, first is what holds the most of the words, then what holds them in the title
-    or name, then what has more views or subscribers. Case, accents, plurals, commas in numbers and hyphens do not matter
+    name, handle or description. By relevance, first is what holds the most of the words, one
+    in the title or name counting twice, then what holds more there, then what has more views or subscribers. Any other
+    order sorts only what holds as many of the words as the first by relevance does. Case, accents, plurals, commas in numbers and hyphens do not matter
     (wifi, Wi-Fi, wi fi), and words such as "the" count only alone. Transcripts are not searched. Quotation marks do
     nothing. A query without words finds everything;
   * date is newest first, viewCount, videoCount and rating (a video's likes) highest first, title from A to Z; videoCount is
@@ -50,9 +51,10 @@ the run's date:
   * ``videos``: ``id`` (11 characters), ``channelId``, ``title``, ``publishedAt``, ``duration`` in seconds, ``viewCount``; maybe
     ``description``, ``tags``, ``categoryId``, ``defaultAudioLanguage``, ``definition`` (hd unless sd), ``likeCount`` and
     ``commentCount`` (without them, hidden or turned off), ``unlisted`` (true: found only by its ID or in a playlist), and
-    ``transcripts``: by language code, a list of {``text``, ``offset``, ``duration``}, in milliseconds and in order.
+    ``transcripts``: by language code, a list of {``text``, ``offset``, ``duration``}, in milliseconds and in order: ten lines
+    or more that all end in the first hundredth of the video are refused, as seconds.
   * maybe ``playlists``: ``id`` (as PL...), ``channelId``, ``title``, ``publishedAt``, ``items`` in order, each a ``videoId`` and
-    ``publishedAt`` (when it was added), and ``unavailable`` (private, deleted) for a video that is not in ``videos``; maybe
+    ``publishedAt`` (when it was added, not before the playlist was made), and ``unavailable`` (private, deleted) for a video that is not in ``videos``; maybe
     ``description``. The playlists of channels' uploads (UU...) are made from the videos.
 """
 
@@ -81,8 +83,8 @@ BRAND = ("official", "records", "vevo", "music", "news", "network", "media", "tr
 CREATOR = ("i play", "my channel", "my videos", "my content", "i upload", "let's play", "lets play", "streamer", "content creator", "creator", "reviewer")
 
 
-def text(most: int, least: int = 0) -> dict:
-    return {"type": "string", "minLength": least, "maxLength": most, "pattern": r"^[^<>]*$"}
+def text(most: int, blank: bool = True) -> dict:
+    return {"type": "string", "maxLength": most, "pattern": r"^[^<>]*$" if blank else r"^[^<>]*[^<>\s][^<>]*$"}
 
 
 def rows(needed: dict, maybe: dict) -> dict:
@@ -96,18 +98,18 @@ LANGUAGE = {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"}
 SNIPPETS = rows({"text": {"type": "string", "pattern": r"\S"}, "offset": COUNT, "duration": COUNT}, {})
 LISTS = {
     "channels": rows(
-        {"id": CHANNEL_ID, "title": text(100, 1), "publishedAt": TIME},
+        {"id": CHANNEL_ID, "title": text(100, blank=False), "publishedAt": TIME},
         {"customUrl": {"type": "string", "pattern": r"^@[^\s/@]+$"}, "description": text(1000), "country": {"type": "string", "pattern": "^[A-Z]{2}$"},
          "subscriberCount": COUNT, "videoCount": COUNT, "viewCount": COUNT},
     ),
     "videos": rows(
-        {"id": VIDEO_ID, "channelId": CHANNEL_ID, "title": text(100, 1), "publishedAt": TIME, "duration": COUNT | {"minimum": 1}, "viewCount": COUNT},
-        {"description": text(5000), "tags": {"type": "array", "items": text(100, 1)}, "categoryId": {"type": "string", "pattern": "^[0-9]+$"}, "defaultAudioLanguage": LANGUAGE,
+        {"id": VIDEO_ID, "channelId": CHANNEL_ID, "title": text(100, blank=False), "publishedAt": TIME, "duration": COUNT | {"minimum": 1}, "viewCount": COUNT},
+        {"description": text(5000), "tags": {"type": "array", "items": text(100, blank=False)}, "categoryId": {"type": "string", "pattern": "^[0-9]+$"}, "defaultAudioLanguage": LANGUAGE,
          "definition": {"type": "string", "enum": ["hd", "sd"]}, "likeCount": COUNT, "commentCount": COUNT, "unlisted": {"type": "boolean"},
          "transcripts": {"type": "object", "additionalProperties": SNIPPETS | {"minItems": 1}}},
     ),
     "playlists": rows(
-        {"id": {"type": "string", "pattern": "^(?!UU)[A-Za-z0-9_-]{12,}$"}, "channelId": CHANNEL_ID, "title": text(150, 1), "publishedAt": TIME,
+        {"id": {"type": "string", "pattern": "^(?!UU)[A-Za-z0-9_-]{12,}$"}, "channelId": CHANNEL_ID, "title": text(150, blank=False), "publishedAt": TIME,
          "items": rows({"videoId": VIDEO_ID, "publishedAt": TIME}, {"unavailable": {"type": "string", "enum": list(GONE)}})},
         {"description": text(5000)},
     ),
@@ -214,14 +216,18 @@ class YouTube(App):
         if len(set(handles)) != len(handles):
             raise ValueError("channels: two have the same customUrl")
         for video in self.videos.values():
+            if video.get("likeCount", 0) > video["viewCount"]:
+                raise ValueError(f"videos {video['id']}: has more likes than views")
             for language, snippets in video.get("transcripts", {}).items():
                 offsets = [snippet["offset"] for snippet in snippets]
                 if problem(LANGUAGE, language, "a language", {}) or offsets != sorted(offsets) or offsets[-1] > (video["duration"] + 1) * 1000:
                     raise ValueError(f"videos {video['id']}: transcripts {language}: not a language code, or not in order, or begins after the video's end")
+                if len(snippets) >= 10 and max(line["offset"] + line["duration"] for line in snippets) <= video["duration"] * 10:
+                    raise ValueError(f"videos {video['id']}: transcripts {language}: all in the first hundredth of the video. Times are milliseconds, not seconds")
         for playlist in self.playlists.values():
             for item in playlist["items"]:
                 where = f"playlists {playlist['id']}: item {item['videoId']}"
-                self.check_time(where, item["publishedAt"], None)
+                self.check_time(where, item["publishedAt"], playlist["publishedAt"])
                 if ("unavailable" in item) == (item["videoId"] in self.videos):
                     raise ValueError(f"{where}: is either in videos or unavailable")
         # A channel's public videos, newest first.
@@ -240,7 +246,7 @@ class YouTube(App):
         except ValueError as error:
             raise ValueError(f"{where}: publishedAt: {error}") from error
         if late or since and time < since:
-            raise ValueError(f"{where}: publishedAt {time} is after the start of the run's date, or before its channel was made")
+            raise ValueError(f"{where}: publishedAt {time} is after the start of the run's date, or before its channel or playlist was made")
 
     # What the tools show of the data.
 
@@ -324,16 +330,19 @@ class YouTube(App):
             hits = sum(not everywhere.isdisjoint(spellings) for spellings in wanted)
             if (hits or not wanted) and not any(holds(part, everywhere) for part in out):
                 in_title = sum(not known[0].isdisjoint(spellings) for spellings in wanted)
-                ranked.append((hits, in_title, row["viewCount"] if kind == "video" else row.get("subscriberCount", 0), row))
+                ranked.append((hits + in_title, in_title, row["viewCount"] if kind == "video" else row.get("subscriberCount", 0), hits, row))
+        ranked.sort(key=lambda found: found[:3], reverse=True)
+        found = [row for *_, hits, row in ranked if order == "relevance" or hits >= ranked[0][3]]
         keys = {
-            "relevance": lambda found: found[:3],
-            "date": lambda found: found[3]["publishedAt"],
-            "viewCount": lambda found: found[3]["viewCount"] if kind == "video" else self.total(found[3], "viewCount"),
-            "rating": lambda found: found[3].get("likeCount", -1),
-            "videoCount": lambda found: self.total(found[3], "videoCount"),
-            "title": lambda found: found[3]["title"].casefold(),
+            "date": lambda row: row["publishedAt"],
+            "viewCount": lambda row: row["viewCount"] if kind == "video" else self.total(row, "viewCount"),
+            "rating": lambda row: row.get("likeCount", -1),
+            "videoCount": lambda row: self.total(row, "videoCount"),
+            "title": lambda row: row["title"].casefold(),
         }
-        return [found[3] for found in sorted(ranked, key=keys[order], reverse=order != "title")][:most]
+        if order != "relevance":
+            found.sort(key=keys[order], reverse=order != "title")
+        return found[:most]
 
     def published(self, after: str | None, before: str | None, names: tuple[str, str], rows: list[dict]) -> list[dict]:
         """The videos published between the two times, themselves included."""
@@ -412,9 +421,9 @@ class YouTube(App):
     def transcripts_getTranscript(self, videoId: str, language: str = "en") -> str:
         failed = "Failed to get transcript: [YoutubeTranscript] 🚨"
         # As youtube-transcript, which also takes the video's address.
-        address = re.search(r"(?:youtube\.com/(?:(?:v|e(?:mbed)?|shorts|live)/|.*[?&]v=)|youtu\.be/)([^\"&?/\s]{11})", videoId, re.IGNORECASE)
+        address = re.search(r"(?:youtube\.com/(?:(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^\"&?/\s]{11})", videoId, re.IGNORECASE)
         if len(videoId) != 11 and not address:
-            raise ToolError(f"{failed} Impossible to retrieve Youtube video ID. Give the 11 characters after v= in the video's address")
+            raise ToolError(f"{failed} Impossible to retrieve Youtube video ID. Give the video's ID alone: the 11 characters after v=, or after the last / of a short address")
         known = videoId if len(videoId) == 11 else address[1]
         if known not in self.videos:
             raise ToolError(f"{failed} The video is no longer available ({videoId})")
