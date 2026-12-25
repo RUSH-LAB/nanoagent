@@ -29,8 +29,8 @@ Not documented, and so ours:
     the person's own stays among the slots, marked ``held_by_reservation``, so that the number of people can be changed;
   * a search wants a word of ``term`` in the name, cuisine, style, description, dining areas, neighborhood or city, and all words of
     ``location`` in the neighborhood, city or metro, or, when no place has them there, with the state, with the address, or with both,
-    or else its whole neighborhood, city or metro in ``location``; those with more words come first, then those with them in the name or cuisine, then the nearest to ``latitude`` and ``longitude``, then in the
-    data's order. The first 25 are shown;
+    or else its whole neighborhood, city or metro in ``location``; those with more words come first, then those with them in the
+    name or cuisine, then the nearest to ``latitude`` and ``longitude``, then in the data's order. The first 25 are shown;
   * a new reservation is CONFIRMED at once, where the connector says Pending; upcoming are the CONFIRMED ones from now on, and past
     all others. An experience is booked at the time of its slot, whose policy holds;
   * a reservation also shows its policy and dining area, and a restaurant its dining areas and experiences. What a case does not say
