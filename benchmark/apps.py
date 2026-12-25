@@ -35,12 +35,14 @@ import plugins
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 # JSON Schema's types, as Python reads them from JSON.
 TYPES = {"string": str, "boolean": bool, "integer": int, "number": (int, float), "array": list, "object": dict, "null": type(None)}
-# The JSON Schema keywords problem() checks, and those that only describe.
+# The JSON Schema keywords problem() checks, and those that only describe, as any that begins with x- does.
 CHECKED = {
-    *("type", "enum", "anyOf", "oneOf", "properties", "required", "additionalProperties", "items", "$ref", "$defs", "format"),
-    *("minimum", "maximum", "minLength", "maxLength", "pattern"),
+    *("type", "enum", "const", "anyOf", "oneOf", "properties", "required", "additionalProperties", "items", "$ref", "$defs", "format"),
+    *("minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "minLength", "maxLength", "pattern", "minItems", "maxItems"),
 }
-DESCRIBES = {"description", "title", "default", "examples", "deprecated", "readOnly", "x-google-enum-descriptions", "x-mcp-header"}
+DESCRIBES = {"$schema", "$comment", "description", "title", "default", "example", "examples", "deprecated", "readOnly", "writeOnly", "contentEncoding", "contentMediaType"}
+# What \s is in JavaScript, as Python's re writes it in brackets.
+SPACE = r"\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
 # The formats that bound an integer, by their bits; any other format (date-time, byte) only describes a text, which the
 # app reads.
 INTEGERS = {"int32": 32, "int64": 64}
@@ -126,10 +128,18 @@ def types(schema: dict[str, Any]) -> list[str]:
 
 def regex(pattern: str) -> re.Pattern[str]:
     """A schema's pattern, which is JavaScript's, for Python's re: $ is the very end, not also before a last line break,
-    and \\d and \\w are ASCII. An re.error for one that re cannot take, or would read otherwise: \\s, but in [\\s\\S]."""
-    if re.search(r"\\s", pattern.replace(r"[\s\S]", ""), re.IGNORECASE):
-        raise re.error("\\s is not the same in JavaScript and Python")
-    return re.compile(re.sub(r"\\.|\[(?:\\.|[^\]\\])*\]|\$", lambda found: r"\Z" if found[0] == "$" else found[0], pattern), re.ASCII)
+    \\d and \\w are ASCII, and \\s and the dot are JavaScript's. An re.error for one that re cannot take, or would read
+    otherwise: in brackets, \\s beside a hyphen, and \\S without \\s."""
+    def python(found: re.Match[str]) -> str:
+        token = found[0]
+        if token[0] != "[":
+            return {"$": r"\Z", ".": r"[^\n\r\u2028\u2029]", r"\s": f"[{SPACE}]", r"\S": f"[^{SPACE}]"}.get(token, token)
+        escapes = re.findall(r"\\.", token)
+        if r"\S" in escapes and r"\s" not in escapes or re.search(r"-\\s|\\s-(?!\])", token):
+            raise re.error("Python cannot write this use of \\s or \\S in brackets")
+        return re.sub(r"\\.", lambda escape: SPACE if escape[0] == r"\s" else escape[0], token)
+
+    return re.compile(re.sub(r"\\.|\[(?:\\.|[^\]\\])*\]|[$.]", python, pattern), re.ASCII)
 
 
 def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any]) -> str | None:
@@ -147,6 +157,8 @@ def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any])
         return f"{name}: must be of type {' or '.join(types(schema))}, not {json.dumps(value)}"
     if "enum" in schema and value not in schema["enum"]:
         return f"{name}: must be one of {json.dumps(schema['enum'])}, not {json.dumps(value)}"
+    if "const" in schema and (value != schema["const"] or isinstance(value, bool) != isinstance(schema["const"], bool)):
+        return f"{name}: must be {json.dumps(schema['const'])}, not {json.dumps(value)}"
     if schema.get("format") in INTEGERS and isinstance(value, int) and not -(limit := 2 ** (INTEGERS[schema["format"]] - 1)) <= value < limit:
         return f"{name}: {value} is out of range for {schema['format']}"
     if isinstance(value, int | float) and not isinstance(value, bool):
@@ -154,6 +166,10 @@ def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any])
             return f"{name}: must be {schema['minimum']} or more, not {json.dumps(value)}"
         if "maximum" in schema and not value <= schema["maximum"]:
             return f"{name}: must be {schema['maximum']} or less, not {json.dumps(value)}"
+        if "exclusiveMinimum" in schema and not value > schema["exclusiveMinimum"]:
+            return f"{name}: must be more than {schema['exclusiveMinimum']}, not {json.dumps(value)}"
+        if "exclusiveMaximum" in schema and not value < schema["exclusiveMaximum"]:
+            return f"{name}: must be less than {schema['exclusiveMaximum']}, not {json.dumps(value)}"
     if isinstance(value, str):
         if len(value) < schema.get("minLength", 0):
             return f"{name}: must have at least {schema['minLength']} characters, not {len(value)}"
@@ -162,6 +178,10 @@ def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any])
         if "pattern" in schema and not regex(schema["pattern"]).search(value):
             return f"{name}: {json.dumps(value)} does not match the pattern {schema['pattern']}"
     if isinstance(value, list):
+        if len(value) < schema.get("minItems", 0):
+            return f"{name}: must have at least {schema['minItems']} items, not {len(value)}"
+        if len(value) > schema.get("maxItems", len(value)):
+            return f"{name}: must have at most {schema['maxItems']} items, not {len(value)}"
         return next(filter(None, (problem(schema.get("items", {}), item, f"{name}[{index}]", defs) for index, item in enumerate(value))), None)
     if isinstance(value, dict):
         known, extra = schema.get("properties", {}), schema.get("additionalProperties", True)
@@ -196,7 +216,9 @@ def cut(line: bytes) -> tuple[bytes, bool]:
 
 def unchecked(schema: dict[str, Any], defs: dict[str, Any]) -> set[str]:
     """What in ``schema`` problem() would pass over or fail on: its unknown keywords, and the known ones in a form it does not take."""
-    odd = set(schema) - CHECKED - DESCRIBES
+    odd = {keyword for keyword in set(schema) - CHECKED - DESCRIBES if not keyword.startswith("x-")}
+    # An older JSON Schema has true here, which says how to read minimum or maximum.
+    odd |= {keyword for keyword in ("exclusiveMinimum", "exclusiveMaximum") if isinstance(schema.get(keyword), bool)}
     odd |= {"type"} if "type" in schema and not set(types(schema)) <= set(TYPES) else set()
     odd |= {"items"} if not isinstance(schema.get("items", {}), dict) else set()
     try:
