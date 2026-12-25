@@ -34,6 +34,8 @@ Where no page of United's was found to settle it, the choice made here is this:
     fee, however it was paid. It expires a year after the ticket was bought. A refund puts back the credit that paid;
   * a future flight credit pays only the ticket of the traveler it names (United says so only by allowing others for tickets
     bought until August 2021), and also keeps what is left over. A booking takes one credit, as the tool does;
+  * a delay that breaks a connection counts as a cancelled flight; how long a connection must be is not judged;
+  * a blank text for an argument that may be left out is one left out;
   * a trip that has begun cannot be cancelled here, not even its return;
   * a promo code comes off all the travelers' fares together, rounded to the cent, halves up, before the credit; its use is not
     given back. Cancelling gives the seats back;
@@ -79,7 +81,8 @@ EMAIL = {"type": "string", "pattern": r"^[^\s@]+@[^\s@]+\.[^\s@]+$"}
 CODE = {"type": "string", "pattern": "^[A-Z]{3}$"}
 DAY = {"type": "string", "pattern": r"^(19|20)\d\d-\d\d-\d\d$"}
 MINUTE = {"type": "string", "pattern": r"^20\d\d-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d$"}
-MONEY = {"type": "number", "minimum": 0, "maximum": 1_000_000}
+MONEY = {"type": "number", "minimum": 0, "maximum": 10**9}
+PRICE = MONEY | {"maximum": 1_000_000}
 FLAG = {"type": "boolean"}
 
 
@@ -101,9 +104,9 @@ LEG = shape(
     {"aircraft": TEXT, "operated_by": TEXT, "terminal": TEXT, "gate": TEXT, "status": {"enum": ["On time", "Delayed", "Cancelled"]}, "expected_departure": MINUTE, "expected_arrival": MINUTE},
 )
 TERMS = {"refundable": FLAG, "cancel_fee_usd": MONEY}
-FARE = shape({"fare_class": {"enum": list(CABINS)}, "price_usd": MONEY, "seats_left": count(0, 1000)}, TERMS)
+FARE = shape({"fare_class": {"enum": list(CABINS)}, "price_usd": PRICE, "seats_left": {"type": "integer", "minimum": 0}}, TERMS)
 PASSENGER = shape({**NAME, "date_of_birth": DAY}, {"mileageplus_number": TEXT, "known_traveler_number": TEXT})
-SEGMENT = shape({"leg": {"enum": ["outbound", "return"]}, "flight_id": ID, "fare_class": {"enum": list(CABINS)}, "price_usd": MONEY}, TERMS)
+SEGMENT = shape({"leg": {"enum": ["outbound", "return"]}, "flight_id": ID, "fare_class": {"enum": list(CABINS)}, "price_usd": PRICE}, TERMS)
 ENDED = ("refund_usd", "credit_restored_usd", "credit_issued_usd", "fee_usd")
 BOOKING = shape(
     {
@@ -174,11 +177,11 @@ def same_person(one: dict[str, Any], other: dict[str, Any]) -> bool:
 
 def day_of(value: str, name: str) -> date:
     try:
-        if re.fullmatch(r"\d{4}-\d\d-\d\d", value, re.ASCII):
+        if re.fullmatch(r"(19|20)\d\d-\d\d-\d\d", value, re.ASCII):
             return date.fromisoformat(value)
     except ValueError:
         pass
-    raise refuse(400, "invalid_date", f"{name} must be a date as YYYY-MM-DD, not {value!r}")
+    raise refuse(400, "invalid_date", f"{name} must be a date as YYYY-MM-DD, from 1900 to 2099, not {value!r}")
 
 
 @cache
@@ -297,6 +300,11 @@ class United(App):
         if ended and not booked <= self.local(booking["cancelled_at"], self.state["zone"]) <= (self.now if first.get("status") == "Cancelled" else min(self.now, leaves)):
             raise ValueError(f"{name} was cancelled at an impossible time")
 
+    def normalize_arguments(self, tool: dict[str, Any], arguments: dict[str, Any]) -> dict[str, Any]:
+        """A blank text for an argument that may be left out is one left out, as the platform's server mostly takes it."""
+        needed = tool["inputSchema"].get("required", [])
+        return {key: value for key, value in arguments.items() if key in needed or not isinstance(value, str) or value.strip()}
+
     # Times
 
     def local(self, minute: str, zone: str) -> datetime:
@@ -337,11 +345,20 @@ class United(App):
 
     def sold(self, flight: dict[str, Any]) -> bool:
         """Whether the flight can still be booked."""
-        return self.leaves(flight["legs"][0]) > self.now and all(leg.get("status") != "Cancelled" for leg in flight["legs"])
+        return self.leaves(flight["legs"][0]) > self.now and not self.broken(flight)
+
+    def broken(self, flight: dict[str, Any]) -> bool:
+        """Whether a leg of the flight is cancelled, or so late that the next one leaves without its passengers."""
+        legs = flight["legs"]
+        return any(leg.get("status") == "Cancelled" for leg in legs) or any(self.lands(leg) >= self.leaves(after) for leg, after in zip(legs, legs[1:], strict=False))
 
     def in_words(self, fare: dict[str, Any]) -> str:
+        """What cancelling gives with a fare not yet bought."""
+        return f"{self.later(fare)}. Within 24 hours of booking, a full refund if booked a week or more before departure"
+
+    def later(self, fare: dict[str, Any]) -> str:
         if fare.get("refundable"):
-            return "Refundable to the original form of payment if cancelled before departure"
+            return "Refundable to the original form of payment if cancelled before departure, when all fares of the trip are"
         if fee := fare.get("cancel_fee_usd", 0):
             return f"Not refundable, no changes. If cancelled before departure: a travel credit less ${fee:.2f} for each traveler and direction"
         return "Not refundable. If cancelled before departure: a travel credit for the full price"
@@ -376,11 +393,12 @@ class United(App):
             },
             "segments": [
                 {
-                    **{"leg": segment["leg"], "flight_id": flight["id"], "fare_class": segment["fare_class"], "price_usd_per_traveler": segment["price_usd"], "refundable": segment.get("refundable", False), "terms": self.in_words(segment)},
+                    **{"leg": segment["leg"], "flight_id": flight["id"], "fare_class": segment["fare_class"], "cabin_label": CABINS[segment["fare_class"]], "price_usd_per_traveler": segment["price_usd"]},
                     "flights": [self.leg_view(leg) for leg in flight["legs"]],
                 }
                 for segment, flight in zip(booking["segments"], flights, strict=True)
             ],
+            "if_cancelled_now": self.if_cancelled(booking),
             "passengers": [{key: passenger.get(key) for key in (*NAME, "mileageplus_number")} for passenger in booking["passengers"]],
         }
 
@@ -445,12 +463,12 @@ class United(App):
         if (flight := self.flights.get(flight_id)) is None:
             raise refuse(404, "flight_not_found", f"there is no flight with the id {flight_id!r}; search_flights gives the ids", leg=leg)
         if not self.sold(flight):
-            raise refuse(400, "flight_not_available", "this flight has departed or is cancelled; search_flights shows those that can be booked", leg=leg)
+            raise refuse(400, "flight_not_available", "this flight has departed, is cancelled, or has a connection that a delay breaks", leg=leg)
         fare = next((fare for fare in flight["fares"] if fare["fare_class"] == fare_class), None)
         if fare is None:
             raise refuse(400, "fare_not_available", f"this flight has no {fare_class}; it has {', '.join(known['fare_class'] for known in flight['fares']) or 'no fares'}", leg=leg)
         if fare["seats_left"] < seats:
-            raise refuse(409, "not_enough_seats", f"{fare['seats_left']} seats are left in {fare_class}, for {seats} travelers; choose another fare or flight", leg=leg, seats_left=fare["seats_left"])
+            raise refuse(409, "not_enough_seats", f"{fare['seats_left']} seats are left in {fare_class}, for {seats} travelers", leg=leg, seats_left=fare["seats_left"])
         return flight, fare
 
     def travelers(self, passengers: list[dict[str, Any]], departs: str) -> list[dict[str, Any]]:
@@ -459,7 +477,7 @@ class United(App):
             raise refuse(400, "invalid_passengers", f"a booking has 1 to {MOST} passengers, not {len(passengers)}")
         kept: list[dict[str, Any]] = []
         for number, given in enumerate(passengers, 1):
-            passenger = {key: value for key, value in given.items() if value is not None}
+            passenger = {key: value for key, value in given.items() if value is not None and (key in PASSENGER["required"] or not isinstance(value, str) or value.strip())}
             if found := problem({"type": "object", "properties": dict.fromkeys(PASSENGER["properties"], {"type": "string"}), "required": PASSENGER["required"], "additionalProperties": False}, passenger, f"passenger {number}", {}):
                 raise refuse(400, "invalid_passenger", found)
             person = {key: self.line(value, f"passenger {number}'s {key}") for key, value in passenger.items()}
@@ -483,7 +501,7 @@ class United(App):
         """A promo code, and what it takes off fares, each given by its class and price for all."""
         found = next((promo for promo in self.promos if promo["code"] == code.strip().upper()), None)
         if found is None or not self.valid(found):
-            raise refuse(400, "invalid_promo_code", f"the promo code {code!r} does not exist, or is not valid today, or is used up; book without it or with another")
+            raise refuse(400, "invalid_promo_code", f"the promo code {code!r} does not exist, or is not valid today, or is used up")
         fits = sum(price for cabin, price in prices if cabin in found.get("fare_classes", CABINS))
         if not fits:
             raise refuse(400, "promo_not_applicable", f"{found['code']} is only for {', '.join(found['fare_classes'])}")
@@ -629,41 +647,23 @@ class United(App):
             raise refuse(403, "not_authorized", "give the last_name of a passenger of this booking; it was not made with this account, or the name does not match")
         if booking["status"] == "cancelled":
             raise refuse(400, "already_cancelled", f"it was cancelled on {booking['cancelled_at'][:10]}")
-        flights = [self.flights[segment["flight_id"]] for segment in booking["segments"]]
-        # A flight United cancelled never departs.
-        if self.leaves(first := flights[0]["legs"][0]) <= self.now and first.get("status") != "Cancelled":
-            raise refuse(400, "already_departed", "the trip has begun, or its first flight left without the passengers; it can no longer be cancelled")
-        booked, applied = self.local(booking["booked_at"], self.state["zone"]), cents(booking.get("travel_credit_applied_usd", 0))
-        paid, credits = cents(booking["total_price_usd"]) + applied, []
-        if any(map(self.disrupted, flights)):
-            reason = "United cancelled or greatly delayed a flight of this trip"
-        elif self.now - booked <= timedelta(hours=24) and self.at(first, "departs") - booked >= timedelta(days=7):
-            reason = "Cancelled within 24 hours of a booking made a week or more before departure"
-        else:
-            reason = "All its fares are refundable" if all(segment.get("refundable") for segment in booking["segments"]) else None
-        if reason:
-            ended = [paid - applied, applied, 0, 0]
-            if applied:
-                credit = next(credit for credit in self.credits if credit["id"] == booking["travel_credit_id"])
-                credit["amount_usd"] = usd(cents(credit["amount_usd"]) + applied)
-                credits.append(credit)
-        else:
-            reason = "Its fares are not refundable, so their value becomes travel credit"
-            fee, day = sum(cents(segment.get("cancel_fee_usd", 0)) for segment in booking["segments"]), booking["booked_at"][:10]
-            values = [max(0, share - fee) for share in split(paid, len(booking["passengers"]))]
-            for passenger, value in zip(booking["passengers"], values, strict=True):
-                if value:
-                    credits.append({
-                        **{"id": f"ffc_{self.new_code({credit['id'].removeprefix('ffc_') for credit in self.credits}, 10)}", "kind": FLIGHT_CREDIT, "amount_usd": usd(value), "traveler": {key: passenger[key] for key in NAME}},
-                        **{"issued_on": self.today.isoformat(), "expires_on": a_year_after(date.fromisoformat(day)).isoformat(), "reason": f"Cancelled booking {booking['confirmation_code']}", "booking_id": booking["id"]},
-                        **({"without_account": True} if booking.get("without_account") else {}),
-                    })
-            if credits:
-                self.state.setdefault("travel_credits", []).extend(credits)
-            ended = [0, 0, sum(values), paid - sum(values)]
+        ended, values, reason = self.outcome(booking)
+        credits = []
+        if ended[1]:
+            credit = next(credit for credit in self.credits if credit["id"] == booking["travel_credit_id"])
+            credit["amount_usd"] = usd(cents(credit["amount_usd"]) + ended[1])
+            credits.append(credit)
+        for passenger, value in zip(booking["passengers"], values, strict=True):
+            if value:
+                credits.append({
+                    **{"id": f"ffc_{self.new_code({credit['id'].removeprefix('ffc_') for credit in self.credits}, 10)}", "kind": FLIGHT_CREDIT, "amount_usd": usd(value), "traveler": {key: passenger[key] for key in NAME}},
+                    **{"issued_on": self.today.isoformat(), "expires_on": a_year_after(date.fromisoformat(booking["booked_at"][:10])).isoformat(), "reason": f"Cancelled booking {booking['confirmation_code']}", "booking_id": booking["id"]},
+                    **({"without_account": True} if booking.get("without_account") else {}),
+                })
+                self.state.setdefault("travel_credits", []).append(credits[-1])
         booking |= {"status": "cancelled", "cancelled_at": f"{self.today}T00:00", **dict(zip(ENDED, map(usd, ended), strict=True))}
-        for segment, flight in zip(booking["segments"], flights, strict=True):
-            for fare in flight["fares"]:
+        for segment in booking["segments"]:
+            for fare in self.flights[segment["flight_id"]]["fares"]:
                 if fare["fare_class"] == segment["fare_class"]:
                     fare["seats_left"] += len(booking["passengers"])
         return {
@@ -671,11 +671,40 @@ class United(App):
             **{"refund_to": "original form of payment" if ended[0] else None, "reason": reason, "travel_credits": [self.credit_view(credit) for credit in credits]},
         }
 
+    def if_cancelled(self, booking: dict[str, Any]) -> dict[str, Any] | None:
+        """What cancelling would give now, or why it cannot be done; None once it is cancelled."""
+        if booking["status"] == "cancelled":
+            return None
+        try:
+            ended, _, reason = self.outcome(booking)
+        except ToolError as error:
+            return {"possible": False, "reason": str(error)}
+        return {"possible": True, **dict(zip(ENDED, map(usd, ended), strict=True)), "reason": reason}
+
+    def outcome(self, booking: dict[str, Any]) -> tuple[list[int], list[int], str]:
+        """What cancelling a booking now makes of what was paid, in the order of ENDED, the new credit of each traveler, and why."""
+        flights = [self.flights[segment["flight_id"]] for segment in booking["segments"]]
+        # A flight United cancelled never departs.
+        if self.leaves(first := flights[0]["legs"][0]) <= self.now and first.get("status") != "Cancelled":
+            raise refuse(400, "already_departed", "the trip has begun, or its first flight left without the passengers; it can no longer be cancelled")
+        booked, applied = self.local(booking["booked_at"], self.state["zone"]), cents(booking.get("travel_credit_applied_usd", 0))
+        paid, nothing = cents(booking["total_price_usd"]) + applied, [0] * len(booking["passengers"])
+        full = [paid - applied, applied, 0, 0]
+        if any(map(self.disrupted, flights)):
+            return full, nothing, "United cancelled or greatly delayed a flight of this trip"
+        if self.now - booked <= timedelta(hours=24) and self.at(first, "departs") - booked >= timedelta(days=7):
+            return full, nothing, "Within 24 hours of a booking made a week or more before departure"
+        if all(segment.get("refundable") for segment in booking["segments"]):
+            return full, nothing, "All its fares are refundable"
+        fee = sum(cents(segment.get("cancel_fee_usd", 0)) for segment in booking["segments"])
+        values = [max(0, share - fee) for share in split(paid, len(booking["passengers"]))]
+        return [0, 0, sum(values), paid - sum(values)], values, "Not all its fares are refundable, so its value becomes travel credit"
+
     def disrupted(self, flight: dict[str, Any]) -> bool:
         """Whether United cancelled the flight, or it arrives so late that a refund is due."""
         first, last = flight["legs"][0], flight["legs"][-1]
         abroad = self.airports[first["origin"]]["country"] != self.airports[last["destination"]]["country"]
-        return any(leg.get("status") == "Cancelled" for leg in flight["legs"]) or self.lands(last) - self.at(last, "arrives") >= timedelta(hours=6 if abroad else 3)
+        return self.broken(flight) or self.lands(last) - self.at(last, "arrives") >= timedelta(hours=6 if abroad else 3)
 
     def list_travel_credits(self) -> dict[str, Any]:
         return {"credits": [self.credit_view(credit) for credit in sorted(filter(self.active, self.credits), key=lambda credit: (credit["expires_on"], credit["id"]))]}
