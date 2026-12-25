@@ -450,18 +450,27 @@ def differences(old: bytes, new: bytes) -> tuple[tuple[int, int, int, int], ...]
 
 
 def slid(a: list[bytes], b: list[bytes], found: list[tuple]) -> list[tuple]:
-    """The same differences where git has them: lines only added or only removed among equal ones are put next to a
-    difference of the other kind when they can be, and else as far down as they go."""
+    """The same differences where git has them: lines only added or only removed among equal ones are joined with others of
+    their kind that they reach, put next to a difference of the other kind when they can be, and else as far down as they go."""
     out: list[tuple] = []
-    for place, (low, high, left, right) in enumerate(found):
-        above, below = out[-1] if out else (0, 0, 0, 0), found[place + 1] if place + 1 < len(found) else (len(a), len(a), len(b), len(b))
+    ahead = found[::-1]
+    while ahead:
+        low, high, left, right = ahead.pop()
+        above, below = out[-1] if out else (0, 0, 0, 0), ahead[-1] if ahead else (len(a), len(a), len(b), len(b))
         if low == high or left == right:
             body, first, last, other = (b, left, right, 0) if low == high else (a, low, high, 2)
             up = down = 0
             while low - up > above[1] and body[first - up - 1] == body[last - up - 1]:
                 up += 1
+            if out and low - up == above[1] and above[other] == above[other + 1]:
+                out.pop()
+                ahead.append((above[0], high - up, above[2], right - up))
+                continue
             while high + down < below[0] and body[first + down] == body[last + down]:
                 down += 1
+            if ahead and high + down == below[0] and below[other] == below[other + 1]:
+                ahead[-1] = (low + down, below[1], left + down, below[3])
+                continue
             meets = high + down == below[0] and below[other] < below[other + 1]
             by = -up if low - up == above[1] and above[other] < above[other + 1] and not meets else down
             low, high, left, right = low + by, high + by, left + by, right + by
