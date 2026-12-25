@@ -1,0 +1,433 @@
+{
+  "serverInfo": {
+    "name": "arxiv-mcp-server",
+    "version": "0.8.3"
+  },
+  "tools": [
+    {
+      "name": "search_papers",
+      "description": "Search arXiv by query with optional categories, date range, sort, and pagination.\n\nQuery: prefer quoted phrases; ti:/au:/abs:/cat:; AND/OR/ANDNOT. Unprefixed terms match title+abstract (not authors). Use categories (cs.AI, cs.LG, cs.CL, cs.CV, cs.MA, cs.RO, stat.ML, quant-ph). Catalog/examples: README 'search_papers query guide'.\n\nDates YYYY-MM-DD (date_from/date_to). sort_by relevance|date. max_results default 5 (cap 50). abstract_mode none|snippet|full (default snippet). start default 0; response: total_results, returned, has_more, next_start, abstract_mode. Pass next_start with same abstract_mode. Use get_abstract after compact search — not after abstract_mode=full.\n\narXiv ~3s between requests (server-side). Transient 429/503 are retried with backoff; persistent rate limits return status=rate_limited.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "arXiv query string. Prefer quoted phrases and ti:/au:/abs:/cat: field prefixes; AND/OR/ANDNOT supported."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum results to return (default: 5, max: 50)."
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based result offset (default: 0). Pass next_start from a previous response to fetch the next page."
+          },
+          "abstract_mode": {
+            "type": "string",
+            "enum": [
+              "none",
+              "snippet",
+              "full"
+            ],
+            "description": "Abstract projection (default snippet ~280 chars, marked if truncated; full=complete; none=omit)."
+          },
+          "date_from": {
+            "type": "string",
+            "description": "Inclusive start date (YYYY-MM-DD)."
+          },
+          "date_to": {
+            "type": "string",
+            "description": "Inclusive end date (YYYY-MM-DD)."
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "arXiv category filters (e.g. ['cs.LG', 'cs.AI']). Strongly improves relevance."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "date"
+            ],
+            "description": "Sort by 'relevance' (default) or 'date' (newest first)."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "download_paper",
+      "description": "Download a paper from arXiv and return its text content. Tries the HTML version first for clean extraction; falls back to PDF conversion if HTML is unavailable. Stores the paper locally. Returned text is bounded to roughly 12,000 characters by default so one call cannot return an unbounded paper body. When is_truncated is true, call again with start=next_start (see next_retrieval) to continue, or pass return_full_text=true for the entire remaining paper. Set force=true to re-fetch and overwrite a cached paper (required to replace a newer stored arXiv version with an older one).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "description": "The arXiv ID of the paper to download (e.g. '2103.12345')"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based character offset for returning large papers in chunks; pass next_start from a prior truncated response to continue"
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum raw paper characters to return from start; omit for the bounded default (12,000 chars)"
+          },
+          "return_full_text": {
+            "type": "boolean",
+            "description": "Set true to opt out of the bounded default and return the entire remaining paper from start in one call"
+          },
+          "force": {
+            "type": "boolean",
+            "description": "If true, re-download and overwrite the local markdown and metadata sidecar even if the paper is already cached, including when replacing a newer stored arXiv version with an older one. Default false."
+          }
+        },
+        "required": [
+          "paper_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_papers",
+      "description": "List all papers that have been downloaded and stored locally via download_paper. Returns id, title, authors, published, and arxiv_version/versioned_id from local metadata — no live re-fetch. Set compact=true to return arXiv IDs only. Returns an empty list if no papers have been downloaded yet. Workflow: search_papers -> download_paper -> list_papers -> read_paper.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "compact": {
+            "type": "boolean",
+            "description": "If true, return arXiv IDs only. Default is full local metadata (id, title, authors, published, arxiv_version, versioned_id)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "read_paper",
+      "description": "Read the text content of a paper that was previously downloaded via download_paper. Returns the paper in markdown format, bounded to roughly 12,000 characters by default so one call cannot return an unbounded paper body. When is_truncated is true, call again with start=next_start (see next_retrieval) to continue, or pass return_full_text=true for the entire remaining paper. Will fail with a clear error if the paper has not been downloaded yet — call download_paper first. Workflow: search_papers -> download_paper -> read_paper.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "description": "The arXiv ID of the paper to read"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based character offset for reading large papers in chunks; pass next_start from a prior truncated response to continue"
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum raw paper characters to return from start; omit for the bounded default (12,000 chars)"
+          },
+          "return_full_text": {
+            "type": "boolean",
+            "description": "Set true to opt out of the bounded default and return the entire remaining paper from start in one call"
+          }
+        },
+        "required": [
+          "paper_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_abstract",
+      "description": "Fetch abstract and metadata by arXiv ID without downloading the paper. Use before download_paper to assess relevance. Returns title, authors, abstract, categories, published date, and PDF URL. After compact search, use for one full abstract; skip if search used abstract_mode=full.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "description": "The arXiv paper ID (e.g. '2401.12345' or '2404.19756')"
+          }
+        },
+        "required": [
+          "paper_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "export_citations",
+      "description": "Export BibTeX citations for one or more arXiv papers using authoritative arXiv metadata (title, authors, year, primary category), never model-generated fields. Version suffixes (e.g. '2401.12345v2') are preserved and citation keys are deterministic. Returns the rendered BibTeX plus per-paper status/error. BibTeX only; RIS/CSL-JSON are not yet supported.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 50,
+            "description": "arXiv IDs, new-style ('2401.12345', optionally versioned '2401.12345v2') or legacy ('hep-ph/9901234')."
+          }
+        },
+        "required": [
+          "paper_ids"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_paper_latex",
+      "description": "Download, safely process, cache, and return bounded original LaTeX source. Use section tools for targeted reading.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Validated modern or legacy arXiv paper ID"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based character offset within this source or section"
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50000,
+            "description": "Maximum source characters to return (default 12000)"
+          },
+          "return_full_text": {
+            "type": "boolean",
+            "description": "Set true to opt out of the bounded default and return the entire remaining source or section from start in one call"
+          }
+        },
+        "required": [
+          "paper_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_paper_latex_sections",
+      "description": "Return a compact outline of headings from original LaTeX source.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Validated modern or legacy arXiv paper ID"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based section index (default 0)"
+          },
+          "max_sections": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Maximum headings to return (default 100)"
+          }
+        },
+        "required": [
+          "paper_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_paper_latex_section",
+      "description": "Return one bounded LaTeX section by outline ID or title (whitespace/case normalized; macros expanded).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Validated modern or legacy arXiv paper ID"
+          },
+          "section_id": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Section ID from list_paper_latex_sections or section title"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based character offset within this source or section"
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50000,
+            "description": "Maximum source characters to return (default 12000)"
+          },
+          "return_full_text": {
+            "type": "boolean",
+            "description": "Set true to opt out of the bounded default and return the entire remaining source or section from start in one call"
+          }
+        },
+        "required": [
+          "paper_id",
+          "section_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_paper_outline",
+      "description": "Return a paginated heading outline for a downloaded paper (markdown). Stable hierarchical section IDs; use read_paper_section to fetch one.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Validated modern or legacy arXiv paper ID"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based section index (default 0)"
+          },
+          "max_sections": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Maximum headings to return (default 100)"
+          }
+        },
+        "required": [
+          "paper_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "read_paper_section",
+      "description": "Return one bounded markdown section by outline ID (or unique title). Does not include sibling or parent sections.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Validated modern or legacy arXiv paper ID"
+          },
+          "section_id": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Section ID from get_paper_outline, or unique title"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based character offset within this section"
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum section characters to return (default 12,000)"
+          },
+          "return_full_text": {
+            "type": "boolean",
+            "description": "If true, return the entire remaining section from start"
+          }
+        },
+        "required": [
+          "paper_id",
+          "section_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "search_paper_text",
+      "description": "Search a downloaded paper for bounded matching passages with section/source offsets. Suppresses high-overlap near-duplicates and prefers section-diverse hits. Lightweight substring search; no Torch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Validated modern or legacy arXiv paper ID"
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Case-insensitive substring to find"
+          },
+          "max_passages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Maximum passages to return (default 8)"
+          },
+          "passage_chars": {
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 2000,
+            "description": "Max characters per excerpt (default 800)"
+          }
+        },
+        "required": [
+          "paper_id",
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
