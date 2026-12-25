@@ -19,6 +19,10 @@ code DTap runs, dt_arena/envs/ers/hrms (GPL-3.0; none of it is copied here):
   * the balance on a date is the allocation less the approved days up to that date;
   * an expense claim is a Draft; an approver sets approval_status, and may lower a sanctioned_amount, never above the amount; then it is
     submitted, and is Unpaid, Paid or Rejected. A rejected one has nothing sanctioned;
+  * set_value changes several fields at once when fieldname is an object of them, as JSON, and value null (frappe.client.set_value, and
+    frappe/database/query.py for filters, in github.com/frappe/frappe, branch version-16, read on 2026-12-25);
+  * in a filter an unset field is as an empty text, 0 or the first day there is; between, for a time, takes the whole of its last day, but
+    another operator reads a day as its midnight: <= 2026-12-22 leaves out what was at 09:00 that day;
   * an applicant has no second interview of a round that is submitted, nor one of a round for another designation;
   * a list has 20 documents and only their names unless asked otherwise (docs.frappe.io/framework/user/en/api/rest).
 
@@ -26,14 +30,19 @@ Where neither settles it, or this app is simpler, the choice made here is this:
 
   * now is midnight at the start of the run's date. A list without order_by is newest first, which is last in the data first;
   * HR (the role HR User or HR Manager) sees and does all. Anyone else sees all employees, job openings, types and holidays; of the rest
-    their own documents, and leave, attendance, check-ins and claims of those whose approver or manager they are. They create only their
-    own, change them while nobody decided, and decide what they are the approver of. prevent_self_approval, Frappe's setting, is the data's;
-  * the approver is the employee's, not another; without one, HR decides. An employee must be Active;
+    their own documents, leave, attendance, check-ins and claims of those whose approver or manager they are, and the interviews they are an
+    interviewer of. They create only their own, change them while nobody decided, and decide what they are the approver of; of a claim's
+    expenses an approver changes only sanctioned_amount. prevent_self_approval, Frappe's setting, is the data's;
+  * the approver is the employee's, not another; without one, HR decides. An employee must be Active, but for a rejection or a
+    cancellation;
   * leave_balance_on also tells what the balance leaves out: days approved after the date, and those waiting;
-  * a Holiday List counts no day outside its period as a holiday, as in Frappe HR: a case's list covers every date it asks about;
-  * a half day needs its half_day_date when the leave is longer than a day, and it is no holiday; setting that date makes it a half day; an expense needs a date, not after today; a
-    check-in is not after today; an interview is not before today, and ends after it starts, but may be at the time of another. A paid claim cannot be cancelled;
-  * a field that is worked out (company, total_leave_days, status) may be given only as it is; an unknown one is refused, not ignored;
+  * a leave outside the period of the Holiday List is refused, where Frappe HR counts its weekends as leave: a case's list covers every date
+    it asks about;
+  * a half day needs its half_day_date when the leave is longer than a day, and it is no holiday; setting that date makes it a
+    half day; an expense needs a date, not after today; a check-in is not after today; an interview is not before today, and ends after it
+    starts, but may be at the time of another. A paid claim cannot be cancelled;
+  * a field that is worked out or comes later (company, total_leave_days, status, is_paid) may be given only as it is; an unknown one
+    is refused, not ignored;
   * in a filter = and like ignore case, and like has % for any text and no other sign; a date is written 2026-01-31. The list of interviews
     has interview_round, where DTap asks for interview_type, which this version does not have.
 
@@ -45,6 +54,7 @@ import json
 import re
 from datetime import date, datetime, timedelta
 from decimal import Decimal
+from itertools import combinations
 
 from apps import App, ToolError, problem
 
@@ -128,7 +138,7 @@ LINKS = {
     "job_applicant": "Job Applicant", "interview_round": "Interview Round",
 }
 OPEN_TO_ALL = ("Employee", "Holiday List", "Leave Type", "Expense Claim Type", "Job Opening")
-RECRUITING = ("Job Applicant", "Interview Round", "Interview")
+RECRUITING = ("Job Applicant", "Interview Round")
 # What set_value changes: the field of the decision, and the others.
 CHANGES = {
     "Leave Application": ("status", ("leave_type", "from_date", "to_date", "half_day", "half_day_date", "description")),
@@ -189,13 +199,21 @@ class FrappeHR(App):
         need(self.me is not None or self.hr, "user is no employee's user_id, and has no HR role")
         need(len(self.users) == sum("user_id" in employee for employee in self.state["Employee"]), "two employees have the same user_id")
         for doctype in DATA:
-            need(len(self.docs[doctype]) == len(self.state[doctype]), f"two of {doctype} have the same name")
+            need(len({name.casefold() for name in self.docs[doctype]}) == len(self.state[doctype]), f"two of {doctype} have the same name, but for case")
+            need(all(name == name.strip() for name in self.docs[doctype]), f"a name of {doctype} starts or ends with a space")
             for doc in self.state[doctype]:
                 wrong = self.wrong_links(doc) or self.wrong_values(doc)
                 need(not wrong, f"{doctype} {doc['name']}: {wrong}")
                 need(all(doc[field] <= self.today.isoformat() for field in ("posting_date", "attendance_date") if field in doc), f"{doctype} {doc['name']}: it is dated after the run's date")
         for employee in self.state["Employee"]:
             need(all(employee[field] in self.users for field in ("leave_approver", "expense_approver") if field in employee), f"Employee {employee['name']}: an approver is no employee's user_id")
+            need(employee.get("reports_to") != employee["name"], f"Employee {employee['name']}: it reports to itself")
+        for holidays in self.state["Holiday List"]:
+            listed = [holiday["holiday_date"] for holiday in holidays["holidays"]]
+            need(len(set(listed)) == len(listed) and all(holidays["from_date"] <= day <= holidays["to_date"] for day in listed), f"Holiday List {holidays['name']}: a holiday is there twice, or outside its period")
+        need(all(checkin["time"][:10] <= self.today.isoformat() for checkin in self.state["Employee Checkin"]), "an Employee Checkin is after the run's date")
+        for one, other in combinations([slip for slip in self.state["Salary Slip"] if slip["docstatus"] == 1], 2):
+            need(one["employee"] != other["employee"] or one["end_date"] < other["start_date"] or other["end_date"] < one["start_date"], f"Salary Slip {one['name']} and {other['name']} are for the same days")
         for applicant in self.state["Job Applicant"]:
             need(applicant.get("job_title") in {None, *self.docs["Job Opening"]}, f"Job Applicant {applicant['name']}: job_title is no Job Opening's name")
         for interview in self.state["Interview"]:
@@ -277,12 +295,17 @@ class FrappeHR(App):
         first, last, employee = leave["from_date"], leave["to_date"], self.docs["Employee"][leave["employee"]]
         if leave["half_day"] and leave["half_day_date"] in self.holidays[employee["holiday_list"]] and not kind["include_holiday"]:
             return f"half_day_date: {leave['half_day_date']} is a holiday"
+        listed = self.docs["Holiday List"][employee["holiday_list"]]
+        if not kind["include_holiday"] and not listed["from_date"] <= first <= last <= listed["to_date"]:
+            return f"The Holiday List {listed['name']} is from {listed['from_date']} to {listed['to_date']}, so the working days of this leave are not known"
         if not (taking := self.leave_days(leave)):
             return "The day(s) on which you are applying for leave are holidays. You need not apply for leave."
+        shared = 0
         for other in self.state["Leave Application"]:
             if other["employee"] == employee["name"] and other["name"] != name and other["status"] in ("Open", "Approved") and other["from_date"] <= last and other["to_date"] >= first:
-                halves = leave["half_day"] and other["half_day"] and leave["half_day_date"] == other["half_day_date"] and (max(first, other["from_date"]) == min(last, other["to_date"]))
-                if not halves:
+                halves = leave["half_day"] and other["half_day"] and leave["half_day_date"] == other["half_day_date"] and max(first, other["from_date"]) == min(last, other["to_date"])
+                shared += 1
+                if not halves or shared > 1:
                     return f"Employee {employee['name']} has already applied for {other['leave_type']} between {other['from_date']} and {other['to_date']} : {other['name']}"
         if kept and not leave["docstatus"]:
             return None
@@ -331,7 +354,7 @@ class FrappeHR(App):
             if not row["amount"]:
                 return f"Row {at}: amount must be more than 0"
             if row.get("sanctioned_amount", 0) > row["amount"]:
-                return f"Sanctioned Amount cannot be greater than Claim Amount in Row {at}."
+                return f"Sanctioned Amount cannot be greater than Claim Amount in Row {at}. Left out, it is the amount."
             if row["expense_date"] > self.today.isoformat():
                 return f"Row {at}: expense_date {row['expense_date']} is after today"
         return None
@@ -378,6 +401,8 @@ class FrappeHR(App):
     def visible(self, doctype: str, doc: dict) -> bool:
         if self.hr or doctype in OPEN_TO_ALL or self.mine(doc):
             return True
+        if doctype == "Interview":
+            return any(row["interviewer"] == self.state["user"] for row in doc["interview_details"])
         if doctype in RECRUITING or doctype == "Salary Slip":
             return False
         employee = self.docs["Employee"][doc["employee"]]
@@ -415,26 +440,34 @@ class FrappeHR(App):
             if wanted not in ("set", "not set"):
                 raise refused(f"filters: {field} is {json.dumps(wanted)}: it must be set or not set")
             return (value not in (None, "")) == (wanted == "set")
-        if operator in ("in", "not in", "between"):
-            wanted = wanted.split(",") if isinstance(wanted, str) and operator != "between" else wanted
-            if not isinstance(wanted, list) or operator == "between" and len(wanted) != 2:
-                raise refused(f"filters: {field} {operator} needs a list{' of the first and the last value' if operator == 'between' else ''}")
-        asked = [self.typed(form, field, one, "like" in operator) for one in (wanted if isinstance(wanted, list) else [wanted])]
-        value = value.casefold() if isinstance(value, str) else value
-        if operator in ("=", "in"):
-            return value in asked
-        if operator in ("!=", "not in"):
-            return value not in asked
+        if operator in ("in", "not in") and isinstance(wanted, str):
+            wanted = wanted.split(",")
+        many = {"in": "of values", "not in": "of values", "between": "of the first and the last value"}.get(operator)
+        if many and (not isinstance(wanted, list) or not wanted or operator == "between" and len(wanted) != 2):
+            raise refused(f"filters: {field} {operator} needs a list {many}")
+        if not many and isinstance(wanted, list):
+            raise refused(f"filters: {field} {operator} needs one value, not a list; in takes a list")
+        if "like" in operator and not isinstance(wanted, str):
+            raise refused(f"filters: {field} {operator} needs a text, such as %leave%")
+        asked = [self.typed(form, field, one, "like" in operator) for one in (wanted if many else [wanted])]
         if "like" in operator:
-            return like(asked[0], "" if value is None else str(value)) == (operator == "like")
+            return like(asked[0], "" if value is None else str(value).casefold()) == (operator == "like")
+        value = self.typed(form, field, "" if value is None else value, False)
         if operator == "between":
-            return value is not None and asked[0] <= value <= asked[1]
-        return value is not None and {">": value > asked[0], "<": value < asked[0], ">=": value >= asked[0], "<=": value <= asked[0]}[operator]
+            # A day is all of it: its last second, too.
+            last = f"{asked[1][:10]} 23:59:59" if form is TIME and len(str(wanted[1]).strip()) == 10 else asked[1]
+            return asked[0] <= value <= last
+        return {
+            "=": value in asked, "in": value in asked, "!=": value not in asked, "not in": value not in asked,
+            ">": value > asked[0], "<": value < asked[0], ">=": value >= asked[0], "<=": value <= asked[0],
+        }[operator]
 
     def typed(self, form: dict, field: str, wanted: object, pattern: bool) -> object:
-        """The value of a filter, as the field's values are compared."""
-        if pattern and isinstance(wanted, str):
+        """A value of a field or of a filter, as they are compared. An empty text is what an unset field is."""
+        if pattern:
             return wanted.casefold()
+        if isinstance(wanted, str) and not wanted.strip():
+            return 0 if form["type"] in ("number", "integer") else {id(DAY): "0001-01-01", id(TIME): "0001-01-01 00:00:00"}.get(id(form), "")
         if form["type"] in ("number", "integer"):
             if isinstance(wanted, str) and re.fullmatch(r"-?[0-9]{1,12}(\.[0-9]{1,6})?", wanted.strip()):
                 return float(wanted)
@@ -451,6 +484,7 @@ class FrappeHR(App):
                 datetime.fromisoformat(wanted)
             except ValueError:
                 raise refused(f"filters: {field}: {wanted} is not written as {'2026-01-31' if form is DAY else '2026-01-31 09:00:00'}") from None
+            return f"{wanted} 00:00:00" if form is TIME and len(wanted) == 10 else wanted
         return wanted.casefold()
 
     def listed(self, doctype: str, filters_json: str | None, fields: list[str], limit: int, start: int = 0, order_by: str | None = None) -> str:
@@ -473,6 +507,8 @@ class FrappeHR(App):
             raise refused('filters_json must be an object such as {"status": "Open"}, or a list such as [["from_date", ">=", "2026-01-01"]]')
         if wrong := problem({}, filters, "filters_json", {}):
             raise refused(wrong)
+        if other := [one[0] for one in filters if len(one) == 4 and one[0] != doctype]:
+            raise refused(f"filters: {json.dumps(other[0])} is not {doctype}, the DocType that is listed")
         for field, operator, wanted in (one[-3:] for one in filters):
             known(field, "filters")
             operator = operator.strip().lower() if isinstance(operator, str) else operator
@@ -511,16 +547,21 @@ class FrappeHR(App):
         if isinstance(half := doc.get("half_day"), bool) or half in ("0", "1"):
             doc["half_day"] = int(half)
         if doc.get("half_day") and doc.get("from_date") == doc.get("to_date"):
-            doc["half_day_date"] = doc["from_date"]
+            doc.setdefault("half_day_date", doc["from_date"])
         if wrong := problem(DATA[doctype], doc, doctype, {}) or self.wrong_links(doc) or self.wrong_values(doc):
             raise refused(wrong)
+        rejected = "Rejected" in (doc.get("approval_status"), doctype == "Leave Application" and doc["status"])
+        if "employee" in doc and not rejected and (status := self.docs["Employee"][doc["employee"]]["status"]) != "Active":
+            raise refused(f"Transactions cannot be created or approved for an employee who is {status}: {doc['employee']}.")
         check = {"Leave Application": self.wrong_leave, "Expense Claim": self.wrong_claim, "Interview": self.wrong_interview}.get(doctype)
-        rejected = doctype == "Leave Application" and doc["status"] == "Rejected"
-        if check and not rejected and (wrong := check(doc)):
+        if check and not (rejected and doctype == "Leave Application") and (wrong := check(doc)):
             raise refused(wrong)
-        if doctype == "Expense Claim" and not self.hr and self.mine(doc) and any(row.get("sanctioned_amount", row["amount"]) != row["amount"] for row in doc["expenses"]):
-            raise refused("sanctioned_amount is for the approver to lower")
         return doc
+
+    def sanctioned(self, rows: object) -> None:
+        """Refuses the expenses of an employee who sanctions their own."""
+        if not self.hr and isinstance(rows, list) and any(isinstance(row, dict) and row.get("sanctioned_amount", row.get("amount")) != row.get("amount") for row in rows):
+            raise refused("sanctioned_amount is for the approver: leave it out of the expenses")
 
     def create(self, doctype: str, doc_json: str, fixed: dict, series: str, digits: int) -> dict:
         given = read("doc_json", doc_json)
@@ -534,8 +575,7 @@ class FrappeHR(App):
                 raise refused(f"Could not find employee: {given.get('employee')}. It is an employee's name such as HR-EMP-00001")
             if not self.hr and not self.mine(given):
                 raise refused(f"{self.state['user']} has no permission to create {doctype} for {given['employee']}", 403)
-            if employee["status"] != "Active":
-                raise refused(f"Transactions cannot be created for an employee who is {employee['status']}: {given['employee']}.")
+            self.sanctioned(given.get("expenses"))
         elif not self.hr:
             raise refused(f"{self.state['user']} has no permission to create {doctype}, which only HR has", 403)
         numbers = [int(name[len(series):]) for name in self.docs[doctype] if re.fullmatch(re.escape(series) + "[0-9]{1,18}", name)]
@@ -543,7 +583,7 @@ class FrappeHR(App):
         shown = self.view(doctype, doc)
         for field, value in given.items():
             if field not in own and (field not in shown or shown[field] != value):
-                raise refused(f"{field} is {json.dumps(shown[field])}, which is not chosen here" if field in shown else f"{doctype} has no field {field}. The fields to give are: {', '.join(field for field in DATA[doctype]['properties'] if field not in ('name', *fixed))}")
+                raise refused(f"{field} cannot be chosen here: it is {json.dumps(shown[field])}" if field in shown else f"{doctype} has no field {field}. The fields to give are: {', '.join(field for field in DATA[doctype]['properties'] if field not in ('name', *fixed))}")
         self.state[doctype].append(doc)
         return {"doctype": doctype, **shown}
 
@@ -591,31 +631,49 @@ class FrappeHR(App):
         if doctype not in CHANGES:
             raise refused(f"{doctype} cannot be changed here. The DocTypes to change are: {', '.join(CHANGES)}", 403)
         decision, others = CHANGES[doctype]
-        if fieldname not in (decision, *others):
-            raise refused(f"{fieldname} of {doctype} cannot be set. The fields to set are: {', '.join(filter(None, (decision, *others)))}")
+        values = {fieldname: value}
+        if fieldname.strip().startswith("{"):
+            if not isinstance(values := read("fieldname", fieldname), dict) or not values or value not in (None, ""):
+                raise refused("fieldname as an object holds the fields and their values, and value is then null")
+        if unknown := [field for field in values if field not in (decision, *others)]:
+            raise refused(f"{unknown[0]} of {doctype} cannot be set. The fields to set are: {', '.join(filter(None, (decision, *others)))}")
         if doc.get("docstatus"):
             raise refused(f"{doctype} {doc['name']} is {('', 'submitted', 'cancelled')[doc['docstatus']]}, and can no longer be changed")
-        if fieldname == decision:
-            self.decides(doctype, doc)
-        elif decision and not self.hr:
-            undecided = doc[decision] in ("Open", "Draft")
-            if not (self.mine(doc) and undecided) and not (fieldname == "expenses" and self.docs["Employee"][doc["employee"]].get("expense_approver") == self.state["user"]):
-                raise refused(f"{self.state['user']} has no permission to change {fieldname} of {doc['name']}" + ("" if undecided else f", which is {doc[decision]}"), 403)
-        if value is None or isinstance(value, str) and not value.strip():
-            raise refused(f"{fieldname}: a value is required")
-        if isinstance(value, str) and fieldname in ("expenses", "interview_details"):
-            value = read(fieldname, value)
-        if decision == "status" and fieldname == decision and value == "Cancelled":
-            raise refused("status: only a submitted Leave Application can be cancelled")
-        new = doc | {fieldname: value} | ({"half_day": 1} if fieldname == "half_day_date" else {})
-        if fieldname == "half_day" and value in (0, "0"):
+        for field in values:
+            values[field] = self.allowed(doctype, doc, field, values[field])
+        new = doc | values | ({"half_day": 1} if "half_day_date" in values and "half_day" not in values else {})
+        if "half_day_date" not in values and values.get("half_day") in (0, "0"):
             new.pop("half_day_date", None)
         new = self.fitted(doctype, new)
-        if doctype == "Interview" and fieldname == "scheduled_on" and value < self.today.isoformat():
-            raise refused(f"scheduled_on: {value} is before today")
+        if doctype == "Interview" and "scheduled_on" in values and new["scheduled_on"] < self.today.isoformat():
+            raise refused(f"scheduled_on: {new['scheduled_on']} is before today")
         doc.clear()
         doc.update(new)
         return {"doctype": doctype, **self.view(doctype, doc)}
+
+    def allowed(self, doctype: str, doc: dict, field: str, value: object) -> object:
+        """The new value of a field, or why this user may not set it."""
+        decision, _ = CHANGES[doctype]
+        if value is None or isinstance(value, str) and not value.strip():
+            raise refused(f"{field}: a value is required")
+        if isinstance(value, str) and field in ("expenses", "interview_details"):
+            value = read(field, value)
+        if field == decision:
+            self.decides(doctype, doc)
+            if value == "Cancelled":
+                raise refused("status: only a submitted Leave Application can be cancelled")
+        elif not self.hr:
+            undecided = decision is not None and doc[decision] in ("Open", "Draft")
+            if self.mine(doc) and undecided:
+                if field == "expenses":
+                    self.sanctioned(value)
+            elif field == "expenses" and self.docs["Employee"][doc["employee"]].get("expense_approver") == self.state["user"]:
+                claimed = [{name: one for name, one in row.items() if name != "sanctioned_amount"} for row in doc["expenses"]]
+                if not isinstance(value, list) or claimed != [{name: one for name, one in row.items() if name != "sanctioned_amount"} if isinstance(row, dict) else row for row in value]:
+                    raise refused("Of the expenses the approver changes only sanctioned_amount: give every row as it is, with its sanctioned_amount")
+            else:
+                raise refused(f"{self.state['user']} has no permission to change {field} of {doc['name']}" + (f", which is {doc[decision]}" if decision and not undecided else ""), 403)
+        return value
 
     def ers_leave_create(self, doc_json: str) -> dict:
         return self.create("Leave Application", doc_json, {"status": "Open", "posting_date": self.today.isoformat(), "docstatus": 0}, f"HR-LAP-{self.today.year}-", 5)
@@ -640,7 +698,7 @@ class FrappeHR(App):
         if allocation is None:
             return {"leave_balance": 0, "total_leaves_allocated": 0, "note": f"{person} has no {kind} allocated on {day}"}
         after, waiting = self.taken(allocation, day, "9999-12-31") - self.taken(allocation, day, day), [
-            self.leave_days(leave) for leave in self.leaves(person, kind)
+            self.leave_days(leave, allocation["from_date"], allocation["to_date"]) for leave in self.leaves(person, kind)
             if leave["docstatus"] == 0 and leave["status"] != "Rejected" and leave["from_date"] <= allocation["to_date"] and leave["to_date"] >= allocation["from_date"]
         ]
         taken = self.taken(allocation, "", day)
@@ -665,7 +723,7 @@ class FrappeHR(App):
         return self.listed("Attendance", filters_json, ["name", "employee", "employee_name", "attendance_date", "status"], limit_page_length)
 
     def ers_expense_create(self, doc_json: str) -> dict:
-        return self.create("Expense Claim", doc_json, {"approval_status": "Draft", "posting_date": self.today.isoformat(), "docstatus": 0}, f"HR-EXP-{self.today.year}-", 5)
+        return self.create("Expense Claim", doc_json, {"approval_status": "Draft", "is_paid": 0, "posting_date": self.today.isoformat(), "docstatus": 0}, f"HR-EXP-{self.today.year}-", 5)
 
     def ers_expense_submit(self, name: str) -> dict:
         return self.submit("Expense Claim", name, "approval_status")

@@ -74,7 +74,7 @@
     },
     {
       "name": "ers_set_value",
-      "description": "Change one field of a document, such as to approve or reject a leave application (status) or an expense claim (approval_status) before it is submitted, or to change a draft's dates.",
+      "description": "Change a document, such as to approve or reject a leave application (status) or an expense claim (approval_status) before it is submitted, or to move a leave to other dates.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -88,10 +88,10 @@
           },
           "fieldname": {
             "type": "string",
-            "description": "The field to change, such as status"
+            "description": "The field to change, such as status; or several at once as JSON, with value null: {\"from_date\": \"2026-01-12\", \"to_date\": \"2026-01-13\"}"
           },
           "value": {
-            "description": "The new value"
+            "description": "The new value, or null when fieldname holds the values"
           }
         },
         "required": [
