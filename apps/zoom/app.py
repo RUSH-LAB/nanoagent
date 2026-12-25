@@ -24,12 +24,14 @@ What Zoom does follows those sources, read on 2026-12-25:
 Where they do not settle it, the choice made here is this:
 
   * a start in the past, a series moved without its recurrence and an unknown occurrence_id are refused in an update, where Zoom
-    ignores them silently; so is join_before_host with a waiting room, a local time the clocks skip, and a recurrence of more than 60;
+    ignores them silently. So is a new series without a start or with one in the past, or all of it would be at midnight; and so are
+    join_before_host with a waiting room, a local time the clocks skip, and a recurrence of more than 60;
   * a change of the whole series also replaces what an occurrence had of its own; a new recurrence starts all occurrences anew. A
     month without the day is skipped, and a series begins on its first day that fits. An occurrence that is over stays as it was;
   * topic is required. Two meetings may be at the same time. Update and delete answer with a line of text, where Zoom answers nothing;
   * a word is found by apps.py's rules, in the topic, agenda, people, summary, next steps, transcript or text; any word is enough.
-    Without words search_meetings goes by time. The names of the fields that these sources do not name are our own;
+    Of the meetings with one number the nearest comes first, its others after all else that has as many of the words. Without words
+    search_meetings goes by time. The names of the fields that these sources do not name are our own;
   * get_meeting_assets shows the settings and invitees of a scheduled meeting, or no tool would. Links are made up from ids.
     Invitations are not sent, and no start_url is shown: it is the host's credential.
 
@@ -154,7 +156,10 @@ def read(name: str, text: str, place: str | None) -> datetime:
     if not re.fullmatch(r"(19|20)\d\d-\d\d-\d\dT\d\d:\d\d(:\d\d)?Z?", text, re.ASCII) or place is None and text[-1] != "Z":
         raise ValueError(f"{name} must be a time from 1900 to 2099, in UTC as 2026-03-31T20:00:00Z{'' if place is None else ' or in the time zone as 2026-03-31T15:00:00'}, not {text!r}")
     at = datetime.fromisoformat(text)
-    return at if at.tzinfo else instant(at, place)
+    at = at if at.tzinfo else instant(at, place)
+    if not 1900 <= at.year <= 2099:
+        raise ValueError(f"{name}: {text} is not from 1900 to 2099 in UTC")
+    return at
 
 
 def repeat(recurrence: dict) -> dict:
@@ -268,6 +273,12 @@ class Zoom(App):
                 raise ValueError(f"past_meetings: {past['uuid']}: the user is neither its host nor one of its participants")
             if past["id"] in self.meetings and self.host(past) != self.host(self.meetings[past["id"]]):
                 raise ValueError(f"past_meetings: {past['uuid']}: the scheduled meeting {past['id']} has another host")
+            emails = [person["email"].casefold() for person in past["participants"] if "email" in person]
+            if len(set(emails)) != len(emails):
+                raise ValueError(f"past_meetings: {past['uuid']}: two participants have the same email address")
+            hours, minutes, seconds = max((line["end"] for line in past.get("transcript", [])), default="0:0:0").split(":")
+            if timedelta(hours=int(hours), minutes=int(minutes), seconds=float(seconds)) > end - start:
+                raise ValueError(f"past_meetings: {past['uuid']}: its transcript is longer than the meeting")
             if "transcript" in past and not past.get("recorded"):
                 raise ValueError(f"past_meetings: {past['uuid']}: only a recorded meeting has a transcript; without a recording it belongs in a note")
             if unknown := set(past.get("files", [])) - set(self.files):
@@ -286,8 +297,17 @@ class Zoom(App):
 
     def normalize_arguments(self, tool: dict, arguments: dict) -> dict:
         """Without the optional arguments an agent filled in with nothing. An empty occurrence_id stays, to be refused: it must not
-        turn into the whole series; an empty agenda clears the one there is."""
-        return {key: value for key, value in arguments.items() if value not in ("", {}, []) or key == "occurrence_id" or key == "agenda" and tool["name"] == "meeting_update"}
+        turn into the whole series. In an update an empty agenda clears the one there is, and an empty password is refused. A
+        meeting number may be a number or a text, with spaces or hyphens."""
+        stays = {"occurrence_id": ("", None), **({"agenda": ("",), "password": ("",)} if tool["name"] == "meeting_update" else {})}
+        given = {key: value for key, value in arguments.items() if value not in ("", None, {}, []) or value in stays.get(key, ())}
+        for key in {"meetingId", "meeting_id"} & set(given):
+            wanted, value = tool["inputSchema"]["properties"].get(key, {}).get("type"), given[key]
+            if wanted == "string" and type(value) is int:
+                given[key] = str(value)
+            elif wanted == "integer" and isinstance(value, str) and re.fullmatch(r"\d[\d -]{7,14}", value, re.ASCII):
+                given[key] = int(re.sub("[ -]", "", value))
+        return given
 
     def by(self, name: str, key: str) -> dict:
         found = {item[key]: item for item in self.state.get(name, [])}
@@ -383,8 +403,23 @@ class Zoom(App):
     def texts(self, shown: dict) -> list[str]:
         return [shown["topic"], shown.get("agenda", ""), str(shown["meeting_number"]), *(person.get(key, "") for person in shown["attendees"] for key in ("name", "email"))]
 
+    def query(self, text: str) -> str:
+        """What is searched for, with a known meeting number written as Zoom shows it, 829 1123 4567, in one."""
+        known = {str(meeting["id"]) for meeting in [*self.meetings.values(), *self.past.values()]}
+        return re.sub(r"(?<!\d)\d{3} \d{3,4} \d{3,4}(?!\d)", lambda found: joined if (joined := found[0].replace(" ", "")) in known else found[0], text, flags=re.ASCII)
+
     def nearness(self, at: datetime | None) -> int:
         return 10**12 if at is None else abs(epoch(at) - epoch(self.now))
+
+    def ranked(self, found: list[tuple[int, datetime | None, str, dict]]) -> list[tuple[list, dict]]:
+        """The items of a page: those with most of the words first, then the nearest in time, and of one meeting number the nearest
+        before all other meetings' further ones."""
+        items, seen = [], set()
+        for score, at, key, shown in sorted(found, key=lambda one: (-one[0], self.nearness(one[1]), one[2])):
+            series = (score, shown.get("meeting_number", key))
+            items.append(([-score, series in seen, self.nearness(at), key], shown))
+            seen.add(series)
+        return items
 
     def page(self, items: list[tuple[list, dict]], size: int, token: str | None, *query) -> tuple[list[dict], str]:
         """The page after the token's item, each item an order and what is shown, and the token of the next page."""
@@ -419,11 +454,13 @@ class Zoom(App):
             start, end = (self.bound(name, window[name]) if name in window else None for name in ("from", "to"))
             if start and end and start > end:
                 raise ValueError("from is after to")
-        items, asked = [], terms(q)
+        q = self.query(q)
+        matching, asked = [], terms(q)
         for at, key, texts, shown in self.every_meeting():
             score = hits(q, *texts) if asked else 0
             if (score or not asked) and (at or not window) and not (start and at < start) and not (end and at > end):
-                items.append(([-score, self.nearness(at) if asked else 10**12 if at is None else epoch(at), key], shown))
+                matching.append((score, at, key, shown))
+        items = self.ranked(matching) if asked else [([10**12 if at is None else epoch(at), key], shown) for _, at, key, shown in matching]
         found, more = self.page(items, page_size, next_page_token, "search_meetings", q, window)
         return {"meetings": found, "total_records": len(items), "page_size": page_size, "next_page_token": more}
 
@@ -444,10 +481,12 @@ class Zoom(App):
                 every.append(("zoom_my_notes", datetime.fromisoformat(note["modified_time"]), note["id"], texts, self.show_note(note) | {"has_transcript": bool(said)}))
         if "zoom_canvas" in sources:
             every += [("zoom_canvas", datetime.fromisoformat(file["modify_time"]), file["id"], [file["name"], file["content"]], self.show_file(file)) for file in self.files.values()]
-        items, asked = [], terms(query)
+        query = self.query(query)
+        matching, asked = [], terms(query)
         for source, at, key, texts, shown in every:
             if (score := hits(query, *texts) if asked else 0) or not asked:
-                items.append(([-score, self.nearness(at), source, key], {"datasource": source, **shown}))
+                matching.append((score, at, f"{source} {key}", {"datasource": source, **shown}))
+        items = self.ranked(matching)
         found, more = self.page(items, page_size, next_page_token, "search", query, sources)
         return {"data": found, "has_more": bool(more), "next_page_token": more}
 
@@ -549,6 +588,8 @@ class Zoom(App):
             zone(meeting["timezone"])
             if type != NO_FIXED_TIME:
                 start = read("start_time", start_time, meeting["timezone"]) if start_time is not None else self.now
+                if type == RECURRING and (start_time is None or start < self.now):
+                    raise ValueError(f"start_time: a series needs a start in the future, for all its meetings take place at that time of day. Now is {stamp(self.now)}")
                 meeting |= self.plan(type, meeting["timezone"], max(start, self.now), duration or 60, recurrence)
             meeting["settings"] = settled(settings or {}, DEFAULTS)
         if password or default_password:
@@ -580,11 +621,12 @@ class Zoom(App):
         meeting = self.mine(meetingId)
         if not changes:
             raise bad("Nothing to change: send at least one field of the meeting")
+        lost = []
         with checked():
             if occurrence_id is not None:
                 self.change_occurrence(meeting, self.occurrence(meeting, occurrence_id), changes)
                 return f"Occurrence {occurrence_id} of meeting {meetingId} updated."
-            self.move(meeting, changes)
+            lost = self.move(meeting, changes)
             if "settings" in changes:
                 meeting["settings"] = settled(changes["settings"], self.settings(meeting))
         meeting |= {key: changes[key] for key in ("topic", "agenda", "password") if key in changes}
@@ -599,20 +641,20 @@ class Zoom(App):
                 del one["settings"]
             elif "settings" in one:
                 one["settings"] = own
-        return f"Meeting {meetingId} updated."
+        return f"Meeting {meetingId} updated." + (f" Its occurrences were made anew, so these single changes no longer hold: {', '.join(lost)}." if lost else "")
 
     def future(self, text: str, place: str) -> datetime:
         if (at := read("start_time", text, place)) < self.now:
             raise ValueError(f"start_time must be in the future: {stamp(at)} is before now, {stamp(self.now)}. Send a later start_time")
         return at
 
-    def move(self, meeting: dict, changes: dict) -> None:
-        """What changes of the meeting's type, time and recurrence."""
+    def move(self, meeting: dict, changes: dict) -> list[str]:
+        """What changes of the meeting's type, time and recurrence. Gives the changes that single occurrences to come lose by it."""
         kind, recurrence = changes.get("type", meeting["type"]), changes.get("recurrence")
         self.fits(kind, changes.get("start_time"), changes.get("duration"), recurrence)
         if kind == meeting["type"] and not {"start_time", "timezone", "recurrence"} & set(changes):
             meeting |= {"duration": changes["duration"]} if "duration" in changes else {}
-            return
+            return []
         place = changes.get("timezone", meeting["timezone"])
         zone(place)
         if kind != NO_FIXED_TIME:
@@ -622,9 +664,16 @@ class Zoom(App):
                 raise ValueError("To move a whole series, or to make a meeting recurring, send its full recurrence too. To move one occurrence, send its occurrence_id")
             start = self.future(changes.get("start_time", meeting.get("start_time")), place)
             plan = self.plan(kind, place, start, changes.get("duration", meeting.get("duration", 60)), recurrence)
+        lost = []
+        for one in meeting.get("occurrences", []):
+            planned, start = stamp(datetime.fromtimestamp(int(one["occurrence_id"]) / 1000, UTC)), one["start_time"]
+            changed = one["duration"] != meeting["duration"] or bool({"agenda", "settings"} & set(one))
+            if max(planned, start) >= stamp(self.now) and (one["status"] == "deleted" or start != planned or changed):
+                lost.append(f"{planned} {'was cancelled' if one['status'] == 'deleted' else f'was moved to {start}' if start != planned else 'was changed'}")
         for key in ("start_time", "duration", "recurrence", "occurrences"):
             meeting.pop(key, None)
         meeting |= {"type": kind, "timezone": place} | (plan if kind != NO_FIXED_TIME else {})
+        return lost
 
     def change_occurrence(self, meeting: dict, one: dict, changes: dict) -> None:
         settings = changes.get("settings", {})

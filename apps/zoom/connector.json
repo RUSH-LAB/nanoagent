@@ -46,7 +46,7 @@
     {
       "name": "search",
       "title": "Search Zoom",
-      "description": "Search across Zoom: meetings (zoom_meeting), the user's My Notes (zoom_my_notes) and Zoom Canvas docs, sheets and slides (zoom_canvas). Finds the note_id of a note and the file_id of a document. Results of all sources are one list, the best match first; without a query, all there is, the newest first.",
+      "description": "Search across Zoom: meetings (zoom_meeting), the user's My Notes (zoom_my_notes) and Zoom Canvas docs, sheets and slides (zoom_canvas). Finds the note_id of a note and the file_id of a document. Results of all sources are one list, the best match first; without a query, all there is, the nearest to now first and further occurrences of a recurring meeting last.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -148,7 +148,7 @@
           },
           "start_time": {
             "type": "string",
-            "description": "When it starts: local time as 2026-03-31T15:00:00 together with timezone, or UTC as 2026-03-31T20:00:00Z. Without it, or with a time in the past, the meeting starts now."
+            "description": "When it starts: local time as 2026-03-31T15:00:00 together with timezone, or UTC as 2026-03-31T20:00:00Z. Without it, or with a time in the past, a one-time meeting starts now; a recurring one of type 8 needs a time in the future."
           },
           "timezone": {
             "type": "string",
@@ -381,7 +381,7 @@
           },
           "password": {
             "type": "string",
-            "description": "The passcode to join: letters, digits, @, -, _ and *, at most 10.",
+            "description": "The passcode to join: letters, digits, @, -, _ and *, at most 10. It can be changed, not removed.",
             "pattern": "^[A-Za-z0-9@_*-]{1,10}$"
           },
           "recurrence": {
@@ -452,7 +452,7 @@
               "type"
             ],
             "additionalProperties": false,
-            "description": "How a meeting of type 8 repeats."
+            "description": "How a meeting of type 8 repeats. It makes all occurrences anew: single ones that were moved, changed or cancelled no longer are."
           },
           "settings": {
             "type": "object",
