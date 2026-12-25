@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 54 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 30 of them work. Covered so far: DTap 24 of 48, ClawsBench 5 of 5, AppWorld 5 of 11, Toolathlon 12 of 32, MCP-Persona 6 of 21, Claw-Eval 10 of 19, MyPCBench 10 of 20.
+**Progress on 25 December 2026: 63 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 39 of them work. Covered so far: DTap 28 of 48, ClawsBench 5 of 5, AppWorld 6 of 11, Toolathlon 13 of 32, MCP-Persona 8 of 21, Claw-Eval 11 of 19, MyPCBench 10 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -18,8 +18,8 @@
 | Notion | Notes, tasks and contacts | ✓ 18 |  |  | R | ✓ 13 |  |  | 3 | Notion | works |
 | Contacts service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 3 |  | 1 | Contacts | not started |
 | Notes service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 3 |  | 1 | Google Docs | works |
-| Obsidian | Notes, tasks and contacts |  |  |  |  | ✓ 10 |  |  | 1 | Obsidian | not started |
-| SimpleNote | Notes, tasks and contacts |  |  | ✓ |  |  |  |  | 1 | SimpleNote | not started |
+| Obsidian | Notes, tasks and contacts |  |  |  |  | ✓ 10 |  |  | 1 | Obsidian | works |
+| SimpleNote | Notes, tasks and contacts |  |  | ✓ |  |  |  |  | 1 | SimpleNote | works |
 | To-do service (Claw-Eval) | Notes, tasks and contacts |  |  |  |  |  | ✓ 5 |  | 1 | Todoist | works |
 | Todoist | Notes, tasks and contacts |  |  | ✓ |  |  |  |  | 1 | Todoist | works |
 | Google Docs | Files and documents | ✓ 30 | ✓ 12 |  |  |  |  |  | 2 | Google Docs | works |
@@ -27,7 +27,7 @@
 | Google Forms | Files and documents | ✓ 5 |  |  | R |  |  |  | 2 | Google Forms | not started |
 | Google Sheets | Files and documents | ✓ 36 |  |  | R |  |  |  | 2 | Google Sheets | works |
 | Document text service (Claw-Eval) | Files and documents |  |  |  |  |  | ✓ 1 |  | 1 | PDF tools | not started |
-| Dropbox | Files and documents | ✓ 12 |  |  |  |  |  |  | 1 | Dropbox | not started |
+| Dropbox | Files and documents | ✓ 12 |  |  |  |  |  |  | 1 | Dropbox | works |
 | Excel files | Files and documents |  |  |  | ✓ |  |  |  | 1 | Excel files | not started |
 | LibreOffice | Files and documents |  |  |  |  |  |  | ✓ | 1 | LibreOffice | not started |
 | PDF tools | Files and documents |  |  |  | ✓ |  |  |  | 1 | PDF tools | not started |
@@ -35,27 +35,27 @@
 | Word files | Files and documents |  |  |  | ✓ |  |  |  | 1 | Word files | not started |
 | Slack | Chat and meetings | ✓ 17 | ✓ 45 |  |  | ✓ 9 |  |  | 3 | Slack | works |
 | Telegram | Chat and meetings | ✓ 17 |  |  |  | ✓ ? |  |  | 2 | Telegram | works |
-| Discord | Chat and meetings |  |  |  |  | ✓ ? |  |  | 1 | Discord | not started |
+| Discord | Chat and meetings |  |  |  |  | ✓ ? |  |  | 1 | Discord | works |
 | HooliChat [WhatsApp] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | WhatsApp | works |
 | HooliWork [Slack] | Chat and meetings |  |  |  |  |  |  | ✓ | 1 | Slack | works |
 | Lark (Feishu) | Chat and meetings |  |  |  |  | ✓ 15 |  |  | 1 | Lark (Feishu) | not started |
 | Phone (AppWorld) | Chat and meetings |  |  | ✓ |  |  |  |  | 1 | Phone | not started |
 | WeCom (group robot) | Chat and meetings |  |  |  |  | ✓ 4 |  |  | 1 | WeCom (group robot) | not started |
 | WhatsApp | Chat and meetings | ✓ 19 |  |  |  |  |  |  | 1 | WhatsApp | works |
-| Zoom | Chat and meetings | ✓ 31 |  |  |  |  |  |  | 1 | Zoom | not started |
+| Zoom | Chat and meetings | ✓ 31 |  |  |  |  |  |  | 1 | Zoom | works |
 | Instagram | Social media | ✓ 58 (repo) |  |  |  | ✓ 8 |  |  | 2 | Instagram | works |
 | Reddit | Social media | ✓ 17 |  |  |  | ✓ 4 |  |  | 2 | Reddit | works |
 | LinkedIn | Social media | ✓ 42 |  |  |  |  |  |  | 1 | LinkedIn | works |
 | LockedIn [LinkedIn] | Social media |  |  |  |  |  |  | ✓ | 1 | LinkedIn | works |
-| X (Twitter) | Social media | ✓ 32 |  |  |  |  |  |  | 1 | X (Twitter) | not started |
+| X (Twitter) | Social media | ✓ 32 |  |  |  |  |  |  | 1 | X (Twitter) | works |
 | Xiaohongshu (Rednote) | Social media |  |  |  |  | ✓ 10 |  |  | 1 | Xiaohongshu (Rednote) | not started |
 | Yahoo Finance | Money | ✓ 15 |  |  | R |  |  |  | 2 | Yahoo Finance | works |
 | BatBucks [Robinhood] | Money |  |  |  |  |  |  | ✓ | 1 | Robinhood | works |
 | Chase | Money | ✓ 19 |  |  |  |  |  |  | 1 | Chase | works |
-| Finance records service (Claw-Eval) | Money |  |  |  |  |  | ✓ 3 |  | 1 | Expense records | not started |
+| Finance records service (Claw-Eval) | Money |  |  |  |  |  | ✓ 3 |  | 1 | Expense records | works |
 | Gringotts [Chase] | Money |  |  |  |  |  |  | ✓ | 1 | Chase | works |
 | OddsMarket [Polymarket] | Money |  |  |  |  |  |  | ✓ | 1 | Polymarket | not started |
-| PayPal | Money | ✓ 41 |  |  |  |  |  |  | 1 | PayPal | not started |
+| PayPal | Money | ✓ 41 |  |  |  |  |  |  | 1 | PayPal | works |
 | Robinhood | Money | ✓ 13 |  |  |  |  |  |  | 1 | Robinhood | works |
 | SpeedTax [TurboTax] | Money |  |  |  |  |  |  | ✓ | 1 | TurboTax | not started |
 | Splitwise | Money |  |  | ✓ |  |  |  |  | 1 | Splitwise | works |
@@ -81,7 +81,7 @@
 | eTaxi [Uber] | Travel, maps and delivery |  |  |  |  |  |  | ✓ | 1 | Uber | not started |
 | Expedia | Travel, maps and delivery | ✓ 16 |  |  |  |  |  |  | 1 | Expedia | not started |
 | FedEx | Travel, maps and delivery | ✓ 7 |  |  |  |  |  |  | 1 | FedEx | not started |
-| Google Maps | Travel, maps and delivery |  |  |  | R |  |  |  | 1 | Google Maps | not started |
+| Google Maps | Travel, maps and delivery |  |  |  | R |  |  |  | 1 | Google Maps | works |
 | Southwest Airlines | Travel, maps and delivery | ✓ 16 |  |  |  |  |  |  | 1 | Southwest Airlines | not started |
 | United Airlines | Travel, maps and delivery | ✓ 16 |  |  |  |  |  |  | 1 | United Airlines | not started |
 | arXiv | Media, web and reference | ✓ 6 |  |  | R |  |  |  | 2 | arXiv | works |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | not started |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | not started |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 54 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 63 working |
 
 ## How to read the table
 
