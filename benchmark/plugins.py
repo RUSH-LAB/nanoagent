@@ -208,9 +208,12 @@ def task_code_hashes() -> dict[str, str]:
     apps: dict[str, list[str]] = {}
     for name in tracked(APPS):
         apps.setdefault(name.split("/")[1], []).append(name)
+    used = {(category, plugin): apps_used(TASKS / category / plugin) for category, plugin in folders if (TASKS / category / plugin / "use-cases").is_dir()}
+    if missing := sorted({app for names in used.values() for app in names} - set(apps)):
+        raise ValueError(f"apps/ has no git-tracked files to hash for {', '.join(missing)}, which a task uses")
     return {
-        plugin: digest([*paths, *(name for app in apps_used(TASKS / category / plugin) for name in apps[app])], f"tasks/{category}/{plugin}/")
-        for (category, plugin), paths in folders.items() if (TASKS / category / plugin / "use-cases").is_dir()
+        plugin: digest([*folders[category, plugin], *(name for app in names for name in apps[app])], f"tasks/{category}/{plugin}/")
+        for (category, plugin), names in used.items()
     }
 
 

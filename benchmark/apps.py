@@ -15,6 +15,7 @@ apps/<app>/calls.jsonl, every call as it was made (``{"tool", "arguments", "resu
 apps/<app>/state.json, the data as the calls left it, in the form of the case's data file.
 """
 
+import copy
 import importlib.util
 import inspect
 import json
@@ -66,8 +67,9 @@ class ToolError(Exception):
 class App:
     """An app's data and its tools. A tool is the method of its name (any character but a letter, digit or _ as _),
     called with the arguments the agent gave, checked against the tool's input schema, and the schema's defaults for
-    the others. It returns the text, or the JSON object, the real tool returns, raises :class:`ToolError` when it
-    fails, and changes ``state`` in place. Any other exception is a bug in the app and fails the run."""
+    the others. It returns the text, or the JSON object, the real tool returns, and changes ``state`` in place, or
+    raises :class:`ToolError` when it fails, which leaves ``state`` as it was before the call. Any other exception is a
+    bug in the app and fails the run."""
 
     # Its connector.json, as :func:`load` fills it.
     connector: dict[str, Any]
@@ -77,38 +79,54 @@ class App:
         self.state = state
         # The run's date, the only clock an app has.
         self.today = today
-        self._count = 0
+        self._numbers = 0
 
-    def check(self) -> None:
-        """A ValueError when ``state`` is not whole and consistent: before the run, and after every call."""
+    def check_state(self) -> None:
+        """A ValueError when ``state`` is not whole and consistent: before the run, and after every call. What the app
+        derives from ``state`` (an index by id), it makes here: a failed call puts another object in its place."""
         raise NotImplementedError
 
-    def count(self) -> int:
+    def normalize_arguments(self, tool: dict[str, Any], arguments: dict[str, Any]) -> dict[str, Any]:
+        """The arguments of a call to ``tool`` (its entry in connector.json) as they are to be checked: as the agent
+        gave them, unless the real connector accepts other spellings and the app overrides this."""
+        return arguments
+
+    def new_number(self) -> int:
         """1, 2, ... in the order asked for: what the ids of new things are made from."""
-        self._count += 1
-        return self._count
+        self._numbers += 1
+        return self._numbers
+
+
+def types(schema: dict[str, Any]) -> list[str]:
+    """The types ``schema`` allows, which it names in a list or alone."""
+    return schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
 
 
 def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any]) -> str | None:
-    """What is wrong with ``value`` by ``schema``, or None. ``defs`` is the tool's schema's $defs, which $ref names."""
+    """What is wrong with ``value`` by ``schema``, or None. ``defs`` is the tool's schema's $defs, which $ref names.
+    A text that cannot be written as UTF-8 (half an emoji) is always wrong."""
+    if isinstance(value, str) and re.search(r"[\ud800-\udfff]", value):
+        return f"{name}: is not valid Unicode text"
     if "$ref" in schema and (found := problem(defs[schema["$ref"].removeprefix("#/$defs/")], value, name, defs)):
         return found
     if "anyOf" in schema and all(problem(option, value, name, defs) for option in schema["anyOf"]):
         return f"{name}: {json.dumps(value)} matches none of the forms it may take"
-    if "type" in schema and (not isinstance(value, TYPES[schema["type"]]) or isinstance(value, bool) and schema["type"] != "boolean"):
-        return f"{name}: must be of type {schema['type']}, not {json.dumps(value)}"
+    if "type" in schema and not any(isinstance(value, TYPES[kind]) and (kind == "boolean" or not isinstance(value, bool)) for kind in types(schema)):
+        return f"{name}: must be of type {' or '.join(types(schema))}, not {json.dumps(value)}"
     if "enum" in schema and value not in schema["enum"]:
         return f"{name}: must be one of {json.dumps(schema['enum'])}, not {json.dumps(value)}"
     if schema.get("format") in INTEGERS and isinstance(value, int) and not -(limit := 2 ** (INTEGERS[schema["format"]] - 1)) <= value < limit:
         return f"{name}: {value} is out of range for {schema['format']}"
-    if isinstance(value, list) and "items" in schema:
-        return next(filter(None, (problem(schema["items"], item, f"{name}[{index}]", defs) for index, item in enumerate(value))), None)
+    if isinstance(value, list):
+        return next(filter(None, (problem(schema.get("items", {}), item, f"{name}[{index}]", defs) for index, item in enumerate(value))), None)
     if isinstance(value, dict):
         known, extra = schema.get("properties", {}), schema.get("additionalProperties", True)
         for key in schema.get("required", []):
             if key not in value:
                 return f"{name}: {key} is required"
         for key, item in value.items():
+            if found := problem({}, key, f"a key of {name}", defs):
+                return found
             if key not in known and extra is False:
                 return f"{name}: there is no {key}; it takes {', '.join(known) or 'nothing'}"
             if found := problem(known.get(key, extra if isinstance(extra, dict) else {}), item, key, defs):
@@ -116,10 +134,14 @@ def problem(schema: dict[str, Any], value: Any, name: str, defs: dict[str, Any])
     return None
 
 
-def unchecked(schema: dict[str, Any]) -> set[str]:
-    """The keywords of ``schema`` that problem() would pass over."""
+def unchecked(schema: dict[str, Any], defs: dict[str, Any]) -> set[str]:
+    """What in ``schema`` problem() would pass over or fail on: its unknown keywords, and the known ones in a form it does not take."""
+    odd = set(schema) - CHECKED - DESCRIBES
+    odd |= {"type"} if "type" in schema and not set(types(schema)) <= set(TYPES) else set()
+    odd |= {"items"} if not isinstance(schema.get("items", {}), dict) else set()
+    odd |= {"$ref"} if "$ref" in schema and schema["$ref"] not in {f"#/$defs/{name}" for name in defs} else set()
     inner = [*schema.get("properties", {}).values(), *schema.get("$defs", {}).values(), *schema.get("anyOf", []), *(value for key in ("items", "additionalProperties") if isinstance(value := schema.get(key), dict))]
-    return set(schema) - CHECKED - DESCRIBES | {keyword for part in inner for keyword in unchecked(part)}
+    return odd | {keyword for part in inner for keyword in unchecked(part, defs)}
 
 
 def method(tool: str) -> str:
@@ -135,14 +157,21 @@ def load(name: str, data: dict[str, Any], today: date) -> App:
     spec.loader.exec_module(module)
     [cls] = [value for value in vars(module).values() if isinstance(value, type) and issubclass(value, App) and value.__module__ == spec.name]
     app = cls(data, today)
-    app.check()
+    app.check_state()
     app.connector = connector(folder, data)
     for tool in app.connector["tools"]:
-        if keywords := unchecked(tool["inputSchema"]):
+        schema = tool["inputSchema"]
+        if keywords := unchecked(schema, schema.get("$defs", {})):
             raise ValueError(f"{name}'s {tool['name']} has JSON Schema keywords apps.problem does not check: {sorted(keywords)}")
         if not hasattr(cls, method(tool["name"])) or hasattr(App, method(tool["name"])):
             raise ValueError(f"{name}'s app.py has no method {method(tool['name'])} of its own for its tool {tool['name']}")
-        inspect.signature(getattr(app, method(tool["name"]))).bind(**tool["inputSchema"].get("properties", {}))
+        # It takes every argument, and does with those that are always there.
+        properties, takes = schema.get("properties", {}), inspect.signature(getattr(app, method(tool["name"])))
+        for given in (properties, {key for key, value in properties.items() if key in schema.get("required", []) or "default" in value}):
+            try:
+                takes.bind(**dict.fromkeys(given))
+            except TypeError as error:
+                raise ValueError(f"{name}'s method {method(tool['name'])} does not take its tool's arguments {sorted(given)}: {error}") from error
     return app
 
 
@@ -166,6 +195,8 @@ class Connectors:
     def __init__(self, apps: dict[str, App], folder: Path) -> None:
         self.apps, self.folder = apps, folder
         self.failure: str | None = None
+        # Set once the states are written: a connection a process of the agent still holds changes nothing more.
+        self.closed = False
         # One call at a time, whichever app it is to.
         self.lock = threading.Lock()
 
@@ -188,8 +219,9 @@ class Connectors:
                 server.shutdown()
                 server.server_close()
             with self.lock:
+                self.closed = True
                 for name, app in self.apps.items():
-                    (self.folder / name / "state.json").write_text(json.dumps(app.state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                    (self.folder / name / "state.json").write_text(json.dumps(app.state, indent=2) + "\n", encoding="utf-8")
 
     def handler(self, name: str) -> type[socketserver.StreamRequestHandler]:
         """A connection to the app ``name``: MCP's stdio transport, one JSON-RPC message a line."""
@@ -230,25 +262,35 @@ class Connectors:
         """One tool call, made and logged: MCP's result, an object also as structuredContent, and a text so when the
         tool declares an output schema, as FastMCP wraps it."""
         with self.lock:
+            if self.closed:
+                return {"content": [{"type": "text", "text": "The run has ended"}], "isError": True}
             app = self.apps[name]
+            before = copy.deepcopy(app.state)
             definition = next((known for known in app.connector["tools"] if known["name"] == tool), None)
             structured, failed = None, False
             try:
                 if definition is None:
                     raise ToolError(f"Unknown tool: {tool!r}")
-                if found := problem(definition["inputSchema"], arguments, "arguments", definition["inputSchema"].get("$defs", {})):
+                schema = definition["inputSchema"]
+                known = schema.get("properties", {})
+                given = app.normalize_arguments(definition, arguments) if isinstance(arguments, dict) else arguments
+                # A tool takes the arguments it names and no others, whether or not its schema says so.
+                if found := problem({"type": "object", **schema, "additionalProperties": False}, given, "arguments", schema.get("$defs", {})):
                     raise ToolError(f"Invalid arguments for tool {tool}: {found}")
-                defaults = {key: value["default"] for key, value in definition["inputSchema"].get("properties", {}).items() if "default" in value}
-                output = getattr(app, method(tool))(**defaults | arguments)
-                app.check()
+                output = getattr(app, method(tool))(**{key: value["default"] for key, value in known.items() if "default" in value} | given)
+                app.check_state()
+                if not isinstance(output, str | dict):
+                    raise TypeError(f"it returned {output!r}, neither a text nor an object")
                 text = output if isinstance(output, str) else json.dumps(output, ensure_ascii=False)
                 if "outputSchema" in definition:
                     structured = {"result": output} if isinstance(output, str) else output
             except ToolError as error:
                 text, failed = str(error), True
+                app.state = before
+                app.check_state()
             except Exception as error:
                 self.failure = self.failure or f"the app {name} failed on {tool}: {type(error).__name__}: {error}"
                 text, failed = "Internal error", True
             with (self.folder / name / "calls.jsonl").open("a", encoding="utf-8") as log:
-                log.write(json.dumps({"tool": tool, "arguments": arguments, "result": text, "is_error": failed}, ensure_ascii=False) + "\n")
+                log.write(json.dumps({"tool": tool, "arguments": arguments, "result": text, "is_error": failed}) + "\n")
         return {"content": [{"type": "text", "text": text}], **({} if structured is None else {"structuredContent": structured}), "isError": failed}

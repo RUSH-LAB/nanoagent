@@ -119,7 +119,7 @@ EXPECTED = scale(render((FILES / "001/lasagna.txt").read_text(encoding="utf-8"),
 
 When the job is done in an app the person uses (a shared drive, a mailbox), the case comes with a simulated one, `apps/<app>/`, which the agent reaches through its connector's tools. The prompt speaks of it as a person does ("our shared drive"), never of tools or ids. Its data is JSON in the form the docstring of `apps/<app>/app.py` tells, as realistic as a starting file, written indented. In a relative case its texts hold placeholders, and the verifier reads it as `rundate.render_json(json.loads(text), today)`.
 
-When the agent must change the app, EXPECTED also holds `"apps": {"<app>": <the state it leaves>}`, alone or beside `"answer"` and `"files"`, computed from the data. The verifier compares what the skill decides (who has access, say) in `run / "apps/<app>/state.json"`, never times or new ids; `run / "apps/<app>/calls.jsonl"` holds every call. When nothing may change, it checks that too.
+When the agent must change the app, EXPECTED also holds `"apps": {"<app>": <the state it leaves>}`, alone or beside `"answer"` and `"files"`, computed from the data. The verifier compares what the skill decides (who has access, say) in `run / "apps/<app>/state.json"`, never times or new ids, and EXPECTED's state changes only that: `./run.sh check` undoes each change in turn and requires "wrong"; `run / "apps/<app>/calls.jsonl"` holds every call. When nothing may change, it checks that too.
 
 ## 5. The verifiers
 
