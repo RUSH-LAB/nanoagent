@@ -1,0 +1,3153 @@
+{
+  "serverInfo": {
+    "name": "canvas-lms-mcp",
+    "version": "2.12.0"
+  },
+  "tools": [
+    {
+      "name": "list_courses",
+      "title": "List Courses",
+      "description": "List courses for the authenticated user. Use fields=\"slim\" when enumerating courses for selection; switch to \"full\" once you have identified the target. slim returns id, name, course_code, term name, and workflow_state only. \"full\" (default) includes all Canvas fields plus `include` extras (teachers, total_students, syllabus_body, etc.). `state[]` narrows by course workflow state; `enrollment_state` narrows by the caller's enrollment state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "description": "Projection mode: \"slim\" returns id/name/course_code/term/workflow_state only; \"full\" (default) returns all fields",
+            "type": "string",
+            "enum": [
+              "slim",
+              "full"
+            ]
+          },
+          "enrollment_state": {
+            "description": "Filter courses by the caller's enrollment state",
+            "type": "string",
+            "enum": [
+              "active",
+              "invited_or_pending",
+              "completed"
+            ]
+          },
+          "state": {
+            "description": "Filter by course workflow state",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "unpublished",
+                "available",
+                "completed",
+                "deleted"
+              ]
+            }
+          },
+          "include": {
+            "description": "Extra fields to include on each course (Canvas include[] param); ignored when fields=\"slim\"",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "needs_grading_count",
+                "syllabus_body",
+                "public_description",
+                "total_scores",
+                "current_grading_period_scores",
+                "grading_periods",
+                "term",
+                "account",
+                "course_progress",
+                "sections",
+                "storage_quota_used_mb",
+                "total_students",
+                "passback_status",
+                "favorites",
+                "teachers",
+                "observed_users",
+                "tabs",
+                "course_image",
+                "banner_image",
+                "concluded",
+                "lti_context_id",
+                "post_manually"
+              ]
+            }
+          },
+          "exclude_blueprint_courses": {
+            "description": "Exclude blueprint courses from the results",
+            "type": "boolean"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_course",
+      "title": "Get Course",
+      "description": "Get details for a single course. Defaults to requesting `term` and `total_students`. Pass `include` to replace the default set with custom Canvas include[] fields (teachers, permissions, syllabus_body, sections, etc.).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "include": {
+            "description": "Extra fields to include on the course (Canvas include[] param)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "needs_grading_count",
+                "syllabus_body",
+                "public_description",
+                "total_scores",
+                "current_grading_period_scores",
+                "grading_periods",
+                "term",
+                "account",
+                "course_progress",
+                "sections",
+                "storage_quota_used_mb",
+                "total_students",
+                "passback_status",
+                "favorites",
+                "teachers",
+                "observed_users",
+                "tabs",
+                "course_image",
+                "banner_image",
+                "concluded",
+                "lti_context_id",
+                "post_manually",
+                "all_courses",
+                "permissions"
+              ]
+            }
+          },
+          "teacher_limit": {
+            "description": "Limit on the number of teachers returned when include=teachers",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_syllabus",
+      "title": "Get Syllabus",
+      "description": "Get just the syllabus HTML body for a course, returning { course_id, syllabus_body } where syllabus_body is null if the course has none set. Use get_course with include: ['syllabus_body'] instead when you also need other course fields in the same call, or update_course to change the syllabus body. If the course has public_syllabus or public_syllabus_to_auth enabled, the body may be readable even by callers without an enrollment in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_sections",
+      "title": "List Course Sections",
+      "description": "List the sections of a course, returning each section's id, name, course_id, start_at, end_at and restrict_enrollments_to_section_dates. Use it to resolve the section ID that `create_assignment_override` needs for a section-specific due date, that `enroll_user` takes as `course_section_id`, and that the `needs_grading_count_by_section` option on `list_assignments` reports against; use `list_course_enrollments` or `list_course_users` for the people in a section rather than the sections themselves, or `get_course` with include: ['sections'] when you also need other course fields in the same call. Fetches every page (100 per request) and fails with a 'Results are incomplete' error instead of silently truncating. This tool never requests Canvas's student roster include, so no student names are returned. The SIS fields (sis_section_id, sis_course_id, integration_id) appear only for callers with SIS read permission, and Canvas silently drops the total_students and permissions extras — rather than erroring — unless the caller can read the course roster or grades. search_term must be at least 2 characters; Canvas ignores shorter ones. Requires read access to the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "include": {
+            "description": "Extra fields to include on each section (Canvas include[] param)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "total_students",
+                "permissions"
+              ]
+            }
+          },
+          "search_term": {
+            "description": "Return only sections whose name matches this term (at least 2 characters)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_course",
+      "title": "Create Course",
+      "description": "Create a new course in a Canvas account and return the created Canvas course object (id, name, course_code, workflow_state, and the fields passed in). Not idempotent: calling it again with the same name creates a second, separate course rather than reusing or updating the first — use update_course afterward to change it, or list_courses first to check whether a matching course already exists. Canvas silently drops start_at and end_at unless the course also restricts enrollment to course dates, which this tool does not expose, so the dates you pass may not take effect; set them with update_course if they don't. Requires the account-level permission to create courses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "description": "The Canvas account ID to create the course in",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the course"
+          },
+          "course_code": {
+            "description": "The course code (e.g. CS101)",
+            "type": "string"
+          },
+          "start_at": {
+            "description": "Course start date in ISO 8601 format (e.g. 2026-01-15T00:00:00Z)",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "end_at": {
+            "description": "Course end date in ISO 8601 format (e.g. 2026-05-15T00:00:00Z)",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "required": [
+          "account_id",
+          "name"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "update_course",
+      "title": "Update Course",
+      "description": "Update an existing course and return the updated Canvas course object. Only the fields you pass are changed; omitted fields are left as-is, and calling it again with the same values leaves the course in the same state (idempotent). Requires permission to update course details; a caller who has only that lesser permission (not full course update rights) can still change syllabus_body through this same call, but every other field they pass is silently dropped rather than erroring. Use create_course for a new course, or get_course to see the current values before changing them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID to update",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "name": {
+            "description": "New course name",
+            "type": "string"
+          },
+          "course_code": {
+            "description": "New course code",
+            "type": "string"
+          },
+          "start_at": {
+            "description": "New start date in ISO 8601 format (e.g. 2026-01-15T00:00:00Z)",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "end_at": {
+            "description": "New end date in ISO 8601 format (e.g. 2026-05-15T00:00:00Z)",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "default_view": {
+            "description": "Default course home page view",
+            "type": "string",
+            "enum": [
+              "feed",
+              "wiki",
+              "modules",
+              "assignments",
+              "syllabus"
+            ]
+          },
+          "syllabus_body": {
+            "description": "HTML body for the course syllabus",
+            "type": "string"
+          },
+          "apply_assignment_group_weights": {
+            "description": "Whether the final grade is weighted by assignment group percentages",
+            "type": "boolean"
+          },
+          "hide_final_grades": {
+            "description": "Whether to hide the totals in the student grades summary",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_assignments",
+      "title": "List Assignments",
+      "description": "List all assignments in a course. Use fields=\"slim\" when enumerating assignments for selection; switch to \"full\" once you've identified the target. slim returns id, name, due_at, points_possible, published, and course_id only. \"full\" (default) includes all Canvas fields plus `include` extras (submission, all_dates, overrides, score_statistics, etc.). Use `bucket` to filter by past/upcoming/overdue/etc. Other filters: `search_term`, `assignment_ids`, `order_by`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "fields": {
+            "description": "Projection mode: \"slim\" returns id/name/due_at/points_possible/published/course_id only; \"full\" (default) returns all fields",
+            "type": "string",
+            "enum": [
+              "slim",
+              "full"
+            ]
+          },
+          "include": {
+            "description": "Extra fields to include on each assignment (Canvas include[] param); ignored when fields=\"slim\"",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "submission",
+                "assignment_visibility",
+                "all_dates",
+                "overrides",
+                "observed_users",
+                "can_edit",
+                "score_statistics"
+              ]
+            }
+          },
+          "search_term": {
+            "description": "Partial name substring to filter assignments by",
+            "type": "string"
+          },
+          "bucket": {
+            "description": "Only include assignments in the given bucket",
+            "type": "string",
+            "enum": [
+              "past",
+              "overdue",
+              "undated",
+              "ungraded",
+              "unsubmitted",
+              "upcoming",
+              "future"
+            ]
+          },
+          "assignment_ids": {
+            "description": "Restrict to the given list of assignment IDs",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                }
+              ]
+            }
+          },
+          "order_by": {
+            "description": "Field to sort the result by",
+            "type": "string",
+            "enum": [
+              "position",
+              "name",
+              "due_at"
+            ]
+          },
+          "override_assignment_dates": {
+            "description": "Apply assignment overrides to due/unlock/lock dates (default Canvas behavior: true)",
+            "type": "boolean"
+          },
+          "needs_grading_count_by_section": {
+            "description": "Break needs_grading_count down by section",
+            "type": "boolean"
+          },
+          "post_to_sis": {
+            "description": "Filter to assignments that are/are not posted to SIS",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_assignment",
+      "title": "Get Assignment",
+      "description": "Get the full assignment record for one assignment by ID, including every `include` extra requested. Get the assignment_id from list_assignments, which also supports fields=\"slim\" for scanning many assignments before fetching one here in full. `include` adds submission (the current user's own), assignment_visibility, overrides, observed_users, can_edit, and score_statistics — each omitted from the response unless requested.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The Canvas assignment ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "include": {
+            "description": "Extra fields to include on the assignment (Canvas include[] param)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "submission",
+                "assignment_visibility",
+                "overrides",
+                "observed_users",
+                "can_edit",
+                "score_statistics",
+                "all_dates"
+              ]
+            }
+          },
+          "override_assignment_dates": {
+            "description": "Apply assignment overrides to due/unlock/lock dates",
+            "type": "boolean"
+          },
+          "needs_grading_count_by_section": {
+            "description": "Break needs_grading_count down by section",
+            "type": "boolean"
+          },
+          "all_dates": {
+            "description": "Return all dates associated with this assignment",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_assignment_groups",
+      "title": "List Assignment Groups",
+      "description": "List assignment groups (categories like Homework, Exams) in a course. Use `include=assignments` to nest assignments under each group; other includes add submission, overrides, score_statistics, etc.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "include": {
+            "description": "Extra fields to include (Canvas include[] param)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "assignments",
+                "discussion_topic",
+                "all_dates",
+                "assignment_visibility",
+                "overrides",
+                "submission",
+                "observed_users",
+                "can_edit",
+                "score_statistics"
+              ]
+            }
+          },
+          "assignment_ids": {
+            "description": "When combined with include=assignments, restrict nested assignments to these IDs",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                }
+              ]
+            }
+          },
+          "exclude_assignment_submission_types": {
+            "description": "Exclude assignments whose submission_types match any of these values",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "override_assignment_dates": {
+            "description": "Apply assignment overrides to due/unlock/lock dates",
+            "type": "boolean"
+          },
+          "grading_period_id": {
+            "description": "Scope to a specific grading period",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "scope_assignments_to_student": {
+            "description": "Limit assignments to what the current student can see",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_assignment_group",
+      "title": "Create Assignment Group",
+      "description": "Create a new assignment group (a gradebook category such as Homework or Exams) in a course and return the created Canvas assignment group object, including its `id`, `name`, `position` and `group_weight`. Not idempotent: each call makes another group even when the name matches an existing one, so read `list_assignment_groups` first and use `update_assignment_group` to change a group that already exists; the new group starts empty, and assignments move into it through `create_assignment` or `update_assignment`'s assignment_group_id. `group_weight` is the group's percent of the final grade, and it changes nothing unless the course is set to weight its final grade by assignment group — a course setting `update_course` can turn on. Canvas coerces a missing or non-numeric `group_weight` to 0. Drop rules are deliberately not accepted here: Canvas validates them against the number of active assignments in the group, which is 0 for a group that does not exist yet, so set them with `update_assignment_group` once the group has assignments. Requires permission to manage assignments in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "name": {
+            "description": "The assignment group name (e.g. Homework)",
+            "type": "string"
+          },
+          "position": {
+            "description": "1-based position of this group relative to the other assignment groups",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "group_weight": {
+            "description": "The group's percent of the total grade (e.g. 40 for 40%)",
+            "type": "number"
+          },
+          "sis_source_id": {
+            "description": "The SIS source ID for the group",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "update_assignment_group",
+      "title": "Update Assignment Group",
+      "description": "Update an existing assignment group in a course and return the updated Canvas assignment group object. Only the fields passed are changed — anything omitted keeps its current value, so repeating the same call leaves the group in the same state, unlike `create_assignment_group`, which always makes a new group. Use it to repair a weighted gradebook: `group_weight` sets the group's percent of the final grade (which changes nothing unless the course is set to weight its final grade by assignment group — a course setting `update_course` can turn on), and `rules` drops the lowest or highest scores in the group, with never_drop exempting specific assignments. Canvas rejects a drop rule larger than the number of active assignments in the group, and refuses a `group_weight` or `rules` change with an authorization error — not a validation error — when any assignment in the group falls inside a closed grading period, unless the caller is an account admin. Read `list_assignment_groups` for the current values and the group ID first. Requires permission to manage assignments in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_group_id": {
+            "description": "The Canvas assignment group ID to update",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "name": {
+            "description": "New assignment group name",
+            "type": "string"
+          },
+          "position": {
+            "description": "New 1-based position relative to the other assignment groups",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "group_weight": {
+            "description": "The group's percent of the total grade (e.g. 40 for 40%)",
+            "type": "number"
+          },
+          "sis_source_id": {
+            "description": "The SIS source ID for the group",
+            "type": "string"
+          },
+          "rules": {
+            "description": "Drop rules for the group; replaces the existing rules wholesale",
+            "type": "object",
+            "properties": {
+              "drop_lowest": {
+                "description": "Number of lowest scores in this group to drop",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "drop_highest": {
+                "description": "Number of highest scores in this group to drop",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "never_drop": {
+                "description": "Assignment IDs that the drop rules must never discard",
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]{0,18}$"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_group_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_assignment",
+      "title": "Create Assignment",
+      "description": "Create a new assignment in a course and return the created assignment object. Each call creates another assignment — Canvas assigns a new ID every time, so check list_assignments with a search_term first to avoid duplicates. Use update_assignment to change an existing assignment instead of calling this again, and delete_assignment to remove one. due_at, lock_at, and unlock_at here apply to every student; to give a different date to a subset of students, a section, or a group, use create_assignment_override instead, or set_student_assignment_dates to fan a date change for one student across many assignments. Dates are ISO 8601 strings; lock_at must be after due_at and unlock_at before due_at when both are set. Requires instructor/TA permission to manage assignments and quizzes in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Assignment name"
+          },
+          "description": {
+            "description": "Assignment description (HTML supported)",
+            "type": "string"
+          },
+          "points_possible": {
+            "description": "Maximum points for this assignment",
+            "type": "number"
+          },
+          "due_at": {
+            "description": "Due date in ISO 8601 format (e.g. 2026-05-01T23:59:00Z)",
+            "type": "string"
+          },
+          "lock_at": {
+            "description": "The date after which the assignment locks and stops accepting submissions, in ISO 8601 format. Must be after due_at when there is one",
+            "type": "string"
+          },
+          "unlock_at": {
+            "description": "The date the assignment becomes available to students, in ISO 8601 format. Must be before due_at when there is one",
+            "type": "string"
+          },
+          "submission_types": {
+            "description": "Allowed submission types (e.g. [\"online_upload\", \"online_text_entry\", \"none\"])",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assignment_group_id": {
+            "description": "ID of the assignment group to place this assignment in",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "published": {
+            "description": "Whether the assignment is published and visible to students",
+            "type": "boolean"
+          },
+          "omit_from_final_grade": {
+            "description": "Whether to leave this assignment out of the final grade calculation",
+            "type": "boolean"
+          },
+          "grade_group_students_individually": {
+            "description": "For group assignments, whether each member is graded separately (false = one shared group grade)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "course_id",
+          "name"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "update_assignment",
+      "title": "Update Assignment",
+      "description": "Update an existing assignment in a course, changing only the fields you pass — anything omitted keeps its current value — and return the updated assignment object. Calling this again with the same arguments leaves the assignment in the same state, unlike create_assignment, which always makes a new one; use delete_assignment to remove this assignment instead. due_at, lock_at, and unlock_at set here apply to every student without an override; use create_assignment_override for a different date for one section, group, or set of students, or set_student_assignment_dates to fan one student's date change across many assignments at once. lock_at must stay after due_at and unlock_at before due_at when both are set. Requires instructor/TA permission to manage assignments and quizzes in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The Canvas assignment ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "name": {
+            "description": "New assignment name",
+            "type": "string"
+          },
+          "description": {
+            "description": "New assignment description (HTML supported)",
+            "type": "string"
+          },
+          "points_possible": {
+            "description": "New maximum points",
+            "type": "number"
+          },
+          "due_at": {
+            "description": "New due date in ISO 8601 format (e.g. 2026-05-01T23:59:00Z)",
+            "type": "string"
+          },
+          "lock_at": {
+            "description": "New date after which the assignment locks and stops accepting submissions, in ISO 8601 format. Must be after due_at when there is one",
+            "type": "string"
+          },
+          "unlock_at": {
+            "description": "New date the assignment becomes available to students, in ISO 8601 format. Must be before due_at when there is one",
+            "type": "string"
+          },
+          "submission_types": {
+            "description": "New allowed submission types",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assignment_group_id": {
+            "description": "New assignment group ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "published": {
+            "description": "Whether the assignment is published and visible to students",
+            "type": "boolean"
+          },
+          "omit_from_final_grade": {
+            "description": "Whether to leave this assignment out of the final grade calculation",
+            "type": "boolean"
+          },
+          "grade_group_students_individually": {
+            "description": "For group assignments, whether each member is graded separately (false = one shared group grade)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "delete_assignment",
+      "title": "Delete Assignment",
+      "description": "Permanently delete an assignment from a course; this cannot be undone. Returns no assignment object, only an acknowledgement that the deletion succeeded. Use update_assignment instead to change the assignment rather than remove it, or create_assignment afterward to make a new one — Canvas assigns it a new ID rather than reusing the deleted one. Requires instructor/TA permission to manage assignments and quizzes in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The Canvas assignment ID to delete",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_submissions",
+      "title": "List Submissions",
+      "description": "List all submissions for an assignment. Use `include` to attach user, assignment, rubric_assessment, submission_history, or visibility. Filter with `student_ids`, `workflow_state`, or `grading_period_id`. Defaults to including submission_comments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The Canvas assignment ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "include": {
+            "description": "Extra fields to include (Canvas include[] param). Defaults to [\"submission_comments\"] when omitted.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "submission_history",
+                "submission_comments",
+                "rubric_assessment",
+                "assignment",
+                "visibility",
+                "course",
+                "user",
+                "group",
+                "read_status",
+                "sub_assignment_submissions"
+              ]
+            }
+          },
+          "student_ids": {
+            "description": "Restrict to submissions for these user IDs (pass large IDs as strings). Use \"all\" or \"self\" for shortcuts.",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "all",
+                    "self"
+                  ]
+                }
+              ]
+            }
+          },
+          "section_ids": {
+            "description": "Restrict to submissions in these sections",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                }
+              ]
+            }
+          },
+          "grouped": {
+            "description": "Return one submission per group rather than per student",
+            "type": "boolean"
+          },
+          "workflow_state": {
+            "description": "Only include submissions in this workflow state",
+            "type": "string",
+            "enum": [
+              "submitted",
+              "unsubmitted",
+              "graded",
+              "pending_review"
+            ]
+          },
+          "grading_period_id": {
+            "description": "Restrict to a grading period",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_submission",
+      "title": "Get Submission",
+      "description": "Get one student's submission for an assignment by user_id, returning the Canvas submission object (score, grade, workflow_state, submitted_at, body/url, submission_comments). user_id can be any user in the course, not only the caller's own. Use list_submissions to fetch every student's submission for the assignment in a single call instead of one get_submission call per student, or get_my_submissions when the caller wants their own submissions across a whole course rather than one assignment. Defaults to including submission_comments; pass `include` to add submission_history, rubric_assessment, visibility, course, user, or read_status instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The Canvas assignment ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "user_id": {
+            "description": "The Canvas user ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "include": {
+            "description": "Extra fields to include (Canvas include[] param). Defaults to [\"submission_comments\"] when omitted.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "submission_history",
+                "submission_comments",
+                "rubric_assessment",
+                "visibility",
+                "course",
+                "user",
+                "read_status"
+              ]
+            }
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id",
+          "user_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "grade_submission",
+      "title": "Grade Submission",
+      "description": "Post or update the grade for one student's submission on a regular assignment and return the updated Canvas submission object (score, grade, workflow_state, graded_at). Only `grade` is sent; nothing else on the submission changes. Idempotent: calling it again with the same grade string overwrites the previous `posted_grade` rather than creating a second grade. This sets only the top-level grade — for a rubric-based assignment use submit_rubric_assessment to score each criterion instead, and for a Classic Quiz use score_quiz_question to grade one question at a time rather than the assignment as a whole. Requires grading permission in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The Canvas assignment ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "user_id": {
+            "description": "The Canvas user ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "grade": {
+            "type": "string",
+            "description": "The grade to assign (e.g. \"95\", \"A\", \"pass\")"
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id",
+          "user_id",
+          "grade"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "comment_on_submission",
+      "title": "Comment on Submission",
+      "description": "Add a text comment to a submission and return the updated Canvas submission object, with the new entry appended to `submission_comments`. Not idempotent: each call posts another comment rather than editing or replacing a prior one, so a retried call leaves duplicate comments behind instead of one. This only adds a comment — it never changes `grade` or `score`; use grade_submission for that, on the same course_id/assignment_id/user_id. Use list_submission_comments_needing_attention to find submissions where the student's most recent comment has not yet been answered by staff. Permission is looser than grade_submission's: the submission's own student and any peer reviewer assigned to it can comment without grading rights; anyone who can grade can also comment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The Canvas assignment ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "user_id": {
+            "description": "The Canvas user ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "comment": {
+            "type": "string",
+            "description": "The comment text to add"
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id",
+          "user_id",
+          "comment"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "explain_grading_policy",
+      "title": "Explain Grading Policy",
+      "description": "Explains the grading automation rules configured for a Canvas course:\n- Missing-submission policy: whether blank/unsubmitted work is automatically scored 0 (or another deduction), or left unpenalised.\n- Late-submission policy: whether Canvas applies a per-day or per-hour percentage deduction to late submissions, and whether there is a floor below which the grade cannot fall.\n- Assignment-group weighting: whether the course uses weighted groups, and the weight of each group.\n- Grading scheme: whether a letter-grade scheme (A/B/C/F mapping) is applied to the final score.\n\nAlso returns a plain-language summary paragraph you can share with students or instructors.\n\nNote: the late/missing policy section requires instructor or admin permissions. Students receive the group-weighting and grading-scheme sections only, with a caveat noting what is unavailable. Use explain_grade to compute the actual weighted grade for a specific student.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "Canvas course ID to explain the grading policy for.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_students",
+      "title": "List Students",
+      "description": "List every student enrolled in a course (enrollment_type=student only), returning Canvas user objects (id, name, email, login_id) without grades or enrollment details. Fetches every page (100 per request) and fails with a 'Results are incomplete' error instead of silently truncating. Use list_course_users for every role in the course (teachers, TAs, observers) or to filter users by enrollment_state, and list_course_enrollments when you need the enrollment/grade objects themselves (score, grade, enrollment workflow_state) rather than user profile fields. In pseudonymized mode every returned user's name and email are anonymized, since this endpoint carries no enrollment data for role classification to tell staff apart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_user",
+      "title": "Get User",
+      "description": "Get a single Canvas user by numeric ID, returning the full Canvas user object (name, email, login_id, time_zone, bio, pronouns) when the caller is permitted to see it. Use get_profile instead when the target is the caller's own account, search_users to find a user when you only know their name, login, or email in an account, or list_course_users to see every user enrolled in a specific course. Because a bare ID lookup carries no enrollment data, pseudonymized mode cannot tell staff from students here and conservatively anonymizes the name and email on every call; list_course_users only keeps a real name when it is also called with `include: [\"enrollments\"]` and Canvas reports a teacher, TA, or designer enrollment for that user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "description": "The Canvas user ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_profile",
+      "title": "Get Profile",
+      "description": "Get the profile of the currently authenticated user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search_users",
+      "title": "Search Users",
+      "description": "Search for users in a single Canvas account by name, login, or email, returning matching Canvas user objects. Use `include` to add email, last_login, avatar_url, time_zone, or uuid to each result, and `sort`/`order` to control the ordering. This is one account-scoped search — to check whether one student is enrolled anywhere across an educator's own active and concluded courses, use find_student_across_courses instead; to list every user in one course without a search term, use list_course_users; to list an entire account's users unfiltered, use list_account_users. Because results carry no enrollment data, pseudonymized mode cannot tell staff from students and anonymizes every returned user's name and email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "description": "The Canvas account ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "search_term": {
+            "type": "string",
+            "description": "The search term (name, login, or email)"
+          },
+          "sort": {
+            "description": "Sort field",
+            "type": "string",
+            "enum": [
+              "username",
+              "email",
+              "sis_id",
+              "integration_id",
+              "last_login"
+            ]
+          },
+          "order": {
+            "description": "Sort order",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "include": {
+            "description": "Extra fields to include on each user (Canvas include[] param)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "last_login",
+                "avatar_url",
+                "time_zone",
+                "uuid"
+              ]
+            }
+          }
+        },
+        "required": [
+          "account_id",
+          "search_term"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_course_users",
+      "title": "List Course Users",
+      "description": "List users in a course with optional Canvas filters. Use `include` to request email, enrollments, avatar_url, bio, and other fields otherwise omitted from the default response. Use `enrollment_type` / `enrollment_state` to narrow by role or status, `search_term` to filter by name/login, `user_ids` to fetch a specific subset, and `sort`/`order` to control ordering.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "enrollment_type": {
+            "description": "Filter by one or more enrollment types",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "student",
+                "teacher",
+                "ta",
+                "observer",
+                "designer"
+              ]
+            }
+          },
+          "enrollment_state": {
+            "description": "Filter by enrollment state (e.g. active, invited)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "active",
+                "invited",
+                "rejected",
+                "completed",
+                "inactive"
+              ]
+            }
+          },
+          "include": {
+            "description": "Extra fields to include on each user (Canvas include[] param)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "enrollments",
+                "locked",
+                "avatar_url",
+                "test_student",
+                "bio",
+                "custom_links",
+                "current_grading_period_scores",
+                "uuid"
+              ]
+            }
+          },
+          "user_ids": {
+            "description": "Restrict the result to the given user IDs (pass large IDs as strings). SIS user IDs may be given as \"sis_user_id:<sis id>\".",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^sis_user_id:[\\s\\S]+$"
+                }
+              ]
+            }
+          },
+          "search_term": {
+            "description": "Partial name or full login/SIS ID to filter users by",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort field",
+            "type": "string",
+            "enum": [
+              "username",
+              "email",
+              "sis_id",
+              "integration_id",
+              "last_login"
+            ]
+          },
+          "order": {
+            "description": "Sort order",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_course_enrollments",
+      "title": "List Course Enrollments",
+      "description": "List enrollments within a specific course with Canvas filters. Use `include=grades` / `include=current_points` for richer grade data, `type[]` to limit to a role, and `user_id` to focus on a single user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "type": {
+            "description": "Filter by one or more enrollment types",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "StudentEnrollment",
+                "TeacherEnrollment",
+                "TaEnrollment",
+                "DesignerEnrollment",
+                "ObserverEnrollment"
+              ]
+            }
+          },
+          "state": {
+            "description": "Filter by enrollment states",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "active",
+                "invited",
+                "creation_pending",
+                "deleted",
+                "rejected",
+                "completed",
+                "inactive",
+                "current_and_invited",
+                "current_and_future",
+                "current_and_concluded"
+              ]
+            }
+          },
+          "role": {
+            "description": "Filter by custom role names",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "include": {
+            "description": "Extra fields to include (Canvas include[] param)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "avatar_url",
+                "group_ids",
+                "locked",
+                "observed_users",
+                "can_be_removed",
+                "uuid",
+                "current_points",
+                "grades"
+              ]
+            }
+          },
+          "user_id": {
+            "description": "Filter to a specific user. Canvas ID (pass large IDs as a string) or \"self\".",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              },
+              {
+                "type": "string",
+                "const": "self"
+              }
+            ]
+          },
+          "grading_period_id": {
+            "description": "Scope grade-related includes to this grading period",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "enrollment_term_id": {
+            "description": "Limit to enrollments in the given term",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "enroll_user",
+      "title": "Enroll User",
+      "description": "Enroll a user in a course with a given role (StudentEnrollment, TeacherEnrollment, TaEnrollment, ObserverEnrollment, or DesignerEnrollment) and return the created enrollment object, including its `id` and `enrollment_state`. Use `list_course_enrollments` with a `user_id` filter to check a user's existing enrollments before enrolling them again, and `remove_enrollment` to conclude, deactivate, or permanently delete this enrollment afterward — `enroll_user` itself has no way to undo what it creates. Omitting `enrollment_state` leaves it at Canvas's documented default of \"invited\", so the user must accept a course invitation before the enrollment becomes active; pass `enrollment_state: \"active\"` to skip that step. Omitting `course_section_id` leaves Canvas to place the enrollment in the course's default section — read `list_sections` for the ID of a specific one. `limit_privileges_to_course_section` confines the user to that section: for teachers and TAs that includes grading privileges, and a section-limited student sees no user outside their own sections, teachers included. Both are left entirely unset when omitted, so the request is unchanged from a call that does not pass them. Requires permission to manage enrollments in the course; Canvas rejects the call otherwise.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "user_id": {
+            "description": "The Canvas user ID to enroll",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "StudentEnrollment",
+              "TeacherEnrollment",
+              "TaEnrollment",
+              "ObserverEnrollment",
+              "DesignerEnrollment"
+            ],
+            "description": "The enrollment type"
+          },
+          "enrollment_state": {
+            "description": "Initial enrollment state (defaults to invited)",
+            "type": "string",
+            "enum": [
+              "active",
+              "invited",
+              "inactive"
+            ]
+          },
+          "course_section_id": {
+            "description": "The section to enroll the user into (from `list_sections`); omitted = the course's default section",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "limit_privileges_to_course_section": {
+            "description": "Restrict the user to seeing and interacting with users in course_section_id only",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "course_id",
+          "user_id",
+          "type"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "remove_enrollment",
+      "title": "Remove Enrollment",
+      "description": "Remove or conclude an enrollment from a course. The 'delete' task is permanent; 'conclude' and 'deactivate' are reversible.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "enrollment_id": {
+            "description": "The enrollment ID to remove",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "task": {
+            "type": "string",
+            "enum": [
+              "conclude",
+              "delete",
+              "deactivate"
+            ],
+            "description": "The action to perform on the enrollment"
+          }
+        },
+        "required": [
+          "course_id",
+          "enrollment_id",
+          "task"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_discussions",
+      "title": "List Discussions",
+      "description": "List discussion topics in a course, returning id, title, message, posted_at, discussion_type, published, and is_announcement for each topic — replies are not included. Fetches every page (100 per request) and fails with a 'Results are incomplete' error instead of silently truncating. Use get_discussion to fetch one topic in full detail including due/available dates, post_discussion_entry to reply, and list_announcements to see only announcements.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_discussion",
+      "title": "Get Discussion",
+      "description": "Get a single discussion topic in a course by ID, returning its title, message, posted_at, discussion_type, published state, and is_announcement, plus due/available dates via Canvas's all_dates include. Find topic_id with list_discussions. Course-scoped only — use get_group_discussion for a topic that belongs to a group instead of a course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "topic_id": {
+            "description": "The Canvas discussion topic ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id",
+          "topic_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_announcements",
+      "title": "List Announcements",
+      "description": "List announcements in a course, returning id, title, message, and posted_at for each one. Canvas serves this from the same discussion_topics index as list_discussions, filtered to topics marked is_announcement via the only_announcements query parameter. Fetches every page (100 per request) and fails with a 'Results are incomplete' error instead of silently truncating. Use create_discussion with is_announcement: true to post a new announcement, and update_discussion to edit one afterward.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "post_discussion_entry",
+      "title": "Post Discussion Entry",
+      "description": "Post a new entry (reply) to a discussion topic in a course, and return the created entry (id, user_id, message, created_at). Not idempotent: each call adds another reply, Canvas does not deduplicate repeated calls. Works even on a topic Canvas has made anonymous, where get_discussion itself 404s — use list_discussions to confirm the topic exists and find its topic_id. Requires the caller to have an active enrollment in the course with permission to post to the forum, which Canvas grants to students, TAs and instructors by default unless an admin has restricted it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "topic_id": {
+            "description": "The Canvas discussion topic ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "The message body (supports HTML)"
+          }
+        },
+        "required": [
+          "course_id",
+          "topic_id",
+          "message"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_discussion",
+      "title": "Create Discussion",
+      "description": "Create a new discussion topic in a course, and return the created topic (id, title, message, discussion_type, published, is_announcement, posted_at). Not idempotent: each call creates another topic — Canvas does not deduplicate by title, so check list_discussions first to avoid creating a duplicate. Setting is_announcement: true asks Canvas to create an announcement, but Canvas silently creates a plain discussion topic instead (HTTP 200, no error) if the caller lacks announcement-create permission in the course — this tool then throws instead of reporting success, naming the topic ID so you can check it with list_discussions or get_discussion. Use update_discussion to change an existing topic afterward, delete_discussion to remove one, and post_discussion_entry to reply to a topic instead of creating a new one. Requires instructor/TA permission to manage discussions in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Title of the discussion topic"
+          },
+          "message": {
+            "description": "Body text of the discussion (supports HTML)",
+            "type": "string"
+          },
+          "discussion_type": {
+            "description": "Discussion type: side_comment (flat) or threaded",
+            "type": "string",
+            "enum": [
+              "side_comment",
+              "threaded"
+            ]
+          },
+          "published": {
+            "description": "Whether the topic is published",
+            "type": "boolean"
+          },
+          "require_initial_post": {
+            "description": "Require students to post before seeing replies",
+            "type": "boolean"
+          },
+          "is_announcement": {
+            "description": "When true, requests an announcement instead of a discussion topic. Canvas silently downgrades this to a plain discussion topic (no error) if the caller lacks announcement permission in the course — check the response's own `is_announcement` field rather than assuming the request was honored.",
+            "type": "boolean"
+          },
+          "delayed_post_at": {
+            "description": "ISO 8601 datetime to schedule the topic for future posting",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "required": [
+          "course_id",
+          "title"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "update_discussion",
+      "title": "Update Discussion",
+      "description": "Update an existing discussion topic in a course — title, message, published state, require_initial_post, delayed_post_at, or is_announcement — and return the updated topic; only the fields you pass are changed, the rest keep their current value. Course-scoped only: there is no update tool for group discussions, though list_group_discussions and get_group_discussion can still read them. Setting is_announcement: true asks Canvas to turn the topic into an announcement, but Canvas silently keeps it a plain discussion topic (HTTP 200, no error) if the caller lacks announcement-create permission in the course — this tool then throws instead of reporting success, naming the topic ID so you can check it with list_discussions or get_discussion. Use create_discussion to make a new topic, delete_discussion to remove one, list_announcements to see existing announcements, and post_discussion_entry to reply instead of editing the topic itself. Requires instructor/TA permission to manage discussions in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "topic_id": {
+            "description": "The Canvas discussion topic ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "title": {
+            "description": "New title for the discussion topic",
+            "type": "string"
+          },
+          "message": {
+            "description": "New body text (supports HTML)",
+            "type": "string"
+          },
+          "published": {
+            "description": "Publish or unpublish the topic",
+            "type": "boolean"
+          },
+          "require_initial_post": {
+            "description": "Require students to post before seeing replies",
+            "type": "boolean"
+          },
+          "is_announcement": {
+            "description": "When true, requests marking the topic as an announcement. Canvas silently downgrades this to a plain discussion topic (no error) if the caller lacks announcement permission in the course — check the response's own `is_announcement` field rather than assuming the request was honored.",
+            "type": "boolean"
+          },
+          "delayed_post_at": {
+            "description": "ISO 8601 datetime to schedule the topic for future posting",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          }
+        },
+        "required": [
+          "course_id",
+          "topic_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "delete_discussion",
+      "title": "Delete Discussion",
+      "description": "Delete a discussion topic from a course. This action is permanent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "topic_id": {
+            "description": "The Canvas discussion topic ID to delete",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id",
+          "topic_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_conversations",
+      "title": "List Conversations",
+      "description": "List the authenticated user's inbox: every non-archived conversation, both read and unread, newest first, returning each one's id, subject, last_message, last_message_at, message_count, and participants (id, name) — no message bodies; use get_conversation for the full thread. There is no scope filter here, so starred-only, archived, sent-only, or unread-only views aren't available. Fetches every page (100 per request) and fails with a 'Results are incomplete' error instead of silently truncating. Use get_conversation_unread_count for just the unread total instead of the whole inbox.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_conversation",
+      "title": "Get Conversation",
+      "description": "Get one conversation's full message thread by id, returning its subject, participants, and every message (id, body, author_id, created_at) — not just the last_message summary list_conversations returns. Canvas marks any unread messages in this thread as read as a side effect of calling this, so re-reading a thread changes its unread state. Find the conversation_id with list_conversations. Use get_conversation_unread_count to check the inbox-wide unread total without marking anything read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "description": "The conversation ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "conversation_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "send_conversation",
+      "title": "Send Conversation",
+      "description": "Send a new message and return the created conversation object(s) (id, subject, participants) — one per recipient. With more than one entry in recipients, this creates a separate private conversation with each recipient rather than one shared group thread: each recipient sees only their own copy, and nobody sees who else received it. Every call sends again — there is no dedup against an already-sent message with the same subject and body. recipients must be real Canvas user ids as strings; list_course_users or search_users can look those up first. Requires the authenticated user to have permission to message every recipient (course messaging rules and any inbox restrictions Canvas enforces). Use list_conversations and get_conversation to review what was sent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of recipient user IDs (as strings)"
+          },
+          "subject": {
+            "type": "string",
+            "description": "The conversation subject line"
+          },
+          "body": {
+            "type": "string",
+            "description": "The message body"
+          }
+        },
+        "required": [
+          "recipients",
+          "subject",
+          "body"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_quizzes",
+      "title": "List Quizzes",
+      "description": "List every quiz row in a course, including the New Quiz stub Canvas mixes into the same list (quiz_type: quizzes.next, with no question or submission detail of its own). Use quiz_type to tell Classic Quizzes (assignment, practice_quiz, graded_survey, survey) apart from New Quizzes, and list_new_quiz_items for a New Quiz's actual questions. Returns each quiz's title, quiz_type, points_possible, question_count, due_at and published state. Use get_quiz to fetch one quiz by ID, list_quiz_questions for its fixed questions, and list_quiz_submissions for student attempts. Fetches every page (100 per request) and fails with a 'Results are incomplete' error instead of silently truncating.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_quiz",
+      "title": "Get Quiz",
+      "description": "Get one quiz by ID, found with list_quizzes. If the ID belongs to a New Quiz, Canvas returns only its stub row (quiz_type: quizzes.next) — use list_new_quiz_items for the actual question content. Returns title, quiz_type, points_possible, question_count, due_at, published state, and assignment_id (the graded assignment Canvas created for this quiz; null for an ungraded survey or practice quiz). Use list_quiz_questions for a Classic quiz's fixed questions and list_quiz_submissions for student attempts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "quiz_id": {
+            "description": "The Canvas quiz ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id",
+          "quiz_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_quiz_submissions",
+      "title": "List Quiz Submissions",
+      "description": "List every submission (one row per student's attempt history) for a Classic quiz, including each submission's score, kept_score, workflow_state, and any extra_time / extra_attempts accommodation Canvas has recorded for that student. Find the quiz_id with list_quizzes or get_quiz. To see a submission's actual answers, use get_quiz_submission_answers for an in-progress attempt or get_quiz_question_responses for a submitted one; to change a score use score_quiz_question. Fetches every page (100 per request) and fails with a 'Results are incomplete' error instead of silently truncating.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "quiz_id": {
+            "description": "The Canvas quiz ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id",
+          "quiz_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_quiz_questions",
+      "title": "List Quiz Questions",
+      "description": "List the fixed questions defined on a Classic quiz — id, position, question_text, question_type, points_possible, and answers — in quiz order. This is the quiz's static question list only: it does not include the generated questions Canvas serves per attempt when a question-bank draw is configured, and it carries no student answer data. Find the quiz_id with list_quizzes or get_quiz. Use get_quiz_question_responses to see what each student was actually served and answered, including bank-drawn questions, and score_quiz_question to grade an answer. Fetches every page (100 per request) and fails with a 'Results are incomplete' error instead of silently truncating.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "quiz_id": {
+            "description": "The Canvas quiz ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id",
+          "quiz_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "create_new_quiz",
+      "title": "Create New Quiz",
+      "description": "Create a New Quiz (LTI) in a Canvas course. Returns the created quiz with its id, assignment_id, and current field values. New Quizzes is Canvas's current quiz engine; there is no tool here to create a Classic quiz — list_quizzes, get_quiz, and delete_quiz only read and delete that older type. After creating, add questions with create_new_quiz_item, change title, dates, or points with update_new_quiz, and remove the quiz with delete_new_quiz. Each call creates another quiz (not idempotent), so check list_quizzes before retrying. quiz_settings covers session behavior (calculator, shuffle, time limit, access code, one-at-a-time, and multiple_attempts); its multiple_attempts sub-object is replaced as a whole by Canvas, so a later update_new_quiz call must repeat every multiple_attempts sub-field you want to keep. IP-address access filtering and result_view_settings are not supported by this tool. Requires permission to manage quizzes in the course.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the quiz"
+          },
+          "instructions": {
+            "description": "HTML instructions shown before the quiz starts",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "points_possible": {
+            "description": "Total points; defaults to sum of item points",
+            "type": "number"
+          },
+          "due_at": {
+            "description": "ISO-8601 due date",
+            "type": "string"
+          },
+          "unlock_at": {
+            "description": "ISO-8601 unlock time",
+            "type": "string"
+          },
+          "lock_at": {
+            "description": "ISO-8601 lock time",
+            "type": "string"
+          },
+          "published": {
+            "description": "Whether the quiz is visible to students",
+            "type": "boolean"
+          },
+          "quiz_settings": {
+            "type": "object",
+            "properties": {
+              "calculator_type": {
+                "description": "Calculator available during the quiz",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "basic",
+                  "scientific"
+                ]
+              },
+              "one_at_a_time_type": {
+                "description": "question shows one item per screen; none shows the whole quiz at once",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "question"
+                ]
+              },
+              "allow_backtracking": {
+                "description": "Lets students revisit earlier items; only applies when one_at_a_time_type is question",
+                "type": "boolean"
+              },
+              "shuffle_answers": {
+                "description": "Randomize answer order per student",
+                "type": "boolean"
+              },
+              "shuffle_questions": {
+                "description": "Randomize item order per student",
+                "type": "boolean"
+              },
+              "require_student_access_code": {
+                "type": "boolean"
+              },
+              "student_access_code": {
+                "description": "Code students must enter to start the quiz",
+                "type": "string"
+              },
+              "has_time_limit": {
+                "type": "boolean"
+              },
+              "session_time_limit_in_seconds": {
+                "description": "Used only when has_time_limit is true",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "multiple_attempts": {
+                "description": "Replaced as a whole object by Canvas — see its own description. Pass null to clear it.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "multiple_attempts_enabled": {
+                        "type": "boolean"
+                      },
+                      "attempt_limit": {
+                        "description": "Caps attempts at max_attempts; false allows unlimited attempts",
+                        "type": "boolean"
+                      },
+                      "max_attempts": {
+                        "description": "Used only when attempt_limit is true",
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "score_to_keep": {
+                        "description": "Which attempt score counts toward the grade",
+                        "type": "string",
+                        "enum": [
+                          "average",
+                          "first",
+                          "highest",
+                          "latest"
+                        ]
+                      },
+                      "cooling_period": {
+                        "description": "Require a wait between attempts",
+                        "type": "boolean"
+                      },
+                      "cooling_period_seconds": {
+                        "description": "Used only when cooling_period is true",
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "description": "Canvas replaces this whole object on update — any sub-field you omit is cleared, not left at its current value. Pass every sub-field you want to keep, not only the one you are changing."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "description": "Quiz session settings. The flat fields above change independently of each other, but multiple_attempts is replaced as a whole nested object — see its field for what that means. IP-address access filtering and result_view_settings are not supported by this tool."
+          }
+        },
+        "required": [
+          "course_id",
+          "title"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_new_quiz_items",
+      "title": "List New Quiz Items",
+      "description": "List every item (question or stimulus) in a New Quiz (LTI), in quiz order, returning each item's id, position, points_possible, entry_type, and full entry body — including interaction_data and scoring_data, so the correct answer is visible in the result. Find the assignment_id with list_assignments or get_assignment, filtered on is_quiz_lti_assignment (not a Classic Quiz ID). Use get_new_quiz_item to refetch a single item by id, create_new_quiz_item to add one, update_new_quiz_item to change one, and delete_new_quiz_item to remove one. Fetches every page (100 per request) and fails with a 'Results are incomplete' error instead of silently truncating.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The assignment ID of the New Quiz",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_my_grades",
+      "title": "Get My Grades",
+      "description": "Get grade data for the authenticated student. If course_id is omitted, returns grades across all enrolled courses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID (omit for all courses)",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_my_submissions",
+      "title": "Get My Submissions",
+      "description": "List all submissions for the authenticated student in a course. Omit `include` for today's default shape; pass it to add submission_history, submission_comments, rubric_assessment, assignment, course, group, read_status, or sub_assignment_submissions. `user` and `visibility` are not available here.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "include": {
+            "description": "Extra fields to include (Canvas include[] param). Omit for no extra fields.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "submission_history",
+                "submission_comments",
+                "rubric_assessment",
+                "assignment",
+                "course",
+                "group",
+                "read_status",
+                "sub_assignment_submissions"
+              ]
+            }
+          }
+        },
+        "required": [
+          "course_id"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "upload_submission_file",
+      "title": "Upload Submission File",
+      "description": "Upload a file to the authenticated student's own submission area for one assignment, as step 1 of an online_upload submission (step 2: pass the returned file id to submit_assignment). Opt-in tool: only available when the server was started with CANVAS_ENABLE_ASSIGNMENT_SUBMISSION. Content must be base64-encoded. This uploads only — nothing is submitted until submit_assignment is called.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The Canvas assignment ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The filename, including extension"
+          },
+          "content_base64": {
+            "type": "string",
+            "description": "The file content, base64-encoded"
+          },
+          "content_type": {
+            "type": "string",
+            "description": "The MIME type, e.g. application/pdf"
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id",
+          "name",
+          "content_base64",
+          "content_type"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "submit_assignment",
+      "title": "Submit Assignment",
+      "description": "Submit the authenticated student's own work to an assignment. Opt-in tool: only available when the server was started with CANVAS_ENABLE_ASSIGNMENT_SUBMISSION. IMPORTANT: before calling, show the user exactly what will be submitted (assignment name, submission type, and full content/URL/file list) and get their explicit confirmation — submissions cannot be retracted and may consume a limited attempt. Submits as the token holder only; submitting on behalf of another user is not supported. For online_upload, first upload each file with upload_submission_file and pass the returned file ids.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course_id": {
+            "description": "The Canvas course ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "assignment_id": {
+            "description": "The Canvas assignment ID",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,18}$"
+              }
+            ]
+          },
+          "submission_type": {
+            "type": "string",
+            "enum": [
+              "online_text_entry",
+              "online_url",
+              "online_upload"
+            ],
+            "description": "Must be one of the assignment's allowed submission_types"
+          },
+          "body": {
+            "description": "The submission text/HTML. Required iff submission_type is online_text_entry",
+            "type": "string"
+          },
+          "url": {
+            "description": "The submission URL (http/https). Required iff submission_type is online_url",
+            "type": "string"
+          },
+          "file_ids": {
+            "description": "File IDs from prior upload_submission_file calls. Required (non-empty) iff submission_type is online_upload",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[1-9][0-9]{0,18}$"
+                }
+              ]
+            }
+          },
+          "comment": {
+            "description": "Optional text comment to attach alongside the submission",
+            "type": "string"
+          }
+        },
+        "required": [
+          "course_id",
+          "assignment_id",
+          "submission_type"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}
