@@ -169,7 +169,7 @@ Kept apart, though one could argue for joining: 163 Mail (not Gmail), Claw-Eval'
 
 ## Rows without a simulation of ours
 
-The user decided these on 25 December 2026. `simulated-apps/last-six-plan.md` has the sizes, costs and licences.
+Decided on 25 December 2026.
 
 | Row | Decision |
 |---|---|
