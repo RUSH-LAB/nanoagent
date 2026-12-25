@@ -14,13 +14,14 @@ which is archived. generateImageUrl is left out: a link to an OpenRouter picture
   * width and height are multiples of 16 from 256 to 2048, at most 4 million pixels, which FLUX.2 makes as asked (openrouter.ai/docs).
 
 The key is OPENROUTER_API_KEY of the benchmark's own process: it is in no answer, error or state. A request that could
-pass the spending limit is refused before it is sent; any other failure of the service fails the run, with no repeat and
-no other model.
+pass the spending limit is refused before it is sent; any other failure of the service fails the run, with no other
+model. Only a request whose connection breaks before an answer begins is sent again, as benchmark/proxy.py does, up to 3
+times, and counts at its highest price in the limit.
 
 The data: ``live`` {``most_usd``, the most all requests of a run may cost; ``text`` and ``audio``, each {``model``,
 ``provider`` (OpenRouter's tag), ``usd_per_million`` {input, output}, its list prices, ``max_output_tokens``}; ``image``
 {``model``, ``provider``, ``usd_first_megapixel`` of the picture made and ``usd_next_megapixel``, for each further one made or
-read}}; and ``calls``, which a case leaves out: {tool, request as sent, answer, cost_usd, generation_id}, apart from the cost
+read}}; and ``calls``, which a case leaves out: {tool, request as sent, answer, cost_usd, generation_id, resent}, apart from the cost
 of the agent's own model. The answer of a picture is {file, form, width, height, bytes, sha256}, and so is each of the
 ``input_files`` in the request of an edit; of speech {file, seconds, bytes, sha256, transcript, cut_off}; of text {text,
 finish_reason, model}. ``live`` marks a live task.
@@ -39,6 +40,7 @@ import wave
 from collections.abc import Callable
 
 from apps import App, ToolError, problem
+from proxy import RESENDS, Response, Unanswered
 
 SECONDS = 300  # that the service may be silent
 SLACK = 1e-9  # USD, more than sums of prices are off by
@@ -53,7 +55,8 @@ def shape(needed: dict, maybe: dict) -> dict:
 
 COUNT, ANY = {"type": "integer", "minimum": 1}, {"type": "object"}
 TOKENS = {"model": MODEL, "provider": TEXT, "usd_per_million": shape({"input": MONEY, "output": MONEY}, {}), "max_output_tokens": COUNT}
-CALL = shape({"tool": TEXT, "request": ANY, "answer": ANY}, {"cost_usd": MONEY, "generation_id": {"type": "string"}})
+RESENT = {"type": "array", "items": shape({"error": TEXT, "most_usd": MONEY}, {})}
+CALL = shape({"tool": TEXT, "request": ANY, "answer": ANY}, {"cost_usd": MONEY, "generation_id": {"type": "string"}, "resent": RESENT})
 CALLS = {"type": "array", "items": CALL}
 
 
@@ -61,15 +64,25 @@ def connect() -> http.client.HTTPSConnection:
     return http.client.HTTPSConnection("openrouter.ai", timeout=SECONDS)
 
 
-def posted(path: str, body: dict, key: str) -> tuple[int, str, bytes]:
-    """The status, generation id and body of OpenRouter's answer to one request, the key cut out."""
-    connection = connect()
-    try:
-        connection.request("POST", f"/api/v1{path}", json.dumps(body), {"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-        response = connection.getresponse()
-        return response.status, response.getheader("X-Generation-Id") or "", response.read().replace(key.strip().encode(), b"[key]")
-    finally:
-        connection.close()
+def posted(path: str, body: dict, key: str, most: float, left: float) -> tuple[int, str, bytes, list[dict]]:
+    """The status, generation id and body of OpenRouter's answer to one request, the key cut out, and the times it was sent before.
+    It is sent again as benchmark/proxy.py does, only when no answer had begun, and while ``left`` pays for every sending."""
+    resent = []
+    while True:
+        connection, sent = connect(), False
+        connection.response_class = Response
+        try:
+            connection.request("POST", f"/api/v1{path}", json.dumps(body), {"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+            sent = True
+            response = connection.getresponse()
+            data = response.read().replace(key.strip().encode(), b"[key]")
+            return response.status, response.getheader("X-Generation-Id") or "", data, resent
+        except (OSError, Unanswered) as error:
+            if (sent and isinstance(error, OSError)) or len(resent) == RESENDS or most * (len(resent) + 2) > left + SLACK:
+                raise
+            resent.append({"error": f"{type(error).__name__}: {error}", "most_usd": most})
+        finally:
+            connection.close()
 
 
 def fault(data: bytes) -> tuple[str, str]:
@@ -82,7 +95,8 @@ def fault(data: bytes) -> tuple[str, str]:
 
 
 def spent(calls: list[dict]) -> float:
-    return sum(call.get("cost_usd", 0) for call in calls)
+    """What the calls cost, a request that broke before an answer at its most, as it may have been charged."""
+    return sum(call.get("cost_usd", 0) + sum(lost["most_usd"] for lost in call.get("resent", [])) for call in calls)
 
 
 def most_usd(using: dict, messages: list[dict], output: int) -> float:
@@ -119,7 +133,7 @@ def measured(data: bytes) -> dict:
     while data[:2] == b"\xff\xd8" and data[at:at + 1] == b"\xff" and at + 9 <= len(data):
         if 0xC0 <= data[at + 1] <= 0xCF and data[at + 1] not in (0xC4, 0xC8, 0xCC):
             return {"form": "jpeg"} | dict(zip(("height", "width"), struct.unpack(">HH", data[at + 5:at + 9]))) | facts
-        at += 2 + int.from_bytes(data[at + 2:at + 4])
+        at += 1 if data[at + 1] == 0xFF else 2 + int.from_bytes(data[at + 2:at + 4])  # any number of FF may come before a marker
     raise ToolError("the file is not a PNG or JPEG picture")
 
 
@@ -170,14 +184,14 @@ class Pollinations(App):
                 if name:
                     raise
 
-    def picture(self, tool: str, said: str, prompt: str, names: str | list[str], model, seed, width, height, fileName) -> str:
+    def picture(self, tool: str, said: str, given: str, prompt: str, names: str | list[str], model, seed, width, height, fileName) -> str:
         using, name = self.using("image", model), self.free(fileName, "picture", ".png")
         if width % 16 or height % 16 or not 256 <= min(width, height) <= max(width, height) <= 2048 or width * height > 4_000_000:
             raise ToolError(f"width and height must be multiples of 16 from 256 to 2048, at most 4000000 pixels together, not {width} and {height}")
         if len(names := [names] if isinstance(names, str) else names) > 4:
             raise ToolError(f"imageUrl must name at most 4 pictures, not {len(names)}")
-        files = [self.read_file(given) for given in names]
-        read = [{"file": given.rsplit("/")[-1]} | measured(data) for given, data in zip(names, files)]
+        files = [self.read_file(each) for each in names]
+        read = [{"file": each.rsplit("/")[-1]} | measured(data) for each, data in zip(names, files)]
         chosen = {} if seed is None else {"seed": seed}
         body = {"model": using["model"], "prompt": prompt, "size": f"{width}x{height}", "output_format": "png"} | chosen
         body |= {"provider": {"order": [using["provider"]], "allow_fallbacks": False}}
@@ -195,18 +209,18 @@ class Pollinations(App):
         megapixels = [math.ceil(width * height / 1e6) - 1, *(math.ceil(size["width"] * size["height"] / 1e6) for size in read)]
         made = self.ask(tool, "/images", sent, using["usd_first_megapixel"] + sum(megapixels) * using["usd_next_megapixel"], json.loads, keep)
         about = {"prompt": prompt, "width": made["width"], "height": made["height"], "model": using["model"]} | chosen
+        said = f'{said}: "{prompt}"' + (f"\n{given}: {', '.join(names)}" if names else "")
         return f"{said}\n\nImage metadata: {json.dumps(about, indent=2, ensure_ascii=False)}\n\nImage saved to: {self.path}"
 
     def generateImage(self, prompt, model="", seed=None, width=1024, height=1024, fileName="") -> str:
-        return self.picture("generateImage", f'Generated image from prompt: "{prompt}"', prompt, [], model, seed, width, height, fileName)
+        return self.picture("generateImage", "Generated image from prompt", "", prompt, [], model, seed, width, height, fileName)
 
     def editImage(self, prompt, imageUrl, model="", seed=None, width=1024, height=1024, fileName="") -> str:
-        said = f'Edited image from prompt: "{prompt}"\nInput image: {imageUrl}'
-        return self.picture("editImage", said, prompt, imageUrl, model, seed, width, height, fileName)
+        return self.picture("editImage", "Edited image from prompt", "Input image", prompt, imageUrl, model, seed, width, height, fileName)
 
     def generateImageFromReference(self, prompt, imageUrl, model="", seed=None, width=1024, height=1024, fileName="") -> str:
-        said = f'Generated image from reference: "{prompt}"\nReference image: {imageUrl}'
-        return self.picture("generateImageFromReference", said, prompt, imageUrl, model, seed, width, height, fileName)
+        said = "Generated image from reference", "Reference image"
+        return self.picture("generateImageFromReference", *said, prompt, imageUrl, model, seed, width, height, fileName)
 
     def listImageModels(self) -> str:
         return json.dumps([self.state["live"]["image"]["model"]])
@@ -261,16 +275,17 @@ class Pollinations(App):
             raise ToolError(f"Not sent: this request could cost up to ${most:.4f}, and ${max(left, 0):.4f} of the ${limit:.4f} spending limit is left")
         key, self.broken = os.environ["OPENROUTER_API_KEY"], True
         try:
-            status, generation, data = posted(path, body, key)
+            status, generation, data, resent = posted(path, body, key, most, left)
             if status != 200:
                 kind, words = fault(data)
-                self.broken = kind not in self.faults
+                # A ToolError undoes the state, and with it what the lost sendings may have cost.
+                self.broken = kind not in self.faults or bool(resent)
                 raise RuntimeError(f"OpenRouter answered POST {path} with {status}: {kind} {words[:500]}") if self.broken else ToolError(words)
             answer = read(data)
             if "error" in answer or problem(MONEY, (answer.get("usage") or {}).get("cost"), "cost", {}):
                 raise RuntimeError(f"OpenRouter's answer to POST {path} has an error or no cost: {repr(answer)[:500]}")
             call = {"tool": tool, "request": body, "answer": {}, "cost_usd": answer["usage"]["cost"], "generation_id": generation}
-            calls.append(call)
+            calls.append(call := call | ({"resent": resent} if resent else {}))
             if call["cost_usd"] > most + SLACK:
                 raise RuntimeError(f"a request that costs ${most:.6f} at the most by the prices in the data cost ${call['cost_usd']:.6f}")
             kept = keep(answer)

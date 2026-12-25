@@ -7,13 +7,14 @@ are ours: the text, then its sources, numbered as the text cites them ([1]), fro
 gives (openrouter.ai/docs, Web Search).
 
 The key is OPENROUTER_API_KEY of the benchmark's own process: it is in no answer, error or state. A request that could
-pass the spending limit is refused before it is sent; any failure of the service fails the run, with no repeat and no
-other model.
+pass the spending limit is refused before it is sent; any failure of the service fails the run, with no other model.
+Only a request whose connection breaks before an answer begins is sent again, as benchmark/proxy.py does, up to 3 times,
+and counts at its highest price in the limit.
 
 The data: ``live`` {``most_usd``, the most all requests of a run may cost; ``research`` {``model``, ``provider``
 (OpenRouter's tag), ``usd_per_million`` {input, output} and ``usd_per_request``, its list prices, ``max_output_tokens``,
 the most of one answer}}; and ``calls``, which a case leaves out: {tool, request as sent, answer {text, finish_reason,
-model, sources [{title, url}]}, cost_usd, generation_id}, apart from the cost of the agent's own model. ``live`` marks a
+model, sources [{title, url}]}, cost_usd, generation_id, resent}, apart from the cost of the agent's own model. ``live`` marks a
 task as one with live answers.
 """
 
@@ -24,6 +25,7 @@ import re
 from collections.abc import Callable
 
 from apps import App, ToolError, problem
+from proxy import RESENDS, Response, Unanswered
 
 SECONDS = 300  # that the service may be silent
 SLACK = 1e-9  # USD, more than sums of prices are off by
@@ -38,7 +40,8 @@ def shape(needed: dict, maybe: dict) -> dict:
 
 COUNT, ANY = {"type": "integer", "minimum": 1}, {"type": "object"}
 TOKENS = {"model": MODEL, "provider": TEXT, "usd_per_million": shape({"input": MONEY, "output": MONEY}, {}), "max_output_tokens": COUNT}
-CALL = shape({"tool": TEXT, "request": ANY, "answer": ANY}, {"cost_usd": MONEY, "generation_id": {"type": "string"}})
+RESENT = {"type": "array", "items": shape({"error": TEXT, "most_usd": MONEY}, {})}
+CALL = shape({"tool": TEXT, "request": ANY, "answer": ANY}, {"cost_usd": MONEY, "generation_id": {"type": "string"}, "resent": RESENT})
 CALLS = {"type": "array", "items": CALL}
 
 
@@ -46,15 +49,25 @@ def connect() -> http.client.HTTPSConnection:
     return http.client.HTTPSConnection("openrouter.ai", timeout=SECONDS)
 
 
-def posted(path: str, body: dict, key: str) -> tuple[int, str, bytes]:
-    """The status, generation id and body of OpenRouter's answer to one request, the key cut out."""
-    connection = connect()
-    try:
-        connection.request("POST", f"/api/v1{path}", json.dumps(body), {"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-        response = connection.getresponse()
-        return response.status, response.getheader("X-Generation-Id") or "", response.read().replace(key.strip().encode(), b"[key]")
-    finally:
-        connection.close()
+def posted(path: str, body: dict, key: str, most: float, left: float) -> tuple[int, str, bytes, list[dict]]:
+    """The status, generation id and body of OpenRouter's answer to one request, the key cut out, and the times it was sent before.
+    It is sent again as benchmark/proxy.py does, only when no answer had begun, and while ``left`` pays for every sending."""
+    resent = []
+    while True:
+        connection, sent = connect(), False
+        connection.response_class = Response
+        try:
+            connection.request("POST", f"/api/v1{path}", json.dumps(body), {"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+            sent = True
+            response = connection.getresponse()
+            data = response.read().replace(key.strip().encode(), b"[key]")
+            return response.status, response.getheader("X-Generation-Id") or "", data, resent
+        except (OSError, Unanswered) as error:
+            if (sent and isinstance(error, OSError)) or len(resent) == RESENDS or most * (len(resent) + 2) > left + SLACK:
+                raise
+            resent.append({"error": f"{type(error).__name__}: {error}", "most_usd": most})
+        finally:
+            connection.close()
 
 
 def fault(data: bytes) -> tuple[str, str]:
@@ -67,7 +80,8 @@ def fault(data: bytes) -> tuple[str, str]:
 
 
 def spent(calls: list[dict]) -> float:
-    return sum(call.get("cost_usd", 0) for call in calls)
+    """What the calls cost, a request that broke before an answer at its most, as it may have been charged."""
+    return sum(call.get("cost_usd", 0) + sum(lost["most_usd"] for lost in call.get("resent", [])) for call in calls)
 
 
 def most_usd(using: dict, messages: list[dict], output: int) -> float:
@@ -129,16 +143,17 @@ class DeepResearch(App):
             raise ToolError(f"Not sent: this request could cost up to ${most:.4f}, and ${max(left, 0):.4f} of the ${limit:.4f} spending limit is left")
         key, self.broken = os.environ["OPENROUTER_API_KEY"], True
         try:
-            status, generation, data = posted(path, body, key)
+            status, generation, data, resent = posted(path, body, key, most, left)
             if status != 200:
                 kind, words = fault(data)
-                self.broken = kind not in self.faults
+                # A ToolError undoes the state, and with it what the lost sendings may have cost.
+                self.broken = kind not in self.faults or bool(resent)
                 raise RuntimeError(f"OpenRouter answered POST {path} with {status}: {kind} {words[:500]}") if self.broken else ToolError(words)
             answer = read(data)
             if "error" in answer or problem(MONEY, (answer.get("usage") or {}).get("cost"), "cost", {}):
                 raise RuntimeError(f"OpenRouter's answer to POST {path} has an error or no cost: {repr(answer)[:500]}")
             call = {"tool": tool, "request": body, "answer": {}, "cost_usd": answer["usage"]["cost"], "generation_id": generation}
-            calls.append(call)
+            calls.append(call := call | ({"resent": resent} if resent else {}))
             if call["cost_usd"] > most + SLACK:
                 raise RuntimeError(f"a request that costs ${most:.6f} at the most by the prices in the data cost ${call['cost_usd']:.6f}")
             kept = keep(answer)
