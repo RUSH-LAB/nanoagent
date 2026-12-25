@@ -1,0 +1,2526 @@
+{
+ "serverInfo": {
+  "name": "Microsoft365MCP",
+  "version": "0.208.0"
+ },
+ "instructions": "Microsoft 365 MCP exposes Microsoft Graph through MCP tools. Use each tool name, description, and parameter schema as the source of truth. Microsoft Graph OData: do not combine $filter with $search on the same request. For lists, prefer modest $top (or top) and $select; when the answer needs every item, use fetchAllPages, still with $select/$filter, instead of a very large page. A response with @odata.nextLink is not the whole collection. Mail and message $search uses KQL; the $search query parameter value must be double-quoted per Graph (see search-query-parameter in Microsoft Graph docs). When you need an organizational user or recipient address, resolve it with list-users (or another directory tool); do not invent SMTP addresses. Mail reply, reply-all and forward tools (including their drafts and shared mailboxes): Graph puts comment into an HTML body, so plain-text line breaks are usually lost; use <br> for line breaks or <p> for paragraphs. Tools are filtered on this server: if a description mentions a tool that is not available here, do not call it.",
+ "tools": [
+  {
+   "name": "list-mail-messages",
+   "description": "List, search, and filter Outlook email messages in the signed-in user's mailbox across all folders. Returns message metadata (subject, from, receivedDateTime, isRead, hasAttachments) plus a body preview. Use $search for keyword queries, $filter to narrow by sender/read state/date, $top to limit page size, and $select to trim fields.\n\n💡 TIP: List read search my Outlook emails across folders. CRITICAL: When searching emails, the $search parameter value MUST be wrapped in double quotes. Format: $search=\"your search query here\". Use KQL (Keyword Query Language) syntax to search specific properties: 'from:', 'subject:', 'body:', 'to:', 'cc:', 'bcc:', 'attachment:', 'hasAttachments:', 'importance:', 'received:', 'sent:'. Examples: $search=\"from:john@example.com\" | $search=\"subject:meeting AND hasAttachments:true\" | $search=\"body:urgent AND received>=2024-01-01\" | $search=\"from:john AND importance:high\". Remember: ALWAYS wrap the entire search expression in double quotes! Reference: https://learn.microsoft.com/en-us/graph/search-query-parameter IMPORTANT: Always use $select to limit returned fields and reduce response size. Recommended default: $select=id,subject,from,toRecipients,receivedDateTime,bodyPreview,isRead,hasAttachments. Use bodyPreview instead of body for listings. To read the full email body, use get-mail-message with the specific message id.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "top": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Page size (Graph $top). Start small (e.g. 5–15) so responses fit the model context; raise only if needed. Use $select to return fewer fields per item. For every row, use fetchAllPages; $top is then each page's size, not a limit, so raise it to need fewer requests."
+     },
+     "skip": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Items to skip for pagination. Not supported with $search."
+     },
+     "search": {
+      "type": "string",
+      "description": "KQL search query in one pair of double quotes; directory (users/groups) instead quotes each clause with no outer pair. Cannot combine with $filter."
+     },
+     "filter": {
+      "type": "string",
+      "description": "OData filter expression. Add $count=true for advanced filters (flag/flagStatus, contains()). Cannot combine with $search."
+     },
+     "count": {
+      "type": "boolean",
+      "description": "Set true to enable advanced query mode (ConsistencyLevel: eventual). Required for complex $filter on flag/flagStatus or contains(). The response then includes @odata.count, the total for the filtered collection, which can exceed the items returned when fetchAllPages hits its page/item cap."
+     },
+     "orderby": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Sort expression, e.g. receivedDateTime desc"
+     },
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     },
+     "fetchAllPages": {
+      "type": "boolean",
+      "description": "Follow @odata.nextLink and merge up to 100 pages into one response. Use when the answer needs every item (totals, grouping), always with $select/$filter: the merge can be large."
+     },
+     "skiptoken": {
+      "type": "string",
+      "description": "Next page: the @odata.nextLink from the previous response. Keep the other arguments the same."
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "list-mail-folder-messages",
+   "description": "List, search, and filter the email messages in one mail folder of the signed-in user's own mailbox only.\n\n💡 TIP: List read search Outlook emails within a specific mail folder. CRITICAL: When searching emails, the $search parameter value MUST be wrapped in double quotes. Format: $search=\"your search query here\". Use KQL (Keyword Query Language) syntax to search specific properties: 'from:', 'subject:', 'body:', 'to:', 'cc:', 'bcc:', 'attachment:', 'hasAttachments:', 'importance:', 'received:', 'sent:'. Examples: $search=\"from:john@example.com\" | $search=\"subject:meeting AND hasAttachments:true\" | $search=\"body:urgent AND received>=2024-01-01\" | $search=\"from:alice AND importance:high\". Remember: ALWAYS wrap the entire search expression in double quotes! Reference: https://learn.microsoft.com/en-us/graph/search-query-parameter IMPORTANT: Always use $select to limit returned fields and reduce response size. Recommended default: $select=id,subject,from,toRecipients,receivedDateTime,bodyPreview,isRead,hasAttachments. Use bodyPreview instead of body for listings. To read the full email body, use get-mail-message with the specific message id.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "top": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Page size (Graph $top). Start small (e.g. 5–15) so responses fit the model context; raise only if needed. Use $select to return fewer fields per item. For every row, use fetchAllPages; $top is then each page's size, not a limit, so raise it to need fewer requests."
+     },
+     "skip": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Items to skip for pagination. Not supported with $search."
+     },
+     "search": {
+      "type": "string",
+      "description": "KQL search query in one pair of double quotes; directory (users/groups) instead quotes each clause with no outer pair. Cannot combine with $filter."
+     },
+     "filter": {
+      "type": "string",
+      "description": "OData filter expression. Add $count=true for advanced filters (flag/flagStatus, contains()). Cannot combine with $search."
+     },
+     "count": {
+      "type": "boolean",
+      "description": "Set true to enable advanced query mode (ConsistencyLevel: eventual). Required for complex $filter on flag/flagStatus or contains(). The response then includes @odata.count, the total for the filtered collection, which can exceed the items returned when fetchAllPages hits its page/item cap."
+     },
+     "orderby": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Sort expression, e.g. receivedDateTime desc"
+     },
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     },
+     "mailFolderId": {
+      "type": "string",
+      "description": "Value for the 'mailFolderId' path segment. Pass it under the name 'mailFolderId', not as 'id'. Use the 'id' field of the mail folder object as returned by Microsoft Graph."
+     },
+     "fetchAllPages": {
+      "type": "boolean",
+      "description": "Follow @odata.nextLink and merge up to 100 pages into one response. Use when the answer needs every item (totals, grouping), always with $select/$filter: the merge can be large."
+     },
+     "skiptoken": {
+      "type": "string",
+      "description": "Next page: the @odata.nextLink from the previous response. Keep the other arguments the same."
+     }
+    },
+    "required": [
+     "mailFolderId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "list-mail-folders",
+   "description": "Get the mail folder collection directly under the root folder of the signed-in user. The returned collection includes any mail search folders directly under the root. By default, this operation doesn't return hidden folders. Use a query parameter includeHiddenFolders to include them in the response. This operation doesn't return all mail folders in a mailbox, only the child folders of the root folder. To return all mail folders in a mailbox, each child folder must be traversed separately.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get-mail-message",
+   "description": "Get a single Outlook email message by its message ID, including full subject, sender, recipients, body, and attachment flags. Use list-mail-messages first to obtain the message ID.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     },
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "list-mail-attachments",
+   "description": "Retrieve a list of attachment objects.\n\n💡 TIP: Lists attachments on a message: id, name, contentType, size, isInline. For document reading with --enable-attachment-urls in HTTP mode, prefer get-download-url and an external converter or downloader. For explicit bytes or without attachment URLs, call download-bytes. Both tools take target=/me/messages/{message-id}/attachments/{attachment-id}/$value (the /$value suffix returns raw bytes; the bare attachment URL embeds contentBytes in JSON which can truncate large files).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "create-draft-email",
+   "description": "Create a draft Outlook email message in the signed-in user's Drafts folder. Set subject, body, toRecipients, ccRecipients, and importance. The draft is saved, not sent — use send-mail to send a message directly, or send the draft afterwards.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "body": {
+        "type": "object",
+        "properties": {
+         "content": {
+          "type": "string",
+          "description": "The content of the item."
+         },
+         "contentType": {
+          "type": "string",
+          "enum": [
+           "text",
+           "html"
+          ]
+         }
+        },
+        "additionalProperties": false
+       },
+       "subject": {
+        "type": "string",
+        "description": "The subject of the message."
+       },
+       "attachments": {
+        "type": "array",
+        "description": "The fileAttachment and itemAttachment attachments for the message.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "contentType": {
+           "type": "string",
+           "description": "The MIME type."
+          },
+          "name": {
+           "type": "string",
+           "description": "The attachment's file name."
+          },
+          "contentBytes": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "importance": {
+        "type": "string",
+        "enum": [
+         "low",
+         "normal",
+         "high"
+        ]
+       },
+       "toRecipients": {
+        "type": "array",
+        "description": "The To: recipients for the message.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "emailAddress": {
+           "type": "object",
+           "properties": {
+            "address": {
+             "type": "string",
+             "description": "The email address of the person or entity."
+            },
+            "name": {
+             "type": "string",
+             "description": "The display name of the person or entity."
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "categories": {
+        "type": "array",
+        "description": "The categories associated with the item",
+        "items": {
+         "type": "string"
+        }
+       },
+       "bccRecipients": {
+        "type": "array",
+        "description": "The Bcc: recipients for the message.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "emailAddress": {
+           "type": "object",
+           "properties": {
+            "address": {
+             "type": "string",
+             "description": "The email address of the person or entity."
+            },
+            "name": {
+             "type": "string",
+             "description": "The display name of the person or entity."
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "ccRecipients": {
+        "type": "array",
+        "description": "The Cc: recipients for the message.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "emailAddress": {
+           "type": "object",
+           "properties": {
+            "address": {
+             "type": "string",
+             "description": "The email address of the person or entity."
+            },
+            "name": {
+             "type": "string",
+             "description": "The display name of the person or entity."
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     }
+    },
+    "required": [
+     "body"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "update-mail-message",
+   "description": "Update an existing Outlook email message by its message ID — for example mark it read or unread (isRead), flag it (flag), change its categories, importance, or edit a draft's subject, body, or recipients.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "body": {
+        "type": "object",
+        "properties": {
+         "content": {
+          "type": "string",
+          "description": "The content of the item."
+         },
+         "contentType": {
+          "type": "string",
+          "enum": [
+           "text",
+           "html"
+          ]
+         }
+        },
+        "additionalProperties": false
+       },
+       "subject": {
+        "type": "string",
+        "description": "The subject of the message."
+       },
+       "importance": {
+        "type": "string",
+        "enum": [
+         "low",
+         "normal",
+         "high"
+        ]
+       },
+       "toRecipients": {
+        "type": "array",
+        "description": "The To: recipients for the message.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "emailAddress": {
+           "type": "object",
+           "properties": {
+            "address": {
+             "type": "string",
+             "description": "The email address of the person or entity."
+            },
+            "name": {
+             "type": "string",
+             "description": "The display name of the person or entity."
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "categories": {
+        "type": "array",
+        "description": "The categories associated with the item",
+        "items": {
+         "type": "string"
+        }
+       },
+       "bccRecipients": {
+        "type": "array",
+        "description": "The Bcc: recipients for the message.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "emailAddress": {
+           "type": "object",
+           "properties": {
+            "address": {
+             "type": "string",
+             "description": "The email address of the person or entity."
+            },
+            "name": {
+             "type": "string",
+             "description": "The display name of the person or entity."
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "ccRecipients": {
+        "type": "array",
+        "description": "The Cc: recipients for the message.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "emailAddress": {
+           "type": "object",
+           "properties": {
+            "address": {
+             "type": "string",
+             "description": "The email address of the person or entity."
+            },
+            "name": {
+             "type": "string",
+             "description": "The display name of the person or entity."
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "flag": {
+        "type": "object",
+        "properties": {
+         "dueDateTime": {
+          "type": "object",
+          "properties": {
+           "dateTime": {
+            "type": "string",
+            "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+           },
+           "timeZone": {
+            "type": "string",
+            "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+           }
+          },
+          "additionalProperties": false
+         },
+         "flagStatus": {
+          "type": "string",
+          "enum": [
+           "notFlagged",
+           "complete",
+           "flagged"
+          ]
+         },
+         "startDateTime": {
+          "type": "object",
+          "properties": {
+           "dateTime": {
+            "type": "string",
+            "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+           },
+           "timeZone": {
+            "type": "string",
+            "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "additionalProperties": false
+       },
+       "isRead": {
+        "type": "boolean",
+        "description": "Indicates whether the message has been read."
+       }
+      },
+      "additionalProperties": false
+     },
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     },
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     }
+    },
+    "required": [
+     "body",
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "send-mail",
+   "description": "Send the message specified in the request body using either JSON or MIME format. When using JSON format, you can include a file attachment in the same sendMail action call. When using MIME format: This method saves the message in the Sent Items folder. Alternatively, create a draft message to send later. To learn more about the steps involved in the backend before a mail is delivered to recipients, see here.\n\n💡 TIP: CRITICAL: Do not try to guess the email address of the recipients. Use the list-users tool to find the email address of the recipients.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "Message": {
+        "type": "object",
+        "description": "[Note: Simplified from 35 properties to 25 most common ones]",
+        "properties": {
+         "body": {
+          "type": "object",
+          "properties": {
+           "content": {
+            "type": "string",
+            "description": "The content of the item."
+           },
+           "contentType": {
+            "type": "string",
+            "enum": [
+             "text",
+             "html"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "subject": {
+          "type": "string",
+          "description": "The subject of the message."
+         },
+         "attachments": {
+          "type": "array",
+          "description": "The fileAttachment and itemAttachment attachments for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "contentType": {
+             "type": "string",
+             "description": "The MIME type."
+            },
+            "name": {
+             "type": "string",
+             "description": "The attachment's file name."
+            },
+            "contentBytes": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "importance": {
+          "type": "string",
+          "enum": [
+           "low",
+           "normal",
+           "high"
+          ]
+         },
+         "toRecipients": {
+          "type": "array",
+          "description": "The To: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "categories": {
+          "type": "array",
+          "description": "The categories associated with the item",
+          "items": {
+           "type": "string"
+          }
+         },
+         "bccRecipients": {
+          "type": "array",
+          "description": "The Bcc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "ccRecipients": {
+          "type": "array",
+          "description": "The Cc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "SaveToSentItems": {
+        "type": "boolean"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "body"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "send-draft-message",
+   "description": "Send an existing draft message. The draft message can be a new message draft, reply draft, reply-all draft, or a forward draft. This method saves the message in the Sent Items folder. Alternatively, send a new message in a single operation.\n\n💡 TIP: No request body needed — just call with the message ID. Draft must exist in Drafts folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "reply-mail-message",
+   "description": "Reply to the sender of a message using either JSON or MIME format. When using JSON format:\n* Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error.\n* If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), send the reply to the recipients in replyTo and not the recipient in the from property. When using MIME format:\n- Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body.\n- Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to reply to an existing message and send it later.\n\n💡 TIP: Reply to an email preserving full HTML formatting. The 'comment' field is your reply text. Do NOT reconstruct the email manually.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "Message": {
+        "type": "object",
+        "properties": {
+         "body": {
+          "type": "object",
+          "properties": {
+           "content": {
+            "type": "string",
+            "description": "The content of the item."
+           },
+           "contentType": {
+            "type": "string",
+            "enum": [
+             "text",
+             "html"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "subject": {
+          "type": "string",
+          "description": "The subject of the message."
+         },
+         "attachments": {
+          "type": "array",
+          "description": "The fileAttachment and itemAttachment attachments for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "contentType": {
+             "type": "string",
+             "description": "The MIME type."
+            },
+            "name": {
+             "type": "string",
+             "description": "The attachment's file name."
+            },
+            "contentBytes": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "importance": {
+          "type": "string",
+          "enum": [
+           "low",
+           "normal",
+           "high"
+          ]
+         },
+         "toRecipients": {
+          "type": "array",
+          "description": "The To: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "categories": {
+          "type": "array",
+          "description": "The categories associated with the item",
+          "items": {
+           "type": "string"
+          }
+         },
+         "bccRecipients": {
+          "type": "array",
+          "description": "The Bcc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "ccRecipients": {
+          "type": "array",
+          "description": "The Cc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "Comment": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "body",
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "reply-all-mail-message",
+   "description": "Reply to all recipients of a message using either JSON or MIME format. When using JSON format:\n- Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error.\n- If the original message specifies a recipient in the replyTo property, per Internet Message Format (RFC 2822), send the reply to the recipients in replyTo and not the recipient in the from property. When using MIME format:\n- Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body.\n- Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to reply-all to a message and send it later.\n\n💡 TIP: Reply-all preserving full HTML formatting. The 'comment' field is your reply text.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "Message": {
+        "type": "object",
+        "properties": {
+         "body": {
+          "type": "object",
+          "properties": {
+           "content": {
+            "type": "string",
+            "description": "The content of the item."
+           },
+           "contentType": {
+            "type": "string",
+            "enum": [
+             "text",
+             "html"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "subject": {
+          "type": "string",
+          "description": "The subject of the message."
+         },
+         "attachments": {
+          "type": "array",
+          "description": "The fileAttachment and itemAttachment attachments for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "contentType": {
+             "type": "string",
+             "description": "The MIME type."
+            },
+            "name": {
+             "type": "string",
+             "description": "The attachment's file name."
+            },
+            "contentBytes": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "importance": {
+          "type": "string",
+          "enum": [
+           "low",
+           "normal",
+           "high"
+          ]
+         },
+         "toRecipients": {
+          "type": "array",
+          "description": "The To: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "categories": {
+          "type": "array",
+          "description": "The categories associated with the item",
+          "items": {
+           "type": "string"
+          }
+         },
+         "bccRecipients": {
+          "type": "array",
+          "description": "The Bcc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "ccRecipients": {
+          "type": "array",
+          "description": "The Cc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "Comment": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "body",
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "forward-mail-message",
+   "description": "Forward a message using either JSON or MIME format. When using JSON format, you can:\n- Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error.\n- Specify either the toRecipients parameter or the toRecipients property of the message parameter. Specifying both or specifying neither will return an HTTP 400 Bad Request error. When using MIME format:\n- Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body.\n- Add any attachments and S/MIME properties to the MIME content. This method saves the message in the Sent Items folder. Alternatively, create a draft to forward a message, and send it later.\n\n💡 TIP: Forward an email preserving full HTML formatting and attachments. The 'comment' field adds text above the forwarded content. toRecipients is required. Do NOT reconstruct the email manually - this endpoint handles everything server-side.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "ToRecipients": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "emailAddress": {
+           "type": "object",
+           "properties": {
+            "address": {
+             "type": "string",
+             "description": "The email address of the person or entity."
+            },
+            "name": {
+             "type": "string",
+             "description": "The display name of the person or entity."
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "Message": {
+        "type": "object",
+        "properties": {
+         "body": {
+          "type": "object",
+          "properties": {
+           "content": {
+            "type": "string",
+            "description": "The content of the item."
+           },
+           "contentType": {
+            "type": "string",
+            "enum": [
+             "text",
+             "html"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "subject": {
+          "type": "string",
+          "description": "The subject of the message."
+         },
+         "attachments": {
+          "type": "array",
+          "description": "The fileAttachment and itemAttachment attachments for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "contentType": {
+             "type": "string",
+             "description": "The MIME type."
+            },
+            "name": {
+             "type": "string",
+             "description": "The attachment's file name."
+            },
+            "contentBytes": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "importance": {
+          "type": "string",
+          "enum": [
+           "low",
+           "normal",
+           "high"
+          ]
+         },
+         "toRecipients": {
+          "type": "array",
+          "description": "The To: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "categories": {
+          "type": "array",
+          "description": "The categories associated with the item",
+          "items": {
+           "type": "string"
+          }
+         },
+         "bccRecipients": {
+          "type": "array",
+          "description": "The Bcc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "ccRecipients": {
+          "type": "array",
+          "description": "The Cc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "Comment": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "body",
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "create-reply-draft",
+   "description": "Create a draft to reply to the sender of a message in either JSON or MIME format. When using JSON format:\n- Specify either a comment or the body property of the message parameter. Specifying both will return an HTTP 400 Bad Request error.\n- If replyTo is specified in the original message, per Internet Message Format (RFC 2822), you should send the reply to the recipients in replyTo, and not the recipients in from.\n- You can update the draft later to add reply content to the body or change other message properties. When using MIME format:\n- Provide the applicable Internet message headers and the MIME content, all encoded in base64 format in the request body.\n- Add any attachments and S/MIME properties to the MIME content. Send the draft message in a subsequent operation. Alternatively, reply to a message in a single operation.\n\n💡 TIP: Use body.Comment for HTML replies with the original message quoted inline. For example, set body to {\"Comment\":\"<p>Thanks for the update.</p>\"}. Message.body replaces the whole draft body, dropping the quoted history. Specifying both Comment and Message.body returns 400. Signatures are added by the Outlook client only, not via Graph.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "Message": {
+        "type": "object",
+        "properties": {
+         "body": {
+          "type": "object",
+          "properties": {
+           "content": {
+            "type": "string",
+            "description": "The content of the item."
+           },
+           "contentType": {
+            "type": "string",
+            "enum": [
+             "text",
+             "html"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "subject": {
+          "type": "string",
+          "description": "The subject of the message."
+         },
+         "attachments": {
+          "type": "array",
+          "description": "The fileAttachment and itemAttachment attachments for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "contentType": {
+             "type": "string",
+             "description": "The MIME type."
+            },
+            "name": {
+             "type": "string",
+             "description": "The attachment's file name."
+            },
+            "contentBytes": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "importance": {
+          "type": "string",
+          "enum": [
+           "low",
+           "normal",
+           "high"
+          ]
+         },
+         "toRecipients": {
+          "type": "array",
+          "description": "The To: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "categories": {
+          "type": "array",
+          "description": "The categories associated with the item",
+          "items": {
+           "type": "string"
+          }
+         },
+         "bccRecipients": {
+          "type": "array",
+          "description": "The Bcc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "ccRecipients": {
+          "type": "array",
+          "description": "The Cc: recipients for the message.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "emailAddress": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "The email address of the person or entity."
+              },
+              "name": {
+               "type": "string",
+               "description": "The display name of the person or entity."
+              }
+             },
+             "additionalProperties": false
+            }
+           },
+           "additionalProperties": false
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "Comment": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     },
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     }
+    },
+    "required": [
+     "body",
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "move-mail-message",
+   "description": "Move a message to another folder within the specified user's mailbox. This creates a new copy of the message in the destination folder and removes the original message.\n\n💡 TIP: destinationId accepts folder ID or well-known name (inbox, drafts, sentitems, deleteditems, junkemail, archive).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "DestinationId": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "body",
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "delete-mail-message",
+   "description": "Delete an Outlook email message by its message ID, the way Delete in Outlook does: the message moves to the Deleted Items folder, where the user can see and restore it. Returns the moved message, which has a new id. A message already in Deleted Items stays there; to remove it from Deleted Items, use delete-mail-message-skip-deleted-items.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "messageId": {
+      "type": "string",
+      "description": "Value for the 'messageId' path segment. Pass it under the name 'messageId', not as 'id'. Use the 'id' field of the message object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "messageId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "list-calendar-events",
+   "description": "Get a list of event objects in the user's mailbox. The list contains single\ninstance meetings and series masters. To get expanded event instances, you can get the calendar view, or\nget the instances of an event. Currently, this operation returns event bodies in only HTML format. There are two scenarios where an app can get events in another user's calendar:\n\n💡 TIP: WARNING: Does NOT expand recurring events — only returns seriesMaster. Use get-calendar-view instead to see individual occurrences within a date range.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "top": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Page size (Graph $top). Start small (e.g. 5–15) so responses fit the model context; raise only if needed. Use $select to return fewer fields per item. For every row, use fetchAllPages; $top is then each page's size, not a limit, so raise it to need fewer requests."
+     },
+     "skip": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Items to skip for pagination. Not supported with $search."
+     },
+     "filter": {
+      "type": "string",
+      "description": "OData filter expression. Add $count=true for advanced filters (flag/flagStatus, contains()). Cannot combine with $search."
+     },
+     "count": {
+      "type": "boolean",
+      "description": "Set true to enable advanced query mode (ConsistencyLevel: eventual). Required for complex $filter on flag/flagStatus or contains(). The response then includes @odata.count, the total for the filtered collection, which can exceed the items returned when fetchAllPages hits its page/item cap."
+     },
+     "orderby": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Sort expression, e.g. receivedDateTime desc"
+     },
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     },
+     "fetchAllPages": {
+      "type": "boolean",
+      "description": "Follow @odata.nextLink and merge up to 100 pages into one response. Use when the answer needs every item (totals, grouping), always with $select/$filter: the merge can be large."
+     },
+     "skiptoken": {
+      "type": "string",
+      "description": "Next page: the @odata.nextLink from the previous response. Keep the other arguments the same."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA timezone name (e.g., \"America/New_York\", \"Europe/London\", \"Asia/Tokyo\") for calendar event times. If not specified, times are returned in UTC."
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get-calendar-view",
+   "description": "List the occurrences, exceptions, and single instances of events over a time range, from the signed-in user's own default calendar only.\n\n💡 TIP: Returns expanded recurring event instances (not just seriesMaster) within a date range for the default calendar. Requires startDateTime and endDateTime query parameters in ISO 8601 format with the UTC offset of the user's local time (e.g., 2024-01-01T00:00:00+01:00 for UTC+1; Z means UTC): the window follows the offset in each value (UTC if it has none), and timezone only changes the returned times. Use get-specific-calendar-view if you need a non-default calendar. To find Teams meetings, use $select=subject,start,isOnlineMeeting,onlineMeetingProvider,onlineMeeting and keep the events with isOnlineMeeting true and onlineMeetingProvider teamsForBusiness; neither property is filterable (isOnlineMeeting returns 400 ErrorInvalidProperty). To search by subject, use $filter=contains(subject,'keyword'). Teams meetings expose their join link as onlineMeeting/joinUrl; the event resource has no joinWebUrl property. Pass that joinUrl to list-online-meetings as $filter=JoinWebUrl eq '{url}' to reach transcripts.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "startDateTime": {
+      "type": "string",
+      "description": "The start date and time of the time range, represented in ISO 8601 format. For example, 2019-11-08T19:00:00-08:00"
+     },
+     "endDateTime": {
+      "type": "string",
+      "description": "The end date and time of the time range, represented in ISO 8601 format. For example, 2019-11-08T20:00:00-08:00"
+     },
+     "top": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Page size (Graph $top). Start small (e.g. 5–15) so responses fit the model context; raise only if needed. Use $select to return fewer fields per item. For every row, use fetchAllPages; $top is then each page's size, not a limit, so raise it to need fewer requests."
+     },
+     "skip": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Items to skip for pagination. Not supported with $search."
+     },
+     "filter": {
+      "type": "string",
+      "description": "OData filter expression. Add $count=true for advanced filters (flag/flagStatus, contains()). Cannot combine with $search."
+     },
+     "count": {
+      "type": "boolean",
+      "description": "Set true to enable advanced query mode (ConsistencyLevel: eventual). Required for complex $filter on flag/flagStatus or contains(). The response then includes @odata.count, the total for the filtered collection, which can exceed the items returned when fetchAllPages hits its page/item cap."
+     },
+     "orderby": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Sort expression, e.g. receivedDateTime desc"
+     },
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     },
+     "fetchAllPages": {
+      "type": "boolean",
+      "description": "Follow @odata.nextLink and merge up to 100 pages into one response. Use when the answer needs every item (totals, grouping), always with $select/$filter: the merge can be large."
+     },
+     "skiptoken": {
+      "type": "string",
+      "description": "Next page: the @odata.nextLink from the previous response. Keep the other arguments the same."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA timezone name (e.g., \"America/New_York\", \"Europe/London\", \"Asia/Tokyo\") for calendar event times. If not specified, times are returned in UTC."
+     }
+    },
+    "required": [
+     "startDateTime",
+     "endDateTime"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get-calendar-event",
+   "description": "Get the properties and relationships of the specified event object. Currently, this operation returns event bodies in only HTML format. There are two scenarios where an app can get an event in another user's calendar: Since the event resource supports extensions, you can also use the GET operation to get custom properties and extension data in an event instance.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     },
+     "eventId": {
+      "type": "string",
+      "description": "Value for the 'eventId' path segment. Pass it under the name 'eventId', not as 'id'. Use the 'id' field of the event object as returned by Microsoft Graph."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA timezone name (e.g., \"America/New_York\", \"Europe/London\", \"Asia/Tokyo\") for calendar event times. If not specified, times are returned in UTC."
+     }
+    },
+    "required": [
+     "eventId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "create-calendar-event",
+   "description": "Create (schedule) a new calendar event — a meeting or appointment — on the user's calendar. Times use nested objects, not flat fields: start: {dateTime, timeZone}, end: {dateTime, timeZone}. Do NOT use startDateTime/startTimeZone. For one-off events, UTC is simplest (e.g. 3:30 PM AEDT = 04:30 UTC). For recurring events, use the organizer's own time zone name instead — Graph resolves DST against the zone in start.timeZone, so UTC drifts after DST changes. Get the zone from get-mailbox-settings, or validate one with list-supported-time-zones instead of guessing from memory. Set subject, location, body, and attendees; supports online meetings and recurrence.\n\n💡 TIP: CRITICAL: Do not try to guess the email address of the recipients. Use the list-users tool to find the email address of the recipients.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "body": {
+        "type": "object",
+        "properties": {
+         "content": {
+          "type": "string",
+          "description": "The content of the item."
+         },
+         "contentType": {
+          "type": "string",
+          "enum": [
+           "text",
+           "html"
+          ]
+         }
+        },
+        "additionalProperties": false
+       },
+       "subject": {
+        "type": "string",
+        "description": "The text of the event's subject line."
+       },
+       "start": {
+        "type": "object",
+        "properties": {
+         "dateTime": {
+          "type": "string",
+          "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+         },
+         "timeZone": {
+          "type": "string",
+          "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+         }
+        },
+        "additionalProperties": false
+       },
+       "end": {
+        "type": "object",
+        "properties": {
+         "dateTime": {
+          "type": "string",
+          "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+         },
+         "timeZone": {
+          "type": "string",
+          "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+         }
+        },
+        "additionalProperties": false
+       },
+       "location": {
+        "type": "object",
+        "properties": {
+         "displayName": {
+          "type": "string",
+          "description": "The name associated with the location."
+         }
+        },
+        "additionalProperties": false
+       },
+       "showAs": {
+        "type": "string",
+        "enum": [
+         "free",
+         "tentative",
+         "busy",
+         "oof",
+         "workingElsewhere"
+        ]
+       },
+       "sensitivity": {
+        "type": "string",
+        "enum": [
+         "normal",
+         "personal",
+         "private",
+         "confidential"
+        ]
+       },
+       "isAllDay": {
+        "type": "boolean",
+        "description": "Set to true if the event lasts all day. If true, regardless of whether it's a single-day or multi-day event, start, and endtime must be set to midnight and be in the same time zone."
+       },
+       "importance": {
+        "type": "string",
+        "enum": [
+         "low",
+         "normal",
+         "high"
+        ]
+       },
+       "isOnlineMeeting": {
+        "type": "boolean",
+        "description": "True if this event has online meeting information (that is, onlineMeeting points to an onlineMeetingInfo resource), false otherwise. Default is false (onlineMeeting is null). Optional.  After you set isOnlineMeeting to true, Microsoft Graph initializes onlineMeeting. Subsequently, Outlook ignores any further changes to isOnlineMeeting, and the meeting remains available online."
+       },
+       "isReminderOn": {
+        "type": "boolean",
+        "description": "Set to true if an alert is set to remind the user of the event."
+       },
+       "attendees": {
+        "type": "array",
+        "description": "The collection of attendees for the event.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "emailAddress": {
+           "type": "object",
+           "properties": {
+            "address": {
+             "type": "string",
+             "description": "The email address of the person or entity."
+            },
+            "name": {
+             "type": "string",
+             "description": "The display name of the person or entity."
+            }
+           },
+           "additionalProperties": false
+          },
+          "type": {
+           "type": "string",
+           "enum": [
+            "required",
+            "optional",
+            "resource"
+           ]
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "recurrence": {
+        "type": "object",
+        "properties": {
+         "pattern": {
+          "type": "object",
+          "properties": {
+           "dayOfMonth": {
+            "type": "number",
+            "description": "The day of the month on which the event occurs. Required if type is absoluteMonthly or absoluteYearly."
+           },
+           "daysOfWeek": {
+            "type": "array",
+            "description": "A collection of the days of the week on which the event occurs. The possible values are: sunday, monday, tuesday, wednesday, thursday, friday, saturday. If type is relativeMonthly or relativeYearly, and daysOfWeek specifies more than one day, the event falls on the first day that satisfies the pattern.  Required if type is weekly, relativeMonthly, or relativeYearly.",
+            "items": {
+             "type": "string",
+             "enum": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+             ]
+            }
+           },
+           "firstDayOfWeek": {
+            "type": "string",
+            "enum": [
+             "sunday",
+             "monday",
+             "tuesday",
+             "wednesday",
+             "thursday",
+             "friday",
+             "saturday"
+            ]
+           },
+           "index": {
+            "type": "string",
+            "enum": [
+             "first",
+             "second",
+             "third",
+             "fourth",
+             "last"
+            ]
+           },
+           "interval": {
+            "type": "number",
+            "description": "The number of units between occurrences, where units can be in days, weeks, months, or years, depending on the type. Required."
+           },
+           "month": {
+            "type": "number",
+            "description": "The month in which the event occurs.  This is a number from 1 to 12."
+           },
+           "type": {
+            "type": "string",
+            "enum": [
+             "daily",
+             "weekly",
+             "absoluteMonthly",
+             "relativeMonthly",
+             "absoluteYearly",
+             "relativeYearly"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "range": {
+          "type": "object",
+          "properties": {
+           "endDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4,}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$",
+            "description": "The date to stop applying the recurrence pattern. Depending on the recurrence pattern of the event, the last occurrence of the meeting may not be this date. Required if type is endDate."
+           },
+           "numberOfOccurrences": {
+            "type": "number",
+            "description": "The number of times to repeat the event. Required and must be positive if type is numbered."
+           },
+           "startDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4,}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$",
+            "description": "The date to start applying the recurrence pattern. The first occurrence of the meeting may be this date or later, depending on the recurrence pattern of the event. Must be the same value as the start property of the recurring event. Required."
+           },
+           "type": {
+            "type": "string",
+            "enum": [
+             "endDate",
+             "noEnd",
+             "numbered"
+            ]
+           },
+           "recurrenceTimeZone": {
+            "type": "string",
+            "description": "Time zone for the startDate and endDate properties. Optional. If not specified, the time zone of the event is used."
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "additionalProperties": false
+       },
+       "reminderMinutesBeforeStart": {
+        "type": "number",
+        "description": "The number of minutes before the event start time that the reminder alert occurs."
+       },
+       "allowNewTimeProposals": {
+        "type": "boolean",
+        "description": "true if the meeting organizer allows invitees to propose a new time when responding; otherwise, false. Optional. The default is true."
+       },
+       "categories": {
+        "type": "array",
+        "description": "The categories associated with the item",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "body"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "update-calendar-event",
+   "description": "Update an event on the default calendar. Requires eventId (the event's ID from get-calendar-view or list-calendar-events). Times use nested {dateTime, timeZone} objects. UTC is simplest for one-off events; for recurring events use the organizer's own time zone (from get-mailbox-settings or list-supported-time-zones) instead of UTC, since Graph resolves DST against that zone.\n\n💡 TIP: CRITICAL: Do not try to guess the email address of the recipients. Use the list-users tool to find the email address of the recipients. WARNING: Setting attendees replaces the entire attendee list — include all attendees, not just new ones.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "body": {
+        "type": "object",
+        "properties": {
+         "content": {
+          "type": "string",
+          "description": "The content of the item."
+         },
+         "contentType": {
+          "type": "string",
+          "enum": [
+           "text",
+           "html"
+          ]
+         }
+        },
+        "additionalProperties": false
+       },
+       "subject": {
+        "type": "string",
+        "description": "The text of the event's subject line."
+       },
+       "start": {
+        "type": "object",
+        "properties": {
+         "dateTime": {
+          "type": "string",
+          "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+         },
+         "timeZone": {
+          "type": "string",
+          "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+         }
+        },
+        "additionalProperties": false
+       },
+       "end": {
+        "type": "object",
+        "properties": {
+         "dateTime": {
+          "type": "string",
+          "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+         },
+         "timeZone": {
+          "type": "string",
+          "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+         }
+        },
+        "additionalProperties": false
+       },
+       "location": {
+        "type": "object",
+        "properties": {
+         "displayName": {
+          "type": "string",
+          "description": "The name associated with the location."
+         }
+        },
+        "additionalProperties": false
+       },
+       "showAs": {
+        "type": "string",
+        "enum": [
+         "free",
+         "tentative",
+         "busy",
+         "oof",
+         "workingElsewhere"
+        ]
+       },
+       "sensitivity": {
+        "type": "string",
+        "enum": [
+         "normal",
+         "personal",
+         "private",
+         "confidential"
+        ]
+       },
+       "isAllDay": {
+        "type": "boolean",
+        "description": "Set to true if the event lasts all day. If true, regardless of whether it's a single-day or multi-day event, start, and endtime must be set to midnight and be in the same time zone."
+       },
+       "importance": {
+        "type": "string",
+        "enum": [
+         "low",
+         "normal",
+         "high"
+        ]
+       },
+       "isOnlineMeeting": {
+        "type": "boolean",
+        "description": "True if this event has online meeting information (that is, onlineMeeting points to an onlineMeetingInfo resource), false otherwise. Default is false (onlineMeeting is null). Optional.  After you set isOnlineMeeting to true, Microsoft Graph initializes onlineMeeting. Subsequently, Outlook ignores any further changes to isOnlineMeeting, and the meeting remains available online."
+       },
+       "isReminderOn": {
+        "type": "boolean",
+        "description": "Set to true if an alert is set to remind the user of the event."
+       },
+       "attendees": {
+        "type": "array",
+        "description": "The collection of attendees for the event.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "emailAddress": {
+           "type": "object",
+           "properties": {
+            "address": {
+             "type": "string",
+             "description": "The email address of the person or entity."
+            },
+            "name": {
+             "type": "string",
+             "description": "The display name of the person or entity."
+            }
+           },
+           "additionalProperties": false
+          },
+          "type": {
+           "type": "string",
+           "enum": [
+            "required",
+            "optional",
+            "resource"
+           ]
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "recurrence": {
+        "type": "object",
+        "properties": {
+         "pattern": {
+          "type": "object",
+          "properties": {
+           "dayOfMonth": {
+            "type": "number",
+            "description": "The day of the month on which the event occurs. Required if type is absoluteMonthly or absoluteYearly."
+           },
+           "daysOfWeek": {
+            "type": "array",
+            "description": "A collection of the days of the week on which the event occurs. The possible values are: sunday, monday, tuesday, wednesday, thursday, friday, saturday. If type is relativeMonthly or relativeYearly, and daysOfWeek specifies more than one day, the event falls on the first day that satisfies the pattern.  Required if type is weekly, relativeMonthly, or relativeYearly.",
+            "items": {
+             "type": "string",
+             "enum": [
+              "sunday",
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday"
+             ]
+            }
+           },
+           "firstDayOfWeek": {
+            "type": "string",
+            "enum": [
+             "sunday",
+             "monday",
+             "tuesday",
+             "wednesday",
+             "thursday",
+             "friday",
+             "saturday"
+            ]
+           },
+           "index": {
+            "type": "string",
+            "enum": [
+             "first",
+             "second",
+             "third",
+             "fourth",
+             "last"
+            ]
+           },
+           "interval": {
+            "type": "number",
+            "description": "The number of units between occurrences, where units can be in days, weeks, months, or years, depending on the type. Required."
+           },
+           "month": {
+            "type": "number",
+            "description": "The month in which the event occurs.  This is a number from 1 to 12."
+           },
+           "type": {
+            "type": "string",
+            "enum": [
+             "daily",
+             "weekly",
+             "absoluteMonthly",
+             "relativeMonthly",
+             "absoluteYearly",
+             "relativeYearly"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "range": {
+          "type": "object",
+          "properties": {
+           "endDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4,}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$",
+            "description": "The date to stop applying the recurrence pattern. Depending on the recurrence pattern of the event, the last occurrence of the meeting may not be this date. Required if type is endDate."
+           },
+           "numberOfOccurrences": {
+            "type": "number",
+            "description": "The number of times to repeat the event. Required and must be positive if type is numbered."
+           },
+           "startDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4,}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$",
+            "description": "The date to start applying the recurrence pattern. The first occurrence of the meeting may be this date or later, depending on the recurrence pattern of the event. Must be the same value as the start property of the recurring event. Required."
+           },
+           "type": {
+            "type": "string",
+            "enum": [
+             "endDate",
+             "noEnd",
+             "numbered"
+            ]
+           },
+           "recurrenceTimeZone": {
+            "type": "string",
+            "description": "Time zone for the startDate and endDate properties. Optional. If not specified, the time zone of the event is used."
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "additionalProperties": false
+       },
+       "reminderMinutesBeforeStart": {
+        "type": "number",
+        "description": "The number of minutes before the event start time that the reminder alert occurs."
+       },
+       "allowNewTimeProposals": {
+        "type": "boolean",
+        "description": "true if the meeting organizer allows invitees to propose a new time when responding; otherwise, false. Optional. The default is true."
+       },
+       "categories": {
+        "type": "array",
+        "description": "The categories associated with the item",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "eventId": {
+      "type": "string",
+      "description": "Value for the 'eventId' path segment. Pass it under the name 'eventId', not as 'id'. Use the 'id' field of the event object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "body",
+     "eventId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "delete-calendar-event",
+   "description": "Removes the specified event from the containing calendar.  If the event is a meeting, deleting the event on the organizer's calendar sends a cancellation message to the meeting attendees.\n\n💡 TIP: Deleting a seriesMaster deletes ALL occurrences of the recurring event. To cancel a single occurrence, delete that specific instance ID from list-calendar-event-instances.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "eventId": {
+      "type": "string",
+      "description": "Value for the 'eventId' path segment. Pass it under the name 'eventId', not as 'id'. Use the 'id' field of the event object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "eventId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "accept-calendar-event",
+   "description": "Accept the specified event in a user calendar.\n\n💡 TIP: Accepts a meeting invitation. Optional body: { sendResponse: true, comment: 'I will attend.' }. Set sendResponse to false to accept silently without notifying the organizer.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "SendResponse": {
+        "type": "boolean"
+       },
+       "Comment": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "eventId": {
+      "type": "string",
+      "description": "Value for the 'eventId' path segment. Pass it under the name 'eventId', not as 'id'. Use the 'id' field of the event object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "body",
+     "eventId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "decline-calendar-event",
+   "description": "Decline invitation to the specified event in a user calendar. If the event allows proposals for new times, on declining the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.\n\n💡 TIP: Declines a meeting invitation. Optional body: { sendResponse: true, comment: 'Cannot attend, conflict.' }. The event remains in the calendar as declined unless the user deletes it.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "ProposedNewTime": {
+        "type": "object",
+        "properties": {
+         "end": {
+          "type": "object",
+          "properties": {
+           "dateTime": {
+            "type": "string",
+            "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+           },
+           "timeZone": {
+            "type": "string",
+            "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+           }
+          },
+          "additionalProperties": false
+         },
+         "start": {
+          "type": "object",
+          "properties": {
+           "dateTime": {
+            "type": "string",
+            "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+           },
+           "timeZone": {
+            "type": "string",
+            "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "additionalProperties": false
+       },
+       "SendResponse": {
+        "type": "boolean"
+       },
+       "Comment": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "eventId": {
+      "type": "string",
+      "description": "Value for the 'eventId' path segment. Pass it under the name 'eventId', not as 'id'. Use the 'id' field of the event object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "body",
+     "eventId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "tentatively-accept-calendar-event",
+   "description": "Tentatively accept the specified event in a user calendar. If the event allows proposals for new times, on responding tentative to the event, an invitee can choose to suggest an alternative time by including the proposedNewTime parameter. For more information on how to propose a time, and how to receive and accept a new time proposal, see Propose new meeting times.\n\n💡 TIP: Tentatively accepts a meeting invitation. Optional body: { sendResponse: true, comment: 'I might be able to attend.' }. Use proposedNewTime to suggest an alternative: { proposedNewTime: { start: { dateTime, timeZone }, end: { dateTime, timeZone } } }.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "ProposedNewTime": {
+        "type": "object",
+        "properties": {
+         "end": {
+          "type": "object",
+          "properties": {
+           "dateTime": {
+            "type": "string",
+            "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+           },
+           "timeZone": {
+            "type": "string",
+            "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+           }
+          },
+          "additionalProperties": false
+         },
+         "start": {
+          "type": "object",
+          "properties": {
+           "dateTime": {
+            "type": "string",
+            "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+           },
+           "timeZone": {
+            "type": "string",
+            "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "additionalProperties": false
+       },
+       "SendResponse": {
+        "type": "boolean"
+       },
+       "Comment": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "eventId": {
+      "type": "string",
+      "description": "Value for the 'eventId' path segment. Pass it under the name 'eventId', not as 'id'. Use the 'id' field of the event object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "body",
+     "eventId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "cancel-calendar-event",
+   "description": "This action allows the organizer of a meeting to send a cancellation message and cancel the event.  The action moves the event to the Deleted Items folder. The organizer can also cancel an occurrence of a recurring meeting \nby providing the occurrence event ID. An attendee calling this action gets an error (HTTP 400 Bad Request), with the following\nerror message: 'Your request can't be completed. You need to be an organizer to cancel a meeting.' This action differs from Delete in that Cancel is available to only the organizer, and lets\nthe organizer send a custom message to the attendees about the cancellation.\n\n💡 TIP: Cancels a meeting (organizer only) and sends a cancellation message to all attendees. Body: { Comment (optional string, custom message) }. Use this instead of delete-calendar-event when you want attendees to see 'Canceled' in their calendar. Attendees calling this get HTTP 400 — they should use decline-calendar-event instead.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "Comment": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     },
+     "eventId": {
+      "type": "string",
+      "description": "Value for the 'eventId' path segment. Pass it under the name 'eventId', not as 'id'. Use the 'id' field of the event object as returned by Microsoft Graph."
+     }
+    },
+    "required": [
+     "body",
+     "eventId"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get-schedule",
+   "description": "Get the free/busy availability information for a collection of users, distributions lists, or resources (rooms or equipment) for a specified time period.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "body": {
+      "type": "object",
+      "properties": {
+       "Schedules": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "EndTime": {
+        "type": "object",
+        "properties": {
+         "dateTime": {
+          "type": "string",
+          "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+         },
+         "timeZone": {
+          "type": "string",
+          "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+         }
+        },
+        "additionalProperties": false
+       },
+       "StartTime": {
+        "type": "object",
+        "properties": {
+         "dateTime": {
+          "type": "string",
+          "description": "A single point of time in a combined date and time representation ({date}T{time}; for example, 2017-08-29T04:00:00.0000000)."
+         },
+         "timeZone": {
+          "type": "string",
+          "description": "Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values."
+         }
+        },
+        "additionalProperties": false
+       },
+       "AvailabilityViewInterval": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": false
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA timezone name (e.g., \"America/New_York\", \"Europe/London\", \"Asia/Tokyo\") for calendar event times. If not specified, times are returned in UTC."
+     }
+    },
+    "required": [
+     "body"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get-mailbox-settings",
+   "description": "Get the user's mailboxSettings. You can view all mailbox settings, or get specific settings. Users can set the following settings for their mailboxes through an Outlook client: Users can set their preferred date and time formats using Outlook on the web. Users can choose one of the supported short date or short time formats. This GET operation returns the format the user has chosen. Users can set the time zone they prefer on any Outlook client, by choosing from the supported time zones that their administrator has set up for their mailbox server. The administrator can set up time zones in the Windows time zone format or  Internet Assigned Numbers Authority (IANA) time zone (also known as Olson time zone) format. The Windows format is the default. This GET operation returns the user's preferred time zone in the format that the administrator has set up. If you want that time zone to be in a specific format (Windows or IANA), you can first update the preferred time zone in that format as a mailbox setting. Subsequently you will be able to get the time zone in that format. Alternatively, you can manage the format conversion separately in your app.\n\n💡 TIP: Gets the current user's mailbox settings including automaticRepliesSetting (out-of-office status, message, scheduledStartDateTime/EndDateTime, externalAudience), language, timeZone, dateFormat, timeFormat, delegateMeetingMessageDeliveryOptions, and userPurpose.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get-current-user",
+   "description": "Retrieve the properties and relationships of user object. This operation returns by default only a subset of the more commonly used properties for each user. These default properties are noted in the Properties section. To get properties that are not returned by default, do a GET operation for the user and specify the properties in a $select OData query option. Because the user resource supports extensions, you can also use the GET operation to get custom properties and extension data in a user instance. Customers through Microsoft Entra ID for customers can also use this API operation to retrieve their details.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "list-users",
+   "description": "Retrieve a list of user objects.\n\n💡 TIP: CRITICAL: This request requires the ConsistencyLevel header set to eventual. When searching users, the $search parameter value MUST be wrapped in double quotes. Format: $search=\"your search query here\". Use KQL (Keyword Query Language) syntax to search specific properties: 'displayName:'. Examples: $search=\"displayName:john\" | $search=\"displayName:john\" OR \"displayName:jane\". Remember: ALWAYS wrap the entire search expression in double quotes and set the ConsistencyLevel header to eventual! Reference: https://learn.microsoft.com/en-us/graph/search-query-parameter",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "ConsistencyLevel": {
+      "type": "string",
+      "description": "Indicates the requested consistency level. Documentation URL: https://docs.microsoft.com/graph/aad-advanced-queries"
+     },
+     "top": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Page size (Graph $top). Start small (e.g. 5–15) so responses fit the model context; raise only if needed. Use $select to return fewer fields per item. For every row, use fetchAllPages; $top is then each page's size, not a limit, so raise it to need fewer requests."
+     },
+     "search": {
+      "type": "string",
+      "description": "KQL search query in one pair of double quotes; directory (users/groups) instead quotes each clause with no outer pair. Cannot combine with $filter."
+     },
+     "filter": {
+      "type": "string",
+      "description": "OData filter expression. Add $count=true for advanced filters (flag/flagStatus, contains()). Cannot combine with $search."
+     },
+     "count": {
+      "type": "boolean",
+      "description": "Set true to enable advanced query mode (ConsistencyLevel: eventual). Required for complex $filter on flag/flagStatus or contains(). The response then includes @odata.count, the total for the filtered collection, which can exceed the items returned when fetchAllPages hits its page/item cap."
+     },
+     "select": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Comma-separated fields to return, e.g. id,subject,from,receivedDateTime"
+     },
+     "fetchAllPages": {
+      "type": "boolean",
+      "description": "Follow @odata.nextLink and merge up to 100 pages into one response. Use when the answer needs every item (totals, grouping), always with $select/$filter: the merge can be large."
+     },
+     "skiptoken": {
+      "type": "string",
+      "description": "Next page: the @odata.nextLink from the previous response. Keep the other arguments the same."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ ]
+}

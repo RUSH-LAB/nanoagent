@@ -1,0 +1,625 @@
+{
+  "serverInfo": {
+    "name": "discord-mcp-server",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "read_messages",
+      "description": "Read message history from a specific channel, optionally paginated with before/after/around",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "Discord channel ID"
+          },
+          "count": {
+            "type": "string",
+            "description": "Number of messages to retrieve (1-100)"
+          },
+          "before": {
+            "type": "string",
+            "description": "Message ID to fetch messages before this message"
+          },
+          "after": {
+            "type": "string",
+            "description": "Message ID to fetch messages after this message"
+          },
+          "around": {
+            "type": "string",
+            "description": "Message ID to fetch messages around this message"
+          }
+        },
+        "required": [
+          "channelId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_messages",
+      "description": "Search the most recent messages of a channel or thread for text (case-insensitive). Scans up to maxMessages messages from newest to oldest (default 500, max 1000); it is not a server-side search",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "Discord channel or thread ID"
+          },
+          "searchText": {
+            "type": "string",
+            "description": "Text to search for (case-insensitive)"
+          },
+          "maxMessages": {
+            "type": "string",
+            "description": "Maximum number of recent messages to scan (1-1000, default 500)"
+          }
+        },
+        "required": [
+          "channelId",
+          "searchText"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_message",
+      "description": "Get a single message by ID, in the same format as read_messages. If the message is a reply, the message it replies to is included",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "Discord channel or thread ID"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "Discord message ID"
+          }
+        },
+        "required": [
+          "channelId",
+          "messageId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_message",
+      "description": "Send a message to a specific channel",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "Discord channel ID"
+          },
+          "message": {
+            "type": "string",
+            "description": "Message content"
+          }
+        },
+        "required": [
+          "channelId",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "edit_message",
+      "description": "Edit a message from a specific channel",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "Discord channel ID"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "Specific message ID"
+          },
+          "newMessage": {
+            "type": "string",
+            "description": "New message content"
+          }
+        },
+        "required": [
+          "channelId",
+          "messageId",
+          "newMessage"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_message",
+      "description": "Delete a message from a specific channel",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "Discord channel ID"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "Specific message ID"
+          }
+        },
+        "required": [
+          "channelId",
+          "messageId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_reaction",
+      "description": "Add a reaction (emoji) to a specific message",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "Discord channel ID"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "Discord message ID"
+          },
+          "emoji": {
+            "type": "string",
+            "description": "Emoji (Unicode or string)"
+          }
+        },
+        "required": [
+          "channelId",
+          "messageId",
+          "emoji"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_reaction",
+      "description": "Remove a specified reaction (emoji) from a message",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string",
+            "description": "Discord channel ID"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "Discord message ID"
+          },
+          "emoji": {
+            "type": "string",
+            "description": "Emoji (Unicode or string)"
+          }
+        },
+        "required": [
+          "channelId",
+          "messageId",
+          "emoji"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_private_messages",
+      "description": "Read private message history from a specific user, optionally paginated with before/after/around",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "Discord user ID"
+          },
+          "count": {
+            "type": "string",
+            "description": "Number of messages to retrieve (1-100)"
+          },
+          "before": {
+            "type": "string",
+            "description": "Message ID to fetch messages before this message"
+          },
+          "after": {
+            "type": "string",
+            "description": "Message ID to fetch messages after this message"
+          },
+          "around": {
+            "type": "string",
+            "description": "Message ID to fetch messages around this message"
+          }
+        },
+        "required": [
+          "userId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_private_message",
+      "description": "Send a private message to a specific user",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "Discord user ID"
+          },
+          "message": {
+            "type": "string",
+            "description": "Message content"
+          }
+        },
+        "required": [
+          "userId",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_server_info",
+      "description": "Get detailed discord server information",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_channels",
+      "description": "List of all channels",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_channel_info",
+      "description": "Get detailed information about a channel",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          },
+          "channelId": {
+            "type": "string",
+            "description": "Channel ID"
+          }
+        },
+        "required": [
+          "channelId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_text_channel",
+      "description": "Create a new text channel",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Channel name"
+          },
+          "categoryId": {
+            "type": "string",
+            "description": "Category ID"
+          },
+          "topic": {
+            "type": "string",
+            "description": "Channel topic"
+          },
+          "nsfw": {
+            "type": "string",
+            "description": "Whether channel is NSFW"
+          },
+          "slowmode": {
+            "type": "string",
+            "description": "Slowmode in seconds (0-21600)"
+          },
+          "position": {
+            "type": "string",
+            "description": "Position in channel list"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_active_threads",
+      "description": "List all active threads in the server",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_members",
+      "description": "Search Discord guild members by ID, username, global name, nickname, or effective name. Returns candidates with stable user IDs for reconciliation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query or Discord user ID"
+          },
+          "count": {
+            "type": "string",
+            "description": "Maximum candidates to return (1-100)"
+          },
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_member_by_id",
+      "description": "Get a Discord guild member by stable user ID, including username, global name, nickname, effective name, and roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "Discord user ID"
+          },
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          }
+        },
+        "required": [
+          "userId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_roles",
+      "description": "Returns a list of all roles on the server along with their ID, names, colors, positions, and permissions",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "assign_role",
+      "description": "Assigns a specified role to a user",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "ID of the user to receive the role"
+          },
+          "roleId": {
+            "type": "string",
+            "description": "ID of the role to assign"
+          }
+        },
+        "required": [
+          "userId",
+          "roleId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_role",
+      "description": "Removes a specified role from a user",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          },
+          "userId": {
+            "type": "string",
+            "description": "ID of the user from whom to remove the role"
+          },
+          "roleId": {
+            "type": "string",
+            "description": "ID of the role to remove"
+          }
+        },
+        "required": [
+          "userId",
+          "roleId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_guild_scheduled_event",
+      "description": "Schedule a new event on the server (voice, stage, or external)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the event"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the event"
+          },
+          "scheduledStartTime": {
+            "type": "string",
+            "description": "ISO8601 timestamp for when the event starts"
+          },
+          "scheduledEndTime": {
+            "type": "string",
+            "description": "ISO8601 timestamp for when the event ends (Required for External events)"
+          },
+          "entityType": {
+            "type": "string",
+            "description": "Type of event: 1=Stage Instance, 2=Voice, 3=External"
+          },
+          "channelId": {
+            "type": "string",
+            "description": "Channel ID (Required for types 1 and 2)"
+          },
+          "location": {
+            "type": "string",
+            "description": "Location or link (Required for type 3 - External)"
+          }
+        },
+        "required": [
+          "name",
+          "scheduledStartTime",
+          "entityType"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "edit_guild_scheduled_event",
+      "description": "Modify details of an existing event or change its status (start, complete, cancel)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          },
+          "eventId": {
+            "type": "string",
+            "description": "ID of the scheduled event"
+          },
+          "status": {
+            "type": "string",
+            "description": "New status: 1=Scheduled, 2=Active (start), 3=Completed, 4=Canceled"
+          },
+          "name": {
+            "type": "string",
+            "description": "New name"
+          },
+          "description": {
+            "type": "string",
+            "description": "New description"
+          },
+          "scheduledStartTime": {
+            "type": "string",
+            "description": "New ISO8601 start time"
+          },
+          "location": {
+            "type": "string",
+            "description": "New location (for External events)"
+          }
+        },
+        "required": [
+          "eventId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_guild_scheduled_events",
+      "description": "List all active and scheduled events on the server",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          },
+          "withUserCount": {
+            "type": "string",
+            "description": "Whether to include interested user count (default true)"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_guild_scheduled_event_users",
+      "description": "Get list of users interested in a scheduled event",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "guildId": {
+            "type": "string",
+            "description": "Discord server ID"
+          },
+          "eventId": {
+            "type": "string",
+            "description": "ID of the scheduled event"
+          },
+          "limit": {
+            "type": "string",
+            "description": "Max number of users to return (default 100)"
+          },
+          "withMember": {
+            "type": "string",
+            "description": "Whether to include full member data with roles (default true)"
+          }
+        },
+        "required": [
+          "eventId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

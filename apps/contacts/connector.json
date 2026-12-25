@@ -1,0 +1,43 @@
+{
+  "serverInfo": {
+    "name": "Contacts API",
+    "version": "0.1.0"
+  },
+  "tools": [
+    {
+      "name": "contacts_search",
+      "description": "Search for contacts by name",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "Search keyword (name)"},
+          "department": {"type": "string", "description": "Filter by department"}
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "contacts_get",
+      "description": "Get detailed contact information by ID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {"type": "string", "description": "Contact ID"}
+        },
+        "required": ["contact_id"]
+      }
+    },
+    {
+      "name": "contacts_send_message",
+      "description": "Send a message to a contact",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {"type": "string", "description": "Contact ID"},
+          "message": {"type": "string", "description": "Message content"}
+        },
+        "required": ["contact_id", "message"]
+      }
+    }
+  ]
+}
