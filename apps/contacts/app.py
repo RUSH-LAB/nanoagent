@@ -8,7 +8,8 @@ what goes wrong is answered with {"error": ...} as an ordinary result.
 Where the service would mislead, or nothing settles it, the choice made here is this:
 
   * a search finds who has any word of the query, in any field but the id, whatever its case, accents or plural, those with most of them
-    first, then those with them in the name; the service wants the whole query within one field. A phone number is found however it is written;
+    first, then those with whole words of it in the name, then with beginnings; the service wants the whole query within one field;
+  * a query that is a number of 7 digits or more finds only who has that phone, however it is written, with or without its country code;
   * ``department`` holds with all its words or their beginnings; a blank one counts as left out, and one that no contact has is refused with those there are;
   * a message to nobody's id, which the service sends, and a blank one are refused. A message is sent at the start of the run's date, UTC;
   * nobody answers, and no tool shows what was sent.
@@ -49,6 +50,11 @@ def digits(text: str) -> str:
     return re.sub("[^0-9]", "", text)
 
 
+def called(number: str, phone: str) -> bool:
+    """Whether two phone numbers, in digits, are the same, one maybe without its country or area code."""
+    return min(len(number), len(phone)) >= 7 and (number.endswith(phone) or phone.endswith(number))
+
+
 class Contacts(App):
     def check_state(self) -> None:
         if wrong := problem(DATA, self.state, "the data", {}):
@@ -76,11 +82,13 @@ class Contacts(App):
             if not found:
                 raise refused(f"No contact is in a department {department!r:.80}. There are: {', '.join(sorted({contact['department'] for contact in self.state['contacts'] if 'department' in contact}))}")
         if query.strip():
-            number = digits(query) if re.fullmatch(r"[0-9 ()+.\-]+", query) and len(digits(query)) > 3 else None
+            number = digits(query) if re.fullmatch(r"[0-9 ()+.\-]+", query) else ""
             scores = {}
             for contact in found:
                 texts = [text for key, value in contact.items() if key != "contact_id" for text in (value if isinstance(value, list) else [value])]
-                scores[contact["contact_id"]] = (max(hits(query, *texts, start=True), number is not None and number in digits(contact.get("phone", ""))), hits(query, contact["name"], start=True))
+                phone = digits(contact.get("phone", ""))
+                score = called(number, phone) if len(number) >= 7 else max(hits(query, *texts, start=True), len(number) > 3 and number in phone)
+                scores[contact["contact_id"]] = (score, hits(query, contact["name"]), hits(query, contact["name"], start=True))
             found = sorted((contact for contact in found if scores[contact["contact_id"]][0]), key=lambda contact: scores[contact["contact_id"]], reverse=True)
         return {"contacts": found, "total": len(found)}
 
