@@ -1,0 +1,368 @@
+{
+  "serverInfo": {
+    "name": "ERS MCP Server (HRMS-backed)",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "ers_me",
+      "description": "Show who is logged in to the HR system: the user, their employee record and their roles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "ers_get_list",
+      "description": "List documents of one type (DocType) in the HR system, newest first unless order_by is given, such as to find an employee by name or see leave allocations. DocTypes: Employee, Holiday List, Leave Type, Leave Allocation, Leave Application, Attendance, Employee Checkin, Expense Claim Type, Expense Claim, Salary Slip, Job Opening, Job Applicant, Interview Round, Interview.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "doctype": {
+            "type": "string",
+            "description": "The DocType, such as Employee"
+          },
+          "filters_json": {
+            "type": "string",
+            "description": "Filters as JSON: {\"status\": \"Open\"}, or a list such as [[\"from_date\", \">=\", \"2026-01-01\"], [\"employee\", \"=\", \"HR-EMP-00001\"]]. Operators: =, !=, >, <, >=, <=, like (with %), not like, in, not in, between, is (set or not set)"
+          },
+          "fields_json": {
+            "type": "string",
+            "description": "The fields to return as JSON, such as [\"name\", \"employee_name\"], or [\"*\"] for all; only name unless given"
+          },
+          "limit_start": {
+            "type": "integer",
+            "description": "How many documents to skip, for the next page",
+            "default": 0
+          },
+          "limit_page_length": {
+            "type": "integer",
+            "description": "The most documents to return, 0 for all; 20 unless given",
+            "default": 20
+          },
+          "order_by": {
+            "type": "string",
+            "description": "Such as from_date desc"
+          }
+        },
+        "required": [
+          "doctype"
+        ]
+      }
+    },
+    {
+      "name": "ers_get_doc",
+      "description": "Get one document of the HR system in full, by its DocType and name, such as an employee, an expense claim with its expenses, or a salary slip with its earnings and deductions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "doctype": {
+            "type": "string",
+            "description": "The DocType, such as Expense Claim"
+          },
+          "name": {
+            "type": "string",
+            "description": "The document's name, such as HR-EXP-2026-00001"
+          }
+        },
+        "required": [
+          "doctype",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "ers_set_value",
+      "description": "Change a document, such as to approve or reject a leave application (status) or an expense claim (approval_status) before it is submitted, or to move a leave to other dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "doctype": {
+            "type": "string",
+            "description": "The DocType: Leave Application, Expense Claim, Job Applicant or Interview"
+          },
+          "name": {
+            "type": "string",
+            "description": "The document's name, such as HR-LAP-2026-00001"
+          },
+          "fieldname": {
+            "type": "string",
+            "description": "The field to change, such as status; or several at once as JSON, with value null: {\"from_date\": \"2026-01-12\", \"to_date\": \"2026-01-13\"}"
+          },
+          "value": {
+            "description": "The new value, or null when fieldname holds the values"
+          }
+        },
+        "required": [
+          "doctype",
+          "name",
+          "fieldname",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "ers_leave_create",
+      "description": "Apply for leave (vacation, sick leave, time off): create a Leave Application document, which is Open until it is approved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "doc_json": {
+            "type": "string",
+            "description": "The document as JSON: {\"doctype\": \"Leave Application\", \"employee\": \"HR-EMP-00001\", \"leave_type\": \"Casual Leave\", \"from_date\": \"2026-01-05\", \"to_date\": \"2026-01-06\", \"description\": \"...\"}; for half a day also \"half_day\": 1 and \"half_day_date\""
+          }
+        },
+        "required": [
+          "doc_json"
+        ]
+      }
+    },
+    {
+      "name": "ers_leave_submit",
+      "description": "Submit a Leave Application whose status is Approved or Rejected, which makes the decision final. An approved one takes the days off the leave balance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The document's name, such as HR-LAP-2026-00001"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "ers_leave_cancel",
+      "description": "Cancel a submitted Leave Application, which gives the days back.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The document's name, such as HR-LAP-2026-00001"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "ers_leave_list",
+      "description": "List Leave Application documents: who is on leave, when, and whether it is approved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters_json": {
+            "type": "string",
+            "description": "Filters as JSON: {\"status\": \"Open\"}, or a list such as [[\"from_date\", \">=\", \"2026-01-01\"], [\"employee\", \"=\", \"HR-EMP-00001\"]]"
+          },
+          "limit_page_length": {
+            "type": "integer",
+            "description": "The most documents to return, 0 for all; 20 unless given",
+            "default": 20
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "ers_leave_balance_on",
+      "description": "Get an employee's leave balance on a date for one leave type: how many days off are left, taken and waiting for approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "employee": {
+            "type": "string",
+            "description": "The document's name, such as HR-EMP-00001"
+          },
+          "date": {
+            "type": "string",
+            "description": "The date, such as 2026-01-31"
+          },
+          "leave_type": {
+            "type": "string",
+            "description": "The leave type, such as Casual Leave"
+          }
+        },
+        "required": [
+          "employee",
+          "date",
+          "leave_type"
+        ]
+      }
+    },
+    {
+      "name": "ers_checkin",
+      "description": "Check an employee in or out (clock in, clock out): create an Employee Checkin.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "employee": {
+            "type": "string",
+            "description": "The document's name, such as HR-EMP-00001"
+          },
+          "log_type": {
+            "type": "string",
+            "description": "IN or OUT",
+            "default": "IN",
+            "enum": [
+              "IN",
+              "OUT"
+            ]
+          },
+          "time": {
+            "type": "string",
+            "description": "Such as 2026-01-05 09:00:00; now unless given"
+          }
+        },
+        "required": [
+          "employee"
+        ]
+      }
+    },
+    {
+      "name": "ers_attendance_list",
+      "description": "List Attendance records: on which days an employee was Present, Absent, On Leave, Half Day or Work From Home.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters_json": {
+            "type": "string",
+            "description": "Filters as JSON: {\"status\": \"Open\"}, or a list such as [[\"from_date\", \">=\", \"2026-01-01\"], [\"employee\", \"=\", \"HR-EMP-00001\"]]"
+          },
+          "limit_page_length": {
+            "type": "integer",
+            "description": "The most documents to return, 0 for all; 50 unless given",
+            "default": 50
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "ers_expense_create",
+      "description": "Create an Expense Claim, to have work expenses reimbursed. It is a Draft until it is approved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "doc_json": {
+            "type": "string",
+            "description": "The document as JSON: {\"doctype\": \"Expense Claim\", \"employee\": \"HR-EMP-00001\", \"expenses\": [{\"expense_type\": \"Travel\", \"expense_date\": \"2026-01-05\", \"amount\": 42.5, \"description\": \"...\"}], \"remark\": \"...\"}"
+          }
+        },
+        "required": [
+          "doc_json"
+        ]
+      }
+    },
+    {
+      "name": "ers_expense_submit",
+      "description": "Submit an Expense Claim whose approval_status is Approved or Rejected, which makes the decision final.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The document's name, such as HR-EXP-2026-00001"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "ers_expense_cancel",
+      "description": "Cancel a submitted Expense Claim that is not paid yet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The document's name, such as HR-EXP-2026-00001"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "ers_salary_slip_list",
+      "description": "List Salary Slips (payslips, pay stubs) with their pay period and net pay.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters_json": {
+            "type": "string",
+            "description": "Filters as JSON: {\"status\": \"Open\"}, or a list such as [[\"from_date\", \">=\", \"2026-01-01\"], [\"employee\", \"=\", \"HR-EMP-00001\"]]"
+          },
+          "limit_page_length": {
+            "type": "integer",
+            "description": "The most documents to return, 0 for all; 20 unless given",
+            "default": 20
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "ers_job_applicant_list",
+      "description": "List Job Applicants (candidates) with the job opening they applied for and their status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters_json": {
+            "type": "string",
+            "description": "Filters as JSON: {\"status\": \"Open\"}, or a list such as [[\"from_date\", \">=\", \"2026-01-01\"], [\"employee\", \"=\", \"HR-EMP-00001\"]]"
+          },
+          "limit_page_length": {
+            "type": "integer",
+            "description": "The most documents to return, 0 for all; 50 unless given",
+            "default": 50
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "ers_interview_create",
+      "description": "Schedule an Interview with a job applicant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "doc_json": {
+            "type": "string",
+            "description": "The document as JSON: {\"doctype\": \"Interview\", \"job_applicant\": \"HR-APP-2026-00001\", \"interview_round\": \"Technical\", \"scheduled_on\": \"2026-01-12\", \"from_time\": \"10:00:00\", \"to_time\": \"11:00:00\", \"interview_details\": [{\"interviewer\": \"ann@example.com\"}]}"
+          }
+        },
+        "required": [
+          "doc_json"
+        ]
+      }
+    },
+    {
+      "name": "ers_interview_list",
+      "description": "List Interviews with their applicant, round, date, time and status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters_json": {
+            "type": "string",
+            "description": "Filters as JSON: {\"status\": \"Open\"}, or a list such as [[\"from_date\", \">=\", \"2026-01-01\"], [\"employee\", \"=\", \"HR-EMP-00001\"]]"
+          },
+          "limit_page_length": {
+            "type": "integer",
+            "description": "The most documents to return, 0 for all; 50 unless given",
+            "default": 50
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

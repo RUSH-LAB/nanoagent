@@ -1,0 +1,35 @@
+{
+  "serverInfo": {
+    "name": "supervisor",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "show_profile",
+      "description": "Show the profile and contact details of the user, the person you work for: first and last name, email address, phone number, and birthday and sex when they are known.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "show_addresses",
+      "description": "Show the user's own postal addresses, such as home and work, to use as a shipping, delivery or billing address, for a booking or in a form.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "show_payment_cards",
+      "description": "Show the user's own payment methods, their credit and debit cards: the name of the card and of its owner, the full card number, the expiry date and the CVV. A card that has expired is listed too.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}

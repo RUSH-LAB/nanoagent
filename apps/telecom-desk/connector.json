@@ -1,0 +1,482 @@
+{
+  "serverInfo": {
+    "name": "Telecom Server",
+    "version": "2.14.7"
+  },
+  "tools": [
+    {
+      "name": "query_customer",
+      "description": "Look up a customer by customer ID: name, service area, address, email, phone number, current plan, the plans available to switch to, and the IDs of the customer's orders.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer ID, such as CUST1001"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "update_customer",
+      "description": "Change a customer's record by customer ID: move service to a new address, switch or upgrade the plan, correct the name, email, phone number or area. A new plan does not change the current bill.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer ID, such as CUST1001"
+          },
+          "field": {
+            "type": "string",
+            "description": "One field to change, together with value"
+          },
+          "value": {
+            "description": "The new value of field"
+          },
+          "updates": {
+            "type": "object",
+            "description": "Several fields to change, instead of field and value: name, area, address, email, phone, plan"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "query_account",
+      "description": "Look up a customer's online account by customer ID: the account name (username) used to log in. The password is not shown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer ID, such as CUST1001"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "query_bill",
+      "description": "Look up a customer's current bill by customer ID: the billing period, the amount billed and its charges, the credits applied, and what is still due after credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer ID, such as CUST1001"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "update_bill",
+      "description": "Apply credits to a customer's current bill by customer ID, such as a goodwill credit or a corrected charge. The credits given replace the credits on the bill, so include those already there.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer ID, such as CUST1001"
+          },
+          "field": {
+            "type": "string",
+            "description": "One field to change, together with value"
+          },
+          "value": {
+            "description": "The new value of field"
+          },
+          "updates": {
+            "type": "object",
+            "description": "Several fields to change, instead of field and value: credits"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "query_order",
+      "description": "Look up an order by order ID: the item bought, price, shipping and handling, purchase date, channel, the condition of what came back, and whether it was refunded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order ID, such as O-3989"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "update_order",
+      "description": "Change an order by order ID: mark it refunded, or record the condition of the returned item.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order ID, such as O-3989"
+          },
+          "field": {
+            "type": "string",
+            "description": "One field to change, together with value"
+          },
+          "value": {
+            "description": "The new value of field"
+          },
+          "updates": {
+            "type": "object",
+            "description": "Several fields to change, instead of field and value: refunded, accessories_present, original_packaging, damaged_or_altered, each true or false"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "query_outage",
+      "description": "Check for service outages in an area: what happened and the estimated time of restoration (ETA). An empty list means no known outage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "description": "The service area, such as AREA-NORTH, which a customer's record names"
+          }
+        },
+        "required": [
+          "area"
+        ]
+      }
+    },
+    {
+      "name": "query_ticket",
+      "description": "Look up a support ticket by ticket ID: the customer, the issue, when it was created and its status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "The ticket ID, such as TCKT10015"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "query_tickets_by_customer",
+      "description": "List all support tickets for a customer, sorted by creation date (newest first).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer ID, such as CUST1001"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "add_ticket",
+      "description": "Open a new support ticket for a customer. The ticket ID and the creation time are assigned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "customer_id": {
+                "type": "string",
+                "description": "The customer ID, such as CUST1001"
+              },
+              "issue": {
+                "type": "string",
+                "description": "What the customer needs or reports"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "in_progress",
+                  "awaiting_customer",
+                  "escalated",
+                  "resolved",
+                  "closed"
+                ],
+                "description": "open unless given"
+              }
+            },
+            "required": [
+              "customer_id",
+              "issue"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "update_ticket",
+      "description": "Change a support ticket by ticket ID: resolve, close or escalate it, or reword the issue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "The ticket ID, such as TCKT10015"
+          },
+          "field": {
+            "type": "string",
+            "description": "One field to change, together with value"
+          },
+          "value": {
+            "description": "The new value of field"
+          },
+          "updates": {
+            "type": "object",
+            "description": "Several fields to change, instead of field and value: issue; status, one of open, in_progress, awaiting_customer, escalated, resolved, closed"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    },
+    {
+      "name": "query_calendar_event",
+      "description": "Look up a calendar event (appointment, technician visit or call) by event ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The calendar event ID, such as EVT50001"
+          }
+        },
+        "required": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "query_calendar_events_by_customer",
+      "description": "List all calendar events for a customer, appointments, technician visits and calls, sorted by start time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer ID, such as CUST1001"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "add_calendar_event",
+      "description": "Schedule a calendar event for a customer: an appointment, a technician visit or a call. The event ID is assigned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "customer_id": {
+                "type": "string",
+                "description": "The customer ID, such as CUST1001"
+              },
+              "title": {
+                "type": "string"
+              },
+              "start_time_iso": {
+                "type": "string",
+                "description": "Start, such as 2026-01-15T09:00:00-06:00; without an offset, in the desk's time zone"
+              },
+              "end_time_iso": {
+                "type": "string",
+                "description": "End, such as 2026-01-15T09:00:00-06:00; without an offset, in the desk's time zone"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "customer_id",
+              "title",
+              "start_time_iso",
+              "end_time_iso"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "update_calendar_event",
+      "description": "Change a calendar event by event ID, such as to reschedule an appointment or technician visit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The calendar event ID, such as EVT50001"
+          },
+          "field": {
+            "type": "string",
+            "description": "One field to change, together with value"
+          },
+          "value": {
+            "description": "The new value of field"
+          },
+          "updates": {
+            "type": "object",
+            "description": "Several fields to change, instead of field and value: start_time_iso, end_time_iso, title, description"
+          }
+        },
+        "required": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "remove_calendar_event",
+      "description": "Cancel a calendar event (appointment or technician visit) by event ID, which removes it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "The calendar event ID, such as EVT50001"
+          }
+        },
+        "required": [
+          "event_id"
+        ]
+      }
+    },
+    {
+      "name": "query_sms_by_customer",
+      "description": "List all SMS text messages sent to a customer, sorted by sent time (newest first).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer ID, such as CUST1001"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "add_sms",
+      "description": "Send an SMS text message to a customer's phone number on file. It goes out at once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "customer_id": {
+                "type": "string",
+                "description": "The customer ID, such as CUST1001"
+              },
+              "body": {
+                "type": "string",
+                "description": "The text message"
+              }
+            },
+            "required": [
+              "customer_id",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    },
+    {
+      "name": "query_emails_by_customer",
+      "description": "List all emails sent to a customer, sorted by sent time (newest first).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "The customer ID, such as CUST1001"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "add_email",
+      "description": "Send an email to a customer's email address on file. It goes out at once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "customer_id": {
+                "type": "string",
+                "description": "The customer ID, such as CUST1001"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "customer_id",
+              "subject",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  ]
+}

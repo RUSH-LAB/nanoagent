@@ -1,0 +1,242 @@
+{
+  "serverInfo": {
+    "name": "Enterprise Rent-A-Car",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "get_me",
+      "description": "Return the signed-in user's profile: name, contact details, date of birth, and Enterprise Plus number, tier and points.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "list_locations",
+      "description": "List Enterprise car rental locations: airports and branches, with their codes, addresses and phone numbers. partial_matches lack some words of the search, and may be in another city.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "description": "Free-text match: a name, city, state such as CA, street or code"
+          },
+          "type": {
+            "type": "string",
+            "description": "'airport' | 'neighborhood' | 'downtown'"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_location",
+      "description": "Fetch one rental location by code: opening hours and holidays, after-hours return, minimum driver age, young renter fee, and where its cars can be returned one way.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Location code, such as SFO"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    },
+    {
+      "name": "list_vehicle_classes",
+      "description": "List all vehicle classes (economy, SUV, minivan, pickup truck, ...), with seats, bags and an example model. A class is booked, not a model.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "get_vehicle_class",
+      "description": "Fetch one vehicle class by code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Vehicle class code, such as ECAR"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    },
+    {
+      "name": "search_cars",
+      "description": "Search rental cars for a pickup and return window: the vehicle classes at a location, with daily and total prices for paying later or now, fees, taxes, mileage and how many are left. Prices are for the user as the driver.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pickup_location": {
+            "type": "string",
+            "description": "Location code"
+          },
+          "return_location": {
+            "type": "string",
+            "description": "Location code; the pickup location when left out"
+          },
+          "pickup_at": {
+            "type": "string",
+            "description": "Pickup date and time at that location, such as 2026-05-01T10:00"
+          },
+          "return_at": {
+            "type": "string",
+            "description": "Return date and time at that location, such as 2026-05-01T10:00"
+          }
+        },
+        "required": [
+          "pickup_location",
+          "pickup_at",
+          "return_at"
+        ]
+      }
+    },
+    {
+      "name": "book_car",
+      "description": "Book (reserve) a rental car. Returns the confirmation code and the price.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pickup_location_code": {
+            "type": "string",
+            "description": "Location code"
+          },
+          "return_location_code": {
+            "type": "string",
+            "description": "Location code"
+          },
+          "pickup_at": {
+            "type": "string",
+            "description": "Pickup date and time at that location, such as 2026-05-01T10:00"
+          },
+          "return_at": {
+            "type": "string",
+            "description": "Return date and time at that location, such as 2026-05-01T10:00"
+          },
+          "vehicle_class_code": {
+            "type": "string",
+            "description": "One of the codes returned by search_cars"
+          },
+          "driver_first_name": {
+            "type": "string",
+            "description": "The driver, when it is not the user"
+          },
+          "driver_last_name": {
+            "type": "string",
+            "description": "The driver, when it is not the user"
+          },
+          "driver_age": {
+            "type": "integer",
+            "description": "The driver's age on the day of pickup; required when it is not the user"
+          },
+          "contact_email": {
+            "type": "string",
+            "description": "The user's own when left out"
+          },
+          "contact_phone": {
+            "type": "string",
+            "description": "The user's own when left out"
+          },
+          "mileage_plan": {
+            "type": "string",
+            "description": "'unlimited' | 'daily_cap'",
+            "default": "unlimited"
+          },
+          "promo_code": {
+            "type": "string",
+            "description": "Promo or coupon code. Only one discount can be used"
+          },
+          "corporate_account": {
+            "type": "string",
+            "description": "A company's account number, for its discount"
+          },
+          "payment_method": {
+            "type": "string",
+            "description": "'pay_later' (at the location) | 'pay_now' (prepaid; cancelling then costs a fee)",
+            "default": "pay_later"
+          }
+        },
+        "required": [
+          "pickup_location_code",
+          "return_location_code",
+          "pickup_at",
+          "return_at",
+          "vehicle_class_code"
+        ]
+      }
+    },
+    {
+      "name": "list_bookings",
+      "description": "List the user's car rental bookings (reservations), newest first, with their price, status and what cancelling would cost now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "lookup_booking",
+      "description": "Look up a booking by confirmation code and the driver's last name, also one made by somebody else.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmation_code": {
+            "type": "string",
+            "description": "Confirmation code"
+          },
+          "last_name": {
+            "type": "string",
+            "description": "The driver's last name"
+          }
+        },
+        "required": [
+          "confirmation_code",
+          "last_name"
+        ]
+      }
+    },
+    {
+      "name": "cancel_booking",
+      "description": "Cancel a car rental booking. A prepaid one costs a cancellation fee.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "booking_id_or_confirmation": {
+            "type": "string",
+            "description": "Booking id or confirmation code"
+          }
+        },
+        "required": [
+          "booking_id_or_confirmation"
+        ]
+      }
+    },
+    {
+      "name": "get_promo",
+      "description": "Look up a promo code: its discount, dates and conditions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Promo code"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  ]
+}

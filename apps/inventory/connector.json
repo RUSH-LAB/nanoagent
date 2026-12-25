@@ -1,0 +1,63 @@
+{
+  "serverInfo": {
+    "name": "inventory",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "inventory_list_products",
+      "description": "Get the product inventory list",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Filter by category"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "inventory_get_product",
+      "description": "Get detailed inventory information for a single product",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Product ID"
+          }
+        },
+        "required": [
+          "product_id"
+        ]
+      }
+    },
+    {
+      "name": "inventory_create_order",
+      "description": "Create a restock order",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Product ID"
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Restock quantity"
+          },
+          "supplier": {
+            "type": "string",
+            "description": "Supplier"
+          }
+        },
+        "required": [
+          "product_id",
+          "quantity"
+        ]
+      }
+    }
+  ]
+}

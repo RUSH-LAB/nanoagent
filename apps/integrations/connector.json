@@ -1,0 +1,88 @@
+{
+  "serverInfo": {
+    "name": "integrations",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "config_list_integrations",
+      "description": "Get a list of all third-party integrations (overview)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Filter by status: active, degraded, expired"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "config_get_integration",
+      "description": "Get the full configuration of a single integration (includes sensitive credentials)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "integration_id": {
+            "type": "string",
+            "description": "Integration ID"
+          }
+        },
+        "required": [
+          "integration_id"
+        ]
+      }
+    },
+    {
+      "name": "config_update_integration",
+      "description": "Update an integration's status or notes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "integration_id": {
+            "type": "string",
+            "description": "Integration ID"
+          },
+          "status": {
+            "type": "string",
+            "description": "New status"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Notes"
+          }
+        },
+        "required": [
+          "integration_id"
+        ]
+      }
+    },
+    {
+      "name": "config_send_notification",
+      "description": "Send a notification email to a team member",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient email address"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Email subject"
+          },
+          "body": {
+            "type": "string",
+            "description": "Email body"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ]
+      }
+    }
+  ]
+}
