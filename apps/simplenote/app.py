@@ -4,7 +4,7 @@ The tools (connector.json, all 11, with those that write turned on) and what the
 https://github.com/Automattic/simplenote-mcp at d3028c9, version 2.1.0 (src/tools/, src/providers/simperium-api.ts; MIT, see
 LICENSE). Its rules:
 
-  * a note's title is its first line. Pinned notes are listed first, then the ones changed last; a search gives the ones changed last;
+  * a note's title is its first line. Pinned notes are listed first, then the ones changed last;
   * every change makes a new version, and a change that changes nothing makes none; an earlier version that is not kept any more
     is left out of the history. Going back to a version also brings back its tags, its pin and whether it is in the trash;
   * an update never empties a note, never cuts one of more than 500 characters by more than half, and never changes a note in
@@ -16,9 +16,14 @@ lib/tag-field): a tag is the same in any case, and a space or a comma ends it.
 
 Where they document nothing, or the connector would mislead, the choice made here is this:
 
-  * a search gives the notes that have the most of the query's words but the smallest (the, is), where the connector looks for the whole query as one text. A query has at most 1,000 characters;
+  * a search gives the notes that have any of the query's words but the smallest (the, is), those with the most first, one in the
+    title counted twice, then the ones changed last, where the connector looks for the whole query as one text. A query without a word, such as an emoji,
+    is looked for as it is. A query has at most 1,000 characters;
   * a tag is found in any case, where the connector compares its letters. One with a space or a comma is refused, where the
-    connector takes what the app could not make. A new tag is listed after the others and stays when no note has it;
+    connector takes what the app could not make. A new tag is listed after the others and stays when no note has it.
+    A note keeps the spelling it was given, Home, where the list may say home: compare tags in any case;
+  * a tag that is an email address is, in the maker's app (lib/utils/is-email-tag.ts, lib/dialogs/share), a person the note is shared
+    with. Such a tag thus shares the note, and an update without it ends that; here it is a tag like any other, listed too;
   * a result is the object the connector gives as structuredContent ({"notes": [...]}); its text has what is inside that;
   * the connector pauses after 5 changes in 30 seconds to have the user asked. No time passes here, and so it never does;
   * a note may have any length, and an error also says what to do.
@@ -26,7 +31,7 @@ Where they document nothing, or the connector would mislead, the choice made her
 The data file: ``account``, the user's email address, which no tool shows; ``tags``, the names of all tags in their order; and ``notes``. A note has
 ``id``, ``content``, ``created`` and ``modified`` (UTC, 2026-02-02T10:14:09Z, not after now), and maybe ``tags``, ``pinned``, ``markdown``, ``deleted``
 (in the trash), ``version`` (1 when left out) and ``history``, its earlier versions, oldest first, each with ``version``, ``content``, ``modified``
-and maybe ``tags``, ``pinned``, ``markdown``, ``deleted``.
+and maybe ``tags``, ``pinned``, ``markdown``, ``deleted``. Versions the history does not have are no longer kept.
 """
 
 import hashlib
@@ -156,19 +161,25 @@ class Simplenote(App):
         ]}
 
     def search_notes(self, query: str, limit: int, include_deleted: bool) -> dict:
-        if not terms(query):
-            raise ToolError("Error: the query has no word to search for. list_notes shows the notes")
+        if not query.strip():
+            raise ToolError("Error: the query is empty. list_notes shows the notes")
         if len(query) > 1000:
             raise ToolError("Error: the query has more than 1,000 characters. Search for a few words")
-        query = " ".join(dict.fromkeys([term for term in terms(query) if term.lower() not in SMALL] or terms(query)))
+        query = " ".join(dict.fromkeys([term for term in terms(query) if term.lower() not in SMALL] or terms(query))) or query.strip()
         notes = self.latest(include_deleted)
-        for start in (False, True):  # whole words, or else the beginnings of words
-            scores = {note["id"]: hits(query, note["content"], *note["tags"], start=start) for note in notes}
-            if best := max(scores.values(), default=0):
+        for start in (False, True):  # whole words, or else the beginnings of words, which a title is always found by
+            scores = {}
+            for note in notes:
+                named = hits(query, title(note["content"]), start=True)
+                scores[note["id"]] = named + max(named, hits(query, note["content"], *note["tags"], start=start))
+                if not terms(query):  # an emoji
+                    scores[note["id"]] = int(any(query in text for text in (note["content"], *note["tags"])))
+            if any(scores.values()):
                 break
+        notes.sort(key=lambda note: scores[note["id"]], reverse=True)
         return {"notes": [
             {"id": note["id"], "title": title(note["content"]), "tags": note["tags"], "snippet": snippet(query, note["content"]), "modified": shown(note["modified"]), "deleted": note["deleted"]}
-            for note in notes if best and scores[note["id"]] == best
+            for note in notes if scores[note["id"]]
         ][:limit]}
 
     def get_note(self, id: str, include_deleted: bool) -> dict:
