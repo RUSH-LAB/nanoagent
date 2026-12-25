@@ -21,6 +21,7 @@ What Drive itself does follows Google's documentation, under https://developers.
 
 Undocumented, so our choice: ``fullText`` finds a file with any of the words, whatever their case, accents and plural; the files with most of the words come first, then those with most of them in the name,
 then the latest changed. The words Google and form fit every form, document and doc every Doc, and so on (FILE_TYPES).
+A query has at most MOST_JOINED of ``and``, ``or``, ``not`` and opening parentheses.
 
 The data file: ``user``, the account's email; ``root``, the id of its My Drive; ``people`` {email: name}; ``groups``
 {email: [member emails, groups too]}; ``drives``, the shared drives (id, name, createdTime, permissions, maybe hidden and
@@ -68,6 +69,7 @@ FILE_TYPES = {
         GOOGLE + "jam": "jam jamboard jamboards",
     }.items() for name in names.split()
 }
+MOST_JOINED = 200
 ORDER_KEYS = {
     "createdTime", "folder", "modifiedByMeTime", "modifiedTime", "name", "name_natural", "quotaBytesUsed", "recency", "sharedWithMeTime", "starred", "viewedByMeTime",
 }
@@ -467,8 +469,10 @@ class Drive(App):
         """files.create"""
         if not self.may(folder, "writer"):
             raise HttpError(403, "insufficientParentPermissions", "Insufficient permissions for the specified parent.")
+        while (made := "1" + base64.urlsafe_b64encode(hashlib.sha256(f"file {self.new_number()}".encode()).digest()).decode()[:32]) in self.items:
+            pass
         file = {
-            "id": "1" + base64.urlsafe_b64encode(hashlib.sha256(f"file {self.new_number()}".encode()).digest()).decode()[:32], "name": name, "mimeType": mime_type, "parents": [folder["id"]],
+            "id": made, "name": name, "mimeType": mime_type, "parents": [folder["id"]],
             "createdTime": self.now, "modifiedTime": self.now, "lastModifyingUser": self.state["user"],
             "permissions": [] if self.drive(folder) else [{"type": "user", "role": "owner", "emailAddress": self.state["user"]}], **fields,
         }
@@ -1131,6 +1135,8 @@ class Query:
                 self.wrong()
             self.tokens.append(found[1])
             at = found.end()
+        if sum(token.lower() in ("and", "or", "not", "(") for token in self.tokens) > MOST_JOINED:
+            raise HttpError(400, "invalid", "The query is too complex. Use fewer terms", "drives" if shared_drives else "files", "q")
         self.matches = self.expression()
         if self.tokens:
             self.wrong()
