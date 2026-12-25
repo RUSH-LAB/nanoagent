@@ -51,7 +51,7 @@
     },
     {
       "name": "mcp_howtocook_recommendMeals",
-      "description": "Plan a week of meals (breakfast, lunch and dinner, Monday to Sunday) with a grocery shopping list, for a number of people, without the foods they are allergic to or avoid. The recipes are picked at random. A recipe is left out when the name of one of its ingredients contains a given text, and only then: give every name a food goes by, such as 虾 and 虾仁, or 花生 and 花生酱. Amounts are as each recipe writes them, not scaled to the people. 一周膳食计划和购物清单，可排除过敏原和忌口。",
+      "description": "Plan a week of meals (breakfast, lunch and dinner, Monday to Sunday) with a grocery shopping list, for a number of people, without the foods they are allergic to or avoid. The recipes are picked at random. A recipe is left out when a given text is anywhere in it, and only then: give every name a food goes by, one by one, such as 花生 and 果仁. The word for a kind of food, such as 海鲜, does not find the foods of that kind. A text that no recipe has is refused. Amounts are as each recipe writes them, not scaled to the people. 一周膳食计划和购物清单，可排除过敏原和忌口。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -85,7 +85,7 @@
     },
     {
       "name": "mcp_howtocook_whatToEat",
-      "description": "What to eat today? Suggests a menu of dishes with and without meat for one meal, picked at random for the number of people. 今天吃什么：按人数随机推荐一桌菜。",
+      "description": "What to eat today? Suggests a menu of dishes with and without meat for one meal, picked at random for the number of people. It takes no allergies or foods to avoid: check each dish, or use recommendMeals, which does. 今天吃什么：按人数随机推荐一桌菜，不排除过敏原。",
       "inputSchema": {
         "type": "object",
         "properties": {

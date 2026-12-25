@@ -5,29 +5,37 @@ has no licence file, so nothing is copied from it: every description in connecto
 The recipes are those of https://github.com/Anduin2017/HowToCook, which is in the public domain (Unlicense). Read-only.
 
 What the tools do is what the connector does: a list has each recipe's name and description, or also its ingredients; a
-recipe is found by its id, its name or a part of its name; ``recommendMeals`` leaves out the recipes in which the name of an
-ingredient contains one of the texts to avoid, picks at random and never the same recipe twice, and adds up the
-ingredients; ``whatToEat`` follows HowToCook's own rule (tips/如何选择现在吃什么.md at 060a7433): one dish more than there are
+recipe is found by its id, its name or a part of its name; ``recommendMeals`` leaves out the recipes that hold a text to
+avoid, picks at random and never the same recipe twice, and adds up the ingredients; ``whatToEat`` follows HowToCook's own rule (tips/如何选择现在吃什么.md at 060a7433): one dish more than there are
 people, as many of meat as without or one more, with a fish for more than 8 people and meat of different animals.
 
 Different here, and so ours:
 
   * the random picks are drawn from the run's date and the number of the call, so that a run can be repeated;
-  * what no id or name fits is searched for by words in the names, descriptions and ingredients, best first; the
-    connector looks for the whole text in names and descriptions. Both show 5, and here the answer tells how many fit;
+  * what no id or name fits is searched for by words in the names, categories, descriptions and ingredients, best first, 番茄
+    and 西红柿 as one word; of words that are not Chinese all must fit. The connector looks for the whole text in names and
+    descriptions. Both show 5, and here the answer tells how many fit;
   * a name that two recipes have shows both, where the connector takes the first;
   * ``recipeCount`` is the number of recipes; the connector counts an ingredient a recipe lists twice as two;
   * a plan or menu with fewer dishes than it should have, since the recipes ran out, says so in ``note``;
   * which part of the shopping plan an ingredient goes in is decided by our own words (AISLES);
-  * an empty text among those to avoid counts as not given.
+  * a text to avoid is looked for in all a recipe says: its name, category, description, ingredients, steps, notes and tags.
+    The connector looks only in the names of the ingredients, and so serves 温泉蛋, whose list is empty, to who cannot eat 鸡蛋.
+    A dish that only compares the size of something with an egg is left out too. A text that no recipe has is refused, since it
+    would leave out nothing: 花生过敏 or peanut, say. ``leftOut`` tells how many recipes each text left out, and an empty text
+    counts as not given;
+  * the shopping list shows beside each recipe the amount that it writes; the connector gives only totals.
 
 The data is ``recipes``, each in the form of the connector's all_recipes.json: ``id``, ``name``, ``description``, ``category``,
 ``difficulty`` (1 to 5), ``servings``, ``ingredients`` (``name``, ``text_quantity`` as the recipe writes it, ``quantity`` and
 ``unit`` or null, ``notes``) and ``steps``; maybe the times in minutes, ``tags``, ``additional_notes`` and where it is from.
+In that file ``quantity`` is always null, the amounts being only in ``text_quantity``; ``servings`` is not reliable, being always 1
+even where the text names another number of people; and some ingredients are tools, such as 铁锅. A case that turns on one of these must correct it first.
 """
 
 import json
 import random
+import re
 from decimal import Decimal
 from typing import Any
 
@@ -79,8 +87,20 @@ def simple(recipe: dict[str, Any]) -> dict[str, Any]:
     return {**{key: recipe[key] for key in ("id", "name", "description")}, "ingredients": [{key: item[key] for key in ("name", "text_quantity")} for item in recipe["ingredients"]]}
 
 
-def has_ingredient(recipe: dict[str, Any], *texts: str) -> bool:
-    return any(text.casefold() in item["name"].casefold() for item in recipe["ingredients"] for text in texts)
+def bare(text: str) -> str:
+    """A name or a query as they are compared: without 的做法 (how to make), and with one word for tomato."""
+    return re.sub("的?做法", "", text.casefold()).strip().replace("番茄", "西红柿")
+
+
+def has_ingredient(recipe: dict[str, Any], text: str) -> bool:
+    return any(text in item["name"] for item in recipe["ingredients"])
+
+
+def says(recipe: dict[str, Any], text: str) -> bool:
+    """Whether anything the recipe says has ``text``."""
+    ingredients = [item.get(key, "") for item in recipe["ingredients"] for key in ("name", "text_quantity", "notes")]
+    said = [*(recipe[key] for key in ("name", "category", "description")), *ingredients, *(step["description"] for step in recipe["steps"]), *recipe.get("additional_notes", []), *recipe.get("tags", [])]
+    return any(text.casefold() in one.casefold() for one in said)
 
 
 def short_of(wanted: int, found: int) -> dict[str, str]:
@@ -96,7 +116,7 @@ def groceries(recipes: list[dict[str, Any]]) -> dict[str, Any]:
         for item in recipe["ingredients"]:
             entry = needed.setdefault(item["name"].casefold(), {"name": item["name"], "amounts": [], "used": {}})
             entry["amounts"].append((item.get("quantity"), item.get("unit")))
-            entry["used"][recipe["id"]] = recipe["name"]
+            entry["used"].setdefault(recipe["id"], {"name": recipe["name"], "text_quantity": []})["text_quantity"].append(item["text_quantity"])
     ingredients, plan = [], {"fresh": [], "pantry": [], "spices": [], "others": []}
     for entry in sorted(needed.values(), key=lambda entry: -len(entry["used"])):
         units = {unit for _, unit in entry["amounts"]}
@@ -139,22 +159,23 @@ class HowToCook(App):
         return answer([simple(recipe) for recipe in self.state["recipes"] if recipe["category"] == category])
 
     def mcp_howtocook_getRecipeById(self, query: str) -> str:
-        if not terms(asked := query.strip()):
+        if not terms(bare(asked := query.strip())):
             raise ToolError(f"query must be the name or id of a recipe, or words in it, not {json.dumps(query, ensure_ascii=False)}")
-        recipes, plain = self.state["recipes"], asked.casefold().removesuffix("的做法")
-        same = [recipe for recipe in recipes if recipe["name"].casefold().removesuffix("的做法") == plain]
-        found = [self.recipes[asked]] if asked in self.recipes else same or [recipe for recipe in recipes if asked.casefold() in recipe["name"].casefold()]
+        recipes, plain = self.state["recipes"], bare(asked)
+        same = [recipe for recipe in recipes if bare(recipe["name"]) == plain]
+        found = [self.recipes[asked]] if asked in self.recipes else same or [recipe for recipe in recipes if plain in bare(recipe["name"])]
         if len(found) == 1:
             return answer(found[0])
         if not same:
-            ranked = []
+            ranked, least = [], 1 if re.search("[\u4e00-\u9fff]", plain) else len(terms(plain))
             for recipe in recipes:
-                texts = (recipe["name"], recipe["description"], "，".join(item["name"] for item in recipe["ingredients"]))
-                if every := hits(asked, *texts):
-                    ranked.append(((every, asked.casefold() in recipe["name"].casefold(), hits(asked, recipe["name"]), -len(recipe["name"])), recipe))
+                name = bare(recipe["name"])
+                texts = (name, recipe["category"], *(bare(text) for text in (recipe["description"], "，".join(item["name"] for item in recipe["ingredients"]))))
+                if (every := hits(plain, *texts)) >= least:
+                    ranked.append(((every, plain in name, hits(plain, name), -len(name)), recipe))
             found = [recipe for _, recipe in sorted(ranked, key=lambda row: row[0], reverse=True)]
         if not found:
-            raise ToolError(answer({"error": "没有找到菜谱。No recipe fits.", "query": query}), flagged=False)
+            raise ToolError(answer({"error": "没有找到菜谱，请用中文菜名或食材。No recipe fits. The recipes are in Chinese: give a dish or an ingredient in Chinese, such as 西红柿.", "query": query}), flagged=False)
         return answer({
             "message": f"没有唯一匹配，共 {len(found)} 个可能的菜谱，最相关的在前。No single match: the best {min(len(found), MOST_FOUND)} of {len(found)}, best first.",
             "query": query,
@@ -162,10 +183,14 @@ class HowToCook(App):
         })
 
     def mcp_howtocook_recommendMeals(self, peopleCount: int, allergies: list[str] | None = None, avoidItems: list[str] | None = None) -> str:
-        avoided = [text.strip() for text in [*(allergies or []), *(avoidItems or [])] if text.strip()]
+        avoided = dict.fromkeys(text.strip() for text in [*(allergies or []), *(avoidItems or [])] if text.strip())
+        said = {text: {recipe["id"] for recipe in self.state["recipes"] if says(recipe, text)} for text in avoided}
+        if unknown := [text for text, recipes in said.items() if not recipes]:
+            raise ToolError(f"没有菜谱提到：{'、'.join(unknown)}。No plan was made: no recipe mentions this, so nothing would be left out. Give each food by itself, in Chinese as recipes write it, such as 花生 or 虾, and leave out a food that no recipe uses")
+        without = set().union(*said.values())
         left: dict[str, list[dict[str, Any]]] = {category: [] for category in CATEGORIES}
         for recipe in self.state["recipes"]:
-            if not has_ingredient(recipe, *avoided):
+            if recipe["id"] not in without:
                 left[recipe["category"]].append(recipe)
         chance, chosen, wanted = self.chance(), [], 0
 
@@ -190,7 +215,7 @@ class HowToCook(App):
         weekdays = [{"day": day, "breakfast": pick(few, ("早餐",)), "lunch": pick(more, LUNCH), "dinner": pick(more, (*LUNCH, "汤"))} for day in WEEKDAYS]
         plenty = more + (1 if peopleCount <= 4 else 2)
         weekend = [{"day": day, "breakfast": pick(more, ("早餐",)), "lunch": pick_weekend(plenty), "dinner": pick_weekend(plenty)} for day in WEEKEND]
-        return answer({"weekdays": weekdays, "weekend": weekend, "groceryList": groceries(chosen), **short_of(wanted, len(chosen))})
+        return answer({"weekdays": weekdays, "weekend": weekend, "groceryList": groceries(chosen), **({"leftOut": {text: len(recipes) for text, recipes in said.items()}} if said else {}), **short_of(wanted, len(chosen))})
 
     def mcp_howtocook_whatToEat(self, peopleCount: int) -> str:
         chance, dishes = self.chance(), []
