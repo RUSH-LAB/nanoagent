@@ -1,0 +1,2937 @@
+{
+ "serverInfo": {
+  "name": "Atlassian MCP",
+  "version": "3.4.11"
+ },
+ "tools": [
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_users"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get User Profile",
+    "readOnlyHint": true
+   },
+   "description": "Retrieve profile information for a Jira user.\n\nUse ``user_identifier=\"me\"`` to return the account authenticated for the\ncurrent request directly from Jira's ``/myself`` endpoint. This path does\nnot require Browse Users permission.\n\nArgs:\n    ctx: The FastMCP context.\n    user_identifier: User identifier (email, username, key, or account ID).\n    expand: Optional sections to include for the ``me`` lookup.\n\nReturns:\n    JSON string representing the Jira user profile object, or an error object if not found.\n\nRaises:\n    ValueError: If the Jira client is not configured or available.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "user_identifier": {
+      "type": "string",
+      "description": "Identifier for the user (e.g., email address 'user@example.com', username 'johndoe', account ID 'accountid:...', or key for Server/DC)."
+     },
+     "expand": {
+      "type": "string",
+      "description": "Optional comma-separated sections to include when user_identifier is 'me', e.g. 'groups' or 'groups,applicationRoles'.",
+      "default": null
+     }
+    },
+    "required": [
+     "user_identifier"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_user_profile",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get User Profile"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_users"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Search Assignable Users",
+    "readOnlyHint": true
+   },
+   "description": "Search Jira users assignable in a given project or issue.\n\nUse this when you have a display name / partial name / email fragment\nand need a concrete identifier (``name`` / ``key`` for Server/DC,\n``accountId`` for Cloud) to feed into assignee, reporter, watcher, etc.\n\nReturns the full result set so the caller can disambiguate when several\nusers match — ``get_user_profile`` only resolves one identifier and is\nnot designed for human-name search.\n\nExactly one of ``project_key`` or ``issue_key`` must be provided — the\nunderlying API (``/user/assignable/search``) requires a project or issue\ncontext and works without the global \"Browse Users\" permission that bot\naccounts in locked-down DC instances often lack.\n\nArgs:\n    ctx: The FastMCP context.\n    query: Display name / username / email substring.\n    project_key: Project key (e.g. 'DT') to scope the search.\n    issue_key: Issue key (e.g. 'DT-779') to scope the search.\n    limit: Maximum number of users to return.\n\nReturns:\n    JSON string: {\"success\": true, \"count\": N, \"users\": [...]} on success,\n    or an error object on failure.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Free-form text to search Jira users by: display name, username, or email substring (e.g. 'Smith', 'jane.doe', 'doe@example.com'). Server-side match is case-insensitive and partial."
+     },
+     "project_key": {
+      "type": "string",
+      "description": "Project key to scope the search to (e.g. 'DT'). Required if issue_key is not given.",
+      "default": null
+     },
+     "issue_key": {
+      "type": "string",
+      "description": "Issue key to scope the search to (e.g. 'DT-779'). Required if project_key is not given.",
+      "default": null
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Maximum number of users to return (default 20).",
+      "default": 20
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   },
+   "name": "jira_search_assignable_users",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Search Assignable Users"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_issues"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Issue",
+    "readOnlyHint": true
+   },
+   "description": "Get details of a specific Jira issue.\n\nIncludes Epic links and relationship information. Use the\n``include`` parameter to inline enrichments (remote_links,\ntransitions, watchers, changelog, comments, worklogs, epic_summary)\nso that separate tool calls are not needed. The ``epic_summary``\nsection only applies when the issue is an Epic and adds child-issue\naggregations (counts by status, assignee, and type, plus a\ncompletion percentage); it is aggregate-only unless\n``epic_summary_children`` is set.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    fields: Comma-separated fields to return.\n    expand: Optional fields to expand.\n    comment_limit: Maximum number of comments.\n    properties: Issue properties to return.\n    update_history: Whether to update issue view history.\n    include: Comma-separated enrichment sections to inline.\n    epic_summary_children: Inline a compact child list with\n        ``epic_summary`` (aggregate-only by default).\n    max_epic_children: Cap on children aggregated for ``epic_summary``.\n    use_display_names: Opt into human-readable custom field keys.\n\nReturns:\n    JSON string representing the Jira issue object.\n\nRaises:\n    ValueError: If the Jira client is not configured.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "fields": {
+      "type": "string",
+      "description": "(Optional) Comma-separated list of fields to return (e.g., 'summary,status,customfield_10010'). You may also provide a single field as a string (e.g., 'duedate'). Use '*all' for all fields (including custom fields), or omit for essential fields only.",
+      "default": "assignee,created,description,issuetype,labels,priority,reporter,status,summary,updated,versions"
+     },
+     "expand": {
+      "type": "string",
+      "description": "(Optional) Fields to expand. Examples: 'renderedFields' (for rendered content), 'transitions' (for available status transitions), 'changelog' (for history)",
+      "default": null
+     },
+     "comment_limit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Maximum number of comments to include (0 or null for no comments)",
+      "default": 10
+     },
+     "properties": {
+      "type": "string",
+      "description": "(Optional) A comma-separated list of issue properties to return",
+      "default": null
+     },
+     "update_history": {
+      "type": "boolean",
+      "description": "Whether to update the issue view history for the requesting user",
+      "default": true
+     },
+     "include": {
+      "type": "string",
+      "description": "(Optional) Comma-separated sections to inline in the response, avoiding extra tool calls. Supported: all, remote_links, transitions, watchers, changelog, comments, worklogs, epic_summary. 'epic_summary' only applies when the issue is an Epic: it adds child-issue aggregations (counts by status, assignee, and type, plus a completion percentage). By default the summary is aggregate-only; set 'epic_summary_children=true' to also inline a compact child list. Note: transitions inlined via include are lightweight (no required_fields). Use jira_get_transitions with expand_fields=true for full field metadata.",
+      "default": null
+     },
+     "epic_summary_children": {
+      "type": "boolean",
+      "description": "When true and 'epic_summary' is included on an Epic, also inline a compact list of child issues (key, status, assignee) alongside the aggregates. Ignored unless 'epic_summary' is requested and the issue is an Epic.",
+      "default": false
+     },
+     "max_epic_children": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "description": "Maximum number of child issues to aggregate for 'epic_summary' (1-500). If the cap is reached the summary sets 'truncated': true.",
+      "default": 100
+     },
+     "use_display_names": {
+      "type": "boolean",
+      "description": "When true, custom field keys in the output use human-readable display names (e.g. 'Story Points') instead of opaque IDs (e.g. 'customfield_10243'). The 'names' expansion is added automatically. Standard fields are unaffected.",
+      "default": false
+     }
+    },
+    "required": [
+     "issue_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_issue",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Issue"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_issues"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Search Issues",
+    "readOnlyHint": true
+   },
+   "description": "Search Jira issues using JQL (Jira Query Language).\n\nArgs:\n    ctx: The FastMCP context.\n    jql: JQL query string.\n    fields: Comma-separated fields to return.\n    limit: Maximum number of results.\n    start_at: Starting index for pagination.\n    projects_filter: Comma-separated list of project keys to filter by.\n    expand: Optional fields to expand.\n    page_token: Pagination token from a previous search result (Cloud only).\n    use_display_names: Opt into human-readable custom field keys.\n\nReturns:\n    JSON string representing the search results including pagination info.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "jql": {
+      "type": "string",
+      "description": "JQL query string (Jira Query Language). Examples:\n- Find Epics: \"issuetype = Epic AND project = PROJ\"\n- Find issues in Epic: \"parent = PROJ-123\"\n- Find by status: \"status = 'In Progress' AND project = PROJ\"\n- Find by assignee: \"assignee = currentUser()\"\n- Find recently updated: \"updated >= -7d AND project = PROJ\"\n- Find by label: \"labels = frontend AND project = PROJ\"\n- Find by priority: \"priority = High AND project = PROJ\""
+     },
+     "fields": {
+      "type": "string",
+      "description": "(Optional) Comma-separated fields to return in the results. Use '*all' for all fields, or specify individual fields like 'summary,status,assignee,priority'",
+      "default": "assignee,created,description,issuetype,labels,priority,reporter,status,summary,updated,versions"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Maximum number of results (1-50)",
+      "default": 10
+     },
+     "start_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Starting index for pagination (0-based)",
+      "default": 0
+     },
+     "projects_filter": {
+      "type": "string",
+      "description": "(Optional) Comma-separated list of project keys to filter results by. Overrides the environment variable JIRA_PROJECTS_FILTER if provided.",
+      "default": null
+     },
+     "expand": {
+      "type": "string",
+      "description": "(Optional) fields to expand. Examples: 'renderedFields', 'transitions', 'changelog'",
+      "default": null
+     },
+     "page_token": {
+      "type": "string",
+      "description": "(Optional) Pagination token from a previous search result. Cloud only — Server/DC uses start_at for pagination.",
+      "default": null
+     },
+     "use_display_names": {
+      "type": "boolean",
+      "description": "When true, custom field keys in the output use human-readable display names (e.g. 'Story Points') instead of opaque IDs (e.g. 'customfield_10243'). The 'names' expansion is added automatically. Standard fields are unaffected.",
+      "default": false
+     }
+    },
+    "required": [
+     "jql"
+    ],
+    "type": "object"
+   },
+   "name": "jira_search",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Search Issues"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_fields"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Search Fields",
+    "readOnlyHint": true
+   },
+   "description": "Search Jira fields by keyword with fuzzy match.\n\nArgs:\n    ctx: The FastMCP context.\n    keyword: Keyword for fuzzy search.\n    limit: Maximum number of results.\n    refresh: Whether to force refresh the field list.\n\nReturns:\n    JSON string representing a list of matching field definitions.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "keyword": {
+      "type": "string",
+      "description": "Keyword for fuzzy search. If left empty, lists the first 'limit' available fields in their default order.",
+      "default": ""
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Maximum number of results",
+      "default": 10
+     },
+     "refresh": {
+      "type": "boolean",
+      "description": "Whether to force refresh the field list",
+      "default": false
+     }
+    },
+    "type": "object"
+   },
+   "name": "jira_search_fields",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Search Fields"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_transitions"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Transitions",
+    "readOnlyHint": true
+   },
+   "description": "Get available status transitions for a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    expand_fields: Whether to include required field metadata.\n\nReturns:\n    JSON string representing a list of available transitions.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "expand_fields": {
+      "type": "boolean",
+      "description": "Whether to expand transition field metadata. When true, requests required field details (allowed values, schema) for each transition. Defaults to false (lightweight).",
+      "default": false
+     }
+    },
+    "required": [
+     "issue_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_transitions",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Transitions"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_worklog"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Worklog",
+    "readOnlyHint": true
+   },
+   "description": "Get worklog entries for a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n\nReturns:\n    JSON string representing the worklog entries.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     }
+    },
+    "required": [
+     "issue_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_worklog",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Worklog"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_agile"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Agile Boards",
+    "readOnlyHint": true
+   },
+   "description": "Get jira agile boards by name, project key, or type.\n\nArgs:\n    ctx: The FastMCP context.\n    board_name: Name of the board (fuzzy search).\n    project_key: Project key.\n    board_type: Board type ('scrum' or 'kanban').\n    start_at: Starting index.\n    limit: Maximum results.\n\nReturns:\n    JSON string representing a list of board objects.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "board_name": {
+      "type": "string",
+      "description": "(Optional) The name of board, support fuzzy search",
+      "default": null
+     },
+     "project_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+$",
+      "description": "(Optional) Jira project key (e.g., 'PROJ', 'ACV2')",
+      "default": null
+     },
+     "board_type": {
+      "type": "string",
+      "description": "(Optional) The type of jira board (e.g., 'scrum', 'kanban')",
+      "default": null
+     },
+     "start_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Starting index for pagination (0-based)",
+      "default": 0
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Maximum number of results (1-50)",
+      "default": 10
+     }
+    },
+    "type": "object"
+   },
+   "name": "jira_get_agile_boards",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Agile Boards"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_agile"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Board Issues",
+    "readOnlyHint": true
+   },
+   "description": "Get all issues linked to a specific board filtered by JQL.\n\nArgs:\n    ctx: The FastMCP context.\n    board_id: The ID of the board.\n    jql: JQL query string to filter issues.\n    fields: Comma-separated fields to return.\n    start_at: Starting index for pagination.\n    limit: Maximum number of results.\n    expand: Optional fields to expand.\n\nReturns:\n    JSON string representing the search results including pagination info.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "board_id": {
+      "type": "string",
+      "description": "The id of the board (e.g., '1001')"
+     },
+     "jql": {
+      "type": "string",
+      "description": "JQL query string (Jira Query Language). Examples:\n- Find Epics: \"issuetype = Epic AND project = PROJ\"\n- Find issues in Epic: \"parent = PROJ-123\"\n- Find by status: \"status = 'In Progress' AND project = PROJ\"\n- Find by assignee: \"assignee = currentUser()\"\n- Find recently updated: \"updated >= -7d AND project = PROJ\"\n- Find by label: \"labels = frontend AND project = PROJ\"\n- Find by priority: \"priority = High AND project = PROJ\""
+     },
+     "fields": {
+      "type": "string",
+      "description": "Comma-separated fields to return in the results. Use '*all' for all fields, or specify individual fields like 'summary,status,assignee,priority'",
+      "default": "assignee,created,description,issuetype,labels,priority,reporter,status,summary,updated,versions"
+     },
+     "start_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Starting index for pagination (0-based)",
+      "default": 0
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Maximum number of results (1-50)",
+      "default": 10
+     },
+     "expand": {
+      "type": "string",
+      "description": "Optional fields to expand in the response (e.g., 'changelog').",
+      "default": "version"
+     }
+    },
+    "required": [
+     "board_id",
+     "jql"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_board_issues",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Board Issues"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_agile"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Sprints from Board",
+    "readOnlyHint": true
+   },
+   "description": "Get jira sprints from board by state.\n\nArgs:\n    ctx: The FastMCP context.\n    board_id: The ID of the board.\n    state: Sprint state ('active', 'future', 'closed'). If None, returns all sprints.\n    start_at: Starting index.\n    limit: Maximum results.\n\nReturns:\n    JSON string representing a list of sprint objects.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "board_id": {
+      "type": "string",
+      "description": "The id of board (e.g., '1000')"
+     },
+     "state": {
+      "type": "string",
+      "description": "Sprint state (e.g., 'active', 'future', 'closed')",
+      "default": null
+     },
+     "start_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Starting index for pagination (0-based)",
+      "default": 0
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Maximum number of results (1-50)",
+      "default": 10
+     }
+    },
+    "required": [
+     "board_id"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_sprints_from_board",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Sprints from Board"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_agile"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Sprint Issues",
+    "readOnlyHint": true
+   },
+   "description": "Get jira issues from sprint.\n\nArgs:\n    ctx: The FastMCP context.\n    sprint_id: The ID of the sprint.\n    fields: Comma-separated fields to return.\n    start_at: Starting index.\n    limit: Maximum results.\n\nReturns:\n    JSON string representing the search results including pagination info.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "sprint_id": {
+      "type": "string",
+      "description": "The id of sprint (e.g., '10001')"
+     },
+     "fields": {
+      "type": "string",
+      "description": "Comma-separated fields to return in the results. Use '*all' for all fields, or specify individual fields like 'summary,status,assignee,priority'",
+      "default": "assignee,created,description,issuetype,labels,priority,reporter,status,summary,updated,versions"
+     },
+     "start_at": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Starting index for pagination (0-based)",
+      "default": 0
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Maximum number of results (1-50)",
+      "default": 10
+     }
+    },
+    "required": [
+     "sprint_id"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_sprint_issues",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Sprint Issues"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_links"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Link Types",
+    "readOnlyHint": true
+   },
+   "description": "Get all available issue link types.\n\nArgs:\n    ctx: The FastMCP context.\n    name_filter: Optional substring to filter link types by name.\n\nReturns:\n    JSON string representing a list of issue link type objects.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "name_filter": {
+      "type": "string",
+      "description": "(Optional) Filter link types by name substring (case-insensitive)",
+      "default": null
+     }
+    },
+    "type": "object"
+   },
+   "name": "jira_get_link_types",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Link Types"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_issues",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Create Issue",
+    "destructiveHint": false
+   },
+   "description": "Create a new Jira issue with optional Epic link or parent for subtasks.\n\nArgs:\n    ctx: The FastMCP context.\n    project_key: The JIRA project key.\n    summary: Summary/title of the issue.\n    issue_type: Issue type (e.g., 'Task', 'Bug', 'Story', 'Epic', 'Subtask').\n    assignee: Assignee's user identifier (string): Email, display name, or account ID (e.g., 'user@example.com', 'John Doe', 'accountid:...').\n    description: Issue description, in the markup format the parameter schema states.\n    components: Comma-separated list of component names.\n    additional_fields: JSON string of additional fields.\n\nReturns:\n    JSON string representing the created issue object.\n\nRaises:\n    ValueError: If in read-only mode or Jira client is unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "project_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+$",
+      "description": "The JIRA project key (e.g. 'PROJ', 'DEV', 'ACV2'). This is the prefix of issue keys in your project. Never assume what it might be, always ask the user."
+     },
+     "summary": {
+      "type": "string",
+      "description": "Summary/title of the issue"
+     },
+     "issue_type": {
+      "type": "string",
+      "description": "Issue type (e.g. 'Task', 'Bug', 'Story', 'Epic', 'Subtask'). The available types depend on your project configuration. For subtasks, use 'Subtask' (not 'Sub-task') and include parent in additional_fields."
+     },
+     "assignee": {
+      "type": "string",
+      "description": "(Optional) Assignee's user identifier (string): Email, display name, or account ID (e.g., 'user@example.com', 'John Doe', 'accountid:...')",
+      "default": null
+     },
+     "description": {
+      "type": "string",
+      "description": "Issue description in Markdown format. On Jira Cloud, use '{expand:Title}...{expand}' for a collapsible section and '{status:color=green|title=Done}' for an inline status lozenge.",
+      "default": null
+     },
+     "components": {
+      "type": "string",
+      "description": "(Optional) Comma-separated list of component names to assign (e.g., 'Frontend,API')",
+      "default": null
+     },
+     "additional_fields": {
+      "type": "string",
+      "description": "(Optional) JSON string of additional fields to set. Examples:\n- Set priority: {\"priority\": {\"name\": \"High\"}}\n- Add labels: {\"labels\": [\"frontend\", \"urgent\"]}\n- Link to parent (for any issue type): {\"parent\": \"PROJ-123\"}\n- Link to epic: {\"epicKey\": \"EPIC-123\"} or {\"epic_link\": \"EPIC-123\"}\n- Set Fix Version/s: {\"fixVersions\": [{\"id\": \"10020\"}]}\n- Custom fields: {\"customfield_10010\": \"value\"}",
+      "default": null
+     }
+    },
+    "required": [
+     "project_key",
+     "summary",
+     "issue_type"
+    ],
+    "type": "object"
+   },
+   "name": "jira_create_issue",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Create Issue"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_issues",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Update Issue",
+    "destructiveHint": true
+   },
+   "description": "Update an issue and optionally transition, comment, and log work.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    fields: Optional JSON string of fields to update. Text fields like\n        'description' use the markup format the parameter schema states. On\n        Jira Cloud only, use ``{\"parent\": null}`` to clear an issue's parent.\n        On Server/DC, update the Epic Link custom field directly, such as\n        ``{\"customfield_10014\": null}``.\n    additional_fields: Optional JSON string of additional fields. The same\n        Cloud-only parent clearing and Server/DC Epic Link guidance applies.\n    components: Comma-separated list of component names.\n    attachments: Optional JSON array string or comma-separated list of file paths.\n    attachments_base64: Optional JSON array string of {'filename',\n        'content_base64'} objects uploaded without server filesystem access.\n    transition: Optional transition name or ID.\n    comment: Optional issue comment, in the markup format the parameter schema states.\n    comment_visibility: Optional JSON string restricting comment visibility.\n    worklog: Optional time spent to log.\n    worklog_started: Optional ISO datetime when the worklog started.\n    return_fields: Fields to include in the returned issue. Comma-separated list to trim the response and save tokens, or '*all' (default) for the full issue.\n\nReturns:\n    JSON string representing the updated issue object and attachment results.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable, or invalid input.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "fields": {
+      "type": "string",
+      "description": "JSON string of fields to update. For 'assignee', provide a string identifier (email, name, or accountId). For 'description', provide text in Markdown format; on Jira Cloud, use '{expand:Title}...{expand}' for a collapsible section and '{status:color=green|title=Done}' for an inline status lozenge. On Jira Cloud only, for 'parent', provide an issue key or {\"key\": \"PROJ-123\"} to set the parent, or null to clear it. On Server/DC, clear an Epic Link by updating its custom field directly, such as {\"customfield_10014\": null}. Example: '{\"assignee\": \"user@example.com\", \"summary\": \"New Summary\", \"description\": \"## Updated\\nMarkdown text\"}'",
+      "default": null
+     },
+     "additional_fields": {
+      "type": "string",
+      "description": "(Optional) JSON string of additional fields to update. Use this for custom fields or more complex updates. Link to epic: {\"epicKey\": \"EPIC-123\"} or {\"epic_link\": \"EPIC-123\"}. On Jira Cloud, set a parent with {\"parent\": \"PROJ-123\"} and clear it with {\"parent\": null}. On Server/DC, clear an Epic Link by updating its custom field directly, such as {\"customfield_10014\": null}.",
+      "default": null
+     },
+     "components": {
+      "type": "string",
+      "description": "(Optional) Comma-separated list of component names (e.g., 'Frontend,API')",
+      "default": null
+     },
+     "attachments": {
+      "type": "string",
+      "description": "(Optional) JSON string array or comma-separated list of file paths to attach to the issue. Example: '/path/to/file1.txt,/path/to/file2.txt' or ['/path/to/file1.txt','/path/to/file2.txt']. Requires the server to be able to read the paths; for remote or containerized servers use 'attachments_base64' instead.",
+      "default": null
+     },
+     "attachments_base64": {
+      "type": "string",
+      "description": "(Optional) JSON string array of files to attach as base64-encoded content, without the server reading from disk. Use this when the server cannot access host file paths (e.g. a remote or containerized MCP server). Each entry needs 'filename' and 'content_base64'. Example: '[{\"filename\": \"hello.txt\", \"content_base64\": \"SGVsbG8=\"}]'. Can be combined with 'attachments'.",
+      "default": null
+     },
+     "transition": {
+      "type": "string",
+      "description": "(Optional) Transition name or ID. Transition names are resolved case-insensitively.",
+      "default": null
+     },
+     "comment": {
+      "type": "string",
+      "description": "(Optional) Comment text in Markdown format.",
+      "default": null
+     },
+     "comment_visibility": {
+      "type": "string",
+      "description": "(Optional) Comment visibility as a JSON string, for example '{\"type\":\"group\",\"value\":\"jira-users\"}'.",
+      "default": null
+     },
+     "worklog": {
+      "type": "string",
+      "description": "(Optional) Time spent to log, such as '1h 30m'.",
+      "default": null
+     },
+     "worklog_started": {
+      "type": "string",
+      "description": "(Optional) ISO datetime when the worklog started.",
+      "default": null
+     },
+     "return_fields": {
+      "type": "string",
+      "description": "(Optional) Controls which fields of the updated issue are returned, to reduce response size and token usage. Defaults to '*all' (the complete issue, which can be very large). TOKEN-SAVING TIP: after an update you usually do NOT need the whole issue back. Pass a comma-separated list of just the field(s) you care about (e.g., 'summary,duedate'), or a single light field such as 'status' for a minimal confirmation - this can cut the response by thousands of tokens. The issue 'key' is always returned regardless. If you later need other fields, fetch them on demand with jira_get_issue (which also supports field filtering). Use '*all' only when you genuinely need the full updated issue.",
+      "default": "*all"
+     }
+    },
+    "required": [
+     "issue_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_update_issue",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Update Issue"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_issues",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Assign Issue",
+    "readOnlyHint": false
+   },
+   "description": "Assign a Jira issue to a user using the dedicated assignment endpoint.\n\nThis is more reliable than setting assignee via update_issue, which is\nsilently ignored by some Jira configurations. Uses PUT /issue/{key}/assignee.\n\nOn Jira Server/DC the following identifier forms are all accepted:\nlogin name, email address, display name, or JIRAUSER key. The resolution\norder is: key lookup → email search (with email-as-username fallback) →\ntext search → assignable-user search scoped to the issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    assignee: User identifier (email, display name, account ID, or login\n        name / JIRAUSER key for Server/DC), or a JSON object string from\n        jira_search_assignable_users. Pass None or empty string to unassign.\n\nReturns:\n    JSON string representing the updated issue object.\n\nRaises:\n    ValueError: If in read-only mode, Jira client unavailable, or user not found.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "assignee": {
+      "type": "string",
+      "description": "User identifier (email, display name, account ID, login name, or JIRAUSER key), or a JSON object string from jira_search_assignable_users. Pass null or empty string to unassign.",
+      "default": null
+     }
+    },
+    "required": [
+     "issue_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_assign_issue",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Assign Issue"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_issues",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Delete Issue",
+    "destructiveHint": true
+   },
+   "description": "Delete an existing Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n\nReturns:\n    JSON string indicating success.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     }
+    },
+    "required": [
+     "issue_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_delete_issue",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Delete Issue"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_comments",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Add Comment",
+    "destructiveHint": false
+   },
+   "description": "Add a comment to a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    body: Comment text, in the markup format the parameter schema states.\n    visibility: (Optional) Comment visibility as JSON string.\n    public: (Optional) For JSM requests. True = customer-visible,\n        False = internal/agent-only. Uses ServiceDesk API; on an\n        issue that is not a JSM customer request the ordinary\n        comment path is used, with an internal-note property for\n        False (and for an omitted value in an internal-only project,\n        where True is refused).\n\nReturns:\n    JSON string representing the added comment object.\n\nRaises:\n    ValueError: If in read-only mode, Jira client unavailable, or\n        the issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS\n        and public is not exactly False.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "body": {
+      "type": "string",
+      "description": "Comment text in Markdown format"
+     },
+     "visibility": {
+      "type": "string",
+      "description": "(Optional) Comment visibility as JSON string (e.g. '{\"type\":\"group\",\"value\":\"jira-users\"}')",
+      "default": null
+     },
+     "public": {
+      "type": "boolean",
+      "description": "(Optional) For JSM customer requests. Set to true for customer-visible comment, false for internal agent-only comment. Posted via the ServiceDesk API as a raw string; Jira Cloud renders it server-side and stores ADF (markdown observed to render on Cloud, without the client-side markdown-to-ADF guarantees of the regular comment path). Cannot be combined with visibility on a request. On an issue that is not a JSM customer request (e.g. a plain Jira Task) an ordinary comment is posted; false also marks it internal (comment property sd.public.comment), so it stays internal if the issue later becomes a request, unless visibility is also set, which then applies instead. If the issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS, only public=false is accepted on a request — public=true or omitting this field is rejected; on a non-request there, public=true is rejected too and omitting it marks the comment internal.",
+      "default": null
+     }
+    },
+    "required": [
+     "issue_key",
+     "body"
+    ],
+    "type": "object"
+   },
+   "name": "jira_add_comment",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Add Comment"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_comments",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Edit Comment",
+    "destructiveHint": true
+   },
+   "description": "Edit an existing comment on a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    comment_id: The ID of the comment to edit.\n    body: Updated comment text, in the markup format the parameter schema states.\n    visibility: (Optional) Comment visibility as JSON string.\n\nReturns:\n    JSON string representing the updated comment object.\n\nRaises:\n    ValueError: If in read-only mode, Jira client unavailable, or\n        the issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS\n        and the target comment is currently public (customer-visible)\n        — editing public comments there is blocked server-side.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "comment_id": {
+      "type": "string",
+      "pattern": "^\\d+$",
+      "description": "The ID of the comment to edit"
+     },
+     "body": {
+      "type": "string",
+      "description": "Updated comment text in Markdown format"
+     },
+     "visibility": {
+      "type": "string",
+      "description": "(Optional) Comment visibility as JSON string (e.g. '{\"type\":\"group\",\"value\":\"jira-users\"}')",
+      "default": null
+     }
+    },
+    "required": [
+     "issue_key",
+     "comment_id",
+     "body"
+    ],
+    "type": "object"
+   },
+   "name": "jira_edit_comment",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Edit Comment"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_worklog",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Add Worklog",
+    "destructiveHint": true
+   },
+   "description": "Add a worklog entry to a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    time_spent: Time spent in Jira format.\n    comment: Optional comment, in the markup format the parameter schema states.\n    started: Optional start time in ISO format.\n    original_estimate: Optional new original estimate.\n    remaining_estimate: Optional new remaining estimate.\n\n\nReturns:\n    JSON string representing the added worklog object.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "time_spent": {
+      "type": "string",
+      "description": "Time spent in Jira format. Examples: '1h 30m' (1 hour and 30 minutes), '1d' (1 day), '30m' (30 minutes), '4h' (4 hours)"
+     },
+     "comment": {
+      "type": "string",
+      "description": "(Optional) Comment for the worklog in Markdown format",
+      "default": null
+     },
+     "started": {
+      "type": "string",
+      "description": "(Optional) Start time in ISO format. If not provided, the current time will be used. Example: '2023-08-01T12:00:00.000+0000'",
+      "default": null
+     },
+     "original_estimate": {
+      "type": "string",
+      "description": "(Optional) New value for the original estimate",
+      "default": null
+     },
+     "remaining_estimate": {
+      "type": "string",
+      "description": "(Optional) New value for the remaining estimate",
+      "default": null
+     }
+    },
+    "required": [
+     "issue_key",
+     "time_spent"
+    ],
+    "type": "object"
+   },
+   "name": "jira_add_worklog",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Add Worklog"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_links",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Link to Epic",
+    "destructiveHint": true
+   },
+   "description": "Link an existing issue to an epic.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: The key of the issue to link.\n    epic_key: The key of the epic to link to.\n\nReturns:\n    JSON string representing the updated issue object.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "The key of the issue to link (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "epic_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "The key of the epic to link to (e.g., 'PROJ-456')"
+     }
+    },
+    "required": [
+     "issue_key",
+     "epic_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_link_to_epic",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Link to Epic"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_links",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Create Issue Link",
+    "destructiveHint": false
+   },
+   "description": "Create a link between two Jira issues.\n\nArgs:\n    ctx: The FastMCP context.\n    link_type: The type of link (e.g., 'Blocks').\n    inward_issue_key: The key of the source issue.\n    outward_issue_key: The key of the target issue.\n    comment: Optional comment text.\n    comment_visibility: Optional JSON string for comment visibility.\n\nReturns:\n    JSON string indicating success or failure.\n\nRaises:\n    ValueError: If required fields are missing, invalid input, in read-only\n        mode, Jira client unavailable, or a comment is included and either\n        linked issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "link_type": {
+      "type": "string",
+      "description": "The type of link to create (e.g., 'Duplicate', 'Blocks', 'Relates to')"
+     },
+     "inward_issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "The key of the inward issue (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "outward_issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "The key of the outward issue (e.g., 'PROJ-456')"
+     },
+     "comment": {
+      "type": "string",
+      "description": "(Optional) Comment to add to the link. Rejected when either linked issue belongs to a project listed in JIRA_INTERNAL_ONLY_PROJECTS (a link comment may be customer-visible on JSM and cannot be forced internal): create the link without a comment, then post an internal note with jira_add_comment(public=false) on the relevant issue.",
+      "default": null
+     },
+     "comment_visibility": {
+      "type": "string",
+      "description": "(Optional) Visibility settings for the comment as JSON string (e.g. '{\"type\":\"group\",\"value\":\"jira-users\"}')",
+      "default": null
+     }
+    },
+    "required": [
+     "link_type",
+     "inward_issue_key",
+     "outward_issue_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_create_issue_link",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Create Issue Link"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_links",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Create Remote Issue Link",
+    "destructiveHint": false
+   },
+   "description": "Create a remote issue link (web link or Confluence link) for a Jira issue.\n\nThis tool allows you to add web links and Confluence links to Jira issues.\nThe links will appear in the issue's \"Links\" section and can be clicked to navigate to external resources.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: The key of the issue to add the link to.\n    url: The URL to link to (can be any web page or Confluence page).\n    title: The title/name that will be displayed for the link.\n    summary: Optional description of what the link is for.\n    relationship: Optional relationship description.\n    icon_url: Optional URL to a 16x16 icon for the link.\n\nReturns:\n    JSON string indicating success or failure.\n\nRaises:\n    ValueError: If required fields are missing, invalid input, in read-only mode, or Jira client unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "The key of the issue to add the link to (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "url": {
+      "type": "string",
+      "description": "The URL to link to (e.g., 'https://example.com/page' or Confluence page URL)"
+     },
+     "title": {
+      "type": "string",
+      "description": "The title/name of the link (e.g., 'Documentation Page', 'Confluence Page')"
+     },
+     "summary": {
+      "type": "string",
+      "description": "(Optional) Description of the link",
+      "default": null
+     },
+     "relationship": {
+      "type": "string",
+      "description": "(Optional) Relationship description (e.g., 'causes', 'relates to', 'documentation')",
+      "default": null
+     },
+     "icon_url": {
+      "type": "string",
+      "description": "(Optional) URL to a 16x16 icon for the link",
+      "default": null
+     }
+    },
+    "required": [
+     "issue_key",
+     "url",
+     "title"
+    ],
+    "type": "object"
+   },
+   "name": "jira_create_remote_issue_link",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Create Remote Issue Link"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_links",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Remove Issue Link",
+    "destructiveHint": true
+   },
+   "description": "Remove a link between two Jira issues.\n\nArgs:\n    ctx: The FastMCP context.\n    link_id: The ID of the link to remove.\n\nReturns:\n    JSON string indicating success.\n\nRaises:\n    ValueError: If link_id is missing, in read-only mode, or Jira client unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "link_id": {
+      "type": "string",
+      "pattern": "^\\d+$",
+      "description": "The ID of the link to remove"
+     }
+    },
+    "required": [
+     "link_id"
+    ],
+    "type": "object"
+   },
+   "name": "jira_remove_issue_link",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Remove Issue Link"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_transitions",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Transition Issue",
+    "destructiveHint": true
+   },
+   "description": "Transition a Jira issue to a new status.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    transition_id: ID or name of the transition.\n    fields: Optional JSON string of fields to update during transition.\n    comment: Optional transition comment, in the markup format the parameter schema states.\n    update_data: Optional JSON string of Jira update operations\n        (e.g., worklog) for the transition.\n\nReturns:\n    JSON string representing the updated issue object.\n\nRaises:\n    ValueError: If required fields missing, invalid input, in read-only mode,\n        Jira client unavailable, or a comment is provided for an issue whose\n        project is listed in JIRA_INTERNAL_ONLY_PROJECTS.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+      "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')"
+     },
+     "transition_id": {
+      "type": "string",
+      "description": "ID or name of the transition to perform (case-insensitive name match, e.g. 'In Progress', 'Done'). Use the jira_get_transitions tool first to see the available transitions for the issue. Example values: '11', '21', '31', 'In Progress'"
+     },
+     "fields": {
+      "type": "string",
+      "description": "(Optional) JSON string of fields to update during the transition. Some transitions require specific fields to be set (e.g., resolution). Example: '{\"resolution\": {\"name\": \"Fixed\"}}'",
+      "default": null
+     },
+     "comment": {
+      "type": "string",
+      "description": "(Optional) Comment to add during the transition in Markdown format. This will be visible in the issue history. Rejected for projects listed in JIRA_INTERNAL_ONLY_PROJECTS (a transition comment may be customer-visible on JSM and cannot be forced internal): transition without a comment, then post an internal note with jira_add_comment(public=false). On Jira Cloud, the workflow transition's screen must include a Comment field; if Jira omits the comment, add it separately with jira_add_comment.",
+      "default": null
+     },
+     "update_data": {
+      "type": "string",
+      "description": "(Optional) JSON string of Jira update operations to include in the transition. Use this for worklogs and other transition-time operations. On Jira Cloud, text in comment bodies and worklog comments is treated as Markdown and converted to ADF. Example: '{\"worklog\": [{\"add\": {\"timeSpent\": \"1h\"}}]}'",
+      "default": null
+     }
+    },
+    "required": [
+     "issue_key",
+     "transition_id"
+    ],
+    "type": "object"
+   },
+   "name": "jira_transition_issue",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Transition Issue"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_agile",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Create Sprint",
+    "destructiveHint": false
+   },
+   "description": "Create Jira sprint for a board.\n\nArgs:\n    ctx: The FastMCP context.\n    board_id: Board ID.\n    name: Sprint name.\n    start_date: Start date (ISO format).\n    end_date: End date (ISO format).\n    goal: Optional sprint goal.\n\nReturns:\n    JSON string representing the created sprint object.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "board_id": {
+      "type": "string",
+      "description": "The id of board (e.g., '1000')"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the sprint (e.g., 'Sprint 1')"
+     },
+     "start_date": {
+      "type": "string",
+      "description": "Start time for sprint (ISO 8601 format)"
+     },
+     "end_date": {
+      "type": "string",
+      "description": "End time for sprint (ISO 8601 format)"
+     },
+     "goal": {
+      "type": "string",
+      "description": "(Optional) Goal of the sprint",
+      "default": null
+     }
+    },
+    "required": [
+     "board_id",
+     "name",
+     "start_date",
+     "end_date"
+    ],
+    "type": "object"
+   },
+   "name": "jira_create_sprint",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Create Sprint"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_agile",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Update Sprint",
+    "destructiveHint": true
+   },
+   "description": "Update jira sprint.\n\nArgs:\n    ctx: The FastMCP context.\n    sprint_id: The ID of the sprint.\n    name: Optional new name.\n    state: Optional new state (future|active|closed).\n    start_date: Optional new start date.\n    end_date: Optional new end date.\n    goal: Optional new goal.\n\nReturns:\n    JSON string representing the updated sprint object or an error message.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "sprint_id": {
+      "type": "string",
+      "description": "The id of sprint (e.g., '10001')"
+     },
+     "name": {
+      "type": "string",
+      "description": "(Optional) New name for the sprint",
+      "default": null
+     },
+     "state": {
+      "type": "string",
+      "description": "(Optional) New state for the sprint (future|active|closed)",
+      "default": null
+     },
+     "start_date": {
+      "type": "string",
+      "description": "(Optional) New start date for the sprint",
+      "default": null
+     },
+     "end_date": {
+      "type": "string",
+      "description": "(Optional) New end date for the sprint",
+      "default": null
+     },
+     "goal": {
+      "type": "string",
+      "description": "(Optional) New goal for the sprint",
+      "default": null
+     }
+    },
+    "required": [
+     "sprint_id"
+    ],
+    "type": "object"
+   },
+   "name": "jira_update_sprint",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Update Sprint"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_agile",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Add Issues to Sprint",
+    "destructiveHint": true
+   },
+   "description": "Add issues to a Jira sprint.\n\nArgs:\n    ctx: The FastMCP context.\n    sprint_id: The ID of the sprint.\n    issue_keys: Comma-separated issue keys.\n\nReturns:\n    JSON string with success message.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "sprint_id": {
+      "type": "string",
+      "description": "Sprint ID to add issues to"
+     },
+     "issue_keys": {
+      "type": "string",
+      "description": "Comma-separated issue keys (e.g., 'PROJ-1,PROJ-2')"
+     }
+    },
+    "required": [
+     "sprint_id",
+     "issue_keys"
+    ],
+    "type": "object"
+   },
+   "name": "jira_add_issues_to_sprint",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Add Issues to Sprint"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "toolset:jira_agile",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Move Issues to Backlog",
+    "readOnlyHint": false
+   },
+   "description": "Move issues to the backlog, removing them from any sprint.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_keys: Comma-separated issue keys.\n\nReturns:\n    JSON string with success message.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "issue_keys": {
+      "type": "string",
+      "description": "Comma-separated issue keys (e.g., 'PROJ-1,PROJ-2')"
+     }
+    },
+    "required": [
+     "issue_keys"
+    ],
+    "type": "object"
+   },
+   "name": "jira_move_issues_to_backlog",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Move Issues to Backlog"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_projects"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Project Issue Types",
+    "readOnlyHint": true
+   },
+   "description": "Get available issue types for a Jira project.\n\nReturns the list of issue types (Bug, Task, Story, Epic, etc.) that can\nbe created in the specified project. Use the returned issue type IDs with\nget_create_fields to discover what fields each type requires.\n\nArgs:\n    ctx: The FastMCP context.\n    project_key: The project key.\n\nReturns:\n    JSON string with list of issue types (id, name, description, subtask).",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "project_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+$",
+      "description": "Jira project key (e.g., 'PROJ', 'JTEST')"
+     }
+    },
+    "required": [
+     "project_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_project_issue_types",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Project Issue Types"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_projects"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Create Fields",
+    "readOnlyHint": true
+   },
+   "description": "Get fields available for creating an issue of a specific type.\n\nReturns all fields (required and optional) for the given project and\nissue type, including field names, IDs, whether they're required, and\ntheir schema. Use jira_get_field_options when a returned field needs its\nallowed values.\n\nArgs:\n    ctx: The FastMCP context.\n    project_key: The project key.\n    issue_type_id: The issue type ID.\n\nReturns:\n    JSON string with list of field metadata (field_id, name, required, schema).",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "project_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+$",
+      "description": "Jira project key (e.g., 'PROJ', 'JTEST')"
+     },
+     "issue_type_id": {
+      "type": "string",
+      "pattern": "^\\d+$",
+      "description": "The issue type ID (from get_project_issue_types). Example: '10002' for Task."
+     }
+    },
+    "required": [
+     "project_key",
+     "issue_type_id"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_create_fields",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Create Fields"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_projects"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Project Versions",
+    "readOnlyHint": true
+   },
+   "description": "Get all fix versions for a specific Jira project.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "project_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+$",
+      "description": "Jira project key (e.g., 'PROJ', 'ACV2')"
+     }
+    },
+    "required": [
+     "project_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_project_versions",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Project Versions"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_projects"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Project Components",
+    "readOnlyHint": true
+   },
+   "description": "Get all components for a specific Jira project.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "project_key": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]+$",
+      "description": "Jira project key (e.g., 'PROJ', 'ACV2')"
+     }
+    },
+    "required": [
+     "project_key"
+    ],
+    "type": "object"
+   },
+   "name": "jira_get_project_components",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Project Components"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "jira",
+      "read",
+      "toolset:jira_projects"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get All Projects",
+    "readOnlyHint": true
+   },
+   "description": "Get all Jira projects accessible to the current user.\n\nArgs:\n    ctx: The FastMCP context.\n    include_archived: Whether to include archived projects.\n\nReturns:\n    JSON string representing a list of project objects accessible to the user.\n    Project keys are always returned in uppercase.\n    If JIRA_PROJECTS_FILTER is configured, only returns projects matching those keys.\n\nRaises:\n    ValueError: If the Jira client is not configured or available.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "include_archived": {
+      "type": "boolean",
+      "description": "Whether to include archived projects in the results",
+      "default": false
+     }
+    },
+    "type": "object"
+   },
+   "name": "jira_get_all_projects",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get All Projects"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "read",
+      "toolset:confluence_pages"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Search Content",
+    "readOnlyHint": true
+   },
+   "description": "Search Confluence content using simple terms or CQL.\n\nArgs:\n    ctx: The FastMCP context.\n    query: Search query - can be simple text or a CQL query string.\n    limit: Maximum number of results (1-50).\n    spaces_filter: Comma-separated list of space keys to filter by.\n\nReturns:\n    JSON string representing a list of simplified Confluence page objects.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search query - can be either a simple text (e.g. 'project documentation') or a CQL query string. Simple queries use 'siteSearch' by default, to mimic the WebUI search, with an automatic fallback to 'text' search if not supported. Examples of CQL:\n- Basic search: 'type=page AND space=DEV'\n- Personal space search: 'space=\"~username\"' (note: personal space keys starting with ~ must be quoted)\n- Search by title: 'title~\"Meeting Notes\"'\n- Use siteSearch: 'siteSearch ~ \"important concept\"'\n- Use text search: 'text ~ \"important concept\"'\n- Recent content: 'created >= \"2023-01-01\"'\n- Content with specific label: 'label=documentation'\n- Recently modified content: 'lastModified > startOfMonth(\"-1M\")'\n- Content modified this year: 'creator = currentUser() AND lastModified > startOfYear()'\n- Content you contributed to recently: 'contributor = currentUser() AND lastModified > startOfWeek()'\n- Content watched by user: 'watcher = \"user@domain.com\" AND type = page'\n- Exact phrase in content: 'text ~ \"\\\"Urgent Review Required\\\"\" AND label = \"pending-approval\"'\n- Title wildcards: 'title ~ \"Minutes*\" AND (space = \"HR\" OR space = \"Marketing\")'\nNote: Special identifiers need proper quoting in CQL: personal space keys (e.g., \"~username\"), reserved words, numeric IDs, and identifiers with special characters."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Maximum number of results (1-50)",
+      "default": 10
+     },
+     "spaces_filter": {
+      "type": "string",
+      "description": "(Optional) Comma-separated list of space keys to filter results by. Overrides the environment variable CONFLUENCE_SPACES_FILTER if provided. Use empty string to disable filtering.",
+      "default": null
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_search",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Search Content"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "read",
+      "toolset:confluence_pages"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Page",
+    "readOnlyHint": true
+   },
+   "description": "Get content of a specific Confluence page by its ID, or by its title and space key.\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: Confluence page ID, full page URL, or tiny link. If provided,\n        'title' and 'space_key' are ignored.\n    title: The exact title of the page. Must be used with 'space_key'.\n    space_key: The key of the space. Must be used with 'title'.\n    include_metadata: Whether to include page metadata.\n    convert_to_markdown: Convert content to markdown (true) or return raw\n        Confluence storage XHTML (false).\n\nReturns:\n    JSON string representing the page content and/or metadata, or an error if not found or parameters are invalid.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "Confluence page ID, full page URL, or tiny link. For example: '123456789', 'https://example.atlassian.net/wiki/spaces/TEAM/pages/123456789/Page+Title', or 'https://example.atlassian.net/wiki/x/N4CIO'. Provide this OR both 'title' and 'space_key'. If page_id is provided, title and space_key will be ignored.",
+      "default": null
+     },
+     "title": {
+      "type": "string",
+      "description": "The exact title of the Confluence page. Use this with 'space_key' if 'page_id' is not known.",
+      "default": null
+     },
+     "space_key": {
+      "type": "string",
+      "description": "The key of the Confluence space where the page resides (e.g., 'DEV', 'TEAM'). Required if using 'title'.",
+      "default": null
+     },
+     "include_metadata": {
+      "type": "boolean",
+      "description": "Whether to include page metadata such as creation date, last update, version, and labels.",
+      "default": true
+     },
+     "convert_to_markdown": {
+      "type": "boolean",
+      "description": "Whether to convert page to markdown (true) or return raw Confluence storage XHTML (false). Storage output preserves macros and task metadata for safe round-tripping, but CAUTION: it significantly increases token usage in AI responses.",
+      "default": true
+     }
+    },
+    "type": "object"
+   },
+   "name": "confluence_get_page",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Page"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "read",
+      "toolset:confluence_pages"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Page Children",
+    "readOnlyHint": true
+   },
+   "description": "Get child pages and folders of a specific Confluence page.\n\nArgs:\n    ctx: The FastMCP context.\n    parent_id: The ID of the parent page.\n    expand: Fields to expand.\n    limit: Maximum number of child items.\n    include_content: Whether to include page content.\n    convert_to_markdown: Convert content to markdown if include_content is true.\n    start: Starting index for pagination.\n    include_folders: Whether to include child folders (default: True).\n\nReturns:\n    JSON string representing a list of child page and folder objects.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "parent_id": {
+      "type": "string",
+      "description": "The ID of the parent page whose children you want to retrieve"
+     },
+     "expand": {
+      "type": "string",
+      "description": "Fields to expand in the response (e.g., 'version', 'body.storage'). Defaults to 'version,history'.",
+      "default": "version,history"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Maximum number of child items to return (1-50)",
+      "default": 25
+     },
+     "include_content": {
+      "type": "boolean",
+      "description": "Whether to include the page content in the response",
+      "default": false
+     },
+     "convert_to_markdown": {
+      "type": "boolean",
+      "description": "Whether to convert page content to markdown (true) or keep it in raw HTML format (false). Only relevant if include_content is true.",
+      "default": true
+     },
+     "start": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Starting index for pagination (0-based)",
+      "default": 0
+     },
+     "include_folders": {
+      "type": "boolean",
+      "description": "Whether to include child folders in addition to child pages",
+      "default": true
+     }
+    },
+    "required": [
+     "parent_id"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_get_page_children",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Page Children"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "read",
+      "toolset:confluence_pages"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Space Page Tree",
+    "readOnlyHint": true
+   },
+   "description": "Get page hierarchy for a Confluence space as a flat list.\n\nReturns pages with parent_id and depth attributes for token-efficient\nprocessing. Filter by depth to focus on relevant sections, or find\npages by title. Much more efficient than rendering full ASCII trees.\n\nUse this to understand space organization before creating/moving pages.\n\nArgs:\n    ctx: The FastMCP context.\n    space_key: Space key identifier.\n    limit: Maximum pages to fetch (start with 100 for faster results).\n\nReturns:\n    JSON with space_key, total_pages, and pages array containing\n    {id, title, parent_id, position, depth} for each page.\n    Root pages have parent_id: null and depth: 0.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "space_key": {
+      "type": "string",
+      "description": "Space key"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Max pages to fetch",
+      "default": 100
+     }
+    },
+    "required": [
+     "space_key"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_get_space_page_tree",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Space Page Tree"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "read",
+      "toolset:confluence_comments"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Comments",
+    "readOnlyHint": true
+   },
+   "description": "Get comments for a specific Confluence page.\n\nReplies include their parent comment ID when available. Inline comments also\ninclude anchor selection, marker reference, and resolution status metadata.\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: Confluence page ID.\n\nReturns:\n    JSON string representing a list of comment objects.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "Confluence page ID (numeric ID, can be parsed from URL, e.g. from 'https://example.atlassian.net/wiki/spaces/TEAM/pages/123456789/Page+Title' -> '123456789')"
+     }
+    },
+    "required": [
+     "page_id"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_get_comments",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Comments"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "read",
+      "toolset:confluence_labels"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Labels",
+    "readOnlyHint": true
+   },
+   "description": "Get labels for Confluence content (pages, blog posts, or attachments).\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: Confluence content ID (page or attachment).\n\nReturns:\n    JSON string representing a list of label objects.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "Confluence content ID (page, blog post, or attachment). For pages: numeric ID from URL (e.g., '123456789'). For attachments: ID with 'att' prefix (e.g., 'att123456789'). Works with any Confluence content type that supports labels."
+     }
+    },
+    "required": [
+     "page_id"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_get_labels",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Labels"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "toolset:confluence_labels",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Add Label",
+    "destructiveHint": false
+   },
+   "description": "Add label to Confluence content (pages, blog posts, or attachments).\n\nUseful for:\n- Categorizing attachments (e.g., 'screenshot', 'diagram', 'legal-doc')\n- Tracking status (e.g., 'approved', 'needs-review', 'archived')\n- Filtering content by topic or version\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: Content ID (page or attachment).\n    name: Label name to add.\n\nReturns:\n    JSON string representing the updated list of label objects.\n\nRaises:\n    ValueError: If in read-only mode or Confluence client is unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "Confluence content ID to label. For pages/blogs: numeric ID (e.g., '123456789'). For attachments: ID with 'att' prefix (e.g., 'att123456789'). Use get_attachments to find attachment IDs."
+     },
+     "name": {
+      "type": "string",
+      "description": "Label name to add (lowercase, no spaces). Examples: 'draft', 'reviewed', 'confidential', 'v1.0'. Labels help organize and categorize content."
+     }
+    },
+    "required": [
+     "page_id",
+     "name"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_add_label",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Add Label"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "toolset:confluence_pages",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Create Page",
+    "destructiveHint": false
+   },
+   "description": "Create a new Confluence page.\n\nArgs:\n    ctx: The FastMCP context.\n    space_key: The key of the space.\n    title: The title of the page.\n    content: The content of the page (format depends on content_format).\n        Mutually exclusive with content_file; exactly one must be\n        supplied.\n    content_file: Filesystem path to read the page body from (UTF-8).\n        Useful for bodies too large to pass as an inline tool argument.\n    parent_id: Optional parent page ID.\n    content_format: The format of the content ('markdown', 'wiki',\n        'storage', or 'xhtml').\n    enable_heading_anchors: Whether to enable heading anchors (markdown only).\n    include_content: Whether to include page content in the response.\n    emoji: Optional page title emoji (icon shown in navigation).\n    page_width: Optional page layout width ('full-width' or 'default').\n    table_layout: Optional table width preset ('full-width', 'wide', 'default').\n    subtype: Optional page subtype. Use \"live\" to create a Confluence Live Doc.\n\nReturns:\n    JSON string representing the created page object.\n\nRaises:\n    ValueError: If in read-only mode, Confluence client is unavailable, or invalid content_format.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "space_key": {
+      "type": "string",
+      "description": "The key of the space to create the page in (usually a short uppercase code like 'DEV', 'TEAM', or 'DOC')"
+     },
+     "title": {
+      "type": "string",
+      "description": "The title of the page"
+     },
+     "content": {
+      "type": "string",
+      "description": "The content of the page. Format depends on content_format parameter. Can be Markdown (default), wiki markup, storage format, or XHTML storage format. Either 'content' or 'content_file' must be provided, but not both.",
+      "default": null
+     },
+     "parent_id": {
+      "type": "string",
+      "description": "(Optional) parent page ID. If provided, this page will be created as a child of the specified page",
+      "default": null
+     },
+     "content_format": {
+      "type": "string",
+      "description": "(Optional) The format of the content parameter. Options: 'markdown' (default), 'wiki', 'storage', or 'xhtml'. Use 'xhtml' when providing Confluence XHTML storage format (same as 'storage'). Wiki format uses Confluence wiki markup syntax",
+      "default": "markdown"
+     },
+     "enable_heading_anchors": {
+      "type": "boolean",
+      "description": "(Optional) Whether to enable automatic heading anchor generation. Only applies when content_format is 'markdown'",
+      "default": false
+     },
+     "include_content": {
+      "type": "boolean",
+      "description": "(Optional) Whether to include page content in the response. Defaults to false since callers already have the content at create time",
+      "default": false
+     },
+     "emoji": {
+      "type": "string",
+      "description": "(Optional) Page title emoji (icon shown in navigation). Can be any emoji character like '📝', '🚀', '📚'. Set to null/None to remove.",
+      "default": null
+     },
+     "content_file": {
+      "type": "string",
+      "description": "(Optional) Absolute or relative filesystem path to read the page body from (UTF-8). Use this instead of 'content' when the body is too large to pass comfortably as a tool argument. Mutually exclusive with 'content'.",
+      "default": null
+     },
+     "page_width": {
+      "type": "string",
+      "description": "(Optional) Page layout width. Options: 'full-width', 'default'. Defaults to null (Confluence default).",
+      "default": null
+     },
+     "table_layout": {
+      "type": "string",
+      "description": "(Optional) Table width preset applied to all markdown tables. Options: 'full-width' (1800 px), 'wide' (960 px), 'default' (760 px). Only applies when content_format is 'markdown'.",
+      "default": null
+     },
+     "subtype": {
+      "type": "string",
+      "description": "(Optional) Confluence page subtype. Use 'live' to create a Confluence Live Doc. Only supported for Confluence Cloud.",
+      "default": null
+     }
+    },
+    "required": [
+     "space_key",
+     "title"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_create_page",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Create Page"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "toolset:confluence_pages",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Update Page",
+    "destructiveHint": true
+   },
+   "description": "Update an existing Confluence page.\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: The ID of the page to update.\n    title: The new title of the page.\n    content: The new content of the page (format depends on\n        content_format). Mutually exclusive with content_file; exactly\n        one must be supplied.\n    content_file: Filesystem path to read the new page body from\n        (UTF-8). Useful for bodies too large to pass as an inline tool\n        argument.\n    is_minor_edit: Whether this is a minor edit.\n    version_comment: Optional comment for this version.\n    parent_id: Optional new parent page ID.\n    content_format: The format of the content ('markdown', 'wiki',\n        'storage', or 'xhtml').\n    enable_heading_anchors: Whether to enable heading anchors (markdown only).\n    include_content: Whether to include page content in the response.\n    emoji: Optional page title emoji (icon shown in navigation).\n    page_width: Optional page layout width ('full-width' or 'default').\n    table_layout: Optional table width preset ('full-width', 'wide', 'default').\n\nReturns:\n    JSON string representing the updated page object.\n\nRaises:\n    ValueError: If Confluence client is not configured, available, or invalid content_format.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "The ID of the page to update"
+     },
+     "title": {
+      "type": "string",
+      "description": "The new title of the page"
+     },
+     "content": {
+      "type": "string",
+      "description": "The new content of the page. Format depends on content_format parameter and may be Markdown (default), wiki markup, storage format, or XHTML storage format. Either 'content' or 'content_file' must be provided, but not both.",
+      "default": null
+     },
+     "is_minor_edit": {
+      "type": "boolean",
+      "description": "Whether this is a minor edit",
+      "default": false
+     },
+     "version_comment": {
+      "type": "string",
+      "description": "Optional comment for this version",
+      "default": null
+     },
+     "parent_id": {
+      "type": "string",
+      "description": "Optional the new parent page ID",
+      "default": null
+     },
+     "content_format": {
+      "type": "string",
+      "description": "(Optional) The format of the content parameter. Options: 'markdown' (default), 'wiki', 'storage', or 'xhtml'. Use 'xhtml' when providing Confluence XHTML storage format (same as 'storage'). Wiki format uses Confluence wiki markup syntax",
+      "default": "markdown"
+     },
+     "enable_heading_anchors": {
+      "type": "boolean",
+      "description": "(Optional) Whether to enable automatic heading anchor generation. Only applies when content_format is 'markdown'",
+      "default": false
+     },
+     "include_content": {
+      "type": "boolean",
+      "description": "(Optional) Whether to include page content in the response. Defaults to false since callers already have the content at update time",
+      "default": false
+     },
+     "emoji": {
+      "type": "string",
+      "description": "(Optional) Page title emoji (icon shown in navigation). Can be any emoji character like '📝', '🚀', '📚'. Set to null/None to remove.",
+      "default": null
+     },
+     "content_file": {
+      "type": "string",
+      "description": "(Optional) Absolute or relative filesystem path to read the new page body from (UTF-8). Use this instead of 'content' when the body is too large to pass comfortably as a tool argument. Mutually exclusive with 'content'.",
+      "default": null
+     },
+     "page_width": {
+      "type": "string",
+      "description": "(Optional) Page layout width. Options: 'full-width', 'default'. Defaults to null (preserve existing).",
+      "default": null
+     },
+     "table_layout": {
+      "type": "string",
+      "description": "(Optional) Table width preset applied to all markdown tables. Options: 'full-width' (1800 px), 'wide' (960 px), 'default' (760 px). Only applies when content_format is 'markdown'.",
+      "default": null
+     }
+    },
+    "required": [
+     "page_id",
+     "title"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_update_page",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Update Page"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "toolset:confluence_pages",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Delete Page",
+    "destructiveHint": true
+   },
+   "description": "Delete an existing Confluence page.\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: The ID of the page to delete.\n\nReturns:\n    JSON string indicating success or failure.\n\nRaises:\n    ValueError: If Confluence client is not configured or available.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "The ID of the page to delete"
+     }
+    },
+    "required": [
+     "page_id"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_delete_page",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Delete Page"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "toolset:confluence_pages",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Move Page",
+    "destructiveHint": true
+   },
+   "description": "Move a Confluence page to a new parent or space.\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: The ID of the page to move.\n    target_parent_id: Target parent page ID.\n    target_space_key: Target space key for cross-space moves.\n    position: Position relative to target ('append', 'above'/'before',\n        or 'below'/'after').\n\nReturns:\n    JSON string representing the moved page object.\n\nRaises:\n    ValueError: If neither target_parent_id nor target_space_key\n        is provided, or if Confluence client is not configured.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "ID of the page to move"
+     },
+     "target_parent_id": {
+      "type": "string",
+      "description": "Target parent page ID. If omitted with target_space_key, moves to space root.",
+      "default": null
+     },
+     "target_space_key": {
+      "type": "string",
+      "description": "Target space key for cross-space moves",
+      "default": null
+     },
+     "position": {
+      "enum": [
+       "append",
+       "above",
+       "below",
+       "before",
+       "after"
+      ],
+      "type": "string",
+      "description": "Position: 'append' (default, move as child of target), 'above' or 'before' (move before target as sibling), or 'below' or 'after' (move after target as sibling)",
+      "default": "append"
+     }
+    },
+    "required": [
+     "page_id"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_move_page",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Move Page"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "toolset:confluence_comments",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Add Comment",
+    "destructiveHint": false
+   },
+   "description": "Add a comment to a Confluence page.\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: The ID of the page to add a comment to.\n    body: The comment content (format depends on content_format).\n    content_format: Format of body ('markdown' or 'storage').\n\nReturns:\n    JSON string representing the created comment.\n\nRaises:\n    ValueError: If in read-only mode or Confluence client is unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "The ID of the page to add a comment to"
+     },
+     "body": {
+      "type": "string",
+      "description": "The comment content. Markdown unless content_format says otherwise"
+     },
+     "content_format": {
+      "type": "string",
+      "description": "(Optional) Format of body. Options: 'markdown' (default) or 'storage' (raw Confluence storage XML). Use 'storage' to insert macros or elements that markdown cannot express.",
+      "default": "markdown"
+     }
+    },
+    "required": [
+     "page_id",
+     "body"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_add_comment",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Add Comment"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "toolset:confluence_comments",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Reply to Comment",
+    "destructiveHint": false
+   },
+   "description": "Reply to an existing comment thread on a Confluence page.\n\nArgs:\n    ctx: The FastMCP context.\n    comment_id: The ID of the parent comment to reply to.\n    body: The reply content (format depends on content_format).\n    content_format: Format of body ('markdown' or 'storage').\n\nReturns:\n    JSON string representing the created reply comment.\n\nRaises:\n    ValueError: If in read-only mode or Confluence client is unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "comment_id": {
+      "type": "string",
+      "description": "The ID of the parent comment to reply to"
+     },
+     "body": {
+      "type": "string",
+      "description": "The reply content. Markdown unless content_format says otherwise"
+     },
+     "content_format": {
+      "type": "string",
+      "description": "(Optional) Format of body. Options: 'markdown' (default) or 'storage' (raw Confluence storage XML). Use 'storage' to insert macros or elements that markdown cannot express.",
+      "default": "markdown"
+     }
+    },
+    "required": [
+     "comment_id",
+     "body"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_reply_to_comment",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Reply to Comment"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "read",
+      "toolset:confluence_comments"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Inline Comments",
+    "readOnlyHint": true
+   },
+   "description": "Get all inline comments for a Confluence page.\n\nResults include parent comment IDs plus anchor selection, marker reference,\nand resolution status metadata when Confluence provides those fields.\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: The ID of the page to get inline comments from.\n\nReturns:\n    JSON string with a list of inline comments.\n\nRaises:\n    ValueError: If Confluence client is unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "The ID of the page to get inline comments from"
+     }
+    },
+    "required": [
+     "page_id"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_get_inline_comments",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Inline Comments"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "toolset:confluence_comments",
+      "write"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Add Inline Comment",
+    "destructiveHint": true
+   },
+   "description": "Add an inline comment anchored to a text selection on a page.\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: The ID of the page to add the inline comment to.\n    body: The comment content (format depends on content_format).\n    text_selection: The exact text on the page to anchor the comment to.\n    text_selection_match_count: Total occurrences of the selected text on the\n        page.\n    text_selection_match_index: Zero-based index of which occurrence to anchor\n        to.\n    content_format: Format of body ('markdown' or 'storage').\n\nReturns:\n    JSON string representing the created inline comment.\n\nRaises:\n    ValueError: If in read-only mode or Confluence client is unavailable.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "The ID of the page to add the inline comment to"
+     },
+     "body": {
+      "type": "string",
+      "description": "The comment content. Markdown unless content_format says otherwise"
+     },
+     "text_selection": {
+      "type": "string",
+      "description": "The exact text on the page to anchor the inline comment to. Must match text that exists in the page content."
+     },
+     "text_selection_match_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Total number of times the selected text appears on the page. Defaults to 1.",
+      "default": 1
+     },
+     "text_selection_match_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Zero-based index of which occurrence of the text to anchor to. Defaults to 0 (first occurrence).",
+      "default": 0
+     },
+     "content_format": {
+      "type": "string",
+      "description": "(Optional) Format of body. Options: 'markdown' (default) or 'storage' (raw Confluence storage XML). Use 'storage' to insert macros or elements that markdown cannot express.",
+      "default": "markdown"
+     }
+    },
+    "required": [
+     "page_id",
+     "body",
+     "text_selection"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_add_inline_comment",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Add Inline Comment"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "read",
+      "toolset:confluence_users"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Search User",
+    "readOnlyHint": true
+   },
+   "description": "Search Confluence users using CQL (Cloud) or group member API (Server/DC).\n\nArgs:\n    ctx: The FastMCP context.\n    query: Search query - a CQL query string for user search.\n    limit: Maximum number of results (1-50).\n    group_name: Group to search within on Server/DC.\n\nReturns:\n    JSON string representing a list of simplified Confluence user search result objects.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search query - a CQL query string for user search. Examples of CQL:\n- Basic user lookup by full name: 'user.fullname ~ \"First Last\"'\nNote: Special identifiers need proper quoting in CQL: personal space keys (e.g., \"~username\"), reserved words, numeric IDs, and identifiers with special characters."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Maximum number of results (1-50)",
+      "default": 10
+     },
+     "group_name": {
+      "type": "string",
+      "description": "Group to search within on Server/DC instances (default: 'confluence-users'). Ignored on Cloud.",
+      "default": "confluence-users"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_search_user",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Search User"
+  },
+  {
+   "_meta": {
+    "fastmcp": {
+     "tags": [
+      "confluence",
+      "read",
+      "toolset:confluence_pages"
+     ]
+    }
+   },
+   "annotations": {
+    "title": "Get Page History",
+    "readOnlyHint": true
+   },
+   "description": "Get a historical version of a specific Confluence page.\n\nArgs:\n    ctx: The FastMCP context.\n    page_id: Confluence page ID.\n    version: The version number to retrieve.\n    convert_to_markdown: Convert to markdown (true) or return unchanged\n        Confluence storage XHTML (false).\n\nReturns:\n    JSON string representing the page content at the specified version.",
+   "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+     "page_id": {
+      "type": "string",
+      "description": "Confluence page ID (numeric ID, can be found in the page URL). For example, in 'https://example.atlassian.net/wiki/spaces/TEAM/pages/123456789/Page+Title', the page ID is '123456789'."
+     },
+     "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The version number of the page to retrieve"
+     },
+     "convert_to_markdown": {
+      "type": "boolean",
+      "description": "Convert page to markdown (true) or return unchanged Confluence storage XHTML for editing (false). Raw HTML can reveal macros (like dates) not visible in markdown, but CAUTION: using HTML significantly increases token usage in AI responses.",
+      "default": true
+     }
+    },
+    "required": [
+     "page_id",
+     "version"
+    ],
+    "type": "object"
+   },
+   "name": "confluence_get_page_history",
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "x-fastmcp-wrap-result": true
+   },
+   "title": "Get Page History"
+  }
+ ]
+}
