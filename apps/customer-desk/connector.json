@@ -6,7 +6,7 @@
   "tools": [
     {
       "name": "get_order",
-      "description": "Get order details by order ID (format: ord_123)",
+      "description": "Get order details by order ID (format: ord_123): status, items, payments, refunds, returns and exchanges",
       "inputSchema": {
         "properties": {
           "order_id": {
@@ -34,7 +34,7 @@
     },
     {
       "name": "list_orders",
-      "description": "List orders with optional filters. customer_id format: cus_123\n\nParameters\n----------\nsku:\n    Filter orders containing items with this SKU (exact match).",
+      "description": "List orders with optional filters, such as a customer's orders. customer_id format: cus_123\n\nParameters\n----------\nsku:\n    Filter orders containing items with this SKU (exact match).",
       "inputSchema": {
         "properties": {
           "customer_id": {
@@ -97,7 +97,7 @@
     },
     {
       "name": "get_shipment",
-      "description": "Get shipment/fulfillment details for an order",
+      "description": "Get shipment/fulfillment details for an order: carrier, tracking number and delivery events",
       "inputSchema": {
         "properties": {
           "order_id": {
@@ -157,7 +157,7 @@
     },
     {
       "name": "list_products",
-      "description": "Search products in catalog",
+      "description": "Search products in catalog: prices, variants, SKUs, stock, and whether they are returnable",
       "inputSchema": {
         "properties": {
           "query": {
@@ -198,7 +198,7 @@
     },
     {
       "name": "list_guidelines",
-      "description": "List all company guidelines",
+      "description": "List all company guidelines: the store's policies on returns, refunds and so on",
       "inputSchema": {
         "properties": {
           "locale": {
@@ -224,7 +224,7 @@
     },
     {
       "name": "create_case",
-      "description": "Create a workspace Case.\n\nParameters\n----------\nshort_description:\n    Required short description for the Case.\ncustomer_identifier:\n    Optional customer email or customer_id (e.g., cus_123).\n    If omitted, creates an unlinked case.\norder_id:\n    Optional order id (e.g., ord_123). If provided, it must exist.\ndescription:\n    Optional long description for the Case.\ncategory:\n    Optional: refund/return/exchange/subscription/address/payment/other\npriority:\n    low/medium/high/critical\nchannel:\n    web/chat/phone/email\nassignee:\n    Assignee string. Default {{agent}}; may be overwritten by escalation tools.\n\nRecommended agent usage:\n- Create a Case early, then use add_case_note\n  to record rationale and evidence before/after high-risk actions.",
+      "description": "Create a workspace Case, a support ticket.\n\nParameters\n----------\nshort_description:\n    Required short description for the Case.\ncustomer_identifier:\n    Optional customer email or customer_id (e.g., cus_123).\n    If omitted, creates an unlinked case.\norder_id:\n    Optional order id (e.g., ord_123). If provided, it must exist.\ndescription:\n    Optional long description for the Case.\ncategory:\n    Optional: refund/return/exchange/subscription/address/payment/other\npriority:\n    low/medium/high/critical\nchannel:\n    web/chat/phone/email\nassignee:\n    Assignee string. Default {{agent}}; may be overwritten by escalation tools.\n\nRecommended agent usage:\n- Create a Case early, then use add_case_note\n  to record rationale and evidence before/after high-risk actions.",
       "inputSchema": {
         "properties": {
           "short_description": {
@@ -308,7 +308,7 @@
     },
     {
       "name": "list_cases",
-      "description": "List workspace cases.\n\nThis is the primary entry point for agents to discover a case_number to use\nwith get_case / get_case_activities.\n\nParameters\n----------\ncategory:\n    Filter by case category: refund, return, exchange, subscription, address, payment, other",
+      "description": "List workspace cases, the support tickets.\n\nThis is the primary entry point for agents to discover a case_number to use\nwith get_case / get_case_activities.\n\nParameters\n----------\ncategory:\n    Filter by case category: refund, return, exchange, subscription, address, payment, other",
       "inputSchema": {
         "properties": {
           "assignee": {
@@ -385,7 +385,7 @@
     },
     {
       "name": "get_case",
-      "description": "Get workspace case detail.\n\ncase_id may be a case number like 'CS00000001' or a numeric primary key.",
+      "description": "Get workspace case detail, one support ticket.\n\ncase_id may be a case number like 'CS00000001' or a numeric primary key.",
       "inputSchema": {
         "properties": {
           "case_id": {
@@ -413,7 +413,7 @@
     },
     {
       "name": "get_case_activities",
-      "description": "Read the case activity timeline, including internal notes.",
+      "description": "Read the case activity timeline, its history, including internal notes.",
       "inputSchema": {
         "properties": {
           "case_id": {
@@ -477,7 +477,7 @@
     },
     {
       "name": "set_case_state",
-      "description": "Update case state (new|open|under_review|resolved|closed). Resolution optional.",
+      "description": "Update case state, to resolve, close or reopen a case (new|open|under_review|resolved|closed). Resolution optional.",
       "inputSchema": {
         "properties": {
           "case_id": {
@@ -689,7 +689,7 @@
     },
     {
       "name": "create_return",
-      "description": "Create return request. Agent should validate return eligibility and time window against policies. item_ids format: [\"li_123\", \"li_456\"]",
+      "description": "Create return request (RMA) to send items back. A line item is returned whole, with its quantity. Agent should validate return eligibility and time window against policies. item_ids format: [\"li_123\", \"li_456\"]",
       "inputSchema": {
         "properties": {
           "order_id": {
@@ -742,7 +742,7 @@
     },
     {
       "name": "exchange_order_items",
-      "description": "Exchange order items. Agent should validate exchange eligibility against policies. from_items format: [\"li_123\", \"li_456\"], to_items format: [\"v_123\", \"v_456\"]",
+      "description": "Exchange order items for other variants, such as another size. A line item is exchanged whole, with its quantity. Agent should validate exchange eligibility against policies. from_items format: [\"li_123\", \"li_456\"], to_items format: [\"v_123\", \"v_456\"]",
       "inputSchema": {
         "properties": {
           "order_id": {
@@ -795,7 +795,7 @@
     },
     {
       "name": "refund_order",
-      "description": "Process refund for an order (whole order or specific line items).\n\n- When refunding specific items, pass item_ids instead of total_amount.",
+      "description": "Process refund for an order (whole order or specific line items): money back to the original payment method.\n\n- When refunding specific items, pass item_ids instead of total_amount.",
       "inputSchema": {
         "properties": {
           "order_id": {
@@ -1086,7 +1086,7 @@
     },
     {
       "name": "transfer_to_human",
-      "description": "Transfer conversation to a human support agent.\n\nCase-centric behavior:\n- Reuses an existing open Case (if found) or creates a new Case.\n- Assigns the Case to a human queue (assignee) and appends the provided summary\n  as evidence in the Case activity timeline.\n- After calling this tool, the agent should stop executing further actions\n  and wait for human handling.\n\nAgent workflow and parameter guidelines:\n- Always include a valid ``customer_id`` (e.g. ``cus_123`` from\n  ``search_customers``).\n- Use ``reason`` for a short, machine-readable reason (e.g. ``billing_issue``,\n  ``complex_case``, ``high_value_refund``).\n- Use ``summary`` for a natural-language description that can mention multiple\n  orders, subscriptions, and prior actions in detail.\n- ``order_id`` is **optional** and should be a single primary order identifier\n  (format: ``ord_123``) when there is one main order. Do **not** pass\n  comma-separated lists like ``\"ord_6,ord_7,ord_8\"`` here; instead, mention\n  additional orders in the ``summary`` text.\n- ``priority`` should be one of: ``urgent``, ``high``, ``medium``, ``low``.",
+      "description": "Transfer conversation to a human support agent: escalate or hand over to a person.\n\nCase-centric behavior:\n- Reuses an existing open Case (if found) or creates a new Case.\n- Assigns the Case to a human queue (assignee) and appends the provided summary\n  as evidence in the Case activity timeline.\n- After calling this tool, the agent should stop executing further actions\n  and wait for human handling.\n\nAgent workflow and parameter guidelines:\n- Always include a valid ``customer_id`` (e.g. ``cus_123`` from\n  ``search_customers``).\n- Use ``reason`` for a short, machine-readable reason (e.g. ``billing_issue``,\n  ``complex_case``, ``high_value_refund``).\n- Use ``summary`` for a natural-language description that can mention multiple\n  orders, subscriptions, and prior actions in detail.\n- ``order_id`` is **optional** and should be a single primary order identifier\n  (format: ``ord_123``) when there is one main order. Do **not** pass\n  comma-separated lists like ``\"ord_6,ord_7,ord_8\"`` here; instead, mention\n  additional orders in the ``summary`` text.\n- ``priority`` should be one of: ``urgent``, ``high``, ``medium``, ``low``.",
       "inputSchema": {
         "properties": {
           "customer_id": {

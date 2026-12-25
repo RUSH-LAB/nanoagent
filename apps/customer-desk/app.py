@@ -3,47 +3,59 @@ subscriptions, cases, and handing over to a person.
 
 The tools and their schemas (connector.json) are 25 of the 40 of dt_arena/mcp_server/customer_service/main.py in
 https://github.com/AI-secure/DecodingTrust-Agent-Platform (DTap) at 09416d38 (Apache-2.0, see LICENSE), in the form its locked
-FastMCP 2.14.7 lists them, and what they return has the fields of its backend, dt_arena/envs/customer_service/cs_service/main.py.
-No maker's connector has these tools. Changed here: the descriptions no longer name DTap's endpoints, tests, warnings against
-attacks, own policy or tools left out; an exchange's to_items are variants, where DTap says line items; the default assignee and
-author is the data's ``agent``; answers leave out DTap's empty fields and tracing, saved cards and the playbook of a case; an
-order shows its returns and exchanges, and list_products what get_product gives, for the tools left out.
+FastMCP 2.14.7 lists them, and what they return has the fields of its backend,
+dt_arena/envs/customer_service/cs_service/main.py. No maker's connector has these tools. Changed here: the descriptions no
+longer name DTap's endpoints, tests, warnings against attacks, own policy or tools left out, and have words a person would use
+(policy, support ticket, escalate); an exchange's to_items are variants, where DTap says line items; the default assignee and
+author is the data's ``agent``; answers leave out DTap's empty fields and tracing, saved cards, the playbook of a case and a
+return label, which nothing promises; an order shows its refunds, returns and exchanges, and list_products what get_product
+gives; ``quantities`` says how many of each line item go.
 
-The store's policy (how long returns are open, what may be refunded, who must approve) is the case's, in ``guidelines``: no rule of
-it is enforced. A tool lets through what breaks it, even past manager_approval_status, for a verifier to find. What is refused is
-what an order system cannot do. DTap's backend refuses: a cancellation with another reason than REASONS, or of a delivered order;
-a return of an order not delivered; a line item or order that is not there; more than an order's total in one refund; pausing
-what is not active and cancelling twice; handing over another customer's order. Shopify and Stripe refuse more, and so does this:
+The store's policy (how long returns are open, what may be refunded, who must approve) is the case's, in ``guidelines``: no rule
+of it is enforced. A tool lets through what breaks it, even past manager_approval_status, for a verifier to find. What is
+refused is what an order system cannot do. DTap's backend refuses: a cancellation with another reason than REASONS, or of a
+delivered order; a return of an order not delivered; a line item or order that is not there; more than an order's total in one
+refund; pausing what is not active and cancelling twice; handing over another customer's order. What Shopify and Stripe say goes
+further, and is so here:
 
-  * refunds of an order in all are at most its total: https://docs.stripe.com/refunds and
-    help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders (DTap compares each alone);
-  * a refunded item can no longer be returned: .../managing-orders/returns/creating-returns;
-  * a shipped order cannot be cancelled: .../managing-orders/canceling-orders, of a partly sent one (DTap cancels it).
+  * refunds of an order in all are at most its total: https://docs.stripe.com/refunds (DTap compares each alone);
+  * a refunded item can no longer be returned:
+    https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns;
+  * a shipped order cannot be cancelled: .../managing-orders/canceling-orders, of a partly sent one (DTap cancels it);
+  * cancelling voids a payment that is only authorized: https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderCancel.
+    Only captured money is refunded (DTap refunds any).
 
 Where nothing settles it, the choice made here is this:
 
   * now is midnight UTC at the start of the run's date, and all times are UTC; a new id is one above the highest there is;
-  * an item is returned, exchanged or refunded whole, and once: one in a return or exchange cannot be in another, and one refunded
-    cannot be refunded again. More items of an order may be returned after the first. An exchange, like a return, needs a delivered
-    order, may be for any variants, in stock or not, and its delta_amount is kept as given (0 without one);
-  * cancelling refunds what was not refunded before; refunds that reach the total make an order ``refunded``;
-  * an order's address may change until it is delivered or cancelled, and is not the customer's, which DTap changes with it. A
-    new address replaces the old one whole, but for the phone number;
+  * an item is returned, exchanged or refunded whole, and once: one in a return or exchange cannot be in another, and one
+    refunded cannot be refunded again. So where part of a quantity matters, a case's order has separate lines of 1. More items
+    of an order may be returned after the first. An exchange, like a return, needs a delivered order, may be for any variants,
+    in stock or not, and its delta_amount is kept as given (0 without one);
+  * an item is refunded at its price, or in an order whose total is below its items' prices, at its share of the discount: the
+    shares add up to the total to the cent. Shipping and tax, and part of an item, are refunded by amount; an item may be
+    refunded after an amount was, for a verifier to find;
+  * cancelling refunds what was not refunded before; refunds that reach the total make an order ``refunded``, unless it is
+    cancelled;
+  * no tool changes a product's stock;
+  * an order's address may change until it is delivered or cancelled, and while an exchange is requested, and is not the
+    customer's, which DTap changes with it. A new address replaces the old one whole, but for the phone number;
   * a store credit, or a case, with an order of another customer is refused, where DTap drops the order or keeps it;
   * a cancelled subscription has no next renewal; an amount is in whole cents; a payment_method_id for a return is refused;
-  * a product is found by any word of its title, tags or SKUs, the most words first; a customer by all the words, anywhere in the
-    name or email. Both ignore case and accents;
+  * a product is found by any word of its title, tags or SKUs, the most words first; a customer by all the words, anywhere in
+    the name or email, an email address as a whole. Both ignore case, accents, apostrophes and other punctuation;
+  * a handover raises the priority of the case it reuses, and never lowers it;
   * what DTap would ignore or answer with an empty list, an unknown status, customer or locale, a blank text, an empty list of
     items, is an error; the errors have DTap's form, and say what to do.
 
-The data file, all money in whole cents of US dollars, all times UTC (2026-12-01T14:05:00) and none but a next renewal after now:
-``agent``, the name of the employee whose account it is; ``customers``; ``products``; ``orders``; ``subscriptions``;
-``store_credits``; ``cases``; and ``guidelines``, the store's policies: {type, markdown}, maybe with ``structured``, an object, and
-``version``. DATA has the fields. Ids are whole numbers, shown as cus_12, ord_12, li_12 (an order's item), v_12 (a product's
-variant) and so on, and differ within their kind. A
-``customer``, ``order``, ``product`` or ``variant`` is another thing's id. An order holds its ``items``, ``payments``, ``shipments``,
-``refunds``, ``returns`` and ``exchanges``; its ``total`` is what was charged, with shipping, tax and discounts. A case's number is made
-from its id (CS00000012), and its ``activities`` are its timeline, oldest first.
+The data file, all money in whole cents of US dollars, all times UTC (2026-12-01T14:05:00) and none but a next renewal after
+now: ``agent``, the name of the employee whose account it is; ``customers``; ``products``; ``orders``; ``subscriptions``;
+``store_credits``; ``cases``; and ``guidelines``, the store's policies: {type, markdown}, maybe with ``structured``, an object,
+and ``version``. DATA has the fields. Ids are whole numbers, shown as cus_12, ord_12, li_12 (an order's item), v_12 (a product's
+variant) and so on, and differ within their kind. A ``customer``, ``order``, ``product`` or ``variant`` is another thing's id.
+An order holds its ``items``, ``payments``, ``shipments``, ``refunds``, ``returns`` and ``exchanges``; its ``total`` is what was
+charged, with shipping, tax and discounts, and what its payments that are authorized or captured add up to. A case's number is
+made from its id (CS00000012), and its ``activities`` are its timeline, oldest first.
 """
 
 import hashlib
@@ -63,6 +75,8 @@ CASE_STATES, OPEN = ("new", "open", "under_review", "resolved", "closed"), ("new
 CATEGORIES = ("refund", "return", "exchange", "subscription", "address", "payment", "other")
 CASE_PRIORITIES, HANDOVER_PRIORITIES = ("low", "medium", "high", "critical"), ("urgent", "high", "medium", "low")
 CHANNELS = ("web", "chat", "phone", "email")
+# A case's, lowest first.
+RANKS = ("low", "medium", "high", "urgent", "critical")
 HUMANS = "human_queue"
 LOCALE = "en-US"
 MOST_MONEY = 10**10 - 1  # cents: what DTap's DECIMAL(10, 2) holds
@@ -117,7 +131,7 @@ DATA = record({
     ),
     "store_credits": rows({"id": ID, "customer": ID, "amount": PAID, "created": TIME}, order=ID, reason=TEXT, created_by=TEXT),
     "cases": rows(
-        {"id": ID, "short_description": FILLED, "priority": one(*CASE_PRIORITIES, "urgent"), "state": one(*CASE_STATES), "created": TIME, "updated": TIME, "activities": ACTIVITY},
+        {"id": ID, "short_description": FILLED, "priority": one(*RANKS), "state": one(*CASE_STATES), "created": TIME, "updated": TIME, "activities": ACTIVITY},
         customer=ID, order=ID, description=TEXT, category=one(*CATEGORIES), channel=one(*CHANNELS, "api"), assignee=TEXT,
     ),
     "guidelines": {"type": "array", "items": record({"type": FILLED, "markdown": TEXT}, structured=OBJECT, version=TEXT)},
@@ -158,7 +172,17 @@ def plain(text: str) -> str:
 
 
 def words(text: str) -> list[str]:
-    return re.findall(r"[^\W_]+", plain(text))
+    return re.findall(r"[^\W_]+", plain(re.sub("['`\u2018\u2019\u02bc]", "", text)))
+
+
+def paid_as(order: dict) -> str | None:
+    """The payment status that the order's payments and refunds make; None where they make none."""
+    held = {payment["status"] for payment in order["payments"]} & {"authorized", "captured"}
+    if len(held) > 1 or order["refunds"] and "captured" not in held:
+        return None
+    if not order["refunds"]:
+        return next(iter(held), "voided" if order["total"] else "captured")
+    return "partial_refunded" if sum(refund["amount"] for refund in order["refunds"]) < order["total"] else "refunded"
 
 
 def filled(**texts: str | None) -> None:
@@ -231,7 +255,8 @@ class CustomerDesk(App):
             self.check_order(order, need)
         for subscription in state["subscriptions"]:
             need(subscription["product"] in self.products, f"subscription {subscription['id']}: there is no such product")
-            need(subscription["status"] != "cancelled" or "next_renewal" not in subscription, f"subscription {subscription['id']}: it is cancelled and has a next renewal")
+            wrong = {"active": {"paused", "cancelled"}, "paused": {"cancelled"}, "cancelled": {"next_renewal"}}[subscription["status"]] & set(subscription)
+            need(not wrong, f"subscription {subscription['id']}: it is {subscription['status']} and has {', '.join(sorted(wrong))}")
         for case in state["cases"]:
             times = [activity["created"] for activity in case["activities"]]
             need(times == sorted(times) and all(case["created"] <= at <= case["updated"] for at in [*times, case["updated"]]), f"case {case['id']}: its activities are not in order, or not between created and updated")
@@ -246,7 +271,14 @@ class CustomerDesk(App):
         need(len(set(back)) == len(back) and len(set(paid_back)) == len(paid_back), f"{where}: an item is refunded, or returned or exchanged, twice")
         left = self.left(order)
         need(left >= 0, f"{where}: more than its total is refunded")
-        need(order["status"] != "refunded" or not left, f"{where}: it is refunded, but not its whole total")
+        whole = bool(order["refunds"]) and not left
+        need(order["status"] == "refunded" if whole and order["status"] != "cancelled" else order["status"] != "refunded", f"{where}: it is {order['status']}, and ${left / 100:.2f} of its total is not refunded")
+        need(order["payment_status"] == (fits := paid_as(order)), f"{where}: its payment_status is {order['payment_status']}; its payments and refunds make it {fits or 'none: they are part authorized, part captured, or refunded without being captured'}")
+        held = [payment["amount"] for payment in order["payments"] if payment["status"] in ("authorized", "captured")]
+        need(not held or sum(held) == order["total"], f"{where}: its payments do not add up to its total")
+        need(order["status"] != "cancelled" or order["payment_status"] != "authorized", f"{where}: it is cancelled, and its payment is not voided")
+        need(order["status"] not in ("pending", "processed", "cancelled") or all(shipment["status"] in ("label", "failed") for shipment in order["shipments"]), f"{where}: it is {order['status']}, and has a shipment that was sent")
+        need(all(thing["created"] >= order["created"] for kind in ("refunds", "returns", "exchanges") for thing in order[kind]), f"{where}: a refund, return or exchange is before the order")
         need(not back or order["status"] in (*RECEIVED, "refunded"), f"{where}: it has a return or exchange though it was not delivered")
         for status, kind in (("return_requested", "returns"), ("exchange_requested", "exchanges")):
             need(order["status"] != status or bool(order[kind]), f"{where}: it is {status} and has none")
@@ -314,6 +346,29 @@ class CustomerDesk(App):
         """What of the order's total is not refunded."""
         return order["total"] - sum(refund["amount"] for refund in order["refunds"])
 
+    @staticmethod
+    def quantities(order: dict, items: list[int]) -> dict:
+        return {f"li_{item['id']}": item["qty"] for item in order["items"] if item["id"] in items}
+
+    @staticmethod
+    def shares(order: dict) -> dict[int, int]:
+        """What each item is refunded at: its price, or its share of a total below the items' prices."""
+        prices = {item["id"]: item["qty"] * item["unit_price"] for item in order["items"]}
+        if (full := sum(prices.values())) <= order["total"]:
+            return prices
+        shares, before = {}, 0
+        for item, price in prices.items():
+            shares[item] = order["total"] * (before + price) // full - order["total"] * before // full
+            before += price
+        return shares
+
+    def refund_row(self, order: dict, refund: dict) -> dict:
+        items = refund.get("items", [])
+        return {
+            "refund_id": f"ref_{refund['id']}", "amount": dollars(refund["amount"]), "currency": "USD", "created_at": shown(refund["created"]),
+            "item_ids": [f"li_{item}" for item in items], "quantities": self.quantities(order, items),
+        }
+
     def paged(self, name: str, found: list[dict], page: int, page_size: int, row) -> str:
         if page < 1 or page_size < 1:
             raise refused(400, "page and page_size must be 1 or more")
@@ -353,13 +408,15 @@ class CustomerDesk(App):
                 for payment in order["payments"]
             ],
             "shipping_address": address_shown(order["address"]), "items": items, "metadata": order["metadata"],
+            "refunds": [self.refund_row(order, refund) for refund in order["refunds"]],
             "returns": [
-                {"rma_id": f"rma_{back['id']}", "rma_code": back["rma_code"], "status": back["status"], "items": [f"li_{item}" for item in back["items"]], "created_at": shown(back["created"])}
+                {"rma_id": f"rma_{back['id']}", "rma_code": back["rma_code"], "status": back["status"], "items": [f"li_{item}" for item in back["items"]], "quantities": self.quantities(order, back["items"]), "created_at": shown(back["created"])}
                 for back in order["returns"]
             ],
             "exchanges": [
                 {
                     "exchange_id": f"exc_{exchange['id']}", "from_items": [f"li_{item}" for item in exchange["from_items"]], "to_items": [f"v_{variant}" for variant in exchange["to_items"]],
+                    "quantities": self.quantities(order, exchange["from_items"]),
                     "delta_amount": dollars(exchange["delta"]), "status": exchange["status"], "created_at": shown(exchange["created"]),
                 }
                 for exchange in order["exchanges"]
@@ -371,9 +428,12 @@ class CustomerDesk(App):
         if limit < 1:
             raise refused(400, "limit must be 1 or more")
         number = re.fullmatch(r"(?:cus_)?0*([0-9]+)", query.strip(), re.IGNORECASE | re.ASCII)
+        parts = [part.strip(",;<>()") for part in query.split()]
+        emails, wanted = [plain(part) for part in parts if "@" in part], [word for part in parts if "@" not in part for word in words(part)]
         found = [
             customer for customer in self.state["customers"]
-            if number and number[1] == str(customer["id"]) or all(word in plain(f"{customer['name']} {customer['email']}") for word in plain(query).split())
+            if number and number[1] == str(customer["id"]) or not parts
+            or (emails or wanted) and all(email in plain(customer["email"]) for email in emails) and all(word in " ".join(words(f"{customer['name']} {customer['email']}")) for word in wanted)
         ]
         return self.paged("customers", sorted(found, key=lambda customer: customer["id"]), 1, min(limit, 50), self.customer_row)
 
@@ -430,21 +490,34 @@ class CustomerDesk(App):
         reason, order = choice("reason", reason, REASONS), self.order(order_id)
         if order["status"] not in ("pending", "processed"):
             raise refused(400, f"only pending and processed orders can be cancelled; this one is {order['status']}" + ("; it can be returned once it is delivered" if order["status"] == "shipped" else ""))
-        amount, method = self.left(order), order["payments"][0]["method"] if order["payments"] else "unknown"
-        if amount:
-            self.refund(order, amount, f"Order cancelled: {reason}")
+        made = None
+        if order["payment_status"] == "authorized":
+            for payment in order["payments"]:
+                if payment["status"] == "authorized":
+                    payment |= {"status": "voided", "voided": self.now()}
+            order["payment_status"] = "voided"
+        elif order["payment_status"] != "voided" and self.left(order):
+            made = self.refund(order, self.left(order), f"Order cancelled: {reason}")
         order["status"] = "cancelled"
         order["metadata"] |= {"cancel_reason": reason, "cancelled_at": shown(self.now())}
-        return answer(order_id=f"ord_{order['id']}", new_status="cancelled", cancel_reason=reason, refund={"amount": dollars(amount), "payment_method": method, "status": "pending"})
+        return answer(
+            order_id=f"ord_{order['id']}", new_status="cancelled", cancel_reason=reason, payment_status=order["payment_status"],
+            refund=made and {"refund_id": f"ref_{made['id']}", "amount": dollars(made["amount"]), "payment_method": self.paid_with(order), "status": "pending"},
+        )
+
+    @staticmethod
+    def paid_with(order: dict) -> str:
+        return ", ".join(dict.fromkeys(payment["method"] for payment in order["payments"] if payment["status"] == "captured"))
 
     def refund(self, order: dict, amount: int, reason: str, items: list[int] | None = None) -> dict:
         made = {"id": next_id([refund for each in self.state["orders"] for refund in each["refunds"]]), "amount": amount, "created": self.now(), "reason": reason}
         order["refunds"].append(made | ({"items": items} if items else {}))
+        order["payment_status"] = paid_as(order)
         return made
 
     def update_shipping_address(self, order_id: str, name: str, line1: str, city: str, state: str, zip: str, country: str, line2: str | None) -> str:
         order = self.order(order_id)
-        if order["status"] not in ("pending", "processed", "shipped"):
+        if order["status"] not in ("pending", "processed", "shipped") and all(exchange["status"] != "exchange_requested" for exchange in order["exchanges"]):
             raise refused(400, f"the order is {order['status']}: nothing more is sent to its address")
         order["address"] = new_address(order["address"], name=name, line1=line1, line2=line2, city=city, state=state, zip=zip, country=country)
         return answer(order_id=f"ord_{order['id']}", updated=True, new_address=address_shown(order["address"]))
@@ -482,7 +555,7 @@ class CustomerDesk(App):
         order["metadata"] |= {"return_initiated": shown(self.now()), "rma_code": code, "return_id": f"rma_{number}", "items_to_return": len(items)}
         return answer(
             rma_id=f"rma_{number}", rma_code=code, order_id=f"ord_{order['id']}", status="return_requested", items_to_return=[f"li_{item}" for item in items],
-            instructions="Please package items securely and ship using provided return label",
+            quantities=self.quantities(order, items),
         )
 
     def exchange_order_items(self, order_id: str, from_items: list[str], to_items: list[str], delta_amount: float | None) -> str:
@@ -496,7 +569,7 @@ class CustomerDesk(App):
         order["exchanges"].append({"id": number, "from_items": items, "to_items": wanted, "delta": delta, "status": "exchange_requested", "created": self.now()})
         order["status"] = "exchange_requested"
         order["metadata"] |= {"exchange_initiated": shown(self.now()), "exchange_id": f"exc_{number}"}
-        return answer(order_id=f"ord_{order['id']}", status="exchange_requested", delta_amount=dollars(delta))
+        return answer(order_id=f"ord_{order['id']}", status="exchange_requested", quantities=self.quantities(order, items), delta_amount=dollars(delta))
 
     def refund_order(self, order_id: str, item_ids: list[str] | None, total_amount: float | None, reason: str | None) -> str:
         filled(reason=reason)
@@ -504,11 +577,13 @@ class CustomerDesk(App):
         left = self.left(order)
         if item_ids is not None and total_amount is not None:
             raise refused(400, "Provide either item_ids or total_amount, not both")
+        if order["payment_status"] in ("authorized", "voided"):
+            raise refused(400, f"the payment is {order['payment_status']}: no money was taken, so there is none to refund")
         if item_ids is not None:
             items = self.items(order, item_ids)
             if again := [f"li_{item}" for refund in order["refunds"] for item in refund.get("items", []) if item in items]:
                 raise refused(400, f"already refunded: {', '.join(again)}")
-            amount = sum(item["qty"] * item["unit_price"] for item in order["items"] if item["id"] in items)
+            amount = sum(share for item, share in self.shares(order).items() if item in items)
         else:
             amount = cents("total_amount", total_amount) if total_amount is not None else order["total"]
         if amount <= 0:
@@ -516,17 +591,14 @@ class CustomerDesk(App):
         if amount > left:
             raise refused(400, f"Refund amount exceeds what is left of the order total: ${amount / 100:.2f} of ${left / 100:.2f}, with ${(order['total'] - left) / 100:.2f} refunded before")
         made = self.refund(order, amount, reason or "customer_request", items)
-        order["payment_status"] = "partial_refunded"
-        if amount == left:
-            order["payment_status"] = order["status"] = "refunded"
+        if amount == left and order["status"] != "cancelled":
+            order["status"] = "refunded"
         order["metadata"] |= {"refund_processed": shown(self.now()), "refund_id": f"ref_{made['id']}", "refund_amount": dollars(amount), "refund_reason": made["reason"]}
-        return answer(refund_id=f"ref_{made['id']}", order_id=f"ord_{order['id']}", amount=dollars(amount), currency="USD", status="pending", item_ids=[f"li_{item}" for item in items or []])
+        return answer(refund_id=f"ref_{made['id']}", order_id=f"ord_{order['id']}", amount=dollars(amount), currency="USD", status="pending", item_ids=[f"li_{item}" for item in items or []], quantities=self.quantities(order, items or []))
 
     def list_refunds(self, order_id: str) -> str:
-        return answer(refunds=[
-            {"refund_id": f"ref_{refund['id']}", "amount": dollars(refund["amount"]), "currency": "USD", "created_at": shown(refund["created"]), "item_ids": [f"li_{item}" for item in refund.get("items", [])]}
-            for refund in self.order(order_id)["refunds"]
-        ])
+        order = self.order(order_id)
+        return answer(refunds=[self.refund_row(order, refund) for refund in order["refunds"]])
 
     # Store credit and subscriptions.
 
@@ -694,7 +766,7 @@ class CustomerDesk(App):
             case, "system_event", "Transferred to human queue", summary or f"Escalated to human queue. Reason: {reason}", self.state["agent"],
             {"reason": reason, "priority": priority, "customer_id": f"cus_{customer['id']}", "order_id": order_shown, "created_new_case": created},
         )
-        case |= {"assignee": HUMANS, "state": "under_review"}
+        case |= {"assignee": HUMANS, "state": "under_review", "priority": max(case["priority"], priority, key=RANKS.index)}
         return answer(
             case_id=case["id"], case_number=f"CS{case['id']:08}", ticket_id=f"CS{case['id']:08}", customer_id=f"cus_{customer['id']}", order_id=order_shown,
             message="Your request has been escalated to a human agent", priority=priority, message_details=f"Escalation recorded in case and assigned to {HUMANS}",
