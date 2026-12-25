@@ -10,7 +10,9 @@ made here is this:
   * a picture is known by its path in the case's folder, as ``path`` (photos/menu.png), and found by that path, by an absolute path
     that ends in it, or by the end of it, such as its name alone. Neither case, ./ nor the way an accent is written counts;
   * a name that several pictures have is refused with their paths, and a picture that is not in the data with the reason: a wrong path,
-    or a file made during the run, such as a cropped or converted copy, which is never answered with the text of another;
+    or a file made during the run, such as a cropped or converted copy;
+  * the app does not know the case's folder, so a copy at a path that ends in a picture's own is answered as that picture: with menu.png
+    in the data, /tmp/crops/menu.png is. A case keeps its pictures in a folder, as photos/menu.png, and then that copy is refused;
   * ``confidence`` and ``language`` are shown when the data has them; the service always says 0.95 and mixed. A picture without text has an
     empty ``text``, and is so answered.
 
@@ -22,6 +24,7 @@ refused as if it were not there. Each has ``path``, its ``text`` as an OCR would
 import json
 import re
 import unicodedata
+from urllib.parse import unquote
 
 from apps import App, ToolError, problem
 
@@ -38,7 +41,10 @@ DATA = {"type": "object", "required": ["images"], "additionalProperties": False,
 def parts(path: str) -> tuple[str, ...]:
     """The folders and the name of a path, as two paths are compared."""
     found: list[str] = []
-    for part in unicodedata.normalize("NFC", path.strip().removeprefix("file://")).casefold().split("/"):
+    path = path.strip()
+    if path.startswith("file://"):
+        path = unquote(path.removeprefix("file://"))
+    for part in unicodedata.normalize("NFC", path).casefold().split("/"):
         if part == "..":
             found = found[:-1]
         elif part not in ("", "."):
