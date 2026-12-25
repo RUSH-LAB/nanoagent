@@ -1,0 +1,362 @@
+{
+  "serverInfo": {
+    "name": "wecom_bot_mcp_server",
+    "version": "1.25.0"
+  },
+  "instructions": "WeCom Bot MCP Server for sending messages to WeCom groups.\n\n## Mentioning Users (@Users)\n\nWhen users want to mention/notify/remind specific people in messages, you MUST intelligently\nconvert natural language mentions to WeCom's `<@userid>` syntax.\n\n### Automatic Mention Detection\n\nWhen user says things like:\n- \"remind Zhang San and Li Si\" → Convert to `<@zhangsan> <@lisi>` in content\n- \"notify @alice and @bob\" → Convert to `<@alice> <@bob>` in content\n- \"cc wangwu, zhaoliu\" → Convert to `<@wangwu> <@zhaoliu>` in content\n- \"let the team know\" or \"everyone\" → Convert to `<@all>` in content\n- \"@all members\" → Convert to `<@all>` in content\n\n### Mention Syntax Rules\n\n1. **For markdown messages**: Use `<@userid>` syntax DIRECTLY in the content\n   - Example: \"Hello <@zhangsan>, please review this!\"\n   - IMPORTANT: When content contains `<@userid>`, you MUST use `msg_type=\"markdown\"`\n\n2. **For text messages**: Use `mentioned_list` parameter\n   - Example: `mentioned_list=[\"zhangsan\", \"lisi\"]`\n\n3. **User ID conventions**:\n   - Convert Chinese names to pinyin: \"张三\" → \"zhangsan\", \"李四\" → \"lisi\"\n   - Keep English names lowercase: \"Alice\" → \"alice\", \"Bob\" → \"bob\"\n   - Preserve usernames if explicitly provided: \"@zhangwei\" → \"zhangwei\"\n\n### Examples\n\nUser: \"Send a message reminding wangwu and zhaoliu to review the PR\"\n→ Content: \"Hi <@wangwu> <@zhaoliu>, please review the PR.\"\n→ msg_type: \"markdown\" (MUST use markdown when content has <@userid>)\n\nUser: \"Notify everyone about the meeting\"\n→ Content: \"<@all> Meeting reminder: Team sync at 3 PM\"\n→ msg_type: \"markdown\"\n\nUser: \"Send this to Zhang San: the report is ready\"\n→ Content: \"Hi <@zhangsan>, the report is ready.\"\n→ msg_type: \"markdown\"\n\n## Multi-Bot Support\n\nThis server supports multiple WeCom bot configurations. You can send messages to different\nbots by specifying the `bot_id` parameter in send functions.\n\n### Checking Available Bots\n\nBefore sending messages, you can call `list_wecom_bots` to see all configured bots:\n- Each bot has an `id`, `name`, and optional `description`\n- The `default` bot is used when no `bot_id` is specified\n\n### Sending to Specific Bots\n\nWhen calling `send_message` or template card tools:\n- Omit `bot_id` to use the default bot\n- Specify `bot_id` to target a specific bot (e.g., `bot_id=\"alert\"` or `bot_id=\"ci\"`)\n\n### Configuration\n\nBots can be configured via environment variables:\n1. `WECOM_WEBHOOK_URL` - Sets the default bot (backward compatible)\n2. `WECOM_BOTS` - JSON object for multiple bots:\n   `{\"alert\": {\"name\": \"Alert Bot\", \"webhook_url\": \"https://...\"}, ...}`\n3. `WECOM_BOT_<NAME>_URL` - Individual bot URLs (e.g., `WECOM_BOT_ALERT_URL`)\n\n### Best Practices\n\n- Use descriptive bot names that indicate their purpose (e.g., \"CI Notifications\", \"Alerts\")\n- When multiple bots are available, always consider which bot is most appropriate\n- Use `list_wecom_bots` to discover available bots before sending\n",
+  "tools": [
+    {
+      "name": "list_wecom_bots",
+      "description": "List all configured WeCom bots.\n\n    Use this tool to discover available bots before sending messages.\n    Each bot has an id, name, and optional description.\n\n    Returns:\n        dict: Contains 'bots' list and 'count' of available bots.\n            Each bot entry has: id, name, description, has_webhook\n\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "list_wecom_bots_mcpArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "list_wecom_bots_mcpDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "send_message",
+      "description": "Send message to WeCom with optional @mentions.\n\n    MENTION USERS:\n    When users want to notify/remind/cc someone, convert their intent to <@userid> syntax:\n    - \"remind Zhang San\" → Add <@zhangsan> in content, use msg_type='markdown'\n    - \"notify @alice and @bob\" → Add <@alice> <@bob> in content, use msg_type='markdown'\n    - \"let everyone know\" → Add <@all> in content, use msg_type='markdown'\n\n    User ID conventions:\n    - Chinese names → pinyin: \"张三\" → \"zhangsan\", \"李四\" → \"lisi\"\n    - English names → lowercase: \"Alice\" → \"alice\"\n    - Explicit usernames → preserve: \"@zhangwei\" → \"zhangwei\"\n\n    Args:\n        content: Message content. Include <@userid> for mentions in markdown mode.\n            Examples: \"Hi <@zhangsan>, please review!\" or \"<@all> Team meeting at 3 PM\"\n        msg_type: Message type. Use 'markdown' for @mentions, 'markdown_v2' for general content.\n        mentioned_list: User IDs to mention (only for text messages).\n        mentioned_mobile_list: Mobile numbers to mention (only for text messages).\n        bot_id: Bot identifier for multi-bot setups. If None, uses the default bot.\n\n    Returns:\n        dict: Response with status and message\n\n    Raises:\n        WeComError: If sending message fails\n\n    ",
+      "inputSchema": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "msg_type": {
+            "default": "markdown_v2",
+            "description": "Message type. CRITICAL: Choose based on whether content contains @mentions:\n- 'markdown': MUST use when content contains <@userid> mentions (e.g., <@zhangsan>). Also use for <font color='...'>text</font> colors.\n- 'markdown_v2': Use for tables, lists, embedded images ![alt](url), URLs with underscores, or general content WITHOUT mentions.\n\nIMPORTANT RULE: If you need to @mention someone, you MUST:\n1. Add <@userid> syntax in the content (e.g., 'Hi <@alice>, please review')\n2. Set msg_type='markdown' (NOT markdown_v2!)\n\nThe <@userid> mention syntax ONLY works with msg_type='markdown'!",
+            "enum": [
+              "markdown",
+              "markdown_v2"
+            ],
+            "title": "Msg Type",
+            "type": "string"
+          },
+          "mentioned_list": {
+            "default": [],
+            "description": "List of user IDs to mention. Only effective for msg_type='text'.\nFor markdown messages, use <@userid> syntax directly in content instead.\nUser ID format: lowercase pinyin for Chinese names (e.g., 'zhangsan'), lowercase for English names (e.g., 'alice').",
+            "items": {
+              "type": "string"
+            },
+            "title": "Mentioned List",
+            "type": "array"
+          },
+          "mentioned_mobile_list": {
+            "default": [],
+            "description": "List of mobile numbers to mention. Only effective for msg_type='text'.\nFormat: Phone numbers without country code (e.g., '13800138000').",
+            "items": {
+              "type": "string"
+            },
+            "title": "Mentioned Mobile List",
+            "type": "array"
+          },
+          "bot_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Bot identifier for multi-bot setups. If not specified, uses the default bot. Use `list_wecom_bots` tool to see available bots. Example values: 'default', 'alert', 'ci', 'notify'",
+            "title": "Bot Id"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "title": "send_message_mcpArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "send_message_mcpDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "send_wecom_template_card_text_notice",
+      "description": "MCP tool wrapper for sending a text_notice template card.\n\n    The structure of the template card fields follows the WeCom template_card\n    documentation and notify-bridge examples.\n    ",
+      "inputSchema": {
+        "properties": {
+          "template_card_source": {
+            "additionalProperties": true,
+            "description": "Source info for the card (icon_url, desc, desc_color, etc.)",
+            "title": "Template Card Source",
+            "type": "object"
+          },
+          "template_card_main_title": {
+            "additionalProperties": true,
+            "description": "Main title and description for the card.",
+            "title": "Template Card Main Title",
+            "type": "object"
+          },
+          "template_card_card_action": {
+            "additionalProperties": true,
+            "description": "Primary click action for the card.",
+            "title": "Template Card Card Action",
+            "type": "object"
+          },
+          "template_card_emphasis_content": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Emphasised numeric content area.",
+            "title": "Template Card Emphasis Content"
+          },
+          "template_card_quote_area": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Quote area configuration.",
+            "title": "Template Card Quote Area"
+          },
+          "template_card_sub_title_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Subtitle text under the main title.",
+            "title": "Template Card Sub Title Text"
+          },
+          "template_card_horizontal_content_list": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Horizontal content items.",
+            "title": "Template Card Horizontal Content List"
+          },
+          "template_card_jump_list": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Jump (link) buttons.",
+            "title": "Template Card Jump List"
+          },
+          "bot_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Bot identifier for multi-bot setups. If not specified, uses the default bot. Use `list_wecom_bots` tool to see available bots.",
+            "title": "Bot Id"
+          }
+        },
+        "required": [
+          "template_card_source",
+          "template_card_main_title",
+          "template_card_card_action"
+        ],
+        "title": "send_wecom_template_card_text_notice_mcpArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "send_wecom_template_card_text_notice_mcpDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "send_wecom_template_card_news_notice",
+      "description": "MCP tool wrapper for sending a news_notice template card.",
+      "inputSchema": {
+        "properties": {
+          "template_card_source": {
+            "additionalProperties": true,
+            "description": "Source info for the card (icon_url, desc, desc_color, etc.)",
+            "title": "Template Card Source",
+            "type": "object"
+          },
+          "template_card_main_title": {
+            "additionalProperties": true,
+            "description": "Main title and description for the card.",
+            "title": "Template Card Main Title",
+            "type": "object"
+          },
+          "template_card_card_action": {
+            "additionalProperties": true,
+            "description": "Primary click action for the card.",
+            "title": "Template Card Card Action",
+            "type": "object"
+          },
+          "template_card_image": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Main image configuration for the news_notice card. Should contain 'url' and optionally 'aspect_ratio'.",
+            "title": "Template Card Image"
+          },
+          "template_card_image_text_area": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Image text area configuration. Should contain 'image_url', 'title', 'desc', etc.",
+            "title": "Template Card Image Text Area"
+          },
+          "template_card_quote_area": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Quote area configuration.",
+            "title": "Template Card Quote Area"
+          },
+          "template_card_vertical_content_list": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Vertical content items.",
+            "title": "Template Card Vertical Content List"
+          },
+          "template_card_horizontal_content_list": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Horizontal content items.",
+            "title": "Template Card Horizontal Content List"
+          },
+          "template_card_jump_list": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Jump (link) buttons.",
+            "title": "Template Card Jump List"
+          },
+          "bot_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Bot identifier for multi-bot setups. If not specified, uses the default bot. Use `list_wecom_bots` tool to see available bots.",
+            "title": "Bot Id"
+          }
+        },
+        "required": [
+          "template_card_source",
+          "template_card_main_title",
+          "template_card_card_action"
+        ],
+        "title": "send_wecom_template_card_news_notice_mcpArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "send_wecom_template_card_news_notice_mcpDictOutput",
+        "type": "object"
+      }
+    }
+  ]
+}
