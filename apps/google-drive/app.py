@@ -28,9 +28,9 @@ restrictions, {name: true or false}); and ``files``, folders too, each with the 
 only those given on the item itself, never the inherited ones: {type, role} with emailAddress or domain, maybe
 expirationTime and allowFileDiscovery. A file shared from someone else's My Drive has no ``parents``. ``content`` is the
 text a reader gets: a Doc's text, a Sheet's first sheet as CSV (what Drive exports), a PDF's text; a file with none is
-binary, its ``size`` in bytes. A Doc's or a Sheet's may instead be an object, in the form the app google-docs or
-google-sheets tells, which must then share this data; Drive asks that app for its text. ``approved``, which only those two
-read, are the tools of theirs the person allowed for good.
+binary, its ``size`` in bytes. A Doc's or a Sheet's may instead be an object, and a form's is one, in the form the app
+google-docs, google-sheets or google-forms tells, which must then share this data; Drive asks that app for its text and
+for the content of a copy. ``approved``, which only the first two read, are the tools of theirs the person allowed for good.
 """
 
 import base64
@@ -43,11 +43,12 @@ from datetime import UTC, datetime, timedelta
 from apps import App, ToolError, hits, problem, terms
 
 GOOGLE = "application/vnd.google-apps."
+FORM = GOOGLE + "form"
 FOLDER, SHORTCUT = GOOGLE + "folder", GOOGLE + "shortcut"
 # The Google types whose content exports as text, and the editor their links open.
 EDITORS = {GOOGLE + "document": "document", GOOGLE + "spreadsheet": "spreadsheets", GOOGLE + "presentation": "presentation"}
 # The apps that read and write the content of a Google type.
-EDITOR_APPS = {GOOGLE + "document": "google-docs", GOOGLE + "spreadsheet": "google-sheets"}
+EDITOR_APPS = {GOOGLE + "document": "google-docs", GOOGLE + "spreadsheet": "google-sheets", FORM: "google-forms"}
 RANK = {role: rank for rank, role in enumerate(("reader", "commenter", "writer", "fileOrganizer", "organizer", "owner"))}
 # The restrictions of a shared drive that hold here: people of the account's domain only; the drive's members only; no
 # copy or download for readers and commenters; folders shared by organizers only. adminManagedRestrictions is about changing
@@ -62,7 +63,7 @@ FILE = {
 FILE_TYPES = {
     name: mime for mime, names in {
         FOLDER: "folder folders", GOOGLE + "document": "document doc documents docs", GOOGLE + "spreadsheet": "spreadsheet sheet spreadsheets sheets",
-        GOOGLE + "presentation": "presentation presentations slide slides", GOOGLE + "form": "form forms", GOOGLE + "drawing": "drawing drawings",
+        GOOGLE + "presentation": "presentation presentations slide slides", FORM: "form forms", GOOGLE + "drawing": "drawing drawings",
         "application/pdf": "pdf pdfs", SHORTCUT: "shortcut shortcuts", GOOGLE + "script": "script scripts", GOOGLE + "site": "site sites",
         GOOGLE + "jam": "jam jamboard jamboards",
     }.items() for name in names.split()
@@ -153,6 +154,8 @@ def link(file: dict) -> str:
         return f"https://drive.google.com/drive/folders/{file['id']}"
     if file["mimeType"] in EDITORS:
         return f"https://docs.google.com/{EDITORS[file['mimeType']]}/d/{file['id']}/edit?usp=drivesdk"
+    if file["mimeType"] == FORM:
+        return f"https://docs.google.com/forms/d/{file['id']}/edit?usp=drivesdk"
     return f"https://drive.google.com/file/d/{file['id']}/view?usp=drivesdk"
 
 
@@ -207,7 +210,7 @@ class Drive(App):
             if file["mimeType"] in (FOLDER, SHORTCUT) and {"content", "size"} & set(file):
                 raise ValueError(f"file {file['id']} is a folder or a shortcut, which has no content")
             if not isinstance(file.get("content", ""), str) and EDITOR_APPS.get(file["mimeType"]) not in self.apps:
-                raise ValueError(f"file {file['id']} has a content that is no text, which only a Doc or a Sheet may have, and only with its app sharing this data")
+                raise ValueError(f"file {file['id']} has a content that is no text, which only a Doc, a Sheet or a form may have, and only with its app sharing this data")
             for time in ("createdTime", "modifiedTime", "sharedWithMeTime", "viewedByMeTime"):
                 instant(file.get(time, file["createdTime"]))
         for item in self.items.values():
@@ -791,6 +794,8 @@ class Drive(App):
         self.no_transfer(fileUrl=fileUrl, base64_content=base64_content)
         if content is None:
             raise Refused("You must provide one of 'content', 'fileUrl', or 'base64_content'.")
+        if mime.startswith(GOOGLE) and mime not in EDITORS:
+            raise HttpError(400, "invalid", f"Text cannot be converted into {mime}. {'create_form makes a form' if mime == FORM and 'google-forms' in self.apps else 'Choose another type'}.", location="mimeType")
         file = self.create(file_name, mime, self.folder(folder_id), content=content)
         return f"Successfully created file '{file_name}' (ID: {file['id']}) in folder '{folder_id}' for {user_google_email}. Link: {link(file)}"
 
@@ -1061,8 +1066,8 @@ class Drive(App):
         if file["mimeType"] == FOLDER or self.locked(file):
             raise HttpError(403, "cannotCopyFile", "This file cannot be copied by the user.", f"files/{file['id']}/copy")
         fields = copy.deepcopy({key: file[key] for key in ("content", "size", "description", "properties") if key in file})
-        if not isinstance(fields.get("content", ""), str) and not copy_comments:
-            fields["content"] = self.apps[EDITOR_APPS[file["mimeType"]]].uncommented(fields["content"])
+        if not isinstance(fields.get("content", ""), str):
+            fields["content"] = self.apps[EDITOR_APPS[file["mimeType"]]].copied(fields["content"], copy_comments)
         made = self.create(new_name or f"Copy of {file['name']}", file["mimeType"], folder, **fields)
         return "\n".join([
             f"Successfully copied '{file['name']}'", "", f"Original file ID: {file['id']}", f"New file ID: {made['id']}", f"New file name: {made['name']}", f"File type: {made['mimeType']}",

@@ -1511,8 +1511,10 @@ class GoogleDocs(App):
         doc.settle()
         return doc.written()
 
-    def uncommented(self, content: dict) -> dict:
-        """The content of a copy: without comments and suggestions."""
+    def copied(self, content: dict, comments: bool) -> dict:
+        """The content of a copy, with the comments and suggestions or without."""
+        if comments:
+            return content
         doc = Doc(copy.deepcopy(content))
         doc.comments, doc.suggestions = [], []
         for tab in doc.tabs:

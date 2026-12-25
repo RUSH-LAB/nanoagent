@@ -2262,8 +2262,9 @@ class GoogleSheets(App):
         book.check(self.state)
         return book.written()
 
-    def uncommented(self, content: dict) -> dict:
-        return {key: value for key, value in content.items() if key != "comments"}
+    def copied(self, content: dict, comments: bool) -> dict:
+        """The content of a copy, with the comments or without."""
+        return {key: value for key, value in content.items() if comments or key != "comments"}
 
     def open(self, id: str, role: str) -> tuple[dict, Book]:
         file = self.drive.opened(id, SHEET, role)
