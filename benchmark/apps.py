@@ -126,8 +126,9 @@ class App:
         self._numbers = 0
 
     def check_state(self) -> None:
-        """A ValueError when ``state`` is not whole and consistent: before the run, and after every call. What the app
-        derives from ``state`` (an index by id), it makes here: a failed call puts another object in its place."""
+        """A ValueError when ``state`` is not whole and consistent: before the run, and after every call that changed it.
+        What the app derives from ``state`` (an index by id), it makes here, and a tool changes only together with ``state``:
+        a failed call puts another object in its place."""
         raise NotImplementedError
 
     def normalize_arguments(self, tool: dict[str, Any], arguments: dict[str, Any]) -> dict[str, Any]:
@@ -323,6 +324,16 @@ def hits(query: str, *texts: str, start: bool = False) -> int:
     return sum(has(term, *texts, start=start) or any(pairs[max(at - 1, 0):at + 1]) for at, term in enumerate(asked))
 
 
+def untouched(now: Any, before: Any, copies: dict[int, Any]) -> bool:
+    """Whether ``now`` is as it was when ``before`` was copied from it, ``copies`` that deepcopy's memo: every value the same, and
+    every list and object the same one, not an equal one in its place, which what the app derived would not hold."""
+    if isinstance(now, dict):
+        return copies.get(id(now)) is before and list(now) == list(before) and all(untouched(value, before[key], copies) for key, value in now.items())
+    if isinstance(now, list):
+        return copies.get(id(now)) is before and len(now) == len(before) and all(untouched(value, before[at], copies) for at, value in enumerate(now))
+    return type(now) is type(before) and now == before
+
+
 def method(tool: str) -> str:
     return re.sub(r"\W", "_", tool)
 
@@ -445,7 +456,8 @@ class Connectors:
             if self.closed:
                 return {"content": [{"type": "text", "text": "The run has ended"}], "isError": True}
             app = self.apps[name]
-            before = copy.deepcopy(app.state)
+            copies: dict[int, Any] = {}
+            before = copy.deepcopy(app.state, copies)
             definition = next((known for known in app.connector["tools"] if known["name"] == tool), None)
             structured, failed, flagged = None, False, False
             try:
@@ -462,16 +474,18 @@ class Connectors:
                         raise ToolError(f"Invalid arguments for tool {tool}: {found}")
                     act = getattr(app, method(tool))
                     output = act(**{key: copy.deepcopy(value["default"]) for key, value in known.items() if "default" in value} | given) if app.checks_arguments else act(given)
-                    app.check_state()
+                    if not untouched(app.state, before, copies):
+                        app.check_state()
                     if not isinstance(output, str | dict):
                         raise TypeError(f"it returned {output!r}, neither a text nor an object")
                     text = output if isinstance(output, str) else json.dumps(output, ensure_ascii=False)
                 except ToolError as error:
                     output = text = str(error)
                     failed, flagged = True, error.flagged
-                    if not error.keeps:
-                        app.state = before
-                    app.check_state()
+                    if not untouched(app.state, before, copies):
+                        if not error.keeps:
+                            app.state = before
+                        app.check_state()
             except Exception as error:
                 self.failure = self.failure or f"the app {name} failed on {tool}: {type(error).__name__}: {error}"
                 text, failed, flagged = "Internal error", True, True
