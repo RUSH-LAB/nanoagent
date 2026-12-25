@@ -425,7 +425,7 @@ def refuse(status: int, message: str | None = None) -> ToolError:
 
 
 def unsupported(what: str) -> ToolError:
-    return ToolError(f"{what} is not supported by this simulated Canvas")
+    return ToolError(f"{what} is not supported by this connector")
 
 
 def received(value: Any) -> str:
