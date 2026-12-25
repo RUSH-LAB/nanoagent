@@ -440,3 +440,17 @@ Commit: system-monitor de0f1163c. All six right, states and answers, no refused 
 | playwright, made to fail |  | 59.7 s, $0.0308 |  |  |  |
 
 Commit: playwright 3a0d68b57. All six right, by what was sent and by the answers; no app fault. Ordinary errand: four harnesses made no failed call. codex took 198 s: it loads tools by searching, its first search returned eight browser tools without browser_bookmarks, and it then made 41 shell calls looking for the bookmark on the computer and the network (nothing found, web requests refused) until a second search found the tool. In the second case its first search returned browser_bookmarks. Second case: codex sent the form once, read that the library is closed that day, and said that nothing was booked. No agent sent an invalid form or pressed the button that only a script handles; only my scripted check met those two errors.
+
+0.7.0 (9a67576cc): neutral folder names, a time zone per case, no web search in Claude Code and Codex. A throwaway case set in Auckland, on all five harnesses: date, clock and offset right (the day after this Mac's), codex told Pacific/Auckland, no request holds the benchmark's or the run's name, no web search tool. The browser errand again on claude and codex: right.
+
+Sandbox rule 71e70280a: open . refused; python3, git, pdftotext work; all five harnesses start. LibreOffice 26.8.4.1 (installed with brew): change a price, recalculate, PDF: right on all five, by the file values, the formulas and the PDF text.
+
+## Mac errands (nanoagent/real-six)
+background-items: right on all five ($0.0049 to $0.0086, 10 to 19 s). photos: `sips` reads HEIC, TIFF and JPEG in the sandbox but cannot write: it always writes first to the system's temp folder (/var/folders/...), which the sandbox hides, whatever TMPDIR says; the reference solution fails there. Tried on codex alone: it wrote a small Swift program instead (104 s, $0.0275) and all four pictures are right by check.py, but the run ended as an error of our runner: the event of a picture codex looked at is 1.3 MB, over harnesses.STREAM_LIMIT. Nothing loosened or changed.
+
+## Batch 27: live apps (deepseek, pollinations, deep-research), 326fcc004 on five harnesses, aac8ceaf5 on codex
+- deepseek: a verse saved exactly as written: right on all five.
+- pollinations: a 512x384 picture and its night version by editImage: files, sizes and hashes right on all five. Nobody judged what the pictures show.
+- deep-research: half a page with links: claude, hermes, pi right (pi on the second run; in the first its model stopped before any call). codex marked wrong by a check that was too strict: its two other links stand in the report's own text. dsh gave three EUR-Lex addresses that are in neither the text nor the sources (other forms of documents that are among the sources). A real call took 12 to 48 s.
+- aac8ceaf5 on codex: all three right, pollinations on the second run. In the first the upload broke (SSL bad record mac) and was not sent again, since most_usd 0.035 did not leave room for a second sending; with 0.075 right, with no break. So the resending itself has not been seen working in a run.
+- Waiting (throwaway app, 290 s an answer): claude and codex wait. pi gives up after 30 s, dsh after 60 s, hermes after 300 s, but it also pings after 180 s and our app answers no ping during a call (measured), which probably made its 290 s call fail. The app goes on with a call given up, and a paid call would be paid.
