@@ -1,6 +1,6 @@
 # Every simulated app in the seven benchmarks
 
-**Progress on 25 December 2026: 108 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 83 of them work. Covered so far: DTap 40 of 48, ClawsBench 5 of 5, AppWorld 9 of 11, Toolathlon 22 of 32, MCP-Persona 17 of 21, Claw-Eval 18 of 19, MyPCBench 17 of 20.
+**Progress on 25 December 2026: 110 of 134 rows work.** As proposed, 106 apps of our own would cover all 134 rows; 85 of them work. Covered so far: DTap 41 of 48, ClawsBench 5 of 5, AppWorld 9 of 11, Toolathlon 23 of 32, MCP-Persona 17 of 21, Claw-Eval 18 of 19, MyPCBench 17 of 20.
 
 **✓** a simulation, with its number of tools where stated. **R** the real live service. **Covered by** is our proposal: the app of our own set that would do this row's job. **Ours** is one of: not started, building, built (reviewed, but no agent has used it yet), works (an agent has used it on all five harnesses), used by a task.
 
@@ -10,7 +10,7 @@
 | 163 Mail | Mail |  |  |  |  | ✓ ? |  |  | 1 | 163 Mail | works |
 | HooliMail [Gmail] | Mail |  |  |  |  |  |  | ✓ | 1 | Gmail | works |
 | Mail service [Gmail] (Claw-Eval) | Mail |  |  |  |  |  | ✓ 4 |  | 1 | Gmail | works |
-| Outlook | Mail | ✓ (repo) |  |  |  |  |  |  | 1 | Outlook | not started |
+| Outlook | Mail | ✓ (repo) |  |  |  |  |  |  | 1 | Outlook | works |
 | Poste.io mail server [Gmail] | Mail |  |  |  | ✓ |  |  |  | 1 | Gmail | works |
 | Google Calendar | Calendar | ✓ 11 | ✓ 38 |  | R |  |  |  | 3 | Google Calendar | works |
 | Calendar service (Claw-Eval) | Calendar |  |  |  |  |  | ✓ 5 |  | 1 | Google Calendar | works |
@@ -109,7 +109,7 @@
 | GitLab | Work tools | ✓ 20 |  |  |  |  |  |  | 1 | GitLab | not started |
 | Helpdesk service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 4 |  | 1 | Customer service desk (ServiceNow) | works |
 | Hospital (patient visit) | Work tools | ✓ 22 |  |  |  |  |  |  | 1 | Hospital (patient visit) | works |
-| Hugging Face | Work tools |  |  |  | R |  |  |  | 1 | Hugging Face | not started |
+| Hugging Face | Work tools |  |  |  | R |  |  |  | 1 | Hugging Face | works |
 | Integrations settings service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 4 |  | 1 | Integrations settings | works |
 | Inventory service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Inventory | works |
 | Knowledge base service (Claw-Eval) | Work tools |  |  |  |  |  | ✓ 3 |  | 1 | Customer service desk (ServiceNow) | works |
@@ -140,7 +140,7 @@
 | Pollinations (image, text, audio) | AI helpers of the benchmark (not a person's app) |  |  |  |  | R |  |  | 1 | Pollinations (image, text, audio) | not started |
 | Supervisor (AppWorld) | AI helpers of the benchmark (not a person's app) |  |  | ✓ 6 |  |  |  |  | 1 | Supervisor (AppWorld) | works |
 | Text recognition service (Claw-Eval) | AI helpers of the benchmark (not a person's app) |  |  |  |  |  | ✓ 1 |  | 1 | Text recognition | works |
-| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 108 working |
+| **Total: 134** | | **48** ✓ | **5** ✓ | **11** ✓ | **32** (12 ✓, 20 R) | **21** (12 ✓, 9 R) | **19** (17 ✓, 2 R) | **20** ✓ | 156 marks | 105 apps of ours | 110 working |
 
 ## How to read the table
 
