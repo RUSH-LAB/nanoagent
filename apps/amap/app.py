@@ -35,7 +35,7 @@ Where Amap documents nothing, or the server's answer would mislead here, the cho
     超级市场. No English word is known: a case in English gives its places English names as ``alias``, and a search without
     Chinese that finds nothing is refused for that reason. A place asked for by its whole name comes first, and | stands between several keywords.
     故宫附近的咖啡 (周边, 周围, 旁边, near) looks for 咖啡 within 5,000 m of the place 故宫, and 故宫500米内的咖啡 within 500; one that
-    is not one place is refused, and an area is searched for by its words. That place itself is left out when it is
+    is not one place is refused, and an area gives only places in it. That place itself is left out when it is
     said by its name, and not when by its address. Around a point only those with the most words stay,
     the nearest first. Generic words without a city are searched for as any other, not answered with a list of cities;
   * the city given for transit must be that of its end;
@@ -87,13 +87,13 @@ EVERYDAY = {
     "自动提款机": "ATM 取款机", "机场": "飞机场", "高等院校": "大学",
 }
 # The place something should be near, and maybe how near: 故宫附近的, 故宫500米内的.
-BESIDE = r"(\S*?)(?:附近|周边|周围|旁边)?\s*(?:(?<=附近)|(?<=周边)|(?<=周围)|(?<=旁边)|(?<![0-9.])([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(米|公里|千米)\s*(?:范围|之|以)?内)的?"
+BESIDE = r"(?:the\s+)?([A-Za-z][A-Za-z'’ .-]*?|\S*?)\s*(?:附近|周边|周围|旁边)?\s*(?:(?<=附近)|(?<=周边)|(?<=周围)|(?<=旁边)|(?<![0-9.])([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(米|公里|千米)\s*(?:范围|之|以)?内)的?"
 CAST = ("dayweather", "nightweather", "daytemp", "nighttemp", "daywind", "nightwind", "daypower", "nightpower")
 TELLS = ("business_area", "alias", "tag", "rating", "cost", "opentime2")
 # The same in English: coffee near the Forbidden City, museums within 2 km of it.
-BESIDE_EN = r"(.*?)\s*\b(?:near|close\s+to|next\s+to|around|within\s+([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(m|km)\s+of)\s+(?:the\s+)?(\S.*)"
-# What of a POI's name an address may leave out.
-LEFT = ("", "博物院", "风景名胜区", "风景区", "景区", "店")
+BESIDE_EN = r"(.*?)\s*\b(?:near(?:by|\s+to)?|(?:close|next)\s+to|around|within\s+([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(km|kilomet(?:er|re)s?|mi|miles?|m|met(?:er|re)s?)\s+(?:of|from))\s+(?:the\s+)?(\S.*)"
+# What of a POI's name an address may leave out; without SCENIC it is still the whole name: 西湖 is 西湖风景名胜区 before 西湖区.
+LEFT, SCENIC = ("", "博物院", "店"), ("风景名胜区", "风景区", "景区")
 
 FILLED = {"type": "string", "pattern": "[^ ]"}
 COUNT = {"type": "integer", "minimum": 0, "maximum": 10**8}
@@ -185,7 +185,7 @@ def beside(text: str) -> tuple[str, str, float | None] | None:
     if said := re.search(BESIDE, text):
         return said[1], f"{text[:said.start()]} {text[said.end():]}".strip(), float(said[2]) * (1 if said[3] == "米" else 1000) if said[2] else None
     if said := re.fullmatch(BESIDE_EN, text.strip(), re.IGNORECASE):
-        return said[4], said[1], float(said[2]) * (1 if said[3].lower() == "m" else 1000) if said[2] else None
+        return said[4], said[1], float(said[2]) * (1000 if said[3].lower().startswith("k") else 1609.344 if said[3].lower().startswith("mi") else 1) if said[2] else None
     return None
 
 
@@ -315,6 +315,7 @@ class Amap(App):
                 name, street = squash(place["name"]), squash(place["address"])
                 exact = {name, street + name, *(squash(alias) for alias in place.get("alias", "").split("|"))}
                 exact |= {name + street, street}
+                exact |= {said.removesuffix(kind) for said in exact for kind in SCENIC}
             else:
                 exact = {squash(place["street"] + place.get("number", ""))}
             rests = self.rests(place, address)
@@ -485,7 +486,7 @@ class Amap(App):
         return pretty({"results": results})
 
     def maps_text_search(self, keywords: str, city: str = "", types: str = "") -> str:
-        near, reach, itself, asked = None, math.inf, None, {squash(keyword) for keyword in keywords.split("|")}
+        near, reach, itself, inside, asked = None, math.inf, None, None, {squash(keyword) for keyword in keywords.split("|")}
         named = {place["id"] for place in self.places.values() if "name" in place and not asked.isdisjoint(map(squash, [place["name"], *place.get("alias", "").split("|")]))}
         if not named and (said := beside(keywords)):
             by, rest, metres = said
@@ -497,10 +498,10 @@ class Amap(App):
             if isinstance(near, dict):
                 keywords, reach, itself = rest, WIDE if metres is None else metres, near if self.by_name(by, near) else None
             else:
-                keywords, near = f"{by} {rest}", None
+                keywords, near, inside = rest, None, {place["id"] for place in self.places.values() if not self.rests(place, by)[-1]}
         found = [(share, place) for share, place in self.search(keywords) if not types.strip() or any(self.has_type(place, kind) for kind in types.split("|"))]
         away = {place["id"]: apart(self.points[near["id"]], self.points[place["id"]]) if near else 0 for _, place in found}
-        found = [(share, place) for share, place in found if away[place["id"]] <= reach and place is not itself]
+        found = [(share, place) for share, place in found if away[place["id"]] <= reach and place is not itself and (inside is None or place["id"] in inside)]
         found.sort(key=lambda one: (bool(city.strip()) and not self.in_city(one[1], city), one[1]["id"] not in named, -one[0], away[one[1]["id"]]))
         return pretty({"suggestion": {"keywords": [], "ciytes": []}, "pois": self.listed([place for _, place in found])})
 

@@ -35,7 +35,7 @@ Where Baidu documents nothing, or its answer would mislead here, the choice made
     No English word is known: a case in English gives its places English names as ``alias``, and a search without Chinese
     that finds nothing is refused for that reason. 故宫附近的咖啡 (周边, 周围, 旁边, near) looks for 咖啡 around the place 故宫, the nearest first and in its city only, as
     Baidu keeps to a point's city, and 故宫500米内的咖啡 for none farther
-    away; one that is not one place is refused, and an area is searched for by its words. That
+    away; one that is not one place is refused, and an area gives only places in it. That
     place itself is left out when it is said by its name, and not when by its address. A plain address is not found by it;
   * several keywords have commas between them, as the tool says, though Baidu wants $. A region is one of the data's, by name in
     Chinese or by Baidu's code, or 全国, and is refused when this map has nothing there;
@@ -90,11 +90,11 @@ EVERYDAY = {
     "ATM": "取款机 自动提款机", "飞机场": "机场",
 }
 # The place something should be near, and maybe how near: 故宫附近的, 故宫500米内的.
-BESIDE = r"(\S*?)(?:附近|周边|周围|旁边)?\s*(?:(?<=附近)|(?<=周边)|(?<=周围)|(?<=旁边)|(?<![0-9.])([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(米|公里|千米)\s*(?:范围|之|以)?内)的?"
+BESIDE = r"(?:the\s+)?([A-Za-z][A-Za-z'’ .-]*?|\S*?)\s*(?:附近|周边|周围|旁边)?\s*(?:(?<=附近)|(?<=周边)|(?<=周围)|(?<=旁边)|(?<![0-9.])([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(米|公里|千米)\s*(?:范围|之|以)?内)的?"
 # The same in English: coffee near the Forbidden City, museums within 2 km of it.
-BESIDE_EN = r"(.*?)\s*\b(?:near|close\s+to|next\s+to|around|within\s+([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(m|km)\s+of)\s+(?:the\s+)?(\S.*)"
-# What of a POI's name an address may leave out.
-LEFT = ("", "博物院", "风景名胜区", "风景区", "景区", "店")
+BESIDE_EN = r"(.*?)\s*\b(?:near(?:by|\s+to)?|(?:close|next)\s+to|around|within\s+([0-9]{1,5}(?:\.[0-9]{1,3})?)\s*(km|kilomet(?:er|re)s?|mi|miles?|m|met(?:er|re)s?)\s+(?:of|from))\s+(?:the\s+)?(\S.*)"
+# What of a POI's name an address may leave out; without SCENIC it is still the whole name: 西湖 is 西湖风景名胜区 before 西湖区.
+LEFT, SCENIC = ("", "博物院", "店"), ("风景名胜区", "风景区", "景区")
 
 FILLED = {"type": "string", "pattern": "[^ ]"}
 NUMBER = {"type": "number", "minimum": -100, "maximum": 100_000}
@@ -215,7 +215,7 @@ def beside(text: str) -> tuple[str, str, float | None] | None:
     if said := re.search(BESIDE, text):
         return said[1], f"{text[:said.start()]} {text[said.end():]}".strip(), float(said[2]) * (1 if said[3] == "米" else 1000) if said[2] else None
     if said := re.fullmatch(BESIDE_EN, text.strip(), re.IGNORECASE):
-        return said[4], said[1], float(said[2]) * (1 if said[3].lower() == "m" else 1000) if said[2] else None
+        return said[4], said[1], float(said[2]) * (1000 if said[3].lower().startswith("k") else 1609.344 if said[3].lower().startswith("mi") else 1) if said[2] else None
     return None
 
 
@@ -327,6 +327,7 @@ class BaiduMaps(App):
         for place in self.places.values():
             street = squash(self.street(place))
             exact = {street} if "name" not in place else {street, street + squash(place["name"]), squash(place["name"]) + street, *map(squash, names(place))}
+            exact |= {said.removesuffix(kind) for said in exact for kind in SCENIC if "name" in place}
             rests = self.rests(place, address)
             areas += [place] * (not rests[-1])
             # 朝阳公园 is itself first, and only then 公园 in 朝阳: exact before a part, and little taken off before more.
@@ -457,7 +458,7 @@ class BaiduMaps(App):
                 if metres is None:
                     inside = [place for place in inside if (place["province"], place["city"]) == (anchor["province"], anchor["city"])]
             else:
-                query = f"{by} {rest}"
+                query, inside = rest, [place for place in inside if not self.rests(place, by)[-1]]
         keywords = [keyword for keyword in re.split("[,，$]", query) if terms(keyword)]
         if not keywords or len(keywords) > MOST_KEYWORDS:
             raise refused(f"Parameter Invalid: query must have 1 to {MOST_KEYWORDS} keywords, with commas between them")

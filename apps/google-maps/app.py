@@ -304,7 +304,7 @@ class GoogleMaps(App):
         address = plain(place["formatted_address"])
         if any(number(word) and apps.has(word, address) and not apps.has(word, *self.regions[place["place_id"]]) for word in apps.words(plain(said))) or all(apps.has(term, address) for term in terms(said)):
             return True
-        return any(all(word in PLAIN or apps.has(word, plain(said), *self.regions[place["place_id"]]) for word in apps.words(plain(name))) for name in named(place))
+        return any(all(set(apps.words(term)) <= PLAIN or apps.has(term, plain(said), *self.regions[place["place_id"]]) for term in apps.terms(plain(name))) for name in named(place))
 
     def is_area(self, said: str) -> bool:
         return any(all(apps.has(term, *region) for term in terms(said)) for region in self.regions.values())
@@ -319,6 +319,8 @@ class GoogleMaps(App):
         asked, whole = terms(said), apps.words(plain(said))
         if not whole:
             return "the address is empty"
+        if same := [place for place in self.places.values() if label(place) == said.strip()]:
+            return same[0]
         exact = [place for place in self.places.values() if whole in [apps.words(plain(text)) for text in (*named(place), place["formatted_address"])]]
         scores = {place_id: sum(apps.has(term, *self.texts(place)) for term in asked) for place_id, place in self.places.items()}
         fits = exact or [self.places[place_id] for place_id, score in scores.items() if score == len(asked) and self.numbered(said, self.places[place_id])]
