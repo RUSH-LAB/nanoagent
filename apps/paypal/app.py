@@ -74,7 +74,8 @@ merchant_id}, and maybe these lists, as DATA names their fields:
   * ``disputes``: of a payment received; a resolved one has ``outcome``, and one RESOLVED_BUYER_FAVOUR ``refund_id``, of a
     refund of its amount or more, made while it was open.
   * ``shipments`` of payments received, ``plans`` with their price in ``cycles``, and ``subscriptions``, whose payments are the T0002s:
-    each is a cycle's price, with tax, times the quantity, and may have the setup fee added, or be only that.
+    each is a cycle's price, with tax, times the quantity, and may have the setup fee added, or be only that. One APPROVED may
+    start after now.
 """
 
 import json
@@ -197,7 +198,7 @@ LISTS = {
     ),
 }
 DATA = shape({"user": shape({"name": FILLED, "email": TEXT, "merchant_id": TEXT | {"pattern": "^[A-Z0-9]{13}$"}}, {})}, LISTS)
-AHEAD = {"buyer_response_due", "seller_response_due", "next_billing"}  # times that may lie after now
+AHEAD = {"buyer_response_due", "seller_response_due", "next_billing", "start_time"}  # times that may lie after now
 
 
 def fail(status: int, text: str) -> ToolError:
@@ -489,6 +490,9 @@ class PayPal(App):
         refunds = {refund["id"] for refund in self.refunds.get(payment["id"], []) if -refund["amount"] >= row["amount"] and row["create_time"] <= refund["time"] <= row["update_time"]}
         if resolved != ("outcome" in row) or (row.get("outcome") == "RESOLVED_BUYER_FAVOUR") != ("refund_id" in row) or "refund_id" in row and row["refund_id"] not in refunds:
             return "a RESOLVED one has outcome, and one RESOLVED_BUYER_FAVOUR refund_id, a refund of its payment, of its amount or more, made while it was open"
+        until = self.tables["transactions"][row["refund_id"]]["time"] if "refund_id" in row else row["update_time"] if resolved else "9999"
+        if any(row["create_time"] < refund["time"] < until for refund in self.refunds.get(payment["id"], [])):
+            return "its payment was refunded in part while it was open"
         if any(not payment["time"] <= said["time"] <= row["update_time"] for said in row.get("messages", [])):
             return "a message is from before the payment, or after update_time"
         due = {"WAITING_FOR_SELLER_RESPONSE": "seller_response_due", "WAITING_FOR_BUYER_RESPONSE": "buyer_response_due"}.get(row["status"])
@@ -507,8 +511,9 @@ class PayPal(App):
                 or row["status_time"] < row["create_time"] or len(row.get("status_change_note", "")) > 128:
             return "an ACTIVE one, and no other, has next_billing, not before now; status_time is not before create_time; the note has at most 128 characters"
         plan, ended = self.tables["plans"][row["plan_id"]], row["status"] in ("SUSPENDED", "CANCELLED", "EXPIRED")
-        if plan["status"] == "CREATED" or not plan["create_time"] <= row["create_time"] <= row["start_time"] or ended and row["status_time"] < row["start_time"]:
-            return "it is after its plan, which is not only CREATED, and starts after it was made and before it was suspended or ended"
+        if plan["status"] == "CREATED" or not plan["create_time"] <= row["create_time"] <= row["start_time"] or ended and row["status_time"] < row["start_time"] \
+                or row["start_time"] > self.now and row["status"] not in ("APPROVAL_PENDING", "APPROVED"):
+            return "it is after its plan, which is not only CREATED, and starts after it was made, before it was suspended or ended, and after now only when APPROVAL_PENDING or APPROVED"
         longest = max({"DAY": 1, "WEEK": 7, "MONTH": 31, "YEAR": 366}[cycle["interval_unit"]] * cycle["interval_count"] for cycle in plan["cycles"])
         if "next_billing" in row and moment(row["next_billing"]) > moment(self.now) + timedelta(longest):
             return "next_billing is more than one cycle of its plan away"
